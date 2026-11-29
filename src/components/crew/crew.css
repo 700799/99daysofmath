@@ -15,6 +15,11 @@
 .crew-mon .crew-eyes, .crew-mon .crew-eye { transform-box: fill-box; transform-origin: 50% 50%; }
 .crew-mon .crew-brain { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); }
 .crew-mon .crew-arm { transform-box: fill-box; transform-origin: 20% 90%; }
+.crew-mon .crew-face, .crew-mon .crew-pupil { transform-box: fill-box; transform-origin: 50% 50%; }
+/* Head and face only: the drawing is cut flat under the mouth. */
+.crew-mon.face-only { overflow: hidden; }
+/* Facing the other way. */
+.crew-mon.flip { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: reduce) {
   .crew-mon .skin, .crew-mon .skin2, .crew-mon .wht, .crew-mon .blk, .crew-mon .acc { transition: none; fill-opacity: 1; }
@@ -24,14 +29,47 @@
   .crew-mon .crew-eye { animation: crew-blink var(--bl, 5s) ease-in-out infinite var(--bd, 0s); }
   @keyframes crew-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
 
+  /* Idle life is all in the face: the gaze wanders left and right, the face
+     follows it a little as if the head were turning, and the body sways. */
+  .crew-mon .crew-pupil { animation: crew-look var(--lk, 9s) ease-in-out infinite var(--ld, 0s); }
+  @keyframes crew-look {
+    0%, 16% { transform: translate(0, 0); }
+    22%, 38% { transform: translate(-4px, 1px); }
+    44%, 56% { transform: translate(0, -2px); }
+    62%, 80% { transform: translate(4px, 0); }
+    86%, 100% { transform: translate(0, 0); }
+  }
+  .crew-mon .crew-face { animation: crew-face var(--lk, 9s) ease-in-out infinite var(--ld, 0s); }
+  @keyframes crew-face {
+    0%, 16% { transform: translate(0, 0) rotate(0); }
+    22%, 38% { transform: translate(-3px, 0) rotate(-2deg); }
+    44%, 56% { transform: translate(0, -1px) rotate(0); }
+    62%, 80% { transform: translate(3px, 0) rotate(2deg); }
+    86%, 100% { transform: translate(0, 0) rotate(0); }
+  }
+  .crew-mon .crew-body { animation: crew-sway var(--sw, 7s) ease-in-out infinite var(--ld, 0s); }
+  @keyframes crew-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+
+  /* Now and then one turns to look properly one way, or cocks its head. */
+  .crew-mon.lookL .crew-face { animation: crew-turn-l 2.4s ease-in-out; }
+  .crew-mon.lookL .crew-pupil { animation: crew-gaze-l 2.4s ease-in-out; }
+  .crew-mon.lookR .crew-face { animation: crew-turn-r 2.4s ease-in-out; }
+  .crew-mon.lookR .crew-pupil { animation: crew-gaze-r 2.4s ease-in-out; }
+  @keyframes crew-turn-l { 0%, 100% { transform: translate(0, 0) rotate(0); } 25%, 75% { transform: translate(-7px, 1px) rotate(-4deg); } }
+  @keyframes crew-turn-r { 0%, 100% { transform: translate(0, 0) rotate(0); } 25%, 75% { transform: translate(7px, 1px) rotate(4deg); } }
+  @keyframes crew-gaze-l { 0%, 100% { transform: translate(0, 0); } 20%, 80% { transform: translate(-5px, 1px); } }
+  @keyframes crew-gaze-r { 0%, 100% { transform: translate(0, 0); } 20%, 80% { transform: translate(5px, 1px); } }
+  .crew-mon.tilt .crew-body { animation: crew-tilt 2.2s ease-in-out; }
+  @keyframes crew-tilt { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(6deg); } }
+
   .crew-mon.bulge .crew-eyes { animation: crew-bulge 1.4s ease-in-out; }
-  @keyframes crew-bulge { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.32); } 55% { transform: scale(1.22); } 70% { transform: scale(1.3); } }
+  @keyframes crew-bulge { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.2); } 55% { transform: scale(1.14); } 70% { transform: scale(1.18); } }
 
   .crew-mon.nod .crew-body { animation: crew-nod 1.2s ease-in-out; }
-  @keyframes crew-nod { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg) translateY(3px); } 50% { transform: rotate(0); } 75% { transform: rotate(9deg) translateY(3px); } }
+  @keyframes crew-nod { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(6deg) translateY(2px); } 50% { transform: rotate(0); } 75% { transform: rotate(6deg) translateY(2px); } }
 
   .crew-mon.shake .crew-body { animation: crew-shake 0.9s ease-in-out; }
-  @keyframes crew-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(5deg); } }
+  @keyframes crew-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
 
   .crew-mon.brainy .crew-brain { animation: crew-brain 3.4s ease-in-out; }
   .crew-mon.brainy .crew-eyes { animation: crew-bulge 3.4s ease-in-out; }

@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-export type CrewAct = 'bulge' | 'nod' | 'shake' | 'brainy';
+export type CrewAct = 'bulge' | 'nod' | 'shake' | 'brainy' | 'lookL' | 'lookR' | 'tilt';
 
-const DURATION: Record<CrewAct, number> = { bulge: 1400, nod: 1200, shake: 900, brainy: 3400 };
+const DURATION: Record<CrewAct, number> = { bulge: 1400, nod: 1200, shake: 900, brainy: 3400, lookL: 2400, lookR: 2400, tilt: 2200 };
 
 function reducedMotion(): boolean {
   return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
 /**
- * Drives the crew inside `root`: every 5–9 s one random visible member bulges
- * its eyes, nods, shakes its head or (rarely) grows a brain. Returns
+ * Drives the crew inside `root`: every 3–6 s one random visible member turns to
+ * look one way, cocks its head, bulges its eyes, nods, shakes its head or
+ * (rarely) grows a brain. Returns
  * `rewardNod`, which ripples a nod through the whole crew.
  */
 export function useCrew(root: React.RefObject<HTMLElement | null>) {
@@ -43,10 +44,12 @@ export function useCrew(root: React.RefObject<HTMLElement | null>) {
       const all = members();
       if (all.length && !document.hidden) {
         const r = Math.random();
-        const act: CrewAct = r < 0.35 ? 'bulge' : r < 0.6 ? 'nod' : r < 0.87 ? 'shake' : 'brainy';
+        // Mostly small things with the face; the bigger gestures are rarer.
+        const act: CrewAct =
+          r < 0.24 ? 'lookL' : r < 0.48 ? 'lookR' : r < 0.62 ? 'tilt' : r < 0.76 ? 'bulge' : r < 0.86 ? 'nod' : r < 0.95 ? 'shake' : 'brainy';
         fire(all[Math.floor(Math.random() * all.length)], act);
       }
-      next = window.setTimeout(tick, 5000 + Math.random() * 4000);
+      next = window.setTimeout(tick, 3200 + Math.random() * 3200);
     };
     next = window.setTimeout(tick, 2500);
     const pending = timers.current;
