@@ -122,9 +122,6 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
           <div className="lb-hero-text">
             <span className="lb-label">Resume mission</span>
             <h2>{resumeUnitTitle}</h2>
-            <small>
-              {resume.course.name.toUpperCase()} · {resume.pct}% COMPLETE
-            </small>
           </div>
           <Link to={courseHref(resume.course)} className="lb-cta">
             Control center
@@ -140,7 +137,7 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
                 key={b.course.id}
                 to={courseHref(b.course)}
                 className={`lb-bay ${active ? 'active' : ''} ${idle ? 'idle' : ''}`}
-                aria-label={`${b.course.name}, ${b.pct}% complete`}
+                aria-label={active ? `${b.course.name}, your current course` : b.course.name}
               >
                 {active && (
                   <span className="lb-crew lb-peek" aria-hidden="true">
@@ -159,10 +156,6 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
                 )}
                 <i className="lb-fill" style={{ height: `${b.pct}%` }} />
                 <span className="lb-name">{bayTitle(b.course)}</span>
-                <span className="lb-pct">
-                  {b.pct}%
-                  {active ? ' ▲' : ''}
-                </span>
               </Link>
             );
           })}
