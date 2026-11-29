@@ -91,14 +91,14 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
           </g>
         </svg>
         <div className="lb-rider">
-          <Monster id="pilot" />
+          <Monster id="pilot" face />
         </div>
       </div>
 
       <div className="lb-ui">
         <div className="lb-topbar">
           <div className="lb-crew lb-corner" aria-hidden="true">
-            <Monster id="comet" />
+            <Monster id="comet" face />
           </div>
           <span className="lb-hello">Hi, {displayName}</span>
           <span className="lb-chip ghost">
@@ -141,17 +141,17 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
               >
                 {active && (
                   <span className="lb-crew lb-peek" aria-hidden="true">
-                    <Monster id="butter" />
+                    <Monster id="butter" face />
                   </span>
                 )}
                 {finished?.course.id === b.course.id && !active && (
                   <span className="lb-crew lb-cheer" aria-hidden="true">
-                    <Monster id="starstruck" />
+                    <Monster id="starstruck" face className="flip" />
                   </span>
                 )}
                 {untouched?.course.id === b.course.id && (
                   <span className="lb-crew lb-sulk" aria-hidden="true">
-                    <Monster id="grump" />
+                    <Monster id="grump" face className="flip" />
                   </span>
                 )}
                 <i className="lb-fill" style={{ height: `${b.pct}%` }} />
@@ -163,10 +163,10 @@ export function LaunchBay({ displayName, chosen }: { displayName: string; chosen
 
         <nav className="lb-cargo" aria-label="More">
           <div className="lb-crew lb-sitter" aria-hidden="true">
-            <Monster id="dozer" />
+            <Monster id="dozer" face className="flip" />
           </div>
           <div className="lb-crew lb-waver" aria-hidden="true">
-            <Monster id="waver" className="waving" />
+            <Monster id="waver" face className="waving" />
           </div>
           <span className="lb-label">Cargo</span>
           {CARGO.map((c, i) => (

@@ -52,7 +52,8 @@ export function crewUnlocked(stickerCount: number): CrewMember[] {
 // ── Drawing ──────────────────────────────────────────────────────────────
 
 function eye(cx: number, cy: number, r: number, px: number, py: number): string {
-  return `<g class="crew-eye"><circle class="wht" cx="${cx}" cy="${cy}" r="${r}"/><circle class="blk nostroke" cx="${cx + px}" cy="${cy + py}" r="${r * 0.42}"/><circle class="wht nostroke" cx="${cx + px + r * 0.14}" cy="${cy + py - r * 0.16}" r="${r * 0.13}"/></g>`;
+  // The pupil and its glint are one group so the gaze can wander on its own.
+  return `<g class="crew-eye"><circle class="wht" cx="${cx}" cy="${cy}" r="${r}"/><g class="crew-pupil"><circle class="blk nostroke" cx="${cx + px}" cy="${cy + py}" r="${r * 0.42}"/><circle class="wht nostroke" cx="${cx + px + r * 0.14}" cy="${cy + py - r * 0.16}" r="${r * 0.13}"/></g></g>`;
 }
 
 function eyes(k: CrewEyes): string {
@@ -72,8 +73,8 @@ function eyes(k: CrewEyes): string {
       break;
     case 'star':
       s =
-        '<g class="crew-eye"><circle class="wht" cx="84" cy="78" r="23"/><path class="acc nostroke" d="M84 64l4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1z"/></g>' +
-        '<g class="crew-eye"><circle class="wht" cx="128" cy="76" r="21"/><path class="acc nostroke" d="M128 63l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g>';
+        '<g class="crew-eye"><circle class="wht" cx="84" cy="78" r="23"/><path class="acc nostroke crew-pupil" d="M84 64l4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1z"/></g>' +
+        '<g class="crew-eye"><circle class="wht" cx="128" cy="76" r="21"/><path class="acc nostroke crew-pupil" d="M128 63l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></g>';
       break;
     case 'angry':
       s = eye(84, 80, 22, 3, -2) + eye(128, 78, 20, 2, -1) + '<path d="M62 56 L104 68" fill="none"/><path d="M150 54 L110 66" fill="none"/>';
@@ -149,8 +150,11 @@ export function crewSvgMarkup(m: CrewMember): string {
     armR +
     '<rect class="skin" x="60" y="200" width="34" height="34" rx="12"/><rect class="skin" x="116" y="200" width="34" height="34" rx="12"/>' +
     '<path class="thin" fill="none" d="M70 234 v-7 M78 234 v-7 M86 234 v-6 M126 234 v-7 M134 234 v-7 M142 234 v-6"/>' +
+    // Eyes and mouth move together as the face, a little apart from the head.
+    '<g class="crew-face">' +
     eyes(m.eyes) +
     mouth(m.mouth) +
+    '</g>' +
     extra(m.extra) +
     '</g>'
   );

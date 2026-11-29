@@ -140,18 +140,18 @@
 /* ── Crew placement ─────────────────────────────────────────────────────── */
 .lb-crew { position: absolute; z-index: 3; pointer-events: none; display: block; }
 .lb-crew .crew-mon { width: 100%; height: 100%; }
-.lb-peek { left: auto; right: 6px; top: -22px; width: 30px; height: 34px; transform: translateY(26px); opacity: 0; }
-.lb-cheer { left: auto; right: 6px; top: -22px; width: 28px; height: 32px; }
-.lb-sulk { left: auto; right: 6px; top: -20px; width: 26px; height: 30px; transform: rotate(-6deg); }
-.lb-corner { right: -4px; top: -30px; width: 30px; height: 36px; }
-.lb-sitter { right: 18px; top: -30px; width: 30px; height: 36px; }
-.lb-waver { left: 110px; top: -32px; width: 30px; height: 36px; }
+.lb-peek { left: auto; right: 8px; top: auto; bottom: 100%; width: 38px; height: 38px; transform: translateY(34px); opacity: 0; }
+.lb-cheer { left: auto; right: 8px; top: auto; bottom: 100%; width: 38px; height: 38px; }
+.lb-sulk { left: auto; right: 8px; top: auto; bottom: 100%; width: 38px; height: 38px; }
+.lb-corner { right: 6px; top: auto; bottom: 100%; width: 38px; height: 38px; }
+.lb-sitter { right: 18px; top: auto; bottom: 100%; width: 38px; height: 38px; }
+.lb-waver { left: 110px; top: auto; bottom: 100%; width: 38px; height: 38px; }
 .lb-mascot { position: static; width: 58px; height: 66px; pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 0; }
 .lb-mascot:focus-visible { outline: 1px dashed var(--lb-cyan); outline-offset: 4px; }
 .lb-pilot { width: 70px; height: 46px; top: 44px; left: -90px; opacity: 0.5; }
 .lb-pilot::before { content: ''; position: absolute; right: 100%; top: 30px; width: 140px; height: 2px; background: linear-gradient(90deg, transparent, var(--lb-l3)); }
 .lb-disc { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lb-rider { position: absolute; left: 21px; top: -6px; width: 28px; height: 30px; }
+.lb-rider { position: absolute; left: 21px; top: -4px; width: 28px; height: 28px; }
 
 @media (prefers-reduced-motion: reduce) {
   .lb-peek { opacity: 1; transform: none; }
@@ -177,13 +177,9 @@
   .lb-bay.active .lb-fill { animation: lb-hatch 6s linear infinite; }
   @keyframes lb-hatch { to { background-position: 14px 14px; } }
   .lb-peek { animation: lb-peek 18s ease-in-out infinite 3s; }
-  @keyframes lb-peek { 0%, 74% { transform: translateY(26px); opacity: 0; } 78%, 94% { transform: translateY(0); opacity: 1; } 98%, 100% { transform: translateY(26px); opacity: 0; } }
+  @keyframes lb-peek { 0%, 74% { transform: translateY(34px); opacity: 0; } 78%, 94% { transform: translateY(0); opacity: 1; } 98%, 100% { transform: translateY(34px); opacity: 0; } }
   .lb-pilot { animation: lb-fly 75s linear infinite; }
   @keyframes lb-fly { 0% { left: -90px; transform: translateY(0); } 25% { transform: translateY(-6px); } 50% { transform: translateY(4px); } 75% { transform: translateY(-3px); } 100% { left: 100%; transform: translateY(0); } }
-  .lb-sitter, .lb-corner { animation: lb-bob 3.4s ease-in-out infinite; }
-  @keyframes lb-bob { 50% { transform: translateY(-3px); } }
-  .lb-cheer { animation: lb-hop 2.6s ease-in-out infinite; }
-  @keyframes lb-hop { 0%, 100% { transform: translateY(0); } 20% { transform: translateY(-5px); } 40% { transform: translateY(0); } }
 }
 
 @media (max-width: 860px) {
