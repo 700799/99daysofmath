@@ -11,8 +11,6 @@ import { useSeo, courseJsonLd, breadcrumbJsonLd, SITE_URL } from '../lib/seo';
 // until reached), and a tick-mark sparkline of the last 6 runs. Units are
 // freely jumpable; only the steps INSIDE a unit are sequential.
 
-const CUT = 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)';
-const CUT_BIG = 'polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))';
 
 type StepState = 'done' | 'cur' | 'lock';
 interface Step { label: string; state: StepState }
@@ -32,10 +30,10 @@ function Spark({ runs }: { runs: number[] }) {
   while (bars.length < 6) bars.unshift(-1); // pad left with "no run" stubs
   return (
     <div>
-      <div className="flex h-[26px] items-end gap-[2px]" aria-label="Recent run scores">
+      <div className="flex h-[18px] items-end gap-[2px]" aria-label="Recent run scores">
         {bars.map((v, i) => {
           const last = i === bars.length - 1 && v >= 0;
-          const h = v < 0 ? 3 : Math.max(4, Math.round((v / 100) * 26));
+          const h = v < 0 ? 3 : Math.max(4, Math.round((v / 100) * 18));
           const col = v < 0 ? 'rgb(var(--line))' : v >= 80 ? 'rgb(var(--ok))' : v >= 50 ? 'rgb(var(--warn))' : 'rgb(var(--bad))';
           return (
             <span key={i} className="block w-[4px]"
@@ -43,14 +41,10 @@ function Spark({ runs }: { runs: number[] }) {
           );
         })}
       </div>
-      <div className="mt-[3px] text-right font-mono text-[8px] tracking-wider text-ink-muted">
-        {runs.length ? 'LAST RUNS' : 'NO RUNS YET'}
-      </div>
     </div>
   );
 }
 
-const NODE_CLIP = 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)';
 
 export function DomainTrail() {
   const { domain } = useParams<{ domain: string }>();
@@ -99,14 +93,13 @@ export function DomainTrail() {
     : null;
 
   return (
-    <div className="mx-auto max-w-[480px] rounded-xl bg-canvas p-3 pb-6 text-ink">
+    <div className="mx-auto max-w-[480px] pb-6 text-ink">
       {/* The 5th-grade course doubles as MAP Growth prep, so it advertises
           that surface here rather than costing Home an eighth card. */}
       {d === '5.F' && (
         <Link
           to="/map5"
-          className="mb-3 flex items-center gap-3 border border-line bg-gradient-to-b from-surface to-surface-2 px-3.5 py-3 transition-colors hover:border-accent"
-          style={{ clipPath: CUT }}
+          className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 transition-colors hover:border-line-strong"
         >
           <div className="text-3xl">🎓</div>
           <div className="min-w-0 flex-1">
@@ -122,53 +115,41 @@ export function DomainTrail() {
         </Link>
       )}
 
-      {/* ── telemetry strip: exact numbers first ── */}
-      <div className="border border-line bg-gradient-to-b from-surface to-surface-2 px-3.5 py-3"
-        style={{ clipPath: CUT }}>
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="text-[12px] font-display font-black uppercase tracking-[0.22em] text-accent">
-            ⟡ Mission Control
+      {/* ── the numbers, in one quiet row ── */}
+      <div className="grid grid-cols-4 gap-2 rounded-xl border border-line bg-surface px-3 py-2">
+        {[
+          { v: xp.toLocaleString(), l: 'XP' },
+          { v: `${lessonsDone}/${lessonsTotal}`, l: 'Lessons' },
+          { v: `${accuracy}%`, l: 'Accuracy' },
+          { v: `${dailyStreak}d`, l: 'Streak' },
+        ].map((s) => (
+          <div key={s.l} className="min-w-0">
+            <b className="block truncate font-mono text-[14px] leading-tight tabular-nums text-ink">{s.v}</b>
+            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-ink-dim">{s.l}</span>
           </div>
-          <Link to="/" className="font-mono text-[10px] tracking-wider text-ink-muted hover:text-accent">
-            ← ALL SECTORS
-          </Link>
-        </div>
-        <div className="mt-2.5 grid grid-cols-4 gap-2">
-          {[
-            { v: xp.toLocaleString(), l: 'Total XP', c: 'rgb(var(--accent))' },
-            { v: `${lessonsDone}/${lessonsTotal}`, l: 'Lessons', c: 'rgb(var(--ok))' },
-            { v: `${accuracy}%`, l: 'Accuracy', c: 'rgb(var(--warn))' },
-            { v: `${dailyStreak}d`, l: 'Streak', c: 'rgb(var(--ink))' },
-          ].map((s) => (
-            <div key={s.l} className="border-l-2 border-line pl-2">
-              <b className="block font-mono text-[18px] leading-tight tabular-nums" style={{ color: s.c }}>{s.v}</b>
-              <span className="text-[8.5px] font-bold uppercase tracking-[0.14em] text-ink-muted">{s.l}</span>
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
 
-      {/* ── the sector panel ── */}
-      <div className="relative mt-3 border border-line bg-gradient-to-b from-surface to-surface-2 px-3 py-3"
-        style={{ clipPath: CUT_BIG }}>
-        <div className="mb-2.5 flex items-center gap-2.5">
-          <div className="grid h-8 w-8 flex-none place-items-center font-mono text-[11px] font-bold text-[color:rgb(var(--on-accent))]"
-            style={{ clipPath: 'polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)', background: DOMAIN_COLORS[d] }}>
+      {/* ── the course's units ── */}
+      <div className="relative mt-2 rounded-xl border border-line bg-surface px-2.5 py-2.5">
+        <div className="mb-1.5 flex items-center gap-2.5 px-0.5">
+          <div className="grid h-7 w-7 flex-none place-items-center rounded-lg font-mono text-[10px] font-bold text-[color:rgb(var(--on-accent))]"
+            style={{ background: DOMAIN_COLORS[d] }}>
             {d.replace('6.', '').replace('5.', '')}
           </div>
           <div className="min-w-0">
-            <div className="text-[13px] font-display font-black uppercase tracking-[0.16em]">Sector {d}</div>
-            <div className="truncate font-mono text-[10px] text-ink-muted">
-              {DOMAIN_LABELS[d]} · {units?.length ?? 0} units
+            <div className="truncate font-display text-[15px] font-extrabold leading-tight text-ink">{DOMAIN_LABELS[d]}</div>
+            <div className="font-mono text-[10px] text-ink-dim">{units?.length ?? 0} units</div>
+          </div>
+          {sectorAvg != null && (
+            <div className="ml-auto text-right">
+              <b className="font-mono text-[14px] tabular-nums text-ink">{sectorAvg}%</b>
+              <span className="block text-[8px] font-bold uppercase tracking-[0.12em] text-ink-dim">average</span>
             </div>
-          </div>
-          <div className="ml-auto text-right">
-            <b className="font-mono text-[16px] tabular-nums text-warn">{sectorAvg == null ? '—' : `${sectorAvg}%`}</b>
-            <span className="block text-[8px] font-bold uppercase tracking-[0.14em] text-ink-muted">sector avg</span>
-          </div>
+          )}
         </div>
 
-        {loading && <div className="py-10 text-center font-mono text-sm text-ink-muted">SCANNING SECTOR…</div>}
+        {loading && <div className="py-10 text-center font-mono text-sm text-ink-muted">Loading units…</div>}
         {error && <div className="py-6 text-center font-mono text-xs text-bad">{error.message}</div>}
 
         {(units ?? []).map((u) => {
@@ -181,54 +162,47 @@ export function DomainTrail() {
           const latest = runs.length ? runs[runs.length - 1] : null;
           const mastered = stars === 3;
           const started = lessonDone || stars > 0 || runs.length > 0;
-          const nodeBg = mastered ? 'rgb(var(--ok))' : started ? 'rgb(var(--accent))' : 'rgb(var(--line-strong))';
+          const nodeBg = mastered ? 'rgb(var(--ok))' : started ? 'rgb(var(--ink-muted))' : 'rgb(var(--line))';
 
           return (
             <Link key={u} to={`/unit/${d}/${u}`}
-              className="mt-1.5 grid grid-cols-[34px_1fr_auto] items-center gap-2.5 border border-line bg-surface px-2 py-2 no-underline transition-colors hover:border-accent"
-              style={{ clipPath: CUT }} data-haptic="tap">
-              <div className="grid h-[30px] w-[30px] place-items-center font-mono text-[13px] font-bold text-[color:rgb(var(--on-accent))]"
-                style={{ clipPath: NODE_CLIP, background: nodeBg, boxShadow: undefined }}>
+              className="mt-1 grid grid-cols-[26px_1fr_auto] items-center gap-2.5 rounded-lg border border-line bg-surface-2/60 px-2 py-1.5 no-underline transition-colors hover:border-line-strong hover:bg-surface-2"
+              data-haptic="tap">
+              <div className="grid h-[24px] w-[24px] place-items-center rounded-md font-mono text-[11px] font-bold"
+                style={{ background: nodeBg, color: started ? 'rgb(var(--surface))' : 'rgb(var(--ink-muted))' }}>
                 {u}
               </div>
               <div className="min-w-0">
-                <div className="truncate text-[12.5px] font-display font-extrabold text-ink">
+                <div className="truncate font-display text-[13.5px] font-bold leading-snug text-ink">
                   {lesson?.title ?? `Unit ${u}`}
                 </div>
-                <div className="mt-0.5 flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold tabular-nums"
-                    style={{ color: latest == null ? 'rgb(var(--ink-muted))' : 'rgb(var(--warn))' }}>
-                    {latest == null ? '—' : `${latest}%`}
-                  </span>
-                  <span className="text-[10px] tracking-[0.1em] text-warn">
-                    {'★'.repeat(stars)}<span className="text-ink-dim">{'★'.repeat(3 - stars)}</span>
-                  </span>
-                </div>
-                {/* lesson-step sequence: strict order, locked greyed until reached */}
-                <div className="mt-1 flex gap-1">
-                  {steps.map((st, i) => (
-                    <span key={i}
-                      className="grid h-[13px] w-[13px] place-items-center border text-[8px] font-black"
-                      style={
-                        st.state === 'done'
-                          ? { background: 'rgb(var(--ok))', borderColor: 'rgb(var(--ok))', color: 'rgb(var(--surface))' }
-                          : st.state === 'cur'
-                            ? { borderColor: 'rgb(var(--accent))', color: 'rgb(var(--accent))', background: 'rgb(var(--accent-soft))' }
-                            : { borderColor: 'rgb(var(--line-strong))', color: 'rgb(var(--ink-dim))', background: 'transparent' }
-                      }>
-                      {st.state === 'done' ? '✓' : st.state === 'cur' ? '▸' : '–'}
+                {/* Progress only appears once there is some: stars, the latest
+                    score, and the lesson → practice → quiz → mastery steps. */}
+                {started && (
+                  <div className="mt-0.5 flex items-center gap-2">
+                    <span className="text-[10px] tracking-[0.08em] text-warn">
+                      {'★'.repeat(stars)}<span className="text-line-strong">{'★'.repeat(3 - stars)}</span>
                     </span>
-                  ))}
-                </div>
+                    {latest != null && (
+                      <span className="font-mono text-[10px] font-bold tabular-nums text-ink-muted">{latest}%</span>
+                    )}
+                    <span className="flex gap-[3px]" aria-hidden="true">
+                      {steps.map((st, i) => (
+                        <span key={i} className="h-[5px] w-[12px] rounded-full"
+                          style={{ background: st.state === 'done' ? 'rgb(var(--ok))' : st.state === 'cur' ? 'rgb(var(--ink-muted))' : 'rgb(var(--line-strong))' }} />
+                      ))}
+                    </span>
+                  </div>
+                )}
               </div>
-              <Spark runs={runs} />
+              {runs.length > 0 ? <Spark runs={runs} /> : <span className="pr-1 font-mono text-[14px] text-ink-dim" aria-hidden="true">›</span>}
             </Link>
           );
         })}
       </div>
 
-      <div className="mt-3 text-center font-mono text-[10px] tracking-wider text-ink-muted">
-        UNITS: JUMP TO ANY · STEPS: L LESSON → P PRACTICE → Q QUIZ → M MASTERY
+      <div className="mt-2 text-center text-[11px] text-ink-dim">
+        Open any unit. Each one goes lesson, practice, quiz, then mastery.
       </div>
     </div>
   );

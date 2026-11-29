@@ -96,7 +96,7 @@ export function SkyLayer() {
 }
 
 const WARM = 'rgb(var(--lb-sun))';
-const COOL = 'rgb(var(--accent))';
+const COOL = 'rgb(var(--ink-dim))';
 
 /** A four-point sparkle centred on (x, y). */
 function Sparkle({ x, y, r, delay = 0 }: { x: number; y: number; r: number; delay?: number }) {
