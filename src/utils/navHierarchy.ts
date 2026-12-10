@@ -32,6 +32,7 @@ const DOMAIN_BACK_LABEL: Record<Domain, string> = {
   '6.SP': 'Statistics',
   A1: 'Algebra 1',
   GEO: 'Geometry',
+  A2: 'Algebra 2',
   TRIG: 'Trig',
   PC: 'Precalculus',
   SAT: 'SAT Math',

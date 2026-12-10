@@ -1,9 +1,9 @@
 export type Domain =
   | '5.F' | '6.RP' | '6.NS' | '6.EE' | '6.G' | '6.SP'
-  | 'A1' | 'GEO' | 'TRIG' | 'PC' | 'SAT' | 'CALC' | 'STAT' | 'ODDS';
+  | 'A1' | 'A2' | 'GEO' | 'TRIG' | 'PC' | 'SAT' | 'CALC' | 'STAT' | 'ODDS';
 
 export const DOMAINS: Domain[] = [
-  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT', 'ODDS',
+  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'A2', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT', 'ODDS',
 ];
 
 /**
@@ -15,7 +15,7 @@ export const DOMAINS: Domain[] = [
  * (see src/data/courses.ts), which may gather more than one domain.
  */
 export const TRAIL_DOMAINS: Domain[] = [
-  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'CALC', 'STAT', 'ODDS',
+  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'A2', 'TRIG', 'PC', 'CALC', 'STAT', 'ODDS',
 ];
 
 /**
@@ -29,6 +29,7 @@ export const CORE_DOMAINS: Domain[] = ['5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.
 export function gradeLabelFor(domain: Domain): string {
   if (domain === 'A1') return 'Algebra 1';
   if (domain === 'GEO') return 'Geometry';
+  if (domain === 'A2') return 'Algebra 2';
   if (domain === 'TRIG') return 'Trigonometry';
   if (domain === 'PC') return 'Precalculus';
   if (domain === 'SAT') return 'SAT Math';
@@ -42,6 +43,7 @@ export function gradeLabelFor(domain: Domain): string {
 export function domainCourseName(domain: Domain): string {
   if (domain === 'A1') return 'Algebra 1 for Middle School';
   if (domain === 'GEO') return 'High School Geometry';
+  if (domain === 'A2') return 'Algebra 2';
   if (domain === 'TRIG') return 'Trigonometry';
   if (domain === 'PC') return 'Precalculus for Middle School';
   if (domain === 'SAT') return 'Digital SAT Math Prep';
@@ -63,6 +65,7 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   // The course is called "Geometry"; this domain is its high-school half, and
   // 6.G above is the 6th-grade foundations half, so the labels stay distinct.
   GEO: 'High School Geometry',
+  A2: 'Algebra 2',
   TRIG: 'Trigonometry',
   PC: 'Precalculus',
   SAT: 'SAT Math',
@@ -80,6 +83,7 @@ export const DOMAIN_DESCRIPTIONS: Record<Domain, string> = {
   '6.SP': 'Data displays, measures of center, and variability',
   A1: 'Equations, inequalities, functions, lines, systems, exponents, and quadratics',
   GEO: 'Proof, congruence, similarity, right triangles, circles, solids, and transformations',
+  A2: 'Function transformations, quadratics and complex numbers, polynomials, radicals, rational expressions, exponentials and logarithms, systems and matrices, sequences, conics, and counting',
   TRIG: 'Angles and radians, the unit circle, graphs of the trig functions, identities, equations, and the triangle laws',
   PC: 'Function transformations, polynomials, logarithms, trigonometry, sequences, and limits',
   SAT: 'The full Digital SAT Math blueprint: algebra, advanced math, problem-solving and data analysis, and geometry and trigonometry',
@@ -99,6 +103,7 @@ export const DOMAIN_COLORS: Record<Domain, string> = {
   '6.SP': '#A85F5F', // brick
   A1: '#5A6E9E',     // indigo slate
   GEO: '#A8763F',    // ochre — a warmer sibling of 6.G's clay, its foundation
+  A2: '#7A6A9A',     // heather, between Algebra 1's indigo and Precalculus mauve
   TRIG: '#4C8C6E',   // pine
   PC: '#8C5F7D',     // mauve
   SAT: '#3E6B7A',    // petrol — the capstone section
@@ -116,6 +121,7 @@ export const DOMAIN_EMOJI: Record<Domain, string> = {
   '6.SP': '📊',
   A1: '🚀',
   GEO: '📏',
+  A2: '🧬',
   TRIG: '🌊',
   PC: '🎢',
   SAT: '🎯',

@@ -18,6 +18,13 @@ import { CALC_LESSONS_U01_07 } from './calc/lessons_u01_07';
 import { CALC_LESSONS_U08_14 } from './calc/lessons_u08_14';
 import { STAT_LESSONS_U01_07 } from './stat/lessons_u01_07';
 import { STAT_LESSONS_U08_14 } from './stat/lessons_u08_14';
+import { A2_LESSONS_U01_02 } from './a2/lessons_u01_02';
+import { A2_LESSONS_U03_04 } from './a2/lessons_u03_04';
+import { A2_LESSONS_U05_06 } from './a2/lessons_u05_06';
+import { A2_LESSONS_U07_08 } from './a2/lessons_u07_08';
+import { A2_LESSONS_U09_10 } from './a2/lessons_u09_10';
+import { A2_LESSONS_U11_12 } from './a2/lessons_u11_12';
+import { A2_LESSONS_U13_14 } from './a2/lessons_u13_14';
 import { ODDS_LESSONS_U01_02 } from './odds/lessons_u01_02';
 import { ODDS_LESSONS_U03_04 } from './odds/lessons_u03_04';
 import { ODDS_LESSONS_U05_06 } from './odds/lessons_u05_06';
@@ -1277,6 +1284,14 @@ export const LESSONS: Lesson[] = [
   // ---------------- STAT — AP Statistics ----------------
   ...STAT_LESSONS_U01_07,
   ...STAT_LESSONS_U08_14,
+  // ---------------- A2 — Algebra 2 ----------------
+  ...A2_LESSONS_U01_02,
+  ...A2_LESSONS_U03_04,
+  ...A2_LESSONS_U05_06,
+  ...A2_LESSONS_U07_08,
+  ...A2_LESSONS_U09_10,
+  ...A2_LESSONS_U11_12,
+  ...A2_LESSONS_U13_14,
   // ---------------- ODDS — Sports Odds ----------------
   ...ODDS_LESSONS_U01_02,
   ...ODDS_LESSONS_U03_04,

@@ -764,6 +764,13 @@ export function migrateProgress(persisted: unknown, fromVersion: number): unknow
       stateAny[key] = rec;
     }
   }
+  if (fromVersion < 33) {
+    // The Algebra 2 course arrives: seed its trail record.
+    const stateAny = state as Record<string, unknown>;
+    const byDomain = (stateAny.byDomain ?? {}) as Record<string, unknown>;
+    if (byDomain['A2'] === undefined) byDomain['A2'] = { unitsUnlocked: 1, unitStars: {}, missedProblemIds: [] };
+    stateAny.byDomain = byDomain;
+  }
   if (fromVersion < 32) {
     // The Sports Odds course arrives: seed its trail record.
     const stateAny = state as Record<string, unknown>;
@@ -1501,7 +1508,7 @@ export const useProgress = create<ProgressState>()(
     }),
     {
       name: '99daysofmath:progress',
-      version: 32,
+      version: 33,
       migrate: migrateProgress,
     },
   ),

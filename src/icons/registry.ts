@@ -50,6 +50,7 @@ export const DOMAIN_ICONS: Record<Domain, IconName> = {
   '6.SP': 'chart',
   A1: 'equation',
   GEO: 'shapes',
+  A2: 'equation',
   TRIG: 'numberline',
   PC: 'chart',
   SAT: 'flag',
