@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.101",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 1,
+  "standard": "ODDS.MODEL.D.2",
+  "difficulty": 1,
+  "prompt": "In Super Bowl LIV the Chiefs beat the 49ers $31$–$20$. The over/under total for the game was $53$. How many points were scored in the game altogether?",
+  "answerType": "numeric",
+  "primaryAnswer": "51",
+  "alternativeAnswers": [
+    "51 points",
+    "51.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A total is about both teams together, so the two final scores need to be combined.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A total is about both teams together, so the two final scores need to be combined."
+    },
+    {
+      "level": "guide",
+      "text": "Add the two final scores: $31 + 20$. Then you can compare the sum with the line of $53$."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $31 + 20 = 51$, so $51$ points were scored."
+    }
+  ],
+  "explanation": [
+    "The total counts the points of both teams, so add the two final scores.",
+    "The Chiefs scored $31$ and the 49ers scored $20$, and $31 + 20 = 51$.",
+    "So $51$ points were scored, which is under the line of $53$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add in two easy steps",
+      "steps": [
+        "Add the tens of the two scores first: $30 + 20 = 50$ points.",
+        "Then add the $1$ left over from $31$ to get $51$ points."
+      ]
+    }
+  ],
+  "tags": [
+    "over-under",
+    "totals",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Add two final scores to get the game total.",
+  "topic": "Totals"
+}

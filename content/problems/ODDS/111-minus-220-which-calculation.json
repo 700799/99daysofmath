@@ -1,0 +1,73 @@
+{
+  "id": "ODDS.111",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 1,
+  "standard": "ODDS.ODDS.A.3",
+  "difficulty": 1,
+  "prompt": "Before the 2016 NBA Finals the Warriors were listed at $-220$. Which calculation gives the implied probability of that price?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\dfrac{220}{220 + 100}$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{100}{220 + 100}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\dfrac{220}{100}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{100}{220}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A minus price names the stake needed to win 100 points, and the chance is stake over total returned.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A minus price names the stake needed to win 100 points, and the chance is stake over total returned."
+    },
+    {
+      "level": "guide",
+      "text": "The stake is $220$ and the total returned is $220 + 100$. A favorite must also come out above one half."
+    },
+    {
+      "level": "reveal",
+      "text": "Stake over total returned is $\\dfrac{220}{320}$, which is choice A."
+    }
+  ],
+  "explanation": [
+    "A price of $-220$ means a stake of $220$ points wins $100$ points.",
+    "The total returned is stake plus profit, $220 + 100 = 320$.",
+    "Implied probability is stake over total returned, $\\dfrac{220}{220 + 100}$, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check the size of each choice",
+      "steps": [
+        "The Warriors were the favorite, so the answer must be between one half and $1$.",
+        "Choice B is about $0.31$, choice C is $2.2$ and choice D is about $0.45$, so none of them fits.",
+        "Choice A is $0.6875$, the only value a favorite can have."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "implied-probability",
+    "real-data"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Choose the formula for a minus moneyline.",
+  "topic": "Series prices"
+}

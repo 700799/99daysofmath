@@ -1,0 +1,75 @@
+{
+  "id": "ODDS.104",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 4,
+  "standard": "ODDS.MODEL.D.1",
+  "difficulty": 2,
+  "prompt": "In Super Bowl LVI the Rams were favored by $4.5$ points. They beat the Bengals $23$–$20$. Which statement is true?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The Rams won the game and covered the spread",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The Rams won the game but did not cover the spread",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The Rams lost the game but covered the spread",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The result against the spread was a push",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Winning the game and covering the spread are two separate tests of the same margin.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Winning the game and covering the spread are two separate tests of the same margin."
+    },
+    {
+      "level": "guide",
+      "text": "The Rams' margin is $23 - 20 = 3$. Compare that margin with $0$ and then with the spread of $4.5$."
+    },
+    {
+      "level": "reveal",
+      "text": "A margin of $3$ is above $0$ but below $4.5$, so they won and did not cover: choice B."
+    }
+  ],
+  "explanation": [
+    "The Rams' margin is the favorite score minus the underdog score: $23 - 20 = 3$.",
+    "The margin is above $0$, so the Rams won the game.",
+    "Margin minus spread is $3 - 4.5 = -1.5$, which is below zero, so they did not cover.",
+    "The Rams won but did not cover, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Handicap the score",
+      "steps": [
+        "Take the spread off the Rams: $23 - 4.5 = 18.5$ points.",
+        "Now $18.5$ is less than the Bengals' $20$, so the Rams did not cover even though $23 > 20$.",
+        "A push is impossible here because a whole-number margin can never equal $4.5$, so choice B is right."
+      ]
+    }
+  ],
+  "tags": [
+    "point-spread",
+    "cover",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Tell winning the game apart from covering the spread.",
+  "topic": "Point spreads"
+}

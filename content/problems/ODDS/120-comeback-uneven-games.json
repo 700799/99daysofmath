@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.120",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 10,
+  "standard": "ODDS.PROB.E.3",
+  "difficulty": 3,
+  "prompt": "A team trails $3$ games to $1$ in a best-of-seven series. Suppose it wins each home game with chance $0.6$ and each away game with chance $0.4$, and the last three games would be away, home, away. The games are independent. What is the probability that the team wins the series? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.096",
+  "alternativeAnswers": [
+    "9.6%",
+    ".096",
+    "0.0960",
+    "12/125"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.0005,
+  "hint": "The trailing team must win every remaining game, so there is only one path and its chances multiply.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try even games first: needing three wins in a row at $0.5$ each gives $0.5 \\times 0.5 \\times 0.5 = 0.125$. Now swap in the chance for each real game."
+    },
+    {
+      "level": "nudge",
+      "text": "The trailing team must win every remaining game, so there is only one path and its chances multiply."
+    },
+    {
+      "level": "guide",
+      "text": "The path is away, home, away, with chances $0.4$, $0.6$ and $0.4$. Multiply the three chances together."
+    },
+    {
+      "level": "reveal",
+      "text": "Multiplying $0.4 \\times 0.6 \\times 0.4$ along the path shows the probability is $0.096$."
+    }
+  ],
+  "explanation": [
+    "Trailing $3$ games to $1$, the team must win all three remaining games, because one loss ends the series.",
+    "The chances along that path are $0.4$ away, $0.6$ at home and $0.4$ away.",
+    "Independent chances multiply along the path: $0.4 \\times 0.6 = 0.24$, and $0.24 \\times 0.4 = 0.096$.",
+    "The probability of winning the series is $0.096$, a little under $1$ in $10$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use fractions",
+      "steps": [
+        "Write the three chances as fractions over five: $\\dfrac{2}{5}$, $\\dfrac{3}{5}$ and $\\dfrac{2}{5}$.",
+        "Their product is $\\dfrac{2 \\times 3 \\times 2}{5 \\times 5 \\times 5} = \\dfrac{12}{125}$, which is the decimal $0.096$."
+      ]
+    },
+    {
+      "title": "Find the leader's chance and subtract",
+      "steps": [
+        "The leader wins the series in game 5 with chance $0.6$, or in game 6 with chance $0.4 \\times 0.4 = 0.16$.",
+        "It wins in game 7 with chance $0.4 \\times 0.6 \\times 0.6 = 0.144$, so its total is $0.6 + 0.16 + 0.144 = 0.904$.",
+        "The trailing team gets the rest, $1 - 0.904 = 0.096$."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "independent-events",
+    "multi-step",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Find a comeback chance when the games are not even.",
+  "topic": "Comebacks"
+}

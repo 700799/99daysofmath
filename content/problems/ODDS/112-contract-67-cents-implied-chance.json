@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.112",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 2,
+  "standard": "ODDS.ODDS.D.1",
+  "difficulty": 1,
+  "prompt": "On a prediction market such as Kalshi, a \"Yes\" contract pays $100$ cents if the event happens and $0$ if it does not. On the day of Super Bowl LX a Seahawks \"Yes\" contract was listed at $67$ cents. What chance does that price imply? Give a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "67",
+  "alternativeAnswers": [
+    "67%",
+    "0.67",
+    "67 percent"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Compare what the contract costs with the most it can pay back when the event happens.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Compare what the contract costs with the most it can pay back when the event happens."
+    },
+    {
+      "level": "guide",
+      "text": "The implied chance is the price divided by the payout: $67$ cents out of $100$ cents."
+    },
+    {
+      "level": "reveal",
+      "text": "$67 \\div 100 = 0.67$, so the price implies a chance of $67\\%$."
+    }
+  ],
+  "explanation": [
+    "The contract pays $100$ cents if the event happens and nothing otherwise.",
+    "The implied chance is the price over the payout, $67 \\div 100 = 0.67$.",
+    "So a price of $67$ cents implies a chance of $67\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the average result",
+      "steps": [
+        "The price is fair when the average payout $p \\times 100$ equals the $67$ cents paid.",
+        "Solving $p \\times 100 = 67$ gives $p = 0.67$, which is a chance of $67\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "prediction-market",
+    "implied-probability",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Read a contract price as an implied chance.",
+  "topic": "Prediction markets"
+}

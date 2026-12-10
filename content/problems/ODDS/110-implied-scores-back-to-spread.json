@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.110",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 10,
+  "standard": "ODDS.MODEL.D.3",
+  "difficulty": 3,
+  "prompt": "Suppose the lines for a made-up game imply scores of $29.25$ for the Comets (the favorite) and $23.75$ for the Falcons. The Comets win $27$–$24$. Work out the spread from the implied scores, then give the Comets' margin minus the spread. Include the sign.",
+  "answerType": "numeric",
+  "primaryAnswer": "-2.5",
+  "alternativeAnswers": [
+    "−2.5",
+    "-2.5 points",
+    "−2.5 points",
+    "-2 1/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The spread is the gap between the two implied scores, so recover it before looking at the real game.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try easier numbers first: implied scores $22$ and $18$ mean a spread of $22 - 18 = 4$. If the favorite wins $20$–$19$, the margin is $1$ and $1 - 4 = -3$."
+    },
+    {
+      "level": "nudge",
+      "text": "The spread is the gap between the two implied scores, so recover it before looking at the real game."
+    },
+    {
+      "level": "guide",
+      "text": "The spread is $29.25 - 23.75$. The real margin is $27 - 24$. Subtract the spread from the margin."
+    },
+    {
+      "level": "reveal",
+      "text": "The spread is $5.5$, the margin is $3$, and $3 - 5.5 = -2.5$, so the answer is $-2.5$."
+    }
+  ],
+  "explanation": [
+    "Implied scores differ by the spread, so the spread is $29.25 - 23.75 = 5.5$.",
+    "The Comets' real margin is favorite minus underdog: $27 - 24 = 3$.",
+    "Take the spread away from the real margin: $3 - 5.5 = -2.5$.",
+    "The answer is $-2.5$: the Comets won the game but did not cover."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Handicap the real score",
+      "steps": [
+        "The spread is the gap in implied scores, $29.25 - 23.75 = 5.5$ points.",
+        "Take it off the Comets' real score: $27 - 5.5 = 21.5$.",
+        "Compare that handicapped score with the Falcons' score: $21.5 - 24 = -2.5$."
+      ]
+    },
+    {
+      "title": "Compare each team with its implied score",
+      "steps": [
+        "The Comets scored $27 - 29.25 = -2.25$ against their implied score.",
+        "The Falcons scored $24 - 23.75 = +0.25$ against their own implied score.",
+        "The margin moved by $-2.25 - 0.25 = -2.5$ from the spread, so the answer is $-2.5$."
+      ]
+    }
+  ],
+  "tags": [
+    "implied-score",
+    "point-spread",
+    "multi-step",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Recover a spread from implied scores and test a result against it.",
+  "topic": "Implied team scores"
+}

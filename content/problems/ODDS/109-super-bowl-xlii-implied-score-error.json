@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.109",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 9,
+  "standard": "ODDS.MODEL.D.4",
+  "difficulty": 3,
+  "prompt": "Super Bowl XLII had a spread of $12$ points (Patriots favored) and an over/under total of $55$. The Patriots scored only $14$. Find the Patriots' implied score, then give the error $\\text{actual} - \\text{implied}$ for the Patriots. Include the sign.",
+  "answerType": "numeric",
+  "primaryAnswer": "-19.5",
+  "alternativeAnswers": [
+    "−19.5",
+    "-19.5 points",
+    "−19.5 points",
+    "-19 1/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Turn the two lines into the favorite's implied score before comparing it with the real score.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try easier lines first: spread $2$, total $40$. The favorite's implied score is $(40 + 2) \\div 2 = 21$. If it really scored $17$, the error is $17 - 21 = -4$."
+    },
+    {
+      "level": "nudge",
+      "text": "Turn the two lines into the favorite's implied score before comparing it with the real score."
+    },
+    {
+      "level": "guide",
+      "text": "The implied score is $(55 + 12) \\div 2$. Then subtract that implied score from the actual $14$."
+    },
+    {
+      "level": "reveal",
+      "text": "The implied score is $33.5$ and $14 - 33.5 = -19.5$, so the error is $-19.5$."
+    }
+  ],
+  "explanation": [
+    "The favorite's implied score is half of total plus spread: $(55 + 12) \\div 2 = 67 \\div 2 = 33.5$.",
+    "Error is actual minus implied, so work out $14 - 33.5$.",
+    "That gives $-19.5$, so the Patriots scored $19.5$ points fewer than the lines implied."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the middle",
+      "steps": [
+        "Half the total is $27.5$ and half the spread is $6$, so the favorite's implied score is $27.5 + 6 = 33.5$.",
+        "The Patriots' real score of $14$ is $33.5 - 14 = 19.5$ below that, giving $-19.5$."
+      ]
+    },
+    {
+      "title": "Find the underdog first",
+      "steps": [
+        "The underdog's implied score is $(55 - 12) \\div 2 = 21.5$, so the favorite's is $55 - 21.5 = 33.5$.",
+        "Then the error for the Patriots is $14 - 33.5 = -19.5$."
+      ]
+    }
+  ],
+  "tags": [
+    "implied-score",
+    "forecast-error",
+    "negative-numbers",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Compare a real score with the score two lines imply.",
+  "topic": "Implied team scores"
+}

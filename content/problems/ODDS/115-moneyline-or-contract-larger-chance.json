@@ -1,0 +1,75 @@
+{
+  "id": "ODDS.115",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 5,
+  "standard": "ODDS.ODDS.D.2",
+  "difficulty": 2,
+  "prompt": "On the day of Super Bowl LX the Seahawks were listed at $-230$ on a moneyline. On a prediction market such as Kalshi, a Seahawks \"Yes\" contract cost $67$ cents and paid $100$ cents if they won. Which price implies the larger chance for the Seahawks?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The moneyline, at about $69.7\\%$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "The contract, at $67\\%$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "They are equal, at $67\\%$ each",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The contract, at about $69.7\\%$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Put both prices into the same form, a percent, before trying to compare them.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Put both prices into the same form, a percent, before trying to compare them."
+    },
+    {
+      "level": "guide",
+      "text": "The moneyline gives $230 \\div (230 + 100)$. The contract gives $67 \\div 100$. Compare the two percents."
+    },
+    {
+      "level": "reveal",
+      "text": "The moneyline implies about $69.7\\%$, more than the contract's $67\\%$, so the answer is choice A."
+    }
+  ],
+  "explanation": [
+    "The moneyline price gives stake over total returned: $230 \\div (230 + 100) = 230 \\div 330 \\approx 69.7\\%$.",
+    "The contract price is already a percent, because $67$ cents out of $100$ cents is $67\\%$.",
+    "Since $69.7\\% > 67\\%$, the moneyline implies the larger chance, which is choice A.",
+    "The gap is mostly the margin inside the moneyline, because the other side at $+190$ adds about $34.5\\%$ for a sum near $104.2\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Turn the contract into a moneyline",
+      "steps": [
+        "A $67$ cent contract risks $67$ to gain $33$, the same as risking about $203$ to gain $100$.",
+        "That is like a price near $-203$, and $-230$ asks for a bigger stake, so $-230$ implies the larger chance."
+      ]
+    }
+  ],
+  "tags": [
+    "prediction-market",
+    "moneyline",
+    "compare",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Compare a moneyline with a prediction-market price.",
+  "topic": "Prediction markets"
+}

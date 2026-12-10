@@ -1,0 +1,57 @@
+{
+  "id": "ODDS.107",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 7,
+  "standard": "ODDS.MODEL.D.4",
+  "difficulty": 2,
+  "prompt": "In Super Bowl LIII the over/under total was $56$. The Patriots beat the Rams $13$–$3$. Using $\\text{error} = \\text{actual} - \\text{line}$, what was the error of the total? Include the sign.",
+  "answerType": "numeric",
+  "primaryAnswer": "-40",
+  "alternativeAnswers": [
+    "−40",
+    "-40 points",
+    "−40 points",
+    "-40.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The actual total is both scores together, and the error keeps its sign to show the direction.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The actual total is both scores together, and the error keeps its sign to show the direction."
+    },
+    {
+      "level": "guide",
+      "text": "The actual total is $13 + 3$. Subtract the line of $56$ from it, in that order."
+    },
+    {
+      "level": "reveal",
+      "text": "The actual total is $16$ and $16 - 56 = -40$, so the error is $-40$."
+    }
+  ],
+  "explanation": [
+    "Add the two final scores to get the actual total: $13 + 3 = 16$.",
+    "Error is actual minus line, so work out $16 - 56$.",
+    "That gives $-40$, so the error is $-40$: forty points fewer than the line."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the size, then the sign",
+      "steps": [
+        "The gap between $56$ and $16$ is $56 - 16 = 40$ points.",
+        "The actual total is below the line, so the error is negative: $-40$."
+      ]
+    }
+  ],
+  "tags": [
+    "over-under",
+    "forecast-error",
+    "negative-numbers",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Compute the signed error of a total line.",
+  "topic": "Line error"
+}

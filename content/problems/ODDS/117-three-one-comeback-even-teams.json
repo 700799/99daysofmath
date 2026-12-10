@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.117",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 7,
+  "standard": "ODDS.PROB.E.2",
+  "difficulty": 2,
+  "prompt": "In the 2016 NBA Finals the Cavaliers trailed $3$ games to $1$ in a best-of-seven series. Suppose each remaining game is an even chance, $\\dfrac{1}{2}$, and the games are independent. What is the probability that the trailing team wins the series? Give a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/8",
+  "alternativeAnswers": [
+    "0.125",
+    "12.5%",
+    "2/16"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Count how many more games the trailing team must win, and notice that one more loss ends the series.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Count how many more games the trailing team must win, and notice that one more loss ends the series."
+    },
+    {
+      "level": "guide",
+      "text": "The team needs three wins in a row. Multiply $\\dfrac{1}{2}$ by itself once for each of those games."
+    },
+    {
+      "level": "reveal",
+      "text": "Three wins in a row have chance $\\dfrac{1}{2} \\times \\dfrac{1}{2} \\times \\dfrac{1}{2}$, so the probability is $\\dfrac{1}{8}$."
+    }
+  ],
+  "explanation": [
+    "The trailing team has $1$ win and needs $4$, so it must win $3$ more games.",
+    "The leader needs only one more win, so the trailing team cannot lose again and must win all three in a row.",
+    "Independent chances multiply along the path: $\\dfrac{1}{2} \\times \\dfrac{1}{2} \\times \\dfrac{1}{2} = \\dfrac{1}{8}$.",
+    "The probability of the comeback is $\\dfrac{1}{8}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List the equally likely orders",
+      "steps": [
+        "Three more games with two results each give $2 \\times 2 \\times 2 = 8$ equally likely orders of wins and losses.",
+        "Only one of those orders, win then win then win, gives the comeback, so the probability is $\\dfrac{1}{8}$."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "independent-events",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Find the chance of a 3–1 comeback between even teams.",
+  "topic": "Comebacks"
+}

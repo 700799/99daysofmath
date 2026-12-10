@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.108",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 8,
+  "standard": "ODDS.MODEL.D.1",
+  "difficulty": 3,
+  "prompt": "In Super Bowl LV the Chiefs were favored by $3$ points. The Buccaneers won $31$–$9$. What is the favorite's margin minus the spread? Include the sign.",
+  "answerType": "numeric",
+  "primaryAnswer": "-25",
+  "alternativeAnswers": [
+    "−25",
+    "-25 points",
+    "−25 points",
+    "-25.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The margin is always measured from the favorite, so it is negative when the favorite loses.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller game first: a team favored by $2$ loses $10$–$7$. Its margin is $7 - 10 = -3$, and $-3 - 2 = -5$. Do the same with the real scores."
+    },
+    {
+      "level": "nudge",
+      "text": "The margin is always measured from the favorite, so it is negative when the favorite loses."
+    },
+    {
+      "level": "guide",
+      "text": "The Chiefs were the favorite, so the margin is $9 - 31$. Then subtract the spread of $3$ from that negative number."
+    },
+    {
+      "level": "reveal",
+      "text": "The margin is $-22$ and $-22 - 3 = -25$, so the answer is $-25$."
+    }
+  ],
+  "explanation": [
+    "The favorite was the Chiefs, so the margin is favorite minus underdog: $9 - 31 = -22$.",
+    "Subtract the spread from the margin: $-22 - 3 = -25$.",
+    "The result is $-25$, far below zero, so the favorite did not cover."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add two shortfalls",
+      "steps": [
+        "The Chiefs were expected to finish $3$ ahead but finished $22$ behind.",
+        "From $22$ behind to $3$ ahead is $22 + 3 = 25$ points, and they were short, so the result is $-25$."
+      ]
+    },
+    {
+      "title": "Give the underdog a head start",
+      "steps": [
+        "Add the spread to the underdog: $31 + 3 = 34$ points for the Buccaneers.",
+        "Compare the favorite with that handicapped score: $9 - 34 = -25$."
+      ]
+    }
+  ],
+  "tags": [
+    "point-spread",
+    "negative-numbers",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Compute margin minus spread when the underdog wins outright.",
+  "topic": "Point spreads"
+}

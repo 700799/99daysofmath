@@ -1,0 +1,57 @@
+{
+  "id": "ODDS.116",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 6,
+  "standard": "ODDS.PROB.A.2",
+  "difficulty": 2,
+  "prompt": "Through Super Bowl LIX, the favorite won $37$ games and lost $21$. What percent of those games did the favorite win? Give a percent to one decimal place.",
+  "answerType": "numeric",
+  "primaryAnswer": "63.8",
+  "alternativeAnswers": [
+    "63.8%",
+    "63.79",
+    "63.79%",
+    "0.638"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "A percent of games won needs the number of wins and the number of games played in all.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A percent of games won needs the number of wins and the number of games played in all."
+    },
+    {
+      "level": "guide",
+      "text": "There were $37 + 21 = 58$ games. Work out $37 \\div 58$ and write it as a percent."
+    },
+    {
+      "level": "reveal",
+      "text": "$37 \\div 58 \\approx 0.638$, so favorites won about $63.8\\%$ of the games."
+    }
+  ],
+  "explanation": [
+    "Count all the games first: $37 + 21 = 58$ games.",
+    "The share won is wins over games, $37 \\div 58 \\approx 0.638$.",
+    "As a percent that is about $63.8\\%$ of the games."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the losing share first",
+      "steps": [
+        "The favorite lost $21$ of $58$ games, and $21 \\div 58 \\approx 0.362$, which is $36.2\\%$.",
+        "The winning share is the rest, $100\\% - 36.2\\% = 63.8\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "relative-frequency",
+    "favorites",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Turn a real win-loss record into a percent.",
+  "topic": "How favorites did"
+}

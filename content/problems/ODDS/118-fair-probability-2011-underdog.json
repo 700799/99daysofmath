@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.118",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 8,
+  "standard": "ODDS.ODDS.B.3",
+  "difficulty": 3,
+  "prompt": "Before the 2011 NBA Finals the Heat were listed at $-175$ and the Mavericks at $+155$. Remove the margin to find the fair probability of the Mavericks. Give a percent to one decimal place. (Calculator allowed.)",
+  "answerType": "numeric",
+  "primaryAnswer": "38.1",
+  "alternativeAnswers": [
+    "38.1%",
+    "38.13",
+    "38.13%",
+    "0.381"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.1,
+  "hint": "Find both implied probabilities, then share out 100% in the same proportion as those two numbers.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try easier numbers first: implied chances of $60\\%$ and $45\\%$ add to $105\\%$. The fair chance of the second side is $45 \\div 105 \\approx 42.9\\%$. Do the same with the real prices."
+    },
+    {
+      "level": "nudge",
+      "text": "Find both implied probabilities, then share out 100% in the same proportion as those two numbers."
+    },
+    {
+      "level": "guide",
+      "text": "The Heat are $175 \\div 275 \\approx 63.64\\%$ and the Mavericks are $100 \\div 255 \\approx 39.22\\%$. Divide the Mavericks' share by the sum of the two."
+    },
+    {
+      "level": "reveal",
+      "text": "$39.22 \\div 102.85 \\approx 0.381$, so the fair probability of the Mavericks is about $38.1\\%$."
+    }
+  ],
+  "explanation": [
+    "The Heat's price gives stake over total returned: $175 \\div (175 + 100) = 175 \\div 275 \\approx 63.64\\%$.",
+    "The Mavericks' price gives stake over total returned: $100 \\div (155 + 100) = 100 \\div 255 \\approx 39.22\\%$.",
+    "The two add to $63.64\\% + 39.22\\% = 102.85\\%$, so the margin is about $2.85\\%$.",
+    "Dividing by the sum gives $39.22 \\div 102.85 \\approx 0.381$, so the fair probability is about $38.1\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use a ratio of fractions",
+      "steps": [
+        "The implied probabilities are $\\dfrac{7}{11}$ and $\\dfrac{20}{51}$, which over the common bottom $561$ are $\\dfrac{357}{561}$ and $\\dfrac{220}{561}$.",
+        "So the two sides are in the ratio $357 : 220$, a total of $577$ parts.",
+        "The Mavericks' fair share is $220 \\div 577 \\approx 0.381$, about $38.1\\%$."
+      ]
+    },
+    {
+      "title": "Find the favorite and subtract",
+      "steps": [
+        "The Heat's fair probability is their share of the sum: $63.64 \\div 102.85 \\approx 61.9\\%$.",
+        "Fair probabilities total $100\\%$, so the Mavericks get $100\\% - 61.9\\% = 38.1\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "margin",
+    "fair-probability",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Remove the margin from a real series market.",
+  "topic": "Margin"
+}
