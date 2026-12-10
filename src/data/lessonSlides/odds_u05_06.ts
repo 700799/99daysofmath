@@ -145,7 +145,7 @@ const U5_FREE_THROWS = (() => {
     alt: 'Bars for the chance of scoring 0, 1 or 2 points from two free throws: 0.0625, 0.375 and 0.5625, with the average of 1.5 points marked',
     caption: 'The average, 1.5, sits between the two tallest bars.',
   });
-  const extra = line(250, 60, 250, 210, AMB, 2, '6 5') + text(196, 52, 'average 1.5', { size: 12, fill: AMB });
+  const extra = line(250, 60, 250, 210, AMB, 2, '6 5') + text(250, 52, 'average 1.5', { size: 12, fill: AMB });
   return { ...fig, svg: fig.svg.replace('</svg>', `${extra}</svg>`) };
 })();
 
