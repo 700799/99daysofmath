@@ -46,7 +46,7 @@
       "steps": [
         "The product $(x + 1)(x^2 + bx + c)$ must equal the volume, and its constant term is $c$, so $c = 12$.",
         "Its $x^2$ terms are $bx^2$ and $x^2$, which must total $8x^2$.",
-        "So $b + 1 = 8$, which gives the coefficient $b = 7$."
+        "So $b + 1 = 8$, which gives the coefficient we want, $b = 7$."
       ]
     },
     {

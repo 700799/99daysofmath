@@ -1,0 +1,53 @@
+{
+  "id": "A2.091",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 1,
+  "standard": "A2.LOG.A.1",
+  "difficulty": 1,
+  "prompt": "Evaluate $\\log_2 16$.",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [
+    "4.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A logarithm asks for an exponent: think about which power of the base gives the number inside.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A logarithm asks for an exponent: think about which power of the base gives the number inside."
+    },
+    {
+      "level": "guide",
+      "text": "Rewrite $\\log_2 16 = y$ as $2^y = 16$, then list the powers of $2$: $2, 4, 8, \\dots$"
+    },
+    {
+      "level": "reveal",
+      "text": "Since $2^4 = 16$, the value of the log is $4$."
+    }
+  ],
+  "explanation": [
+    "The expression $\\log_2 16$ asks which power of $2$ gives $16$.",
+    "The powers of $2$ are $2^1 = 2$, $2^2 = 4$, $2^3 = 8$ and $2^4 = 16$.",
+    "The exponent that works is $4$, so $\\log_2 16 = 4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the product property",
+      "steps": [
+        "Write $16$ as $4 \\cdot 4$, so $\\log_2 16 = \\log_2 4 + \\log_2 4$.",
+        "Each of those logs is $2$, because $2^2 = 4$.",
+        "Adding the two logs gives $2 + 2 = 4$."
+      ]
+    }
+  ],
+  "tags": [
+    "logarithms",
+    "evaluate-logs",
+    "exponent-question"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Evaluate a logarithm by asking the exponent question.",
+  "topic": "Evaluating logarithms"
+}

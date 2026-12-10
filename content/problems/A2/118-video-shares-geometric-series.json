@@ -27,7 +27,7 @@
     },
     {
       "level": "guide",
-      "text": "Use $S_n = \\frac{a_1(r^n - 1)}{r - 1}$ with $a_1 = 3$, $r = 3$ and $n = 6$. You will need $3^6 = 729$."
+      "text": "Use the geometric sum formula $S_n = \\frac{a_1(r^n - 1)}{r - 1}$ with $a_1 = 3$, $r = 3$ and $n = 6$. You will need the power $3^6 = 729$."
     },
     {
       "level": "reveal",

@@ -1,0 +1,53 @@
+{
+  "id": "A2.081",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 1,
+  "standard": "A2.EXP.A.1",
+  "difficulty": 1,
+  "prompt": "Let $f(x) = 3 \\cdot 2^x$. What is $f(4)$?",
+  "answerType": "numeric",
+  "primaryAnswer": "48",
+  "alternativeAnswers": [
+    "48.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The exponent belongs only to the base $2$, so find the power before you multiply by $3$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The exponent belongs only to the base $2$, so find the power before you multiply by $3$."
+    },
+    {
+      "level": "guide",
+      "text": "Here $2^4 = 2 \\cdot 2 \\cdot 2 \\cdot 2$. Work that out, then multiply the result by $3$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $2^4 = 16$, the value of the function is $3 \\cdot 16 = 48$."
+    }
+  ],
+  "explanation": [
+    "Substitute $x = 4$ into the rule to get $f(4) = 3 \\cdot 2^4$.",
+    "Powers come before multiplication, so first find $2^4 = 16$.",
+    "Multiply by the starting value to get $3 \\cdot 16 = 48$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Build a table by doubling",
+      "steps": [
+        "At $x = 0$ the output is the starting value $3$.",
+        "Each step of $x$ doubles the output, giving $6$, $12$, $24$ and then $48$.",
+        "The fourth doubling lands on $x = 4$, so $f(4) = 48$."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-functions",
+    "evaluate",
+    "order-of-operations"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Evaluate an exponential function at a whole-number input.",
+  "topic": "Exponential functions"
+}

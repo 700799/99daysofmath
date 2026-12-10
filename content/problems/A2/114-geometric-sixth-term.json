@@ -24,19 +24,19 @@
     },
     {
       "level": "reveal",
-      "text": "The sixth term is $5 \\times 2^5 = 5 \\times 32 = 160$."
+      "text": "So the sixth term of the sequence is $5 \\times 2^5 = 5 \\times 32 = 160$."
     }
   ],
   "explanation": [
     "Dividing neighbors gives the common ratio $10 \\div 5 = 2$.",
-    "The explicit rule is $a_n = a_1 \\cdot r^{n-1}$, so $a_6 = 5 \\cdot 2^5$.",
-    "Since $2^5 = 32$, the sixth term is $5 \\times 32 = 160$."
+    "The explicit rule is $a_n = a_1 \\cdot r^{n-1}$, so the term we want is $a_6 = 5 \\cdot 2^5$.",
+    "Since $2^5 = 32$, the sixth term of the sequence is $5 \\times 32 = 160$."
   ],
   "alternativeExplanations": [
     {
       "title": "List the terms",
       "steps": [
-        "Keep doubling from the start: $5, 10, 20, 40, 80, 160$.",
+        "Keep doubling from the first term to list six terms: $5, 10, 20, 40, 80, 160$.",
         "The sixth number in that list is $160$, which agrees with the formula."
       ]
     }

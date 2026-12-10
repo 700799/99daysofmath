@@ -1,0 +1,70 @@
+{
+  "id": "A2.090",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 10,
+  "standard": "A2.EXP.F.2",
+  "difficulty": 3,
+  "prompt": "A culture of bacteria doubles every $3$ hours. There are $2000$ bacteria $6$ hours after the start. How many are there $15$ hours after the start?",
+  "answerType": "numeric",
+  "primaryAnswer": "16000",
+  "alternativeAnswers": [
+    "16,000",
+    "16000 bacteria",
+    "16 000"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "You do not need the starting amount. Count the doublings that happen between the two times you are given.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: a culture doubles every $3$ hours and has $100$ bacteria at $3$ hours. At $9$ hours, $6$ more hours have passed, which is $2$ doublings, so there are $100 \\cdot 2^2 = 400$. Count the doublings between $6$ and $15$ hours in the same way."
+    },
+    {
+      "level": "nudge",
+      "text": "You do not need the starting amount. Count the doublings that happen between the two times you are given."
+    },
+    {
+      "level": "guide",
+      "text": "From $6$ hours to $15$ hours is $9$ hours, and each doubling takes $3$ hours. That is $9 \\div 3$ doublings applied to $2000$."
+    },
+    {
+      "level": "reveal",
+      "text": "Three doublings multiply by $2^3 = 8$, so there are $2000 \\cdot 8 = 16000$ bacteria."
+    }
+  ],
+  "explanation": [
+    "The time from $6$ hours to $15$ hours is $15 - 6 = 9$ hours.",
+    "Each doubling takes $3$ hours, so there are $9 \\div 3 = 3$ doublings in that time.",
+    "Three doublings multiply the count by $2^3 = 8$.",
+    "So at $15$ hours there are $2000 \\cdot 8 = 16000$ bacteria."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the starting amount",
+      "steps": [
+        "Use $N = N_0 \\cdot 2^{t/3}$ and the fact that $N = 2000$ when $t = 6$.",
+        "Then $N_0 \\cdot 2^2 = 2000$, so the starting amount is $N_0 = 500$.",
+        "At $t = 15$ the count is $500 \\cdot 2^5 = 500 \\cdot 32 = 16000$ bacteria."
+      ]
+    },
+    {
+      "title": "Step through the clock",
+      "steps": [
+        "Double the count every $3$ hours, starting from $2000$ at $6$ hours.",
+        "That gives $4000$ at $9$ hours and $8000$ at $12$ hours.",
+        "One more doubling gives $16000$ bacteria at $15$ hours."
+      ]
+    }
+  ],
+  "tags": [
+    "doubling-time",
+    "exponential-growth",
+    "multi-step",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Use a doubling time to move between two moments in an exponential model.",
+  "topic": "Half-life and doubling time"
+}

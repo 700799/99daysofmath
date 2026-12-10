@@ -48,7 +48,7 @@
       "title": "Multiply by the conjugate",
       "steps": [
         "The product of a complex number and its conjugate is the square of its distance from $0$.",
-        "Here that product is $(6 + 8i)(6 - 8i) = 36 + 64 = 100$.",
+        "Here that product works out to be $(6 + 8i)(6 - 8i) = 36 + 64 = 100$.",
         "The square root of $100$ is $10$, so the distance is $10$ kilometers."
       ]
     }

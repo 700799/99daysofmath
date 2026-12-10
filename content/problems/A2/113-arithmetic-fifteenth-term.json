@@ -29,15 +29,15 @@
   ],
   "explanation": [
     "Subtracting neighbors gives the common difference $11 - 7 = 4$.",
-    "The explicit rule is $a_n = a_1 + (n - 1)d$, so $a_{15} = 7 + 14(4)$.",
-    "Since $14 \\times 4 = 56$, the fifteenth term is $7 + 56 = 63$."
+    "The explicit rule is $a_n = a_1 + (n - 1)d$, so the term we want is $a_{15} = 7 + 14(4)$.",
+    "Since $14 \\times 4 = 56$, the fifteenth term of the sequence is $7 + 56 = 63$."
   ],
   "alternativeExplanations": [
     {
       "title": "Simplify the rule first",
       "steps": [
         "The rule $7 + 4(n - 1)$ simplifies to $4n + 3$, which gives $7$ when $n = 1$.",
-        "Substituting $n = 15$ gives $4(15) + 3 = 63$, the same term."
+        "Substituting $n = 15$ into the short rule gives $4(15) + 3 = 63$, the same term."
       ]
     }
   ],

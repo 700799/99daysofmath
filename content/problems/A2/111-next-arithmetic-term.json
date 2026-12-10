@@ -37,7 +37,7 @@
       "title": "Use the explicit rule",
       "steps": [
         "The rule is $a_n = 4 + 5(n - 1)$, and the next term is the fifth one.",
-        "Substituting $n = 5$ gives $4 + 5(4) = 24$, the same answer."
+        "Substituting $n = 5$ into that rule gives $4 + 5(4) = 24$, the same answer."
       ]
     }
   ],

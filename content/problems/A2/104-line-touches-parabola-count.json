@@ -56,7 +56,7 @@
     {
       "title": "Use the discriminant",
       "steps": [
-        "For $x^2 - 2x + 1 = 0$ the discriminant is $(-2)^2 - 4(1)(1) = 0$.",
+        "For the quadratic $x^2 - 2x + 1 = 0$ the discriminant works out as $(-2)^2 - 4(1)(1) = 0$.",
         "A discriminant of zero means exactly one real solution, so the line touches the parabola at one point."
       ]
     }

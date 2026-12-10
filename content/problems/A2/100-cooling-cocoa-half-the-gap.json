@@ -1,0 +1,72 @@
+{
+  "id": "A2.100",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 10,
+  "standard": "A2.LOG.E.4",
+  "difficulty": 3,
+  "prompt": "A cup of cocoa starts $60$ degrees warmer than the room. The gap shrinks by $10\\%$ each minute, so after $t$ minutes it is $60(0.9)^t$ degrees. After how many minutes is the gap $30$ degrees? Use $\\log 0.5 \\approx -0.3010$ and $\\log 0.9 \\approx -0.0458$, and round to the nearest tenth.",
+  "answerType": "numeric",
+  "primaryAnswer": "6.6",
+  "alternativeAnswers": [
+    "6.57",
+    "6.58",
+    "6.6 minutes"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "Isolate the power first. Then the unknown is an exponent, which is exactly what a log finds.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: if the gap were halved every minute, it would be $60(0.5)^t$, and it reaches $30$ when $(0.5)^t = 0.5$, so $t = 1$. With the factor $0.9$ the equation becomes $(0.9)^t = 0.5$, which needs logs."
+    },
+    {
+      "level": "nudge",
+      "text": "Isolate the power first. Then the unknown is an exponent, which is exactly what a log finds."
+    },
+    {
+      "level": "guide",
+      "text": "Set $60(0.9)^t = 30$ and divide by $60$ to get $(0.9)^t = 0.5$. Taking logs gives $t = \\frac{\\log 0.5}{\\log 0.9} \\approx \\frac{-0.3010}{-0.0458}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The quotient is about $6.57$, so the gap is $30$ degrees after about $6.6$ minutes."
+    }
+  ],
+  "explanation": [
+    "Set the gap equal to $30$ to get $60(0.9)^t = 30$.",
+    "Divide both sides by $60$ to isolate the power: $(0.9)^t = 0.5$.",
+    "Take the log of both sides and use the power property: $t \\log 0.9 = \\log 0.5$.",
+    "Divide to get $t = \\frac{-0.3010}{-0.0458} \\approx 6.57$, where the two negatives make a positive.",
+    "To the nearest tenth, the gap is $30$ degrees after about $6.6$ minutes."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Squeeze between whole minutes",
+      "steps": [
+        "Multiply by $0.9$ again and again: $0.9^6 \\approx 0.531$ and $0.9^7 \\approx 0.478$.",
+        "The target $0.5$ lies between them, so $t$ is between $6$ and $7$ minutes.",
+        "It is a little past the middle, which agrees with the answer of about $6.6$ minutes."
+      ]
+    },
+    {
+      "title": "Use change of base",
+      "steps": [
+        "The equation $(0.9)^t = 0.5$ means $t = \\log_{0.9} 0.5$ by the definition of a log.",
+        "Change of base turns this into the quotient $\\frac{\\log 0.5}{\\log 0.9}$.",
+        "With the given values this is $\\frac{0.3010}{0.0458} \\approx 6.6$ minutes."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-equations",
+    "solve-with-logs",
+    "exponential-decay",
+    "word-problem"
+  ],
+  "estimatedSeconds": 140,
+  "learningObjective": "Solve an exponential decay equation with logs in a real setting.",
+  "topic": "Solving exponential equations"
+}

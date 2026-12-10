@@ -30,7 +30,7 @@
     },
     {
       "level": "reveal",
-      "text": "The stack holds $\\frac{22(30 + 9)}{2} = 11 \\times 39 = 429$ logs."
+      "text": "The whole stack holds $\\frac{22(30 + 9)}{2} = 11 \\times 39 = 429$ logs in total."
     }
   ],
   "explanation": [
@@ -44,7 +44,7 @@
       "steps": [
         "A full triangle from $30$ down to $1$ would hold $\\frac{30 \\times 31}{2} = 465$ logs.",
         "The missing top rows, $8$ down to $1$, would hold $\\frac{8 \\times 9}{2} = 36$ logs.",
-        "The stack therefore holds $465 - 36 = 429$ logs."
+        "Taking those away, the stack holds $465 - 36 = 429$ logs in total."
       ]
     },
     {

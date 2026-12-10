@@ -66,7 +66,7 @@ const meetCountFig = (() => {
   let b = title('A line and a parabola: 2, 1 or 0 points');
   const panels: { cx: number; a: number; s: number; label: string }[] = [
     { cx: 75, a: 120, s: -16, label: '2 points' },
-    { cx: 200, a: 184.4, s: -72, label: '1 point' },
+    { cx: 200, a: 173.6, s: -36, label: '1 point' },
     { cx: 325, a: 204, s: -10, label: '0 points' },
   ];
   for (const p of panels) {

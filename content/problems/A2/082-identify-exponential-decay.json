@@ -1,0 +1,74 @@
+{
+  "id": "A2.082",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 2,
+  "standard": "A2.EXP.A.2",
+  "difficulty": 1,
+  "prompt": "Which function shows exponential decay?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$y = 4(1.2)^x$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$y = 0.5 \\cdot 3^x$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$y = 6(0.8)^x$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$y = 9 - 2x$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Decay depends on the factor being raised to the power $x$, not on the number in front.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Decay depends on the factor being raised to the power $x$, not on the number in front."
+    },
+    {
+      "level": "guide",
+      "text": "The factors are $1.2$, $3$ and $0.8$, and one choice has no exponent at all. Ask which factor is between $0$ and $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "Only the factor $0.8$ is between $0$ and $1$, so the answer is C."
+    }
+  ],
+  "explanation": [
+    "In $y = a \\cdot b^x$ the function decays when the factor $b$ is between $0$ and $1$.",
+    "Choice A has $b = 1.2$ and choice B has $b = 3$, so both of those grow.",
+    "Choice D falls, but it subtracts $2$ each step, so it is linear and not exponential.",
+    "Choice C has $b = 0.8$, which is between $0$ and $1$, so the answer is C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Try two inputs",
+      "steps": [
+        "Compare the outputs at $x = 0$ and $x = 1$ for each exponential choice.",
+        "A goes from $4$ to $4.8$ and B goes from $0.5$ to $1.5$, so both rise.",
+        "C goes from $6$ to $4.8$, a fall by the factor $0.8$, so C is the decay function."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-functions",
+    "growth-and-decay",
+    "decay-factor"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Tell exponential growth from decay by looking at the factor b.",
+  "topic": "Growth and decay factors"
+}

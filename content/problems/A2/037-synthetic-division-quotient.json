@@ -41,7 +41,7 @@
       "steps": [
         "The quotient times the divisor must rebuild the dividend: $(x - 3)(2x^2 + bx + c)$.",
         "The $x^2$ terms of that product are $bx^2$ and $-6x^2$, and they must total $-3x^2$.",
-        "So $b - 6 = -3$, which gives the coefficient $b = 3$."
+        "So $b - 6 = -3$, which gives the coefficient we want, $b = 3$."
       ]
     }
   ],

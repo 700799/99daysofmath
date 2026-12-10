@@ -1,0 +1,53 @@
+{
+  "id": "A2.095",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 5,
+  "standard": "A2.LOG.C.1",
+  "difficulty": 2,
+  "prompt": "Evaluate $\\log_2 48 - \\log_2 3$ without a calculator.",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [
+    "4.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Neither log is a whole number, so combine them into a single log first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Neither log is a whole number, so combine them into a single log first."
+    },
+    {
+      "level": "guide",
+      "text": "A difference of logs with the same base is the log of a quotient: $\\log_2 \\frac{48}{3}$. Simplify the fraction."
+    },
+    {
+      "level": "reveal",
+      "text": "The quotient is $16$, and $\\log_2 16 = 4$, so the answer is $4$."
+    }
+  ],
+  "explanation": [
+    "The quotient property says $\\log_2 48 - \\log_2 3 = \\log_2 \\frac{48}{3}$.",
+    "Dividing gives $\\frac{48}{3} = 16$, so the expression is $\\log_2 16$.",
+    "Since $2^4 = 16$, the value of the expression is $4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Split 48 with the product property",
+      "steps": [
+        "Write $48 = 16 \\cdot 3$, so $\\log_2 48 = \\log_2 16 + \\log_2 3$.",
+        "Subtracting $\\log_2 3$ cancels that term and leaves $\\log_2 16$.",
+        "Because $2^4 = 16$, the answer is $4$."
+      ]
+    }
+  ],
+  "tags": [
+    "log-properties",
+    "quotient-property",
+    "evaluate-logs"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Use the quotient property to combine and evaluate logs.",
+  "topic": "Properties of logarithms"
+}

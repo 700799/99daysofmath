@@ -1,0 +1,73 @@
+{
+  "id": "A2.092",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 2,
+  "standard": "A2.LOG.A.2",
+  "difficulty": 1,
+  "prompt": "Which exponential equation says the same thing as $\\log_5 125 = 3$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$3^5 = 125$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$5^3 = 125$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$125^3 = 5$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$5^{125} = 3$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "In a log statement, the small lowered number is the base and the answer is the exponent.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "In a log statement, the small lowered number is the base and the answer is the exponent."
+    },
+    {
+      "level": "guide",
+      "text": "Here the base is $5$ and the log equals $3$, so $3$ is the exponent. The number inside the log, $125$, is the result of the power."
+    },
+    {
+      "level": "reveal",
+      "text": "Base $5$ with exponent $3$ gives $125$, so the answer is B."
+    }
+  ],
+  "explanation": [
+    "The statement $\\log_b x = y$ means the same as $b^y = x$.",
+    "Here the base is $b = 5$, the exponent is $y = 3$ and the result is $x = 125$.",
+    "So the exponential form is $5^3 = 125$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check which ones are true",
+      "steps": [
+        "A matching statement must be true, so test each choice with arithmetic.",
+        "Choice A fails because $3^5 = 243$, and choices C and D are far from true.",
+        "Only $5^3 = 5 \\cdot 5 \\cdot 5 = 125$ is true, so the answer is B."
+      ]
+    }
+  ],
+  "tags": [
+    "logarithms",
+    "exponential-form",
+    "definition"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Rewrite a logarithmic statement in exponential form.",
+  "topic": "A logarithm as an exponent"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "A2.099",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 9,
+  "standard": "A2.LOG.E.3",
+  "difficulty": 3,
+  "prompt": "Solve $\\log_2 x + \\log_2 (x - 6) = 4$.",
+  "answerType": "numeric",
+  "primaryAnswer": "8",
+  "alternativeAnswers": [
+    "x=8",
+    "x = 8",
+    "8.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Combine the two logs into one, and at the end test each answer in the original equation.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $\\log_2 x + \\log_2 (x - 1) = 1$. Combine to get $\\log_2 [x(x - 1)] = 1$, so $x(x - 1) = 2$, which gives $x = 2$ or $x = -1$. Only $x = 2$ keeps both logs defined. Use the same steps here."
+    },
+    {
+      "level": "nudge",
+      "text": "Combine the two logs into one, and at the end test each answer in the original equation."
+    },
+    {
+      "level": "guide",
+      "text": "The product property gives $\\log_2 [x(x - 6)] = 4$, so $x(x - 6) = 2^4 = 16$. Rearrange to $x^2 - 6x - 16 = 0$ and factor."
+    },
+    {
+      "level": "reveal",
+      "text": "The factors give $x = 8$ or $x = -2$, and only $x = 8$ keeps the logs defined, so the answer is $8$."
+    }
+  ],
+  "explanation": [
+    "Use the product property to combine the left side: $\\log_2 [x(x - 6)] = 4$.",
+    "Rewrite in exponential form to get $x(x - 6) = 2^4 = 16$.",
+    "Expand and collect terms: $x^2 - 6x - 16 = 0$, which factors as $(x - 8)(x + 2) = 0$.",
+    "The candidates are $x = 8$ and $x = -2$, but $x = -2$ makes $\\log_2 x$ undefined.",
+    "Checking $x = 8$ gives $\\log_2 8 + \\log_2 2 = 3 + 1 = 4$, so the answer is $x = 8$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the domain first",
+      "steps": [
+        "Both logs need positive inputs, so $x > 0$ and $x > 6$, which means $x > 6$.",
+        "Solving $x(x - 6) = 16$ gives the candidates $8$ and $-2$.",
+        "Only $8$ is greater than $6$, so the solution is $x = 8$."
+      ]
+    },
+    {
+      "title": "Search with powers of 2",
+      "steps": [
+        "The two logs must add to $4$, and whole number logs come from powers of $2$.",
+        "Try $x = 8$: then $x - 6 = 2$, and the logs are $3$ and $1$.",
+        "Since $3 + 1 = 4$, the value $x = 8$ works, and it is the only one because the left side keeps growing as $x$ grows."
+      ]
+    }
+  ],
+  "tags": [
+    "log-equations",
+    "product-property",
+    "domain-check",
+    "extraneous-solutions"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Solve a logarithmic equation and reject answers outside the domain.",
+  "topic": "Solving logarithmic equations"
+}

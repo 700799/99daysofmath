@@ -22,7 +22,7 @@
     },
     {
       "level": "guide",
-      "text": "Week $10$ is $5 + 9 \\times 2 = 23$ dollars. Use $S_n = \\frac{n(a_1 + a_n)}{2}$ with $n = 10$."
+      "text": "The amount saved in week $10$ is $5 + 9 \\times 2 = 23$ dollars. Use the pairing formula $S_n = \\frac{n(a_1 + a_n)}{2}$ with $n = 10$."
     },
     {
       "level": "reveal",
