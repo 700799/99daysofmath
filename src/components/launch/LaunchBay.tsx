@@ -19,7 +19,6 @@ const CARGO: { to: string; label: string }[] = [
   { to: '/stories', label: 'Stories' },
   { to: '/mathematicians', label: 'Mathematicians' },
   { to: '/videos', label: 'Videos' },
-  { to: '/sports-odds', label: 'Sports Odds' },
 ];
 
 /** The title on a course card: the full course name, kept short for the two grades. */

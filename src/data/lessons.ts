@@ -18,6 +18,11 @@ import { CALC_LESSONS_U01_07 } from './calc/lessons_u01_07';
 import { CALC_LESSONS_U08_14 } from './calc/lessons_u08_14';
 import { STAT_LESSONS_U01_07 } from './stat/lessons_u01_07';
 import { STAT_LESSONS_U08_14 } from './stat/lessons_u08_14';
+import { ODDS_LESSONS_U01_02 } from './odds/lessons_u01_02';
+import { ODDS_LESSONS_U03_04 } from './odds/lessons_u03_04';
+import { ODDS_LESSONS_U05_06 } from './odds/lessons_u05_06';
+import { ODDS_LESSONS_U07_08 } from './odds/lessons_u07_08';
+import { ODDS_LESSONS_U09_10 } from './odds/lessons_u09_10';
 import { SAT_LESSONS } from './sat/lessons';
 import { F5_LESSONS_U07_16 } from './f5/lessons_u07_16';
 
@@ -1271,6 +1276,12 @@ export const LESSONS: Lesson[] = [
   // ---------------- STAT — AP Statistics ----------------
   ...STAT_LESSONS_U01_07,
   ...STAT_LESSONS_U08_14,
+  // ---------------- ODDS — Sports Odds ----------------
+  ...ODDS_LESSONS_U01_02,
+  ...ODDS_LESSONS_U03_04,
+  ...ODDS_LESSONS_U05_06,
+  ...ODDS_LESSONS_U07_08,
+  ...ODDS_LESSONS_U09_10,
   // ---------------- SAT — Digital SAT Math ----------------
   ...SAT_LESSONS,
   // ---------------- 5.F — Grade-5 Foundations, units 7-16 ----------------

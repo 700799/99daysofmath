@@ -48,4 +48,5 @@ export const TRAIL_LAYOUTS: Record<Domain, TrailNode[]> = {
   SAT: buildTrail(2),
   CALC: buildTrail(2),
   STAT: buildTrail(2),
+  ODDS: buildTrail(1),
 };

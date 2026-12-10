@@ -37,6 +37,7 @@ const DOMAIN_BACK_LABEL: Record<Domain, string> = {
   SAT: 'SAT Math',
   CALC: 'Calc AB',
   STAT: 'AP Stats',
+  ODDS: 'Sports Odds',
 };
 
 const HOME: ParentLink = { to: '/', label: 'Home' };
@@ -189,7 +190,7 @@ export function titleOf(pathname: string): string {
     case 'mix': return 'Daily Mix';
     case 'test': return 'Mock Test';
     case 'mathematicians': return 'Mathematicians';
-    case 'sports-odds': return 'Sports Odds';
+    case 'sports-odds': return 'Odds lab';
     default:
       return cap(seg[0]);
   }

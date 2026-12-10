@@ -1,9 +1,9 @@
 export type Domain =
   | '5.F' | '6.RP' | '6.NS' | '6.EE' | '6.G' | '6.SP'
-  | 'A1' | 'GEO' | 'TRIG' | 'PC' | 'SAT' | 'CALC' | 'STAT';
+  | 'A1' | 'GEO' | 'TRIG' | 'PC' | 'SAT' | 'CALC' | 'STAT' | 'ODDS';
 
 export const DOMAINS: Domain[] = [
-  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT',
+  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT', 'ODDS',
 ];
 
 /**
@@ -15,7 +15,7 @@ export const DOMAINS: Domain[] = [
  * (see src/data/courses.ts), which may gather more than one domain.
  */
 export const TRAIL_DOMAINS: Domain[] = [
-  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'CALC', 'STAT',
+  '5.F', '6.RP', '6.NS', '6.EE', '6.G', '6.SP', 'A1', 'GEO', 'TRIG', 'PC', 'CALC', 'STAT', 'ODDS',
 ];
 
 /**
@@ -34,6 +34,7 @@ export function gradeLabelFor(domain: Domain): string {
   if (domain === 'SAT') return 'SAT Math';
   if (domain === 'CALC') return 'AP Calculus AB';
   if (domain === 'STAT') return 'AP Statistics';
+  if (domain === 'ODDS') return 'Sports Odds';
   return domain.startsWith('5.') ? '5th grade' : '6th grade';
 }
 
@@ -46,6 +47,7 @@ export function domainCourseName(domain: Domain): string {
   if (domain === 'SAT') return 'Digital SAT Math Prep';
   if (domain === 'CALC') return 'AP Calculus AB';
   if (domain === 'STAT') return 'AP Statistics';
+  if (domain === 'ODDS') return 'Sports Odds: The Math of Chance';
   const grade = domain.startsWith('5.') ? '5th' : '6th';
   return `${DOMAIN_LABELS[domain]} — ${grade} Grade Math`;
 }
@@ -66,6 +68,7 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   SAT: 'SAT Math',
   CALC: 'AP Calculus AB',
   STAT: 'AP Statistics',
+  ODDS: 'Sports Odds',
 };
 
 export const DOMAIN_DESCRIPTIONS: Record<Domain, string> = {
@@ -82,6 +85,7 @@ export const DOMAIN_DESCRIPTIONS: Record<Domain, string> = {
   SAT: 'The full Digital SAT Math blueprint: algebra, advanced math, problem-solving and data analysis, and geometry and trigonometry',
   CALC: 'Limits and continuity, derivatives and their rules, applications from related rates to optimization, Riemann sums, the Fundamental Theorem, and integrals for area and volume',
   STAT: 'Describing and collecting data, probability and random variables, sampling distributions, confidence intervals, significance tests, chi-square and inference for regression',
+  ODDS: 'Probability from records, reading odds, margins, expected value, streaks, Pythagorean expectation, ratings, scoring models, and luck versus skill',
 };
 
 export const DOMAIN_COLORS: Record<Domain, string> = {
@@ -100,6 +104,7 @@ export const DOMAIN_COLORS: Record<Domain, string> = {
   SAT: '#3E6B7A',    // petrol — the capstone section
   CALC: '#6B5E9E',   // plum — the AP capstone
   STAT: '#5E8A8C',   // juniper
+  ODDS: '#6F7A85',   // slate, the applied-probability course
 };
 
 export const DOMAIN_EMOJI: Record<Domain, string> = {
@@ -116,6 +121,7 @@ export const DOMAIN_EMOJI: Record<Domain, string> = {
   SAT: '🎯',
   CALC: '📈',
   STAT: '🧪',
+  ODDS: '🏟️',
 };
 
 export type AnswerType =

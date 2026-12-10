@@ -287,12 +287,25 @@ export function SportsOdds() {
   return (
     <div className="mx-auto max-w-[640px] space-y-3 pb-6 text-ink">
       <header>
-        <h1 className="font-display text-2xl font-extrabold text-ink">Sports Odds</h1>
+        <h1 className="font-display text-2xl font-extrabold text-ink">Sports Odds lab</h1>
         <p className="mt-1 text-sm text-ink-muted">
           The mathematics of chance, told with sports: how a record becomes a probability, how odds hide one, and what
           the long run looks like.
         </p>
       </header>
+
+      <Link
+        to="/trail/ODDS"
+        className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-line-strong"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="font-display text-[15px] font-extrabold text-ink">The Sports Odds course</div>
+          <div className="mt-0.5 text-sm text-ink-muted">
+            Ten illustrated units, from a win-loss record to Pythagorean expectation, ratings and luck versus skill.
+          </div>
+        </div>
+        <div className="shrink-0 font-mono text-ink-dim">→</div>
+      </Link>
 
       <Card className="bg-surface-2">
         <p className="text-sm leading-relaxed text-ink">

@@ -96,6 +96,22 @@ export function DomainTrail() {
     <div className="mx-auto max-w-[480px] pb-6 text-ink">
       {/* The 5th-grade course doubles as MAP Growth prep, so it advertises
           that surface here rather than costing Home an eighth card. */}
+      {/* Sports Odds has a lab beside its units: a converter and a long-run model. */}
+      {d === 'ODDS' && (
+        <Link
+          to="/sports-odds"
+          className="mb-2 flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 transition-colors hover:border-line-strong"
+        >
+          <div className="min-w-0 flex-1">
+            <div className="font-display text-[13px] font-black uppercase tracking-[0.14em] text-ink">Odds lab</div>
+            <div className="mt-0.5 text-[11.5px] leading-relaxed text-ink-muted">
+              Convert any odds to a probability, watch what a margin does over 1,000 games, and try quick mixed
+              practice. A math tool: there is nothing to wager.
+            </div>
+          </div>
+          <div className="shrink-0 font-mono text-ink-dim">→</div>
+        </Link>
+      )}
       {d === '5.F' && (
         <Link
           to="/map5"

@@ -14,6 +14,7 @@ export type CourseId =
   | 'sat'
   | 'calcab'
   | 'apstats'
+  | 'sportsodds'
   | 'precalc'
   | 'trig'
   | 'algebra1'
@@ -84,6 +85,17 @@ export const COURSES: Course[] = [
     blurb:
       'The full AP course: describing and collecting data, probability and random variables, sampling distributions, confidence intervals, significance tests, chi-square and inference for regression.',
     strands: [{ domain: 'STAT', label: 'AP Statistics' }],
+  },
+  {
+    id: 'sportsodds',
+    name: 'Sports Odds',
+    short: 'Sports Odds',
+    emoji: '🏟️',
+    color: DOMAIN_COLORS.ODDS,
+    kicker: 'Probability in the real world',
+    blurb:
+      'The mathematics of chance, told with sports: probability from a record, reading odds, the margin, expected value, streaks, Pythagorean expectation, ratings, scoring models, and telling luck from skill. A math course, with nothing to wager.',
+    strands: [{ domain: 'ODDS', label: 'Sports Odds' }],
   },
   {
     id: 'precalc',
@@ -229,4 +241,5 @@ export const COURSE_FIT: Record<CourseId, string> = {
   sat: 'Preparing for the Digital SAT, whatever year you are in.',
   calcab: 'Done with precalculus and ready for limits, derivatives and integrals.',
   apstats: 'Comfortable with algebra and curious how data and chance really work.',
+  sportsodds: 'Like sports and want to see what the numbers behind a game really say.',
 };

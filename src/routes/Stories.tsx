@@ -20,6 +20,7 @@ const EMOJI_BY_DOMAIN: Record<string, string> = {
   SAT: '🎯',
   CALC: '📈',
   STAT: '🧪',
+  ODDS: '🏟️',
 };
 
 export function Stories() {
