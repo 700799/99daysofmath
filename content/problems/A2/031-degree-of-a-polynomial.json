@@ -1,0 +1,54 @@
+{
+  "id": "A2.031",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 1,
+  "standard": "A2.POLY.A.1",
+  "difficulty": 1,
+  "prompt": "What is the degree of the polynomial $4x^2 - 7x^5 + 3x - 9$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "degree 5",
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The degree is the highest power of $x$ that appears, wherever that term happens to be written.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The degree is the highest power of $x$ that appears, wherever that term happens to be written."
+    },
+    {
+      "level": "guide",
+      "text": "The powers of $x$ in the four terms are $2$, $5$, $1$ and $0$. Pick out the largest of these."
+    },
+    {
+      "level": "reveal",
+      "text": "The highest power is $5$, so the degree of the polynomial is $5$."
+    }
+  ],
+  "explanation": [
+    "List the power of $x$ in each term: $x^2$, $x^5$, $x^1$ and a constant with power $0$.",
+    "The polynomial is not in standard form, so the highest power is not in the first term.",
+    "The largest power is $5$, so the degree is $5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Write it in standard form",
+      "steps": [
+        "Reorder the terms from the highest power to the lowest: $-7x^5 + 4x^2 + 3x - 9$.",
+        "In standard form the degree is the power in the first term.",
+        "The first term is $-7x^5$, so the degree is $5$."
+      ]
+    }
+  ],
+  "tags": [
+    "polynomials",
+    "degree",
+    "standard-form"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Find the degree of a polynomial.",
+  "topic": "Degree and standard form"
+}

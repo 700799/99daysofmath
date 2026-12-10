@@ -1,0 +1,73 @@
+{
+  "id": "A2.063",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 3,
+  "standard": "A2.RAD.I",
+  "difficulty": 2,
+  "prompt": "The graph of $y = \\sqrt{x + 2} - 3$ is the graph of $y = \\sqrt{x}$ moved so that its starting point is no longer $(0, 0)$. Where is the new starting point?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$(2, -3)$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$(2, 3)$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$(-2, -3)$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$(-3, -2)$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The starting point is where the expression under the radical equals zero.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The starting point is where the expression under the radical equals zero."
+    },
+    {
+      "level": "guide",
+      "text": "Solve $x + 2 = 0$ to get the $x$-coordinate, then find $y$ at that $x$ from $y = \\sqrt{0} - 3$."
+    },
+    {
+      "level": "reveal",
+      "text": "The inside is zero at $x = -2$ and there $y = -3$, so the starting point is $(-2, -3)$, choice C."
+    }
+  ],
+  "explanation": [
+    "Compare with $y = \\sqrt{x - h} + k$, whose starting point is $(h, k)$.",
+    "Here $x + 2$ is $x - (-2)$, so $h = -2$, and the number added outside is $k = -3$.",
+    "The starting point is $(-2, -3)$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find where the inside is zero",
+      "steps": [
+        "The graph begins at the smallest allowed input, where $x + 2 = 0$, so $x = -2$.",
+        "At that input the output is $y = \\sqrt{0} - 3 = -3$.",
+        "So the curve starts at $(-2, -3)$, which is choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "square-root-function",
+    "graph"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Read the starting point of a transformed square-root graph.",
+  "topic": "Transformations of radical functions"
+}

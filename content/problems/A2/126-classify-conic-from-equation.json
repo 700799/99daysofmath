@@ -1,0 +1,73 @@
+{
+  "id": "A2.126",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 6,
+  "standard": "A2.CONIC.F.1",
+  "difficulty": 2,
+  "prompt": "Which conic section is the graph of $4x^2 - 9y^2 = 36$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Circle",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Ellipse",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Parabola",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Hyperbola",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Look only at the two squared terms and compare the signs in front of them.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Look only at the two squared terms and compare the signs in front of them."
+    },
+    {
+      "level": "guide",
+      "text": "Both $x^2$ and $y^2$ appear, so it is not a parabola. The coefficients are $4$ and $-9$. Decide what opposite signs mean."
+    },
+    {
+      "level": "reveal",
+      "text": "Two squared terms with opposite signs make a hyperbola, which is choice D."
+    }
+  ],
+  "explanation": [
+    "The equation has both an $x^2$ term and a $y^2$ term, which rules out a parabola.",
+    "The coefficients $4$ and $-9$ have opposite signs, which rules out a circle and an ellipse.",
+    "Squared terms with opposite signs give a hyperbola, so the answer is choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Put it in standard form",
+      "steps": [
+        "Divide every term by $36$ to get $\\dfrac{x^2}{9} - \\dfrac{y^2}{4} = 1$.",
+        "This matches $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$, the standard form with a minus sign.",
+        "That form is a hyperbola opening left and right, which is choice D."
+      ]
+    }
+  ],
+  "tags": [
+    "conic-sections",
+    "classifying",
+    "hyperbolas"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Identify a conic from the signs and coefficients of its squared terms.",
+  "topic": "Classifying conics"
+}

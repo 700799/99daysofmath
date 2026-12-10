@@ -1,0 +1,70 @@
+{
+  "id": "A2.079",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 9,
+  "standard": "A2.RAT.E.2",
+  "difficulty": 3,
+  "prompt": "Solve $\\dfrac{2}{x - 1} + 1 = \\dfrac{4}{x^2 - 1}$. Exactly one value of $x$ works. What is it?",
+  "answerType": "numeric",
+  "primaryAnswer": "-3",
+  "alternativeAnswers": [
+    "x=-3",
+    "x = -3",
+    "−3",
+    "-3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Factor the bottoms, multiply every term by the LCD to clear the fractions, and then test each answer against the original bottoms.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $\\dfrac{x}{x - 3} = \\dfrac{3}{x - 3}$ first. Multiplying by $x - 3$ gives $x = 3$, but $3$ makes the bottom zero, so that equation has no solution. Watch for the same thing here."
+    },
+    {
+      "level": "nudge",
+      "text": "Factor the bottoms, multiply every term by the LCD to clear the fractions, and then test each answer against the original bottoms."
+    },
+    {
+      "level": "guide",
+      "text": "Since $x^2 - 1 = (x - 1)(x + 1)$, the LCD is that product. Multiply every term by $(x - 1)(x + 1)$ to get $2(x + 1) + (x^2 - 1) = 4$."
+    },
+    {
+      "level": "reveal",
+      "text": "This gives $x^2 + 2x - 3 = 0$, so $x = 1$ or $x = -3$, and $1$ is excluded, so the solution is $x = -3$."
+    }
+  ],
+  "explanation": [
+    "Factor the right-hand bottom as $(x - 1)(x + 1)$, so the LCD is $(x - 1)(x + 1)$ and $x$ cannot be $1$ or $-1$.",
+    "Multiply every term by the LCD to get $2(x + 1) + (x^2 - 1) = 4$.",
+    "Simplify and collect terms to get $x^2 + 2x - 3 = 0$, which factors as $(x + 3)(x - 1) = 0$.",
+    "The value $x = 1$ makes a bottom zero, so it is extraneous, and the solution is $x = -3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Combine the left side first",
+      "steps": [
+        "Write the left side as one fraction: $\\dfrac{2}{x - 1} + 1 = \\dfrac{x + 1}{x - 1}$.",
+        "Multiply both sides by $x - 1$, allowed for $x \\ne 1$, to get $x + 1 = \\dfrac{4}{x + 1}$, so $(x + 1)^2 = 4$.",
+        "Then $x + 1 = 2$ or $x + 1 = -2$, and since $x = 1$ is excluded the solution is $x = -3$."
+      ]
+    },
+    {
+      "title": "Check the answer directly",
+      "steps": [
+        "At $x = -3$ the left side of the equation is $\\dfrac{2}{-4} + 1 = \\dfrac{1}{2}$.",
+        "The right side is $\\dfrac{4}{9 - 1} = \\dfrac{4}{8} = \\dfrac{1}{2}$, so the two sides agree.",
+        "At $x = 1$ the bottom $x - 1$ is zero, so $x = -3$ is the only value that works."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-equation",
+    "extraneous-solutions",
+    "quadratic"
+  ],
+  "estimatedSeconds": 140,
+  "learningObjective": "Solve a rational equation and reject the extraneous root.",
+  "topic": "Solving rational equations"
+}

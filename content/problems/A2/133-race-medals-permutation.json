@@ -1,0 +1,54 @@
+{
+  "id": "A2.133",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 3,
+  "standard": "A2.PROB.C.1",
+  "difficulty": 2,
+  "prompt": "Seven runners are in a race. In how many different ways can the gold, silver and bronze medals be awarded? (No ties.)",
+  "answerType": "numeric",
+  "primaryAnswer": "210",
+  "alternativeAnswers": [
+    "210.0",
+    "210 ways"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The three medals are different, so the order in which runners are chosen matters.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The three medals are different, so the order in which runners are chosen matters."
+    },
+    {
+      "level": "guide",
+      "text": "There are $7$ choices for gold. One runner is used, so $6$ remain for silver, and then $5$ for bronze. Multiply the three counts."
+    },
+    {
+      "level": "reveal",
+      "text": "Multiplying the three counts gives $7 \\times 6 \\times 5 = 210$ ways."
+    }
+  ],
+  "explanation": [
+    "Gold, silver and bronze are different places, so this is a permutation of $3$ runners from $7$.",
+    "There are $7$ choices for gold, then $6$ for silver, then $5$ for bronze.",
+    "By the counting principle the total is $7 \\times 6 \\times 5 = 210$ ways."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the factorial formula",
+      "steps": [
+        "Order matters, so the permutation formula applies and gives $_{7}P_{3} = \\dfrac{7!}{(7 - 3)!} = \\dfrac{7!}{4!}$.",
+        "The $4!$ cancels the tail of $7!$, leaving $7 \\times 6 \\times 5$.",
+        "That product is $210$, so there are $210$ ways to award the medals."
+      ]
+    }
+  ],
+  "tags": [
+    "permutations",
+    "counting-principle",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Count ordered arrangements with a permutation.",
+  "topic": "Permutations"
+}

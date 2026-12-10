@@ -1,0 +1,54 @@
+{
+  "id": "A2.065",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 5,
+  "standard": "A2.RAD.J.2",
+  "difficulty": 2,
+  "prompt": "Solve $\\sqrt[3]{x + 1} = -2$. Give the value of $x$.",
+  "answerType": "numeric",
+  "primaryAnswer": "-9",
+  "alternativeAnswers": [
+    "x=-9",
+    "x = -9",
+    "−9",
+    "-9.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A cube root can be negative, so this equation does have a solution. Use the power that undoes a cube root.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A cube root can be negative, so this equation does have a solution. Use the power that undoes a cube root."
+    },
+    {
+      "level": "guide",
+      "text": "Cube both sides to get $x + 1 = (-2)^3$, and take care with the sign of the cube."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $(-2)^3 = -8$, we get $x + 1 = -8$ and so $x = -9$."
+    }
+  ],
+  "explanation": [
+    "Cube both sides to remove the cube root, which gives $x + 1 = (-2)^3$.",
+    "A negative number cubed stays negative, so the right side is $-8$.",
+    "Subtract $1$ from both sides to get $x = -9$, and check that $\\sqrt[3]{-8} = -2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Ask what the inside must be",
+      "steps": [
+        "The only number whose cube root is $-2$ is $-8$, because $(-2)(-2)(-2) = -8$.",
+        "So the inside $x + 1$ equals $-8$, which makes $x = -9$."
+      ]
+    }
+  ],
+  "tags": [
+    "radical-equation",
+    "cube-root"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Solve a cube-root equation with a negative right side.",
+  "topic": "Solving radical equations"
+}

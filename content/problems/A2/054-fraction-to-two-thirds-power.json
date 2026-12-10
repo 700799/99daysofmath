@@ -1,0 +1,50 @@
+{
+  "id": "A2.054",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 4,
+  "standard": "A2.RAD.B.1",
+  "difficulty": 2,
+  "prompt": "Evaluate $\\left(\\dfrac{8}{27}\\right)^{2/3}$. Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "4/9",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The denominator of the exponent is a root and the numerator is a power, and both apply to the top and the bottom.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The denominator of the exponent is a root and the numerator is a power, and both apply to the top and the bottom."
+    },
+    {
+      "level": "guide",
+      "text": "Take the cube root first: $\\sqrt[3]{8} = 2$ and $\\sqrt[3]{27} = 3$, giving $\\frac{2}{3}$. Then square that fraction."
+    },
+    {
+      "level": "reveal",
+      "text": "Squaring gives $\\frac{2^2}{3^2}$, so the answer is $\\frac{4}{9}$."
+    }
+  ],
+  "explanation": [
+    "The exponent $\\frac{2}{3}$ means take the cube root and then square the result.",
+    "The cube root of $\\frac{8}{27}$ is $\\frac{2}{3}$, because $2^3 = 8$ and $3^3 = 27$.",
+    "Squaring $\\frac{2}{3}$ gives $\\frac{4}{9}$, which is the final answer."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Square first, then take the root",
+      "steps": [
+        "Squaring the fraction first gives $\\left(\\frac{8}{27}\\right)^2 = \\frac{64}{729}$.",
+        "The cube root of $64$ is $4$ and the cube root of $729$ is $9$.",
+        "So the value is again $\\frac{4}{9}$, though the numbers were larger."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-exponents",
+    "fractions"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Evaluate a fraction raised to a rational exponent.",
+  "topic": "Rational exponents"
+}

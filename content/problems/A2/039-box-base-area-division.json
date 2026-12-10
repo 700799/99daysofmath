@@ -1,0 +1,70 @@
+{
+  "id": "A2.039",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 9,
+  "standard": "A2.POLY.E.2",
+  "difficulty": 3,
+  "prompt": "A storage box has volume $x^3 + 8x^2 + 19x + 12$ cubic centimeters and height $x + 1$ centimeters. Its base area is $x^2 + bx + c$ square centimeters. What is $b$?",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [
+    "b = 7",
+    "7x",
+    "7.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Volume is base area times height, so the base area is the volume divided by the height.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller box with volume $x^2 + 5x + 4$ and height $x + 1$. Dividing gives $x + 4$, because $(x + 1)(x + 4) = x^2 + 5x + 4$. The real box needs the same division with one more term."
+    },
+    {
+      "level": "nudge",
+      "text": "Volume is base area times height, so the base area is the volume divided by the height."
+    },
+    {
+      "level": "guide",
+      "text": "Divide by $x + 1$ with synthetic division: use $-1$ in the box and the coefficients $1$, $8$, $19$, $12$. Bring down the $1$, multiply by $-1$, and add to $8$."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom row is $1$, $7$, $12$, $0$, so the base area is $x^2 + 7x + 12$ and $b = 7$."
+    }
+  ],
+  "explanation": [
+    "The base area is the volume divided by the height, so divide by $x + 1$.",
+    "Use synthetic division with $-1$ and the coefficients $1$, $8$, $19$, $12$.",
+    "Bring down the $1$, then multiply by $-1$ and add each time: $8 + (-1) = 7$, then $19 + (-7) = 12$, then $12 + (-12) = 0$.",
+    "The quotient is $x^2 + 7x + 12$ with no remainder, so $b = 7$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Match coefficients",
+      "steps": [
+        "The product $(x + 1)(x^2 + bx + c)$ must equal the volume, and its constant term is $c$, so $c = 12$.",
+        "Its $x^2$ terms are $bx^2$ and $x^2$, which must total $8x^2$.",
+        "So $b + 1 = 8$, which gives the coefficient $b = 7$."
+      ]
+    },
+    {
+      "title": "Test two values of x",
+      "steps": [
+        "At $x = 0$ the volume is $12$ and the height is $1$, so the base area $c$ is $12$.",
+        "At $x = 1$ the volume is $40$ and the height is $2$, so the base area $1 + b + c$ is $20$.",
+        "With $c = 12$ this gives $1 + b + 12 = 20$, so the coefficient is $b = 7$."
+      ]
+    }
+  ],
+  "tags": [
+    "synthetic-division",
+    "factor-theorem",
+    "volume",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Divide a polynomial to find a missing dimension.",
+  "topic": "Division in context"
+}

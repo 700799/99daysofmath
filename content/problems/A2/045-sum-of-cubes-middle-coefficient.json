@@ -1,0 +1,55 @@
+{
+  "id": "A2.045",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 5,
+  "standard": "A2.POLY.J",
+  "difficulty": 2,
+  "prompt": "The sum of cubes $x^3 + 64$ factors as $(x + 4)(x^2 + bx + 16)$. What is the value of $b$?",
+  "answerType": "numeric",
+  "primaryAnswer": "-4",
+  "alternativeAnswers": [
+    "b=-4",
+    "b = -4",
+    "−4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Use the sum of cubes pattern and watch the sign of the middle term.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Use the sum of cubes pattern and watch the sign of the middle term."
+    },
+    {
+      "level": "guide",
+      "text": "The pattern is $A^3 + B^3 = (A + B)(A^2 - AB + B^2)$ with $A = x$ and $B = 4$. Work out the middle term $-AB$."
+    },
+    {
+      "level": "reveal",
+      "text": "The middle term is $-4x$, so the value of $b$ is $-4$."
+    }
+  ],
+  "explanation": [
+    "Write $64$ as $4^3$, so the expression is a sum of cubes $x^3 + 4^3$.",
+    "The pattern $A^3 + B^3 = (A + B)(A^2 - AB + B^2)$ applies with $A = x$ and $B = 4$.",
+    "The second factor is $x^2 - 4x + 16$, whose middle sign is opposite to the sign between the cubes.",
+    "Matching this with $x^2 + bx + 16$ gives the value $b = -4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Multiply it back",
+      "steps": [
+        "Expand $(x + 4)(x^2 + bx + 16)$ and collect the $x^2$ terms to get $(b + 4)x^2$.",
+        "The original $x^3 + 64$ has no $x^2$ term, so $b + 4$ must equal $0$.",
+        "Solving gives $b = -4$, and the $x$ terms $16x + 4bx$ then cancel as well."
+      ]
+    }
+  ],
+  "tags": [
+    "factoring",
+    "sum-of-cubes"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Factor a sum of cubes with the pattern.",
+  "topic": "Sum and difference of cubes"
+}

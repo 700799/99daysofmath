@@ -1,0 +1,67 @@
+{
+  "id": "A2.109",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 9,
+  "standard": "A2.SYS.F.1",
+  "difficulty": 3,
+  "prompt": "The system $4x + 2y = 10$, $3x + 2y = 9$ can be written as $AX = B$ with $A = \\begin{bmatrix} 4 & 2 \\\\ 3 & 2 \\end{bmatrix}$ and $B = \\begin{bmatrix} 10 \\\\ 9 \\end{bmatrix}$. Find $A^{-1}$ and use $X = A^{-1}B$ to solve the system. What is the value of $y$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "y=3",
+    "3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the determinant first, then build the inverse by swapping one diagonal and changing signs on the other.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}$ has determinant $10$ and inverse $\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}$, so the system $2x = 6$, $5y = 10$ gives $x = 3$ and $y = 2$. Follow the same steps with the real matrix."
+    },
+    {
+      "level": "nudge",
+      "text": "Find the determinant first, then build the inverse by swapping one diagonal and changing signs on the other."
+    },
+    {
+      "level": "guide",
+      "text": "The determinant is $4(2) - 2(3) = 2$, so $A^{-1} = \\frac{1}{2}\\begin{bmatrix} 2 & -2 \\\\ -3 & 4 \\end{bmatrix}$. Multiply its bottom row by the column $10, 9$."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom row gives $y = \\frac{1}{2}(-30 + 36) = 3$, so the value of $y$ is $3$."
+    }
+  ],
+  "explanation": [
+    "The determinant of $A$ is $4(2) - 2(3) = 2$, which is not zero, so the inverse exists.",
+    "Swap the main diagonal and change the other signs, then divide by $2$: $A^{-1} = \\frac{1}{2}\\begin{bmatrix} 2 & -2 \\\\ -3 & 4 \\end{bmatrix}$.",
+    "The bottom row of the product $A^{-1}B$ is $\\frac{1}{2}\\left(-3(10) + 4(9)\\right) = \\frac{1}{2}(6) = 3$.",
+    "So $y = 3$, and the top row gives $x = \\frac{1}{2}(20 - 18) = 1$ as a check."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Elimination",
+      "steps": [
+        "Subtract the second equation from the first: the $2y$ terms cancel and leave $x = 1$.",
+        "Substitute into the first equation: $4 + 2y = 10$, so $2y = 6$ and the value is $y = 3$."
+      ]
+    },
+    {
+      "title": "Substitution",
+      "steps": [
+        "Divide the first equation by $2$ to get $2x + y = 5$, so $y = 5 - 2x$.",
+        "Replace $y$ in the second equation: $3x + 2(5 - 2x) = 9$ gives $-x = -1$, so $x = 1$.",
+        "Then $y = 5 - 2(1) = 3$, the same value as before."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "inverse-matrix",
+    "systems"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Solve a 2 by 2 system with the inverse of its coefficient matrix.",
+  "topic": "Inverse matrices"
+}

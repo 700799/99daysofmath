@@ -1,0 +1,51 @@
+{
+  "id": "A2.047",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 7,
+  "standard": "A2.POLY.K",
+  "difficulty": 2,
+  "prompt": "According to the rational root theorem, how many different numbers are possible rational zeros of $f(x) = 2x^3 + x^2 - 13x + 6$? Count positive and negative values.",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Each candidate is a divisor of the constant term over a divisor of the leading coefficient.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Each candidate is a divisor of the constant term over a divisor of the leading coefficient."
+    },
+    {
+      "level": "guide",
+      "text": "The divisors of $6$ are $1, 2, 3, 6$ and the divisors of $2$ are $1, 2$. List every fraction $\\frac{p}{q}$, remove repeats, and remember both signs."
+    },
+    {
+      "level": "reveal",
+      "text": "The positive candidates are $1, 2, 3, 6, \\frac{1}{2}, \\frac{3}{2}$, so with both signs there are $12$ candidates."
+    }
+  ],
+  "explanation": [
+    "The constant term is $6$, so the top number $p$ can be $1$, $2$, $3$ or $6$.",
+    "The leading coefficient is $2$, so the bottom number $q$ can be $1$ or $2$.",
+    "With $q = 1$ the fractions are $1, 2, 3, 6$, and with $q = 2$ the new ones are $\\frac{1}{2}$ and $\\frac{3}{2}$, since $\\frac{2}{2}$ and $\\frac{6}{2}$ repeat.",
+    "That makes $6$ positive candidates, and with the negatives the total is $12$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count, then remove repeats",
+      "steps": [
+        "There are $4$ choices for $p$ and $2$ choices for $q$, which makes $8$ fractions before simplifying.",
+        "Two of them, $\\frac{2}{2} = 1$ and $\\frac{6}{2} = 3$, repeat values already listed, leaving $6$.",
+        "Doubling for the negative values gives $12$ possible rational zeros."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-root-theorem",
+    "zeros"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "List the candidates given by the rational root theorem.",
+  "topic": "Rational root theorem"
+}

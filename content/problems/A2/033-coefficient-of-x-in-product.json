@@ -1,0 +1,54 @@
+{
+  "id": "A2.033",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 3,
+  "standard": "A2.POLY.B.2",
+  "difficulty": 2,
+  "prompt": "The product $(2x + 3)(x^2 - 4x + 1)$ is expanded and written in standard form. What is the coefficient of $x$?",
+  "answerType": "numeric",
+  "primaryAnswer": "-10",
+  "alternativeAnswers": [
+    "−10",
+    "-10x"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Every term of the first bracket multiplies every term of the second, but only some of those products are plain $x$ terms.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Every term of the first bracket multiplies every term of the second, but only some of those products are plain $x$ terms."
+    },
+    {
+      "level": "guide",
+      "text": "A plain $x$ term comes from $2x$ times the constant $1$, and from $3$ times $-4x$. Work out those two products and add them."
+    },
+    {
+      "level": "reveal",
+      "text": "The two products are $2x$ and $-12x$, which add to $-10x$, so the coefficient is $-10$."
+    }
+  ],
+  "explanation": [
+    "Look for the pairs of terms whose product has exactly one factor of $x$.",
+    "Those pairs give the two products $2x \\times 1 = 2x$ and $3 \\times (-4x) = -12x$.",
+    "Adding them gives $2x - 12x = -10x$, so the coefficient of $x$ is $-10$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Expand everything",
+      "steps": [
+        "Multiply $2x$ through to get $2x^3 - 8x^2 + 2x$, and multiply $3$ through to get $3x^2 - 12x + 3$.",
+        "Combine the like terms from both rows to get $2x^3 - 5x^2 - 10x + 3$.",
+        "The $x$ term is $-10x$, so the coefficient is $-10$."
+      ]
+    }
+  ],
+  "tags": [
+    "polynomials",
+    "multiplication",
+    "distributive-property"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Multiply polynomials and combine like terms.",
+  "topic": "Multiplying polynomials"
+}

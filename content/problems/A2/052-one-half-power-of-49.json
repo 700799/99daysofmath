@@ -1,0 +1,50 @@
+{
+  "id": "A2.052",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 2,
+  "standard": "A2.RAD.B",
+  "difficulty": 1,
+  "prompt": "Evaluate $49^{1/2}$.",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "An exponent of one half means the same thing as a square root.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "An exponent of one half means the same thing as a square root."
+    },
+    {
+      "level": "guide",
+      "text": "Rewrite $49^{1/2}$ as $\\sqrt{49}$ and ask which positive number squared gives $49$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $7^2 = 49$, the value of the power is $7$."
+    }
+  ],
+  "explanation": [
+    "The exponent $\\frac{1}{2}$ means the square root of the base.",
+    "So $49^{1/2} = \\sqrt{49}$, the positive number whose square is $49$.",
+    "Because $7 \\times 7 = 49$, the value is exactly $7$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the exponent rules",
+      "steps": [
+        "Write $49$ as $7^2$, so the expression becomes $(7^2)^{1/2}$.",
+        "A power of a power multiplies the exponents, and $2 \\times \\frac{1}{2} = 1$.",
+        "That leaves $7^1$, so the value is $7$."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-exponents",
+    "square-root"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Read the exponent one half as a square root.",
+  "topic": "Rational exponents"
+}

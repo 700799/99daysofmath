@@ -1,0 +1,73 @@
+{
+  "id": "A2.041",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 1,
+  "standard": "A2.POLY.F",
+  "difficulty": 1,
+  "prompt": "Which statement describes the end behavior of $f(x) = -2x^4 + 3x - 1$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Both ends rise.",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Both ends fall.",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The left end falls and the right end rises.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The left end rises and the right end falls.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Only the leading term matters far from the origin, so look at its degree and its sign.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Only the leading term matters far from the origin, so look at its degree and its sign."
+    },
+    {
+      "level": "guide",
+      "text": "The leading term is $-2x^4$. The degree $4$ is even, so both ends go the same way. Now use the sign of $-2$."
+    },
+    {
+      "level": "reveal",
+      "text": "A negative leading coefficient with an even degree means both ends fall, which is choice B."
+    }
+  ],
+  "explanation": [
+    "The leading term is $-2x^4$, and it decides what happens far to the left and far to the right.",
+    "The degree $4$ is even, so both ends of the graph go in the same direction.",
+    "The leading coefficient $-2$ is negative, so the right end falls and the left end falls with it.",
+    "Both ends fall, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test two large inputs",
+      "steps": [
+        "Put $x = 10$ into the leading term: $-2(10)^4 = -20\\,000$, far below the axis.",
+        "Put $x = -10$ into it: the even power gives $-2(10\\,000) = -20\\,000$ again.",
+        "Both far ends are below the axis, so both ends fall and the answer is B."
+      ]
+    }
+  ],
+  "tags": [
+    "end-behavior",
+    "leading-term"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Read end behavior from the degree and the leading coefficient.",
+  "topic": "End behavior"
+}

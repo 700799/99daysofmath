@@ -1,0 +1,57 @@
+{
+  "id": "A2.123",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 3,
+  "standard": "A2.CONIC.B.1",
+  "difficulty": 2,
+  "prompt": "The equation $x^2 + y^2 - 8x + 6y = 0$ is a circle. What is its radius?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0",
+    "r = 5",
+    "r=5",
+    "5 units"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Group the terms by variable and complete the square on each group to reach the standard form.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Group the terms by variable and complete the square on each group to reach the standard form."
+    },
+    {
+      "level": "guide",
+      "text": "Write $(x^2 - 8x) + (y^2 + 6y) = 0$. Half of $-8$ is $-4$ and half of $6$ is $3$, so add $16$ and $9$ to both sides."
+    },
+    {
+      "level": "reveal",
+      "text": "The equation becomes $(x - 4)^2 + (y + 3)^2 = 25$, so the radius is $5$."
+    }
+  ],
+  "explanation": [
+    "Group the terms by variable to get $(x^2 - 8x) + (y^2 + 6y) = 0$.",
+    "Half of $-8$ squared is $16$ and half of $6$ squared is $9$, so add both numbers to each side.",
+    "Each group is now a perfect square, which gives $(x - 4)^2 + (y + 3)^2 = 16 + 9 = 25$ in standard form.",
+    "The right side is $r^2$, so the radius is $r = \\sqrt{25} = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the origin",
+      "steps": [
+        "Halving the coefficients $-8$ and $6$ and changing signs gives the center $(4, -3)$.",
+        "The point $(0, 0)$ satisfies the equation, because every term is zero there, so the circle passes through the origin.",
+        "The radius is the distance from $(4, -3)$ to $(0, 0)$, which is $\\sqrt{16 + 9} = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "circles",
+    "completing-the-square",
+    "radius"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Complete the square to find the radius of a circle.",
+  "topic": "Circles"
+}

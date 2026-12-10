@@ -1,0 +1,70 @@
+{
+  "id": "A2.049",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 9,
+  "standard": "A2.POLY.K.1",
+  "difficulty": 3,
+  "prompt": "A new shop's profit, in thousands of dollars, is modeled by $P(x) = x^3 - 6x^2 + 5x + 12$, where $x$ is the number of years since it opened. The shop starts with a positive profit. After how many years does the profit first drop to zero?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3 years",
+    "x=3",
+    "x = 3"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Use the rational root theorem to find one zero, divide it out, and then pick the smallest positive zero.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: $P(x) = x^2 - 5x + 6$. The candidates divide $6$. Testing $x = 2$ gives $4 - 10 + 6 = 0$, and the other zero is $3$, so the first zero after opening is $x = 2$."
+    },
+    {
+      "level": "nudge",
+      "text": "Use the rational root theorem to find one zero, divide it out, and then pick the smallest positive zero."
+    },
+    {
+      "level": "guide",
+      "text": "Candidates divide $12$. Testing $x = -1$ gives $-1 - 6 - 5 + 12 = 0$, so $(x + 1)$ is a factor. Divide to get a quadratic and factor it."
+    },
+    {
+      "level": "reveal",
+      "text": "The factors are $(x + 1)(x - 3)(x - 4)$, so the profit first reaches zero after $3$ years."
+    }
+  ],
+  "explanation": [
+    "The possible rational zeros are the divisors of $12$, both positive and negative.",
+    "Testing $x = -1$ gives $-1 - 6 - 5 + 12 = 0$, so $(x + 1)$ is a factor.",
+    "Dividing by $(x + 1)$ leaves $x^2 - 7x + 12$, which factors as $(x - 3)(x - 4)$.",
+    "The zeros are $-1$, $3$ and $4$, and only positive values of $x$ make sense for years.",
+    "The profit first drops to zero after $3$ years."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Make a table of values",
+      "steps": [
+        "Work out the profit year by year: $P(0) = 12$, $P(1) = 12$ and $P(2) = 6$.",
+        "The next value is $P(3) = 27 - 54 + 15 + 12 = 0$, the first whole year with zero profit.",
+        "A cubic has at most three zeros, and they are $-1$, $3$ and $4$, so the first is at $3$ years."
+      ]
+    },
+    {
+      "title": "Test positive candidates in order",
+      "steps": [
+        "Positive candidates are $1, 2, 3, 4, 6, 12$, so test them from the smallest upward.",
+        "The outputs at $1$ and $2$ are $12$ and $6$, both positive, and the output at $3$ is $0$.",
+        "So $(x - 3)$ is a factor, and the profit first reaches zero after $3$ years."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-root-theorem",
+    "zeros",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Find the zeros of a cubic with the rational root theorem and interpret them.",
+  "topic": "Rational root theorem"
+}

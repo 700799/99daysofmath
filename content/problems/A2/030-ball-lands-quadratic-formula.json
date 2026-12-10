@@ -1,0 +1,71 @@
+{
+  "id": "A2.030",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 10,
+  "standard": "A2.CPLX.E.3",
+  "difficulty": 3,
+  "prompt": "A ball is thrown upward from a balcony. Its height after $t$ seconds is $h = -5t^2 + 12t + 3$ meters. After how many seconds does it hit the ground? Round to the nearest hundredth.",
+  "answerType": "numeric",
+  "primaryAnswer": "2.63",
+  "alternativeAnswers": [
+    "2.63 s",
+    "2.628",
+    "2.63 seconds"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.01,
+  "hint": "The ball is on the ground when its height is zero, and a time must be positive.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $h = -5t^2 + 20t + 25$ first. Setting $h = 0$ and dividing by $-5$ gives $t^2 - 4t - 5 = 0$, so $t = 5$ or $t = -1$, and only $t = 5$ makes sense. The real problem needs the formula because it does not factor."
+    },
+    {
+      "level": "nudge",
+      "text": "The ball is on the ground when its height is zero, and a time must be positive."
+    },
+    {
+      "level": "guide",
+      "text": "Set $-5t^2 + 12t + 3 = 0$ and multiply by $-1$ to get $5t^2 - 12t - 3 = 0$. Use the quadratic formula with $a = 5$, $b = -12$ and $c = -3$, where the discriminant is $144 + 60$."
+    },
+    {
+      "level": "reveal",
+      "text": "The positive solution is $t = \\dfrac{12 + \\sqrt{204}}{10} \\approx 2.63$, so the ball lands after about $2.63$ seconds."
+    }
+  ],
+  "explanation": [
+    "The ball hits the ground when $h = 0$, so solve $-5t^2 + 12t + 3 = 0$, which is the same as $5t^2 - 12t - 3 = 0$.",
+    "The discriminant is $(-12)^2 - 4(5)(-3) = 144 + 60 = 204$, and its square root is $\\sqrt{204} \\approx 14.283$.",
+    "The formula gives $t = \\dfrac{12 \\pm 14.283}{10}$, so the two solutions are $t \\approx 2.628$ and $t \\approx -0.228$.",
+    "A time cannot be negative, so the ball lands after about $2.63$ seconds."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Complete the square",
+      "steps": [
+        "Divide $5t^2 - 12t - 3 = 0$ by $5$ and move the constant: $t^2 - 2.4t = 0.6$.",
+        "Add $1.44$ to both sides to get $(t - 1.2)^2 = 2.04$.",
+        "Taking the positive root gives $t = 1.2 + \\sqrt{2.04} \\approx 1.2 + 1.428$, which is about $2.63$ seconds."
+      ]
+    },
+    {
+      "title": "Go up, then fall",
+      "steps": [
+        "The peak is at $t = \\dfrac{-12}{2(-5)} = 1.2$ seconds, where the height is $-5(1.44) + 14.4 + 3 = 10.2$ meters.",
+        "From the peak the ball falls $5s^2$ meters in $s$ seconds, so $5s^2 = 10.2$ and $s = \\sqrt{2.04} \\approx 1.428$.",
+        "The total time in the air is $1.2 + 1.428 \\approx 2.63$ seconds."
+      ]
+    }
+  ],
+  "tags": [
+    "quadratic-formula",
+    "projectile-motion",
+    "rounding",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Model a real situation and solve it with the quadratic formula.",
+  "topic": "The quadratic formula"
+}

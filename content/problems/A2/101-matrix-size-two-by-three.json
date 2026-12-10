@@ -1,0 +1,71 @@
+{
+  "id": "A2.101",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 1,
+  "standard": "A2.SYS.C.1",
+  "difficulty": 1,
+  "prompt": "What is the size of the matrix $M = \\begin{bmatrix} 4 & -1 & 0 \\\\ 2 & 7 & 5 \\end{bmatrix}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$3 \\times 2$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$2 \\times 3$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$2 \\times 2$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$6 \\times 1$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Count the rows first and then count the columns, and write them in that order.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Count the rows first and then count the columns, and write them in that order."
+    },
+    {
+      "level": "guide",
+      "text": "The matrix has $2$ horizontal rows. Now count how many entries sit in each row to get the columns."
+    },
+    {
+      "level": "reveal",
+      "text": "There are $2$ rows and $3$ columns, so the size is $2 \\times 3$, choice B."
+    }
+  ],
+  "explanation": [
+    "The size of a matrix is written as rows by columns, with the rows first.",
+    "This matrix has $2$ rows, because there are two horizontal lines of numbers.",
+    "Each row has $3$ entries, so there are $3$ columns and the size is $2 \\times 3$, choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count the entries",
+      "steps": [
+        "The matrix holds $6$ numbers in total, so rows times columns must equal $6$, which rules out choice C.",
+        "The numbers are stacked $2$ high and $3$ wide, so the size is $2 \\times 3$ and not $3 \\times 2$ or $6 \\times 1$."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "matrix-size"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "State the size of a matrix as rows by columns.",
+  "topic": "Matrices"
+}

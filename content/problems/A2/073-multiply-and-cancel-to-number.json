@@ -1,0 +1,56 @@
+{
+  "id": "A2.073",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 3,
+  "standard": "A2.RAT.B",
+  "difficulty": 2,
+  "prompt": "For $x \\ne 0$, simplify $\\dfrac{3x}{4} \\cdot \\dfrac{8}{9x}$. Give your answer as a fraction in simplest form.",
+  "answerType": "fraction",
+  "primaryAnswer": "2/3",
+  "alternativeAnswers": [
+    "24/36",
+    "6/9",
+    "4/6",
+    "8/12"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Multiply the tops together and the bottoms together, and cancel factors that appear in both.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiply the tops together and the bottoms together, and cancel factors that appear in both."
+    },
+    {
+      "level": "guide",
+      "text": "The product is $\\dfrac{3x \\cdot 8}{4 \\cdot 9x}$. Cancel the $x$, then look for common factors of the numbers that are left."
+    },
+    {
+      "level": "reveal",
+      "text": "The product is $\\dfrac{24}{36}$, which reduces to $\\dfrac{2}{3}$."
+    }
+  ],
+  "explanation": [
+    "Multiply top by top and bottom by bottom to get $\\dfrac{24x}{36x}$.",
+    "The factor $x$ is on both top and bottom, so it cancels and leaves $\\dfrac{24}{36}$.",
+    "Divide the top and bottom by $12$ to get the answer $\\dfrac{2}{3}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Cancel before multiplying",
+      "steps": [
+        "Cancel the $x$ on the first top with the $x$ on the second bottom.",
+        "Cancel $3$ with $9$ to leave $1$ and $3$, and cancel $8$ with $4$ to leave $2$ and $1$.",
+        "What remains after all the canceling is $\\dfrac{1}{1} \\cdot \\dfrac{2}{3} = \\dfrac{2}{3}$."
+      ]
+    }
+  ],
+  "tags": [
+    "multiply",
+    "rational-expression",
+    "simplify"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Multiply two rational expressions and cancel common factors.",
+  "topic": "Multiplying rational expressions"
+}

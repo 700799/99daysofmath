@@ -1,0 +1,55 @@
+{
+  "id": "A2.046",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 6,
+  "standard": "A2.POLY.H.1",
+  "difficulty": 2,
+  "prompt": "A roller coaster's height above the ground, in meters, is modeled by $h(x) = -\\dfrac{1}{4}(x - 2)^2(x - 8)$ for $0 \\le x \\le 8$, where $x$ is the distance along the ride in tens of meters. At what value of $x$ does the track touch the ground and rise again without going below it?",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "x=2",
+    "x = 2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The track meets the ground at a zero, and it turns back up where the multiplicity is even.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The track meets the ground at a zero, and it turns back up where the multiplicity is even."
+    },
+    {
+      "level": "guide",
+      "text": "The zeros are $x = 2$ from the factor $(x - 2)^2$ and $x = 8$ from the factor $(x - 8)$. Decide which factor has an even exponent."
+    },
+    {
+      "level": "reveal",
+      "text": "The squared factor gives a bounce, so the track touches the ground at $x = 2$."
+    }
+  ],
+  "explanation": [
+    "The height is $0$ when a factor is $0$, which happens at $x = 2$ and at $x = 8$.",
+    "The factor $(x - 2)$ is squared, so the zero at $2$ has even multiplicity and the graph bounces there.",
+    "At $x = 8$ the multiplicity is $1$, which is where the ride ends at ground level.",
+    "So the track touches the ground and rises again at $x = 2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check heights on both sides",
+      "steps": [
+        "At $x = 1$ the height is $-\\frac{1}{4}(1)(-7) = 1.75$ meters, which is above the ground.",
+        "At $x = 3$ the height is $-\\frac{1}{4}(1)(-5) = 1.25$ meters, also above the ground.",
+        "The track is above ground on both sides of $x = 2$ and exactly on it there, so the answer is $2$."
+      ]
+    }
+  ],
+  "tags": [
+    "multiplicity",
+    "zeros",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Interpret a zero of even multiplicity in a real setting.",
+  "topic": "Multiplicity"
+}

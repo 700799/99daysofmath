@@ -1,0 +1,70 @@
+{
+  "id": "A2.050",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 10,
+  "standard": "A2.POLY.M",
+  "difficulty": 3,
+  "prompt": "A drone's height relative to a rooftop, in meters, is modeled by a cubic $f(t)$, where $t$ is time in seconds. The graph crosses roof level at $t = 1$, touches roof level without crossing at $t = 4$, and the drone starts $32$ meters below the roof at $t = 0$. What is the drone's height above the roof, in meters, at $t = 2$?",
+  "answerType": "numeric",
+  "primaryAnswer": "8",
+  "alternativeAnswers": [
+    "8 m",
+    "8 meters"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Build the function from its zeros, using a squared factor where the graph only touches, and keep an unknown multiplier in front.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: a quadratic crosses the axis at $t = 1$ and $t = 3$ and has $f(0) = 6$. Then $f(t) = a(t - 1)(t - 3)$ and $f(0) = 3a = 6$, so $a = 2$ and $f(2) = 2(1)(-1) = -2$."
+    },
+    {
+      "level": "nudge",
+      "text": "Build the function from its zeros, using a squared factor where the graph only touches, and keep an unknown multiplier in front."
+    },
+    {
+      "level": "guide",
+      "text": "Write $f(t) = a(t - 1)(t - 4)^2$. Use the starting height $f(0) = -32$ to find $a$, and then substitute $t = 2$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $-16a = -32$ gives $a = 2$, the height is $f(2) = 2(1)(4) = 8$ meters."
+    }
+  ],
+  "explanation": [
+    "A crossing at $t = 1$ gives the factor $(t - 1)$, and a touch at $t = 4$ gives the squared factor $(t - 4)^2$.",
+    "These factors already have degree $3$, so the cubic is $f(t) = a(t - 1)(t - 4)^2$.",
+    "At the start, $f(0) = a(-1)(16) = -16a$, and this must equal $-32$, so $a = 2$.",
+    "Then substitute the time: $f(2) = 2(2 - 1)(2 - 4)^2 = 2(1)(4) = 8$.",
+    "The drone is $8$ meters above the roof at $t = 2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare two heights by ratio",
+      "steps": [
+        "Without the multiplier, the product $(t - 1)(t - 4)^2$ equals $-16$ at $t = 0$ and $4$ at $t = 2$.",
+        "The real height at $t = 0$ is $-32$, which is $2$ times the value $-16$.",
+        "The same multiplier applies at $t = 2$, so the height is $2 \\times 4 = 8$ meters."
+      ]
+    },
+    {
+      "title": "Expand the cubic first",
+      "steps": [
+        "Expanding gives $(t - 1)(t^2 - 8t + 16) = t^3 - 9t^2 + 24t - 16$.",
+        "The constant term $-16$ must scale to $-32$, so the cubic is $2t^3 - 18t^2 + 48t - 32$.",
+        "Substituting $t = 2$ gives $16 - 72 + 96 - 32 = 8$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "zeros",
+    "multiplicity",
+    "building-polynomials",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Write a polynomial from its zeros and one point, then evaluate it.",
+  "topic": "Graphs from zeros"
+}

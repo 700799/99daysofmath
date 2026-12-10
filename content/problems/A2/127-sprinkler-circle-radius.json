@@ -1,0 +1,58 @@
+{
+  "id": "A2.127",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 7,
+  "standard": "A2.CONIC.A.2",
+  "difficulty": 2,
+  "prompt": "On a map of a park, with distances in meters, a sprinkler sits at $(2, 3)$. It waters a circle whose edge passes through the point $(8, 11)$. What is the radius of the watered circle, in meters?",
+  "answerType": "numeric",
+  "primaryAnswer": "10",
+  "alternativeAnswers": [
+    "10.0",
+    "10 m",
+    "10 meters",
+    "r = 10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The radius is the distance from the center of a circle to any point on its edge.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The radius is the distance from the center of a circle to any point on its edge."
+    },
+    {
+      "level": "guide",
+      "text": "From $(2, 3)$ to $(8, 11)$ the change in $x$ is $6$ and the change in $y$ is $8$. Use these as the legs of a right triangle."
+    },
+    {
+      "level": "reveal",
+      "text": "The distance is $\\sqrt{36 + 64} = \\sqrt{100}$, so the radius is $10$ meters."
+    }
+  ],
+  "explanation": [
+    "The sprinkler is the center, and $(8, 11)$ is a point on the circle, so the distance between them is the radius.",
+    "The horizontal change is $8 - 2 = 6$ and the vertical change is $11 - 3 = 8$.",
+    "These changes are the legs of a right triangle, so by the Pythagorean theorem $r^2 = 6^2 + 8^2 = 36 + 64 = 100$.",
+    "Taking the square root gives a radius of $10$ meters."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Write the circle equation",
+      "steps": [
+        "A circle with center $(2, 3)$ has the equation $(x - 2)^2 + (y - 3)^2 = r^2$.",
+        "The edge point must fit the equation, and substituting $(8, 11)$ gives $6^2 + 8^2 = r^2$, so $r^2 = 100$.",
+        "The radius is the positive square root, which is $10$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "circles",
+    "distance",
+    "radius",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Find the radius of a circle from its center and a point on it.",
+  "topic": "Circles"
+}

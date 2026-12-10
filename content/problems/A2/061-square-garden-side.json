@@ -1,0 +1,55 @@
+{
+  "id": "A2.061",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 1,
+  "standard": "A2.RAD.G",
+  "difficulty": 1,
+  "prompt": "A square garden with area $A$ square meters has side length $s = \\sqrt{A}$ meters. The garden has an area of $144$ square meters. How long is one side, in meters?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12 m",
+    "12 meters",
+    "12.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The side is the positive number that, multiplied by itself, gives the area.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The side is the positive number that, multiplied by itself, gives the area."
+    },
+    {
+      "level": "guide",
+      "text": "Put the area into the formula to get $s = \\sqrt{144}$, then ask which whole number squared is $144$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $12 \\times 12 = 144$, each side is $12$ meters long."
+    }
+  ],
+  "explanation": [
+    "Replace $A$ with the given area, so the side is $s = \\sqrt{144}$.",
+    "A square root asks which number, $0$ or more, squares to the inside, and $12^2 = 144$.",
+    "So $\\sqrt{144} = 12$, and each side of the garden is $12$ meters."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Split 144 into square factors",
+      "steps": [
+        "Write the area as $144 = 4 \\times 36$, a product of two perfect squares.",
+        "The root of a product is the product of the roots, so $\\sqrt{144} = \\sqrt{4} \\times \\sqrt{36} = 2 \\times 6$.",
+        "That product is $12$, so the side is $12$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "square-root-function",
+    "evaluate",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Evaluate a square-root function at a perfect-square input.",
+  "topic": "Square-root functions"
+}

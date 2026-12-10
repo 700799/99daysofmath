@@ -1,0 +1,71 @@
+{
+  "id": "A2.129",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 9,
+  "standard": "A2.CONIC.D.2",
+  "difficulty": 3,
+  "prompt": "A garden is shaped like an ellipse. It is $26$ meters long and $10$ meters wide. A fountain stands at each focus of the ellipse. How far apart are the two fountains, in meters?",
+  "answerType": "numeric",
+  "primaryAnswer": "24",
+  "alternativeAnswers": [
+    "24.0",
+    "24 m",
+    "24 meters"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The length and width are whole axes, but the focus rule uses half of each one.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a garden $10$ meters long and $6$ meters wide. Half the length is $a = 5$ and half the width is $b = 3$, so $c^2 = 25 - 9 = 16$ and $c = 4$. Each focus is $4$ meters from the center, so the foci are $8$ meters apart."
+    },
+    {
+      "level": "nudge",
+      "text": "The length and width are whole axes, but the focus rule uses half of each one."
+    },
+    {
+      "level": "guide",
+      "text": "Half the length is $a = 13$ and half the width is $b = 5$. Use $c^2 = a^2 - b^2$ to find the distance from the center to one fountain, then think about both sides."
+    },
+    {
+      "level": "reveal",
+      "text": "Here $c = 12$, so the fountains are $2 \\times 12 = 24$ meters apart."
+    }
+  ],
+  "explanation": [
+    "The length is the whole major axis, so $a = 26 \\div 2 = 13$, and the width gives $b = 10 \\div 2 = 5$.",
+    "For an ellipse the focus rule is $c^2 = a^2 - b^2 = 169 - 25 = 144$, so $c = 12$.",
+    "Each fountain is $12$ meters from the center, on opposite sides of it.",
+    "The distance between the fountains is $2c = 24$ meters."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Stand at the end of the short axis",
+      "steps": [
+        "From any point on the ellipse the distances to the two fountains add up to the length, $26$ meters.",
+        "At the end of the short axis the two distances are equal, so each one is $13$ meters.",
+        "That $13$ is the hypotenuse of a right triangle with one leg $5$, so the other leg is $12$.",
+        "The fountains are $12$ meters either side of the center, which is $24$ meters apart."
+      ]
+    },
+    {
+      "title": "Work with the whole lengths",
+      "steps": [
+        "Multiplying $c^2 = a^2 - b^2$ by $4$ gives $(2c)^2 = (2a)^2 - (2b)^2$, which uses the full length and width.",
+        "With the numbers of this garden, that is $(2c)^2 = 26^2 - 10^2 = 676 - 100 = 576$.",
+        "The square root of $576$ is $24$, so the fountains are $24$ meters apart."
+      ]
+    }
+  ],
+  "tags": [
+    "ellipses",
+    "foci",
+    "modeling",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Model a real shape with an ellipse and find the distance between its foci.",
+  "topic": "Ellipses"
+}

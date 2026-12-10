@@ -1,0 +1,74 @@
+{
+  "id": "A2.043",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 3,
+  "standard": "A2.POLY.H",
+  "difficulty": 2,
+  "prompt": "At which zero does the graph of $f(x) = (x + 2)^2(x - 1)^3(x - 5)$ touch the $x$-axis and turn back without crossing?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x = -2$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$x = 1$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x = 5$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$x = 2$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The graph bounces off the axis only at a zero whose factor has an even exponent.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The graph bounces off the axis only at a zero whose factor has an even exponent."
+    },
+    {
+      "level": "guide",
+      "text": "The exponents are $2$ on $(x + 2)$, $3$ on $(x - 1)$ and $1$ on $(x - 5)$. Find the even one, then find the zero of that factor."
+    },
+    {
+      "level": "reveal",
+      "text": "Only $(x + 2)^2$ has an even exponent, so the graph bounces at $x = -2$, choice A."
+    }
+  ],
+  "explanation": [
+    "The zeros are $-2$, $1$ and $5$, with multiplicities $2$, $3$ and $1$.",
+    "An even multiplicity keeps the sign of the output the same on both sides of the zero.",
+    "Only $x = -2$ has even multiplicity, so the graph touches the axis and turns back there.",
+    "The graph bounces at that zero, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test each side of the zero",
+      "steps": [
+        "Near $x = -2$ the factors $(x - 1)^3$ and $(x - 5)$ are both negative, so their product is positive.",
+        "The factor $(x + 2)^2$ is positive on both sides of $-2$, so the output is positive on both sides.",
+        "No sign change means no crossing, so the bounce is at $x = -2$, choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "multiplicity",
+    "zeros",
+    "graph-behavior"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Use multiplicity to tell a crossing from a bounce.",
+  "topic": "Multiplicity"
+}

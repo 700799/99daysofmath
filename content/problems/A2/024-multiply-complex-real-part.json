@@ -1,0 +1,55 @@
+{
+  "id": "A2.024",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 4,
+  "standard": "A2.CPLX.B.2",
+  "difficulty": 2,
+  "prompt": "Multiply $(3 + 2i)(4 - i)$ and write the result as $a + bi$. What is $a$, the real part?",
+  "answerType": "numeric",
+  "primaryAnswer": "14",
+  "alternativeAnswers": [
+    "a = 14",
+    "14.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Multiply as you would two binomials, and remember that the product containing $i^2$ turns into a real number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiply as you would two binomials, and remember that the product containing $i^2$ turns into a real number."
+    },
+    {
+      "level": "guide",
+      "text": "The four products are $12$, $-3i$, $8i$ and $-2i^2$. Replace $i^2$ with $-1$ and then gather the real numbers."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $-2i^2 = 2$, the real part is $12 + 2 = 14$ and the full product is $14 + 5i$."
+    }
+  ],
+  "explanation": [
+    "Multiply each term by each term to get $12 - 3i + 8i - 2i^2$.",
+    "Replace $i^2$ with $-1$, which turns $-2i^2$ into the real number $+2$.",
+    "Combine the real parts and the imaginary parts to get $(12 + 2) + (-3 + 8)i = 14 + 5i$.",
+    "The real part of the product is therefore $a = 14$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the real-part shortcut",
+      "steps": [
+        "For $(p + qi)(r + si)$ the real part is always $pr - qs$, because $i^2 = -1$.",
+        "Here $p = 3$, $q = 2$, $r = 4$ and $s = -1$, so the real part is $3 \\times 4 - 2 \\times (-1)$.",
+        "That works out to $12 + 2 = 14$, so the real part is $a = 14$."
+      ]
+    }
+  ],
+  "tags": [
+    "complex-numbers",
+    "multiplication",
+    "distributive-property"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Multiply two complex numbers.",
+  "topic": "Complex arithmetic"
+}

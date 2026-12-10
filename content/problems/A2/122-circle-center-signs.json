@@ -1,0 +1,74 @@
+{
+  "id": "A2.122",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 2,
+  "standard": "A2.CONIC.A.1",
+  "difficulty": 1,
+  "prompt": "What is the center of the circle $(x + 4)^2 + (y - 1)^2 = 9$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$(4, -1)$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$(-4, 1)$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$(4, 1)$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$(-4, -1)$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The standard form subtracts the center coordinates, so think about what a plus sign in a bracket means.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The standard form subtracts the center coordinates, so think about what a plus sign in a bracket means."
+    },
+    {
+      "level": "guide",
+      "text": "Rewrite $x + 4$ as $x - (-4)$ and compare with $(x - h)^2 + (y - k)^2 = r^2$. Read $h$ and $k$ from the two brackets."
+    },
+    {
+      "level": "reveal",
+      "text": "Here $h = -4$ and $k = 1$, so the center is $(-4, 1)$, which is choice B."
+    }
+  ],
+  "explanation": [
+    "The standard form $(x - h)^2 + (y - k)^2 = r^2$ has center $(h, k)$ and subtracts each coordinate.",
+    "The first bracket is $x + 4 = x - (-4)$, so the value being subtracted is $h = -4$.",
+    "The second bracket is $y - 1$, which already subtracts, so $k = 1$.",
+    "The center is therefore $(-4, 1)$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Make each bracket zero",
+      "steps": [
+        "The center is the one point where both squared brackets equal zero.",
+        "The bracket $x + 4$ is zero when $x = -4$, and $y - 1$ is zero when $y = 1$.",
+        "That point is $(-4, 1)$, so the answer is choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "circles",
+    "standard-form",
+    "center"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Read the center of a circle from its standard equation, minding the signs.",
+  "topic": "Circles"
+}

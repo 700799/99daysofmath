@@ -1,0 +1,56 @@
+{
+  "id": "A2.121",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 1,
+  "standard": "A2.CONIC.A.1",
+  "difficulty": 1,
+  "prompt": "What is the radius of the circle $(x - 2)^2 + (y + 5)^2 = 49$?",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [
+    "7.0",
+    "r = 7",
+    "r=7",
+    "7 units"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Compare the equation with the standard form of a circle and ask what the right side stands for.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Compare the equation with the standard form of a circle and ask what the right side stands for."
+    },
+    {
+      "level": "guide",
+      "text": "The standard form is $(x - h)^2 + (y - k)^2 = r^2$, so here $r^2 = 49$. Find the positive number whose square is $49$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $7^2 = 49$, the radius of the circle is $7$."
+    }
+  ],
+  "explanation": [
+    "The standard form of a circle is $(x - h)^2 + (y - k)^2 = r^2$, where $r$ is the radius.",
+    "Matching the right sides gives $r^2 = 49$, so the right side is the radius squared.",
+    "A radius is a length, so take the positive square root: $r = \\sqrt{49} = 7$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Walk out from the center",
+      "steps": [
+        "The center is $(2, -5)$, because that point makes both brackets equal to zero.",
+        "Move right from the center to the point $(2 + d, -5)$, which gives $d^2 + 0 = 49$.",
+        "So $d = 7$, and that distance from the center to the circle is the radius."
+      ]
+    }
+  ],
+  "tags": [
+    "circles",
+    "standard-form",
+    "radius"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Read the radius of a circle from its standard equation.",
+  "topic": "Circles"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "A2.104",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 4,
+  "standard": "A2.SYS.B.1",
+  "difficulty": 2,
+  "prompt": "How many points do the line $y = 2x - 1$ and the parabola $y = x^2$ have in common?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$0$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$1$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$2$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$3$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Set the two expressions for $y$ equal and see how many real solutions the quadratic has.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Set the two expressions for $y$ equal and see how many real solutions the quadratic has."
+    },
+    {
+      "level": "guide",
+      "text": "Setting them equal gives $x^2 = 2x - 1$, which rearranges to $x^2 - 2x + 1 = 0$. Try to factor it."
+    },
+    {
+      "level": "reveal",
+      "text": "It factors as $(x - 1)^2 = 0$, so there is only one solution and the answer is B."
+    }
+  ],
+  "explanation": [
+    "At a shared point both rules give the same $y$, so set $x^2 = 2x - 1$.",
+    "Move everything to one side to get $x^2 - 2x + 1 = 0$, which factors as $(x - 1)^2 = 0$.",
+    "The only solution is $x = 1$, so the graphs share exactly one point, $(1, 1)$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the discriminant",
+      "steps": [
+        "For $x^2 - 2x + 1 = 0$ the discriminant is $(-2)^2 - 4(1)(1) = 0$.",
+        "A discriminant of zero means exactly one real solution, so the line touches the parabola at one point."
+      ]
+    }
+  ],
+  "tags": [
+    "systems",
+    "line-and-parabola",
+    "discriminant"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Count the intersections of a line and a parabola.",
+  "topic": "Line and parabola"
+}

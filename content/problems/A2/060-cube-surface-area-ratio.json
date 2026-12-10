@@ -1,0 +1,68 @@
+{
+  "id": "A2.060",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 10,
+  "standard": "A2.RAD.D.1",
+  "difficulty": 3,
+  "prompt": "A cube with volume $V$ has surface area $6V^{2/3}$. One cube has a volume of $8$ cubic centimeters and another has a volume of $125$ cubic centimeters. How many times as large is the surface area of the bigger cube? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "6.25",
+  "alternativeAnswers": [
+    "25/4",
+    "6 1/4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find each surface area from the formula by taking the cube root and then squaring, and then divide.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: volumes $1$ and $8$. The surface areas are $6 \\times 1^{2/3} = 6$ and $6 \\times 8^{2/3} = 6 \\times 4 = 24$, so the bigger one is $4$ times as large."
+    },
+    {
+      "level": "nudge",
+      "text": "Find each surface area from the formula by taking the cube root and then squaring, and then divide."
+    },
+    {
+      "level": "guide",
+      "text": "Use $8^{2/3} = 2^2 = 4$ and $125^{2/3} = 5^2 = 25$. The surface areas are $6 \\times 4$ and $6 \\times 25$. Divide the larger by the smaller."
+    },
+    {
+      "level": "reveal",
+      "text": "The surface areas are $24$ and $150$, and $150 \\div 24 = 6.25$, so it is $6.25$ times as large."
+    }
+  ],
+  "explanation": [
+    "For the small cube, $8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4$, so its surface area is $6 \\times 4 = 24$.",
+    "For the large cube, $125^{2/3} = \\left(\\sqrt[3]{125}\\right)^2 = 5^2 = 25$, so its surface area is $6 \\times 25 = 150$.",
+    "Divide the larger surface area by the smaller one: $150 \\div 24 = 6.25$.",
+    "The bigger cube has $6.25$ times the surface area."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the edges",
+      "steps": [
+        "The edges are the cube roots of the volumes, which are $2$ and $5$ centimeters.",
+        "Each face has area $2^2 = 4$ or $5^2 = 25$ square centimeters, and both cubes have six faces.",
+        "The ratio of the surface areas is $25 \\div 4 = 6.25$."
+      ]
+    },
+    {
+      "title": "Take the ratio first",
+      "steps": [
+        "The sixes cancel, so the ratio is $\\left(\\frac{125}{8}\\right)^{2/3}$.",
+        "The cube root of $\\frac{125}{8}$ is $\\frac{5}{2}$, and squaring gives $\\frac{25}{4}$.",
+        "Written as a decimal, the ratio of the areas is $6.25$."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-exponents",
+    "exponent-rules",
+    "word-problem"
+  ],
+  "estimatedSeconds": 140,
+  "learningObjective": "Use a rational exponent formula to compare two quantities.",
+  "topic": "Rational exponents"
+}

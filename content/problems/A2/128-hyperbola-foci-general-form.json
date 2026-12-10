@@ -1,0 +1,69 @@
+{
+  "id": "A2.128",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 8,
+  "standard": "A2.CONIC.E.1",
+  "difficulty": 3,
+  "prompt": "The hyperbola $9x^2 - 16y^2 = 144$ has foci at $(\\pm c, 0)$. What is $c$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0",
+    "c = 5",
+    "c=5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Get a right side of one first, then remember that the foci of a hyperbola lie beyond its vertices.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$, which is already in standard form. Here $a^2 = 9$ and $b^2 = 16$, so $c^2 = 9 + 16 = 25$ and $c = 5$. The real problem needs one extra step first to make the right side equal $1$."
+    },
+    {
+      "level": "nudge",
+      "text": "Get a right side of one first, then remember that the foci of a hyperbola lie beyond its vertices."
+    },
+    {
+      "level": "guide",
+      "text": "Divide every term by $144$ to get $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$. Read $a^2$ and $b^2$, then use $c^2 = a^2 + b^2$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $c^2 = 16 + 9 = 25$, the foci are at $(\\pm 5, 0)$ and $c = 5$."
+    }
+  ],
+  "explanation": [
+    "Divide every term by $144$ so the right side is $1$, which gives $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$.",
+    "The positive term gives $a^2 = 16$ and the subtracted term gives $b^2 = 9$.",
+    "For a hyperbola the foci lie beyond the vertices and satisfy $c^2 = a^2 + b^2 = 16 + 9 = 25$.",
+    "Taking the positive square root gives $c = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the box and its diagonal",
+      "steps": [
+        "In standard form $a = 4$ and $b = 3$, so the box that sets the asymptotes has a corner at $(4, 3)$.",
+        "The distance from the center to that corner is $\\sqrt{4^2 + 3^2} = 5$.",
+        "That corner distance equals $c$ for every hyperbola, so $c = 5$."
+      ]
+    },
+    {
+      "title": "Test the foci with the definition",
+      "steps": [
+        "Suppose the foci are $(\\pm 5, 0)$, and take the point $\\left(5, \\tfrac{9}{4}\\right)$, which satisfies $9(25) - 16\\left(\\tfrac{81}{16}\\right) = 144$.",
+        "Its distance to $(5, 0)$ is $\\tfrac{9}{4}$ and its distance to $(-5, 0)$ is $\\sqrt{100 + \\tfrac{81}{16}} = \\tfrac{41}{4}$.",
+        "The difference is $\\tfrac{32}{4} = 8 = 2a$, as the definition requires, so $c = 5$ is right."
+      ]
+    }
+  ],
+  "tags": [
+    "hyperbolas",
+    "foci",
+    "standard-form"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Put a hyperbola in standard form and find its foci with c² = a² + b².",
+  "topic": "Hyperbolas"
+}

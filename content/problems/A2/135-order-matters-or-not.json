@@ -1,0 +1,74 @@
+{
+  "id": "A2.135",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 5,
+  "standard": "A2.PROB.D.2",
+  "difficulty": 2,
+  "prompt": "In which situation should you count with a combination, because the order of the choices does not matter?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Choosing a president and a vice president from $10$ club members",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Making a $4$-digit door code",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Choosing $3$ of $10$ friends to share a car ride",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "Deciding who finishes first, second and third in a race",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "For each situation, ask whether swapping two of the chosen items would give a different result.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "For each situation, ask whether swapping two of the chosen items would give a different result."
+    },
+    {
+      "level": "guide",
+      "text": "A president and a vice president have different jobs, digits in a code sit in different places, and race places are ranked. Check what happens when two riders in the car swap."
+    },
+    {
+      "level": "reveal",
+      "text": "The same three friends share the ride in any order, so the answer is choice C."
+    }
+  ],
+  "explanation": [
+    "A combination counts groups, so it fits only when rearranging the chosen items changes nothing.",
+    "Swapping the president with the vice president, two digits of a code, or first place with second place gives a different result each time.",
+    "Three friends in a car are the same group however they are listed, so that count is a combination.",
+    "The car ride is the only such situation, so the answer is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count a small version both ways",
+      "steps": [
+        "Take $3$ friends from a group of $4$ instead. Ordered lists number $4 \\times 3 \\times 2 = 24$.",
+        "But the lists Ana, Ben, Cal and Cal, Ben, Ana describe the same car ride, so each group was counted $6$ times.",
+        "Only $24 \\div 6 = 4$ different rides exist, which is a combination count, so choice C is the one."
+      ]
+    }
+  ],
+  "tags": [
+    "combinations",
+    "permutations",
+    "order"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Decide whether a situation calls for a permutation or a combination.",
+  "topic": "Permutations and combinations"
+}

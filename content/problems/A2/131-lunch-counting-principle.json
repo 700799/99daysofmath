@@ -1,0 +1,55 @@
+{
+  "id": "A2.131",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 1,
+  "standard": "A2.PROB.A.1",
+  "difficulty": 1,
+  "prompt": "A snack bar sells $4$ kinds of sandwich and $3$ kinds of drink. How many different lunches of one sandwich and one drink are possible?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12.0",
+    "12 lunches",
+    "12 ways"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Every sandwich can be paired with every drink, so think about equal groups.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Every sandwich can be paired with every drink, so think about equal groups."
+    },
+    {
+      "level": "guide",
+      "text": "Each of the $4$ sandwiches starts its own group of $3$ lunches, one for each drink. Count $4$ groups of $3$."
+    },
+    {
+      "level": "reveal",
+      "text": "Four groups of three make $4 \\times 3 = 12$ different lunches."
+    }
+  ],
+  "explanation": [
+    "Choosing a lunch means making two decisions, a sandwich and then a drink.",
+    "The counting principle says to multiply the number of ways to make each decision.",
+    "There are $4$ sandwiches and $3$ drinks, so there are $4 \\times 3 = 12$ lunches."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Draw a table",
+      "steps": [
+        "Make a table with one row for each of the $4$ sandwiches and one column for each of the $3$ drinks.",
+        "Every cell is one lunch, and no lunch appears twice.",
+        "A table with $4$ rows and $3$ columns has $12$ cells, so there are $12$ lunches."
+      ]
+    }
+  ],
+  "tags": [
+    "counting-principle",
+    "multiplication",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Use the counting principle for two decisions.",
+  "topic": "Counting principle"
+}

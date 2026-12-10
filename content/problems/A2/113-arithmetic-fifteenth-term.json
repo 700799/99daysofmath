@@ -1,0 +1,52 @@
+{
+  "id": "A2.113",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 3,
+  "standard": "A2.SEQ.A.2",
+  "difficulty": 2,
+  "prompt": "An arithmetic sequence begins $7, 11, 15, \\dots$ What is its $15$th term?",
+  "answerType": "numeric",
+  "primaryAnswer": "63",
+  "alternativeAnswers": [
+    "63.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Term $15$ is reached by starting at the first term and taking one step fewer than $15$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Term $15$ is reached by starting at the first term and taking one step fewer than $15$."
+    },
+    {
+      "level": "guide",
+      "text": "The common difference is $4$, and there are $14$ steps from term $1$ to term $15$. Use $a_n = a_1 + (n - 1)d$."
+    },
+    {
+      "level": "reveal",
+      "text": "So the fifteenth term is $7 + 14 \\times 4 = 63$."
+    }
+  ],
+  "explanation": [
+    "Subtracting neighbors gives the common difference $11 - 7 = 4$.",
+    "The explicit rule is $a_n = a_1 + (n - 1)d$, so $a_{15} = 7 + 14(4)$.",
+    "Since $14 \\times 4 = 56$, the fifteenth term is $7 + 56 = 63$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Simplify the rule first",
+      "steps": [
+        "The rule $7 + 4(n - 1)$ simplifies to $4n + 3$, which gives $7$ when $n = 1$.",
+        "Substituting $n = 15$ gives $4(15) + 3 = 63$, the same term."
+      ]
+    }
+  ],
+  "tags": [
+    "sequences",
+    "arithmetic-sequence",
+    "explicit-rule"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find a term of an arithmetic sequence with the explicit rule.",
+  "topic": "Arithmetic sequences"
+}

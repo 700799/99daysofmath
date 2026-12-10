@@ -1,0 +1,53 @@
+{
+  "id": "A2.064",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 4,
+  "standard": "A2.RAD.J.1",
+  "difficulty": 2,
+  "prompt": "Solve $\\sqrt{x - 3} = 5$. Give the value of $x$.",
+  "answerType": "numeric",
+  "primaryAnswer": "28",
+  "alternativeAnswers": [
+    "x=28",
+    "x = 28",
+    "28.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The radical is already alone, so use the operation that undoes a square root.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The radical is already alone, so use the operation that undoes a square root."
+    },
+    {
+      "level": "guide",
+      "text": "Square both sides to get $x - 3 = 5^2$, then get $x$ alone."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $x - 3 = 25$, adding $3$ to both sides gives the solution $x = 28$."
+    }
+  ],
+  "explanation": [
+    "Square both sides to remove the root, which gives $x - 3 = 25$.",
+    "Add $3$ to both sides to find $x = 28$.",
+    "Check in the original equation: $\\sqrt{28 - 3} = \\sqrt{25} = 5$, so the answer is $x = 28$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Ask what the inside must be",
+      "steps": [
+        "The only number with a square root of $5$ is $25$, so the inside $x - 3$ must equal $25$.",
+        "The number that is $3$ more than $25$ is $28$, so $x = 28$."
+      ]
+    }
+  ],
+  "tags": [
+    "radical-equation",
+    "square-root"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Solve a one-step square-root equation by squaring both sides.",
+  "topic": "Solving radical equations"
+}

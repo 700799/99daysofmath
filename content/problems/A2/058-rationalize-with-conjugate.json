@@ -1,0 +1,86 @@
+{
+  "id": "A2.058",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 8,
+  "standard": "A2.RAD.F",
+  "difficulty": 3,
+  "prompt": "Which expression equals $\\dfrac{6}{\\sqrt{5} - \\sqrt{2}}$ with a rational denominator?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$2\\sqrt{5} + 2\\sqrt{2}$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$2\\sqrt{5} - 2\\sqrt{2}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$2\\sqrt{3}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{6\\sqrt{5} + 6\\sqrt{2}}{7}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Multiply the top and the bottom by the conjugate of the denominator so the roots cancel.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: $\\dfrac{1}{\\sqrt{2} - 1}$. Multiply top and bottom by $\\sqrt{2} + 1$. The bottom becomes $2 - 1 = 1$, so the result is $\\sqrt{2} + 1$."
+    },
+    {
+      "level": "nudge",
+      "text": "Multiply the top and the bottom by the conjugate of the denominator so the roots cancel."
+    },
+    {
+      "level": "guide",
+      "text": "The conjugate is $\\sqrt{5} + \\sqrt{2}$. The new denominator is $(\\sqrt{5})^2 - (\\sqrt{2})^2 = 5 - 2$. Now simplify the fraction."
+    },
+    {
+      "level": "reveal",
+      "text": "The fraction is $\\frac{6(\\sqrt{5} + \\sqrt{2})}{3} = 2\\sqrt{5} + 2\\sqrt{2}$, which is choice A."
+    }
+  ],
+  "explanation": [
+    "Multiply the top and the bottom by the conjugate $\\sqrt{5} + \\sqrt{2}$, which does not change the value.",
+    "The denominator becomes a difference of squares: $5 - 2 = 3$.",
+    "The numerator becomes $6(\\sqrt{5} + \\sqrt{2})$, and dividing by $3$ gives $2(\\sqrt{5} + \\sqrt{2})$.",
+    "Distributing gives $2\\sqrt{5} + 2\\sqrt{2}$, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Estimate with decimals",
+      "steps": [
+        "Using $\\sqrt{5} \\approx 2.236$ and $\\sqrt{2} \\approx 1.414$, the original is about $6 \\div 0.822 \\approx 7.30$.",
+        "Choice A is about $4.472 + 2.828 = 7.30$, which matches the original value.",
+        "Choices B, C and D are about $1.64$, $3.46$ and $3.13$, so only choice A fits."
+      ]
+    },
+    {
+      "title": "Multiply back to check",
+      "steps": [
+        "If choice A is right, then multiplying it by the denominator $\\sqrt{5} - \\sqrt{2}$ should give $6$.",
+        "The product $2(\\sqrt{5} + \\sqrt{2})(\\sqrt{5} - \\sqrt{2})$ equals $2(5 - 2)$ by the difference of squares.",
+        "That product is $6$, so choice A is the correct expression."
+      ]
+    }
+  ],
+  "tags": [
+    "rationalizing",
+    "conjugate"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Rationalize a two-term denominator with the conjugate.",
+  "topic": "Rationalizing a denominator"
+}

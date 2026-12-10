@@ -1,0 +1,55 @@
+{
+  "id": "A2.066",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 6,
+  "standard": "A2.RAD.J.3",
+  "difficulty": 2,
+  "prompt": "A dropped stone falls $h$ feet in $t$ seconds, where $t = \\dfrac{\\sqrt{h}}{4}$. A stone dropped from a cliff takes $2.5$ seconds to reach the ground. How high is the cliff, in feet?",
+  "answerType": "numeric",
+  "primaryAnswer": "100",
+  "alternativeAnswers": [
+    "100 ft",
+    "100 feet",
+    "100.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Put the known time into the formula, then get the square root alone before you undo it.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Put the known time into the formula, then get the square root alone before you undo it."
+    },
+    {
+      "level": "guide",
+      "text": "Start from $2.5 = \\dfrac{\\sqrt{h}}{4}$ and multiply both sides by $4$ to find what $\\sqrt{h}$ equals."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $\\sqrt{h} = 10$, squaring gives $h = 100$, so the cliff is $100$ feet high."
+    }
+  ],
+  "explanation": [
+    "Replace $t$ with the measured time to get $2.5 = \\dfrac{\\sqrt{h}}{4}$.",
+    "Multiply both sides by $4$ to isolate the radical, which gives $\\sqrt{h} = 10$.",
+    "Square both sides to get $h = 100$, so the cliff is $100$ feet high."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Square the formula first",
+      "steps": [
+        "Squaring both sides of the formula $t = \\dfrac{\\sqrt{h}}{4}$ gives $t^2 = \\dfrac{h}{16}$, which means $h = 16t^2$.",
+        "With $t = 2.5$ the square of the time is $6.25$, and the product $16 \\times 6.25$ is $100$.",
+        "So the cliff is $100$ feet high."
+      ]
+    }
+  ],
+  "tags": [
+    "radical-equation",
+    "square-root-function",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Solve a square-root model for the quantity under the radical.",
+  "topic": "Solving radical equations"
+}

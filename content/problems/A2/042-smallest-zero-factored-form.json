@@ -1,0 +1,54 @@
+{
+  "id": "A2.042",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 2,
+  "standard": "A2.POLY.G",
+  "difficulty": 1,
+  "prompt": "What is the smallest zero of $f(x) = x(x - 4)(x + 7)$?",
+  "answerType": "numeric",
+  "primaryAnswer": "-7",
+  "alternativeAnswers": [
+    "x=-7",
+    "x = -7",
+    "−7"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A product equals zero only when one of its factors equals zero.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A product equals zero only when one of its factors equals zero."
+    },
+    {
+      "level": "guide",
+      "text": "Set each factor to zero: $x = 0$, $x - 4 = 0$ and $x + 7 = 0$. Solve each one and compare the three values."
+    },
+    {
+      "level": "reveal",
+      "text": "The zeros are $0$, $4$ and $-7$, so the smallest zero is $-7$."
+    }
+  ],
+  "explanation": [
+    "A zero makes the output $0$, and a product is $0$ only when a factor is $0$.",
+    "Setting each factor to zero gives $x = 0$, $x = 4$ and $x = -7$.",
+    "The smallest of these three values is $-7$, so that is the answer."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check by substitution",
+      "steps": [
+        "Try $x = -7$: the last factor becomes $-7 + 7 = 0$, so the whole product is $0$.",
+        "Any input below $-7$ makes all three factors negative, so the product is not zero there.",
+        "So no zero is smaller, and the smallest zero is $-7$."
+      ]
+    }
+  ],
+  "tags": [
+    "zeros",
+    "factored-form"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Read the zeros of a polynomial from its factors.",
+  "topic": "Zeros and factors"
+}
