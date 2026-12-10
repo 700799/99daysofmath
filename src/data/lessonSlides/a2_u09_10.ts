@@ -425,7 +425,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'concept', head: 'The asymptote',
     body: 'Halve a number again and again and it gets close to 0 but never reaches it. So the graph of y = a·b^x hugs the line y = 0 without touching it. That line is the horizontal asymptote. Adding a constant k to the function moves the asymptote up to y = k.',
-    table: { head: ['x', '0', '1', '2', '3', '4'], rows: [['8·(½)^x', '8', '4', '2', '1', '0.5']], note: 'Each output is half the one before. None of them is 0.' },
+    table: { head: ['x', '8·(½)^x'], rows: [['0', '8'], ['1', '4'], ['2', '2'], ['3', '1'], ['4', '0.5']], note: 'Each output is half the one before. None of them is 0.' },
     art: asymFig,
     why: 'A positive number times a positive factor is still positive, so no output can ever be 0 or below. Yet each step cuts the distance to 0 by the same fraction, so that distance can be made as small as you like. Close forever, but never there, is exactly what an asymptote means.',
     alt: { title: 'Walk a growth curve backward', text: 'A growth curve has the same asymptote. Follow y = 2^x to the left: 1, then one half, one quarter, one eighth. Going left divides by 2 each step, so the curve flattens onto the x-axis on its left side. Decay curves flatten on the right, growth curves on the left.' },
@@ -449,7 +449,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'example', head: 'Write the rule from a table',
     body: 'A table gives the outputs 5, 10, 20, 40 for x = 0, 1, 2, 3. Write the function, then find y when x = 6.',
-    table: { head: ['x', '0', '1', '2', '3'], rows: [['y', '5', '10', '20', '40']], note: 'Each output is double the one before.' },
+    table: { head: ['x', 'y'], rows: [['0', '5'], ['1', '10'], ['2', '20'], ['3', '40']], note: 'Each output is double the one before.' },
     steps: {
       steps: [
         { tex: R`a = 5`, text: 'The starting value a is the output at x = 0, which the table shows is 5.' },

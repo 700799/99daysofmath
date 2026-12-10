@@ -3,7 +3,7 @@
   "domain": "A2",
   "unit": 5,
   "orderInUnit": 1,
-  "standard": "A2.POLY.F",
+  "standard": "A2.POLY.N",
   "difficulty": 1,
   "prompt": "Which statement describes the end behavior of $f(x) = -2x^4 + 3x - 1$?",
   "answerType": "multiple-choice",

@@ -118,11 +118,12 @@ const detFig = (() => {
 /** Two additions that each cancel z, leading to the solution. */
 const addPairsFig = (() => {
   let b = title('Add pairs so z cancels');
-  b += text(105, 62, 'x + y + z = 6', { size: 13 }) + text(105, 84, 'x + 2y − z = 2', { size: 13 });
+  // Each plus sign is emitted straight after its second equation so the
+  // labels read in order when the drawing is turned into text.
+  b += text(105, 62, 'x + y + z = 6', { size: 13 }) + text(105, 84, 'x + 2y − z = 2', { size: 13 }) + text(28, 84, '+', { size: 14, fill: ROSE });
   b += line(42, 93, 168, 93, INK, 1.8) + text(105, 113, '2x + 3y = 8', { size: 13, fill: EMR });
-  b += text(295, 62, '2x − y + z = 3', { size: 13 }) + text(295, 84, 'x + 2y − z = 2', { size: 13 });
+  b += text(295, 62, '2x − y + z = 3', { size: 13 }) + text(295, 84, 'x + 2y − z = 2', { size: 13 }) + text(218, 84, '+', { size: 14, fill: ROSE });
   b += line(232, 93, 358, 93, INK, 1.8) + text(295, 113, '3x + y = 5', { size: 13, fill: EMR });
-  b += text(28, 84, '+', { size: 14, fill: ROSE }) + text(218, 84, '+', { size: 14, fill: ROSE });
   b += arrow(120, 122, 160, 144, INK, 1.8) + arrow(280, 122, 240, 144, INK, 1.8);
   b += rect(105, 148, 190, 34, SKY, soft(SKY), 2) + text(200, 170, 'two equations in x and y', { size: 12 });
   b += arrow(200, 184, 200, 204, INK, 1.8);
@@ -640,8 +641,8 @@ const U11: LessonSlide[] = [
     body: 'With numbers, 3 × 5 and 5 × 3 are equal. With matrices the order matters. Swapping the order changes which rows meet which columns, so the product usually changes. Keep the order the problem gives, and put A⁻¹ on the left when you solve AX = B.',
     compare: {
       cols: [
-        { title: 'AB', tex: `${M([[1, 2], [3, 4]])}${M([[0, 1], [1, 0]])} = ${M([[2, 1], [4, 3]])}`, lines: ['The columns of A trade places'], tone: 'accent' },
-        { title: 'BA', tex: `${M([[0, 1], [1, 0]])}${M([[1, 2], [3, 4]])} = ${M([[3, 4], [1, 2]])}`, lines: ['The rows of A trade places'], tone: 'warn' },
+        { title: 'A times B', tex: `${M([[1, 2], [3, 4]])}${M([[0, 1], [1, 0]])} = ${M([[2, 1], [4, 3]])}`, lines: ['The columns of A trade places'], tone: 'accent' },
+        { title: 'B times A', tex: `${M([[0, 1], [1, 0]])}${M([[1, 2], [3, 4]])} = ${M([[3, 4], [1, 2]])}`, lines: ['The rows of A trade places'], tone: 'warn' },
       ],
       note: 'Same two matrices, different order, different answer.',
     },
@@ -791,9 +792,9 @@ const U12: LessonSlide[] = [
       answer: 'a_8 = 384',
     },
     table: {
-      head: ['n', '1', '2', '3', '4', '5', '6', '7', '8'],
-      rows: [['aₙ', '3', '6', '12', '24', '48', '96', '192', '384']],
-      note: 'Each entry is double the one to its left.',
+      head: ['n', 'aₙ'],
+      rows: [['1', '3'], ['2', '6'], ['3', '12'], ['4', '24'], ['5', '48'], ['6', '96'], ['7', '192'], ['8', '384']],
+      note: 'Each entry is double the one above it.',
     },
     alt: { title: 'Keep doubling', text: 'Eight terms is short enough to list. Start at 3 and double each time: 3, 6, 12, 24, 48, 96, 192, 384. Count the positions to be sure the last one is the eighth. Listing is safe for small term numbers, and it is a good check on the exponent in the formula.' },
   },
