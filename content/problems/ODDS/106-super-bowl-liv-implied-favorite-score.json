@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.106",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 6,
+  "standard": "ODDS.MODEL.D.3",
+  "difficulty": 2,
+  "prompt": "Super Bowl LIV had a spread of $1.5$ points (Chiefs favored) and an over/under total of $53$. Use $\\text{favorite} = \\dfrac{\\text{total} + \\text{spread}}{2}$ to find the score the two lines imply for the Chiefs.",
+  "answerType": "numeric",
+  "primaryAnswer": "27.25",
+  "alternativeAnswers": [
+    "27.25 points",
+    "27 1/4",
+    "109/4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The two implied scores add to the total and differ by the spread, so the favorite gets the bigger half.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The two implied scores add to the total and differ by the spread, so the favorite gets the bigger half."
+    },
+    {
+      "level": "guide",
+      "text": "Add the total and the spread, $53 + 1.5$, and then halve the result."
+    },
+    {
+      "level": "reveal",
+      "text": "Half of $54.5$ is $27.25$, so the lines imply $27.25$ points for the Chiefs."
+    }
+  ],
+  "explanation": [
+    "Add the total and the spread, which counts the favorite twice: $53 + 1.5 = 54.5$.",
+    "Halve that sum to get the favorite alone: $54.5 \\div 2 = 27.25$.",
+    "The implied score for the Chiefs is $27.25$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the middle",
+      "steps": [
+        "Half the total is $53 \\div 2 = 26.5$, the score for each of two even teams.",
+        "Half the spread is $1.5 \\div 2 = 0.75$, and the favorite sits that far above the middle.",
+        "So the implied score for the Chiefs is $26.5 + 0.75 = 27.25$ points."
+      ]
+    }
+  ],
+  "tags": [
+    "implied-score",
+    "sum-and-difference",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Find the favorite's implied score from a spread and a total.",
+  "topic": "Implied team scores"
+}

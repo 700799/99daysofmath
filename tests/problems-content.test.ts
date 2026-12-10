@@ -29,8 +29,8 @@ const EXPECTED_BY_DOMAIN: Record<string, { count: number; units: number }> = {
 };
 
 describe('problems bank — structure', () => {
-  it('contains exactly 1780 problems', () => {
-    expect(PROBLEMS).toHaveLength(1780);
+  it('contains exactly 1800 problems', () => {
+    expect(PROBLEMS).toHaveLength(1800);
   });
 
   it('every id is globally unique', () => {

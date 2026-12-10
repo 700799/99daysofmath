@@ -1,0 +1,59 @@
+{
+  "id": "ODDS.114",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 4,
+  "standard": "ODDS.ODDS.B.2",
+  "difficulty": 2,
+  "prompt": "Before the 2004 NBA Finals the Lakers were listed at $-700$ and the Pistons at $+500$. Find both implied probabilities and add them. What is the margin in this market? Give a percent to one decimal place.",
+  "answerType": "numeric",
+  "primaryAnswer": "4.2",
+  "alternativeAnswers": [
+    "4.2%",
+    "4.17",
+    "4.17%",
+    "4.167"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "Turn each price into an implied probability, then see how far the two together run past 100%.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Turn each price into an implied probability, then see how far the two together run past 100%."
+    },
+    {
+      "level": "guide",
+      "text": "The Lakers are $700 \\div 800$ and the Pistons are $100 \\div 600$. Add the two percents and subtract $100\\%$."
+    },
+    {
+      "level": "reveal",
+      "text": "$87.5\\% + 16.7\\% \\approx 104.2\\%$, so the margin is about $4.2\\%$."
+    }
+  ],
+  "explanation": [
+    "The Lakers' price gives stake over total returned: $700 \\div (700 + 100) = 700 \\div 800 = 87.5\\%$.",
+    "The Pistons' price gives stake over total returned: $100 \\div (500 + 100) = 100 \\div 600 \\approx 16.67\\%$.",
+    "Add the two implied probabilities together: $87.5\\% + 16.67\\% = 104.17\\%$.",
+    "The margin is the part above $100\\%$, which is about $4.2\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Work in fractions",
+      "steps": [
+        "The two implied probabilities are $\\dfrac{7}{8}$ and $\\dfrac{1}{6}$, which are $\\dfrac{21}{24}$ and $\\dfrac{4}{24}$.",
+        "They add to $\\dfrac{25}{24}$, which is $\\dfrac{1}{24}$ more than one whole.",
+        "One twenty-fourth is about $4.2\\%$, so that is the margin."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "margin",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Find the margin in a real two-way series market.",
+  "topic": "Margin"
+}

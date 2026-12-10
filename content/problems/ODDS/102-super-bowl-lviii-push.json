@@ -1,0 +1,74 @@
+{
+  "id": "ODDS.102",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 2,
+  "standard": "ODDS.MODEL.D.2",
+  "difficulty": 1,
+  "prompt": "In Super Bowl LVIII the over/under total was $47$. The Chiefs beat the 49ers $25$–$22$. What was the result for the total?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Over, because the game went to overtime",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Under, because $25$ is less than $47$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "A push, because the scores add to exactly $47$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "Over, because the Chiefs won",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The total compares both scores added together with the line, whoever won the game.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The total compares both scores added together with the line, whoever won the game."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $25 + 22$ and compare it with the line of $47$. More is over, fewer is under, equal is a push."
+    },
+    {
+      "level": "reveal",
+      "text": "The scores add to $47$, exactly the line, so it is a push: choice C."
+    }
+  ],
+  "explanation": [
+    "Add the two final scores to get the points scored: $25 + 22 = 47$.",
+    "Compare with the line: $47$ points against a line of $47$ are equal.",
+    "Equal to the line is called a push, so the answer is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the other choices",
+      "steps": [
+        "Overtime and the name of the winner do not matter for a total, so choices A and D give wrong reasons.",
+        "Choice B compares only one score with the line, but the total uses both scores.",
+        "That leaves choice C, and $25 + 22 = 47$ confirms the push."
+      ]
+    }
+  ],
+  "tags": [
+    "over-under",
+    "push",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Recognise a push on a total.",
+  "topic": "Totals"
+}

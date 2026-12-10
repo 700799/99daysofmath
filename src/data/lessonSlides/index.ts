@@ -30,6 +30,7 @@ import { ODDS_SLIDES_U03_04 } from './odds_u03_04';
 import { ODDS_SLIDES_U05_06 } from './odds_u05_06';
 import { ODDS_SLIDES_U07_08 } from './odds_u07_08';
 import { ODDS_SLIDES_U09_10 } from './odds_u09_10';
+import { ODDS_SLIDES_U11_12 } from './odds_u11_12';
 
 export type { LessonSlide, SlideBank } from './types';
 
@@ -66,4 +67,5 @@ export const LESSON_SLIDES: SlideBank = {
   ...ODDS_SLIDES_U05_06,
   ...ODDS_SLIDES_U07_08,
   ...ODDS_SLIDES_U09_10,
+  ...ODDS_SLIDES_U11_12,
 };

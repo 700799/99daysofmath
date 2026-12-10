@@ -1,0 +1,57 @@
+{
+  "id": "ODDS.113",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 3,
+  "standard": "ODDS.ODDS.A.3",
+  "difficulty": 2,
+  "prompt": "Before the 2016 NBA Finals the Cavaliers were listed at $+180$. What is the implied probability of that price? Give a percent to one decimal place.",
+  "answerType": "numeric",
+  "primaryAnswer": "35.7",
+  "alternativeAnswers": [
+    "35.7%",
+    "35.71",
+    "35.71%",
+    "0.357"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "A plus price tells you the points won on a stake of 100, and the chance is stake over total returned.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A plus price tells you the points won on a stake of 100, and the chance is stake over total returned."
+    },
+    {
+      "level": "guide",
+      "text": "The stake is $100$ and the total returned is $100 + 180 = 280$. Work out $100 \\div 280$."
+    },
+    {
+      "level": "reveal",
+      "text": "$100 \\div 280 \\approx 0.357$, so the implied probability is about $35.7\\%$."
+    }
+  ],
+  "explanation": [
+    "A price of $+180$ means a stake of $100$ points wins $180$ points.",
+    "The total returned is stake plus profit, $100 + 180 = 280$.",
+    "Implied probability is $100 \\div 280 \\approx 0.357$, which is about $35.7\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Simplify the fraction",
+      "steps": [
+        "Dividing top and bottom by $20$, the fraction $\\dfrac{100}{280}$ simplifies to $\\dfrac{5}{14}$.",
+        "One fourteenth is about $7.14\\%$, so five of them are about $35.7\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "implied-probability",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Convert a plus moneyline to an implied probability.",
+  "topic": "Series prices"
+}

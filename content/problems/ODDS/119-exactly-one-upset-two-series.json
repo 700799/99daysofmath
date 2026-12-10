@@ -1,0 +1,70 @@
+{
+  "id": "ODDS.119",
+  "domain": "ODDS",
+  "unit": 12,
+  "orderInUnit": 9,
+  "standard": "ODDS.PROB.E.3",
+  "difficulty": 3,
+  "prompt": "The 2004 and 2025 NBA Finals both listed the underdog at $+500$ and the favorite at $-700$. With the margin removed, each underdog's fair chance is $0.16$. Treat the two series as independent. What is the probability that exactly one of the two underdogs wins? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.2688",
+  "alternativeAnswers": [
+    "26.88%",
+    "0.269",
+    "26.9%",
+    ".2688"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "Exactly one upset can happen in two different orders, and each order needs one upset and one favorite win.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try an easier chance first: two underdogs at $0.5$ each. Exactly one wins in two ways, each with chance $0.5 \\times 0.5 = 0.25$, for $0.5$ in total. Now use $0.16$ and $0.84$."
+    },
+    {
+      "level": "nudge",
+      "text": "Exactly one upset can happen in two different orders, and each order needs one upset and one favorite win."
+    },
+    {
+      "level": "guide",
+      "text": "A favorite wins with chance $1 - 0.16 = 0.84$. One order has chance $0.16 \\times 0.84$. There are two such orders."
+    },
+    {
+      "level": "reveal",
+      "text": "Two orders at $0.16 \\times 0.84$ each give $2 \\times 0.1344$, so the probability is $0.2688$."
+    }
+  ],
+  "explanation": [
+    "Each favorite wins its series with chance $1 - 0.16 = 0.84$.",
+    "An upset in the first series only has chance $0.16 \\times 0.84 = 0.1344$, because independent chances multiply.",
+    "An upset in the second series only has the same chance, $0.84 \\times 0.16 = 0.1344$.",
+    "These two cases cannot both happen, so add them: $0.1344 + 0.1344 = 0.2688$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Subtract the other cases",
+      "steps": [
+        "No upsets has chance $0.84^2 = 0.7056$ and two upsets has chance $0.16^2 = 0.0256$.",
+        "Everything else is exactly one upset: $1 - 0.7056 - 0.0256 = 0.2688$."
+      ]
+    },
+    {
+      "title": "Count out of 10 000 pairs",
+      "steps": [
+        "In $10\\,000$ pairs of series, the first underdog wins about $1600$ times, and the second favorite wins $84\\%$ of those, which is $1344$.",
+        "By the same count the second underdog alone wins $1344$ times, so exactly one upset happens $2688$ times in $10\\,000$, or $0.2688$."
+      ]
+    }
+  ],
+  "tags": [
+    "independent-events",
+    "upsets",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Find the chance of exactly one upset in two independent series.",
+  "topic": "Upsets"
+}

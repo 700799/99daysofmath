@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.105",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 5,
+  "standard": "ODDS.MODEL.D.2",
+  "difficulty": 2,
+  "prompt": "In Super Bowl LII the over/under total was $49$. The Eagles beat the Patriots $41$–$33$. By how many points did the game go over the total?",
+  "answerType": "numeric",
+  "primaryAnswer": "25",
+  "alternativeAnswers": [
+    "25 points",
+    "+25",
+    "25.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "First find how many points both teams scored together, then measure the gap to the line.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "First find how many points both teams scored together, then measure the gap to the line."
+    },
+    {
+      "level": "guide",
+      "text": "The points scored are $41 + 33$. Subtract the line of $49$ from that sum."
+    },
+    {
+      "level": "reveal",
+      "text": "The game had $74$ points and $74 - 49 = 25$, so it went over by $25$ points."
+    }
+  ],
+  "explanation": [
+    "Add the two final scores to get the points scored: $41 + 33 = 74$.",
+    "The line was $49$, and $74$ is more than $49$, so the game went over.",
+    "The gap is $74 - 49 = 25$, so the game went over by $25$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count up from one score",
+      "steps": [
+        "Starting from the Eagles' $41$, the line of $49$ is reached after $49 - 41 = 8$ more points.",
+        "The Patriots scored $33$, which is $33 - 8 = 25$ points beyond the line."
+      ]
+    }
+  ],
+  "tags": [
+    "over-under",
+    "totals",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find how far a game finished over its total.",
+  "topic": "Totals"
+}

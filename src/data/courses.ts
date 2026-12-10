@@ -94,7 +94,7 @@ export const COURSES: Course[] = [
     color: DOMAIN_COLORS.ODDS,
     kicker: 'Probability in the real world',
     blurb:
-      'The mathematics of chance, told with sports: probability from a record, reading odds, the margin, expected value, streaks, Pythagorean expectation, ratings, scoring models, and telling luck from skill. A math course, with nothing to wager.',
+      'The mathematics of chance, told with sports: probability from a record, reading odds, the margin, expected value, streaks, Pythagorean expectation, ratings, scoring models, telling luck from skill, and the point spreads and over/unders of real Super Bowls and NBA Finals. A math course, with nothing to wager.',
     strands: [{ domain: 'ODDS', label: 'Sports Odds' }],
   },
   {

@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.103",
+  "domain": "ODDS",
+  "unit": 11,
+  "orderInUnit": 3,
+  "standard": "ODDS.MODEL.D.1",
+  "difficulty": 2,
+  "prompt": "In Super Bowl LX the Seahawks were favored by $4.5$ points. They beat the Patriots $29$–$13$. What is the favorite's margin minus the spread?",
+  "answerType": "numeric",
+  "primaryAnswer": "11.5",
+  "alternativeAnswers": [
+    "+11.5",
+    "11.5 points",
+    "11 1/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find how many points the favorite won by first, and only then bring in the spread.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find how many points the favorite won by first, and only then bring in the spread."
+    },
+    {
+      "level": "guide",
+      "text": "The margin is $29 - 13$. Subtract the spread of $4.5$ from that margin."
+    },
+    {
+      "level": "reveal",
+      "text": "The margin is $16$ and $16 - 4.5 = 11.5$, so the answer is $11.5$ points."
+    }
+  ],
+  "explanation": [
+    "The margin is the favorite score minus the underdog score: $29 - 13 = 16$.",
+    "Subtract the spread from the margin: $16 - 4.5 = 11.5$.",
+    "The result is $11.5$, which is above zero, so the Seahawks covered."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Handicap the favorite score",
+      "steps": [
+        "Take the spread off the Seahawks first: $29 - 4.5 = 24.5$.",
+        "Compare with the Patriots: $24.5 - 13 = 11.5$, the same answer."
+      ]
+    }
+  ],
+  "tags": [
+    "point-spread",
+    "cover",
+    "real-data",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Compute margin minus spread for a favorite that covers.",
+  "topic": "Point spreads"
+}
