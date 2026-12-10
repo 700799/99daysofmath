@@ -1,0 +1,65 @@
+{
+  "id": "ODDS.099",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 9,
+  "standard": "ODDS.PROB.E.2",
+  "difficulty": 3,
+  "prompt": "For an evenly matched team with $p = 0.5$, the standard error of the winning percentage is $\\sqrt{\\frac{0.5 \\times 0.5}{n}} = \\frac{0.5}{\\sqrt{n}}$. How many games $n$ are needed for the standard error to shrink to $0.025$?",
+  "answerType": "numeric",
+  "primaryAnswer": "400",
+  "alternativeAnswers": [
+    "400 games"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Set the shortened formula equal to the target and find the square root of the number of games first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a larger standard error first. For a standard error of $0.05$, solve $\\frac{0.5}{\\sqrt{n}} = 0.05$: the square root of $n$ must be $10$, so $n$ is $100$. Follow the same two moves for the smaller target."
+    },
+    {
+      "level": "nudge",
+      "text": "Set the shortened formula equal to the target and find the square root of the number of games first."
+    },
+    {
+      "level": "guide",
+      "text": "From $\\frac{0.5}{\\sqrt{n}} = 0.025$, the square root is $\\sqrt{n} = 0.5 \\div 0.025$. How many times does $0.025$ fit into $0.5$?"
+    },
+    {
+      "level": "reveal",
+      "text": "The square root of $n$ is $20$, and $20^2 = 400$, so the team needs $400$ games."
+    }
+  ],
+  "explanation": [
+    "Set the formula equal to the target: $\\frac{0.5}{\\sqrt{n}} = 0.025$.",
+    "Solve for the square root by dividing: $\\sqrt{n} = 0.5 \\div 0.025 = 20$.",
+    "Square both sides to undo the root: $n = 20^2 = 400$.",
+    "The standard error shrinks to $0.025$ only after $400$ games."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale from 100 games",
+      "steps": [
+        "At $100$ games the standard error is $\\frac{0.5}{10} = 0.05$.",
+        "The target of $0.025$ is half of that, and halving the standard error needs four times the games.",
+        "Four times $100$ is $400$ games."
+      ]
+    },
+    {
+      "title": "Check by substitution",
+      "steps": [
+        "Test $n = 400$ in the full formula: $\\frac{0.25}{400} = 0.000625$.",
+        "The square root of $0.000625$ is $0.025$, because $0.025 \\times 0.025 = 0.000625$.",
+        "So $400$ games gives exactly the target standard error."
+      ]
+    }
+  ],
+  "tags": [
+    "standard-error",
+    "sample-size",
+    "solve-equation"
+  ],
+  "estimatedSeconds": 110
+}

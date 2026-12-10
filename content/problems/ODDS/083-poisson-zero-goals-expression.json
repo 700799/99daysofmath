@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.083",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 3,
+  "standard": "ODDS.MODEL.B.1",
+  "difficulty": 2,
+  "prompt": "A team averages $\\lambda = 2$ goals per match. The Poisson model says $P(k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}$. Which expression is the chance the team scores exactly $0$ goals?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$e^{-2}$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$2e^{-2}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$1 - e^{-2}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{1}{2}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Put zero in place of the letter that counts goals and remember what any number to the power zero equals.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Put zero in place of the letter that counts goals and remember what any number to the power zero equals."
+    },
+    {
+      "level": "guide",
+      "text": "With $k = 0$ the formula reads $\\frac{2^0 e^{-2}}{0!}$. Both $2^0$ and $0!$ have the same simple value."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $2^0 = 1$ and $0! = 1$, the chance is $e^{-2}$, which is choice A."
+    }
+  ],
+  "explanation": [
+    "Zero goals means $k = 0$, so substitute $k = 0$ and $\\lambda = 2$ into the formula.",
+    "The formula becomes $\\frac{2^0 e^{-2}}{0!}$, and both $2^0$ and $0!$ equal $1$.",
+    "So the chance of zero goals is $e^{-2}$, about $0.135$, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check the other choices",
+      "steps": [
+        "Choice B, $2e^{-2}$, is the formula with $k = 1$, the chance of exactly one goal.",
+        "Choice C, $1 - e^{-2}$, is the chance of at least one goal, the opposite event.",
+        "Choice D ignores the model, so the only expression for zero goals is choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "poisson",
+    "formula",
+    "zero-events"
+  ],
+  "estimatedSeconds": 50
+}

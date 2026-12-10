@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.098",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 8,
+  "standard": "ODDS.PROB.E.6",
+  "difficulty": 3,
+  "prompt": "Ava and Ben compare free throws. First half of the season: Ava makes $9$ of $10$ and Ben makes $72$ of $90$. Second half: Ava makes $45$ of $90$ and Ben makes $4$ of $10$. Ava has the higher percentage in each half. Over the WHOLE season, by how many percentage points does Ben's percentage beat Ava's?",
+  "answerType": "numeric",
+  "primaryAnswer": "22",
+  "alternativeAnswers": [
+    "22%",
+    "22 points",
+    "0.22"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A whole-season percentage comes from season totals, so combine the makes and the attempts for each player first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version first. A player who makes $1$ of $2$ and then $3$ of $8$ has made $4$ of $10$ in all, which is $40\\%$. The halves are combined by adding makes and adding attempts, not by averaging the two percentages."
+    },
+    {
+      "level": "nudge",
+      "text": "A whole-season percentage comes from season totals, so combine the makes and the attempts for each player first."
+    },
+    {
+      "level": "guide",
+      "text": "Ava's totals are $9 + 45 = 54$ makes in $10 + 90 = 100$ shots. Ben's totals are $72 + 4 = 76$ makes in $90 + 10 = 100$ shots."
+    },
+    {
+      "level": "reveal",
+      "text": "Ava shot $54\\%$ and Ben shot $76\\%$ overall, so Ben is ahead by $22$ percentage points."
+    }
+  ],
+  "explanation": [
+    "Add Ava's makes and attempts: $9 + 45 = 54$ makes in $10 + 90 = 100$ shots, which is $54\\%$.",
+    "Add Ben's makes and attempts: $72 + 4 = 76$ makes in $90 + 10 = 100$ shots, which is $76\\%$.",
+    "Subtract the percentages: $76 - 54 = 22$, so Ben leads by $22$ percentage points overall.",
+    "This is Simpson's paradox: Ben took most of his shots in the easier first half, and Ava took most of hers in the harder second half."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count the makes directly",
+      "steps": [
+        "Both players took exactly $100$ shots over the season, so makes can be compared directly.",
+        "Ben made $76$ and Ava made $54$, a gap of $22$ makes.",
+        "Out of $100$ shots each, $22$ makes is $22$ percentage points."
+      ]
+    },
+    {
+      "title": "Use weighted averages",
+      "steps": [
+        "Ava's season is $10\\%$ of her shots at $90\\%$ and $90\\%$ of her shots at $50\\%$: $0.1 \\times 90 + 0.9 \\times 50 = 54$.",
+        "Ben's season is $90\\%$ of his shots at $80\\%$ and $10\\%$ at $40\\%$: $0.9 \\times 80 + 0.1 \\times 40 = 76$.",
+        "The weights differ, which is why Ben ends $22$ points ahead."
+      ]
+    }
+  ],
+  "tags": [
+    "simpsons-paradox",
+    "percentages",
+    "fair-comparison",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.093",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 3,
+  "standard": "ODDS.PROB.E.2",
+  "difficulty": 2,
+  "prompt": "The standard error of a winning percentage is $\\sqrt{\\frac{p(1-p)}{n}}$. Find the standard error for a team with true win chance $p = 0.5$ over $n = 100$ games. Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.05",
+  "alternativeAnswers": [
+    ".05",
+    "0.050",
+    "5%",
+    "1/20"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Work from the inside of the square root outwards, starting with the product on top of the fraction.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Work from the inside of the square root outwards, starting with the product on top of the fraction."
+    },
+    {
+      "level": "guide",
+      "text": "The top is $0.5 \\times 0.5 = 0.25$. Divide by $100$ to get $0.0025$, then look for the number whose square is $0.0025$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $0.05 \\times 0.05 = 0.0025$, the standard error is $0.05$."
+    }
+  ],
+  "explanation": [
+    "Start with the top of the fraction: $p(1-p) = 0.5 \\times 0.5 = 0.25$.",
+    "Divide by the number of games: $0.25 \\div 100 = 0.0025$.",
+    "Take the square root: $\\sqrt{0.0025} = 0.05$, so the standard error is $0.05$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Split the square root",
+      "steps": [
+        "The square root of a fraction is the root of the top over the root of the bottom.",
+        "That gives $\\frac{\\sqrt{0.25}}{\\sqrt{100}} = \\frac{0.5}{10}$.",
+        "Dividing gives $0.05$, the same standard error."
+      ]
+    }
+  ],
+  "tags": [
+    "standard-error",
+    "square-root",
+    "sample-size"
+  ],
+  "estimatedSeconds": 60
+}

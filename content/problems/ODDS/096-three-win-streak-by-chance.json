@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.096",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 6,
+  "standard": "ODDS.PROB.E.4",
+  "difficulty": 2,
+  "prompt": "A team wins each game with chance $\\frac{1}{2}$, and the games are independent. What is the chance it wins its next $3$ games in a row? Give a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/8",
+  "alternativeAnswers": [
+    "0.125",
+    ".125",
+    "12.5%"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A streak needs every game in it to be won, and independent chances combine by multiplying.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A streak needs every game in it to be won, and independent chances combine by multiplying."
+    },
+    {
+      "level": "guide",
+      "text": "Multiply one half for each of the three games: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2}$. The first two make $\\frac{1}{4}$."
+    },
+    {
+      "level": "reveal",
+      "text": "Halving $\\frac{1}{4}$ gives $\\frac{1}{8}$, so the chance of three wins in a row is $\\frac{1}{8}$."
+    }
+  ],
+  "explanation": [
+    "The streak needs a win in game one, game two and game three.",
+    "The games are independent, so multiply: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2}$.",
+    "The product is $\\frac{1}{8}$, so the chance of the streak is $\\frac{1}{8}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List every outcome",
+      "steps": [
+        "Three games can go $2 \\times 2 \\times 2 = 8$ ways, such as WWW, WWL and LWL.",
+        "All $8$ ways are equally likely, and only WWW is three wins in a row.",
+        "One way out of $8$ gives a chance of $\\frac{1}{8}$."
+      ]
+    }
+  ],
+  "tags": [
+    "streaks",
+    "independence",
+    "fractions",
+    "word-problem"
+  ],
+  "estimatedSeconds": 55
+}

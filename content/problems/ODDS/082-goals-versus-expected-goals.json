@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.082",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 2,
+  "standard": "ODDS.MODEL.A.2",
+  "difficulty": 1,
+  "prompt": "In one match the Falcons had an expected goals total of $1.8$ and scored $3$ goals. Which statement fits these numbers?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The Falcons scored $1.8$ fewer goals than their shots predicted",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The Falcons scored $1.2$ more goals than their shots predicted",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The Falcons took exactly $3$ shots",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The Falcons will score $1.8$ goals in their next match",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Compare the goals that were really scored with the total that the shot chances predicted.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Compare the goals that were really scored with the total that the shot chances predicted."
+    },
+    {
+      "level": "guide",
+      "text": "Subtract the expected goals from the real goals: $3 - 1.8$. A positive result means more goals than predicted."
+    },
+    {
+      "level": "reveal",
+      "text": "The difference is $3 - 1.8 = 1.2$, so the Falcons scored $1.2$ more than predicted: choice B."
+    }
+  ],
+  "explanation": [
+    "Expected goals is what the shot chances add up to, so it is the prediction to compare with.",
+    "Subtract the prediction from the real goals: $3 - 1.8 = 1.2$.",
+    "The Falcons scored $1.2$ more goals than their shots predicted, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the other choices",
+      "steps": [
+        "Choice A has the comparison backwards, because $3$ is larger than $1.8$, not smaller.",
+        "Expected goals says nothing about the number of shots or about the next match, so C and D do not follow.",
+        "Only choice B matches the gap of $1.2$ goals between real and expected."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-goals",
+    "compare",
+    "subtraction",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.089",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 9,
+  "standard": "ODDS.MODEL.B.3",
+  "difficulty": 3,
+  "prompt": "The Comets average $0.5$ goals and the Falcons average $1.5$ goals, and the two scores are independent. Use $e^{-0.5} \\approx 0.607$ and $e^{-1.5} \\approx 0.223$. What is the chance that BOTH teams score at least one goal? Give a decimal to $3$ places.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.305",
+  "alternativeAnswers": [
+    ".305",
+    "0.3054",
+    "0.31"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "The given numbers are chances of scoring nothing, so first turn each one into a chance of scoring something.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try one team first. If a team has a $0.6$ chance of scoring zero goals, then its chance of scoring at least one goal is $1 - 0.6 = 0.4$. Do the same for each team here before combining them."
+    },
+    {
+      "level": "nudge",
+      "text": "The given numbers are chances of scoring nothing, so first turn each one into a chance of scoring something."
+    },
+    {
+      "level": "guide",
+      "text": "The Comets score at least once with chance $1 - 0.607 = 0.393$, and the Falcons with chance $1 - 0.223 = 0.777$. Independent chances are multiplied."
+    },
+    {
+      "level": "reveal",
+      "text": "Multiply $0.393 \\times 0.777 \\approx 0.305$, so both teams score with a chance of about $0.305$."
+    }
+  ],
+  "explanation": [
+    "The chance a team scores at least one goal is $1$ minus its chance of scoring zero.",
+    "For the Comets that is $1 - 0.607 = 0.393$, and for the Falcons it is $1 - 0.223 = 0.777$.",
+    "The scores are independent, so multiply: $0.393 \\times 0.777 \\approx 0.305$.",
+    "The chance that both teams score is about $0.305$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Subtract the unwanted cases",
+      "steps": [
+        "Both teams score unless the Comets get zero or the Falcons get zero.",
+        "The chance that at least one team gets zero is $0.607 + 0.223 - 0.607 \\times 0.223 \\approx 0.695$.",
+        "Subtract from one: $1 - 0.695 = 0.305$, the same answer."
+      ]
+    },
+    {
+      "title": "Think of 1000 matches",
+      "steps": [
+        "In $1000$ matches the Comets score in about $393$ of them.",
+        "The Falcons score in about $77.7\\%$ of those, and $393 \\times 0.777 \\approx 305$ matches.",
+        "So both teams score in about $305$ of $1000$ matches, a chance of $0.305$."
+      ]
+    }
+  ],
+  "tags": [
+    "poisson",
+    "complement",
+    "independence",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110
+}

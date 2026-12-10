@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.097",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 7,
+  "standard": "ODDS.PROB.E.5",
+  "difficulty": 2,
+  "prompt": "The Falcons' true skill level is a win chance of $0.6$. In a $50$-game season they win $34$ games. Splitting the result into a skill part and a luck part, how many of the wins came from luck?",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [
+    "4 wins",
+    "+4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Work out how many wins skill alone would be expected to give, because luck is whatever is left over.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Work out how many wins skill alone would be expected to give, because luck is whatever is left over."
+    },
+    {
+      "level": "guide",
+      "text": "The skill part is $0.6 \\times 50 = 30$ wins. Compare that with the $34$ wins the Falcons really had."
+    },
+    {
+      "level": "reveal",
+      "text": "The luck part is $34 - 30 = 4$, so four of the wins came from luck."
+    }
+  ],
+  "explanation": [
+    "The skill part is the number of wins expected from the true win chance: $0.6 \\times 50 = 30$.",
+    "The result equals skill plus luck, so the luck part is the result minus the skill part.",
+    "That is $34 - 30 = 4$, so luck added $4$ wins this season."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare percentages",
+      "steps": [
+        "The Falcons' winning percentage was $34 \\div 50 = 0.68$, which is $0.08$ above their skill level.",
+        "The extra $0.08$ over $50$ games is $0.08 \\times 50 = 4$ wins.",
+        "So the luck part of the season is $4$ wins."
+      ]
+    }
+  ],
+  "tags": [
+    "skill-and-luck",
+    "expected-wins",
+    "subtraction",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}
