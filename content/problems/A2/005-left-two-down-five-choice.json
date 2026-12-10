@@ -48,7 +48,7 @@
     }
   ],
   "explanation": [
-    "Compare with $f(x - h) + k$: here $x + 2 = x - (-2)$, so $h = -2$ and $k = -5$.",
+    "Compare the rule with $f(x - h) + k$: here $x + 2 = x - (-2)$, so $h = -2$ and $k = -5$.",
     "A negative $h$ moves the graph left, so it shifts left $2$.",
     "A negative $k$ moves the graph down, so it shifts down $5$, which is choice B."
   ],

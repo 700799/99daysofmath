@@ -37,7 +37,7 @@
     "A reflection in the $x$-axis and a stretch by $3$ multiply every output by $-3$, so $a = -3$.",
     "Left $2$ replaces $x$ with $x + 2$, and up $6$ adds $6$, so $g(x) = -3|x + 2| + 6$.",
     "At the input $x = 1$ the absolute value is $|1 + 2| = 3$.",
-    "Then $g(1) = -3(3) + 6 = -9 + 6 = -3$, so the answer is $-3$."
+    "Then the rule gives $g(1) = -3(3) + 6 = -9 + 6 = -3$, so the answer is $-3$."
   ],
   "alternativeExplanations": [
     {
@@ -45,7 +45,7 @@
       "steps": [
         "The shift left $2$ means the input $1$ on $g$ uses the input $1 + 2 = 3$ on the parent.",
         "The parent gives $|3| = 3$, and the reflection with the stretch turns that height into $-9$.",
-        "Shifting up $6$ gives $-9 + 6 = -3$, so $g(1) = -3$."
+        "Shifting up $6$ then gives the final height $-9 + 6 = -3$, so $g(1) = -3$."
       ]
     },
     {

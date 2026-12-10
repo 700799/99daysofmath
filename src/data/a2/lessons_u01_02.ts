@@ -22,7 +22,7 @@ export const A2_LESSONS_U01_02: Lesson[] = [
       { q: 'Find the inverse of f(x) = 2x − 6.', steps: ['Write y = 2x − 6, then swap x and y: x = 2y − 6.', 'Add 6 to both sides: x + 6 = 2y.', 'Divide by 2: y = (x + 6) ÷ 2. Check: f(5) = 4 and (4 + 6) ÷ 2 = 5.'], answer: 'f⁻¹(x) = (x + 6) ÷ 2' },
     ],
     practice: [
-      { q: 'If f(x) = 2x² − 5, what is f(3)?', answers: ['13'], steps: ['The notation f(3) means every x in the rule is replaced by 3.', 'Squaring comes before multiplying, and 3² is 9.', 'Doubling that square gives 2 × 9 = 18.', 'Subtracting 5 from 18 leaves the output, which is 13.'] },
+      { q: 'If f(x) = 2x² − 5, what is f(3)?', answers: ['13'], steps: ['The notation f(3) means every x in the rule is replaced by 3.', 'Squaring comes before multiplying, and 3² is 9.', 'Doubling that square gives 2 × 9, which is 18.', 'Subtracting 5 from 18 leaves the output, which is 13.'] },
       { q: 'Let f(x) = 4x + 8. What is f⁻¹(20)?', answers: ['3'], steps: ['The inverse value is the input that makes the function give 20.', 'The rule multiplies by 4 and then adds 8, so undo the adding first.', 'Taking 8 away from 20 leaves 12 before the multiplying is undone.', 'Dividing 12 by 4 gives the input, which is 3.'] },
     ],
     watchOut: 'The sign inside the parentheses works backward. f(x − 3) moves the graph RIGHT 3 and f(x + 3) moves it LEFT 3, because the key point sits where the inside equals zero. Also, f⁻¹(x) is the inverse function, not 1 ÷ f(x).',

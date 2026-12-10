@@ -40,7 +40,7 @@
       "steps": [
         "Rewrite the height as $-5(t^2 - 6t) = -5(t - 3)^2 + 45$, so the peak is at $t = 3$.",
         "The flight is symmetric about its peak, so coming down takes as long as going up.",
-        "The ball lands at $t = 3 + 3 = 6$ seconds."
+        "The ball therefore lands at the time $t = 3 + 3 = 6$ seconds."
       ]
     }
   ],

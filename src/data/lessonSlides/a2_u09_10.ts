@@ -19,7 +19,7 @@ const linExpFig = (() => {
   for (let x = 0; x <= 5; x++) b += dot(ax.X(x), ax.Y(2 * x + 2), 4, SKY) + dot(ax.X(x), ax.Y(2 ** x), 4, AMB);
   b += text(ax.X(5) - 2, ax.Y(12) + 34, 'add 2 each step', { size: 12, fill: SKY, anchor: 'end' });
   b += text(ax.X(3.7), ax.Y(22), 'double each step', { size: 12, fill: AMB, anchor: 'end' });
-  b += text(ax.X(5) + 6, ax.Y(12) + 4, '12', { size: 12, fill: SKY, anchor: 'start' }) + text(ax.X(5) + 6, ax.Y(32) + 4, '32', { size: 12, fill: AMB, anchor: 'start' });
+  b += text(ax.X(5), ax.Y(12) - 10, '12', { size: 12, fill: SKY }) + text(ax.X(5) + 6, ax.Y(32) + 4, '32', { size: 12, fill: AMB, anchor: 'start' });
   return art('A graph of two patterns from x = 0 to x = 5. A straight line that adds 2 each step reaches 12. A curve that doubles each step starts lower, passes the line at x = 3 and reaches 32', b, 'The doubling curve starts below the line but ends far above it.');
 })();
 
@@ -45,7 +45,7 @@ const growthDecayFig = (() => {
   b += ax.curve((x) => 2 ** x, EMR) + ax.curve((x) => 0.5 ** x, ROSE) + dot(ax.X(0), ax.Y(1), 5, INK);
   b += text(338, 62, 'b = 2: growth', { size: 12, fill: EMR, anchor: 'end' });
   b += text(62, 62, 'b = ½: decay', { size: 12, fill: ROSE, anchor: 'start' });
-  b += text(216, 218, '(0, 1)', { size: 11, anchor: 'start' });
+  b += text(218, 172, '(0, 1)', { size: 11, anchor: 'start' });
   return art('Two curves through the point (0, 1). The curve with b = 2 rises to the right. The curve with b = one half falls to the right. They are mirror images across the y-axis', b, 'Both curves pass through (0, 1). One climbs, the other falls.');
 })();
 
@@ -244,7 +244,7 @@ const mirrorFig = (() => {
   b += line(X(0), Y(1), X(1), Y(0), EMR, 1.6, '3 3') + line(X(2), Y(4), X(4), Y(2), EMR, 1.6, '3 3');
   b += dot(X(0), Y(1), 4.5, EMR) + dot(X(1), Y(0), 4.5, EMR) + dot(X(2), Y(4), 4.5, EMR) + dot(X(4), Y(2), 4.5, EMR);
   b += text(104, 172, '(0, 1)', { size: 11, fill: EMR, anchor: 'end' }) + text(134, 211, '(1, 0)', { size: 11, fill: EMR, anchor: 'start' });
-  b += text(142, 120, '(2, 4)', { size: 11, fill: EMR, anchor: 'end' }) + text(190, 174, '(4, 2)', { size: 11, fill: EMR });
+  b += text(160, 104, '(2, 4)', { size: 11, fill: EMR, anchor: 'start' }) + text(190, 174, '(4, 2)', { size: 11, fill: EMR });
   b += text(182, 50, 'y = 2^x', { size: 12, fill: AMB, anchor: 'start' }) + text(294, 36, 'y = x', { size: 12, op: 0.7, anchor: 'start' }) + text(296, 139, 'y = log₂ x', { size: 12, fill: SKY, anchor: 'start' });
   return art('The curve y = 2 to the x and the curve y = log base 2 of x drawn with the dashed line y = x between them. The points (0, 1) and (1, 0) are joined, and so are (2, 4) and (4, 2), showing each point swapped', b, 'Swap the coordinates of a point on one curve to get a point on the other.');
 })();
@@ -271,7 +271,7 @@ const betweenFig = (() => {
     b += line(X(i), 143, X(i), 157, INK, 1.8) + text(X(i), 132, String(p), { size: 13, fill: SKY }) + text(X(i), 174, String(i), { size: 12, fill: AMB });
   });
   b += line(X(3.32), 100, X(3.32), 150, EMR, 2, '4 3') + dot(X(3.32), 150, 5, EMR) + text(X(3.32), 92, '10', { size: 14, fill: EMR }) + text(X(3.32), 192, '3.32', { size: 11, fill: EMR });
-  b += text(200, 62, 'top: the power 2^x     bottom: the exponent x', { size: 11, op: 0.75 });
+  b += text(120, 62, 'top row: powers of 2', { size: 11, fill: SKY }) + text(290, 62, 'bottom row: exponents', { size: 11, fill: AMB });
   b += text(200, 232, 'log₂ 10 = log 10 ÷ log 2 ≈ 3.32', { size: 13, fill: EMR });
   return art('A number line of exponents 0 to 5 with the powers of 2 above them: 1, 2, 4, 8, 16, 32. The number 10 sits between 8 and 16, above the exponent 3.32', b, '10 is between 2³ = 8 and 2⁴ = 16, so its log is between 3 and 4.');
 })();
@@ -309,7 +309,7 @@ const powersLineFig = (() => {
 
 /** y = log₂(x − 1) with its asymptote x = 1. */
 const shiftedLogFig = (() => {
-  const ax = axes({ x: [0, 9.5], y: [-3, 3.5] }, { ticks: { x: [2, 4, 6, 8], y: [-2, -1, 1, 2, 3] }, grid: true, pad: 30 });
+  const ax = axes({ x: [0, 9.5], y: [-3, 3.5] }, { ticks: { x: [4, 6, 8], y: [-2, -1, 1, 2, 3] }, grid: true, pad: 30 });
   let b = title('Shifted 1 unit to the right') + ax.body;
   b += line(ax.X(1), ax.Y(-3), ax.X(1), ax.Y(3.5), ROSE, 2.2, '6 5');
   b += ax.curve((x) => (x > 1 ? Math.log2(x - 1) : NaN), SKY);

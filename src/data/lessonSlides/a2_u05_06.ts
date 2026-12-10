@@ -8,14 +8,18 @@ import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, axes, brace, c
 const n1 = (v: number) => (Math.round(v * 10) / 10).toString();
 const title = (s: string) => text(W / 2, 18, s, { size: 12, fill: VIO });
 const soft = (c: string) => `${c}33`;
+/** A tick and its number on the x-axis, nudged sideways (or above) so the curve does not run through it. */
+const xmark = (ax: ReturnType<typeof axes>, v: number, dx = 0, above = false) =>
+  line(ax.X(v), ax.Y(0) - 4, ax.X(v), ax.Y(0) + 4, INK, 1.6, undefined, 0.6) +
+  text(ax.X(v) + dx, above ? ax.Y(0) - 9 : ax.Y(0) + 18, String(v).replace('-', '−'), { size: 11, op: 0.7 });
 
 // ══════════════════════════ Unit 5 figures ══════════════════════════
 
 /** A cubic with three zeros, its y-intercept and both ends named. */
 const cubicStoryFig = (() => {
   const f = (x: number) => 0.5 * (x + 2) * (x - 1) * (x - 3);
-  const ax = axes({ x: [-4, 5], y: [-8, 8] }, { ticks: { x: [-2, 1, 3] }, pad: 36, xLabel: 'x', yLabel: 'y' });
-  let b = title('Zeros and ends tell the story') + ax.body + ax.curve(f, AMB);
+  const ax = axes({ x: [-4, 5], y: [-8, 8] }, { pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('Zeros and ends tell the story') + ax.body + ax.curve(f, AMB) + xmark(ax, -2, 12) + xmark(ax, 1, -10) + xmark(ax, 3, 12);
   for (const z of [-2, 1, 3]) b += dot(ax.X(z), ax.Y(0), 5.5, ROSE);
   b += dot(ax.X(0), ax.Y(3), 5, EMR) + text(ax.X(0) + 9, ax.Y(3) - 8, 'y-intercept 3', { size: 11, fill: EMR, anchor: 'start' });
   b += text(95, 215, 'falls left', { size: 11, fill: SKY, anchor: 'start' }) + text(325, 52, 'rises right', { size: 11, fill: SKY, anchor: 'end' });
@@ -78,8 +82,8 @@ const candidatesFig = (() => {
 /** The real graph of −3x⁵ + 2x² − 7, to show its two ends. */
 const quinticEndsFig = (() => {
   const f = (x: number) => -3 * x ** 5 + 2 * x ** 2 - 7;
-  const ax = axes({ x: [-2, 2], y: [-60, 60] }, { ticks: { x: [-1, 1], y: [-40, 40] }, pad: 36, xLabel: 'x', yLabel: 'y' });
-  let b = title('f(x) = −3x⁵ + 2x² − 7') + ax.body + ax.curve(f, AMB);
+  const ax = axes({ x: [-2, 2], y: [-60, 60] }, { ticks: { y: [-40, 40] }, pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('f(x) = −3x⁵ + 2x² − 7') + ax.body + ax.curve(f, AMB) + xmark(ax, -1, 0, true) + xmark(ax, 1, 0, true);
   b += text(70, 56, 'rises on the left', { size: 11, fill: SKY, anchor: 'start' });
   b += text(340, 215, 'falls on the right', { size: 11, fill: ROSE, anchor: 'end' });
   b += text(300, 70, 'leading term −3x⁵', { size: 12, fill: VIO });
@@ -89,8 +93,8 @@ const quinticEndsFig = (() => {
 /** (x + 3)(x − 1)²: a crossing at −3 and a bounce at 1. */
 const crossAndBounceGraphFig = (() => {
   const f = (x: number) => (x + 3) * (x - 1) ** 2;
-  const ax = axes({ x: [-4.5, 3], y: [-6, 12] }, { ticks: { x: [-3, 1] }, pad: 36, xLabel: 'x', yLabel: 'y' });
-  let b = title('f(x) = (x + 3)(x − 1)²') + ax.body + ax.curve(f, AMB);
+  const ax = axes({ x: [-4.5, 3], y: [-6, 12] }, { pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('f(x) = (x + 3)(x − 1)²') + ax.body + ax.curve(f, AMB) + xmark(ax, -3, 13) + xmark(ax, 1);
   b += dot(ax.X(-3), ax.Y(0), 5.5, SKY) + dot(ax.X(1), ax.Y(0), 5.5, EMR);
   b += dot(ax.X(0), ax.Y(3), 5, ROSE) + text(ax.X(0) + 9, ax.Y(3) - 8, '(0, 3)', { size: 11, fill: ROSE, anchor: 'start' });
   b += text(ax.X(-3) + 9, ax.Y(0) + 40, 'crosses here', { size: 11, fill: SKY, anchor: 'start' });
@@ -114,8 +118,8 @@ const groupingFig = (() => {
 /** x⁴ − 5x² + 4: a W-shaped graph with four zeros. */
 const quarticFig = (() => {
   const f = (x: number) => x ** 4 - 5 * x ** 2 + 4;
-  const ax = axes({ x: [-3, 3], y: [-4, 8] }, { ticks: { x: [-2, -1, 1, 2] }, pad: 36, xLabel: 'x', yLabel: 'y' });
-  let b = title('y = x⁴ − 5x² + 4') + ax.body + ax.curve(f, AMB);
+  const ax = axes({ x: [-3, 3], y: [-4, 8] }, { pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('y = x⁴ − 5x² + 4') + ax.body + ax.curve(f, AMB) + xmark(ax, -2, -13) + xmark(ax, -1, 13) + xmark(ax, 1, -11) + xmark(ax, 2, 11);
   for (const z of [-2, -1, 1, 2]) b += dot(ax.X(z), ax.Y(0), 5.5, ROSE);
   b += text(ax.X(0), 244, 'x² = 1 or x² = 4', { size: 11, fill: VIO });
   return art('The W-shaped graph of y equals x to the fourth minus 5 x squared plus 4, crossing the x-axis at negative 2, negative 1, 1 and 2', b, 'Two values of u = x² give four values of x.');
@@ -154,8 +158,8 @@ const zerosLineFig = (() => {
 /** −(x + 1)²(x − 2), the challenge sketch. */
 const challengeSketchFig = (() => {
   const f = (x: number) => -((x + 1) ** 2) * (x - 2);
-  const ax = axes({ x: [-3, 4], y: [-6, 8] }, { ticks: { x: [-1, 2] }, pad: 36, xLabel: 'x', yLabel: 'y' });
-  let b = title('f(x) = −x³ + 3x + 2') + ax.body + ax.curve(f, AMB);
+  const ax = axes({ x: [-3, 4], y: [-6, 8] }, { pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('f(x) = −x³ + 3x + 2') + ax.body + ax.curve(f, AMB) + xmark(ax, -1) + xmark(ax, 2, -11);
   b += dot(ax.X(-1), ax.Y(0), 5.5, EMR) + dot(ax.X(2), ax.Y(0), 5.5, SKY);
   b += dot(ax.X(0), ax.Y(2), 5, ROSE) + text(ax.X(0) - 9, ax.Y(2) - 8, '(0, 2)', { size: 11, fill: ROSE, anchor: 'end' });
   b += text(ax.X(-1), ax.Y(0) + 40, 'bounce', { size: 11, fill: EMR });

@@ -199,12 +199,14 @@ const keyPointsFig = (() => {
 
 /** f(x) = 2x − 6 and its inverse, mirror images in y = x. */
 const inverseLineFig = (() => {
-  const p = plane(120, 150, 16, 16, [-7, 9], [-6.6, 6.8], { xt: [-6, -3, 3, 6], yt: [-6, -3, 3, 6], xl: 'x', yl: 'y' });
+  const p = plane(120, 150, 16, 16, [-7, 9], [-6.6, 6.8], { xt: [-6, -3, 6], yt: [-6, -3, 6], xl: 'x', yl: 'y' });
   let b = title('A line and its inverse') + p.body;
   b += p.curve((x) => x, INK, 1.6, '5 5') + p.curve((x) => 2 * x - 6, SKY) + p.curve((x) => x / 2 + 3, ROSE);
   b += p.pt(0, -6, SKY, 4.5) + p.pt(3, 0, SKY, 4.5) + p.pt(-6, 0, ROSE, 4.5) + p.pt(0, 3, ROSE, 4.5) + p.pt(6, 6, INK, 4.5);
   b += text(p.X(0) + 9, p.Y(-6) + 4, '(0, −6)', { size: 11, fill: SKY, anchor: 'start' });
-  b += text(p.X(-6), p.Y(0) - 9, '(−6, 0)', { size: 11, fill: ROSE });
+  b += text(p.X(-6) + 4, 188, '(−6, 0)', { size: 11, fill: ROSE, anchor: 'start' });
+  b += text(p.X(3) + 8, 179, '(3, 0)', { size: 11, fill: SKY, anchor: 'start' });
+  b += text(p.X(0) - 8, p.Y(3) - 6, '(0, 3)', { size: 11, fill: ROSE, anchor: 'end' });
   b += text(p.X(6) - 10, 50, '(6, 6)', { size: 11, anchor: 'end' });
   b += text(335, 96, 'f(x) = 2x − 6', { size: 12, fill: SKY });
   b += text(335, 120, 'f⁻¹(x) = (x + 6)/2', { size: 11, fill: ROSE });
@@ -239,8 +241,8 @@ const trapFig1 = (() => {
   b += p.pt(0, 0, SKY) + p.pt(-3, 0, AMB);
   b += text(p.X(-3), 38, 'y = (x + 3)²', { size: 12, fill: AMB });
   b += text(262, 62, 'y = x²', { size: 12, fill: SKY, anchor: 'start' });
-  b += text(p.X(-1.5), 190, 'left 3', { size: 12, fill: ROSE });
-  b += text(200, 248, 'x + 3 = 0 when x = −3', { size: 12 });
+  b += text(p.X(-1.5), 233, 'left 3', { size: 12, fill: ROSE });
+  b += text(200, 250, 'x + 3 = 0 when x = −3', { size: 12 });
   return art('The dashed parabola y equals x squared with vertex at the origin and the solid parabola y equals x plus 3 squared with vertex at negative 3, 0. An arrow shows the move 3 units to the left', b, 'The vertex sits where the inside equals zero, and that is at x = −3.');
 })();
 
@@ -298,7 +300,6 @@ const threeFormsFig = (() => {
   const p = plane(80, 150, 44, 18, [-1, 7], [-5, 5.8], { xt: [2, 4, 6], yt: [-4], xl: 'x', yl: 'y' });
   let b = title('One parabola, three features') + p.body;
   b += p.curve((x) => x * x - 6 * x + 5, AMB, 3);
-  b += line(p.X(3), p.Y(5.8), p.X(3), p.Y(-5), INK, 1.2, '3 5', 0.5);
   b += p.pt(0, 5, SKY) + p.pt(1, 0, EMR) + p.pt(5, 0, EMR) + p.pt(3, -4, ROSE);
   b += text(p.X(0) + 10, p.Y(5) + 4, 'y-intercept 5', { size: 11, fill: SKY, anchor: 'start' });
   b += text(p.X(3), 140, 'zeros 1 and 5', { size: 12, fill: EMR });
@@ -345,7 +346,7 @@ const areaFig4 = squareFig(4, 'x² + 8x needs a corner of 16', ['x² + 8x + 3', 
 
 /** (x − 3)² = 4: the line y = 4 crosses the parabola at 1 and 5. */
 const sqrtFig = (() => {
-  const p = plane(60, 200, 44, 26, [-0.6, 7], [-0.5, 6], { xt: [1, 3, 5], yt: [2, 4], xl: 'x', yl: 'y' });
+  const p = plane(60, 200, 44, 26, [-0.6, 7], [-0.5, 6], { xt: [1, 3, 5], yt: [2], xl: 'x', yl: 'y' });
   let b = title('Two crossings, two solutions') + p.body;
   b += line(p.X(-0.6), p.Y(4), p.X(7), p.Y(4), AMB, 2, '6 5');
   b += line(p.X(3), p.Y(0), p.X(3), p.Y(6), INK, 1.2, '3 5', 0.5);
@@ -362,7 +363,7 @@ const sqrtFig = (() => {
 
 /** f(x) = 2(x − 4)² − 7 with vertex, axis and minimum marked. */
 const readVertexFig = (() => {
-  const p = plane(70, 110, 40, 13, [-0.8, 7.6], [-8.5, 5], { xt: [2, 6], yt: [-7, 4], xl: 'x', yl: 'y' });
+  const p = plane(70, 110, 40, 13, [-0.8, 7.6], [-8.5, 5], { xt: [1, 7], yt: [-7, 4], xl: 'x', yl: 'y' });
   let b = title('f(x) = 2(x − 4)² − 7') + p.body;
   b += line(p.X(4), p.Y(5), p.X(4), p.Y(-8.5), EMR, 1.8, '6 5');
   b += line(p.X(0), p.Y(-7), p.X(4), p.Y(-7), ROSE, 1.4, '4 4');
