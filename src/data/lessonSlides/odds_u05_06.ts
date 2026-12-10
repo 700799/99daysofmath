@@ -47,7 +47,7 @@ function tree(o: {
 /** Upright bars with a value over each and a name under each. */
 function barsFig(o: {
   title: string;
-  items: { name: string; value: number; label: string; color?: string }[];
+  items: { name: string; value: number; label: string; color?: string; inside?: boolean }[];
   max: number;
   x0?: number;
   gap?: number;
@@ -67,7 +67,7 @@ function barsFig(o: {
     const col = it.color ?? SKY;
     const x = x0 + i * gap;
     b += rect(x, base - h, w, h, col, `${col}44`, 2, 3);
-    b += text(x + w / 2, base - h - 6, it.label, { size: o.labelSize ?? 12, fill: col });
+    b += text(x + w / 2, it.inside ? base - h + 15 : base - h - 6, it.label, { size: o.labelSize ?? 12, fill: col });
     b += text(x + w / 2, base + 17, it.name, { size: 11, op: 0.75 });
   });
   if (o.refLine) {
@@ -283,7 +283,7 @@ const U6_TREE_TEAMS = tree({
 });
 
 const U6_CHAIN = (() => {
-  let b = text(200, 22, 'four favourites, each 0.8', { size: 13, fill: VIO });
+  let b = text(200, 22, 'four favorites, each 0.8', { size: 13, fill: VIO });
   const run = ['0.8', '0.64', '0.512', '0.4096'];
   for (let i = 0; i < 4; i++) {
     const x = 30 + i * 92;
@@ -408,9 +408,9 @@ const U6_BO5_BARS = barsFig({
 });
 
 const U6_POWERS = barsFig({
-  title: 'chance that n favourites at 0.9 all win',
+  title: 'chance that n favorites at 0.9 all win',
   items: [0.9, 0.81, 0.729, 0.6561, 0.59049, 0.531441, 0.4782969, 0.43046721].map((v, i) => ({
-    name: `n = ${i + 1}`, value: v, label: v.toFixed(2), color: v < 0.5 ? ROSE : SKY,
+    name: `n = ${i + 1}`, value: v, label: v.toFixed(2), color: v < 0.5 ? ROSE : SKY, inside: v < 0.5,
   })),
   max: 1.1, x0: 44, gap: 42, w: 28, labelSize: 10,
   refLine: { at: 0.5, label: 'one half' },
@@ -689,18 +689,18 @@ const ODDS_6: LessonSlide[] = [
   },
   {
     kind: 'example',
-    head: 'Four favourites in a row',
-    body: 'Four different teams each win with chance 0.8, and their games are independent. Each one is a clear favourite. Find the chance that all four win.',
+    head: 'Four favorites in a row',
+    body: 'Four different teams each win with chance 0.8, and their games are independent. Each one is a clear favorite. Find the chance that all four win.',
     steps: {
       steps: [
         { tex: R`0.8 \times 0.8 = 0.64`, text: 'Multiply the first two chances, because both of those wins must happen.' },
-        { tex: R`0.64 \times 0.8 = 0.512`, text: 'Bring in the third favourite by multiplying again, which shrinks the chance further.' },
+        { tex: R`0.64 \times 0.8 = 0.512`, text: 'Bring in the third favorite by multiplying again, which shrinks the chance further.' },
         { tex: R`0.512 \times 0.8 = 0.4096`, text: 'Multiply by the fourth chance to finish, giving a result below one half.' },
       ],
       answer: R`0.8^4 = 0.4096`,
     },
     art: U6_CHAIN,
-    alt: { title: 'Pair them up', text: 'Split the four games into two pairs. Each pair has both favourites winning with chance 0.8 times 0.8, which is 0.64. Now both pairs must come through, so multiply 0.64 by 0.64. That gives 0.4096, the same answer with one fewer step to keep track of.' },
+    alt: { title: 'Pair them up', text: 'Split the four games into two pairs. Each pair has both favorites winning with chance 0.8 times 0.8, which is 0.64. Now both pairs must come through, so multiply 0.64 by 0.64. That gives 0.4096, the same answer with one fewer step to keep track of.' },
   },
   {
     kind: 'concept',
@@ -838,7 +838,7 @@ const ODDS_6: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Likely parts do not make a likely whole',
-    body: 'Five favourites each win with chance 0.8. It is tempting to say all five will "probably" win. Multiply instead: 0.8 five times is about 0.33, so it happens only about one time in three.',
+    body: 'Five favorites each win with chance 0.8. It is tempting to say all five will "probably" win. Multiply instead: 0.8 five times is about 0.33, so it happens only about one time in three.',
     compare: {
       cols: [
         { title: 'The slip', tex: R`0.8 + 0.8 = 1.6`, lines: ['Adding chances for "all win"', 'A chance can never be more than 1'], tone: 'bad' },
@@ -848,7 +848,7 @@ const ODDS_6: LessonSlide[] = [
   },
   {
     kind: 'challenge',
-    head: 'Extra credit: how many favourites is too many?',
+    head: 'Extra credit: how many favorites is too many?',
     body: 'Every team in a list wins with chance 0.9, independently. How many teams must be in the list before the chance that all of them win drops below one half? What is the chance of at least one loss at that point?',
     steps: {
       steps: [

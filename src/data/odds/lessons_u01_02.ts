@@ -35,7 +35,7 @@ export const ODDS_LESSONS_U01_02: Lesson[] = [
       'ODDS FOR a result put the successes first: wins to losses. ODDS AGAINST put the failures first: losses to wins. "3 to 1 against" means 3 losses for each 1 win.',
       'To turn odds a to b (for) into a probability, add the parts to get the whole: p = a/(a + b). Odds of 3 to 2 give 3/(3 + 2) = 3/5 = 0.6.',
       'To turn a probability into odds, compare p with 1 − p. For p = 0.75 the odds are 0.75 to 0.25, which simplifies to 3 to 1. Odds simplify like any ratio: 12 to 8 is 3 to 2.',
-      'EVEN ODDS are 1 to 1: probability 1/2. The side with probability above 1/2 is the FAVOURITE. The side with probability below 1/2 is the UNDERDOG.',
+      'EVEN ODDS are 1 to 1: probability 1/2. The side with probability above 1/2 is the FAVORITE. The side with probability below 1/2 is the UNDERDOG.',
     ],
     examples: [
       { q: 'The odds for the Comets winning are 3 to 2. What is the probability that they win?', steps: ['Odds of 3 to 2 mean 3 wins for every 2 losses.', 'The whole is 3 + 2 = 5 games.', 'Probability of a win = 3/5 = 0.6.'], answer: '3/5 = 0.6' },

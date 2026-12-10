@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "ODDS.PROB.E.3",
   "difficulty": 3,
-  "prompt": "Four favourites each win their game with probability $0.9$, and the four games are independent. What is the probability that at least one of the favourites loses? Round to three decimal places.",
+  "prompt": "Four favorites each win their game with probability $0.9$, and the four games are independent. What is the probability that at least one of the favorites loses? Round to three decimal places.",
   "answerType": "numeric",
   "primaryAnswer": "0.344",
   "alternativeAnswers": [
@@ -21,7 +21,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try two favourites first. Both win with probability $0.9 \\times 0.9 = 0.81$, so at least one loses with probability $1 - 0.81 = 0.19$. Now extend the same idea to four games."
+      "text": "Try two favorites first. Both win with probability $0.9 \\times 0.9 = 0.81$, so at least one loses with probability $1 - 0.81 = 0.19$. Now extend the same idea to four games."
     },
     {
       "level": "nudge",
@@ -37,7 +37,7 @@
     }
   ],
   "explanation": [
-    "The opposite of at least one loss is that all four favourites win.",
+    "The opposite of at least one loss is that all four favorites win.",
     "The games are independent, so all four win with probability $0.9 \\times 0.9 \\times 0.9 \\times 0.9 = 0.6561$.",
     "The complement is $1 - 0.6561 = 0.3439$, which rounds to $0.344$."
   ],
@@ -45,8 +45,8 @@
     {
       "title": "Square the two-game answer",
       "steps": [
-        "Two favourites both win with probability $0.9 \\times 0.9 = 0.81$.",
-        "Four favourites are two such pairs, so all four win with probability $0.81 \\times 0.81 = 0.6561$.",
+        "Two favorites both win with probability $0.9 \\times 0.9 = 0.81$.",
+        "Four favorites are two such pairs, so all four win with probability $0.81 \\times 0.81 = 0.6561$.",
         "Subtracting from $1$ gives $0.3439$, or $0.344$ to three decimal places."
       ]
     },

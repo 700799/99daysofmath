@@ -140,14 +140,14 @@ const moneylineFig = stack({
   caption: 'One number is always 100. The sign tells you whether 100 is the profit or the stake.',
 });
 
-const favouriteFig = probLine({
+const favoriteFig = probLine({
   title: 'Implied probability of each team',
   marks: [
     { at: 0.385, label: 'Falcons 2.60: 38.5%', color: AMB, level: 1 },
     { at: 0.667, label: 'Comets 1.50: 66.7%', color: SKY },
   ],
   alt: 'A probability line from 0 to 100 percent with the Falcons at 38.5 percent and the Comets at 66.7 percent',
-  caption: 'The favourite sits further right. The two add to more than 100%, which unit 4 explains.',
+  caption: 'The favorite sits further right. The two add to more than 100%, which unit 4 explains.',
 });
 
 const decimalLineFig = probLine({
@@ -208,7 +208,7 @@ const threeBoardsFig = vbars({
   ],
   max: 70,
   alt: 'Three bars: the Comets at 55.6 percent, the Falcons at 44.4 percent and the Rockets at 56.5 percent',
-  caption: 'Once every listing is a percent, the tallest bar is the strongest favourite.',
+  caption: 'Once every listing is a percent, the tallest bar is the strongest favorite.',
 });
 
 const ODDS_3: LessonSlide[] = [
@@ -270,20 +270,20 @@ const ODDS_3: LessonSlide[] = [
   },
   {
     kind: 'concept',
-    head: 'Which team is the favourite?',
-    body: 'The favourite is the team with the highest implied probability. In decimal odds it has the smallest number. In fractional odds it has the smallest fraction. On a moneyline it has the minus sign. The Comets at 1.50 imply 66.7%, and the Falcons at 2.60 imply 38.5%, so the Comets are the favourite.',
+    head: 'Which team is the favorite?',
+    body: 'The favorite is the team with the highest implied probability. In decimal odds it has the smallest number. In fractional odds it has the smallest fraction. On a moneyline it has the minus sign. The Comets at 1.50 imply 66.7%, and the Falcons at 2.60 imply 38.5%, so the Comets are the favorite.',
     why: 'Odds are a price for a result. A likely result pays little because it happens often, and an unlikely result has to pay more to balance how rarely it happens. So a small payout and a high implied probability always go together, whichever format the board uses.',
     table: {
-      head: ['Format', 'Favourite looks like', 'Comets', 'Falcons'],
+      head: ['Format', 'Favorite looks like', 'Comets', 'Falcons'],
       rows: [
         ['Decimal', 'smaller number', '1.50', '2.60'],
         ['Fractional', 'smaller fraction', '1/2', '8/5'],
         ['Moneyline', 'minus sign', '−200', '+160'],
       ],
-      note: 'All three rows agree: the Comets are the favourite.',
+      note: 'All three rows agree: the Comets are the favorite.',
     },
-    art: favouriteFig,
-    alt: { title: 'Compare the profit on 1 point', text: 'Ask what a 1-point stake would earn on each team. On the Comets at 1.50 it earns half a point. On the Falcons at 2.60 it earns 1.6 points. The team that earns less for the same stake is the one the listing expects to win more often, so the Comets are the favourite.' },
+    art: favoriteFig,
+    alt: { title: 'Compare the profit on 1 point', text: 'Ask what a 1-point stake would earn on each team. On the Comets at 1.50 it earns half a point. On the Falcons at 2.60 it earns 1.6 points. The team that earns less for the same stake is the one the listing expects to win more often, so the Comets are the favorite.' },
   },
   {
     kind: 'example',
@@ -419,8 +419,8 @@ const ODDS_3: LessonSlide[] = [
   },
   {
     kind: 'challenge',
-    head: 'Extra credit: three boards, one strongest favourite',
-    body: 'Three teams play in three different games this weekend. The Comets are listed at 1.80, the Falcons at 5/4, and the Rockets at −130. Which team is the strongest favourite? The formats differ, so change all three to implied probabilities first.',
+    head: 'Extra credit: three boards, one strongest favorite',
+    body: 'Three teams play in three different games this weekend. The Comets are listed at 1.80, the Falcons at 5/4, and the Rockets at −130. Which team is the strongest favorite? The formats differ, so change all three to implied probabilities first.',
     steps: {
       steps: [
         { tex: R`\text{Comets: } \frac{1}{1.80} \approx 0.556`, text: 'Use the decimal rule, 1 divided by the odds, for the team listed in decimal form.' },

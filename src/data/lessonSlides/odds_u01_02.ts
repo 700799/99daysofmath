@@ -478,12 +478,12 @@ const u2TenGames: SlideArt = art(
   'Counting tiles turns the decimal into whole-number parts.',
 );
 
-const u2Favourite: SlideArt = art(
-  'Two bars on a percent scale with a dashed line at 50% marked even. The Comets, 5 parts of 8, reach 62.5% and are the favourite. The Falcons, 3 parts of 8, reach 37.5% and are the underdog.',
-  ttl('Above one half: favourite') +
+const u2Favorite: SlideArt = art(
+  'Two bars on a percent scale with a dashed line at 50% marked even. The Comets, 5 parts of 8, reach 62.5% and are the favorite. The Falcons, 3 parts of 8, reach 37.5% and are the underdog.',
+  ttl('Above one half: favorite') +
     vbars(
       [
-        { label: 'Comets: 5 of 8', v: 62.5, color: EMR, top: '62.5%', sub: 'favourite' },
+        { label: 'Comets: 5 of 8', v: 62.5, color: EMR, top: '62.5%', sub: 'favorite' },
         { label: 'Falcons: 3 of 8', v: 37.5, color: ROSE, top: '37.5%', sub: 'underdog', inside: true },
       ],
       100,
@@ -999,21 +999,21 @@ export const ODDS_SLIDES_U01_02: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Favourite and underdog',
-      body: 'The Comets play the Falcons, and one of them must win. The odds for the Comets are 5 to 3. Find the probability for each team and name the favourite.',
+      head: 'Favorite and underdog',
+      body: 'The Comets play the Falcons, and one of them must win. The odds for the Comets are 5 to 3. Find the probability for each team and name the favorite.',
       steps: {
         steps: [
           { tex: R`5 + 3 = 8`, text: 'Add the two parts of the odds to get the whole of 8.' },
           { tex: R`\frac{5}{8} = 0.625`, text: 'The Comets hold 5 of the 8 parts, so divide 5 by 8.' },
           { tex: R`\frac{3}{8} = 0.375`, text: 'The Falcons hold the other 3 parts, which is also 1 minus 0.625.' },
-          { tex: R`0.625 > 0.5`, text: 'The Comets are above one half, so they are the favourite and the Falcons are the underdog.' },
+          { tex: R`0.625 > 0.5`, text: 'The Comets are above one half, so they are the favorite and the Falcons are the underdog.' },
         ],
-        answer: R`\text{Comets } 0.625 \text{ (favourite)}, \quad \text{Falcons } 0.375`,
+        answer: R`\text{Comets } 0.625 \text{ (favorite)}, \quad \text{Falcons } 0.375`,
       },
-      art: u2Favourite,
+      art: u2Favorite,
       alt: {
         title: 'Compare the parts only',
-        text: 'You can name the favourite without any division. In odds of 5 to 3 the Comets have 5 parts and the Falcons have 3. The side with more parts wins more often, so the Comets are the favourite. Division is only needed for the exact probabilities.',
+        text: 'You can name the favorite without any division. In odds of 5 to 3 the Comets have 5 parts and the Falcons have 3. The side with more parts wins more often, so the Comets are the favorite. Division is only needed for the exact probabilities.',
       },
     },
     {
@@ -1030,7 +1030,7 @@ export const ODDS_SLIDES_U01_02: SlideBank = {
           ['4 to 1', '5', '0.8'],
         ],
         mark: 1,
-        note: 'Even odds sit in the middle. Rows below it are favourites, the row above it is an underdog.',
+        note: 'Even odds sit in the middle. Rows below it are favorites, the row above it is an underdog.',
       },
     },
     {
@@ -1063,7 +1063,7 @@ export const ODDS_SLIDES_U01_02: SlideBank = {
     {
       kind: 'summary',
       head: 'Odds and probability: the short version',
-      body: 'Odds compare part to part. Probability compares part to whole. Odds of a to b for a result give p = a/(a + b), and a probability p gives odds of p to 1 − p. Even odds are 1 to 1, and the favourite is the side above one half.',
+      body: 'Odds compare part to part. Probability compares part to whole. Odds of a to b for a result give p = a/(a + b), and a probability p gives odds of p to 1 − p. Even odds are 1 to 1, and the favorite is the side above one half.',
       art: u2Summary,
     },
   ],

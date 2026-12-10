@@ -10,12 +10,12 @@
   "choices": [
     {
       "id": "A",
-      "label": "The Comets are the favourite, because smaller decimal odds mean a higher implied probability.",
+      "label": "The Comets are the favorite, because smaller decimal odds mean a higher implied probability.",
       "correct": true
     },
     {
       "id": "B",
-      "label": "The Falcons are the favourite, because $2.60$ is the bigger number.",
+      "label": "The Falcons are the favorite, because $2.60$ is the bigger number.",
       "correct": false
     },
     {
@@ -25,18 +25,18 @@
     },
     {
       "id": "D",
-      "label": "Neither team can be called the favourite from decimal odds alone.",
+      "label": "Neither team can be called the favorite from decimal odds alone.",
       "correct": false
     }
   ],
   "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The favourite is the team whose listing implies the higher probability of winning.",
+  "hint": "The favorite is the team whose listing implies the higher probability of winning.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The favourite is the team whose listing implies the higher probability of winning."
+      "text": "The favorite is the team whose listing implies the higher probability of winning."
     },
     {
       "level": "guide",
@@ -44,14 +44,14 @@
     },
     {
       "level": "reveal",
-      "text": "$1 \\div 1.50 \\approx 0.667$ is larger than $1 \\div 2.60 \\approx 0.385$, so the Comets are the favourite: choice A."
+      "text": "$1 \\div 1.50 \\approx 0.667$ is larger than $1 \\div 2.60 \\approx 0.385$, so the Comets are the favorite: choice A."
     }
   ],
   "topic": "Reading odds: three formats",
   "explanation": [
-    "The favourite is the team with the higher implied probability, found from $1 \\div d$.",
+    "The favorite is the team with the higher implied probability, found from $1 \\div d$.",
     "For the Comets, $1 \\div 1.50 \\approx 0.667$, and for the Falcons, $1 \\div 2.60 \\approx 0.385$.",
-    "The Comets have the higher implied probability, so they are the favourite. Choice A."
+    "The Comets have the higher implied probability, so they are the favorite. Choice A."
   ],
   "alternativeExplanations": [
     {
@@ -59,13 +59,13 @@
       "steps": [
         "A winning $1$-point stake on the Comets makes $0.50$ points of profit, and on the Falcons it makes $1.60$ points.",
         "The team that pays less for the same stake is the one expected to win more often.",
-        "The Comets pay less, so the Comets are the favourite, which is choice A."
+        "The Comets pay less, so the Comets are the favorite, which is choice A."
       ]
     }
   ],
   "tags": [
     "decimal-odds",
-    "favourite",
+    "favorite",
     "word-problem"
   ],
   "estimatedSeconds": 45

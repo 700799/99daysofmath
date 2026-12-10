@@ -24,7 +24,7 @@ export const ODDS_LESSONS_U05_06: Lesson[] = [
       { q: 'What is the break-even probability at decimal odds 4.00? Give a percent.', answers: ['25%', '25', '0.25', '1/4'], steps: ['The break-even probability is the chance that makes the expected value zero.', 'It equals 1 divided by the decimal odds, so work out 1 ÷ 4.00.', 'That is 0.25, so the break-even probability is 25%.'] },
       { q: 'A team has a true win chance of 0.30 and decimal odds of 3.00. What is the expected value of a 1-point stake, in points?', answers: ['-0.1', '-0.10', '−0.1', '−0.10', '-1/10'], steps: ['Expected value of a 1-point stake is the true chance times the odds, minus 1.', 'Multiply the chance by the odds: 0.30 × 3.00 = 0.90 points come back on average.', 'Subtract the 1 point staked: 0.90 − 1 = −0.10 points, a small average loss.'] },
     ],
-    watchOut: 'A team that is likely to win is not automatically a good price. A favourite with a true chance of 0.80 at odds 1.20 has expected value 0.80 × 1.20 − 1 = −0.04. Always compare the true chance with the break-even probability, 1 ÷ d.',
+    watchOut: 'A team that is likely to win is not automatically a good price. A favorite with a true chance of 0.80 at odds 1.20 has expected value 0.80 × 1.20 − 1 = −0.04. Always compare the true chance with the break-even probability, 1 ÷ d.',
   },
 
   // ---------------- ODDS Unit 6: Independent results, streaks and series ----------------
@@ -33,7 +33,7 @@ export const ODDS_LESSONS_U05_06: Lesson[] = [
     objective: 'Combine independent results with the multiplication rule, and find the chance of a streak or a series win.',
     concept: [
       'Two results are INDEPENDENT when one does not change the chance of the other. For independent results, MULTIPLY: P(A and B) = P(A) × P(B). If the Comets win with chance 0.7 and the Falcons with chance 0.6, both win with chance 0.7 × 0.6 = 0.42.',
-      'A long combination is unlikely even when each part is likely. Four favourites at 0.8 each all win with chance 0.8 × 0.8 × 0.8 × 0.8 = 0.4096, which is less than half.',
+      'A long combination is unlikely even when each part is likely. Four favorites at 0.8 each all win with chance 0.8 × 0.8 × 0.8 × 0.8 = 0.4096, which is less than half.',
       'For AT LEAST ONE, use the complement: P(at least one) = 1 − P(none). Maya makes 80% of her free throws, so she misses two in a row with chance 0.2 × 0.2 = 0.04 and makes at least one with chance 0.96.',
       'A streak does not change the next independent result. After five heads in a row, a fair coin still lands heads with chance 0.5. Thinking tails is "due" is the GAMBLER\'S FALLACY.',
       'A SERIES is won by listing the orders of results that win it, multiplying along each order, and adding. In a best-of-three with single-game chance p, the winning orders are W W, W L W and L W W, so P(series) = p² + 2 × p² × (1 − p).',
@@ -44,9 +44,9 @@ export const ODDS_LESSONS_U05_06: Lesson[] = [
       { q: 'The Comets win each game against the Falcons with chance 0.6. What is the chance they win a best-of-three series?', steps: ['Winning orders: W W, W L W and L W W.', 'W W has chance 0.6 × 0.6 = 0.36. Each of the other two has chance 0.6 × 0.4 × 0.6 = 0.144.', 'Add the orders: 0.36 + 0.144 + 0.144 = 0.648. The series favours the better team a little more than one game does.'], answer: '0.648' },
     ],
     practice: [
-      { q: 'Three favourites each win with chance 0.8, independently. What is the chance all three win? Give a decimal.', answers: ['0.512', '.512', '51.2%', '64/125'], steps: ['The games are independent, so the chances of the three wins multiply.', 'Start with two of them: 0.8 × 0.8 = 0.64 for the first pair.', 'Multiply by the third chance: 0.64 × 0.8 = 0.512, just over one half.'] },
+      { q: 'Three favorites each win with chance 0.8, independently. What is the chance all three win? Give a decimal.', answers: ['0.512', '.512', '51.2%', '64/125'], steps: ['The games are independent, so the chances of the three wins multiply.', 'Start with two of them: 0.8 × 0.8 = 0.64 for the first pair.', 'Multiply by the third chance: 0.64 × 0.8 = 0.512, just over one half.'] },
       { q: 'A player makes 50% of her shots. She takes three. What is the chance she makes at least one? Give a decimal.', answers: ['0.875', '.875', '87.5%', '7/8'], steps: ['At least one make is everything except missing all three shots.', 'Missing all three shots has a chance of 0.5 × 0.5 × 0.5 = 0.125.', 'Subtract that from 1 to get the answer: 1 − 0.125 = 0.875.'] },
     ],
-    watchOut: 'Do not add the chances when you need several results to ALL happen. Two favourites at 0.8 each do not both win with chance 1.6, which is impossible. Multiply: 0.8 × 0.8 = 0.64. And a streak never makes the next independent result more or less likely.',
+    watchOut: 'Do not add the chances when you need several results to ALL happen. Two favorites at 0.8 each do not both win with chance 1.6, which is impossible. Multiply: 0.8 × 0.8 = 0.64. And a streak never makes the next independent result more or less likely.',
   },
 ];

@@ -220,7 +220,7 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
         prompt: `A team is listed at a moneyline of $${shown}$. What probability does that line imply, as a percent?`,
         hints: tiers(
           fav
-            ? 'A minus line names the favourite: it is the stake needed to win 100. Is the implied chance above or below one half?'
+            ? 'A minus line names the favorite: it is the stake needed to win 100. Is the implied chance above or below one half?'
             : 'A plus line names the underdog: it is the profit on a stake of 100. Is the implied chance above or below one half?',
           fav
             ? `Risking $${n}$ to win $100$ means $${n}$ parts against $100$ parts. The implied probability is $\\frac{${n}}{${n} + 100}$.`
@@ -312,21 +312,21 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
       const product = ps.join(' \\times ');
       return {
         kind, unit: '%', answer: pct(p), tolerance: 0.6,
-        prompt: `${ps.length === 2 ? 'Two' : 'Three'} games are independent. The favourites have win probabilities of ${list}. What is the probability that ${ps.length === 2 ? 'both' : 'all three'} favourites win, as a percent?`,
+        prompt: `${ps.length === 2 ? 'Two' : 'Three'} games are independent. The favorites have win probabilities of ${list}. What is the probability that ${ps.length === 2 ? 'both' : 'all three'} favorites win, as a percent?`,
         hints: tiers(
           'Each game is its own event and one result does not change another. Does needing several things to happen make the chance bigger or smaller?',
           `For independent events, the chance that all of them happen is the product of the separate chances. Write the percents as decimals and multiply: $${product}$.`,
-          `$${product} = ${Number(p.toFixed(4))}$, so the chance that every favourite wins is $${pct(p)}\\%$.`,
+          `$${product} = ${Number(p.toFixed(4))}$, so the chance that every favorite wins is $${pct(p)}\\%$.`,
         ),
         explanation: [
           `The games do not affect each other, so they are independent events.`,
           `For independent events, multiply the probabilities to get the chance that every one happens: $${product}$.`,
-          `The product is $${Number(p.toFixed(4))}$, so all the favourites win about $${pct(p)}\\%$ of the time, less often than any single one of them.`,
+          `The product is $${Number(p.toFixed(4))}$, so all the favorites win about $${pct(p)}\\%$ of the time, less often than any single one of them.`,
         ],
         alternative: {
           title: 'Follow 1,000 tries',
           steps: [
-            `Imagine $1000$ attempts. The first favourite wins in about $${Math.round(1000 * ps[0])}$ of them.`,
+            `Imagine $1000$ attempts. The first favorite wins in about $${Math.round(1000 * ps[0])}$ of them.`,
             `Of those, the next wins in a share of $${ps[1]}$${ps[2] ? `, and the last in a share of $${ps[2]}$` : ''}, leaving about $${Math.round(1000 * p)}$ attempts where all win. That is $${pct(p)}\\%$.`,
           ],
         },

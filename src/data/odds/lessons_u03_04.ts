@@ -13,7 +13,7 @@ export const ODDS_LESSONS_U03_04: Lesson[] = [
       'FRACTIONAL odds a/b give the profit a on a stake of b. At 5/2 a 2-point stake makes 5 points of profit and returns 7. Implied probability = b ÷ (a + b), the stake as a share of the return: 2 ÷ 7, about 28.6%.',
       'MONEYLINE odds are built around 100. A minus line −n means stake n to win 100, with implied probability n ÷ (n + 100). A plus line +n means stake 100 to win n, with implied probability 100 ÷ (n + 100). So −150 implies 150 ÷ 250 = 60% and +200 implies 100 ÷ 300 = 33.3%.',
       'To CONVERT, remember what each format counts. Decimal = fraction + 1. A plus line is the fraction times 100 (5/2 is +250). A minus line is 100 divided by the fraction (1/2 is −200).',
-      'The FAVOURITE is the team with the highest implied probability: the smallest decimal, the smallest fraction, or the minus sign. RETURN = stake × decimal odds and includes the stake. PROFIT = return − stake.',
+      'The FAVORITE is the team with the highest implied probability: the smallest decimal, the smallest fraction, or the minus sign. RETURN = stake × decimal odds and includes the stake. PROFIT = return − stake.',
     ],
     examples: [
       { q: 'The Rockets are listed at decimal odds 2.50. What is the implied probability?', steps: ['Implied probability = 1 ÷ decimal odds.', '1 ÷ 2.50 = 2 ÷ 5 = 0.40.', 'As a percent, 0.40 is 40%.'], answer: '40%' },

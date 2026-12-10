@@ -15,7 +15,7 @@
     },
     {
       "id": "B",
-      "label": "The chance that the favourite wins",
+      "label": "The chance that the favorite wins",
       "correct": false
     },
     {
@@ -58,7 +58,7 @@
       "title": "Rule out the other choices",
       "steps": [
         "A draw is an outcome with its own listing, so it is already counted inside the $104\\%$.",
-        "The favourite's chance and the profit of a stake are found from one listing, not from the sum.",
+        "The favorite's chance and the profit of a stake are found from one listing, not from the sum.",
         "Only the margin, or overround, describes the sum going past $100\\%$, so choice C is correct."
       ]
     }
