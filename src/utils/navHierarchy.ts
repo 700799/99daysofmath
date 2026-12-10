@@ -189,6 +189,7 @@ export function titleOf(pathname: string): string {
     case 'mix': return 'Daily Mix';
     case 'test': return 'Mock Test';
     case 'mathematicians': return 'Mathematicians';
+    case 'sports-odds': return 'Sports Odds';
     default:
       return cap(seg[0]);
   }

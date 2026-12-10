@@ -19,6 +19,7 @@ const Review = lazy(() => import('./routes/Review').then((m) => ({ default: m.Re
 const Practice = lazy(() => import('./routes/Practice').then((m) => ({ default: m.Practice })));
 const Report = lazy(() => import('./routes/Report').then((m) => ({ default: m.Report })));
 const Videos = lazy(() => import('./routes/Videos').then((m) => ({ default: m.Videos })));
+const SportsOdds = lazy(() => import('./routes/SportsOdds').then((m) => ({ default: m.SportsOdds })));
 const Stories = lazy(() => import('./routes/Stories').then((m) => ({ default: m.Stories })));
 const Mathematicians = lazy(() => import('./routes/Mathematicians').then((m) => ({ default: m.Mathematicians })));
 const Finals = lazy(() => import('./routes/Finals').then((m) => ({ default: m.Finals })));
@@ -127,6 +128,7 @@ export default function App() {
             <Route path="/practice" element={<Practice />} />
             <Route path="/report" element={<Report />} />
             <Route path="/videos" element={<Videos />} />
+            <Route path="/sports-odds" element={<SportsOdds />} />
             <Route path="/stories" element={<Stories />} />
             <Route path="/mathematicians" element={<Mathematicians />} />
             <Route path="/finals" element={<Finals />} />

@@ -131,7 +131,7 @@ describe('parentOf — the other sections', () => {
   });
 
   it('every remaining top-level page steps back to Home', () => {
-    for (const path of ['/mix', '/test', '/practice', '/report', '/videos', '/stories',
+    for (const path of ['/mix', '/test', '/practice', '/report', '/videos', '/sports-odds', '/stories',
       '/mathematicians', '/settings', '/shop', '/rewards', '/privacy', '/terms']) {
       expect(parentOf(path), path).toEqual({ to: '/', label: 'Home' });
     }

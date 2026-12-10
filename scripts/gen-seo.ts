@@ -158,6 +158,13 @@ function buildRoutes(): Route[] {
     priority: 0.7,
   });
   routes.push({
+    path: '/sports-odds',
+    title: 'Sports Odds: The Math of Chance in Sports | Math10x',
+    description:
+      'Learn the mathematics behind sports odds: probability from a record, converting decimal, fractional and moneyline odds to implied probability, margins, and expected value.',
+    priority: 0.5,
+  });
+  routes.push({
     path: '/stories',
     title: 'Math Stories — The History & Wonder of Math | Math10x',
     description:
