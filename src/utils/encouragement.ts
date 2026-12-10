@@ -167,7 +167,7 @@ export const UNIT_COUNT_BY_DOMAIN: Record<Domain, number> = {
   SAT: 18,
   CALC: 14,
   STAT: 14,
-  ODDS: 10,
+  ODDS: 12,
 };
 
 const ALL_UNIT_STICKERS: StickerDef[] = (() => {

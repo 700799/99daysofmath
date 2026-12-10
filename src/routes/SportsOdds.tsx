@@ -4,9 +4,11 @@ import { MathText } from '../components/MathText';
 import { Hint } from '../components/Hint';
 import { Explanation } from '../components/Explanation';
 import { useSeo } from '../lib/seo';
+import { NBA_FINALS, SUPER_BOWLS, impliedScores, spreadResult, totalResult } from '../data/odds/realFinals';
 import {
   expectedValue,
   makeOddsRound,
+  moneylineToProb,
   oddsAnswerMatches,
   parseOdds,
   probToDecimal,
@@ -120,6 +122,116 @@ function Converter() {
 }
 
 /** What a margin does over many games: a run of 1-point stakes, drawn as a line. */
+const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
+const price = (n: number | null) => (n == null ? '–' : n > 0 ? `+${n}` : `−${-n}`);
+
+// Real championship games: what the line said, and what happened. Each row is
+// worked from the data, so the table and the lessons can never disagree.
+function RealFinals() {
+  const [sport, setSport] = useState<'nfl' | 'nba'>('nfl');
+  const th = 'px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-wider text-ink-dim';
+  const td = 'px-2 py-1.5 align-top';
+  return (
+    <Card>
+      <H2>Real finals: the line and the result</H2>
+      <p className="mt-1 text-sm text-ink-muted">
+        Closing lines from published records. Sportsbooks often closed half a point apart, so another record can differ slightly.
+      </p>
+      <div className="mt-3 flex gap-2" role="tablist" aria-label="Choose a league">
+        {([['nfl', 'Super Bowls'], ['nba', 'NBA Finals']] as const).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={sport === id}
+            onClick={() => setSport(id)}
+            className={`min-h-11 rounded-lg px-4 font-display text-sm font-bold ${sport === id ? 'bg-ink text-surface' : 'bg-surface-2 text-ink'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 overflow-x-auto">
+        {sport === 'nfl' ? (
+          <table className="w-full min-w-[560px] border-collapse text-sm text-ink">
+            <thead>
+              <tr className="border-b border-line">
+                <th className={th}>Game</th>
+                <th className={th}>Line</th>
+                <th className={th}>Over/under</th>
+                <th className={th}>Final score</th>
+                <th className={th}>Spread</th>
+                <th className={th}>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SUPER_BOWLS.map((g) => {
+                const points = g.favoriteScore + g.underdogScore;
+                const favWon = g.favoriteScore > g.underdogScore;
+                const tot = totalResult(g);
+                const imp = g.total == null ? null : impliedScores(g.spread, g.total);
+                return (
+                  <tr key={g.game} className="border-b border-line/60">
+                    <td className={td}>
+                      <b>{g.game}</b> <span className="text-ink-dim">{g.year}</span>
+                    </td>
+                    <td className={td}>
+                      {g.favorite} by {g.spread}
+                      {imp && <div className="text-[11px] text-ink-dim">implies {imp.favorite}–{imp.underdog}</div>}
+                    </td>
+                    <td className={`${td} font-mono`}>{g.total ?? '–'}</td>
+                    <td className={td}>
+                      {favWon ? `${g.favorite} ${g.favoriteScore}, ${g.underdog} ${g.underdogScore}` : `${g.underdog} ${g.underdogScore}, ${g.favorite} ${g.favoriteScore}`}
+                    </td>
+                    <td className={td}>{spreadResult(g)}</td>
+                    <td className={td}>{tot ? `${tot} (${points})` : '–'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : (
+          <table className="w-full min-w-[520px] border-collapse text-sm text-ink">
+            <thead>
+              <tr className="border-b border-line">
+                <th className={th}>Year</th>
+                <th className={th}>Favorite</th>
+                <th className={th}>Underdog</th>
+                <th className={th}>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NBA_FINALS.map((s) => (
+                <tr key={s.year} className="border-b border-line/60">
+                  <td className={td}><b>{s.year}</b></td>
+                  <td className={td}>
+                    {s.favorite} <span className="font-mono">{price(s.favoritePrice)}</span>
+                    {s.favoritePrice != null && <div className="text-[11px] text-ink-dim">implied {pct(moneylineToProb(s.favoritePrice))}</div>}
+                  </td>
+                  <td className={td}>
+                    {s.underdog} <span className="font-mono">{price(s.underdogPrice)}</span>
+                    {s.underdogPrice != null && <div className="text-[11px] text-ink-dim">implied {pct(moneylineToProb(s.underdogPrice))}</div>}
+                  </td>
+                  <td className={td}>
+                    {s.winner} won {s.games[0]}–{s.games[1]}
+                    {s.winner === s.underdog && <span className="ml-1 text-[11px] font-bold uppercase tracking-wider text-ink-dim">upset</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <p className="mt-3 text-sm text-ink-muted">
+        {sport === 'nfl'
+          ? 'The spread is how many points the favorite is expected to win by; the over/under is a line for the two scores added together. Through 59 Super Bowls, favorites went 28–28–2 against the spread and totals split 29 over, 28 under, 1 push: a well-set line cuts the results in half.'
+          : 'A series price turns into an implied chance. The two chances add to more than 100%; the extra is the margin. An underdog at 36% winning is not a broken price: it should happen about one time in three.'}{' '}
+        <Link to="/unit/ODDS/11" className="underline">Units 11 and 12</Link> work through these games.
+      </p>
+    </Card>
+  );
+}
+
 function LongRun() {
   const [chance, setChance] = useState(50);
   const [decimal, setDecimal] = useState(1.91);
@@ -349,6 +461,7 @@ export function SportsOdds() {
 
       <Converter />
       <LongRun />
+      <RealFinals />
       <PracticeRound />
 
       <p className="text-center text-[12px] text-ink-dim">
