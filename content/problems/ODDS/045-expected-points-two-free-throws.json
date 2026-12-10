@@ -39,7 +39,7 @@
       "steps": [
         "She scores $2$ with probability $0.7 \\times 0.7 = 0.49$ and $0$ with probability $0.3 \\times 0.3 = 0.09$.",
         "She scores exactly $1$ with the remaining probability, $1 - 0.49 - 0.09 = 0.42$.",
-        "The expected value is $0 \\times 0.09 + 1 \\times 0.42 + 2 \\times 0.49 = 1.4$ points."
+        "Score times chance, added up, gives an expected value of $0 \\times 0.09 + 1 \\times 0.42 + 2 \\times 0.49 = 1.4$ points."
       ]
     }
   ],

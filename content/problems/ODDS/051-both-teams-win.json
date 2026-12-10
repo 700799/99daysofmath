@@ -32,7 +32,7 @@
   ],
   "explanation": [
     "The two games are independent, so the multiplication rule applies.",
-    "Multiply the two win chances: $0.5 \\times 0.8$.",
+    "Multiply the two win chances together, which means working out $0.5 \\times 0.8$.",
     "The product is $0.4$, so both teams win with probability $0.4$."
   ],
   "alternativeExplanations": [

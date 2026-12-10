@@ -45,7 +45,7 @@
       "steps": [
         "A win gains $2.30 - 1 = 1.30$ points with probability $0.40$, which contributes $0.52$.",
         "A loss costs $1$ point with probability $0.60$, which contributes $-0.60$.",
-        "Adding the two gives $0.52 - 0.60 = -0.08$ points."
+        "Adding the two parts gives an expected value of $0.52 - 0.60 = -0.08$ points."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "steps": [
         "The break-even probability at odds $2.30$ is $\\frac{1}{2.30} \\approx 0.435$.",
         "The Falcons' true chance is $0.40$, which is below break-even, so the expected value is negative.",
-        "Its exact size is $0.40 \\times 2.30 - 1 = -0.08$ points."
+        "Its exact size comes from the rule: $0.40 \\times 2.30 - 1 = -0.08$ points."
       ]
     }
   ],

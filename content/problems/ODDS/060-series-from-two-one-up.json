@@ -45,14 +45,14 @@
       "steps": [
         "The Comets can win game four straight away, with probability $0.7$.",
         "Or they lose game four and win game five, with probability $0.3 \\times 0.7 = 0.21$.",
-        "Adding the two paths gives $0.7 + 0.21 = 0.91$."
+        "Adding the two separate paths gives a total of $0.7 + 0.21 = 0.91$."
       ]
     },
     {
       "title": "See it as at least one",
       "steps": [
         "Pretend both remaining games are played. The Comets need at least one win from the two.",
-        "Winning none has probability $0.3 \\times 0.3 = 0.09$.",
+        "Winning neither of the two games has probability $0.3 \\times 0.3 = 0.09$.",
         "So winning at least one has probability $1 - 0.09 = 0.91$."
       ]
     }

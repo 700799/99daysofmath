@@ -37,7 +37,7 @@
   "explanation": [
     "The Hawks can win the series in three orders: W W, W L W and L W W.",
     "W W has probability $0.7 \\times 0.7 = 0.49$, and each order with one loss has probability $0.7 \\times 0.7 \\times 0.3 = 0.147$.",
-    "Adding the three orders gives $0.49 + 0.147 + 0.147 = 0.784$."
+    "Adding the three orders gives a series probability of $0.49 + 0.147 + 0.147 = 0.784$."
   ],
   "alternativeExplanations": [
     {
@@ -53,7 +53,7 @@
       "steps": [
         "Pretend game three is always played. The Hawks take the series if they win at least $2$ of $3$.",
         "Winning all three has probability $0.7^3 = 0.343$, and winning exactly two has probability $3 \\times 0.7^2 \\times 0.3 = 0.441$.",
-        "The total is $0.343 + 0.441 = 0.784$."
+        "The total for the two cases is $0.343 + 0.441 = 0.784$."
       ]
     }
   ],

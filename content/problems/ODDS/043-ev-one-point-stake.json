@@ -24,7 +24,7 @@
     },
     {
       "level": "guide",
-      "text": "Use $\\text{EV} = p \\times d - 1$ with $p = 0.25$ and $d = 3.60$. First find $0.25 \\times 3.60$."
+      "text": "Use the rule $\\text{EV} = p \\times d - 1$ with $p = 0.25$ and $d = 3.60$. First find the product $0.25 \\times 3.60$."
     },
     {
       "level": "reveal",
@@ -34,7 +34,7 @@
   "explanation": [
     "A win makes a profit of $3.60 - 1 = 2.60$ points, and it happens with probability $0.25$.",
     "A loss costs $1$ point, and it happens with probability $1 - 0.25 = 0.75$.",
-    "The expected value is $0.25 \\times 2.60 - 0.75 \\times 1 = 0.65 - 0.75 = -0.10$ points."
+    "Adding both parts, the expected value is $0.25 \\times 2.60 - 0.75 \\times 1 = 0.65 - 0.75 = -0.10$ points."
   ],
   "alternativeExplanations": [
     {

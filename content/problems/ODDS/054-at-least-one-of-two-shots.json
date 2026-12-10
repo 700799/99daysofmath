@@ -38,9 +38,9 @@
     {
       "title": "Add the branches of a tree",
       "steps": [
-        "Make then make has probability $0.6 \\times 0.6 = 0.36$.",
+        "The branch make then make has probability $0.6 \\times 0.6 = 0.36$.",
         "Make then miss and miss then make each have probability $0.6 \\times 0.4 = 0.24$.",
-        "Adding the three branches gives $0.36 + 0.24 + 0.24 = 0.84$."
+        "Adding the three branches with a make gives $0.36 + 0.24 + 0.24 = 0.84$."
       ]
     }
   ],

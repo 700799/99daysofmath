@@ -51,7 +51,7 @@
       "title": "Work per ten games",
       "steps": [
         "In $10$ games they expect $5$ wins, $3$ draws and $2$ losses.",
-        "That block earns $5 \\times 3 + 3 \\times 1 = 18$ league points.",
+        "That block of ten games earns $5 \\times 3 + 3 \\times 1 = 18$ league points.",
         "A season is three such blocks, so it earns $3 \\times 18 = 54$ league points."
       ]
     }

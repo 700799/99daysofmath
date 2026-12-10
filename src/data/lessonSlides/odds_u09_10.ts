@@ -322,7 +322,7 @@ const wobbleRangesArt = ((): SlideArt => {
   b += rect(X(0.18), 78, X(0.82) - X(0.18), 24, SKY, `${SKY}44`, 2.2, 5);
   b += text(W / 2, 130, '100 games: 0.40 to 0.60', { size: 12, fill: AMB });
   b += rect(X(0.4), 138, X(0.6) - X(0.4), 24, AMB, `${AMB}44`, 2.2, 5);
-  b += line(X(0.5), 74, X(0.5), 200, EMR, 1.8, '5 4');
+  b += line(X(0.5), 80, X(0.5), 100, EMR, 1.8, '5 4') + line(X(0.5), 140, X(0.5), 200, EMR, 1.8, '5 4');
   b += line(x0 - 10, 200, x1 + 10, 200, INK, 2);
   for (const t of [0, 0.25, 0.5, 0.75, 1]) {
     b += line(X(t), 195, X(t), 205, INK, 1.6, undefined, 0.6);

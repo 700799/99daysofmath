@@ -71,7 +71,7 @@ function pline(o: {
 
 /** Vertical bars on a 0 to max scale, value on top and name underneath. */
 function vbars(
-  items: { label: string; v: number; color: string; top: string; sub?: string }[],
+  items: { label: string; v: number; color: string; top: string; sub?: string; inside?: boolean }[],
   max: number,
   o: { dash?: { v: number; label: string } } = {},
 ): string {
@@ -84,7 +84,7 @@ function vbars(
     const bw = Math.min(64, slot * 0.55);
     const h = (it.v / max) * hmax;
     b += rect(xc - bw / 2, base - h, bw, h, it.color, it.color, 1.5, 4);
-    b += text(xc, base - h - 8, it.top, { size: 14, fill: it.color });
+    b += it.inside ? text(xc, base - h + 22, it.top, { size: 14, fill: '#fff' }) : text(xc, base - h - 8, it.top, { size: 14, fill: it.color });
     b += text(xc, base + 20, it.label, { size: 12 });
     if (it.sub) b += text(xc, base + 40, it.sub, { size: 12, fill: it.color });
   });
@@ -303,7 +303,7 @@ const u1Trap: SlideArt = art(
     cells(88, 98, 8, 16, 28, ROSE) +
     text(232, 116, '8', { size: 14, fill: ROSE }) +
     text(200, 172, '12 ÷ 8 = 1.5 is above 1', { size: 14, fill: ROSE }) +
-    line(96, 167, 304, 167, ROSE, 1.6) +
+    line(96, 182, 304, 182, ROSE, 1.6, '4 4') +
     text(200, 215, '12 ÷ 20 = 0.6', { size: 18, fill: EMR }),
   'The bottom of the fraction counts both rows together.',
 );
@@ -459,14 +459,11 @@ const u2Simplify: SlideArt = (() => {
 })();
 
 const u2Point8: SlideArt = art(
-  'A bar cut into five equal parts. Four parts are green, labelled win 0.8, and one part is red, labelled 0.2. Braces mark 4 parts and 1 part. The odds for are 4 to 1.',
+  'A bar cut into five equal parts. Each part is 0.2. Four parts are green, together win 0.8, and one part is red. Braces mark 4 parts and 1 part. The odds for are 4 to 1.',
   ttl('0.8 and 0.2 as parts of one bar') +
-    splitBar(50, 66, 300, 50, [
-      { frac: 0.8, color: EMR, label: 'win 0.8' },
-      { frac: 0.2, color: ROSE, label: '0.2' },
-    ]) +
-    [110, 170, 230].map((x) => line(x, 68, x, 114, '#fff', 2, '4 4')).join('') +
-    brace(50, 287, 134, '4 parts', EMR) +
+    cells(50, 66, 4, 60, 50, EMR, '0.2') +
+    cells(290, 66, 1, 60, 50, ROSE, '0.2') +
+    brace(50, 287, 134, 'win 0.8 = 4 parts', EMR) +
     brace(291, 348, 134, '1 part', ROSE) +
     text(200, 212, 'odds for: 4 to 1', { size: 18, fill: VIO }),
   'Each part is 0.2 wide. Four of them are wins.',
@@ -487,7 +484,7 @@ const u2Favourite: SlideArt = art(
     vbars(
       [
         { label: 'Comets: 5 of 8', v: 62.5, color: EMR, top: '62.5%', sub: 'favourite' },
-        { label: 'Falcons: 3 of 8', v: 37.5, color: ROSE, top: '37.5%', sub: 'underdog' },
+        { label: 'Falcons: 3 of 8', v: 37.5, color: ROSE, top: '37.5%', sub: 'underdog', inside: true },
       ],
       100,
       { dash: { v: 50, label: 'even' } },
@@ -496,13 +493,13 @@ const u2Favourite: SlideArt = art(
 );
 
 const u2Trap: SlideArt = art(
-  'Four tiles: three red L tiles and one green W tile, with a brace under all four reading whole = 3 + 1 = 4. The chance of a win is 1/4. A crossed-out note says 1/3 leaves out the win tile.',
+  'Four tiles: three red L tiles and one green W tile, with a brace under all four reading whole = 3 + 1 = 4. The chance of a win is 1/4. A red note says 1/3 leaves out the win tile.',
   ttl('Count every tile for the whole') +
     tiles('LLLW', 112, 44, 44, 4, 38) +
     brace(112, 285, 96, 'whole = 3 + 1 = 4') +
     text(200, 160, 'win = 1/4', { size: 18, fill: EMR }) +
     text(200, 210, '1/3 leaves out the win tile', { size: 14, fill: ROSE }) +
-    line(88, 205, 312, 205, ROSE, 1.6),
+    line(88, 220, 312, 220, ROSE, 1.6, '4 4'),
   'The 3 counts only the losses. The whole needs the win as well.',
 );
 

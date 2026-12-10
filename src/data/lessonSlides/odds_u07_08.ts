@@ -146,15 +146,15 @@ const partsFig = (() => {
 
 /** Share of points against predicted win%, for 2-to-1 and 3-to-1 scoring. */
 const marginFig = (() => {
-  const base = 200, s = 150;
+  const base = 200, s = 140;
   const bar = (x: number, v: number, c: string) => rect(x, base - v * s, 40, v * s, c, soft(c), 2.2, 3);
   let b = title('Squaring stretches a lead');
   b += rect(60, 37, 12, 12, AMB, AMB, 1, 2) + text(78, 47, 'share of points', { size: 11, anchor: 'start' });
   b += rect(230, 37, 12, 12, EMR, EMR, 1, 2) + text(248, 47, 'predicted win%', { size: 11, anchor: 'start' });
   b += line(50, base, 350, base, INK, 1.8, undefined, 0.6);
   b += bar(70, 2 / 3, AMB) + bar(115, 0.8, EMR) + bar(230, 0.75, AMB) + bar(275, 0.9, EMR);
-  b += text(90, 94, '0.67', { size: 11, fill: AMB }) + text(135, 74, '0.80', { size: 11, fill: EMR });
-  b += text(250, 81, '0.75', { size: 11, fill: AMB }) + text(295, 59, '0.90', { size: 11, fill: EMR });
+  b += text(90, 100, '0.67', { size: 11, fill: AMB }) + text(135, 82, '0.80', { size: 11, fill: EMR });
+  b += text(250, 89, '0.75', { size: 11, fill: AMB }) + text(295, 68, '0.90', { size: 11, fill: EMR });
   b += text(112, 220, 'scores 2 to 1', { size: 12 }) + text(272, 220, 'scores 3 to 1', { size: 12 });
   return art('Paired bars. A team that scores 2 to 1 has 0.67 of the points and a predicted win percentage of 0.80. A team that scores 3 to 1 has 0.75 of the points and a predicted win percentage of 0.90', b, 'The win% bar is always taller than the share-of-points bar for the stronger team.');
 })();

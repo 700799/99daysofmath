@@ -49,7 +49,7 @@
   ],
   "explanation": [
     "A fair price has expected value zero, so $p \\times d - 1 = 0$ and $d = \\frac{1}{p}$.",
-    "With $p = 0.40$ this gives $d = \\frac{1}{0.40} = 2.50$.",
+    "With a true chance of $p = 0.40$ this gives $d = \\frac{1}{0.40} = 2.50$.",
     "Check it: $0.40 \\times 2.50 - 1 = 0$, so the fair price is $2.50$, choice C."
   ],
   "alternativeExplanations": [

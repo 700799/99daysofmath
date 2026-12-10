@@ -22,7 +22,7 @@
     },
     {
       "level": "guide",
-      "text": "Multiply the three chances: $0.9 \\times 0.9 \\times 0.9$. Start with $0.9 \\times 0.9 = 0.81$."
+      "text": "Multiply the three chances: $0.9 \\times 0.9 \\times 0.9$. Start with the first two, $0.9 \\times 0.9 = 0.81$."
     },
     {
       "level": "reveal",
@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "The games are independent, so the chance that all three teams win is the product of their chances.",
-    "The first two give $0.9 \\times 0.9 = 0.81$.",
+    "The first two teams both win with probability $0.9 \\times 0.9 = 0.81$.",
     "Multiplying by the third gives $0.81 \\times 0.9 = 0.729$, so the probability is $0.729$."
   ],
   "alternativeExplanations": [
