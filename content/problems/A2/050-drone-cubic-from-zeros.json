@@ -37,7 +37,7 @@
     "A crossing at $t = 1$ gives the factor $(t - 1)$, and a touch at $t = 4$ gives the squared factor $(t - 4)^2$.",
     "These factors already have degree $3$, so the cubic is $f(t) = a(t - 1)(t - 4)^2$.",
     "At the start, $f(0) = a(-1)(16) = -16a$, and this must equal $-32$, so $a = 2$.",
-    "Then substitute the time: $f(2) = 2(2 - 1)(2 - 4)^2 = 2(1)(4) = 8$.",
+    "Then substitute the time we want into the cubic: $f(2) = 2(2 - 1)(2 - 4)^2 = 2(1)(4) = 8$.",
     "The drone is $8$ meters above the roof at $t = 2$."
   ],
   "alternativeExplanations": [
@@ -52,9 +52,9 @@
     {
       "title": "Expand the cubic first",
       "steps": [
-        "Expanding gives $(t - 1)(t^2 - 8t + 16) = t^3 - 9t^2 + 24t - 16$.",
+        "Expanding the factors without the multiplier gives $(t - 1)(t^2 - 8t + 16) = t^3 - 9t^2 + 24t - 16$.",
         "The constant term $-16$ must scale to $-32$, so the cubic is $2t^3 - 18t^2 + 48t - 32$.",
-        "Substituting $t = 2$ gives $16 - 72 + 96 - 32 = 8$ meters."
+        "Substituting $t = 2$ gives $16 - 72 + 96 - 32 = 8$, so the height is $8$ meters."
       ]
     }
   ],

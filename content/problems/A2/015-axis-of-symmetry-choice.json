@@ -1,0 +1,73 @@
+{
+  "id": "A2.015",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 5,
+  "standard": "A2.QUAD.A.3",
+  "difficulty": 2,
+  "prompt": "What is the axis of symmetry of the parabola $f(x) = x^2 + 6x + 1$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x = 6$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$x = 3$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x = -3$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$x = -6$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The axis of symmetry is the vertical line through the vertex, so find the $x$-coordinate of the vertex.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The axis of symmetry is the vertical line through the vertex, so find the $x$-coordinate of the vertex."
+    },
+    {
+      "level": "guide",
+      "text": "Complete the square: half of $6$ is $3$, so $x^2 + 6x + 1 = (x + 3)^2 - 8$. Read $h$ carefully from $(x + 3)$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $x + 3 = x - (-3)$, the axis is $x = -3$, choice C."
+    }
+  ],
+  "explanation": [
+    "Half of $6$ is $3$ and its square is $9$, so $x^2 + 6x + 1 = (x + 3)^2 - 9 + 1 = (x + 3)^2 - 8$.",
+    "The square is zero when $x = -3$, so the vertex is $(-3, -8)$.",
+    "The axis of symmetry is the vertical line $x = -3$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use two points at the same height",
+      "steps": [
+        "The points where $f(x) = 1$ satisfy $x^2 + 6x = 0$, so $x = 0$ or $x = -6$.",
+        "A parabola is symmetric, so the axis lies halfway between these two points.",
+        "The midpoint of $0$ and $-6$ is $-3$, so the axis is $x = -3$, choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "axis-of-symmetry",
+    "completing-the-square",
+    "quadratics"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find the axis of symmetry of a parabola in standard form.",
+  "topic": "Vertex form"
+}

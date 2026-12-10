@@ -31,16 +31,16 @@
   "explanation": [
     "Since $12 = 4 \\times 3$, the first radical simplifies to $\\sqrt{12} = 2\\sqrt{3}$.",
     "Since $27 = 9 \\times 3$, the second radical simplifies to $\\sqrt{27} = 3\\sqrt{3}$.",
-    "The expression becomes $3(2\\sqrt{3}) + 2(3\\sqrt{3}) = 6\\sqrt{3} + 6\\sqrt{3}$.",
+    "After substituting these, the expression becomes $3(2\\sqrt{3}) + 2(3\\sqrt{3}) = 6\\sqrt{3} + 6\\sqrt{3}$.",
     "Like radicals add like like terms, giving $12\\sqrt{3}$, so $k = 12$."
   ],
   "alternativeExplanations": [
     {
       "title": "Move the outside numbers in",
       "steps": [
-        "Write $3\\sqrt{12}$ as $\\sqrt{9 \\times 12} = \\sqrt{108}$ and $2\\sqrt{27}$ as $\\sqrt{4 \\times 27} = \\sqrt{108}$.",
+        "Square each outside number and move it under the root: $3\\sqrt{12} = \\sqrt{9 \\times 12} = \\sqrt{108}$ and $2\\sqrt{27} = \\sqrt{4 \\times 27} = \\sqrt{108}$.",
         "The two terms are equal, so the sum is $2\\sqrt{108}$.",
-        "Since $108 = 36 \\times 3$, this is $2 \\times 6\\sqrt{3} = 12\\sqrt{3}$, so $k = 12$."
+        "Since $108 = 36 \\times 3$, the sum simplifies to $2 \\times 6\\sqrt{3} = 12\\sqrt{3}$, so $k = 12$."
       ]
     }
   ],

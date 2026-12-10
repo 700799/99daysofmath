@@ -1,0 +1,70 @@
+{
+  "id": "A2.010",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 10,
+  "standard": "A2.FUN.B.5",
+  "difficulty": 3,
+  "prompt": "A drone's height in meters, $t$ seconds after takeoff, follows $h(t) = \\sqrt{t}$. A second drone takes off $4$ seconds later from a platform $3$ meters high and climbs twice as fast, so its height is $g(t) = 2\\sqrt{t - 4} + 3$. How high, in meters, is the second drone at $t = 13$?",
+  "answerType": "numeric",
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "9 meters",
+    "9 m",
+    "9.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Work from the inside out: the shift inside the root first, then the stretch, then the shift up.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: with only the late start, the height would be $\\sqrt{t - 4}$. At $t = 13$ that is $\\sqrt{9} = 3$ meters. The real rule then doubles this and adds the platform height."
+    },
+    {
+      "level": "nudge",
+      "text": "Work from the inside out: the shift inside the root first, then the stretch, then the shift up."
+    },
+    {
+      "level": "guide",
+      "text": "Substitute to get $g(13) = 2\\sqrt{13 - 4} + 3 = 2\\sqrt{9} + 3$. Take the root before you multiply."
+    },
+    {
+      "level": "reveal",
+      "text": "The root is $3$, doubling gives $6$ and the platform adds $3$, so the second drone is $9$ meters high."
+    }
+  ],
+  "explanation": [
+    "Substitute $t = 13$ into the rule to get $g(13) = 2\\sqrt{13 - 4} + 3$.",
+    "The inside is $13 - 4 = 9$, the time the second drone has been flying, and $\\sqrt{9} = 3$.",
+    "The stretch doubles this to $6$, and the platform adds $3$.",
+    "So $g(13) = 6 + 3 = 9$, and the second drone is $9$ meters high."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Read it as transformations",
+      "steps": [
+        "The rule is the parent $\\sqrt{t}$ shifted right $4$, stretched by $2$ and shifted up $3$.",
+        "The point $(9, 3)$ on the parent moves right $4$ to $t = 13$, and its height becomes $2 \\times 3 + 3$.",
+        "That height is $9$, so the drone is $9$ meters high."
+      ]
+    },
+    {
+      "title": "Tell the story",
+      "steps": [
+        "At $t = 13$ the second drone has been in the air for $13 - 4 = 9$ seconds.",
+        "A first drone after $9$ seconds is at $\\sqrt{9} = 3$ meters, and the second climbs twice that, $6$ meters.",
+        "It started $3$ meters up, so its height is $6 + 3 = 9$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "square-root",
+    "evaluate",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Evaluate a transformed square root function in context.",
+  "topic": "Stretches and reflections"
+}

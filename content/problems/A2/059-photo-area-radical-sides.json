@@ -44,7 +44,7 @@
       "title": "Expand with the distributive property",
       "steps": [
         "Multiply every term by every term: $\\sqrt{12}\\sqrt{27} - \\sqrt{12}\\sqrt{3} + \\sqrt{3}\\sqrt{27} - \\sqrt{3}\\sqrt{3}$.",
-        "These four products are $\\sqrt{324} = 18$, $\\sqrt{36} = 6$, $\\sqrt{81} = 9$ and $3$.",
+        "These four products simplify to whole numbers: $\\sqrt{324} = 18$, $\\sqrt{36} = 6$, $\\sqrt{81} = 9$ and $3$.",
         "So the area is $18 - 6 + 9 - 3 = 18$ square inches."
       ]
     },
@@ -52,7 +52,7 @@
       "title": "Estimate with decimals",
       "steps": [
         "With $\\sqrt{3} \\approx 1.732$, the length is about $3.464 + 1.732 = 5.196$ inches.",
-        "The width is about $5.196 - 1.732 = 3.464$ inches.",
+        "In the same way, the width is about $5.196 - 1.732 = 3.464$ inches.",
         "Their product is about $18.0$, which confirms the exact area of $18$ square inches."
       ]
     }

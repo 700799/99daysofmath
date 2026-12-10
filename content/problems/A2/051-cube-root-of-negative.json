@@ -30,7 +30,7 @@
   "explanation": [
     "The cube root of $-125$ is the number whose cube is $-125$.",
     "Since $5^3 = 125$, and a negative number cubed stays negative, try $-5$.",
-    "Checking, $(-5)(-5)(-5) = 25 \\times (-5) = -125$, so the answer is $-5$."
+    "Checking by multiplying, $(-5)(-5)(-5) = 25 \\times (-5) = -125$, so the answer is $-5$."
   ],
   "alternativeExplanations": [
     {

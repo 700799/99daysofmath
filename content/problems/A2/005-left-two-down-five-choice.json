@@ -1,0 +1,73 @@
+{
+  "id": "A2.005",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 5,
+  "standard": "A2.FUN.B.2",
+  "difficulty": 2,
+  "prompt": "How do you move the graph of $f(x) = x^2$ to get the graph of $g(x) = (x + 2)^2 - 5$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Right $2$ and down $5$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Left $2$ and down $5$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "Left $2$ and up $5$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Right $2$ and up $5$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Match the rule to $f(x - h) + k$ and take care with the sign of $h$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Match the rule to $f(x - h) + k$ and take care with the sign of $h$."
+    },
+    {
+      "level": "guide",
+      "text": "Write $x + 2$ as $x - (-2)$, so $h = -2$ and $k = -5$. Decide which direction each one moves the graph."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $h = -2$ moves left and $k = -5$ moves down, the answer is B."
+    }
+  ],
+  "explanation": [
+    "Compare with $f(x - h) + k$: here $x + 2 = x - (-2)$, so $h = -2$ and $k = -5$.",
+    "A negative $h$ moves the graph left, so it shifts left $2$.",
+    "A negative $k$ moves the graph down, so it shifts down $5$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the new vertex",
+      "steps": [
+        "The square $(x + 2)^2$ is smallest, equal to $0$, when $x = -2$.",
+        "At that input $g(-2) = 0 - 5 = -5$, so the vertex is $(-2, -5)$.",
+        "The vertex moved from $(0, 0)$ to $(-2, -5)$, which is left $2$ and down $5$, choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "horizontal-shift",
+    "vertical-shift"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Read a horizontal and a vertical shift from a rule.",
+  "topic": "Shifts"
+}

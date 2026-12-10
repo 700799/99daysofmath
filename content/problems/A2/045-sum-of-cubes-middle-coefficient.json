@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "Write $64$ as $4^3$, so the expression is a sum of cubes $x^3 + 4^3$.",
-    "The pattern $A^3 + B^3 = (A + B)(A^2 - AB + B^2)$ applies with $A = x$ and $B = 4$.",
+    "The sum of cubes pattern $A^3 + B^3 = (A + B)(A^2 - AB + B^2)$ applies here with $A = x$ and $B = 4$.",
     "The second factor is $x^2 - 4x + 16$, whose middle sign is opposite to the sign between the cubes.",
     "Matching this with $x^2 + bx + 16$ gives the value $b = -4$."
   ],

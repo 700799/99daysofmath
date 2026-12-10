@@ -49,7 +49,7 @@
   ],
   "explanation": [
     "The bases match, so the product rule for exponents says to add the exponents.",
-    "With a common denominator, $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.",
+    "With a common denominator of $6$, the sum is $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.",
     "The product is $x^{5/6}$, which is the expression in choice C."
   ],
   "alternativeExplanations": [

@@ -1,0 +1,54 @@
+{
+  "id": "A2.012",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 2,
+  "standard": "A2.QUAD.B.1",
+  "difficulty": 1,
+  "prompt": "What number must be added to $x^2 + 10x$ to make a perfect square trinomial?",
+  "answerType": "numeric",
+  "primaryAnswer": "25",
+  "alternativeAnswers": [
+    "25.0",
+    "+25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Take half of the coefficient of $x$, and then think about what a square with that side needs.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Take half of the coefficient of $x$, and then think about what a square with that side needs."
+    },
+    {
+      "level": "guide",
+      "text": "Half of $10$ is $5$. The missing corner of the area model is a $5$ by $5$ square."
+    },
+    {
+      "level": "reveal",
+      "text": "The corner has area $5^2 = 25$, so the number to add is $25$."
+    }
+  ],
+  "explanation": [
+    "A perfect square trinomial has the form $(x + p)^2 = x^2 + 2px + p^2$.",
+    "Matching $2p = 10$ gives $p = 5$, which is half of the middle coefficient.",
+    "The constant must be $p^2 = 25$, so adding $25$ gives $(x + 5)^2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Area model",
+      "steps": [
+        "Draw an $x$ by $x$ square and split $10x$ into two strips, each $5$ by $x$.",
+        "The strips leave an empty corner that measures $5$ by $5$.",
+        "Filling it takes $25$ unit squares, so the number to add is $25$."
+      ]
+    }
+  ],
+  "tags": [
+    "completing-the-square",
+    "perfect-square",
+    "quadratics"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Find the constant that completes a square.",
+  "topic": "Completing the square"
+}

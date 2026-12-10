@@ -46,7 +46,7 @@
       "title": "Find the domain first",
       "steps": [
         "Both logs need positive inputs, so $x > 0$ and $x > 6$, which means $x > 6$.",
-        "Solving $x(x - 6) = 16$ gives the candidates $8$ and $-2$.",
+        "Solving $x(x - 6) = 16$ as before gives the two candidates $8$ and $-2$.",
         "Only $8$ is greater than $6$, so the solution is $x = 8$."
       ]
     },

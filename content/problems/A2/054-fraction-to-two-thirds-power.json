@@ -34,7 +34,7 @@
     {
       "title": "Square first, then take the root",
       "steps": [
-        "Squaring the fraction first gives $\\left(\\frac{8}{27}\\right)^2 = \\frac{64}{729}$.",
+        "Squaring the fraction first gives the larger numbers $\\left(\\frac{8}{27}\\right)^2 = \\frac{64}{729}$.",
         "The cube root of $64$ is $4$ and the cube root of $729$ is $9$.",
         "So the value is again $\\frac{4}{9}$, though the numbers were larger."
       ]

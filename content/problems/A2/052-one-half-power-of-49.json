@@ -28,7 +28,7 @@
   "explanation": [
     "The exponent $\\frac{1}{2}$ means the square root of the base.",
     "So $49^{1/2} = \\sqrt{49}$, the positive number whose square is $49$.",
-    "Because $7 \\times 7 = 49$, the value is exactly $7$."
+    "Because $7 \\times 7 = 49$, the value of the power is exactly $7$."
   ],
   "alternativeExplanations": [
     {

@@ -1,0 +1,69 @@
+{
+  "id": "A2.008",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 8,
+  "standard": "A2.FUN.B.4",
+  "difficulty": 3,
+  "prompt": "The graph of $f(x) = |x|$ is reflected in the $x$-axis, stretched vertically by a factor of $3$, and then shifted left $2$ and up $6$ to make the graph of $g$. What is $g(1)$?",
+  "answerType": "numeric",
+  "primaryAnswer": "-3",
+  "alternativeAnswers": [
+    "−3",
+    "g(1) = -3"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Build the rule in the form $a \\cdot f(x - h) + k$, where a reflection makes $a$ negative.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: reflect $f(x) = |x|$ in the $x$-axis and shift it up $6$ to get $-|x| + 6$. At $x = 1$ that is $-1 + 6 = 5$. Now add the stretch and the left shift to the real problem."
+    },
+    {
+      "level": "nudge",
+      "text": "Build the rule in the form $a \\cdot f(x - h) + k$, where a reflection makes $a$ negative."
+    },
+    {
+      "level": "guide",
+      "text": "The reflection and stretch give $a = -3$, left $2$ gives $h = -2$, and up $6$ gives $k = 6$, so $g(x) = -3|x + 2| + 6$. Substitute $x = 1$."
+    },
+    {
+      "level": "reveal",
+      "text": "The rule gives $-3|1 + 2| + 6 = -9 + 6$, so the value of $g(1)$ is $-3$."
+    }
+  ],
+  "explanation": [
+    "A reflection in the $x$-axis and a stretch by $3$ multiply every output by $-3$, so $a = -3$.",
+    "Left $2$ replaces $x$ with $x + 2$, and up $6$ adds $6$, so $g(x) = -3|x + 2| + 6$.",
+    "At the input $x = 1$ the absolute value is $|1 + 2| = 3$.",
+    "Then $g(1) = -3(3) + 6 = -9 + 6 = -3$, so the answer is $-3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Trace one point",
+      "steps": [
+        "The shift left $2$ means the input $1$ on $g$ uses the input $1 + 2 = 3$ on the parent.",
+        "The parent gives $|3| = 3$, and the reflection with the stretch turns that height into $-9$.",
+        "Shifting up $6$ gives $-9 + 6 = -3$, so $g(1) = -3$."
+      ]
+    },
+    {
+      "title": "Use the corner and the slope",
+      "steps": [
+        "The corner of $g$ is at $(-2, 6)$, and to its right the graph falls with slope $-3$.",
+        "From $x = -2$ to $x = 1$ is $3$ steps right, so the height drops by $3 \\times 3 = 9$.",
+        "The height there is $6 - 9 = -3$, which gives $g(1) = -3$."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "reflection",
+    "stretch",
+    "absolute-value"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Combine a reflection, a stretch and two shifts into one rule.",
+  "topic": "Stretches and reflections"
+}

@@ -37,7 +37,7 @@
     {
       "title": "Use prime factors",
       "steps": [
-        "Break $72$ into primes: $72 = 2 \\times 2 \\times 2 \\times 3 \\times 3$.",
+        "Break $72$ into its prime factors, which are $2 \\times 2 \\times 2 \\times 3 \\times 3$.",
         "Each matching pair leaves the root as one number, so a $2$ and a $3$ come out.",
         "Outside the root is $2 \\times 3 = 6$ and inside is the leftover $2$, so $a = 6$."
       ]

@@ -1,0 +1,73 @@
+{
+  "id": "A2.011",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 1,
+  "standard": "A2.QUAD.A.1",
+  "difficulty": 1,
+  "prompt": "What is the vertex of the parabola $f(x) = (x - 3)^2 + 5$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$(-3, 5)$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$(3, -5)$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$(3, 5)$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$(5, 3)$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Vertex form is $a(x - h)^2 + k$, and the vertex is the point $(h, k)$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Vertex form is $a(x - h)^2 + k$, and the vertex is the point $(h, k)$."
+    },
+    {
+      "level": "guide",
+      "text": "Match $(x - 3)^2 + 5$ to the form: the number subtracted from $x$ is $h$, and the number added at the end is $k$."
+    },
+    {
+      "level": "reveal",
+      "text": "Here $h = 3$ and $k = 5$, so the vertex is $(3, 5)$, choice C."
+    }
+  ],
+  "explanation": [
+    "In vertex form $a(x - h)^2 + k$ the vertex is the point $(h, k)$.",
+    "Here the square is $(x - 3)^2$, so $h = 3$, and the added constant gives $k = 5$.",
+    "The vertex is $(3, 5)$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the smallest value",
+      "steps": [
+        "A square is never negative, so $(x - 3)^2$ is smallest when it equals $0$, at $x = 3$.",
+        "At that input the function equals $0 + 5 = 5$, its lowest value.",
+        "The lowest point is $(3, 5)$, which is choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "vertex-form",
+    "vertex",
+    "quadratics"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Read the vertex from vertex form.",
+  "topic": "Vertex form"
+}

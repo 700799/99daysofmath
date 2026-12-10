@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "The change of base formula says $\\log_b x = \\frac{\\log x}{\\log b}$.",
-    "Here that gives $\\log_2 7 = \\frac{\\log 7}{\\log 2} \\approx \\frac{0.845}{0.301}$.",
+    "Here that gives a quotient of the two given values: $\\log_2 7 = \\frac{\\log 7}{\\log 2} \\approx \\frac{0.845}{0.301}$.",
     "Dividing gives about $2.807$, which rounds to $2.81$."
   ],
   "alternativeExplanations": [
@@ -40,7 +40,7 @@
       "steps": [
         "Since $2^2 = 4$ and $2^3 = 8$, the answer must be between $2$ and $3$.",
         "Because $7$ is close to $8$, the log should be close to $3$.",
-        "The quotient $0.845 \\div 0.301 \\approx 2.81$ fits that estimate."
+        "The quotient $0.845 \\div 0.301 \\approx 2.81$ fits that estimate, so it is the answer."
       ]
     }
   ],

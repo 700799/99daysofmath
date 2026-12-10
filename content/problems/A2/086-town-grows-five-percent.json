@@ -33,7 +33,7 @@
     "Growing by $5\\%$ means multiplying by $1 + 0.05 = 1.05$ each year.",
     "After two years the population is $8000 \\cdot 1.05^2$.",
     "Squaring the factor gives $1.05^2 = 1.1025$ for the two years together.",
-    "Multiplying gives $8000 \\cdot 1.1025 = 8820$ people."
+    "Multiplying by the starting population gives $8000 \\cdot 1.1025 = 8820$ people."
   ],
   "alternativeExplanations": [
     {

@@ -56,7 +56,7 @@
     "Multiply the top and the bottom by the conjugate $\\sqrt{5} + \\sqrt{2}$, which does not change the value.",
     "The denominator becomes a difference of squares: $5 - 2 = 3$.",
     "The numerator becomes $6(\\sqrt{5} + \\sqrt{2})$, and dividing by $3$ gives $2(\\sqrt{5} + \\sqrt{2})$.",
-    "Distributing gives $2\\sqrt{5} + 2\\sqrt{2}$, which is choice A."
+    "Distributing the $2$ gives $2\\sqrt{5} + 2\\sqrt{2}$, which is the expression in choice A."
   ],
   "alternativeExplanations": [
     {

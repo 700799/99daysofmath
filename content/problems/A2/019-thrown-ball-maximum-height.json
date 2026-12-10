@@ -1,0 +1,70 @@
+{
+  "id": "A2.019",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 9,
+  "standard": "A2.QUAD.D.2",
+  "difficulty": 3,
+  "prompt": "A ball is thrown upward from a height of $2$ meters. Its height in meters after $t$ seconds is $h(t) = -5t^2 + 20t + 2$. What is the maximum height of the ball, in meters?",
+  "answerType": "numeric",
+  "primaryAnswer": "22",
+  "alternativeAnswers": [
+    "22 meters",
+    "22 m",
+    "22.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The maximum height is the $k$ in vertex form, so complete the square on the height rule.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: $h(t) = -5t^2 + 20t$ is $-5(t^2 - 4t) = -5(t - 2)^2 + 20$, so its peak is $20$ meters. The real ball starts $2$ meters higher."
+    },
+    {
+      "level": "nudge",
+      "text": "The maximum height is the $k$ in vertex form, so complete the square on the height rule."
+    },
+    {
+      "level": "guide",
+      "text": "Write $-5(t^2 - 4t) + 2$. Adding $4$ inside the parentheses really adds $-5 \\times 4 = -20$, so add $20$ outside to balance."
+    },
+    {
+      "level": "reveal",
+      "text": "The vertex form is $-5(t - 2)^2 + 22$, so the maximum height is $22$ meters."
+    }
+  ],
+  "explanation": [
+    "Factor $-5$ from the first two terms to get $-5(t^2 - 4t) + 2$.",
+    "Half of $-4$ is $-2$ and its square is $4$, so write $-5(t^2 - 4t + 4) + 2 + 20$, where the $+20$ balances the $-20$ just added.",
+    "This is $-5(t - 2)^2 + 22$, a parabola that opens down with vertex $(2, 22)$.",
+    "The maximum height is $22$ meters, reached after $2$ seconds."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Vertex formula",
+      "steps": [
+        "The peak of the flight happens at the time $t = -\\dfrac{b}{2a} = -\\dfrac{20}{2(-5)} = 2$ seconds.",
+        "At that time the height is $h(2) = -5(4) + 20(2) + 2 = -20 + 40 + 2 = 22$.",
+        "So the maximum height is $22$ meters."
+      ]
+    },
+    {
+      "title": "Symmetry of the flight",
+      "steps": [
+        "The ball is at its starting height of $2$ meters when $-5t^2 + 20t = 0$, at $t = 0$ and $t = 4$.",
+        "The peak is halfway between those times, at $t = 2$.",
+        "Then $h(2) = -20 + 40 + 2 = 22$, so the maximum height is $22$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "projectile",
+    "vertex",
+    "maximum",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Find the maximum height of a projectile by completing the square.",
+  "topic": "Quadratic models"
+}

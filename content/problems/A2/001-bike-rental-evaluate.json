@@ -1,0 +1,54 @@
+{
+  "id": "A2.001",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 1,
+  "standard": "A2.FUN.A.1",
+  "difficulty": 1,
+  "prompt": "A bike shop charges $f(h) = 6h + 4$ dollars to rent a bike for $h$ hours. What is $f(3)$, the cost in dollars of a $3$-hour rental?",
+  "answerType": "numeric",
+  "primaryAnswer": "22",
+  "alternativeAnswers": [
+    "22 dollars",
+    "22.00"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Function notation $f(3)$ means replace every $h$ in the rule with the number $3$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Function notation $f(3)$ means replace every $h$ in the rule with the number $3$."
+    },
+    {
+      "level": "guide",
+      "text": "Substitute to get $6(3) + 4$. Multiply first, and then add the fixed fee of $4$."
+    },
+    {
+      "level": "reveal",
+      "text": "The product is $18$ and the fee adds $4$, so the rental costs $22$ dollars."
+    }
+  ],
+  "explanation": [
+    "The notation $f(3)$ asks for the output of the rule when the input $h$ is $3$.",
+    "Replace $h$ with $3$ in the rule to get $f(3) = 6(3) + 4$.",
+    "Multiply before adding: $18 + 4 = 22$, so the cost is $22$ dollars."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add hour by hour",
+      "steps": [
+        "The fixed fee is $4$ dollars before any time is counted.",
+        "Each hour adds $6$ dollars, so three hours add $6 + 6 + 6 = 18$ dollars.",
+        "Together the fee and the hours cost $4 + 18 = 22$ dollars."
+      ]
+    }
+  ],
+  "tags": [
+    "function-notation",
+    "evaluate",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Evaluate a linear function written in function notation.",
+  "topic": "Function notation"
+}

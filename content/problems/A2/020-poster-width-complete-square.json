@@ -1,0 +1,69 @@
+{
+  "id": "A2.020",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 10,
+  "standard": "A2.QUAD.C.2",
+  "difficulty": 3,
+  "prompt": "A rectangular poster is $6$ cm longer than it is wide, and its area is $91$ square cm. Complete the square to find its width in cm.",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [
+    "7 cm",
+    "7.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Write the area as width times length, and then add the number that completes the square to both sides.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: a poster $2$ cm longer than it is wide with area $8$ gives $w^2 + 2w = 8$. Adding $1$ makes $(w + 1)^2 = 9$, so $w = 2$. Use the same steps with $6$ and $91$."
+    },
+    {
+      "level": "nudge",
+      "text": "Write the area as width times length, and then add the number that completes the square to both sides."
+    },
+    {
+      "level": "guide",
+      "text": "The equation is $w(w + 6) = 91$, or $w^2 + 6w = 91$. Half of $6$ is $3$, so add $9$ to both sides."
+    },
+    {
+      "level": "reveal",
+      "text": "Then $(w + 3)^2 = 100$ gives $w + 3 = 10$, so the width is $7$ cm."
+    }
+  ],
+  "explanation": [
+    "Let the width be $w$, so the length is $w + 6$ and the area gives $w^2 + 6w = 91$.",
+    "Add $3^2 = 9$ to both sides to complete the square: $(w + 3)^2 = 100$.",
+    "Take square roots to get $w + 3 = 10$ or $w + 3 = -10$, so $w = 7$ or $w = -13$.",
+    "A width cannot be negative, so the poster is $7$ cm wide."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Factor the quadratic",
+      "steps": [
+        "Move everything to one side to get $w^2 + 6w - 91 = 0$.",
+        "Two numbers that multiply to $-91$ and add to $6$ are $13$ and $-7$, so $(w + 13)(w - 7) = 0$.",
+        "Only the positive solution makes sense, so the width is $7$ cm."
+      ]
+    },
+    {
+      "title": "Search factor pairs",
+      "steps": [
+        "If the width is a whole number, the width and length are two whole numbers that multiply to $91$ and differ by $6$.",
+        "The factor pairs of $91$ are $1 \\times 91$ and $7 \\times 13$, and only $7$ and $13$ differ by $6$.",
+        "The smaller number is the width, so the poster is $7$ cm wide."
+      ]
+    }
+  ],
+  "tags": [
+    "completing-the-square",
+    "solving-quadratics",
+    "area",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Model with a quadratic equation and solve it by completing the square.",
+  "topic": "Solving by square roots"
+}

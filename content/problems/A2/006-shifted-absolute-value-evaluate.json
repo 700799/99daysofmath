@@ -1,0 +1,54 @@
+{
+  "id": "A2.006",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 6,
+  "standard": "A2.FUN.B.3",
+  "difficulty": 2,
+  "prompt": "The graph of $f(x) = |x|$ is shifted right $4$ and up $1$ to make the graph of $g$. What is $g(6)$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3.0",
+    "g(6) = 3"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "First write the rule for $g$ by using $f(x - h) + k$ with the two shifts.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "First write the rule for $g$ by using $f(x - h) + k$ with the two shifts."
+    },
+    {
+      "level": "guide",
+      "text": "Right $4$ and up $1$ give $g(x) = |x - 4| + 1$. Now substitute $x = 6$ into that rule."
+    },
+    {
+      "level": "reveal",
+      "text": "The absolute value is $2$ and the shift adds $1$, so the value of $g(6)$ is $3$."
+    }
+  ],
+  "explanation": [
+    "A shift right $4$ replaces $x$ with $x - 4$, and a shift up $1$ adds $1$ to the output.",
+    "Putting both shifts together, the rule is $g(x) = |x - 4| + 1$.",
+    "Substituting gives $g(6) = |6 - 4| + 1 = 2 + 1 = 3$, so the answer is $3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Shift the point back",
+      "steps": [
+        "The point on $g$ with $x = 6$ came from a point on $f$ that was $4$ to the left, at $x = 2$.",
+        "On the parent graph the height at that input is $f(2) = |2| = 2$.",
+        "The shift up $1$ raises that height to $2 + 1 = 3$, so $g(6) = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "absolute-value",
+    "evaluate"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Write a shifted function and evaluate it.",
+  "topic": "Shifts"
+}

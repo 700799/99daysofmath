@@ -1,0 +1,68 @@
+{
+  "id": "A2.018",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 8,
+  "standard": "A2.QUAD.B.3",
+  "difficulty": 3,
+  "prompt": "Write $f(x) = 3x^2 - 12x + 17$ in vertex form. What is the minimum value of $f$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Factor the leading coefficient out of the two terms with $x$ before you complete the square.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: $x^2 - 4x + 7$. Half of $-4$ is $-2$ and $(-2)^2 = 4$, so it equals $(x - 2)^2 + 3$ with minimum $3$. The real problem has a $3$ in front, so factor that out of the first two terms first."
+    },
+    {
+      "level": "nudge",
+      "text": "Factor the leading coefficient out of the two terms with $x$ before you complete the square."
+    },
+    {
+      "level": "guide",
+      "text": "Write $3(x^2 - 4x) + 17$. Adding $4$ inside the parentheses really adds $3 \\times 4 = 12$, so subtract $12$ outside to balance."
+    },
+    {
+      "level": "reveal",
+      "text": "The vertex form is $3(x - 2)^2 + 5$, so the minimum value is $5$."
+    }
+  ],
+  "explanation": [
+    "Factor $3$ from the first two terms to get $3(x^2 - 4x) + 17$.",
+    "Half of $-4$ is $-2$ and its square is $4$, so add $4$ inside the parentheses: $3(x^2 - 4x + 4)$.",
+    "That added $3 \\times 4 = 12$ to the expression, so subtract $12$: $3(x - 2)^2 + 17 - 12$.",
+    "The vertex form is $3(x - 2)^2 + 5$, and since $a = 3$ is positive the minimum value is $5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Vertex formula",
+      "steps": [
+        "The vertex of $ax^2 + bx + c$ lies on the line $x = -\\dfrac{b}{2a}$, which here is $\\dfrac{12}{6} = 2$.",
+        "Substituting that input gives the height $f(2) = 12 - 24 + 17 = 5$ at the vertex.",
+        "The parabola opens up, so this value $5$ is the minimum."
+      ]
+    },
+    {
+      "title": "Symmetry",
+      "steps": [
+        "The inputs $x = 0$ and $x = 4$ both give $f = 17$, because $3x^2 - 12x = 3x(x - 4)$ is zero at each.",
+        "The vertex lies halfway between them, at $x = 2$.",
+        "At that input $3x(x - 4) = 3(2)(-2) = -12$, so the minimum value is $17 - 12 = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "completing-the-square",
+    "vertex-form",
+    "minimum",
+    "leading-coefficient"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Complete the square when the leading coefficient is not 1.",
+  "topic": "Completing the square"
+}

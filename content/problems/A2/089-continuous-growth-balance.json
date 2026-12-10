@@ -37,16 +37,16 @@
   ],
   "explanation": [
     "Write the rate as a decimal, so $P = 500$, $r = 0.05$ and $t = 20$.",
-    "The exponent on $e$ is $rt = 0.05 \\cdot 20 = 1$.",
+    "The exponent on $e$ is the rate times the time, $rt = 0.05 \\cdot 20 = 1$.",
     "So the balance is $A = 500e^1$, which is just $500e$.",
-    "Using $e \\approx 2.718$ gives $A \\approx 500 \\cdot 2.718 = 1359$ dollars."
+    "Using $e \\approx 2.718$ gives a balance of about $A \\approx 500 \\cdot 2.718 = 1359$ dollars."
   ],
   "alternativeExplanations": [
     {
       "title": "Estimate, then refine",
       "steps": [
         "Since $e$ is a little less than $3$, the balance is a little less than $500 \\cdot 3 = 1500$.",
-        "More exactly, $500 \\cdot 2.7 = 1350$ and $500 \\cdot 0.018 = 9$.",
+        "More exactly, split $2.718$ into two parts: $500 \\cdot 2.7 = 1350$ and $500 \\cdot 0.018 = 9$.",
         "Adding the two parts gives $1350 + 9 = 1359$ dollars."
       ]
     },

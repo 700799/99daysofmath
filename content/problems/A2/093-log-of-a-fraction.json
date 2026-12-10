@@ -30,8 +30,8 @@
   ],
   "explanation": [
     "The expression asks which power of $3$ gives $\\frac{1}{9}$.",
-    "Since $3^2 = 9$, the reciprocal is $\\frac{1}{9} = \\frac{1}{3^2} = 3^{-2}$.",
-    "The exponent is $-2$, so $\\log_3 \\frac{1}{9} = -2$."
+    "Since $3^2 = 9$, the reciprocal is a power with a negative exponent: $\\frac{1}{9} = \\frac{1}{3^2} = 3^{-2}$.",
+    "The exponent is $-2$, so the value of the log is $\\log_3 \\frac{1}{9} = -2$."
   ],
   "alternativeExplanations": [
     {
@@ -39,7 +39,7 @@
       "steps": [
         "Write the log of the fraction as $\\log_3 1 - \\log_3 9$.",
         "The log of $1$ is $0$, and $\\log_3 9 = 2$ because $3^2 = 9$.",
-        "Subtracting gives $0 - 2 = -2$ as the value."
+        "Subtracting gives $0 - 2 = -2$ as the value of the log."
       ]
     }
   ],

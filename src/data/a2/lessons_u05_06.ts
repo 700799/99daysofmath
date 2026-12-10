@@ -46,7 +46,7 @@ export const A2_LESSONS_U05_06: Lesson[] = [
     ],
     practice: [
       { q: 'Evaluate 32^(3/5).', answers: ['8'], steps: ['The denominator of the exponent names the root, so take the fifth root first.', 'The fifth root of 32 is 2, because 2 multiplied by itself five times is 32.', 'The numerator of the exponent names the power, so raise 2 to the power 3.', 'Two cubed is 8, so 32 to the power 3/5 equals 8.'] },
-      { q: '√50 + √18 simplifies to k√2. What is k?', answers: ['8', 'k=8', '8√2'], steps: ['Neither radical is simplified yet, so pull the largest perfect square out of each.', 'Since 50 = 25 × 2, the first radical is √25 × √2 = 5√2.', 'Since 18 = 9 × 2, the second radical is √9 × √2 = 3√2.', 'Like radicals add like like terms: 5√2 + 3√2 = 8√2, so k is 8.'] },
+      { q: '√50 + √18 simplifies to k√2. What is k?', answers: ['8', 'k=8', '8√2'], steps: ['Neither radical is simplified yet, so pull the largest perfect square out of each.', 'Since 50 = 25 × 2, the first radical splits and becomes √25 × √2 = 5√2.', 'Since 18 = 9 × 2, the second radical splits and becomes √9 × √2 = 3√2.', 'Like radicals add like like terms: 5√2 + 3√2 = 8√2, so k is 8.'] },
     ],
     watchOut: 'A root does not split over addition. √(9 + 16) = √25 = 5, but √9 + √16 = 3 + 4 = 7. The product rule works for multiplying and dividing only. In a^(m/n), the bottom number is the root and the top number is the power.',
   },

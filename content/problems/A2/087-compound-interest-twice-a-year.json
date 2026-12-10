@@ -33,8 +33,8 @@
   "explanation": [
     "Here $P = 1000$, $r = 0.08$, $n = 2$ and $t = 1$ are the values to substitute.",
     "The rate for one period is $\\frac{0.08}{2} = 0.04$, and the number of periods is $2 \\cdot 1 = 2$.",
-    "So $A = 1000(1.04)^2$, and squaring gives $1.04^2 = 1.0816$.",
-    "Multiplying gives $A = 1000 \\cdot 1.0816 = 1081.60$ dollars."
+    "So the balance is $A = 1000(1.04)^2$, and squaring the factor gives $1.04^2 = 1.0816$.",
+    "Multiplying by the principal gives a balance of $A = 1000 \\cdot 1.0816 = 1081.60$ dollars."
   ],
   "alternativeExplanations": [
     {

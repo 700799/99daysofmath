@@ -28,7 +28,7 @@
     }
   ],
   "explanation": [
-    "The quotient property says $\\log_2 48 - \\log_2 3 = \\log_2 \\frac{48}{3}$.",
+    "The quotient property turns a difference of logs into one log: $\\log_2 48 - \\log_2 3 = \\log_2 \\frac{48}{3}$.",
     "Dividing gives $\\frac{48}{3} = 16$, so the expression is $\\log_2 16$.",
     "Since $2^4 = 16$, the value of the expression is $4$."
   ],
@@ -36,9 +36,9 @@
     {
       "title": "Split 48 with the product property",
       "steps": [
-        "Write $48 = 16 \\cdot 3$, so $\\log_2 48 = \\log_2 16 + \\log_2 3$.",
+        "Write $48 = 16 \\cdot 3$, so the product property gives $\\log_2 48 = \\log_2 16 + \\log_2 3$.",
         "Subtracting $\\log_2 3$ cancels that term and leaves $\\log_2 16$.",
-        "Because $2^4 = 16$, the answer is $4$."
+        "Because $2^4 = 16$, that log is $4$, which is the answer."
       ]
     }
   ],

@@ -32,7 +32,7 @@
   "explanation": [
     "Set the number of shares equal to $320$, giving $5 \\cdot 2^t = 320$.",
     "Divide both sides by $5$ to isolate the power: $2^t = 64$.",
-    "Write $64$ with base $2$ as $64 = 2^6$, so $2^t = 2^6$.",
+    "Write $64$ with base $2$ as $64 = 2^6$, so the equation becomes $2^t = 2^6$.",
     "The bases match, so the exponents are equal and $t = 6$ hours."
   ],
   "alternativeExplanations": [
@@ -40,7 +40,7 @@
       "title": "Double until you get there",
       "steps": [
         "The post starts with $5$ shares and doubles every hour.",
-        "The counts are $10$, $20$, $40$, $80$, $160$ and then $320$.",
+        "The counts after each hour are $10$, $20$, $40$, $80$, $160$ and then $320$.",
         "That took six doublings, so the answer is $6$ hours."
       ]
     }

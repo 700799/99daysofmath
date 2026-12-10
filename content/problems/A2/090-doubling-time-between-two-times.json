@@ -46,7 +46,7 @@
       "steps": [
         "Use $N = N_0 \\cdot 2^{t/3}$ and the fact that $N = 2000$ when $t = 6$.",
         "Then $N_0 \\cdot 2^2 = 2000$, so the starting amount is $N_0 = 500$.",
-        "At $t = 15$ the count is $500 \\cdot 2^5 = 500 \\cdot 32 = 16000$ bacteria."
+        "At $t = 15$ there have been five doublings, so the count is $500 \\cdot 2^5 = 16000$ bacteria."
       ]
     },
     {

@@ -1,0 +1,67 @@
+{
+  "id": "A2.009",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 9,
+  "standard": "A2.FUN.C.2",
+  "difficulty": 3,
+  "prompt": "Let $f(x) = \\dfrac{3x + 2}{4}$. Find $f^{-1}(1)$. Give your answer as a fraction in simplest form.",
+  "answerType": "fraction",
+  "primaryAnswer": "2/3",
+  "alternativeAnswers": [
+    "4/6"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The value $f^{-1}(1)$ is the input that makes the original function give an output of $1$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version: for $f(x) = 3x + 2$, finding $f^{-1}(8)$ means solving $3x + 2 = 8$, which gives $x = 2$. The real problem has one more step, the division by $4$."
+    },
+    {
+      "level": "nudge",
+      "text": "The value $f^{-1}(1)$ is the input that makes the original function give an output of $1$."
+    },
+    {
+      "level": "guide",
+      "text": "Set $\\dfrac{3x + 2}{4} = 1$. Multiply both sides by $4$ first, and then undo the $+2$ and the $\\times 3$."
+    },
+    {
+      "level": "reveal",
+      "text": "The steps give $3x + 2 = 4$, then $3x = 2$, so the answer is $\\dfrac{2}{3}$."
+    }
+  ],
+  "explanation": [
+    "Finding $f^{-1}(1)$ means finding the input $x$ that gives $f(x) = 1$.",
+    "Set $\\dfrac{3x + 2}{4} = 1$ and multiply both sides by $4$ to get $3x + 2 = 4$.",
+    "Subtract $2$ from both sides to get $3x = 2$.",
+    "Divide both sides by $3$ to get $x = \\dfrac{2}{3}$, so $f^{-1}(1) = \\dfrac{2}{3}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Swap and solve for the rule",
+      "steps": [
+        "Write $y = \\dfrac{3x + 2}{4}$, swap the letters to get $x = \\dfrac{3y + 2}{4}$, and solve for $y$.",
+        "Multiplying by $4$ and subtracting $2$ gives $3y = 4x - 2$, so the inverse rule is $f^{-1}(x) = \\dfrac{4x - 2}{3}$.",
+        "Substituting the input $x = 1$ gives $\\dfrac{4 - 2}{3} = \\dfrac{2}{3}$ as the final answer."
+      ]
+    },
+    {
+      "title": "Check by going forward",
+      "steps": [
+        "An inverse value can be tested by feeding it back into the original function.",
+        "With the input $x = \\dfrac{2}{3}$, the top of the fraction is $3 \\cdot \\dfrac{2}{3} + 2 = 4$.",
+        "Dividing by $4$ gives $1$, the target output, so $f^{-1}(1) = \\dfrac{2}{3}$ is confirmed."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-functions",
+    "fractions",
+    "solving-equations"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Find a value of an inverse function by solving an equation.",
+  "topic": "Inverse functions"
+}

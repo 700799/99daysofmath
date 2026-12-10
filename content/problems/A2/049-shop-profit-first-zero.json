@@ -36,7 +36,7 @@
   ],
   "explanation": [
     "The possible rational zeros are the divisors of $12$, both positive and negative.",
-    "Testing $x = -1$ gives $-1 - 6 - 5 + 12 = 0$, so $(x + 1)$ is a factor.",
+    "Testing the candidate $x = -1$ gives $-1 - 6 - 5 + 12 = 0$, so $(x + 1)$ is a factor of the cubic.",
     "Dividing by $(x + 1)$ leaves $x^2 - 7x + 12$, which factors as $(x - 3)(x - 4)$.",
     "The zeros are $-1$, $3$ and $4$, and only positive values of $x$ make sense for years.",
     "The profit first drops to zero after $3$ years."
