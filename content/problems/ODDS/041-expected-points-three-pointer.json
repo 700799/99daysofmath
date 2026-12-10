@@ -1,0 +1,52 @@
+{
+  "id": "ODDS.041",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 1,
+  "standard": "ODDS.EV.A.1",
+  "difficulty": 1,
+  "prompt": "Maya makes $40\\%$ of her three-point shots. A made shot scores $3$ points and a miss scores $0$. What is the expected number of points from one of her three-point attempts? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "1.2",
+  "alternativeAnswers": [
+    "1.20",
+    "6/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Expected value weighs each result by how often it happens. A miss adds nothing, so only the made shot matters.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Expected value weighs each result by how often it happens. A miss adds nothing, so only the made shot matters."
+    },
+    {
+      "level": "guide",
+      "text": "Write $40\\%$ as $0.4$. The expected points are $0.4 \\times 3 + 0.6 \\times 0$. Work out that sum."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.4 \\times 3 = 1.2$, so each attempt is worth $1.2$ points on average."
+    }
+  ],
+  "explanation": [
+    "Expected value is each result times its probability, added up.",
+    "A make is worth $3$ points with probability $0.4$, and a miss is worth $0$ points with probability $0.6$.",
+    "So the expected points are $0.4 \\times 3 + 0.6 \\times 0 = 1.2$ points per attempt."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Picture ten shots",
+      "steps": [
+        "Over $10$ attempts Maya makes about $4$ shots, because $40\\%$ of $10$ is $4$.",
+        "Those $4$ makes score $4 \\times 3 = 12$ points in total.",
+        "Sharing $12$ points over $10$ attempts gives $1.2$ points per attempt."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "expected-points",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

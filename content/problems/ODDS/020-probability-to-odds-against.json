@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.020",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 10,
+  "standard": "ODDS.ODDS.B.5",
+  "difficulty": 3,
+  "prompt": "An underdog has a probability of $0.35$ of winning a match that must have a winner. In simplest form, the odds AGAINST the underdog winning are $a$ to $7$. What is $a$?",
+  "answerType": "numeric",
+  "primaryAnswer": "13",
+  "alternativeAnswers": [
+    "13 to 7",
+    "13:7",
+    "a=13",
+    "13.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Odds against put the chance of losing first and the chance of winning second.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try an easier probability first. If the chance of winning is $0.25$, the chance of losing is $0.75$, and the odds against are $0.75$ to $0.25$, which is $3$ to $1$. Follow the same steps with $0.35$."
+    },
+    {
+      "level": "nudge",
+      "text": "Odds against put the chance of losing first and the chance of winning second."
+    },
+    {
+      "level": "guide",
+      "text": "The chance of losing is $1 - 0.35 = 0.65$, so the odds against are $0.65$ to $0.35$. Multiply both by $100$ and then simplify $65$ to $35$."
+    },
+    {
+      "level": "reveal",
+      "text": "Dividing $65$ and $35$ by $5$ gives $13$ to $7$, so $a = 13$."
+    }
+  ],
+  "explanation": [
+    "The probability of losing is the complement of the win probability: $1 - 0.35 = 0.65$.",
+    "Odds against put the losing part first, so they are $0.65$ to $0.35$.",
+    "Multiply both parts by $100$ to clear the decimals, giving $65$ to $35$.",
+    "Divide both parts by $5$ to get $13$ to $7$, so $a = 13$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from a fraction",
+      "steps": [
+        "Write the win probability as a fraction: $0.35 = \\frac{35}{100} = \\frac{7}{20}$.",
+        "That means $7$ wins in every $20$ matches, which leaves $20 - 7 = 13$ losses.",
+        "Losses to wins is $13$ to $7$, so $a = 13$."
+      ]
+    },
+    {
+      "title": "Work back from the 7",
+      "steps": [
+        "The odds are $a$ to $7$, so the win probability is $\\frac{7}{a + 7}$, and this must equal $0.35$.",
+        "Dividing $7$ by $0.35$ gives $20$, so the whole $a + 7$ must be $20$.",
+        "Subtracting the $7$ wins from the whole gives $a = 20 - 7 = 13$."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "odds-against",
+    "converting",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

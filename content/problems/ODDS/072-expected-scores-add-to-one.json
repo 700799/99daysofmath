@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.072",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 2,
+  "standard": "ODDS.MODEL.B.1",
+  "difficulty": 1,
+  "prompt": "In a game between the Comets and the Falcons, the Comets have an expected score of $0.76$. What is the Falcons' expected score? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.24",
+  "alternativeAnswers": [
+    "24%",
+    ".24",
+    "6/25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Think about what the two expected scores in a single game must add up to.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Think about what the two expected scores in a single game must add up to."
+    },
+    {
+      "level": "guide",
+      "text": "The two expected scores add to $1$, so the Falcons get $1 - 0.76$."
+    },
+    {
+      "level": "reveal",
+      "text": "The subtraction gives $0.24$, so the Falcons have an expected score of $0.24$."
+    }
+  ],
+  "explanation": [
+    "One game shares out exactly one point, so the two expected scores add to $1$.",
+    "The Falcons therefore get what the Comets leave: $1 - 0.76$.",
+    "That is $0.24$, so the expected score for the Falcons is $0.24$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think in hundred games",
+      "steps": [
+        "An expected score of $0.76$ means about $76$ points from $100$ games for the Comets.",
+        "A hundred games hand out $100$ points in total, so the Falcons collect the other $24$.",
+        "Twenty-four points from $100$ games is an expected score of $0.24$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "expected-score",
+    "complement",
+    "word-problem"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Use the fact that the two expected scores add to 1.",
+  "topic": "Expected score"
+}

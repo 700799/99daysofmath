@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.048",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 8,
+  "standard": "ODDS.EV.A.4",
+  "difficulty": 3,
+  "prompt": "The Comets play the Falcons, and the game cannot end in a draw. The true chance that the Comets win is $0.60$. The decimal odds on the Falcons are $2.30$. What is the expected value, in points, of a 1-point stake on the Falcons? Give a decimal, with a minus sign if it is a loss.",
+  "answerType": "numeric",
+  "primaryAnswer": "-0.08",
+  "alternativeAnswers": [
+    "−0.08",
+    "-.08",
+    "-2/25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The odds are for the Falcons, so the chance you need is the Falcons' chance, not the Comets'. With no draw, the two chances add to 1.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try it with easier numbers first. If one team wins with chance $0.5$, the other also wins with chance $0.5$. At odds $2.00$ the stake has expected value $0.5 \\times 2.00 - 1 = 0$. Use the same two moves here."
+    },
+    {
+      "level": "nudge",
+      "text": "The odds are for the Falcons, so the chance you need is the Falcons' chance, not the Comets'. With no draw, the two chances add to 1."
+    },
+    {
+      "level": "guide",
+      "text": "The Falcons win with probability $1 - 0.60 = 0.40$. Now use $\\text{EV} = p \\times d - 1$ with $p = 0.40$ and $d = 2.30$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.40 \\times 2.30 = 0.92$ and $0.92 - 1 = -0.08$, so the expected value is $-0.08$ points."
+    }
+  ],
+  "explanation": [
+    "With no draw, the Falcons win whenever the Comets do not, so their chance is $1 - 0.60 = 0.40$.",
+    "A stake on the Falcons returns $2.30$ points on a win, so the average return is $0.40 \\times 2.30 = 0.92$ points.",
+    "Subtract the staked point: $0.92 - 1 = -0.08$, so the expected value is $-0.08$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Profit and loss separately",
+      "steps": [
+        "A win gains $2.30 - 1 = 1.30$ points with probability $0.40$, which contributes $0.52$.",
+        "A loss costs $1$ point with probability $0.60$, which contributes $-0.60$.",
+        "Adding the two parts gives an expected value of $0.52 - 0.60 = -0.08$ points."
+      ]
+    },
+    {
+      "title": "Compare with break-even",
+      "steps": [
+        "The break-even probability at odds $2.30$ is $\\frac{1}{2.30} \\approx 0.435$.",
+        "The Falcons' true chance is $0.40$, which is below break-even, so the expected value is negative.",
+        "Its exact size comes from the rule: $0.40 \\times 2.30 - 1 = -0.08$ points."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "complement",
+    "decimal-odds",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.006",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 6,
+  "standard": "ODDS.PROB.C.1",
+  "difficulty": 2,
+  "prompt": "A guard makes a three-point shot with probability $0.4$. She takes $30$ three-point shots in a tournament. How many of them should she expect to make?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12 shots",
+    "12.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The expected number of successes is the probability of one success times the number of tries.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The expected number of successes is the probability of one success times the number of tries."
+    },
+    {
+      "level": "guide",
+      "text": "Here the probability is $0.4$ and there are $30$ tries, so set up $0.4 \\times 30$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.4 \\times 30 = 12$, so she should expect about $12$ makes."
+    }
+  ],
+  "explanation": [
+    "Each shot goes in with probability $0.4$, so on average each shot adds $0.4$ of a make.",
+    "Over $30$ shots the expected number of makes is $0.4 \\times 30$.",
+    "The product is $12$, so she should expect to make about $12$ shots."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use groups of ten",
+      "steps": [
+        "A probability of $0.4$ means about $4$ makes in every $10$ shots.",
+        "Thirty shots are $3$ groups of $10$, and each group gives about $4$ makes.",
+        "Three groups of $4$ is $12$ expected makes."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "expected-number",
+    "multiplication",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

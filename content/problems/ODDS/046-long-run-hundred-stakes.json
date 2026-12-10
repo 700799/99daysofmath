@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.046",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 6,
+  "standard": "ODDS.EV.C.1",
+  "difficulty": 2,
+  "prompt": "A game between the Comets and the Hawks is a true 50-50, with no draw. The decimal odds on the Comets are $1.90$. Over $100$ separate 1-point stakes at this price, what is the expected total result in points? Give a whole number, with a minus sign if it is a loss.",
+  "answerType": "numeric",
+  "primaryAnswer": "-5",
+  "alternativeAnswers": [
+    "−5",
+    "-5.0",
+    "-5 points"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the expected value of a single 1-point stake first. The long-run total is that average repeated for every stake.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find the expected value of a single 1-point stake first. The long-run total is that average repeated for every stake."
+    },
+    {
+      "level": "guide",
+      "text": "For one stake, $\\text{EV} = 0.5 \\times 1.90 - 1$. Work that out, then multiply the result by $100$."
+    },
+    {
+      "level": "reveal",
+      "text": "One stake has expected value $-0.05$, so $100$ stakes give $100 \\times (-0.05) = -5$ points."
+    }
+  ],
+  "explanation": [
+    "The expected value of one stake is $p \\times d - 1 = 0.5 \\times 1.90 - 1 = -0.05$ points.",
+    "By the law of large numbers, the average over many stakes settles near this value.",
+    "Over $100$ stakes the expected total is $100 \\times (-0.05) = -5$ points, a loss on average."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count wins and losses",
+      "steps": [
+        "In $100$ games at a 50-50 chance, about $50$ are wins and $50$ are losses.",
+        "Each win gains $0.90$ points, so the wins bring in $50 \\times 0.90 = 45$ points.",
+        "The losses cost $50$ points, so the total is $45 - 50 = -5$ points."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "law-of-large-numbers",
+    "margin",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80
+}

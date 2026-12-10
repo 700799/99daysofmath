@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.064",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 4,
+  "standard": "ODDS.MODEL.A.2",
+  "difficulty": 2,
+  "prompt": "The Rockets have a Pythagorean winning percentage of $0.55$. They have played $80$ games. How many wins does the formula expect?",
+  "answerType": "numeric",
+  "primaryAnswer": "44",
+  "alternativeAnswers": [
+    "44 wins",
+    "44.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A winning percentage is a rate per game, so it needs to be multiplied by a number of games.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A winning percentage is a rate per game, so it needs to be multiplied by a number of games."
+    },
+    {
+      "level": "guide",
+      "text": "Set up $0.55 \\times 80$. It may help to find $0.5 \\times 80$ and $0.05 \\times 80$ separately."
+    },
+    {
+      "level": "reveal",
+      "text": "The two parts are $40$ and $4$, so the formula expects $44$ wins."
+    }
+  ],
+  "explanation": [
+    "Expected wins equal the win% multiplied by the games played.",
+    "For the Rockets that product is $0.55 \\times 80$.",
+    "Since $0.55 \\times 80 = 44$, the formula expects the Rockets to have $44$ wins."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Wins per hundred games",
+      "steps": [
+        "A win% of $0.55$ means $55$ wins in every $100$ games.",
+        "Eighty games is $\\frac{4}{5}$ of one hundred games, so take $\\frac{4}{5}$ of $55$.",
+        "That is $55 \\div 5 \\times 4 = 44$ expected wins for the Rockets."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "expected-wins",
+    "word-problem"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Turn a win% into expected wins.",
+  "topic": "Expected wins"
+}

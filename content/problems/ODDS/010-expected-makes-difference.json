@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.010",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 10,
+  "standard": "ODDS.PROB.C.3",
+  "difficulty": 3,
+  "prompt": "Ana has made $45$ of $60$ shots. Ben has made $56$ of $80$ shots. Each of them will now take $40$ more shots. Using their records as estimates, how many MORE makes should Ana expect than Ben?",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "2 makes",
+    "2 more",
+    "2.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Ben has more makes so far, but the question depends on each player's rate, not on the raw count.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try it with easier numbers first. One player makes $1$ of $2$ and another makes $1$ of $4$, and each takes $8$ shots. Their expected makes are $\\frac{1}{2} \\times 8 = 4$ and $\\frac{1}{4} \\times 8 = 2$, a difference of $2$. Do the same three moves here."
+    },
+    {
+      "level": "nudge",
+      "text": "Ben has more makes so far, but the question depends on each player's rate, not on the raw count."
+    },
+    {
+      "level": "guide",
+      "text": "Find each rate as a decimal, $\\frac{45}{60}$ and $\\frac{56}{80}$. Then multiply each rate by $40$ shots and compare the two results."
+    },
+    {
+      "level": "reveal",
+      "text": "Ana expects $0.75 \\times 40 = 30$ and Ben expects $0.70 \\times 40 = 28$, so Ana expects $2$ more makes."
+    }
+  ],
+  "explanation": [
+    "Ana's estimated probability of a make is $\\frac{45}{60} = \\frac{3}{4} = 0.75$.",
+    "Ben's estimated probability of a make is $\\frac{56}{80} = \\frac{7}{10} = 0.70$.",
+    "Over $40$ shots, Ana expects $0.75 \\times 40 = 30$ makes and Ben expects $0.70 \\times 40 = 28$ makes.",
+    "The difference is $30 - 28 = 2$, so Ana should expect $2$ more makes than Ben."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Subtract the rates first",
+      "steps": [
+        "The two rates are $0.75$ and $0.70$, so Ana's rate is higher by $0.05$.",
+        "Over $40$ shots that gap is worth $0.05 \\times 40$ makes.",
+        "The product is $2$, so Ana expects $2$ more makes."
+      ]
+    },
+    {
+      "title": "Scale each record to 40 shots",
+      "steps": [
+        "Ana's record of $45$ in $60$ scales by two thirds to $30$ in $40$ shots.",
+        "Ben's record of $56$ in $80$ halves to $28$ in $40$ shots.",
+        "Thirty is $2$ more than $28$, so the answer is $2$."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "comparing-rates",
+    "expected-number",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110
+}

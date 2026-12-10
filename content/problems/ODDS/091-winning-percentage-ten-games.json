@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.091",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 1,
+  "standard": "ODDS.PROB.E.1",
+  "difficulty": 1,
+  "prompt": "The Comets win $7$ of their first $10$ games. What is their winning percentage so far, written as a decimal?",
+  "answerType": "numeric",
+  "primaryAnswer": "0.7",
+  "alternativeAnswers": [
+    "0.70",
+    ".7",
+    "0.700",
+    "7/10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A winning percentage compares the games won with all the games played so far.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A winning percentage compares the games won with all the games played so far."
+    },
+    {
+      "level": "guide",
+      "text": "Divide the wins by the games played: $7 \\div 10$. Dividing by ten moves the decimal point one place."
+    },
+    {
+      "level": "reveal",
+      "text": "The division gives $7 \\div 10 = 0.7$, so the winning percentage is $0.7$."
+    }
+  ],
+  "explanation": [
+    "Winning percentage is wins divided by games played, written as a decimal.",
+    "The Comets have $7$ wins in $10$ games, so compute $7 \\div 10$.",
+    "The result is $0.7$, so the winning percentage so far is $0.7$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale up to 100 games",
+      "steps": [
+        "Winning $7$ of $10$ is the same rate as winning $70$ of $100$.",
+        "Seventy out of a hundred is $70\\%$, which is $0.7$ as a decimal."
+      ]
+    }
+  ],
+  "tags": [
+    "winning-percentage",
+    "division",
+    "decimals",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35
+}

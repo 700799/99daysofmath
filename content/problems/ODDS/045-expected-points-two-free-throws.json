@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.045",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 5,
+  "standard": "ODDS.EV.A.3",
+  "difficulty": 2,
+  "prompt": "Jo makes $70\\%$ of her free throws, and each shot is independent of the others. She is given two free throws, each worth $1$ point. What is her expected number of points from the two shots? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "1.4",
+  "alternativeAnswers": [
+    "1.40",
+    "7/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find what one free throw is worth on average first. Expected values of separate shots can be added together.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find what one free throw is worth on average first. Expected values of separate shots can be added together."
+    },
+    {
+      "level": "guide",
+      "text": "One shot is worth $0.7 \\times 1 = 0.7$ points on average. She takes two such shots, so add $0.7 + 0.7$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.7 + 0.7 = 1.4$, so she expects $1.4$ points from the two shots."
+    }
+  ],
+  "explanation": [
+    "Each free throw scores $1$ point with probability $0.7$, so it is worth $0.7$ points on average.",
+    "The expected value of two shots is the sum of the expected values of each shot.",
+    "So the expected total is $0.7 + 0.7 = 1.4$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List the three scores",
+      "steps": [
+        "She scores $2$ with probability $0.7 \\times 0.7 = 0.49$ and $0$ with probability $0.3 \\times 0.3 = 0.09$.",
+        "She scores exactly $1$ with the remaining probability, $1 - 0.49 - 0.09 = 0.42$.",
+        "Score times chance, added up, gives an expected value of $0 \\times 0.09 + 1 \\times 0.42 + 2 \\times 0.49 = 1.4$ points."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "expected-points",
+    "free-throws",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70
+}

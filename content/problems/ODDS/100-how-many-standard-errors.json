@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.100",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 10,
+  "standard": "ODDS.PROB.E.5",
+  "difficulty": 3,
+  "prompt": "A coach claims the Comets are better than an even team because they won $24$ of $36$ games. For an even team ($p = 0.5$) over $36$ games, the standard error is $\\frac{0.5}{\\sqrt{36}}$. How many standard errors above $0.5$ is the Comets' winning percentage? Give a whole number.",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "2.0",
+    "2 standard errors",
+    "two"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find two things first: the size of one standard error and the gap between the record and an even record.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version first. Over $16$ games the standard error is $\\frac{0.5}{4} = 0.125$, so a team that won $10$ of $16$ has a percentage of $0.625$, which is exactly one standard error above $0.5$. Do the same three moves here."
+    },
+    {
+      "level": "nudge",
+      "text": "Find two things first: the size of one standard error and the gap between the record and an even record."
+    },
+    {
+      "level": "guide",
+      "text": "One standard error is $\\frac{0.5}{6} = \\frac{1}{12}$. The Comets' percentage is $\\frac{24}{36} = \\frac{2}{3}$, which is $\\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6}$ above even."
+    },
+    {
+      "level": "reveal",
+      "text": "Dividing $\\frac{1}{6}$ by $\\frac{1}{12}$ gives $2$, so the record is $2$ standard errors above even."
+    }
+  ],
+  "explanation": [
+    "One standard error for these games is $\\frac{0.5}{\\sqrt{36}} = \\frac{0.5}{6} = \\frac{1}{12}$, about $0.083$.",
+    "The Comets' winning percentage is $\\frac{24}{36} = \\frac{2}{3}$, about $0.667$.",
+    "The gap above an even record is $\\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6}$, about $0.167$.",
+    "Divide the gap by the standard error: $\\frac{1}{6} \\div \\frac{1}{12} = 2$, so the record is $2$ standard errors above even, right at the edge of what luck alone usually gives."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count wins instead",
+      "steps": [
+        "An even team expects $18$ wins in $36$ games, and one standard error in wins is $\\frac{1}{12} \\times 36 = 3$ wins.",
+        "The Comets won $24 - 18 = 6$ more games than an even team expects.",
+        "Six extra wins is $6 \\div 3 = 2$ standard errors."
+      ]
+    },
+    {
+      "title": "Use decimals",
+      "steps": [
+        "One standard error is about $0.0833$ and the gap is $0.6667 - 0.5 = 0.1667$.",
+        "Dividing the gap by one standard error gives $0.1667 \\div 0.0833 \\approx 2$.",
+        "So the record sits about $2$ standard errors above an even record."
+      ]
+    }
+  ],
+  "tags": [
+    "standard-error",
+    "skill-and-luck",
+    "sample-size",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

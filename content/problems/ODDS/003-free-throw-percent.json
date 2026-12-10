@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.003",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 3,
+  "standard": "ODDS.PROB.A.1",
+  "difficulty": 2,
+  "prompt": "Maya has made $18$ of her $24$ free throws this season. Based on this record, what is the probability that she makes a free throw? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "75",
+  "alternativeAnswers": [
+    "75%",
+    "75 %",
+    "75 percent"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the share of her shots that went in, then rewrite that share out of one hundred.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find the share of her shots that went in, then rewrite that share out of one hundred."
+    },
+    {
+      "level": "guide",
+      "text": "Her rate is $\\frac{18}{24}$. Simplify it by dividing the top and bottom by $6$, then turn the result into a percent."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{18}{24} = \\frac{3}{4} = 0.75$, so the probability of a make is $75\\%$."
+    }
+  ],
+  "explanation": [
+    "The probability of a make is makes divided by shots, which is $\\frac{18}{24}$.",
+    "Dividing the top and bottom by $6$ simplifies this to $\\frac{3}{4}$, and $3 \\div 4 = 0.75$.",
+    "Multiply by $100$ to change the decimal to a percent, so the probability is $75\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the misses",
+      "steps": [
+        "She missed $24 - 18 = 6$ shots, and $6$ out of $24$ is one quarter, or $25\\%$.",
+        "Makes and misses together are all the shots, so the makes are $100\\% - 25\\%$.",
+        "That leaves $75\\%$ for the probability of a make."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "record",
+    "percent",
+    "word-problem"
+  ],
+  "estimatedSeconds": 50
+}

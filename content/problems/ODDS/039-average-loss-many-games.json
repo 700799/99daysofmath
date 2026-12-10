@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.039",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 9,
+  "standard": "ODDS.EV.A.1",
+  "difficulty": 3,
+  "prompt": "Maya studies $200$ evenly matched games. In each one the Comets have a true probability of $\\frac{1}{2}$ of winning but are listed at decimal odds of $1.90$. Suppose $1$ point is staked on the Comets in every game. On average, how many points are LOST in total?",
+  "answerType": "numeric",
+  "primaryAnswer": "10",
+  "alternativeAnswers": [
+    "10 points",
+    "-10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Compare the total staked with the total that comes back when the wins happen as often as the true probability says.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try just $2$ even games at $1.90$, with $1$ point on each. On average one is won and returns $1.90$ points, against $2$ points staked, so $0.10$ points are lost. Now scale the idea up to $200$ games."
+    },
+    {
+      "level": "nudge",
+      "text": "Compare the total staked with the total that comes back when the wins happen as often as the true probability says."
+    },
+    {
+      "level": "guide",
+      "text": "$200$ points are staked and about $200 \\times \\frac{1}{2}$ games are won. Each win returns $1.90$ points, so find the total returned."
+    },
+    {
+      "level": "reveal",
+      "text": "About $100$ wins return $100 \\times 1.90 = 190$ points against $200$ staked, so $10$ points are lost on average."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "One point is staked in each of $200$ games, so $200$ points are staked in total.",
+    "With a true probability of $\\frac{1}{2}$, the average number of wins is $200 \\times \\frac{1}{2} = 100$.",
+    "Each win returns $1.90$ points, so the average total return is $100 \\times 1.90 = 190$ points.",
+    "The average result is $190 - 200 = -10$, a loss of $10$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Average result of one game",
+      "steps": [
+        "In one game the stake gains $0.90$ points half the time and loses $1$ point half the time.",
+        "The average is $\\frac{1}{2} \\times 0.90 - \\frac{1}{2} \\times 1 = -0.05$ points per game.",
+        "Over $200$ games that is $200 \\times 0.05 = 10$ points lost on average."
+      ]
+    },
+    {
+      "title": "Compare with fair odds",
+      "steps": [
+        "Fair odds for an even game are $2.00$, so each win at $1.90$ pays $0.10$ points less than fair.",
+        "At fair odds the average result is exactly zero, so the loss comes only from that shortfall.",
+        "With $100$ wins on average, the shortfall is $100 \\times 0.10 = 10$ points lost."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "average-result",
+    "expected-value",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.061",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 1,
+  "standard": "ODDS.MODEL.A.1",
+  "difficulty": 1,
+  "prompt": "The Owls scored $250$ points this season and allowed $250$. Using $\\text{win\\%} \\approx \\dfrac{S^2}{S^2 + A^2}$, what winning percentage does the formula predict? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.5",
+  "alternativeAnswers": [
+    "0.50",
+    "50%",
+    "1/2",
+    ".5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Look at how the scored total compares with the allowed total before doing any squaring.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Look at how the scored total compares with the allowed total before doing any squaring."
+    },
+    {
+      "level": "guide",
+      "text": "Here $S = A = 250$, so the top is $250^2$ and the bottom is $250^2 + 250^2$, which is two copies of the top."
+    },
+    {
+      "level": "reveal",
+      "text": "One copy out of two equal copies is one half, so the predicted win% is $0.5$."
+    }
+  ],
+  "explanation": [
+    "The formula takes the scored square as a share of both squares: $\\dfrac{250^2}{250^2 + 250^2}$.",
+    "The two squares are equal, so the bottom is exactly twice the top.",
+    "A number divided by its own double is $\\frac{1}{2}$, so the predicted win% is $0.5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Work out the squares",
+      "steps": [
+        "Square the total to get $250^2 = 62500$ for both scored and allowed.",
+        "Add the squares to get $62500 + 62500 = 125000$ on the bottom.",
+        "Divide to get $62500 \\div 125000 = 0.5$, the same one half."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "win-percentage",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Recognise that equal points scored and allowed give a Pythagorean win% of one half.",
+  "topic": "Pythagorean expectation"
+}

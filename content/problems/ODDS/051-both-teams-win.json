@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.051",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 1,
+  "standard": "ODDS.PROB.D.1",
+  "difficulty": 1,
+  "prompt": "The Comets win tonight with probability $0.5$. The Falcons play a different game and win with probability $0.8$. The two games are independent. What is the probability that both teams win? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.4",
+  "alternativeAnswers": [
+    "0.40",
+    ".4",
+    "40%",
+    "2/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The games are independent, so one result does not change the other. There is one rule for the chance that two independent results both happen.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The games are independent, so one result does not change the other. There is one rule for the chance that two independent results both happen."
+    },
+    {
+      "level": "guide",
+      "text": "For independent results, multiply the chances. Work out $0.5 \\times 0.8$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.5 \\times 0.8 = 0.4$, so both teams win with probability $0.4$."
+    }
+  ],
+  "explanation": [
+    "The two games are independent, so the multiplication rule applies.",
+    "Multiply the two win chances together, which means working out $0.5 \\times 0.8$.",
+    "The product is $0.4$, so both teams win with probability $0.4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count ten nights",
+      "steps": [
+        "Picture $10$ nights. The Falcons win on about $8$ of them.",
+        "The Comets win on half of those $8$ nights, which is $4$ nights.",
+        "So both win on $4$ nights out of $10$, a probability of $0.4$."
+      ]
+    }
+  ],
+  "tags": [
+    "independent-events",
+    "multiplication-rule",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

@@ -1,0 +1,66 @@
+{
+  "id": "ODDS.028",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 8,
+  "standard": "ODDS.ODDS.A.5",
+  "difficulty": 3,
+  "prompt": "The Owls are listed at $-125$ on the moneyline. Write this listing as decimal odds.",
+  "answerType": "numeric",
+  "primaryAnswer": "1.8",
+  "alternativeAnswers": [
+    "1.80"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Decimal odds are the total return for each single point staked, so find the profit per point first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $-200$: a stake of $200$ wins $100$, so the profit per point is $100 \\div 200 = 0.5$ and the decimal odds are $0.5 + 1 = 1.50$. Use the same two moves here."
+    },
+    {
+      "level": "nudge",
+      "text": "Decimal odds are the total return for each single point staked, so find the profit per point first."
+    },
+    {
+      "level": "guide",
+      "text": "At $-125$ a stake of $125$ wins $100$. Work out $100 \\div 125$ for the profit per point, then add the stake of $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "$100 \\div 125 = 0.80$ and $0.80 + 1 = 1.80$, so the decimal odds are $1.80$."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "A minus line $-125$ means a stake of $125$ points makes $100$ points of profit.",
+    "The profit on each point staked is $100 \\div 125 = 0.80$ points.",
+    "Decimal odds add the returned stake, so they are $0.80 + 1 = 1.80$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Return divided by stake",
+      "steps": [
+        "A winning stake of $125$ points returns the stake plus the profit: $125 + 100 = 225$ points.",
+        "Decimal odds are the return divided by the stake: $225 \\div 125 = 1.80$.",
+        "So the listing is $1.80$ in decimal form."
+      ]
+    },
+    {
+      "title": "Through implied probability",
+      "steps": [
+        "The implied probability of $-125$ is the stake over the return: $\\frac{125}{225} = \\frac{5}{9}$.",
+        "Decimal odds are one divided by the implied probability, which flips the fraction to $\\frac{9}{5}$.",
+        "Since $\\frac{9}{5} = 1.80$, the listing in decimal odds is $1.80$."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "decimal-odds",
+    "converting"
+  ],
+  "estimatedSeconds": 90
+}

@@ -55,6 +55,7 @@ export const DOMAIN_ICONS: Record<Domain, IconName> = {
   SAT: 'flag',
   CALC: 'chart',
   STAT: 'chart',
+  ODDS: 'dice',
 };
 
 /** Full standalone SVG document for an icon, rasterized at `px` square. */

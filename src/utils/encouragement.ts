@@ -136,6 +136,7 @@ const MASTERY_STICKERS: StickerDef[] = [
   { id: 'mastery-PC', emoji: '🎢', label: 'Precalc Pioneer', category: 'mastery', hint: 'Finish all Precalculus units' },
   { id: 'mastery-CALC', emoji: '📈', label: 'Limit Breaker', category: 'mastery', hint: 'Finish all AP Calculus AB units' },
   { id: 'mastery-STAT', emoji: '🧪', label: 'Data Detective', category: 'mastery', hint: 'Finish all AP Statistics units' },
+  { id: 'mastery-ODDS', emoji: '🏟️', label: 'Odds Analyst', category: 'mastery', hint: 'Finish all Sports Odds units' },
   { id: 'mastery-grand', emoji: '🏅', label: '6th-Grade Champion', category: 'mastery', hint: 'Master every 6th-grade domain' },
 ];
 
@@ -166,6 +167,7 @@ export const UNIT_COUNT_BY_DOMAIN: Record<Domain, number> = {
   SAT: 18,
   CALC: 14,
   STAT: 14,
+  ODDS: 10,
 };
 
 const ALL_UNIT_STICKERS: StickerDef[] = (() => {

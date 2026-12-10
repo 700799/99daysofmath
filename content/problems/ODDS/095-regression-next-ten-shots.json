@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.095",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 5,
+  "standard": "ODDS.PROB.E.3",
+  "difficulty": 2,
+  "prompt": "Maya has made $50\\%$ of her shots over several seasons. This season she makes $8$ of her first $10$ shots. Which is the best prediction for her next $10$ shots?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "About $8$ makes, because she is now an $80\\%$ shooter",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "About $5$ makes, because her long-run rate is the better guide",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "About $2$ makes, because she is due some misses",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Exactly $10$ makes, because she is on a streak",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Ask which number describes Maya better: ten recent shots or several whole seasons of shots.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Ask which number describes Maya better: ten recent shots or several whole seasons of shots."
+    },
+    {
+      "level": "guide",
+      "text": "Her long-run rate is $50\\%$, and $10$ shots is a small sample. Apply $50\\%$ to the next $10$ shots, with no making up for the hot start."
+    },
+    {
+      "level": "reveal",
+      "text": "Half of $10$ is $5$, so about $5$ makes is the best prediction: choice B."
+    }
+  ],
+  "explanation": [
+    "Ten shots is a small sample, so making $8$ of them is mostly luck on top of her skill.",
+    "Her skill is best measured by the long-run rate of $50\\%$, and luck has no memory.",
+    "The best prediction is $0.5 \\times 10 = 5$ makes, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the other choices",
+      "steps": [
+        "Choice A treats ten shots as her true level, which ignores several seasons of evidence.",
+        "Choices C and D both assume past shots change future ones, but each shot starts fresh.",
+        "That leaves choice B, a return toward her average with no cause needed."
+      ]
+    }
+  ],
+  "tags": [
+    "regression-to-the-mean",
+    "prediction",
+    "sample-size",
+    "word-problem"
+  ],
+  "estimatedSeconds": 55
+}

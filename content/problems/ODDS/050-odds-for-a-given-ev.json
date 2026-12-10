@@ -1,0 +1,66 @@
+{
+  "id": "ODDS.050",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 10,
+  "standard": "ODDS.EV.B.3",
+  "difficulty": 3,
+  "prompt": "The Hawks have a true win chance of $0.60$. A 1-point stake on the Hawks has an expected value of $-0.04$ points. What decimal odds are being offered on the Hawks?",
+  "answerType": "numeric",
+  "primaryAnswer": "1.6",
+  "alternativeAnswers": [
+    "1.60",
+    "8/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Write the expected value rule for a 1-point stake with the odds as the unknown. Then undo the steps to find the odds.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a fair price first. If the expected value were $0$, then $0.60 \\times d - 1 = 0$, so $0.60 \\times d = 1$. Here the right side is a little less than $1$ instead."
+    },
+    {
+      "level": "nudge",
+      "text": "Write the expected value rule for a 1-point stake with the odds as the unknown. Then undo the steps to find the odds."
+    },
+    {
+      "level": "guide",
+      "text": "Set up $0.60 \\times d - 1 = -0.04$. Add $1$ to both sides to get $0.60 \\times d = 0.96$, then divide."
+    },
+    {
+      "level": "reveal",
+      "text": "$d = 0.96 \\div 0.60 = 1.6$, so the decimal odds on the Hawks are $1.60$."
+    }
+  ],
+  "explanation": [
+    "The expected value of a 1-point stake is $p \\times d - 1$, and here it equals $-0.04$ with $p = 0.60$.",
+    "So $0.60 \\times d - 1 = -0.04$, which means the average return is $0.60 \\times d = 0.96$ points.",
+    "Dividing gives $d = \\frac{0.96}{0.60} = 1.6$, so the offered odds are $1.60$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the fair price",
+      "steps": [
+        "The fair odds for a chance of $0.60$ are $\\frac{1}{0.60} \\approx 1.667$, which return $1$ point per point on average.",
+        "The offered price returns only $0.96$ per point on average, so it is $0.96$ times the fair price.",
+        "That gives $0.96 \\times \\frac{1}{0.60} = 1.6$ as the offered odds."
+      ]
+    },
+    {
+      "title": "Check the answer",
+      "steps": [
+        "Try $d = 1.60$ in the rule to see whether it fits.",
+        "The average return is $0.60 \\times 1.60 = 0.96$ points for each point staked.",
+        "Then $0.96 - 1 = -0.04$, which matches, so the odds are $1.60$."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "decimal-odds",
+    "margin",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

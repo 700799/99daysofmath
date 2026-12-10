@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.068",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 8,
+  "standard": "ODDS.MODEL.A.2",
+  "difficulty": 3,
+  "prompt": "The Stars have played $26$ games, scoring $90$ goals and allowing $60$. Using $\\text{win\\%} \\approx \\dfrac{S^2}{S^2 + A^2}$, how many wins does the formula expect? (Keep the winning percentage as a fraction until the end.)",
+  "answerType": "numeric",
+  "primaryAnswer": "18",
+  "alternativeAnswers": [
+    "18 wins",
+    "18.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Shrink the goals to a small ratio, apply the formula, and only then bring in the number of games.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a team with $20$ goals scored and $10$ allowed in $10$ games. The ratio is $2 : 1$, the squares are $4$ and $1$, so the win% is $\\frac{4}{5}$ and expected wins are $\\frac{4}{5} \\times 10 = 8$. Use the same three moves here."
+    },
+    {
+      "level": "nudge",
+      "text": "Shrink the goals to a small ratio, apply the formula, and only then bring in the number of games."
+    },
+    {
+      "level": "guide",
+      "text": "The ratio $90 : 60$ is $3 : 2$, so the win% is $\\dfrac{9}{9 + 4} = \\dfrac{9}{13}$. Now multiply that fraction by $26$ games."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $\\frac{9}{13} \\times 26 = 18$, the formula expects $18$ wins."
+    }
+  ],
+  "explanation": [
+    "Simplify the totals, because only their ratio matters: $90 : 60 = 3 : 2$.",
+    "Apply the formula to the ratio: $\\dfrac{3^2}{3^2 + 2^2} = \\dfrac{9}{13}$.",
+    "Multiply the win% by the games played, and the thirteen cancels: $\\dfrac{9}{13} \\times 26 = 9 \\times 2 = 18$.",
+    "So the formula expects the Stars to have $18$ wins."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Square the full totals",
+      "steps": [
+        "Square the totals directly: $90^2 = 8100$ and $60^2 = 3600$, which add to $11700$.",
+        "Dividing gives a win% of $8100 \\div 11700 = \\frac{9}{13}$, which is about $0.692$.",
+        "Then $0.692 \\times 26$ is about $18$, so the expected wins are $18$."
+      ]
+    },
+    {
+      "title": "Count wins and losses in parts",
+      "steps": [
+        "The squares $9$ and $4$ say that out of every $13$ games, $9$ are expected wins and $4$ are expected losses.",
+        "There are $26$ games, which is two groups of $13$ games.",
+        "Two groups of thirteen games give $2 \\times 9 = 18$ expected wins."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "expected-wins",
+    "ratio",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Find expected wins from points scored, points allowed and games played.",
+  "topic": "Expected wins"
+}

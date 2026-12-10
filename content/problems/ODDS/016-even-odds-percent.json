@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.016",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 6,
+  "standard": "ODDS.ODDS.C.1",
+  "difficulty": 2,
+  "prompt": "A tennis match between Rosa and Tess is at even odds, which means $1$ to $1$. What is the probability that Rosa wins? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "50",
+  "alternativeAnswers": [
+    "50%",
+    "50 %",
+    "50 percent"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Even odds give each side the same size of part, and the two parts together make the whole.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Even odds give each side the same size of part, and the two parts together make the whole."
+    },
+    {
+      "level": "guide",
+      "text": "The whole is $1 + 1 = 2$ parts and Rosa holds $1$ of them, so turn $\\frac{1}{2}$ into a percent."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{1}{2} = 0.5 = 50\\%$, so the probability that Rosa wins is $50\\%$."
+    }
+  ],
+  "explanation": [
+    "Odds of $1$ to $1$ mean one win for Rosa for every one loss.",
+    "The whole is $1 + 1 = 2$, so her probability of winning is $\\frac{1}{2}$.",
+    "One half is $0.5$, which is $50\\%$ as a percent."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Split the whole equally",
+      "steps": [
+        "Someone must win, so the two probabilities add to $100\\%$.",
+        "Even odds say the two probabilities are equal to each other.",
+        "Two equal shares of $100\\%$ are $50\\%$ each."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "even-odds",
+    "percent",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35
+}

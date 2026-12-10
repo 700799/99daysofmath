@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.022",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 2,
+  "standard": "ODDS.ODDS.A.1",
+  "difficulty": 1,
+  "prompt": "The Comets play the Falcons. The Comets are listed at decimal odds of $1.50$ and the Falcons at $2.60$. Which statement is true?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The Comets are the favorite, because smaller decimal odds mean a higher implied probability.",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "The Falcons are the favorite, because $2.60$ is the bigger number.",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "The teams are equally likely to win, because both listings are above $1$.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Neither team can be called the favorite from decimal odds alone.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The favorite is the team whose listing implies the higher probability of winning.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The favorite is the team whose listing implies the higher probability of winning."
+    },
+    {
+      "level": "guide",
+      "text": "Compare $1 \\div 1.50$ with $1 \\div 2.60$ and decide which of the two results is larger."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 \\div 1.50 \\approx 0.667$ is larger than $1 \\div 2.60 \\approx 0.385$, so the Comets are the favorite: choice A."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "The favorite is the team with the higher implied probability, found from $1 \\div d$.",
+    "For the Comets, $1 \\div 1.50 \\approx 0.667$, and for the Falcons, $1 \\div 2.60 \\approx 0.385$.",
+    "The Comets have the higher implied probability, so they are the favorite. Choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare the profit on one point",
+      "steps": [
+        "A winning $1$-point stake on the Comets makes $0.50$ points of profit, and on the Falcons it makes $1.60$ points.",
+        "The team that pays less for the same stake is the one expected to win more often.",
+        "The Comets pay less, so the Comets are the favorite, which is choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "decimal-odds",
+    "favorite",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

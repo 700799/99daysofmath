@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.087",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 7,
+  "standard": "ODDS.MODEL.C.1",
+  "difficulty": 2,
+  "prompt": "A basketball model gives the Tigers an expected winning margin of $5$ points, with a standard deviation of $10$ points. Margins follow a normal curve. About what percent of games have a Tigers margin between $-5$ and $15$ points?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "About $50\\%$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "About $68\\%$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "About $95\\%$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "About $99.7\\%$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Measure how far each end of the range is from the expected margin, counted in standard deviations.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Measure how far each end of the range is from the expected margin, counted in standard deviations."
+    },
+    {
+      "level": "guide",
+      "text": "The low end is $5 - 10 = -5$ and the high end is $5 + 10 = 15$. Each end is one standard deviation from the middle."
+    },
+    {
+      "level": "reveal",
+      "text": "Within one standard deviation of the mean a normal curve holds about $68\\%$, which is choice B."
+    }
+  ],
+  "explanation": [
+    "The expected margin of $5$ points is the centre of the normal curve.",
+    "The range runs from $5 - 10 = -5$ to $5 + 10 = 15$, one standard deviation each way.",
+    "The 68–95–99.7 rule says about $68\\%$ of games land there, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use z-scores",
+      "steps": [
+        "The z-score of $15$ is $\\frac{15 - 5}{10} = 1$, and the z-score of $-5$ is $\\frac{-5 - 5}{10} = -1$.",
+        "The area of a normal curve between z-scores of $-1$ and $1$ is about $68\\%$.",
+        "So about $68\\%$ of games fall in that range, choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "normal-curve",
+    "empirical-rule",
+    "point-spread",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

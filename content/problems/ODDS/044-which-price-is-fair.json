@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.044",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 4,
+  "standard": "ODDS.EV.B.2",
+  "difficulty": 2,
+  "prompt": "The Falcons have a true win chance of $0.40$. Which decimal odds would be a fair price for a stake on the Falcons, so that the expected value is $0$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$2.00$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$2.40$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$2.50$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$4.00$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A fair price is one whose break-even probability matches the true chance exactly. Think about how odds and break-even probability are linked.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A fair price is one whose break-even probability matches the true chance exactly. Think about how odds and break-even probability are linked."
+    },
+    {
+      "level": "guide",
+      "text": "The break-even probability is $1 \\div d$, so a fair price has $d = 1 \\div p$. Work out $1 \\div 0.40$."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 \\div 0.40 = 2.50$, so the fair price is $2.50$, which is choice C."
+    }
+  ],
+  "explanation": [
+    "A fair price has expected value zero, so $p \\times d - 1 = 0$ and $d = \\frac{1}{p}$.",
+    "With a true chance of $p = 0.40$ this gives $d = \\frac{1}{0.40} = 2.50$.",
+    "Check it: $0.40 \\times 2.50 - 1 = 0$, so the fair price is $2.50$, choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test each choice",
+      "steps": [
+        "Work out $p \\times d - 1$ for each price using $p = 0.40$.",
+        "The four prices give $-0.20$, $-0.04$, $0$ and $0.60$ in that order.",
+        "Only $2.50$ gives exactly zero, so choice C is the fair price."
+      ]
+    }
+  ],
+  "tags": [
+    "fair-price",
+    "break-even",
+    "decimal-odds",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

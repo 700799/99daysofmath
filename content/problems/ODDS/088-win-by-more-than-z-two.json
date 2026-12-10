@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.088",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 8,
+  "standard": "ODDS.MODEL.C.2",
+  "difficulty": 3,
+  "prompt": "A model gives the Rockets an expected winning margin of $4$ points with a standard deviation of $12$ points, and margins follow a normal curve. Using the 68–95–99.7 rule, about what percent of the time do the Rockets win by more than $28$ points? Give a number of percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "2.5",
+  "alternativeAnswers": [
+    "2.5%",
+    "0.025"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Turn the margin in the question into a count of standard deviations above the expected margin.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller version first. With an expected margin of $0$ and a standard deviation of $10$, how often is the margin above $20$? That is two standard deviations up, and the top tail there is half of the $5\\%$ left outside the middle $95\\%$."
+    },
+    {
+      "level": "nudge",
+      "text": "Turn the margin in the question into a count of standard deviations above the expected margin."
+    },
+    {
+      "level": "guide",
+      "text": "The z-score is $\\frac{28 - 4}{12} = \\frac{24}{12}$. The rule says $95\\%$ of games lie within that many standard deviations, and the rest is split between two tails."
+    },
+    {
+      "level": "reveal",
+      "text": "The z-score is $2$, the two tails share $5\\%$, so the Rockets win by more than $28$ about $2.5\\%$ of the time."
+    }
+  ],
+  "explanation": [
+    "Find the z-score of a margin of $28$: $z = \\frac{28 - 4}{12} = 2$, two standard deviations above the mean.",
+    "About $95\\%$ of games lie within two standard deviations, so $100\\% - 95\\% = 5\\%$ lie outside.",
+    "The curve is symmetric, so half of that is in the top tail: $5\\% \\div 2 = 2.5\\%$.",
+    "The Rockets win by more than $28$ points about $2.5\\%$ of the time."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Mark the curve in steps of 12",
+      "steps": [
+        "Starting from the centre at $4$, the marks one and two standard deviations up are $16$ and $28$.",
+        "So $28$ sits at the second mark, and the middle $95\\%$ runs from $-20$ to $28$.",
+        "The remaining $5\\%$ is shared equally by the two ends, leaving $2.5\\%$ above $28$."
+      ]
+    },
+    {
+      "title": "Count games out of 200",
+      "steps": [
+        "Picture $200$ games, where about $95\\%$, or $190$ games, fall within two standard deviations.",
+        "That leaves $10$ games outside, and symmetry puts $5$ of them above $28$ points.",
+        "Five games out of $200$ is $2.5\\%$ of the time."
+      ]
+    }
+  ],
+  "tags": [
+    "normal-curve",
+    "z-score",
+    "empirical-rule",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

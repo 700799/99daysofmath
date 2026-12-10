@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.030",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 10,
+  "standard": "ODDS.ODDS.A.4",
+  "difficulty": 3,
+  "prompt": "A scorekeeper tracks two winning stakes of $5$ points each. One was on the Comets at fractional odds of $9/4$. The other was on the Storm at moneyline $-200$. What is the total PROFIT from the two stakes, in points?",
+  "answerType": "numeric",
+  "primaryAnswer": "13.75",
+  "alternativeAnswers": [
+    "13.75 points",
+    "55/4"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Find the profit made on each single point for both listings, then scale each one up to the stake.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try one stake first: $4$ points at fractional odds of $3/2$. The profit per point is $3 \\div 2 = 1.5$, so the profit is $4 \\times 1.5 = 6$ points. Here you do this twice and add."
+    },
+    {
+      "level": "nudge",
+      "text": "Find the profit made on each single point for both listings, then scale each one up to the stake."
+    },
+    {
+      "level": "guide",
+      "text": "At $9/4$ the profit per point is $9 \\div 4$. At $-200$ it is $100 \\div 200$. Multiply each by the $5$ points staked, then add."
+    },
+    {
+      "level": "reveal",
+      "text": "The profits are $5 \\times 2.25 = 11.25$ and $5 \\times 0.5 = 2.5$, so the total profit is $13.75$ points."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "Fractional odds of $9/4$ make $9 \\div 4 = 2.25$ points of profit for each point staked.",
+    "The Comets stake therefore makes $5 \\times 2.25 = 11.25$ points of profit.",
+    "A line of $-200$ means $200$ staked wins $100$, which is $100 \\div 200 = 0.5$ points of profit per point.",
+    "The Storm stake makes $5 \\times 0.5 = 2.5$ points, so the total profit is $11.25 + 2.5 = 13.75$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use decimal odds and returns",
+      "steps": [
+        "The decimal odds are $2.25 + 1 = 3.25$ for the Comets and $0.5 + 1 = 1.50$ for the Storm.",
+        "The returns are $5 \\times 3.25 = 16.25$ and $5 \\times 1.50 = 7.5$, a total of $23.75$ points.",
+        "Subtract the $10$ points staked in all to get a profit of $13.75$ points."
+      ]
+    },
+    {
+      "title": "Add the rates first",
+      "steps": [
+        "Both stakes are $5$ points, so the profit rates per point can be added before multiplying.",
+        "The combined rate is $2.25 + 0.5 = 2.75$ points of profit per point.",
+        "Multiply by the stake: $5 \\times 2.75 = 13.75$ points of profit."
+      ]
+    }
+  ],
+  "tags": [
+    "fractional-odds",
+    "moneyline",
+    "return-and-profit",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

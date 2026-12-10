@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.081",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 1,
+  "standard": "ODDS.MODEL.A.1",
+  "difficulty": 1,
+  "prompt": "The Comets take three shots in a match. The chances of scoring from them are $0.2$, $0.3$ and $0.5$. What is the Comets' expected goals total? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "1",
+  "alternativeAnswers": [
+    "1.0",
+    "1.00"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Expected goals is a total, so think about how the chances of the separate shots are combined.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Expected goals is a total, so think about how the chances of the separate shots are combined."
+    },
+    {
+      "level": "guide",
+      "text": "Add the three chances together: $0.2 + 0.3 + 0.5$. Start with the first two, which make $0.5$."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $0.5 + 0.5 = 1.0$, so the Comets' expected goals total is $1.0$."
+    }
+  ],
+  "explanation": [
+    "Each shot adds its own chance of scoring to the expected goals total, so the three chances are added.",
+    "Add the first two chances to get a subtotal: $0.2 + 0.3 = 0.5$.",
+    "Add the last chance: $0.5 + 0.5 = 1.0$, so the expected goals total is $1.0$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think of 10 identical matches",
+      "steps": [
+        "Imagine the same three shots taken in $10$ matches, so each kind of shot is taken $10$ times.",
+        "The shots would score about $2$, $3$ and $5$ times, which is $10$ goals in all.",
+        "Ten goals over $10$ matches is $1.0$ goal per match, the expected goals total."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-goals",
+    "addition",
+    "decimals",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

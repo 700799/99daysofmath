@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.011",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 1,
+  "standard": "ODDS.ODDS.A.1",
+  "difficulty": 1,
+  "prompt": "The Owls have won $3$ games and lost $2$ games. What are the odds FOR the Owls winning a game, based on this record?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$3$ to $5$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3$ to $2$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$2$ to $3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$2$ to $5$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Odds compare one part with the other part, and odds for a result name the successes first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Odds compare one part with the other part, and odds for a result name the successes first."
+    },
+    {
+      "level": "guide",
+      "text": "The successes are the $3$ wins and the other part is the $2$ losses, so put them in that order."
+    },
+    {
+      "level": "reveal",
+      "text": "Wins to losses is $3$ to $2$, which is choice B."
+    }
+  ],
+  "explanation": [
+    "Odds for a win compare the number of wins with the number of losses.",
+    "The Owls have $3$ wins and $2$ losses, and odds for put the wins first.",
+    "The odds for the Owls winning are $3$ to $2$. Choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the other choices",
+      "steps": [
+        "The number $5$ is the total of all games, and odds never use the total, so two choices are out.",
+        "The choice $2$ to $3$ puts the losses first, which is the odds against.",
+        "That leaves $3$ to $2$, wins first and losses second."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "part-to-part",
+    "record",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.084",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 4,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 2,
+  "prompt": "The Comets average $\\lambda = 2$ goals per match. Use $P(k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}$ with $e^{-2} \\approx 0.135$ to find the chance they score exactly $1$ goal. Give a decimal to $2$ places.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.27",
+  "alternativeAnswers": [
+    "0.270",
+    ".27",
+    "0.271"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Decide which value of the goal counter the question is asking about, then substitute it into the formula.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Decide which value of the goal counter the question is asking about, then substitute it into the formula."
+    },
+    {
+      "level": "guide",
+      "text": "With $k = 1$ the formula is $\\frac{2^1 \\times 0.135}{1!}$. The bottom is just $1$, so only one multiplication is left."
+    },
+    {
+      "level": "reveal",
+      "text": "Multiply $2 \\times 0.135 = 0.27$, so the chance of exactly one goal is about $0.27$."
+    }
+  ],
+  "explanation": [
+    "Exactly one goal means $k = 1$, and the average is $\\lambda = 2$.",
+    "Substitute both values into the Poisson formula: $P(1) = \\frac{2^1 \\times 0.135}{1!}$, and $1! = 1$.",
+    "Multiply to finish: $2 \\times 0.135 = 0.27$, so the chance is about $0.27$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Step up from zero goals",
+      "steps": [
+        "The chance of zero goals is $e^{-2} \\approx 0.135$.",
+        "To move from $k - 1$ goals to $k$ goals, multiply by $\\frac{\\lambda}{k}$, which here is $\\frac{2}{1} = 2$.",
+        "So $P(1) = 0.135 \\times 2 = 0.27$, the same answer as the formula gives."
+      ]
+    }
+  ],
+  "tags": [
+    "poisson",
+    "substitution",
+    "decimals",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

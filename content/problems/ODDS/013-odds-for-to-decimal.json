@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.013",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 3,
+  "standard": "ODDS.ODDS.B.1",
+  "difficulty": 2,
+  "prompt": "The odds for the Comets winning are $3$ to $2$. What is the probability that the Comets win? Give your answer as a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.6",
+  "alternativeAnswers": [
+    ".6",
+    "0.60",
+    "3/5",
+    "60%"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Turn the part-to-part comparison into a part-to-whole comparison by finding the whole first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Turn the part-to-part comparison into a part-to-whole comparison by finding the whole first."
+    },
+    {
+      "level": "guide",
+      "text": "The whole is $3 + 2 = 5$ parts and the Comets hold $3$ of them, so work out $3 \\div 5$."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{3}{5} = 0.6$, so the probability that the Comets win is $0.6$."
+    }
+  ],
+  "explanation": [
+    "Odds for of $3$ to $2$ mean $3$ wins for every $2$ losses.",
+    "Add the parts to get the whole: $3 + 2 = 5$ games.",
+    "The probability of a win is $\\frac{3}{5}$, and dividing gives the decimal $0.6$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale the odds to ten games",
+      "steps": [
+        "Double both parts of the odds to get $6$ wins to $4$ losses.",
+        "That is $6 + 4 = 10$ games, with $6$ of them wins.",
+        "Six out of ten is the decimal $0.6$."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "probability",
+    "decimal",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

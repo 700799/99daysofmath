@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.002",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 2,
+  "standard": "ODDS.PROB.A.2",
+  "difficulty": 1,
+  "prompt": "Four students each state a probability that the Falcons win on Saturday. Which value CANNOT be a probability?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$0$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$0.35$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\frac{7}{8}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$1.2$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Every probability sits on the number line somewhere from never happens to always happens.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Every probability sits on the number line somewhere from never happens to always happens."
+    },
+    {
+      "level": "guide",
+      "text": "Never is $0$ and always is $1$, so check each choice to see whether it lies from $0$ to $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "The value $1.2$ is greater than $1$, so it cannot be a probability: choice D."
+    }
+  ],
+  "explanation": [
+    "A probability is a share of all the tries, so it can be no smaller than $0$ and no larger than $1$.",
+    "The values $0$, $0.35$ and $\\frac{7}{8} = 0.875$ all lie from $0$ to $1$, so each could be a probability.",
+    "The value $1.2$ is more than $1$, so it cannot be a probability. Choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think in percents",
+      "steps": [
+        "Change each value to a percent: $0\\%$, $35\\%$, $87.5\\%$ and $120\\%$.",
+        "A team cannot win more than $100\\%$ of the time, because that would be more wins than games.",
+        "Only $120\\%$ is impossible, so the answer is $1.2$, choice D."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "number-line",
+    "range",
+    "word-problem"
+  ],
+  "estimatedSeconds": 30
+}

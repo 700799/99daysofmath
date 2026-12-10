@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.042",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 2,
+  "standard": "ODDS.EV.B.1",
+  "difficulty": 1,
+  "prompt": "A price is given as decimal odds of $5.00$. What is the break-even probability for this price? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.2",
+  "alternativeAnswers": [
+    "0.20",
+    ".2",
+    "20%",
+    "1/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The break-even probability is the win chance at which a stake neither gains nor loses on average. It comes straight from the decimal odds.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The break-even probability is the win chance at which a stake neither gains nor loses on average. It comes straight from the decimal odds."
+    },
+    {
+      "level": "guide",
+      "text": "The break-even probability is $1 \\div d$. Here $d = 5.00$, so work out $1 \\div 5$."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 \\div 5.00 = 0.2$, so the break-even probability is $0.2$."
+    }
+  ],
+  "explanation": [
+    "The expected value of a 1-point stake is $p \\times d - 1$, which is zero when $p = \\frac{1}{d}$.",
+    "Here the decimal odds are $d = 5.00$, so divide $1$ by $5$.",
+    "The break-even probability is $\\frac{1}{5} = 0.2$, which is the same as $20\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count the wins needed",
+      "steps": [
+        "At odds $5.00$ one winning 1-point stake returns $5$ points.",
+        "That return covers $5$ stakes of $1$ point: the winner and $4$ losers.",
+        "So winning $1$ time in $5$ breaks even, and $1$ in $5$ is $0.2$."
+      ]
+    }
+  ],
+  "tags": [
+    "break-even",
+    "decimal-odds",
+    "expected-value"
+  ],
+  "estimatedSeconds": 40
+}

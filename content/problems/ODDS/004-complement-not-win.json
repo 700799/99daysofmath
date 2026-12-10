@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.004",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 4,
+  "standard": "ODDS.PROB.B.1",
+  "difficulty": 2,
+  "prompt": "The probability that the Falcons win their next game is $0.65$. What is the probability that they do NOT win it? Give your answer as a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.35",
+  "alternativeAnswers": [
+    ".35",
+    "35%",
+    "7/20",
+    "35/100"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Winning and not winning cover every possible game, so their two probabilities together make the whole.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Winning and not winning cover every possible game, so their two probabilities together make the whole."
+    },
+    {
+      "level": "guide",
+      "text": "The whole is $1$, so the chance of not winning is what is left after you take away $0.65$ from $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 - 0.65 = 0.35$, so the probability of not winning is $0.35$."
+    }
+  ],
+  "explanation": [
+    "The game is either won or not won, so the two probabilities must add to $1$.",
+    "Subtract the chance of a win from the whole to find the complement: $1 - 0.65$.",
+    "The subtraction gives $0.35$, so the probability that they do not win is $0.35$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Picture 100 games",
+      "steps": [
+        "A probability of $0.65$ means about $65$ wins in $100$ games.",
+        "The other $100 - 65 = 35$ games are not wins.",
+        "Thirty-five out of a hundred is the decimal $0.35$."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "complement",
+    "decimal",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

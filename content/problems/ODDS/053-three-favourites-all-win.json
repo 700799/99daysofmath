@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.053",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 3,
+  "standard": "ODDS.PROB.D.3",
+  "difficulty": 2,
+  "prompt": "Three teams each win their game with probability $0.9$, and the three games are independent. What is the probability that all three teams win? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.729",
+  "alternativeAnswers": [
+    ".729",
+    "72.9%",
+    "729/1000"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "All three wins must happen together. For independent results that all need to happen, the chances are combined by one operation.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "All three wins must happen together. For independent results that all need to happen, the chances are combined by one operation."
+    },
+    {
+      "level": "guide",
+      "text": "Multiply the three chances: $0.9 \\times 0.9 \\times 0.9$. Start with the first two, $0.9 \\times 0.9 = 0.81$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.81 \\times 0.9 = 0.729$, so all three win with probability $0.729$."
+    }
+  ],
+  "explanation": [
+    "The games are independent, so the chance that all three teams win is the product of their chances.",
+    "The first two teams both win with probability $0.9 \\times 0.9 = 0.81$.",
+    "Multiplying by the third gives $0.81 \\times 0.9 = 0.729$, so the probability is $0.729$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count a thousand nights",
+      "steps": [
+        "Out of $1000$ nights, the first team wins on about $900$.",
+        "The second team also wins on $0.9$ of those, which is $810$ nights.",
+        "The third wins on $0.9$ of the $810$, which is $729$ nights, or $0.729$."
+      ]
+    }
+  ],
+  "tags": [
+    "independent-events",
+    "multiplication-rule",
+    "combinations-of-results",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

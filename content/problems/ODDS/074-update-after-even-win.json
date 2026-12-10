@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.074",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 4,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 2,
+  "prompt": "The Owls are rated $1500$ and have an expected score of $0.5$ in their next game. They win. Using $\\text{new} = \\text{old} + K \\times (\\text{actual} - \\text{expected})$ with $K = 20$, what is their new rating?",
+  "answerType": "numeric",
+  "primaryAnswer": "1510",
+  "alternativeAnswers": [
+    "1510.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A win counts as an actual score of one. Compare that with what was expected.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A win counts as an actual score of one. Compare that with what was expected."
+    },
+    {
+      "level": "guide",
+      "text": "The surprise is $1 - 0.5 = 0.5$. Multiply it by $K = 20$ to get the points gained."
+    },
+    {
+      "level": "reveal",
+      "text": "The gain is $10$ points, so the new rating is $1510$."
+    }
+  ],
+  "explanation": [
+    "A win is an actual score of $1$, so the surprise is $1 - 0.5 = 0.5$.",
+    "Multiply the surprise by $K$ to get the rating change: $20 \\times 0.5 = 10$.",
+    "Add the change to the old rating: $1500 + 10 = 1510$, so the new rating is $1510$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Split the K points",
+      "steps": [
+        "A win can earn at most $K = 20$ points, and half of the win was already expected.",
+        "So only the unexpected half pays out, which is half of $20$, or $10$ points.",
+        "Adding those points, the rating rises from $1500$ to $1510$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "rating-update",
+    "k-factor",
+    "word-problem"
+  ],
+  "estimatedSeconds": 55,
+  "learningObjective": "Update a rating after a win.",
+  "topic": "Rating update"
+}

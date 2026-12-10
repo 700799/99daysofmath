@@ -159,6 +159,7 @@ function domainOfCluster(cluster: string): Domain {
   // The AP courses likewise: CALC.DER.A, STAT.INF.B, …
   if (cluster.startsWith('CALC.')) return 'CALC';
   if (cluster.startsWith('STAT.')) return 'STAT';
+  if (cluster.startsWith('ODDS.')) return 'ODDS';
   const parts = cluster.split('.');
   return `${parts[0]}.${parts[1]}` as Domain;
 }

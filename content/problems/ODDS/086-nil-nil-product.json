@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.086",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 6,
+  "standard": "ODDS.MODEL.B.3",
+  "difficulty": 2,
+  "prompt": "In a soccer match the Comets average $1$ goal and the Falcons average $2$ goals, and the two scores are independent. The chance of zero goals is $e^{-1} \\approx 0.368$ for the Comets and $e^{-2} \\approx 0.135$ for the Falcons. What is the chance the match ends $0$–$0$? Give a decimal to $2$ places.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.05",
+  "alternativeAnswers": [
+    "0.050",
+    "0.0497",
+    ".05"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.003,
+  "hint": "A scoreless match needs two separate things to happen together, and the two teams score independently of each other.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A scoreless match needs two separate things to happen together, and the two teams score independently of each other."
+    },
+    {
+      "level": "guide",
+      "text": "For independent events, multiply the chances: $0.368 \\times 0.135$. Try $0.368 \\times 0.1$ and $0.368 \\times 0.035$ separately."
+    },
+    {
+      "level": "reveal",
+      "text": "The product is $0.368 \\times 0.135 \\approx 0.0497$, so the chance of a scoreless match is about $0.05$."
+    }
+  ],
+  "explanation": [
+    "A scoreless match needs the Comets to score zero and the Falcons to score zero in the same match.",
+    "The scores are independent, so the two chances are multiplied: $0.368 \\times 0.135$.",
+    "The product is about $0.0497$, so the chance of a scoreless match is about $0.05$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Treat it as one total",
+      "steps": [
+        "Together the two teams average $1 + 2 = 3$ goals per match.",
+        "A scoreless match means zero goals in total, and the chance of that is $e^{-3} \\approx 0.05$.",
+        "This matches the product of the two chances, because $e^{-1} \\times e^{-2} = e^{-3}$."
+      ]
+    }
+  ],
+  "tags": [
+    "poisson",
+    "independence",
+    "multiplication",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.017",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 7,
+  "standard": "ODDS.ODDS.B.3",
+  "difficulty": 2,
+  "prompt": "The Falcons have a probability of $0.75$ of winning their next game. In simplest form, the odds for a Falcons win are $x$ to $1$. What is $x$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3 to 1",
+    "3:1",
+    "x=3",
+    "3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Odds for a result compare the chance that it happens with the chance that it does not happen.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Odds for a result compare the chance that it happens with the chance that it does not happen."
+    },
+    {
+      "level": "guide",
+      "text": "The chance of not winning is $1 - 0.75 = 0.25$, so the odds are $0.75$ to $0.25$. Simplify that pair."
+    },
+    {
+      "level": "reveal",
+      "text": "The odds $0.75$ to $0.25$ simplify to $3$ to $1$, so $x = 3$."
+    }
+  ],
+  "explanation": [
+    "The probability of a loss is the complement of the win probability: $1 - 0.75 = 0.25$.",
+    "Odds for a win set the two parts side by side: $0.75$ to $0.25$.",
+    "Dividing both parts by $0.25$ gives $3$ to $1$, so $x = 3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Picture four games",
+      "steps": [
+        "A probability of $0.75$ is $\\frac{3}{4}$, which means $3$ wins in every $4$ games.",
+        "Four games with $3$ wins leaves $4 - 3 = 1$ loss.",
+        "Wins to losses is $3$ to $1$, so $x = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "probability",
+    "converting",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

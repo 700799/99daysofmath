@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.092",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 2,
+  "standard": "ODDS.PROB.E.1",
+  "difficulty": 1,
+  "prompt": "Three teams each have a winning percentage of $0.800$. Which record is the strongest evidence that the team is really very good?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$4$ wins and $1$ loss",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$8$ wins and $2$ losses",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$40$ wins and $10$ losses",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "All three are equally strong evidence",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The percentages match, so look at what is different: how many games stand behind each record.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The percentages match, so look at what is different: how many games stand behind each record."
+    },
+    {
+      "level": "guide",
+      "text": "The records cover $5$, $10$ and $50$ games. Luck can easily make $4$ wins in $5$, but it evens out over many games."
+    },
+    {
+      "level": "reveal",
+      "text": "The record over $50$ games wobbles least by chance, so $40$ wins and $10$ losses is strongest: choice C."
+    }
+  ],
+  "explanation": [
+    "All three records have the same winning percentage, so the percentage alone cannot separate them.",
+    "The number of games is $5$, $10$ and $50$, and a larger sample is moved less by luck.",
+    "The record with $50$ games is the strongest evidence, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Change one result",
+      "steps": [
+        "Flip one win to a loss: the first record falls from $0.800$ to $0.600$, a big change.",
+        "The same flip moves the third record only from $0.800$ to $0.780$.",
+        "A record that one game barely moves is the most reliable, so choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "sample-size",
+    "reliability",
+    "winning-percentage",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

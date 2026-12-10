@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.032",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 2,
+  "standard": "ODDS.ODDS.B.1",
+  "difficulty": 1,
+  "prompt": "The implied probabilities of every outcome in a market add up to $104\\%$. What is the extra $4\\%$ called?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The probability of a draw",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The chance that the favorite wins",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "The margin, also called the overround",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "The profit on a $4$-point stake",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "True probabilities of all the outcomes total exactly one whole, so the extra has its own name.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "True probabilities of all the outcomes total exactly one whole, so the extra has its own name."
+    },
+    {
+      "level": "guide",
+      "text": "The sum is $104\\%$ where a fair market would give $100\\%$. Think about which word names that gap."
+    },
+    {
+      "level": "reveal",
+      "text": "The $4\\%$ above $100\\%$ is the margin, also called the overround: choice C."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "Exactly one outcome must happen, so true probabilities add up to $100\\%$.",
+    "Listed odds are a little shorter than fair odds, which pushes the sum of implied probabilities above $100\\%$.",
+    "The amount above $100\\%$ is the margin, also called the overround. Choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the other choices",
+      "steps": [
+        "A draw is an outcome with its own listing, so it is already counted inside the $104\\%$.",
+        "The favorite's chance and the profit of a stake are found from one listing, not from the sum.",
+        "Only the margin, or overround, describes the sum going past $100\\%$, so choice C is correct."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "overround",
+    "vocabulary"
+  ],
+  "estimatedSeconds": 40
+}

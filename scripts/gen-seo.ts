@@ -34,7 +34,7 @@ const DIST = path.join(ROOT, 'dist');
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 // Course phrasing per domain — Algebra 1 and Precalculus are courses, not grades.
-const COURSE_NAME: Partial<Record<Domain, string>> = { A1: 'Algebra 1', PC: 'Precalculus', CALC: 'AP Calculus AB', STAT: 'AP Statistics' };
+const COURSE_NAME: Partial<Record<Domain, string>> = { A1: 'Algebra 1', PC: 'Precalculus', CALC: 'AP Calculus AB', STAT: 'AP Statistics', ODDS: 'Sports Odds' };
 const lessonCourse = (d: Domain) =>
   COURSE_NAME[d] ?? `${d.startsWith('5.') ? '5th' : '6th'} Grade Math`;
 const lessonProse = (d: Domain) =>
@@ -156,6 +156,13 @@ function buildRoutes(): Route[] {
     description:
       'Watch free animated math video lessons for grades 5-6: ratios, fractions, decimals, geometry, expressions, and statistics — each with worked examples and practice.',
     priority: 0.7,
+  });
+  routes.push({
+    path: '/sports-odds',
+    title: 'Sports Odds: The Math of Chance in Sports | Math10x',
+    description:
+      'Learn the mathematics behind sports odds: probability from a record, converting decimal, fractional and moneyline odds to implied probability, margins, and expected value.',
+    priority: 0.5,
   });
   routes.push({
     path: '/stories',

@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.069",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 9,
+  "standard": "ODDS.MODEL.A.4",
+  "difficulty": 3,
+  "prompt": "Different sports fit better with a different exponent $k$ in $\\text{win\\%} \\approx \\dfrac{S^k}{S^k + A^k}$. In one league $k = 3$. The Rockets scored $200$ points and allowed $100$. Find their predicted winning percentage as a decimal rounded to three places. (Calculator allowed.)",
+  "answerType": "numeric",
+  "primaryAnswer": "0.889",
+  "alternativeAnswers": [
+    "0.89",
+    "88.9%",
+    "8/9",
+    ".889"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "The pattern is the same as before, but each total is raised to the power three and not two.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try the same team with $k = 2$ first. The ratio is $2 : 1$, the squares are $4$ and $1$, and the win% is $\\frac{4}{5} = 0.8$. Now repeat with cubes in place of squares."
+    },
+    {
+      "level": "nudge",
+      "text": "The pattern is the same as before, but each total is raised to the power three and not two."
+    },
+    {
+      "level": "guide",
+      "text": "Use the ratio $2 : 1$. The cubes are $2^3 = 8$ and $1^3 = 1$, so set up $\\dfrac{8}{8 + 1}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The fraction is $\\frac{8}{9}$, so the predicted win% is about $0.889$."
+    }
+  ],
+  "explanation": [
+    "Simplify the totals to the ratio $2 : 1$, because only the ratio matters for any exponent.",
+    "Raise each part to the power $k = 3$ to get $2^3 = 8$ and $1^3 = 1$.",
+    "Take the scored cube as a share of both cubes: $\\dfrac{8}{8 + 1} = \\dfrac{8}{9}$.",
+    "Dividing gives $8 \\div 9 \\approx 0.889$, so the predicted win% is about $0.889$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Cube the full totals",
+      "steps": [
+        "Cube the two season totals directly to get $200^3 = 8000000$ and $100^3 = 1000000$.",
+        "The sum of the cubes is $9000000$, so the fraction is $\\dfrac{8000000}{9000000}$.",
+        "That simplifies to $\\frac{8}{9} \\approx 0.889$, the same value."
+      ]
+    },
+    {
+      "title": "Find the losing share first",
+      "steps": [
+        "The allowed side owns $1$ part out of $8 + 1 = 9$ parts, which is $\\frac{1}{9} \\approx 0.111$.",
+        "The win% and the losing share add to $1$, so subtract from one whole.",
+        "That gives $1 - 0.111 = 0.889$ for the predicted win%."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "exponent",
+    "win-percentage",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Use a given exponent k in the generalised Pythagorean formula.",
+  "topic": "Other exponents"
+}

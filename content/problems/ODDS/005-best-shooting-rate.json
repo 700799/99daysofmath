@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.005",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 5,
+  "standard": "ODDS.PROB.A.3",
+  "difficulty": 2,
+  "prompt": "Four players practise free throws. Which player has the highest probability of making a free throw, based on these records?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Maya: $18$ made out of $24$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "Leo: $21$ made out of $30$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Sam: $13$ made out of $20$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Kai: $36$ made out of $50$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The players took different numbers of shots, so compare their rates and not their raw makes.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The players took different numbers of shots, so compare their rates and not their raw makes."
+    },
+    {
+      "level": "guide",
+      "text": "Divide makes by shots for each player: $\\frac{18}{24}$, $\\frac{21}{30}$, $\\frac{13}{20}$ and $\\frac{36}{50}$. Write each one as a percent."
+    },
+    {
+      "level": "reveal",
+      "text": "The rates are $75\\%$, $70\\%$, $65\\%$ and $72\\%$, so Maya is highest: choice A."
+    }
+  ],
+  "explanation": [
+    "A fair comparison uses the rate, which is makes divided by shots, for every player.",
+    "Maya has $\\frac{18}{24} = 0.75$, Leo has $\\frac{21}{30} = 0.70$, Sam has $\\frac{13}{20} = 0.65$ and Kai has $\\frac{36}{50} = 0.72$.",
+    "The largest rate is $0.75$, so Maya has the highest probability. Choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare the miss rates",
+      "steps": [
+        "Count misses: Maya $6$ of $24$, Leo $9$ of $30$, Sam $7$ of $20$ and Kai $14$ of $50$.",
+        "As percents the miss rates are $25\\%$, $30\\%$, $35\\%$ and $28\\%$.",
+        "The lowest miss rate belongs to Maya, so she has the highest make rate."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "comparing-rates",
+    "percent",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.007",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 7,
+  "standard": "ODDS.PROB.B.2",
+  "difficulty": 2,
+  "prompt": "A goalkeeper has faced $25$ penalty kicks on target and saved $10$ of them. Based on this record, what is the probability that the next penalty kick on target is NOT saved? Give your answer as a fraction in simplest form.",
+  "answerType": "fraction",
+  "primaryAnswer": "3/5",
+  "alternativeAnswers": [
+    "15/25",
+    "0.6",
+    "60%",
+    "6/10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "You can count the kicks that were not saved, or find the save chance and take its complement.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "You can count the kicks that were not saved, or find the save chance and take its complement."
+    },
+    {
+      "level": "guide",
+      "text": "The kicks not saved number $25 - 10 = 15$, so the fraction to simplify is $\\frac{15}{25}$."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{15}{25} = \\frac{3}{5}$, so the probability that it is not saved is $\\frac{3}{5}$."
+    }
+  ],
+  "explanation": [
+    "Out of $25$ kicks, $10$ were saved, so $25 - 10 = 15$ were not saved.",
+    "The probability of a kick not being saved is the share $\\frac{15}{25}$.",
+    "Divide the top and bottom by $5$ to simplify, so the probability is $\\frac{3}{5}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Complement of the save chance",
+      "steps": [
+        "The probability of a save is $\\frac{10}{25}$, which simplifies to $\\frac{2}{5}$.",
+        "Saved and not saved cover every kick, so subtract from one whole: $1 - \\frac{2}{5}$.",
+        "One whole is $\\frac{5}{5}$, and taking away $\\frac{2}{5}$ leaves $\\frac{3}{5}$ for not saved."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "complement",
+    "fraction",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

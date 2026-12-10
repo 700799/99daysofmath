@@ -1,0 +1,74 @@
+{
+  "id": "ODDS.077",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 7,
+  "standard": "ODDS.MODEL.B.3",
+  "difficulty": 2,
+  "prompt": "The Comets ($1500$) play the Falcons ($1900$), so the Comets' expected score is $0.09$. Ratings update by $K \\times (\\text{actual} - \\text{expected})$. Which result changes the Comets' rating by the largest amount?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The Comets win.",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "The game is a draw.",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "The Comets lose.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Every result changes it by the same amount.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The size of the change depends on how far the real result is from the expected score.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The size of the change depends on how far the real result is from the expected score."
+    },
+    {
+      "level": "guide",
+      "text": "Compare the three surprises for the Comets: $1 - 0.09$, $0.5 - 0.09$ and $0 - 0.09$. Which is farthest from zero?"
+    },
+    {
+      "level": "reveal",
+      "text": "A win gives a surprise of $0.91$, the largest of the three, so the answer is choice A."
+    }
+  ],
+  "explanation": [
+    "The change is $K$ times the surprise, so the biggest surprise gives the biggest change.",
+    "For the Comets the surprises are $1 - 0.09 = 0.91$ for a win, $0.5 - 0.09 = 0.41$ for a draw and $0 - 0.09 = -0.09$ for a loss.",
+    "The win has the largest size, $0.91$, so a win changes the rating most: choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think about what is expected",
+      "steps": [
+        "The Comets are heavy underdogs, so a loss is almost exactly what the ratings predict.",
+        "An expected result teaches the system little, while an upset teaches it a lot.",
+        "A Comets win is the upset here, so it moves the rating the most."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "rating-update",
+    "upset",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Explain why an upset moves ratings more than an expected result.",
+  "topic": "Upsets"
+}

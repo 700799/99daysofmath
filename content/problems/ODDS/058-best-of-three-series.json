@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.058",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 8,
+  "standard": "ODDS.PROB.F.1",
+  "difficulty": 3,
+  "prompt": "The Hawks beat the Rockets in any single game with probability $0.7$, and the games are independent. They play a best-of-three series, so the first team to win $2$ games takes it. What is the probability that the Hawks win the series? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.784",
+  "alternativeAnswers": [
+    ".784",
+    "78.4%",
+    "98/125"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "List every order of results in which the Hawks reach two wins. Multiply along each order, then add the orders.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try two even teams first, with $0.5$ per game. The winning orders are win win, win lose win and lose win win, with chances $0.25$, $0.125$ and $0.125$. They add to $0.5$, as they should. Use the same three orders here."
+    },
+    {
+      "level": "nudge",
+      "text": "List every order of results in which the Hawks reach two wins. Multiply along each order, then add the orders."
+    },
+    {
+      "level": "guide",
+      "text": "The orders are W W with $0.7 \\times 0.7$, W L W with $0.7 \\times 0.3 \\times 0.7$, and L W W with $0.3 \\times 0.7 \\times 0.7$. Find each product."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.49 + 0.147 + 0.147 = 0.784$, so the Hawks win the series with probability $0.784$."
+    }
+  ],
+  "explanation": [
+    "The Hawks can win the series in three orders: W W, W L W and L W W.",
+    "W W has probability $0.7 \\times 0.7 = 0.49$, and each order with one loss has probability $0.7 \\times 0.7 \\times 0.3 = 0.147$.",
+    "Adding the three orders gives a series probability of $0.49 + 0.147 + 0.147 = 0.784$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the Rockets first",
+      "steps": [
+        "The Rockets win each game with probability $0.3$, so two straight wins has probability $0.09$.",
+        "Each of their orders with one loss has probability $0.3 \\times 0.3 \\times 0.7 = 0.063$, and there are two.",
+        "The Rockets win with probability $0.09 + 0.126 = 0.216$, so the Hawks win with probability $1 - 0.216 = 0.784$."
+      ]
+    },
+    {
+      "title": "Play all three games",
+      "steps": [
+        "Pretend game three is always played. The Hawks take the series if they win at least $2$ of $3$.",
+        "Winning all three has probability $0.7^3 = 0.343$, and winning exactly two has probability $3 \\times 0.7^2 \\times 0.3 = 0.441$.",
+        "The total for the two cases is $0.343 + 0.441 = 0.784$."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "best-of-three",
+    "multiplication-rule",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130
+}

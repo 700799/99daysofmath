@@ -1,0 +1,87 @@
+{
+  "id": "ODDS.029",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 9,
+  "standard": "ODDS.ODDS.A.6",
+  "difficulty": 3,
+  "prompt": "Four teams are listed to win a tournament, each on a different board: the Comets at decimal odds $3.20$, the Falcons at fractional odds $2/1$, the Rockets at moneyline $+210$, and the Owls at fractional odds $5/1$. Which team is the favorite?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The Comets",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The Falcons",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The Rockets",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The Owls",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Listings in different formats cannot be compared directly, so change every one into an implied probability first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try two teams first: one at decimal $2.50$ and one at fractional $1/1$. The first implies $1 \\div 2.50 = 0.40$ and the second implies $\\frac{1}{1 + 1} = 0.50$, so the second is the favorite. Now do the same with four teams."
+    },
+    {
+      "level": "nudge",
+      "text": "Listings in different formats cannot be compared directly, so change every one into an implied probability first."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $1 \\div 3.20$, then $\\frac{1}{2 + 1}$, then $\\frac{100}{210 + 100}$, then $\\frac{1}{5 + 1}$, and compare the four results."
+    },
+    {
+      "level": "reveal",
+      "text": "The four values are about $31.3\\%$, $33.3\\%$, $32.3\\%$ and $16.7\\%$, so the Falcons are the favorite: choice B."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "The Comets at decimal $3.20$ have an implied probability of $1 \\div 3.20 = 0.3125$.",
+    "The Falcons at $2/1$ have $\\frac{1}{2 + 1} \\approx 0.333$, and the Owls at $5/1$ have $\\frac{1}{5 + 1} \\approx 0.167$.",
+    "The Rockets at $+210$ have a stake of $100$ in a return of $310$: $\\frac{100}{310} \\approx 0.323$.",
+    "The largest of the four is $0.333$, so the Falcons are the favorite. Choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Change everything to decimal odds",
+      "steps": [
+        "The Falcons at $2/1$ are $2 + 1 = 3.00$ in decimal odds, and the Owls at $5/1$ are $5 + 1 = 6.00$.",
+        "The Rockets at $+210$ make $2.10$ points of profit per point, so their decimal odds are $3.10$.",
+        "The smallest decimal of $3.20$, $3.00$, $3.10$ and $6.00$ is $3.00$, so the Falcons are the favorite."
+      ]
+    },
+    {
+      "title": "Compare profit on 100 points",
+      "steps": [
+        "A winning stake of $100$ points makes $220$ on the Comets, $200$ on the Falcons, $210$ on the Rockets and $500$ on the Owls.",
+        "The team that pays the least profit for the same stake is the one expected to win most often.",
+        "The Falcons pay the least, $200$ points, so they are the favorite."
+      ]
+    }
+  ],
+  "tags": [
+    "converting",
+    "favorite",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

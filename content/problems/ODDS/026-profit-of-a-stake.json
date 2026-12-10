@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.026",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 6,
+  "standard": "ODDS.ODDS.A.4",
+  "difficulty": 2,
+  "prompt": "Maya works out a $6$-point stake on the Falcons at decimal odds of $2.50$. If the Falcons win, how many points of PROFIT does the stake make?",
+  "answerType": "numeric",
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "9 points",
+    "9.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Decimal odds give the total return, and the profit is what is left after taking the stake back out.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Decimal odds give the total return, and the profit is what is left after taking the stake back out."
+    },
+    {
+      "level": "guide",
+      "text": "Work out the return $6 \\times 2.50$ first, then subtract the $6$ points that were staked."
+    },
+    {
+      "level": "reveal",
+      "text": "The return is $6 \\times 2.50 = 15$ points, so the profit is $15 - 6 = 9$ points."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "The return is the stake times the decimal odds: $6 \\times 2.50 = 15$ points.",
+    "The return includes the stake, so subtract the stake to find the profit: $15 - 6$.",
+    "The profit on the winning stake is $9$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Profit per point",
+      "steps": [
+        "Each point staked at $2.50$ makes $2.50 - 1 = 1.50$ points of profit.",
+        "Multiply the profit per point by the stake: $6 \\times 1.50 = 9$.",
+        "The profit is $9$ points, which matches the first method."
+      ]
+    }
+  ],
+  "tags": [
+    "decimal-odds",
+    "return-and-profit",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

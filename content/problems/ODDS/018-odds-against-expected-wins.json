@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.018",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 8,
+  "standard": "ODDS.ODDS.B.4",
+  "difficulty": 3,
+  "prompt": "The odds against the Rockets winning any one game are $7$ to $3$. The Rockets will play $40$ games this season. How many wins should they expect?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12 wins",
+    "12.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "These are odds against, so work out which number counts the wins before finding a probability.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first. If the odds against a team are $3$ to $1$ and it plays $8$ games, the win probability is $\\frac{1}{3 + 1} = \\frac{1}{4}$, and $\\frac{1}{4}$ of $8$ is $2$ expected wins. This problem has the same two moves."
+    },
+    {
+      "level": "nudge",
+      "text": "These are odds against, so work out which number counts the wins before finding a probability."
+    },
+    {
+      "level": "guide",
+      "text": "The odds mean $7$ losses for every $3$ wins, so the win probability is $\\frac{3}{7 + 3}$. Multiply that probability by the $40$ games."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{3}{10} = 0.3$ and $0.3 \\times 40 = 12$, so they should expect $12$ wins."
+    }
+  ],
+  "explanation": [
+    "Odds against of $7$ to $3$ name the losses first: $7$ losses for every $3$ wins.",
+    "The whole is $7 + 3 = 10$ parts, so the probability of a win is $\\frac{3}{10} = 0.3$.",
+    "The expected number of wins is the probability times the number of games: $0.3 \\times 40$.",
+    "The product is $12$, so the Rockets should expect about $12$ wins."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale the odds up",
+      "steps": [
+        "The odds describe $7 + 3 = 10$ games, and the season is $40$ games, which is $4$ times as many.",
+        "Multiply both parts by $4$ to get $28$ losses and $12$ wins.",
+        "The scaled odds show $12$ expected wins in $40$ games."
+      ]
+    },
+    {
+      "title": "Count the losses first",
+      "steps": [
+        "The loss probability is $\\frac{7}{10} = 0.7$, so the expected losses are $0.7 \\times 40 = 28$.",
+        "Every game is a win or a loss, so the expected wins are $40 - 28$.",
+        "That leaves $12$ expected wins for the season."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "odds-against",
+    "expected-number",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

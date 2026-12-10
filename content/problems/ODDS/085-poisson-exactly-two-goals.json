@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.085",
+  "domain": "ODDS",
+  "unit": 9,
+  "orderInUnit": 5,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 2,
+  "prompt": "A hockey team averages $\\lambda = 3$ goals per game. Use $P(k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}$ with $e^{-3} \\approx 0.05$ to find the chance of exactly $2$ goals. Give a decimal to $3$ places.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.225",
+  "alternativeAnswers": [
+    ".225",
+    "0.224"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.003,
+  "hint": "The top of the formula has a power and the bottom has a factorial, so work out each piece before combining them.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The top of the formula has a power and the bottom has a factorial, so work out each piece before combining them."
+    },
+    {
+      "level": "guide",
+      "text": "With $k = 2$: the power is $3^2 = 9$ and the factorial is $2! = 2$. That leaves $\\frac{9 \\times 0.05}{2}$."
+    },
+    {
+      "level": "reveal",
+      "text": "Compute $9 \\times 0.05 = 0.45$ and halve it to get $0.225$, the chance of exactly two goals."
+    }
+  ],
+  "explanation": [
+    "Exactly two goals means $k = 2$, so the formula needs $3^2 = 9$ and $2! = 2 \\times 1 = 2$.",
+    "Substitute the pieces into the Poisson formula: $P(2) = \\frac{9 \\times 0.05}{2}$.",
+    "Multiply to get $0.45$, then divide by $2$, so the chance is $0.225$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Climb from zero goals",
+      "steps": [
+        "Start with $P(0) = 0.05$ and multiply by $\\frac{3}{1}$ to get $P(1) = 0.15$.",
+        "Multiply by $\\frac{3}{2}$ to move up one more goal: $0.15 \\times 1.5 = 0.225$.",
+        "Both routes give a chance of $0.225$ for exactly two goals."
+      ]
+    }
+  ],
+  "tags": [
+    "poisson",
+    "factorial",
+    "decimals",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

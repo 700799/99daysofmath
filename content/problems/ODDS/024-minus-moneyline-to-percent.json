@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.024",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 4,
+  "standard": "ODDS.ODDS.A.3",
+  "difficulty": 2,
+  "prompt": "The Rockets are listed at $-300$ on the moneyline, which means a stake of $300$ points wins $100$ points of profit. What probability does this imply? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "75",
+  "alternativeAnswers": [
+    "75%",
+    "0.75",
+    "3/4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "For a minus line, the implied probability is the stake divided by the stake plus the profit.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "For a minus line, the implied probability is the stake divided by the stake plus the profit."
+    },
+    {
+      "level": "guide",
+      "text": "The stake is $300$ and the profit is $100$, so the return is $300 + 100$. Divide the stake by that return."
+    },
+    {
+      "level": "reveal",
+      "text": "$300 \\div 400 = 0.75$, so the implied probability is $75\\%$."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "A minus line $-n$ means stake $n$ to win $100$, so here the stake is $300$ and the profit is $100$.",
+    "The total return on a win is the stake plus the profit: $300 + 100 = 400$.",
+    "The implied probability is $300 \\div 400 = 0.75$, which is $75\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale to small numbers",
+      "steps": [
+        "Staking $300$ to win $100$ is the same ratio as staking $3$ to win $1$.",
+        "The stake is $3$ parts of a return of $4$ parts.",
+        "Three quarters is $0.75$, so the implied probability is $75\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

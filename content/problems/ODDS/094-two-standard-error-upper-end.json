@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.094",
+  "domain": "ODDS",
+  "unit": 10,
+  "orderInUnit": 4,
+  "standard": "ODDS.PROB.E.2",
+  "difficulty": 2,
+  "prompt": "An evenly matched team has true win chance $p = 0.5$. Over $n = 64$ games the standard error is $\\sqrt{\\frac{0.5 \\times 0.5}{64}} = 0.0625$. A rough range for its winning percentage is $0.5$ plus or minus two standard errors. What is the TOP of that range? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.625",
+  "alternativeAnswers": [
+    ".625",
+    "62.5%",
+    "5/8"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The range stretches the same distance above and below the true win chance, and that distance is two standard errors.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The range stretches the same distance above and below the true win chance, and that distance is two standard errors."
+    },
+    {
+      "level": "guide",
+      "text": "Two standard errors is double one standard error: $2 \\times 0.0625 = 0.125$. The top of the range is that distance above $0.5$."
+    },
+    {
+      "level": "reveal",
+      "text": "Add $0.5 + 0.125 = 0.625$, so the top of the rough range is $0.625$."
+    }
+  ],
+  "explanation": [
+    "The rough range reaches two standard errors on each side of the true win chance.",
+    "Two standard errors is double one standard error: $2 \\times 0.0625 = 0.125$.",
+    "The top of the range is $0.5 + 0.125 = 0.625$, which is $40$ wins in $64$ games."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count wins instead",
+      "steps": [
+        "An even team expects $32$ wins in $64$ games, and one standard error is $0.0625 \\times 64 = 4$ wins.",
+        "Two standard errors above is $32 + 8 = 40$ wins.",
+        "Forty wins in $64$ games is a winning percentage of $40 \\div 64 = 0.625$."
+      ]
+    }
+  ],
+  "tags": [
+    "standard-error",
+    "range",
+    "sample-size",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

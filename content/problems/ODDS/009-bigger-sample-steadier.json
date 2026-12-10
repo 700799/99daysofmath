@@ -1,0 +1,86 @@
+{
+  "id": "ODDS.009",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 9,
+  "standard": "ODDS.PROB.D.1",
+  "difficulty": 3,
+  "prompt": "Four scouts each estimate the chance that a striker scores a penalty. Each uses a different record of the same striker. Whose estimate is likely to be the steadiest, meaning it would change least after one more kick?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Scout A: $2$ goals in $2$ kicks",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Scout B: $4$ goals in $5$ kicks",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Scout C: $15$ goals in $20$ kicks",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Scout D: $148$ goals in $200$ kicks",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Think about how much a single extra kick can move each estimate, and what makes that movement small.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try two tiny records first: $1$ goal in $1$ kick and $5$ goals in $10$ kicks. One more miss changes the first from $1$ to $\\frac{1}{2}$, but changes the second only from $0.5$ to about $0.45$. Ask which records here behave like the longer one."
+    },
+    {
+      "level": "nudge",
+      "text": "Think about how much a single extra kick can move each estimate, and what makes that movement small."
+    },
+    {
+      "level": "guide",
+      "text": "One kick is $\\frac{1}{2}$ of the record for A, $\\frac{1}{5}$ for B, $\\frac{1}{20}$ for C and $\\frac{1}{200}$ for D. Decide which share is smallest."
+    },
+    {
+      "level": "reveal",
+      "text": "One kick is only $\\frac{1}{200}$ of the longest record, so that estimate is steadiest: choice D."
+    }
+  ],
+  "explanation": [
+    "Each estimate is goals divided by kicks, so one more kick changes both the top and the bottom a little.",
+    "The more kicks already in the record, the smaller the share that one new kick makes up.",
+    "For example, a miss moves Scout A from $1$ to $\\frac{2}{3} \\approx 0.67$, but moves Scout D from $0.74$ to $\\frac{148}{201} \\approx 0.736$.",
+    "The record with $200$ kicks changes least, so the steadiest estimate is from Scout D. Choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test each record with one miss",
+      "steps": [
+        "Add one miss to each record and see how far the rate falls.",
+        "Scout A falls from $1$ to about $0.67$, Scout B from $0.8$ to about $0.67$, and Scout C from $0.75$ to about $0.71$.",
+        "Scout D falls from $0.74$ to about $0.736$, which is by far the smallest change."
+      ]
+    },
+    {
+      "title": "Why the highest rate is not the answer",
+      "steps": [
+        "Scout A has the highest rate, a perfect $1$, but it rests on only $2$ kicks.",
+        "A perfect short record does not mean the striker never misses, because two kicks say very little.",
+        "The question asks for the steadiest estimate, and that comes from the most kicks, which is Scout D."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "sample-size",
+    "estimate",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}
