@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.047",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 7,
+  "standard": "ODDS.EV.C.2",
+  "difficulty": 2,
+  "prompt": "A striker scores each penalty with probability $0.75$, independently. In which of these is the fraction of penalties she scores most likely to be close to $0.75$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Her next $4$ penalties",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Her next $20$ penalties",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Her next $400$ penalties",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "All three are equally likely to be close",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Think about how much luck can move an average when there are only a few tries, compared with a great many tries.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Think about how much luck can move an average when there are only a few tries, compared with a great many tries."
+    },
+    {
+      "level": "guide",
+      "text": "In $4$ penalties one extra miss moves the fraction by $0.25$. In $400$ penalties one extra miss moves it by only $0.0025$. Decide which sample luck can shift least."
+    },
+    {
+      "level": "reveal",
+      "text": "The largest sample, $400$ penalties, stays closest to $0.75$, so the answer is choice C."
+    }
+  ],
+  "explanation": [
+    "The law of large numbers says an average settles near its expected value as the number of tries grows.",
+    "With only $4$ penalties, the fraction scored can only be $0$, $0.25$, $0.5$, $0.75$ or $1$, so luck moves it a lot.",
+    "With $400$ penalties the lucky and unlucky runs mostly cancel, so choice C is most likely to be close to $0.75$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Why the other choices fail",
+      "steps": [
+        "Four penalties is a tiny sample, and scoring all $4$ happens about $32\\%$ of the time.",
+        "Twenty penalties is better, but two extra misses still move the fraction by $0.10$.",
+        "The samples are not equally reliable, so choice D is wrong and choice C is right."
+      ]
+    }
+  ],
+  "tags": [
+    "law-of-large-numbers",
+    "sample-size",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

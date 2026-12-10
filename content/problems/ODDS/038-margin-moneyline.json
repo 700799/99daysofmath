@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.038",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 8,
+  "standard": "ODDS.ODDS.B.2",
+  "difficulty": 3,
+  "prompt": "In an even basketball game, both the Rockets and the Storm are listed at $-120$ on the moneyline. What is the margin of this market? Give your answer as a percent, rounded to one decimal place.",
+  "answerType": "numeric",
+  "primaryAnswer": "9.1",
+  "alternativeAnswers": [
+    "9.1%",
+    "9.09",
+    "9.09%"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.06,
+  "hint": "Change each moneyline listing to an implied probability, then see how far the two together pass a full total.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try both teams at $-150$ first. Each implies $\\frac{150}{250} = 60\\%$, so the sum is $120\\%$ and the margin is $20\\%$. Follow the same steps with $-120$."
+    },
+    {
+      "level": "nudge",
+      "text": "Change each moneyline listing to an implied probability, then see how far the two together pass a full total."
+    },
+    {
+      "level": "guide",
+      "text": "At $-120$ the implied probability is $\\frac{120}{120 + 100}$. Both teams have this value, so double it and compare with $100\\%$."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{120}{220} \\approx 54.55\\%$, the sum is about $109.09\\%$, so the margin is about $9.1\\%$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "A line of $-120$ means stake $120$ to win $100$, so the implied probability is $\\frac{120}{220} \\approx 0.5455$.",
+    "Both teams are listed the same, so the sum is $2 \\times 54.55\\% \\approx 109.09\\%$.",
+    "The margin is the sum minus a full total: $109.09\\% - 100\\% \\approx 9.1\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use exact fractions",
+      "steps": [
+        "The implied probability of each team, $\\frac{120}{220}$, simplifies to $\\frac{6}{11}$.",
+        "Two of these make $\\frac{12}{11}$, which is $\\frac{1}{11}$ more than one whole.",
+        "Since $\\frac{1}{11} \\approx 0.0909$, the margin of the market is about $9.1\\%$."
+      ]
+    },
+    {
+      "title": "Compare with the fair value",
+      "steps": [
+        "In an even game each team has a fair probability of $50\\%$.",
+        "Each listing implies about $54.55\\%$, which is about $4.55\\%$ above the fair value.",
+        "Two teams each $4.55\\%$ too high give a margin of about $9.1\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "moneyline",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

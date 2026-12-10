@@ -1,0 +1,57 @@
+{
+  "id": "ODDS.071",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 1,
+  "standard": "ODDS.MODEL.B.1",
+  "difficulty": 1,
+  "prompt": "The Comets and the Owls are both rated $1600$. What is the Comets' Elo expected score for a game between them? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.5",
+  "alternativeAnswers": [
+    "0.50",
+    "50%",
+    "1/2",
+    ".5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The prediction depends only on the gap between the two ratings, so find that gap first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The prediction depends only on the gap between the two ratings, so find that gap first."
+    },
+    {
+      "level": "guide",
+      "text": "The gap is $1600 - 1600 = 0$, so the formula becomes $\\dfrac{1}{1 + 10^{0}}$ with $10^0 = 1$."
+    },
+    {
+      "level": "reveal",
+      "text": "That is $\\dfrac{1}{1 + 1}$, so the expected score is $0.5$."
+    }
+  ],
+  "explanation": [
+    "The expected score depends on the rating gap, which here is $1600 - 1600 = 0$.",
+    "With a gap of zero the power of ten is $10^0 = 1$.",
+    "So $E = \\dfrac{1}{1 + 1} = 0.5$, and the Comets have an expected score of $0.5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use fairness",
+      "steps": [
+        "The two expected scores in a game must add to $1$.",
+        "The ratings are equal, so neither team can be given more than the other.",
+        "Two equal shares of $1$ are $0.5$ each, so the Comets expect $0.5$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "expected-score",
+    "ratings",
+    "word-problem"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Know that equal ratings give an expected score of one half.",
+  "topic": "Expected score"
+}

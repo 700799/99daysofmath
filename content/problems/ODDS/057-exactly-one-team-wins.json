@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.057",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 7,
+  "standard": "ODDS.PROB.D.5",
+  "difficulty": 2,
+  "prompt": "The Comets win their game with probability $0.7$. The Falcons play a different, independent game and win with probability $0.6$. What is the probability that exactly one of the two teams wins? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.46",
+  "alternativeAnswers": [
+    ".46",
+    "46%",
+    "23/50"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A tree diagram for the two games has four end points. Decide which of those end points have exactly one winner.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A tree diagram for the two games has four end points. Decide which of those end points have exactly one winner."
+    },
+    {
+      "level": "guide",
+      "text": "Two paths count: Comets win and Falcons lose, $0.7 \\times 0.4$, and Comets lose and Falcons win, $0.3 \\times 0.6$. Find both and add them."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.28 + 0.18 = 0.46$, so exactly one team wins with probability $0.46$."
+    }
+  ],
+  "explanation": [
+    "The Comets lose with probability $0.3$ and the Falcons lose with probability $0.4$.",
+    "Comets win and Falcons lose has probability $0.7 \\times 0.4 = 0.28$, and the other way round has probability $0.3 \\times 0.6 = 0.18$.",
+    "These two paths cannot both happen, so add them: $0.28 + 0.18 = 0.46$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Subtract the other two paths",
+      "steps": [
+        "Both teams win with probability $0.7 \\times 0.6 = 0.42$.",
+        "Both teams lose with probability $0.3 \\times 0.4 = 0.12$.",
+        "Everything else has exactly one winner, so the answer is $1 - 0.42 - 0.12 = 0.46$."
+      ]
+    }
+  ],
+  "tags": [
+    "tree-diagram",
+    "independent-events",
+    "multiplication-rule",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.063",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 3,
+  "standard": "ODDS.MODEL.A.1",
+  "difficulty": 2,
+  "prompt": "The Comets scored $400$ points this season and allowed $300$. Using $\\text{win\\%} \\approx \\dfrac{S^2}{S^2 + A^2}$, find their predicted winning percentage. Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.64",
+  "alternativeAnswers": [
+    "64%",
+    ".64",
+    "16/25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Square each total first, then take the scored square as a share of both squares together.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Square each total first, then take the scored square as a share of both squares together."
+    },
+    {
+      "level": "guide",
+      "text": "The ratio $400 : 300$ is the same as $4 : 3$, so you can use $4^2 = 16$ and $3^2 = 9$ in place of the big squares."
+    },
+    {
+      "level": "reveal",
+      "text": "The share is $\\dfrac{16}{16 + 9} = \\dfrac{16}{25}$, so the predicted win% is $0.64$."
+    }
+  ],
+  "explanation": [
+    "Square both totals because the formula uses squares: $400^2 = 160000$ and $300^2 = 90000$.",
+    "Add them to get the bottom of the fraction: $160000 + 90000 = 250000$.",
+    "Divide the scored square by the total: $160000 \\div 250000 = 0.64$, so the predicted win% is $0.64$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Shrink the ratio first",
+      "steps": [
+        "Only the ratio matters, and $400 : 300$ simplifies to $4 : 3$.",
+        "The squares of the small ratio are $16$ and $9$, which total $25$.",
+        "So the win% is $\\frac{16}{25} = 0.64$, the same answer with easier numbers."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "win-percentage",
+    "squares",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Compute a Pythagorean win% from points scored and allowed.",
+  "topic": "Pythagorean expectation"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.021",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 1,
+  "standard": "ODDS.ODDS.A.1",
+  "difficulty": 1,
+  "prompt": "The Comets are listed at decimal odds of $4.00$ to win their next game. What probability does this listing imply? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "25",
+  "alternativeAnswers": [
+    "25%",
+    "0.25",
+    "1/4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Implied probability comes from dividing $1$ by the decimal odds.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Implied probability comes from dividing $1$ by the decimal odds."
+    },
+    {
+      "level": "guide",
+      "text": "Set up the division $1 \\div 4.00$ and then change the decimal you get into a percent."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 \\div 4.00 = 0.25$, so the implied probability is $25\\%$."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "Decimal odds show the total returned for each point staked, so a fair listing has probability $1 \\div d$.",
+    "Divide to get the probability as a decimal: $1 \\div 4.00 = 0.25$.",
+    "Multiply by $100$ to write it as a percent, so the implied probability is $25\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think in break-even games",
+      "steps": [
+        "Stake $1$ point on each of $100$ games, so $100$ points are staked in total.",
+        "Each win returns $4$ points, so $25$ wins are needed to get $100$ points back.",
+        "Breaking even takes $25$ wins in $100$ games, which is $25\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "decimal-odds",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

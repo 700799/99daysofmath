@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.062",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 2,
+  "standard": "ODDS.MODEL.A.1",
+  "difficulty": 1,
+  "prompt": "A team scored $S$ points and allowed $A$ points. Which expression is the Pythagorean expectation for its winning percentage?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\dfrac{S}{S + A}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{S^2}{A^2}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\dfrac{S^2}{S^2 + A^2}$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{S^2 + A^2}{S^2}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The formula is a share: one square on top, and a sum of two squares underneath.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The formula is a share: one square on top, and a sum of two squares underneath."
+    },
+    {
+      "level": "guide",
+      "text": "Rule out any choice with no squares, and any choice that could come out bigger than $1$ for a strong team."
+    },
+    {
+      "level": "reveal",
+      "text": "Only choice C has the scored square over the sum of both squares, so the answer is C."
+    }
+  ],
+  "explanation": [
+    "The Pythagorean expectation compares the square of points scored with the total of both squares.",
+    "So the top must be $S^2$ and the bottom must be $S^2 + A^2$, which keeps the result between $0$ and $1$.",
+    "That expression is $\\dfrac{S^2}{S^2 + A^2}$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test with equal totals",
+      "steps": [
+        "A team with $S = A$ should be predicted to win exactly half of its games.",
+        "With $S = A = 1$, choice B gives $1$ and choice D gives $2$, so both are wrong.",
+        "Choice A gives one half too, but it has no squares, so it is only the share of points. Choice C is the formula."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "formula"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Identify the Pythagorean expectation formula.",
+  "topic": "Pythagorean expectation"
+}

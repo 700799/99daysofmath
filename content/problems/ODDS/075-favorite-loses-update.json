@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.075",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 5,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 2,
+  "prompt": "The Falcons are rated $1600$ and have an expected score of $0.76$ against the Tigers. The Falcons lose. Using $\\text{new} = \\text{old} + K \\times (\\text{actual} - \\text{expected})$ with $K = 20$, what is the Falcons' new rating?",
+  "answerType": "numeric",
+  "primaryAnswer": "1584.8",
+  "alternativeAnswers": [
+    "1584.80"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "A loss counts as an actual score of zero, so the surprise will be a negative number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A loss counts as an actual score of zero, so the surprise will be a negative number."
+    },
+    {
+      "level": "guide",
+      "text": "The surprise is $0 - 0.76 = -0.76$. Multiply by $K = 20$, then add the result to $1600$."
+    },
+    {
+      "level": "reveal",
+      "text": "The change is $-15.2$, so the new rating is $1584.8$."
+    }
+  ],
+  "explanation": [
+    "A loss is an actual score of $0$, so the surprise is $0 - 0.76 = -0.76$.",
+    "Multiply by $K$ to get the rating change: $20 \\times (-0.76) = -15.2$.",
+    "Add the change to the old rating: $1600 - 15.2 = 1584.8$, so the new rating is $1584.8$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use what the winner gains",
+      "steps": [
+        "The Tigers had an expected score of $1 - 0.76 = 0.24$ and won, so their surprise is $0.76$.",
+        "The Tigers gain $20 \\times 0.76 = 15.2$ points, and the loser gives up the same amount.",
+        "So the Falcons fall to a new rating of $1600 - 15.2 = 1584.8$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "rating-update",
+    "upset",
+    "word-problem"
+  ],
+  "estimatedSeconds": 65,
+  "learningObjective": "Update a rating after a loss by the favorite.",
+  "topic": "Rating update"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ODDS.019",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 9,
+  "standard": "ODDS.ODDS.C.2",
+  "difficulty": 3,
+  "prompt": "Four teams each play a different match this weekend. Their chances are given in different ways. Which team is MOST likely to win its match?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Comets: odds for are $5$ to $3$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Falcons: odds for are $2$ to $1$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "Owls: probability of winning is $0.6$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Bears: odds against are $3$ to $2$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The four chances are written in different forms, so change them all into one form before comparing.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Start with just two teams: one at odds for of $1$ to $1$ and one with probability $0.6$. The first is $\\frac{1}{1 + 1} = 0.5$, so the second is more likely. Comparing is easy once both are probabilities."
+    },
+    {
+      "level": "nudge",
+      "text": "The four chances are written in different forms, so change them all into one form before comparing."
+    },
+    {
+      "level": "guide",
+      "text": "Write each as a probability: $\\frac{5}{5 + 3}$ for the Comets, $\\frac{2}{2 + 1}$ for the Falcons, $0.6$ for the Owls, and $\\frac{2}{3 + 2}$ for the Bears, whose odds name losses first."
+    },
+    {
+      "level": "reveal",
+      "text": "The probabilities are $0.625$, about $0.667$, $0.6$ and $0.4$, so the Falcons are most likely: choice B."
+    }
+  ],
+  "explanation": [
+    "Change every chance to a probability so that all four are in the same form.",
+    "The Comets have $\\frac{5}{8} = 0.625$ and the Falcons have $\\frac{2}{3} \\approx 0.667$, since odds for put the wins first.",
+    "The Owls have $0.6$, and the Bears have $\\frac{2}{5} = 0.4$, because odds against of $3$ to $2$ mean $3$ losses for every $2$ wins.",
+    "The largest probability is about $0.667$, so the Falcons are most likely to win. Choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare wins per loss",
+      "steps": [
+        "Change every chance to wins for each single loss: the Comets have $5 \\div 3 \\approx 1.67$ and the Falcons have $2 \\div 1 = 2$.",
+        "The Owls at $0.6$ have odds of $0.6$ to $0.4$, which is $1.5$ wins per loss, and the Bears have $2 \\div 3 \\approx 0.67$.",
+        "The Falcons have the most wins per loss, so they are the most likely winners."
+      ]
+    },
+    {
+      "title": "Use a common total of 120 games",
+      "steps": [
+        "Imagine each team plays $120$ games at its own rate.",
+        "The Comets win $75$, the Falcons win $80$, the Owls win $72$ and the Bears win $48$.",
+        "Eighty wins is the most, so the Falcons are the most likely to win."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "favourite",
+    "comparing-rates",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

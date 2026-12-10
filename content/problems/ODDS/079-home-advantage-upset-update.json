@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.079",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 9,
+  "standard": "ODDS.MODEL.B.3",
+  "difficulty": 3,
+  "prompt": "Expected scores by rating gap (team minus opponent): $-400 \\to 0.09$, $-200 \\to 0.24$, $0 \\to 0.50$, $+200 \\to 0.76$, $+400 \\to 0.91$. Home advantage is worth $100$ rating points, added to the home team only when making the prediction. The Comets ($1500$) are at home to the Falcons ($1800$), and the Comets win. With $K = 20$, what is the Comets' new rating?",
+  "answerType": "numeric",
+  "primaryAnswer": "1515.2",
+  "alternativeAnswers": [
+    "1515.20"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "Add the home points to the home team before finding the gap, then update from the real rating.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try it with no home bonus: a team rated $1600$ plays a team rated $1800$ and wins. The gap is $-200$, the expected score is $0.24$, and the gain is $20 \\times 0.76 = 15.2$. The home bonus only changes which gap you look up."
+    },
+    {
+      "level": "nudge",
+      "text": "Add the home points to the home team before finding the gap, then update from the real rating."
+    },
+    {
+      "level": "guide",
+      "text": "For the prediction the Comets count as $1500 + 100 = 1600$, so the gap is $1600 - 1800 = -200$ and the expected score is $0.24$. Now find $20 \\times (1 - 0.24)$."
+    },
+    {
+      "level": "reveal",
+      "text": "The gain is $15.2$ points, so the new rating for the Comets is $1515.2$."
+    }
+  ],
+  "explanation": [
+    "Add the home bonus for the prediction: the Comets count as $1500 + 100 = 1600$.",
+    "The adjusted gap is $1600 - 1800 = -200$, so the table gives an expected score of $0.24$.",
+    "The Comets won, so the surprise is $1 - 0.24 = 0.76$ and the change is $20 \\times 0.76 = 15.2$.",
+    "Add the change to the real rating: $1500 + 15.2 = 1515.2$, so the new rating is $1515.2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Adjust the gap directly",
+      "steps": [
+        "Without the bonus the Comets trail by $300$ points.",
+        "Playing at home is worth $100$ points, which cuts the deficit to $200$ points.",
+        "A gap of $-200$ gives $0.24$, so the gain is $20 \\times 0.76 = 15.2$ and the rating becomes $1515.2$."
+      ]
+    },
+    {
+      "title": "Share out the K points",
+      "steps": [
+        "A win can earn at most $K = 20$ points, and $24$ percent of the win was already expected.",
+        "The unexpected part is $76$ percent, and $76$ percent of $20$ is $15.2$ points.",
+        "Adding that to $1500$ gives a new rating of $1515.2$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "home-advantage",
+    "rating-update",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Use home advantage in a prediction and then update the rating.",
+  "topic": "Home advantage"
+}

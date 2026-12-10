@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.059",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 9,
+  "standard": "ODDS.PROB.E.3",
+  "difficulty": 3,
+  "prompt": "Four favourites each win their game with probability $0.9$, and the four games are independent. What is the probability that at least one of the favourites loses? Round to three decimal places.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.344",
+  "alternativeAnswers": [
+    "0.3439",
+    ".344",
+    "34.4%",
+    "34.39%"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "\"At least one loses\" is the opposite of \"all of them win\". Find the chance that all four win, then use the complement.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try two favourites first. Both win with probability $0.9 \\times 0.9 = 0.81$, so at least one loses with probability $1 - 0.81 = 0.19$. Now extend the same idea to four games."
+    },
+    {
+      "level": "nudge",
+      "text": "\"At least one loses\" is the opposite of \"all of them win\". Find the chance that all four win, then use the complement."
+    },
+    {
+      "level": "guide",
+      "text": "All four win with probability $0.9^4$. Work it out in steps: $0.81$, then $0.729$, then one more multiplication by $0.9$. Subtract the result from $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.9^4 = 0.6561$ and $1 - 0.6561 = 0.3439$, so the probability is about $0.344$."
+    }
+  ],
+  "explanation": [
+    "The opposite of at least one loss is that all four favourites win.",
+    "The games are independent, so all four win with probability $0.9 \\times 0.9 \\times 0.9 \\times 0.9 = 0.6561$.",
+    "The complement is $1 - 0.6561 = 0.3439$, which rounds to $0.344$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Square the two-game answer",
+      "steps": [
+        "Two favourites both win with probability $0.9 \\times 0.9 = 0.81$.",
+        "Four favourites are two such pairs, so all four win with probability $0.81 \\times 0.81 = 0.6561$.",
+        "Subtracting from $1$ gives $0.3439$, or $0.344$ to three decimal places."
+      ]
+    },
+    {
+      "title": "Why adding does not work",
+      "steps": [
+        "Adding $0.1$ four times gives $0.4$, but that counts nights with two losses more than once.",
+        "The true answer must be a little smaller than $0.4$ because of that double counting.",
+        "The complement method gives $1 - 0.6561 = 0.3439$, which fits that check."
+      ]
+    }
+  ],
+  "tags": [
+    "complement",
+    "at-least-one",
+    "combinations-of-results",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

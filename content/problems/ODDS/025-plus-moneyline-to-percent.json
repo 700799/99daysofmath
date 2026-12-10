@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.025",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 5,
+  "standard": "ODDS.ODDS.A.3",
+  "difficulty": 2,
+  "prompt": "The Storm are listed at $+150$ on the moneyline, which means a stake of $100$ points wins $150$ points of profit. What probability does this imply? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "40",
+  "alternativeAnswers": [
+    "40%",
+    "0.4",
+    "0.40",
+    "2/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "For a plus line the stake is $100$, and the implied probability is the stake divided by the total return.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "For a plus line the stake is $100$, and the implied probability is the stake divided by the total return."
+    },
+    {
+      "level": "guide",
+      "text": "The stake is $100$ and the profit is $150$, so the return is $100 + 150$. Divide $100$ by that return."
+    },
+    {
+      "level": "reveal",
+      "text": "$100 \\div 250 = 0.40$, so the implied probability is $40\\%$."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "A plus line $+n$ means stake $100$ to win $n$, so here the stake is $100$ and the profit is $150$.",
+    "The total return on a win is the stake plus the profit: $100 + 150 = 250$.",
+    "The implied probability is $100 \\div 250 = 0.40$, which is $40\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Change to decimal odds first",
+      "steps": [
+        "The profit per point is $150 \\div 100 = 1.5$, so the decimal odds are $1.5 + 1 = 2.5$.",
+        "The implied probability is one divided by the decimal odds: $1 \\div 2.5 = 0.40$.",
+        "As a percent that is $40\\%$, the same as before."
+      ]
+    }
+  ],
+  "tags": [
+    "moneyline",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

@@ -1,0 +1,74 @@
+{
+  "id": "ODDS.073",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 3,
+  "standard": "ODDS.MODEL.B.1",
+  "difficulty": 2,
+  "prompt": "Expected scores by rating gap (team minus opponent): $-400 \\to 0.09$, $-200 \\to 0.24$, $0 \\to 0.50$, $+200 \\to 0.76$, $+400 \\to 0.91$. The Comets are rated $1700$ and the Falcons are rated $1500$. What is the FALCONS' expected score?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$0.76$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$0.50$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$0.24$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$0.09$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Find the gap from the point of view of the team the question asks about.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find the gap from the point of view of the team the question asks about."
+    },
+    {
+      "level": "guide",
+      "text": "For the Falcons the gap is team minus opponent, $1500 - 1700 = -200$. Look up that row of the table."
+    },
+    {
+      "level": "reveal",
+      "text": "A gap of $-200$ gives an expected score of $0.24$, which is choice C."
+    }
+  ],
+  "explanation": [
+    "The question asks about the Falcons, so compute their gap: $1500 - 1700 = -200$.",
+    "The table gives an expected score of $0.24$ for a gap of $-200$.",
+    "So the expected score for the Falcons is $0.24$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the favorite",
+      "steps": [
+        "The Comets lead by $200$ points, and the table gives them $0.76$.",
+        "The two expected scores add to $1$, so the Falcons get $1 - 0.76 = 0.24$.",
+        "The lower-rated team must be below $0.5$, which also rules out choices A and B."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "expected-score",
+    "table",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Read an expected score from a table of rating gaps.",
+  "topic": "Expected score"
+}

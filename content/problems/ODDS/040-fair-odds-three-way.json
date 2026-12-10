@@ -1,0 +1,68 @@
+{
+  "id": "ODDS.040",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 10,
+  "standard": "ODDS.ODDS.B.4",
+  "difficulty": 3,
+  "prompt": "A hockey game between the Falcons and the Owls has three outcomes. The decimal odds are: Falcons win $1.60$, draw $5.00$, Owls win $4.00$. Remove the margin. What are the FAIR decimal odds for a Falcons win?",
+  "answerType": "numeric",
+  "primaryAnswer": "1.72",
+  "alternativeAnswers": [
+    "1.720"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Fair odds come from the fair probability, and the fair probability comes from dividing by the sum of all the implied probabilities.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a two-outcome market first: listings of $1.25$ and $2.50$ imply $0.80$ and $0.40$, which sum to $1.20$. The fair odds for the first are $1.25 \\times 1.20 = 1.50$. The same idea works with three outcomes."
+    },
+    {
+      "level": "nudge",
+      "text": "Fair odds come from the fair probability, and the fair probability comes from dividing by the sum of all the implied probabilities."
+    },
+    {
+      "level": "guide",
+      "text": "The implied probabilities are $0.625$, $0.20$ and $0.25$. Add them, divide $0.625$ by the sum, then take one divided by the result."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $1.075$, the fair probability is $\\frac{0.625}{1.075}$, and the fair odds are $\\frac{1.075}{0.625} = 1.72$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "Divide one by each listing to get the implied probabilities: $1 \\div 1.60 = 0.625$, $1 \\div 5.00 = 0.20$ and $1 \\div 4.00 = 0.25$.",
+    "Their sum is $0.625 + 0.20 + 0.25 = 1.075$, so the margin is $7.5\\%$.",
+    "The fair probability of a Falcons win is $\\frac{0.625}{1.075} \\approx 0.5814$.",
+    "Fair decimal odds are one divided by the fair probability: $\\frac{1.075}{0.625} = 1.72$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Multiply listed odds by the sum",
+      "steps": [
+        "Fair odds equal the listed odds times the sum of the implied probabilities.",
+        "The sum is $1.075$, so the fair odds are $1.60 \\times 1.075$.",
+        "That product is $1.72$, which is longer than the listed $1.60$ as fair odds must be."
+      ]
+    },
+    {
+      "title": "Use fractions",
+      "steps": [
+        "As fractions the implied probabilities are $\\frac{5}{8}$, $\\frac{1}{5}$ and $\\frac{1}{4}$, which total $\\frac{43}{40}$.",
+        "The fair probability of a Falcons win is $\\frac{5}{8} \\div \\frac{43}{40} = \\frac{25}{43}$.",
+        "Flipping it gives fair odds of $\\frac{43}{25} = 1.72$."
+      ]
+    }
+  ],
+  "tags": [
+    "fair-odds",
+    "three-outcome-market",
+    "margin",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150
+}

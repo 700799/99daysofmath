@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "Exactly two goals means $k = 2$, so the formula needs $3^2 = 9$ and $2! = 2 \\times 1 = 2$.",
-    "Substitute the pieces: $P(2) = \\frac{9 \\times 0.05}{2}$.",
+    "Substitute the pieces into the Poisson formula: $P(2) = \\frac{9 \\times 0.05}{2}$.",
     "Multiply to get $0.45$, then divide by $2$, so the chance is $0.225$."
   ],
   "alternativeExplanations": [

@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.043",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 3,
+  "standard": "ODDS.EV.A.2",
+  "difficulty": 2,
+  "prompt": "The Rockets have a true win chance of $0.25$. The decimal odds on the Rockets are $3.60$. What is the expected value, in points, of a 1-point stake on them? Give a decimal, with a minus sign if it is a loss.",
+  "answerType": "numeric",
+  "primaryAnswer": "-0.1",
+  "alternativeAnswers": [
+    "-0.10",
+    "−0.1",
+    "−0.10",
+    "-.1",
+    "-1/10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A 1-point stake has two results: a profit when the team wins and a loss of the point when it does not. Weigh each by its chance.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A 1-point stake has two results: a profit when the team wins and a loss of the point when it does not. Weigh each by its chance."
+    },
+    {
+      "level": "guide",
+      "text": "Use $\\text{EV} = p \\times d - 1$ with $p = 0.25$ and $d = 3.60$. First find $0.25 \\times 3.60$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.25 \\times 3.60 = 0.90$ and $0.90 - 1 = -0.10$, so the expected value is $-0.1$ points."
+    }
+  ],
+  "explanation": [
+    "A win makes a profit of $3.60 - 1 = 2.60$ points, and it happens with probability $0.25$.",
+    "A loss costs $1$ point, and it happens with probability $1 - 0.25 = 0.75$.",
+    "The expected value is $0.25 \\times 2.60 - 0.75 \\times 1 = 0.65 - 0.75 = -0.10$ points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Points out and points back",
+      "steps": [
+        "Stake $1$ point on each of $4$ games, so $4$ points go out.",
+        "The Rockets win $1$ game in $4$, and that win returns $3.60$ points.",
+        "That is $0.40$ points short over $4$ games, which is $-0.10$ points per game."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "decimal-odds",
+    "stake",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70
+}

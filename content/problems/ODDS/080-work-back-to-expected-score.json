@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.080",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 10,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 3,
+  "prompt": "The Lions won a game, and their rating rose from $1500$ to $1524.32$. The update rule was $\\text{new} = \\text{old} + K \\times (\\text{actual} - \\text{expected})$ with $K = 32$. What was the Lions' expected score before the game? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.24",
+  "alternativeAnswers": [
+    "24%",
+    ".24",
+    "0.240"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Work backwards: find how many points the rating rose, then undo the multiplication by the step size.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a team that wins with $K = 20$ and rises by $10$ points. The surprise is $10 \\div 20 = 0.5$, and since a win is $1$, the expected score was $1 - 0.5 = 0.5$. Run the same steps backwards here."
+    },
+    {
+      "level": "nudge",
+      "text": "Work backwards: find how many points the rating rose, then undo the multiplication by the step size."
+    },
+    {
+      "level": "guide",
+      "text": "The rise is $1524.32 - 1500 = 24.32$ points. Divide by $K = 32$ to get the surprise, which equals $1 - \\text{expected}$ for a win."
+    },
+    {
+      "level": "reveal",
+      "text": "The surprise is $0.76$, so the expected score was $1 - 0.76 = 0.24$."
+    }
+  ],
+  "explanation": [
+    "The rating change is the new rating minus the old one: $1524.32 - 1500 = 24.32$.",
+    "The change equals $K$ times the surprise, so the surprise is $24.32 \\div 32 = 0.76$.",
+    "The Lions won, so the surprise is $1 - \\text{expected}$, and $1 - \\text{expected} = 0.76$.",
+    "Solving gives an expected score of $1 - 0.76 = 0.24$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Write one equation",
+      "steps": [
+        "Put the numbers into the rule: $1524.32 = 1500 + 32 \\times (1 - E)$.",
+        "Subtract $1500$ and divide by $32$ to get $1 - E = 0.76$.",
+        "So $E = 0.24$ was the expected score before the game."
+      ]
+    },
+    {
+      "title": "Compare with the maximum gain",
+      "steps": [
+        "A win that was completely unexpected would earn all $K = 32$ points.",
+        "The Lions earned $24.32$ points, which is $24.32 \\div 32 = 0.76$ of the maximum.",
+        "So $76$ percent of the win was unexpected, and the expected score was the other $0.24$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "rating-update",
+    "working-backwards",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Work backwards from a rating change to the expected score.",
+  "topic": "Rating update"
+}

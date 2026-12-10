@@ -45,7 +45,7 @@ export const ODDS_LESSONS_U05_06: Lesson[] = [
     ],
     practice: [
       { q: 'Three favourites each win with chance 0.8, independently. What is the chance all three win? Give a decimal.', answers: ['0.512', '.512', '51.2%', '64/125'], steps: ['The games are independent, so the chances of the three wins multiply.', 'Start with two of them: 0.8 × 0.8 = 0.64 for the first pair.', 'Multiply by the third chance: 0.64 × 0.8 = 0.512, just over one half.'] },
-      { q: 'A player makes 50% of her shots. She takes three. What is the chance she makes at least one? Give a decimal.', answers: ['0.875', '.875', '87.5%', '7/8'], steps: ['At least one make is everything except missing all three shots.', 'Missing all three has chance 0.5 × 0.5 × 0.5 = 0.125.', 'Subtract that from 1 to get the answer: 1 − 0.125 = 0.875.'] },
+      { q: 'A player makes 50% of her shots. She takes three. What is the chance she makes at least one? Give a decimal.', answers: ['0.875', '.875', '87.5%', '7/8'], steps: ['At least one make is everything except missing all three shots.', 'Missing all three shots has a chance of 0.5 × 0.5 × 0.5 = 0.125.', 'Subtract that from 1 to get the answer: 1 − 0.125 = 0.875.'] },
     ],
     watchOut: 'Do not add the chances when you need several results to ALL happen. Two favourites at 0.8 each do not both win with chance 1.6, which is impossible. Multiply: 0.8 × 0.8 = 0.64. And a streak never makes the next independent result more or less likely.',
   },

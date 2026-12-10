@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.014",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 4,
+  "standard": "ODDS.ODDS.B.2",
+  "difficulty": 2,
+  "prompt": "The odds are $4$ to $1$ AGAINST the Rockets winning their next game. What is the probability that the Rockets win? Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/5",
+  "alternativeAnswers": [
+    "0.2",
+    ".2",
+    "20%",
+    "2/10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Odds against name the failures first, so decide which number counts the losses before you build a fraction.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Odds against name the failures first, so decide which number counts the losses before you build a fraction."
+    },
+    {
+      "level": "guide",
+      "text": "The odds mean $4$ losses for each $1$ win, so the whole is $4 + 1$. Put the wins over that whole."
+    },
+    {
+      "level": "reveal",
+      "text": "The whole is $5$, so the probability that the Rockets win is $\\frac{1}{5}$."
+    }
+  ],
+  "explanation": [
+    "Odds against of $4$ to $1$ mean $4$ losses for every $1$ win.",
+    "Add the two parts to find the whole: $4 + 1 = 5$ games.",
+    "Only $1$ of those $5$ games is a win, so the probability of a win is $\\frac{1}{5}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the loss chance",
+      "steps": [
+        "Four losses in five games gives a loss probability of $\\frac{4}{5}$.",
+        "A win is the opposite result, so subtract from one whole: $1 - \\frac{4}{5}$.",
+        "The result is $\\frac{1}{5}$ for the probability of a win."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "odds-against",
+    "fraction",
+    "word-problem"
+  ],
+  "estimatedSeconds": 50
+}

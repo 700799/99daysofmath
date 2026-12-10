@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.008",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 8,
+  "standard": "ODDS.PROB.C.2",
+  "difficulty": 3,
+  "prompt": "The Falcons have a record of $27$ wins and $18$ losses, with no draws. Using this record as the estimate of their chance of winning, how many wins should they expect in their next $15$ games?",
+  "answerType": "numeric",
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "9 wins",
+    "9.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The record gives wins and losses separately, so find the total number of games before you find the probability.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with a team that has $3$ wins and $2$ losses and plays $10$ more games. It has played $5$ games, so its win chance is $\\frac{3}{5}$, and $\\frac{3}{5}$ of $10$ is $6$ expected wins. This problem works the same way."
+    },
+    {
+      "level": "nudge",
+      "text": "The record gives wins and losses separately, so find the total number of games before you find the probability."
+    },
+    {
+      "level": "guide",
+      "text": "Total games are $27 + 18 = 45$, so the win probability is $\\frac{27}{45}$. Simplify it, then multiply by the $15$ games to come."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{27}{45} = 0.6$ and $0.6 \\times 15 = 9$, so they should expect $9$ wins."
+    }
+  ],
+  "explanation": [
+    "Add the wins and losses to find the games played: $27 + 18 = 45$.",
+    "The estimated probability of a win is $\\frac{27}{45}$, which simplifies to $\\frac{3}{5} = 0.6$.",
+    "The expected number of wins in $15$ games is the probability times the games: $0.6 \\times 15$.",
+    "The product is $9$, so the Falcons should expect about $9$ wins."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale the record down",
+      "steps": [
+        "The record covers $45$ games, and the next stretch is $15$ games, which is one third as long.",
+        "At the same rate, the wins should also be one third of $27$.",
+        "One third of $27$ is $9$ expected wins."
+      ]
+    },
+    {
+      "title": "Use groups of five",
+      "steps": [
+        "Dividing by $9$ shows the record is $3$ wins and $2$ losses in every $5$ games.",
+        "Fifteen games are $3$ groups of $5$ games.",
+        "Three groups with $3$ wins each gives $9$ expected wins."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "record",
+    "expected-number",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

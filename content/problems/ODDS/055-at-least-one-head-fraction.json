@@ -1,0 +1,52 @@
+{
+  "id": "ODDS.055",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 5,
+  "standard": "ODDS.PROB.E.2",
+  "difficulty": 2,
+  "prompt": "A fair coin is tossed $3$ times. What is the probability of getting at least one head? Give a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "7/8",
+  "alternativeAnswers": [
+    "0.875",
+    "87.5%"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The opposite of \"at least one head\" is a single outcome. Find the chance of that outcome first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The opposite of \"at least one head\" is a single outcome. Find the chance of that outcome first."
+    },
+    {
+      "level": "guide",
+      "text": "No heads means three tails in a row, with probability $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2}$. Subtract that from $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "Three tails has probability $\\frac{1}{8}$, so at least one head has probability $1 - \\frac{1}{8} = \\frac{7}{8}$."
+    }
+  ],
+  "explanation": [
+    "The only way to get no heads is to toss three tails in a row.",
+    "The tosses are independent, so that has probability $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$.",
+    "The complement is $1 - \\frac{1}{8} = \\frac{7}{8}$, the probability of at least one head."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List all eight outcomes",
+      "steps": [
+        "Three tosses have $2 \\times 2 \\times 2 = 8$ equally likely outcomes.",
+        "Only one of them, tail tail tail, has no head at all.",
+        "The other $7$ outcomes contain a head, so the probability is $\\frac{7}{8}$."
+      ]
+    }
+  ],
+  "tags": [
+    "complement",
+    "at-least-one",
+    "tree-diagram"
+  ],
+  "estimatedSeconds": 60
+}

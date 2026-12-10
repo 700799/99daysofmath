@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.033",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 3,
+  "standard": "ODDS.ODDS.B.2",
+  "difficulty": 2,
+  "prompt": "The Storm are listed at decimal odds of $1.60$ and the Owls at $2.50$ in a game with no draw. What is the SUM of the two implied probabilities? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "102.5",
+  "alternativeAnswers": [
+    "102.5%",
+    "1.025"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "Each decimal listing becomes an implied probability when you divide $1$ by it.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Each decimal listing becomes an implied probability when you divide $1$ by it."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $1 \\div 1.60$ and $1 \\div 2.50$, write each result as a percent, and get ready to add them."
+    },
+    {
+      "level": "reveal",
+      "text": "$62.5\\% + 40\\% = 102.5\\%$, so the implied probabilities sum to $102.5\\%$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "The implied probability of the Storm is $1 \\div 1.60 = 0.625$, which is $62.5\\%$.",
+    "The implied probability of the Owls is $1 \\div 2.50 = 0.40$, which is $40\\%$.",
+    "Add the two to get the sum for the market: $62.5\\% + 40\\% = 102.5\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use fractions",
+      "steps": [
+        "Write the odds as fractions: $1.60 = \\frac{8}{5}$ and $2.50 = \\frac{5}{2}$.",
+        "Flip each to get the implied probabilities $\\frac{5}{8}$ and $\\frac{2}{5}$.",
+        "With a common bottom number, $\\frac{25}{40} + \\frac{16}{40} = \\frac{41}{40}$, which is $102.5\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "decimal-odds",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

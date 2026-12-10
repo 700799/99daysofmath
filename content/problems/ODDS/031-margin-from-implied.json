@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.031",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 1,
+  "standard": "ODDS.ODDS.B.1",
+  "difficulty": 1,
+  "prompt": "In a game with no draw, the listing for the Comets implies a probability of $55\\%$ and the listing for the Falcons implies $50\\%$. What is the margin of this market? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5%",
+    "0.05"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The margin is how far the implied probabilities of all the outcomes go past a full total.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The margin is how far the implied probabilities of all the outcomes go past a full total."
+    },
+    {
+      "level": "guide",
+      "text": "Add $55\\%$ and $50\\%$, then compare the sum with the $100\\%$ that true probabilities must total."
+    },
+    {
+      "level": "reveal",
+      "text": "$55\\% + 50\\% = 105\\%$, and $105\\% - 100\\% = 5\\%$, so the margin is $5\\%$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "One of the two teams must win, so the true probabilities total exactly $100\\%$.",
+    "The implied probabilities of the two teams total $55\\% + 50\\% = 105\\%$.",
+    "The margin is the extra above a full total: $105\\% - 100\\% = 5\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the excess on each side",
+      "steps": [
+        "If the Comets really win $55\\%$ of the time, the Falcons can only win $45\\%$ of the time.",
+        "The Falcons are listed at $50\\%$, which is $5\\%$ more than that.",
+        "That extra $5\\%$ is the margin of the market."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "implied-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45
+}

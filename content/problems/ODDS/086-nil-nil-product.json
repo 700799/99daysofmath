@@ -41,7 +41,7 @@
       "steps": [
         "Together the two teams average $1 + 2 = 3$ goals per match.",
         "A scoreless match means zero goals in total, and the chance of that is $e^{-3} \\approx 0.05$.",
-        "This matches the product, because $e^{-1} \\times e^{-2} = e^{-3}$."
+        "This matches the product of the two chances, because $e^{-1} \\times e^{-2} = e^{-3}$."
       ]
     }
   ],

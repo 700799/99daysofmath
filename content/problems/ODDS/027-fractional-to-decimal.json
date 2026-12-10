@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.027",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 7,
+  "standard": "ODDS.ODDS.A.5",
+  "difficulty": 2,
+  "prompt": "A team is listed at fractional odds of $7/4$. Which decimal odds show the same listing?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$1.75$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$2.75$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$0.57$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$4.70$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Fractional odds count only the profit per point, while decimal odds also count the stake that comes back.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Fractional odds count only the profit per point, while decimal odds also count the stake that comes back."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $7 \\div 4$ for the profit per point, then think about what must be added for the stake."
+    },
+    {
+      "level": "reveal",
+      "text": "$7 \\div 4 = 1.75$ and $1.75 + 1 = 2.75$, so the decimal odds are $2.75$: choice B."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "Divide the fraction to find the profit made on each point staked: $7 \\div 4 = 1.75$.",
+    "Decimal odds include the returned stake, so add $1$ to get $1.75 + 1 = 2.75$.",
+    "The decimal odds are $2.75$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check with implied probability",
+      "steps": [
+        "Odds of $7/4$ imply a probability of stake over return, which is $\\frac{4}{7 + 4} = \\frac{4}{11}$.",
+        "Decimal odds are one divided by the implied probability, so they are $\\frac{11}{4} = 2.75$.",
+        "Both methods give $2.75$, so choice B is correct."
+      ]
+    }
+  ],
+  "tags": [
+    "fractional-odds",
+    "decimal-odds",
+    "converting"
+  ],
+  "estimatedSeconds": 60
+}

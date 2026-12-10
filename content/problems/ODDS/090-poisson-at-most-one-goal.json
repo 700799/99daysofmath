@@ -46,7 +46,7 @@
       "title": "Factor out the shared piece",
       "steps": [
         "Both chances contain $e^{-2}$, so the total is $e^{-2} \\times (1 + 2)$.",
-        "That is $3 \\times 0.135 = 0.405$ in one multiplication.",
+        "That is $3 \\times 0.135 = 0.405$, found with only one multiplication.",
         "The chance of at most one goal is about $0.405$."
       ]
     },

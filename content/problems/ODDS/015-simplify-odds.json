@@ -1,0 +1,71 @@
+{
+  "id": "ODDS.015",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 5,
+  "standard": "ODDS.ODDS.A.2",
+  "difficulty": 2,
+  "prompt": "Which odds are the same as $12$ to $8$, written in simplest form?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$6$ to $4$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3$ to $2$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$2$ to $3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$3$ to $5$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Odds simplify just like a ratio: divide both parts by the same number until no common factor is left.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Odds simplify just like a ratio: divide both parts by the same number until no common factor is left."
+    },
+    {
+      "level": "guide",
+      "text": "The largest number that divides both $12$ and $8$ is $4$, so divide each part by $4$."
+    },
+    {
+      "level": "reveal",
+      "text": "$12 \\div 4 = 3$ and $8 \\div 4 = 2$, so the odds are $3$ to $2$: choice B."
+    }
+  ],
+  "explanation": [
+    "Odds are a ratio, so dividing both parts by the same number keeps them equal.",
+    "The greatest common factor of $12$ and $8$ is $4$, so divide both parts by $4$.",
+    "This gives $3$ to $2$, which has no common factor left. Choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Halve twice",
+      "steps": [
+        "Halving both parts turns $12$ to $8$ into $6$ to $4$, which is equal but not yet simplest.",
+        "Halving both parts again gives odds of $3$ to $2$.",
+        "Three and two share no factor above $1$, so $3$ to $2$ is the simplest form."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "simplifying",
+    "ratio"
+  ],
+  "estimatedSeconds": 40
+}

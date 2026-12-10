@@ -22,7 +22,7 @@
     },
     {
       "level": "guide",
-      "text": "Two standard errors is $2 \\times 0.0625 = 0.125$. The top of the range is that distance above $0.5$."
+      "text": "Two standard errors is double one standard error: $2 \\times 0.0625 = 0.125$. The top of the range is that distance above $0.5$."
     },
     {
       "level": "reveal",
@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "The rough range reaches two standard errors on each side of the true win chance.",
-    "Two standard errors is $2 \\times 0.0625 = 0.125$.",
+    "Two standard errors is double one standard error: $2 \\times 0.0625 = 0.125$.",
     "The top of the range is $0.5 + 0.125 = 0.625$, which is $40$ wins in $64$ games."
   ],
   "alternativeExplanations": [
@@ -40,7 +40,7 @@
       "steps": [
         "An even team expects $32$ wins in $64$ games, and one standard error is $0.0625 \\times 64 = 4$ wins.",
         "Two standard errors above is $32 + 8 = 40$ wins.",
-        "Forty wins in $64$ games is $40 \\div 64 = 0.625$."
+        "Forty wins in $64$ games is a winning percentage of $40 \\div 64 = 0.625$."
       ]
     }
   ],

@@ -40,7 +40,7 @@
       "title": "Split the square root",
       "steps": [
         "The square root of a fraction is the root of the top over the root of the bottom.",
-        "That gives $\\frac{\\sqrt{0.25}}{\\sqrt{100}} = \\frac{0.5}{10}$.",
+        "That gives $\\frac{\\sqrt{0.25}}{\\sqrt{100}} = \\frac{0.5}{10}$, with two easy square roots.",
         "Dividing gives $0.05$, the same standard error."
       ]
     }

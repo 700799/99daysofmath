@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.035",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 5,
+  "standard": "ODDS.ODDS.B.3",
+  "difficulty": 2,
+  "prompt": "In a game with no draw, the listings imply probabilities of $63\\%$ for the Comets and $42\\%$ for the Owls. Remove the margin. What is the fair probability that the Comets win? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "60",
+  "alternativeAnswers": [
+    "60%",
+    "0.6",
+    "0.60",
+    "3/5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The margin is removed by dividing each implied probability by the sum of all of them.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The margin is removed by dividing each implied probability by the sum of all of them."
+    },
+    {
+      "level": "guide",
+      "text": "The sum is $63\\% + 42\\%$. Divide the Comets' $63$ by that sum to scale it down."
+    },
+    {
+      "level": "reveal",
+      "text": "$63 \\div 105 = 0.60$, so the fair probability that the Comets win is $60\\%$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "Add the implied probabilities to get the sum for the market: $63\\% + 42\\% = 105\\%$.",
+    "Divide the implied probability of the Comets by the sum: $63 \\div 105 = 0.60$.",
+    "The fair probability that the Comets win is $60\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the ratio",
+      "steps": [
+        "The implied probabilities $63$ and $42$ are in the ratio $3$ to $2$, since both divide by $21$.",
+        "Fair probabilities keep that ratio and total $100\\%$, so split $100\\%$ into $5$ equal parts of $20\\%$.",
+        "The Comets get $3$ parts, which is $60\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "fair-probability",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75
+}

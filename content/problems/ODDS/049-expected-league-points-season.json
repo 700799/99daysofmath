@@ -1,0 +1,66 @@
+{
+  "id": "ODDS.049",
+  "domain": "ODDS",
+  "unit": 5,
+  "orderInUnit": 9,
+  "standard": "ODDS.EV.A.5",
+  "difficulty": 3,
+  "prompt": "In a soccer league a win earns $3$ league points, a draw earns $1$ and a loss earns $0$. In each game the Comets win with probability $0.5$, draw with probability $0.3$ and lose with probability $0.2$. How many league points should they expect over a $30$-game season?",
+  "answerType": "numeric",
+  "primaryAnswer": "54",
+  "alternativeAnswers": [
+    "54 points",
+    "54.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the expected league points from a single game first, using all three results. A season is that same game repeated.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller league first. Suppose a win earns $2$ points and a loss earns $0$, and the team wins half its games. One game is worth $0.5 \\times 2 = 1$ point, so $10$ games are worth $10$ points. Now do the same with three results."
+    },
+    {
+      "level": "nudge",
+      "text": "Find the expected league points from a single game first, using all three results. A season is that same game repeated."
+    },
+    {
+      "level": "guide",
+      "text": "One game is worth $0.5 \\times 3 + 0.3 \\times 1 + 0.2 \\times 0$ points on average. Work that out, then multiply by $30$ games."
+    },
+    {
+      "level": "reveal",
+      "text": "One game is worth $1.8$ points, so the season is worth $30 \\times 1.8 = 54$ league points."
+    }
+  ],
+  "explanation": [
+    "Expected value is each result times its probability, added up over all three results.",
+    "For one game that is $0.5 \\times 3 + 0.3 \\times 1 + 0.2 \\times 0 = 1.5 + 0.3 + 0 = 1.8$ points.",
+    "Over $30$ games the expected total is $30 \\times 1.8 = 54$ league points."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count the results in a season",
+      "steps": [
+        "Over $30$ games the Comets expect $0.5 \\times 30 = 15$ wins and $0.3 \\times 30 = 9$ draws.",
+        "The wins earn $15 \\times 3 = 45$ points and the draws earn $9 \\times 1 = 9$ points.",
+        "Losses earn nothing, so the total is $45 + 9 = 54$ league points."
+      ]
+    },
+    {
+      "title": "Work per ten games",
+      "steps": [
+        "In $10$ games they expect $5$ wins, $3$ draws and $2$ losses.",
+        "That block earns $5 \\times 3 + 3 \\times 1 = 18$ league points.",
+        "A season is three such blocks, so it earns $3 \\times 18 = 54$ league points."
+      ]
+    }
+  ],
+  "tags": [
+    "expected-value",
+    "expected-points",
+    "season",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110
+}

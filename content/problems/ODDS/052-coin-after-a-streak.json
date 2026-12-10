@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.052",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 2,
+  "standard": "ODDS.PROB.D.2",
+  "difficulty": 1,
+  "prompt": "Before each game a referee tosses a fair coin. The coin has landed heads in the last $4$ tosses. What is the probability that the next toss is heads?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Less than $0.5$, because tails is due",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Exactly $0.5$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "More than $0.5$, because heads is on a streak",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Exactly $1$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Each toss of a fair coin is independent of the tosses before it. Ask whether the coin can remember what it did earlier.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Each toss of a fair coin is independent of the tosses before it. Ask whether the coin can remember what it did earlier."
+    },
+    {
+      "level": "guide",
+      "text": "The earlier $4$ heads have already happened and cannot affect the coin. Only the chance for a single fair toss matters now."
+    },
+    {
+      "level": "reveal",
+      "text": "A fair coin lands heads with probability $0.5$ on every toss, so the answer is choice B."
+    }
+  ],
+  "explanation": [
+    "Coin tosses are independent, so earlier results do not change the next one.",
+    "A fair coin lands heads with probability $0.5$ on each single toss, whatever came before.",
+    "So the probability of heads on the next toss is exactly $0.5$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare two sequences",
+      "steps": [
+        "Five heads in a row has probability $0.5^5 = \\frac{1}{32}$.",
+        "Four heads and then a tail also has probability $0.5^5 = \\frac{1}{32}$.",
+        "The two are equally likely, so after four heads the next toss is still $0.5$ each way."
+      ]
+    }
+  ],
+  "tags": [
+    "gamblers-fallacy",
+    "independent-events",
+    "streaks",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

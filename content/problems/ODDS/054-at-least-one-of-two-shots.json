@@ -1,0 +1,54 @@
+{
+  "id": "ODDS.054",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 4,
+  "standard": "ODDS.PROB.E.1",
+  "difficulty": 2,
+  "prompt": "Maya makes $60\\%$ of her three-point shots, and her shots are independent. She takes two shots. What is the probability that she makes at least one of them? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.84",
+  "alternativeAnswers": [
+    ".84",
+    "84%",
+    "21/25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "\"At least one\" covers several cases. It is quicker to find the chance of the one case it leaves out, then subtract from 1.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "\"At least one\" covers several cases. It is quicker to find the chance of the one case it leaves out, then subtract from 1."
+    },
+    {
+      "level": "guide",
+      "text": "A miss has probability $1 - 0.6 = 0.4$. Missing both shots has probability $0.4 \\times 0.4$. Subtract that from $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.4 \\times 0.4 = 0.16$ and $1 - 0.16 = 0.84$, so the probability is $0.84$."
+    }
+  ],
+  "explanation": [
+    "The only way to fail is to miss both shots, so find that chance first.",
+    "Each miss has probability $0.4$, and the shots are independent, so missing both has probability $0.4 \\times 0.4 = 0.16$.",
+    "The complement gives $1 - 0.16 = 0.84$ as the probability of at least one make."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add the branches of a tree",
+      "steps": [
+        "Make then make has probability $0.6 \\times 0.6 = 0.36$.",
+        "Make then miss and miss then make each have probability $0.6 \\times 0.4 = 0.24$.",
+        "Adding the three branches gives $0.36 + 0.24 + 0.24 = 0.84$."
+      ]
+    }
+  ],
+  "tags": [
+    "complement",
+    "at-least-one",
+    "independent-events",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70
+}

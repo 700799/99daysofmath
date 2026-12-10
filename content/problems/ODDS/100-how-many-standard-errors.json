@@ -35,7 +35,7 @@
     }
   ],
   "explanation": [
-    "One standard error is $\\frac{0.5}{\\sqrt{36}} = \\frac{0.5}{6} = \\frac{1}{12}$, about $0.083$.",
+    "One standard error for these games is $\\frac{0.5}{\\sqrt{36}} = \\frac{0.5}{6} = \\frac{1}{12}$, about $0.083$.",
     "The Comets' winning percentage is $\\frac{24}{36} = \\frac{2}{3}$, about $0.667$.",
     "The gap above an even record is $\\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6}$, about $0.167$.",
     "Divide the gap by the standard error: $\\frac{1}{6} \\div \\frac{1}{12} = 2$, so the record is $2$ standard errors above even, right at the edge of what luck alone usually gives."
@@ -53,7 +53,7 @@
       "title": "Use decimals",
       "steps": [
         "One standard error is about $0.0833$ and the gap is $0.6667 - 0.5 = 0.1667$.",
-        "Dividing gives $0.1667 \\div 0.0833 \\approx 2$.",
+        "Dividing the gap by one standard error gives $0.1667 \\div 0.0833 \\approx 2$.",
         "So the record sits about $2$ standard errors above an even record."
       ]
     }

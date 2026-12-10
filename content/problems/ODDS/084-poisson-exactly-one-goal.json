@@ -32,7 +32,7 @@
   ],
   "explanation": [
     "Exactly one goal means $k = 1$, and the average is $\\lambda = 2$.",
-    "Substitute into the formula: $P(1) = \\frac{2^1 \\times 0.135}{1!}$, and $1! = 1$.",
+    "Substitute both values into the Poisson formula: $P(1) = \\frac{2^1 \\times 0.135}{1!}$, and $1! = 1$.",
     "Multiply to finish: $2 \\times 0.135 = 0.27$, so the chance is about $0.27$."
   ],
   "alternativeExplanations": [
@@ -41,7 +41,7 @@
       "steps": [
         "The chance of zero goals is $e^{-2} \\approx 0.135$.",
         "To move from $k - 1$ goals to $k$ goals, multiply by $\\frac{\\lambda}{k}$, which here is $\\frac{2}{1} = 2$.",
-        "So $P(1) = 0.135 \\times 2 = 0.27$, the same answer."
+        "So $P(1) = 0.135 \\times 2 = 0.27$, the same answer as the formula gives."
       ]
     }
   ],

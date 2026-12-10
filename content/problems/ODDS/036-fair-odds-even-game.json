@@ -1,0 +1,72 @@
+{
+  "id": "ODDS.036",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 6,
+  "standard": "ODDS.ODDS.B.4",
+  "difficulty": 2,
+  "prompt": "The Storm and the Owls are evenly matched, and both are listed at decimal odds of $1.90$. What are the FAIR decimal odds for each team?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$1.80$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$1.90$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$2.00$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$2.10$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Fair odds are the odds that match the true probability, with no margin built in.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Fair odds are the odds that match the true probability, with no margin built in."
+    },
+    {
+      "level": "guide",
+      "text": "Evenly matched means each team has a fair probability of $0.5$. Work out $1 \\div 0.5$."
+    },
+    {
+      "level": "reveal",
+      "text": "$1 \\div 0.5 = 2.00$, so the fair decimal odds are $2.00$: choice C."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "Both teams have the same listing, so removing the margin gives each a fair probability of $50\\%$.",
+    "Fair decimal odds are one divided by the fair probability: $1 \\div 0.5 = 2.00$.",
+    "The fair odds are $2.00$, a little longer than the listed $1.90$. Choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Multiply by the sum",
+      "steps": [
+        "Each listing implies $1 \\div 1.90 \\approx 0.5263$, so the sum of the two is about $1.0526$.",
+        "Fair odds are the listed odds times the sum: $1.90 \\times 1.0526 \\approx 2.00$.",
+        "That is choice C, the same answer as before."
+      ]
+    }
+  ],
+  "tags": [
+    "fair-odds",
+    "margin",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

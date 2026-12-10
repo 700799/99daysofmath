@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.070",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 10,
+  "standard": "ODDS.MODEL.A.2",
+  "difficulty": 3,
+  "prompt": "The Bears play $80$ games. In the first $40$ games they scored $500$ points and allowed $500$. In the last $40$ games they scored $600$ and allowed $300$. Use $\\text{win\\%} \\approx \\dfrac{S^2}{S^2 + A^2}$ on each half separately. How many wins does the formula expect in total?",
+  "answerType": "numeric",
+  "primaryAnswer": "52",
+  "alternativeAnswers": [
+    "52 wins",
+    "52.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Treat each half as its own small season, find its expected wins, and then add the two counts.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try one half alone: $600$ scored and $300$ allowed in $10$ games. The ratio is $2 : 1$, so the win% is $\\frac{4}{5}$ and expected wins are $\\frac{4}{5} \\times 10 = 8$. Do this for each half of the real season."
+    },
+    {
+      "level": "nudge",
+      "text": "Treat each half as its own small season, find its expected wins, and then add the two counts."
+    },
+    {
+      "level": "guide",
+      "text": "First half: equal totals give a win% of $0.5$. Second half: $600 : 300 = 2 : 1$ gives $\\dfrac{4}{4 + 1} = 0.8$. Multiply each by $40$ games."
+    },
+    {
+      "level": "reveal",
+      "text": "The halves give $20$ and $32$ expected wins, so the total is $52$ wins."
+    }
+  ],
+  "explanation": [
+    "In the first half the totals are equal, so the win% is $0.5$ and expected wins are $0.5 \\times 40 = 20$.",
+    "In the second half the ratio is $600 : 300 = 2 : 1$, so the win% is $\\dfrac{4}{4 + 1} = 0.8$.",
+    "Expected wins in the second half are $0.8 \\times 40 = 32$.",
+    "Adding the two halves gives $20 + 32 = 52$ expected wins in total."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Average the two rates",
+      "steps": [
+        "Both halves have the same number of games, so the season rate is the average of $0.5$ and $0.8$.",
+        "That average is $(0.5 + 0.8) \\div 2 = 0.65$ wins per game.",
+        "Over all $80$ games this gives $0.65 \\times 80 = 52$ expected wins."
+      ]
+    },
+    {
+      "title": "Start from an even season",
+      "steps": [
+        "An even team would be expected to win half of $80$ games, which is $40$ wins.",
+        "The first half matches that pace, but the second half runs at $0.8$ and not $0.5$.",
+        "The extra is $0.3 \\times 40 = 12$ wins, and $40 + 12 = 52$ expected wins."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "expected-wins",
+    "multi-step",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Combine expected wins from two parts of a season.",
+  "topic": "Expected wins"
+}

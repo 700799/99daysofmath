@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.034",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 4,
+  "standard": "ODDS.ODDS.B.2",
+  "difficulty": 2,
+  "prompt": "A football match between the Rockets and the Falcons has three outcomes. The decimal odds are: Rockets win $2.50$, draw $4.00$, Falcons win $2.50$. What is the margin of this market? Give your answer as a percent.",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5%",
+    "0.05"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A market with a draw has three outcomes, and every one of them has an implied probability.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A market with a draw has three outcomes, and every one of them has an implied probability."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $1 \\div 2.50$, $1 \\div 4.00$ and $1 \\div 2.50$ as percents, add all three, then compare with $100\\%$."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $40\\% + 25\\% + 40\\% = 105\\%$, so the margin is $5\\%$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "Each win is listed at $2.50$, which implies $1 \\div 2.50 = 0.40$, or $40\\%$.",
+    "The draw is listed at $4.00$, which implies $1 \\div 4.00 = 0.25$, or $25\\%$.",
+    "Added together, the three implied probabilities total $40\\% + 25\\% + 40\\% = 105\\%$.",
+    "The margin is the sum minus a full total: $105\\% - 100\\% = 5\\%$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Cost of a sure 100 points",
+      "steps": [
+        "Stake $40$ points on each team and $25$ points on the draw, which is $105$ points in all.",
+        "Whichever outcome happens, the return is $100$ points, since $40 \\times 2.50 = 100$ and $25 \\times 4.00 = 100$.",
+        "Paying $105$ to receive $100$ shows a margin of $5\\%$."
+      ]
+    }
+  ],
+  "tags": [
+    "margin",
+    "three-outcome-market",
+    "decimal-odds",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

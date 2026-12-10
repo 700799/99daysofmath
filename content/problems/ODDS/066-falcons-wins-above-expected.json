@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.066",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 6,
+  "standard": "ODDS.MODEL.A.3",
+  "difficulty": 2,
+  "prompt": "The Falcons scored $300$ points and allowed $400$ over $50$ games, so their Pythagorean winning percentage is $0.36$. They actually won $22$ games. How many more games did they win than the formula expects?",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [
+    "4 wins",
+    "+4",
+    "4 games"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "First turn the winning percentage into a number of expected wins, then compare it with the real wins.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "First turn the winning percentage into a number of expected wins, then compare it with the real wins."
+    },
+    {
+      "level": "guide",
+      "text": "Expected wins are $0.36 \\times 50$. Work that out, then subtract it from the $22$ games actually won."
+    },
+    {
+      "level": "reveal",
+      "text": "Expected wins are $18$, and $22 - 18 = 4$, so the Falcons won $4$ more than expected."
+    }
+  ],
+  "explanation": [
+    "Expected wins are the win% times the games played: $0.36 \\times 50 = 18$.",
+    "The Falcons actually won $22$ games, which is more than the $18$ expected.",
+    "The gap is $22 - 18 = 4$, so they won $4$ more games than the formula expects."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare the two rates",
+      "steps": [
+        "The actual winning rate is $22 \\div 50 = 0.44$, while the predicted rate is $0.36$.",
+        "The difference in rates is $0.44 - 0.36 = 0.08$ of a win per game.",
+        "Over $50$ games that is $0.08 \\times 50 = 4$ extra wins."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "expected-wins",
+    "luck",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Compare actual wins with Pythagorean expected wins.",
+  "topic": "Lucky or unlucky"
+}

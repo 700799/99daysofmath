@@ -1,0 +1,55 @@
+{
+  "id": "ODDS.012",
+  "domain": "ODDS",
+  "unit": 2,
+  "orderInUnit": 2,
+  "standard": "ODDS.ODDS.B.1",
+  "difficulty": 1,
+  "prompt": "The odds for the Bears winning a match are $1$ to $3$. What is the probability that the Bears win? Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/4",
+  "alternativeAnswers": [
+    "0.25",
+    ".25",
+    "25%",
+    "2/8"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Odds give two separate parts, and a probability needs the winning part over the whole.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Odds give two separate parts, and a probability needs the winning part over the whole."
+    },
+    {
+      "level": "guide",
+      "text": "The parts are $1$ win and $3$ losses, so the whole is $1 + 3$. Put the win part over that total."
+    },
+    {
+      "level": "reveal",
+      "text": "The whole is $4$, so the probability that the Bears win is $\\frac{1}{4}$."
+    }
+  ],
+  "explanation": [
+    "Odds for of $1$ to $3$ mean $1$ win for every $3$ losses.",
+    "Add the two parts to find the whole number of games: $1 + 3 = 4$.",
+    "One win out of four games gives a probability of $\\frac{1}{4}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List the games",
+      "steps": [
+        "Write the results the odds describe in a row: win, loss, loss, loss.",
+        "The row has $4$ results and exactly $1$ of them is a win.",
+        "So the probability of a win is $\\frac{1}{4}$."
+      ]
+    }
+  ],
+  "tags": [
+    "odds",
+    "probability",
+    "fraction",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

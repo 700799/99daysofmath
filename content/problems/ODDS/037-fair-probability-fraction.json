@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.037",
+  "domain": "ODDS",
+  "unit": 4,
+  "orderInUnit": 7,
+  "standard": "ODDS.ODDS.B.3",
+  "difficulty": 2,
+  "prompt": "The Comets are listed at decimal odds of $1.25$ and the Falcons at $2.50$ in a game with no draw. Remove the margin. What is the fair probability that the Comets win? Give your answer as a fraction in lowest terms.",
+  "answerType": "fraction",
+  "primaryAnswer": "2/3",
+  "alternativeAnswers": [
+    "4/6",
+    "80/120",
+    "0.667",
+    "66.7%"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "First change both listings to implied probabilities, then divide the one you want by their sum.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "First change both listings to implied probabilities, then divide the one you want by their sum."
+    },
+    {
+      "level": "guide",
+      "text": "The implied probabilities are $1 \\div 1.25 = 0.80$ and $1 \\div 2.50 = 0.40$. Put $0.80$ over their sum."
+    },
+    {
+      "level": "reveal",
+      "text": "$\\frac{0.80}{1.20} = \\frac{2}{3}$, so the fair probability that the Comets win is $\\frac{2}{3}$."
+    }
+  ],
+  "topic": "The margin",
+  "explanation": [
+    "The implied probabilities are $1 \\div 1.25 = 0.80$ for the Comets and $1 \\div 2.50 = 0.40$ for the Falcons.",
+    "Their sum is $0.80 + 0.40 = 1.20$, which is more than one because of the margin.",
+    "Divide by the sum to remove the margin, so the fair probability is $\\frac{0.80}{1.20} = \\frac{80}{120} = \\frac{2}{3}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the ratio of the two",
+      "steps": [
+        "The implied probabilities $0.80$ and $0.40$ are in the ratio $2$ to $1$.",
+        "Fair probabilities keep that ratio and total one whole, so split the whole into $3$ equal parts.",
+        "The Comets get $2$ of the $3$ parts, which is $\\frac{2}{3}$."
+      ]
+    }
+  ],
+  "tags": [
+    "fair-probability",
+    "margin",
+    "decimal-odds",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

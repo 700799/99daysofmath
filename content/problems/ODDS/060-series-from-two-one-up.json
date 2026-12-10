@@ -1,0 +1,67 @@
+{
+  "id": "ODDS.060",
+  "domain": "ODDS",
+  "unit": 6,
+  "orderInUnit": 10,
+  "standard": "ODDS.PROB.F.2",
+  "difficulty": 3,
+  "prompt": "The Comets and the Falcons are playing a best-of-five series, first to $3$ wins. The Comets lead $2$ games to $1$. The Comets win each remaining game with probability $0.7$, independently. What is the probability that the Comets win the series? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.91",
+  "alternativeAnswers": [
+    ".91",
+    "91%",
+    "91/100"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The earlier games are settled, so only the remaining games matter. Count how many more wins each team needs.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try it with even teams first. Leading $2$ to $1$, a team fails only by losing the next two games, which has chance $0.5 \\times 0.5 = 0.25$. So it wins the series with chance $0.75$. Use the same idea with the new numbers."
+    },
+    {
+      "level": "nudge",
+      "text": "The earlier games are settled, so only the remaining games matter. Count how many more wins each team needs."
+    },
+    {
+      "level": "guide",
+      "text": "The Comets need $1$ more win and the Falcons need $2$. The Falcons win only by taking both remaining games, with probability $0.3 \\times 0.3$. Subtract that from $1$."
+    },
+    {
+      "level": "reveal",
+      "text": "$0.3 \\times 0.3 = 0.09$ and $1 - 0.09 = 0.91$, so the Comets win the series with probability $0.91$."
+    }
+  ],
+  "explanation": [
+    "The Comets need one more win, while the Falcons need to win both game four and game five.",
+    "The Falcons win each game with probability $0.3$, so they win both with probability $0.3 \\times 0.3 = 0.09$.",
+    "Otherwise the Comets take the series, so their probability is $1 - 0.09 = 0.91$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add the Comets' two paths",
+      "steps": [
+        "The Comets can win game four straight away, with probability $0.7$.",
+        "Or they lose game four and win game five, with probability $0.3 \\times 0.7 = 0.21$.",
+        "Adding the two paths gives $0.7 + 0.21 = 0.91$."
+      ]
+    },
+    {
+      "title": "See it as at least one",
+      "steps": [
+        "Pretend both remaining games are played. The Comets need at least one win from the two.",
+        "Winning none has probability $0.3 \\times 0.3 = 0.09$.",
+        "So winning at least one has probability $1 - 0.09 = 0.91$."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "best-of-five",
+    "complement",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130
+}

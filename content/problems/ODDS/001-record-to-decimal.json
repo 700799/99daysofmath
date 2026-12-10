@@ -1,0 +1,56 @@
+{
+  "id": "ODDS.001",
+  "domain": "ODDS",
+  "unit": 1,
+  "orderInUnit": 1,
+  "standard": "ODDS.PROB.A.1",
+  "difficulty": 1,
+  "prompt": "The Comets have won $12$ of their $20$ games. Based on this record, what is the probability that the Comets win a game? Give your answer as a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.6",
+  "alternativeAnswers": [
+    ".6",
+    "0.60",
+    "3/5",
+    "12/20",
+    "60%"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A probability from a record is the number of successes divided by the total number of tries.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A probability from a record is the number of successes divided by the total number of tries."
+    },
+    {
+      "level": "guide",
+      "text": "The successes are the $12$ wins and the tries are the $20$ games, so set up $12 \\div 20$."
+    },
+    {
+      "level": "reveal",
+      "text": "$12 \\div 20 = 0.6$, so the probability of a win is $0.6$."
+    }
+  ],
+  "explanation": [
+    "The record shows $12$ wins out of $20$ games, so the fraction of games won is $\\frac{12}{20}$.",
+    "Divide the top and bottom by $4$ to simplify the fraction to $\\frac{3}{5}$.",
+    "Divide $3$ by $5$ to get the decimal, so the probability of a win is $0.6$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale to 100 games",
+      "steps": [
+        "Multiply the games by $5$ so the total becomes $100$ games.",
+        "The wins scale the same way, so $12 \\times 5 = 60$ wins in $100$ games.",
+        "Sixty out of a hundred is $60\\%$, which is the decimal $0.6$."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "record",
+    "decimal",
+    "word-problem"
+  ],
+  "estimatedSeconds": 40
+}

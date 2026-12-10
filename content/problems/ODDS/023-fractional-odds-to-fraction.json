@@ -1,0 +1,53 @@
+{
+  "id": "ODDS.023",
+  "domain": "ODDS",
+  "unit": 3,
+  "orderInUnit": 3,
+  "standard": "ODDS.ODDS.A.2",
+  "difficulty": 2,
+  "prompt": "The Owls are listed at fractional odds of $3/2$. What probability does this listing imply? Give your answer as a fraction in lowest terms.",
+  "answerType": "fraction",
+  "primaryAnswer": "2/5",
+  "alternativeAnswers": [
+    "0.4",
+    "40%",
+    "4/10"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Fractional odds give profit over stake, and the implied probability is the stake as a share of the total return.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Fractional odds give profit over stake, and the implied probability is the stake as a share of the total return."
+    },
+    {
+      "level": "guide",
+      "text": "The profit is $3$ and the stake is $2$, so the total return is $3 + 2$. Put the stake over that total."
+    },
+    {
+      "level": "reveal",
+      "text": "The stake is $2$ out of a return of $5$, so the implied probability is $\\frac{2}{5}$."
+    }
+  ],
+  "topic": "Reading odds: three formats",
+  "explanation": [
+    "In fractional odds $a/b$ the top number is the profit and the bottom number is the stake, so $a = 3$ and $b = 2$.",
+    "The total return on a win is the profit plus the stake: $3 + 2 = 5$.",
+    "The implied probability is the stake over the return, which is $\\frac{2}{5}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Go through decimal odds",
+      "steps": [
+        "Decimal odds are the fraction plus one: $\\frac{3}{2} + 1 = 2.5$.",
+        "The implied probability is $1 \\div 2.5$, which equals $0.4$.",
+        "As a fraction in lowest terms, $0.4$ is $\\frac{2}{5}$."
+      ]
+    }
+  ],
+  "tags": [
+    "fractional-odds",
+    "implied-probability"
+  ],
+  "estimatedSeconds": 60
+}

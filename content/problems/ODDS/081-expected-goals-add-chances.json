@@ -30,7 +30,7 @@
   ],
   "explanation": [
     "Each shot adds its own chance of scoring to the expected goals total, so the three chances are added.",
-    "Add the first two chances: $0.2 + 0.3 = 0.5$.",
+    "Add the first two chances to get a subtotal: $0.2 + 0.3 = 0.5$.",
     "Add the last chance: $0.5 + 0.5 = 1.0$, so the expected goals total is $1.0$."
   ],
   "alternativeExplanations": [

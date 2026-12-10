@@ -1,0 +1,74 @@
+{
+  "id": "ODDS.067",
+  "domain": "ODDS",
+  "unit": 7,
+  "orderInUnit": 7,
+  "standard": "ODDS.MODEL.A.3",
+  "difficulty": 2,
+  "prompt": "From their points scored and allowed, the Tigers are expected to have $30$ wins. Their real record shows $25$ wins. Which statement is correct?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "They have been lucky: $5$ more wins than their scoring suggests.",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "They have been unlucky: $5$ fewer wins than their scoring suggests.",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The formula must be wrong, because it did not match the record.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "They will certainly win their next $5$ games to catch up.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Compare the real wins with the expected wins and ask which of the two numbers is larger.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Compare the real wins with the expected wins and ask which of the two numbers is larger."
+    },
+    {
+      "level": "guide",
+      "text": "Work out actual minus expected, $25 - 30$, and think about what a negative result means for the team."
+    },
+    {
+      "level": "reveal",
+      "text": "The gap is $-5$, so the Tigers have $5$ fewer wins than expected: choice B."
+    }
+  ],
+  "explanation": [
+    "Subtract expected wins from actual wins to measure the gap: $25 - 30 = -5$.",
+    "A negative gap means the team has won fewer games than its scoring suggests, which is called unlucky.",
+    "So the Tigers have been unlucky by $5$ wins, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the others",
+      "steps": [
+        "Choice A has the direction backwards, because $25$ is less than $30$.",
+        "Choice C is wrong because the formula is an estimate and real records wander around it.",
+        "Choice D is wrong because past results never make future wins certain. That leaves choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "pythagorean-expectation",
+    "luck",
+    "interpretation",
+    "word-problem"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Interpret the gap between actual and expected wins.",
+  "topic": "Lucky or unlucky"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ODDS.076",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 6,
+  "standard": "ODDS.MODEL.B.1",
+  "difficulty": 2,
+  "prompt": "The Tigers are rated $1300$ and the Bears are rated $1700$. Use $E = \\dfrac{1}{1 + 10^{(R_{\\text{opp}} - R_{\\text{team}})/400}}$ to find the TIGERS' expected score. Give a decimal rounded to two places. (Calculator allowed.)",
+  "answerType": "numeric",
+  "primaryAnswer": "0.09",
+  "alternativeAnswers": [
+    "0.091",
+    "9%",
+    "1/11",
+    ".09"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.005,
+  "hint": "Start with the exponent: the opponent rating minus the team rating, then divided by four hundred.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Start with the exponent: the opponent rating minus the team rating, then divided by four hundred."
+    },
+    {
+      "level": "guide",
+      "text": "For the Tigers the exponent is $(1700 - 1300) \\div 400 = 1$, so the bottom of the fraction is $1 + 10^1$."
+    },
+    {
+      "level": "reveal",
+      "text": "The fraction is $\\frac{1}{11}$, so the expected score is about $0.09$."
+    }
+  ],
+  "explanation": [
+    "Find the exponent with the opponent first: $(1700 - 1300) \\div 400 = 400 \\div 400 = 1$.",
+    "Raise ten to that power: $10^1 = 10$, so the bottom of the fraction is $1 + 10 = 11$.",
+    "Divide to get $E = \\frac{1}{11} \\approx 0.09$, so the Tigers have an expected score of about $0.09$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the favorite first",
+      "steps": [
+        "A lead of $400$ points is a $10$ to $1$ edge, so the Bears hold $10$ parts out of $11$.",
+        "That makes the expected score for the Bears $\\frac{10}{11} \\approx 0.91$.",
+        "The Tigers get the rest of the game, which is $1 - 0.91 = 0.09$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "expected-score",
+    "formula",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Evaluate the Elo expected-score formula for a 400-point gap.",
+  "topic": "Expected score"
+}

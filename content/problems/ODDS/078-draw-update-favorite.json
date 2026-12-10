@@ -1,0 +1,69 @@
+{
+  "id": "ODDS.078",
+  "domain": "ODDS",
+  "unit": 8,
+  "orderInUnit": 8,
+  "standard": "ODDS.MODEL.B.2",
+  "difficulty": 3,
+  "prompt": "Expected scores by rating gap (team minus opponent): $-400 \\to 0.09$, $-200 \\to 0.24$, $0 \\to 0.50$, $+200 \\to 0.76$, $+400 \\to 0.91$. The Comets ($1700$) play the Falcons ($1500$) and the game ends in a draw, which counts as an actual score of $0.5$. Using $\\text{new} = \\text{old} + K \\times (\\text{actual} - \\text{expected})$ with $K = 20$, what is the Comets' new rating?",
+  "answerType": "numeric",
+  "primaryAnswer": "1694.8",
+  "alternativeAnswers": [
+    "1694.80"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "Look up the expected score for the Comets first, then compare it with the half point a draw is worth.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try two teams both rated $1500$ that draw. Each expected $0.5$ and each scored $0.5$, so the surprise is $0$ and neither rating moves. Now ask what changes when one team expected more than $0.5$."
+    },
+    {
+      "level": "nudge",
+      "text": "Look up the expected score for the Comets first, then compare it with the half point a draw is worth."
+    },
+    {
+      "level": "guide",
+      "text": "The Comets lead by $200$, so their expected score is $0.76$. The surprise is $0.5 - 0.76 = -0.26$. Multiply by $K = 20$."
+    },
+    {
+      "level": "reveal",
+      "text": "The change is $-5.2$, so the new rating for the Comets is $1694.8$."
+    }
+  ],
+  "explanation": [
+    "The gap for the Comets is $1700 - 1500 = +200$, so the table gives an expected score of $0.76$.",
+    "A draw is an actual score of $0.5$, so the surprise is $0.5 - 0.76 = -0.26$.",
+    "Multiply by $K$ to get the change: $20 \\times (-0.26) = -5.2$.",
+    "Add the change to the old rating: $1700 - 5.2 = 1694.8$, so the new rating is $1694.8$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Halfway between win and loss",
+      "steps": [
+        "A Comets win would change the rating by $20 \\times (1 - 0.76) = +4.8$.",
+        "A Comets loss would change it by $20 \\times (0 - 0.76) = -15.2$.",
+        "A draw sits halfway between them: $(4.8 - 15.2) \\div 2 = -5.2$, giving $1694.8$."
+      ]
+    },
+    {
+      "title": "Update the Falcons instead",
+      "steps": [
+        "The Falcons expected $0.24$ and scored $0.5$, so they gain $20 \\times 0.26 = 5.2$ points.",
+        "With the same $K$, the points one team gains are the points the other loses.",
+        "So the Comets lose $5.2$ points and finish on $1700 - 5.2 = 1694.8$."
+      ]
+    }
+  ],
+  "tags": [
+    "elo",
+    "rating-update",
+    "draw",
+    "word-problem"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Update a rating after a draw.",
+  "topic": "Rating update"
+}
