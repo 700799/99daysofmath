@@ -224,7 +224,7 @@ function RealFinals() {
       </div>
       <p className="mt-3 text-sm text-ink-muted">
         {sport === 'nfl'
-          ? 'The spread is how many points the favorite is expected to win by; the over/under is a line for the two scores added together. Through 59 Super Bowls, favorites went 28–28–2 against the spread and totals split 29 over, 28 under, 1 push: a well-set line cuts the results in half.'
+          ? 'The spread is how many points the favorite is expected to win by; the over/under is a line for the two scores added together. Through 59 Super Bowls, favorites went 28–28–2 against the spread and totals split 29 over, 28 under, 1 push: a well-set line cuts the results in half. A prediction market quotes the same idea as a price in cents: on the day of Super Bowl LX a Kalshi contract on the Seahawks cost 67 cents and one on the Patriots 33 cents, which reads directly as 67% and 33%.'
           : 'A series price turns into an implied chance. The two chances add to more than 100%; the extra is the margin. An underdog at 36% winning is not a broken price: it should happen about one time in three.'}{' '}
         <Link to="/unit/ODDS/11" className="underline">Units 11 and 12</Link> work through these games.
       </p>
