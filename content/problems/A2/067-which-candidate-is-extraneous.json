@@ -1,0 +1,72 @@
+{
+  "id": "A2.067",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 7,
+  "standard": "A2.RAD.K.1",
+  "difficulty": 2,
+  "prompt": "Squaring both sides of $\\sqrt{x + 12} = x$ leads to $x^2 - x - 12 = 0$, which has the roots $x = 4$ and $x = -3$. Which statement about the original equation is true?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Only $x = 4$ is a solution.",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "Only $x = -3$ is a solution.",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Both $x = 4$ and $x = -3$ are solutions.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Neither value is a solution.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Squaring can add a false answer, so each root has to be tested in the equation before it was squared.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Squaring can add a false answer, so each root has to be tested in the equation before it was squared."
+    },
+    {
+      "level": "guide",
+      "text": "Compare the two sides for each root: $\\sqrt{4 + 12}$ against $4$, and $\\sqrt{-3 + 12}$ against $-3$."
+    },
+    {
+      "level": "reveal",
+      "text": "Only $x = 4$ makes both sides equal, because $\\sqrt{9} = 3$ is not $-3$, so choice A is true."
+    }
+  ],
+  "explanation": [
+    "Test $x = 4$ in the original equation: $\\sqrt{4 + 12} = \\sqrt{16} = 4$, which matches the right side.",
+    "Test $x = -3$: the left side is $\\sqrt{9} = 3$, but the right side is $-3$.",
+    "So $-3$ is extraneous and only $x = 4$ is a solution, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the sign of a square root",
+      "steps": [
+        "The left side is a square root, so it can never be negative.",
+        "The right side is $x$, so any solution must have $x \\ge 0$, which rules out $-3$ at once.",
+        "Checking $x = 4$ gives $\\sqrt{16} = 4$, so only $4$ is a solution, choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "extraneous-solutions",
+    "radical-equation"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Identify an extraneous solution by checking in the original radical equation.",
+  "topic": "Extraneous solutions"
+}

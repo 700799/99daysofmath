@@ -1,0 +1,55 @@
+{
+  "id": "A2.003",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 3,
+  "standard": "A2.FUN.A.2",
+  "difficulty": 2,
+  "prompt": "Let $f(x) = x^2 - 2x$. Find $f(-3)$.",
+  "answerType": "numeric",
+  "primaryAnswer": "15",
+  "alternativeAnswers": [
+    "15.0",
+    "f(-3) = 15"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Put the input in parentheses each time it replaces $x$, so the negative sign is squared too.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Put the input in parentheses each time it replaces $x$, so the negative sign is squared too."
+    },
+    {
+      "level": "guide",
+      "text": "Write $f(-3) = (-3)^2 - 2(-3)$. Work out the square and the product separately before combining them."
+    },
+    {
+      "level": "reveal",
+      "text": "The square is $9$ and the product adds $6$, so the answer is $f(-3) = 15$."
+    }
+  ],
+  "explanation": [
+    "Replace each $x$ with the input $(-3)$ to get $f(-3) = (-3)^2 - 2(-3)$.",
+    "A negative number squared is positive, so $(-3)^2 = 9$.",
+    "Subtracting $2(-3) = -6$ is the same as adding $6$.",
+    "The total is $9 + 6 = 15$, so the answer is $f(-3) = 15$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Factor the rule first",
+      "steps": [
+        "The rule factors as $f(x) = x(x - 2)$, because both terms share an $x$.",
+        "At the input $x = -3$ the two factors are $-3$ and $-3 - 2 = -5$.",
+        "Their product is $(-3)(-5) = 15$, which matches the answer $15$."
+      ]
+    }
+  ],
+  "tags": [
+    "function-notation",
+    "evaluate",
+    "negative-numbers"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Evaluate a quadratic function at a negative input.",
+  "topic": "Function notation"
+}

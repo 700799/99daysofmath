@@ -1,0 +1,73 @@
+{
+  "id": "A2.002",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 2,
+  "standard": "A2.FUN.B.1",
+  "difficulty": 1,
+  "prompt": "The graph of $g(x) = x^2 + 4$ is the graph of the parent function $f(x) = x^2$ after one move. Which move?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Shift right $4$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Shift left $4$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Shift up $4$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "Shift down $4$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Ask where the $4$ is added: to the input $x$ before squaring, or to the output after squaring.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Ask where the $4$ is added: to the input $x$ before squaring, or to the output after squaring."
+    },
+    {
+      "level": "guide",
+      "text": "Here $g(x) = f(x) + 4$, so every output of $f$ grows by $4$ while the inputs stay the same."
+    },
+    {
+      "level": "reveal",
+      "text": "Adding $4$ to every output lifts the graph, so the answer is C, a shift up $4$."
+    }
+  ],
+  "explanation": [
+    "The $4$ is added after the squaring, so it changes the output and not the input.",
+    "Every point $(x, y)$ on $y = x^2$ becomes $(x, y + 4)$, which is $4$ units higher.",
+    "The whole graph shifts up $4$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Follow the vertex",
+      "steps": [
+        "The lowest point of the parent $y = x^2$ is the origin $(0, 0)$.",
+        "For $g$ the lowest value is $0 + 4 = 4$, reached at $x = 0$, so the vertex is $(0, 4)$.",
+        "The vertex moved straight up by $4$, so the whole graph shifted up $4$, choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "transformations",
+    "vertical-shift",
+    "parent-functions"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Recognize a vertical shift of a parent function.",
+  "topic": "Shifts"
+}

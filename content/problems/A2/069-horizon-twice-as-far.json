@@ -1,0 +1,70 @@
+{
+  "id": "A2.069",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 9,
+  "standard": "A2.RAD.J.4",
+  "difficulty": 3,
+  "prompt": "From a height of $h$ feet above flat ground, the distance to the horizon is about $d = \\sqrt{1.5h}$ miles. Maya's eyes are $6$ feet above the ground. She climbs a tower until she can see exactly twice as far as before. How many feet above the ground are her eyes now?",
+  "answerType": "numeric",
+  "primaryAnswer": "24",
+  "alternativeAnswers": [
+    "24 ft",
+    "24 feet",
+    "24.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find how far she can see at first, double that distance, and then solve the formula for the height.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a one-step version: if $d = \\sqrt{1.5h}$ and $d = 3$, then squaring gives $1.5h = 9$, so $h = 6$. The real problem needs this same move after you find the new distance."
+    },
+    {
+      "level": "nudge",
+      "text": "Find how far she can see at first, double that distance, and then solve the formula for the height."
+    },
+    {
+      "level": "guide",
+      "text": "At $6$ feet, $d = \\sqrt{1.5 \\times 6} = \\sqrt{9} = 3$ miles. Twice as far is $6$ miles, so solve $6 = \\sqrt{1.5h}$."
+    },
+    {
+      "level": "reveal",
+      "text": "Squaring gives $36 = 1.5h$, so $h = 24$ and her eyes are $24$ feet above the ground."
+    }
+  ],
+  "explanation": [
+    "At $6$ feet the distance is $d = \\sqrt{1.5 \\times 6} = \\sqrt{9} = 3$ miles.",
+    "Twice as far is $6$ miles, so the new height satisfies $6 = \\sqrt{1.5h}$.",
+    "Square both sides to remove the root, which gives $36 = 1.5h$.",
+    "Divide by $1.5$ to get $h = 24$, so her eyes are $24$ feet above the ground."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale the height directly",
+      "steps": [
+        "The distance is a square root of the height, so the height depends on the square of the distance.",
+        "Doubling the distance therefore multiplies the height by $2^2 = 4$.",
+        "Four times her first height of $6$ feet is $24$ feet."
+      ]
+    },
+    {
+      "title": "Compare the two equations",
+      "steps": [
+        "Before the climb $d^2 = 1.5 \\times 6 = 9$, and after the climb $(2d)^2 = 1.5h$.",
+        "Since $(2d)^2 = 4d^2 = 36$, the new height must satisfy the equation $1.5h = 36$.",
+        "Dividing both sides by $1.5$ gives a new height of $h = 24$ feet."
+      ]
+    }
+  ],
+  "tags": [
+    "radical-equation",
+    "square-root-function",
+    "multi-step",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Use a square-root model twice and solve for the radicand.",
+  "topic": "Solving radical equations"
+}

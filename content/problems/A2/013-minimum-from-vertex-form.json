@@ -1,0 +1,53 @@
+{
+  "id": "A2.013",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 3,
+  "standard": "A2.QUAD.A.2",
+  "difficulty": 2,
+  "prompt": "What is the minimum value of $f(x) = 2(x + 1)^2 - 9$?",
+  "answerType": "numeric",
+  "primaryAnswer": "-9",
+  "alternativeAnswers": [
+    "−9"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The squared part can never be negative, so think about the smallest it can be.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The squared part can never be negative, so think about the smallest it can be."
+    },
+    {
+      "level": "guide",
+      "text": "The term $2(x + 1)^2$ is at least $0$, and it equals $0$ when $x = -1$. See what is left of the function then."
+    },
+    {
+      "level": "reveal",
+      "text": "At $x = -1$ the function equals $0 - 9$, so the minimum value is $-9$."
+    }
+  ],
+  "explanation": [
+    "The function is in vertex form with $a = 2$, $h = -1$ and $k = -9$.",
+    "Because $a$ is positive the parabola opens up, so the vertex $(-1, -9)$ is the lowest point.",
+    "The minimum value is the $y$-coordinate of the vertex, which is $-9$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test values near the vertex",
+      "steps": [
+        "At the input $x = -1$ the function gives the value $2(0)^2 - 9 = -9$.",
+        "At $x = 0$ and at $x = -2$ it gives $2(1) - 9 = -7$, which is higher on both sides.",
+        "So the lowest value is $-9$, reached at $x = -1$."
+      ]
+    }
+  ],
+  "tags": [
+    "vertex-form",
+    "minimum",
+    "quadratics"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Read the minimum value from vertex form.",
+  "topic": "Vertex form"
+}

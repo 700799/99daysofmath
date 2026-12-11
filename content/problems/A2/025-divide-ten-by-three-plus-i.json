@@ -1,0 +1,74 @@
+{
+  "id": "A2.025",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 5,
+  "standard": "A2.CPLX.C.1",
+  "difficulty": 2,
+  "prompt": "Which complex number equals $\\dfrac{10}{3 + i}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$3 + i$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3 - i$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$\\dfrac{10}{3} + 10i$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$30 - 10i$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Multiply the top and the bottom by the conjugate of the bottom, so the bottom becomes a real number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiply the top and the bottom by the conjugate of the bottom, so the bottom becomes a real number."
+    },
+    {
+      "level": "guide",
+      "text": "The conjugate of $3 + i$ is $3 - i$, and $(3 + i)(3 - i) = 3^2 + 1^2$. Work out that bottom, then multiply the top by $3 - i$."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom is $10$ and the top is $10(3 - i)$, so the quotient is $3 - i$, choice B."
+    }
+  ],
+  "explanation": [
+    "Multiply the top and the bottom by the conjugate $3 - i$, which does not change the value.",
+    "The bottom becomes $(3 + i)(3 - i) = 9 + 1 = 10$, which is a real number.",
+    "The top becomes $10(3 - i) = 30 - 10i$ after the same multiplication.",
+    "Dividing by $10$ gives $3 - i$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Multiply back to check",
+      "steps": [
+        "A correct quotient times $3 + i$ must give back $10$.",
+        "Test choice B by multiplying it out: $(3 - i)(3 + i) = 9 - i^2 = 9 + 1 = 10$.",
+        "The check works, so the answer is choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "complex-numbers",
+    "conjugates",
+    "division"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Divide by a complex number using its conjugate.",
+  "topic": "Conjugates and division"
+}

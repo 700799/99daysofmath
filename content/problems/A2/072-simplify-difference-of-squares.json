@@ -1,0 +1,55 @@
+{
+  "id": "A2.072",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 2,
+  "standard": "A2.RAT.A.2",
+  "difficulty": 1,
+  "prompt": "For $x \\ne 5$, the expression $\\dfrac{x^2 - 25}{x - 5}$ simplifies to $x + c$ for some number $c$. What is $c$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "c=5",
+    "c = 5",
+    "+5",
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The top is a difference of two squares, so it can be written as a product of two factors.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The top is a difference of two squares, so it can be written as a product of two factors."
+    },
+    {
+      "level": "guide",
+      "text": "Factor the top as $x^2 - 25 = (x - 5)(x + 5)$ and look for a factor shared with the bottom."
+    },
+    {
+      "level": "reveal",
+      "text": "The factor $x - 5$ cancels and leaves $x + 5$, so $c = 5$."
+    }
+  ],
+  "explanation": [
+    "Factor the top as a difference of squares: $x^2 - 25 = (x - 5)(x + 5)$.",
+    "The factor $x - 5$ is on both the top and the bottom, so it cancels when $x \\ne 5$.",
+    "What is left is $x + 5$, so the number is $c = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test a value of x",
+      "steps": [
+        "Choose an allowed input such as $x = 7$, where the expression equals $\\dfrac{49 - 25}{7 - 5} = \\dfrac{24}{2} = 12$.",
+        "The simplified form $x + c$ must also be $12$ at $x = 7$, so $7 + c = 12$ and $c = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "simplify",
+    "rational-expression",
+    "factoring"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Simplify a rational expression by factoring a difference of squares.",
+  "topic": "Simplifying rational expressions"
+}

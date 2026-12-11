@@ -1,0 +1,56 @@
+{
+  "id": "A2.023",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 3,
+  "standard": "A2.CPLX.B.1",
+  "difficulty": 2,
+  "prompt": "Simplify $(5 + 2i) + (3 - 7i) - (4 - i)$ and write the result as $a + bi$. What is $b$, the imaginary part?",
+  "answerType": "numeric",
+  "primaryAnswer": "-4",
+  "alternativeAnswers": [
+    "−4",
+    "-4i",
+    "b = -4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Real parts combine only with real parts, and imaginary parts combine only with imaginary parts.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Real parts combine only with real parts, and imaginary parts combine only with imaginary parts."
+    },
+    {
+      "level": "guide",
+      "text": "The subtraction changes $-(4 - i)$ into $-4 + i$. Now collect the imaginary terms $2i$, $-7i$ and $+i$."
+    },
+    {
+      "level": "reveal",
+      "text": "The imaginary terms give $2 - 7 + 1 = -4$, so $b = -4$ and the full result is $4 - 4i$."
+    }
+  ],
+  "explanation": [
+    "Remove the brackets, changing both signs in the number being subtracted: $5 + 2i + 3 - 7i - 4 + i$.",
+    "Collect the three real parts first, which gives $5 + 3 - 4 = 4$.",
+    "Collect the three imaginary parts next, which gives $2i - 7i + i = -4i$.",
+    "The result is $4 - 4i$, so the imaginary part is $b = -4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Work in two stages",
+      "steps": [
+        "Add the first two numbers to get $(5 + 3) + (2 - 7)i = 8 - 5i$.",
+        "Now subtract the third number part by part: $(8 - 4) + (-5 - (-1))i$.",
+        "That equals $4 - 4i$, so the imaginary part is $b = -4$."
+      ]
+    }
+  ],
+  "tags": [
+    "complex-numbers",
+    "addition",
+    "subtraction"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Add and subtract complex numbers.",
+  "topic": "Complex arithmetic"
+}

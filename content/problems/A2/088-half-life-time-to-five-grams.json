@@ -1,0 +1,68 @@
+{
+  "id": "A2.088",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 8,
+  "standard": "A2.EXP.F.1",
+  "difficulty": 3,
+  "prompt": "A sample contains $160$ grams of a substance whose half-life is $5$ years. After how many years will $5$ grams remain?",
+  "answerType": "numeric",
+  "primaryAnswer": "25",
+  "alternativeAnswers": [
+    "25 years",
+    "25.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Count how many times the amount must be cut in half, and remember that each cut takes one half-life.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $40$ grams with a half-life of $5$ years. To reach $10$ grams it must halve twice ($40 \\to 20 \\to 10$), which takes $2 \\cdot 5 = 10$ years. Now count the halvings from $160$ down to $5$."
+    },
+    {
+      "level": "nudge",
+      "text": "Count how many times the amount must be cut in half, and remember that each cut takes one half-life."
+    },
+    {
+      "level": "guide",
+      "text": "Halve repeatedly: $160 \\to 80 \\to 40 \\to \\dots$ until you reach $5$. Count the arrows, then multiply that count by $5$ years."
+    },
+    {
+      "level": "reveal",
+      "text": "It takes $5$ halvings, so the time is $5 \\cdot 5 = 25$ years."
+    }
+  ],
+  "explanation": [
+    "The amount after $t$ years is $160\\left(\\frac{1}{2}\\right)^{t/5}$, and we want it to equal $5$.",
+    "Divide both sides by $160$ to get $\\left(\\frac{1}{2}\\right)^{t/5} = \\frac{5}{160} = \\frac{1}{32}$.",
+    "Since $32 = 2^5$, the right side is $\\left(\\frac{1}{2}\\right)^5$, so $\\frac{t}{5} = 5$.",
+    "Multiplying both sides by $5$ gives $t = 25$ years."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List the halvings",
+      "steps": [
+        "Halve the amount step by step: $160$, $80$, $40$, $20$, $10$, $5$.",
+        "That list has five halvings, and each one takes $5$ years.",
+        "So the time needed is $5 \\cdot 5 = 25$ years."
+      ]
+    },
+    {
+      "title": "Work backward by doubling",
+      "steps": [
+        "Start from $5$ grams and double until you are back at $160$ grams.",
+        "The doublings give $10$, $20$, $40$, $80$ and $160$, which is five steps.",
+        "Five half-lives of $5$ years each make $25$ years."
+      ]
+    }
+  ],
+  "tags": [
+    "half-life",
+    "exponential-decay",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Find the time for a quantity with a known half-life to fall to a given amount.",
+  "topic": "Half-life and doubling time"
+}

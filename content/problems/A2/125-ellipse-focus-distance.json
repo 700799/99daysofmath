@@ -1,0 +1,55 @@
+{
+  "id": "A2.125",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 5,
+  "standard": "A2.CONIC.D.1",
+  "difficulty": 2,
+  "prompt": "The ellipse $\\dfrac{x^2}{169} + \\dfrac{y^2}{25} = 1$ has foci at $(\\pm c, 0)$. What is $c$?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12.0",
+    "c = 12",
+    "c=12"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The foci of an ellipse lie inside its vertices, so the focus rule subtracts the two denominators.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The foci of an ellipse lie inside its vertices, so the focus rule subtracts the two denominators."
+    },
+    {
+      "level": "guide",
+      "text": "Here $a^2 = 169$ and $b^2 = 25$. Use $c^2 = a^2 - b^2$, then take the positive square root."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $c^2 = 169 - 25 = 144$, taking the square root gives the value $c = 12$."
+    }
+  ],
+  "explanation": [
+    "The larger denominator is $a^2 = 169$ and the smaller is $b^2 = 25$.",
+    "For an ellipse the foci satisfy $c^2 = a^2 - b^2 = 169 - 25 = 144$.",
+    "Taking the positive square root gives $c = 12$, so the foci are $(\\pm 12, 0)$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the triangle at the top",
+      "steps": [
+        "The top of the ellipse is $(0, 5)$, and its distance to each focus equals $a = 13$.",
+        "That distance is the hypotenuse of a right triangle with legs $5$ and $c$.",
+        "A triangle with hypotenuse $13$ and leg $5$ has other leg $12$, so $c = 12$."
+      ]
+    }
+  ],
+  "tags": [
+    "ellipses",
+    "foci",
+    "pythagorean-triple"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Find the foci of an ellipse with c² = a² − b².",
+  "topic": "Ellipses"
+}

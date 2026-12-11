@@ -1,0 +1,54 @@
+{
+  "id": "A2.103",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 3,
+  "standard": "A2.SYS.A.1",
+  "difficulty": 2,
+  "prompt": "Solve the system $x + y + z = 9$, $x - y + z = 3$, $x + y - z = 1$. What is the value of $x$?",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "x=2",
+    "2.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Look for two equations that differ in only one sign, and subtract them to isolate one letter.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Look for two equations that differ in only one sign, and subtract them to isolate one letter."
+    },
+    {
+      "level": "guide",
+      "text": "Subtract the second equation from the first to get $2y = 6$. Subtract the third from the first to get $2z = 8$."
+    },
+    {
+      "level": "reveal",
+      "text": "With $y = 3$ and $z = 4$, the first equation gives $x = 9 - 3 - 4 = 2$."
+    }
+  ],
+  "explanation": [
+    "Subtract the second equation from the first: the $x$ and $z$ terms cancel, leaving $2y = 6$, so $y = 3$.",
+    "Subtract the third equation from the first: the $x$ and $y$ terms cancel, leaving $2z = 8$, so $z = 4$.",
+    "Substitute both values into the first equation to get $x + 3 + 4 = 9$.",
+    "Solving that last equation gives the answer $x = 2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add two equations",
+      "steps": [
+        "Add the second and third equations: the $y$ and $z$ terms both cancel, leaving $2x = 4$.",
+        "Dividing both sides by $2$ gives $x = 2$ in a single step."
+      ]
+    }
+  ],
+  "tags": [
+    "systems",
+    "three-variables",
+    "elimination"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Solve a system of three linear equations by elimination.",
+  "topic": "Systems in three variables"
+}

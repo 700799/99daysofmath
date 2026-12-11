@@ -1,0 +1,56 @@
+{
+  "id": "A2.085",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 5,
+  "standard": "A2.EXP.A.3",
+  "difficulty": 2,
+  "prompt": "An exponential function $y = a \\cdot b^x$ with $b > 0$ passes through the points $(0, 12)$ and $(2, 3)$. What is $b$? Give a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/2",
+  "alternativeAnswers": [
+    "0.5",
+    ".5",
+    "2/4"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The point with $x = 0$ gives you the starting value directly, which leaves only one unknown.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The point with $x = 0$ gives you the starting value directly, which leaves only one unknown."
+    },
+    {
+      "level": "guide",
+      "text": "From $(0, 12)$ you get $a = 12$. Then the point $(2, 3)$ says $12 \\cdot b^2 = 3$. Solve for $b^2$ first."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $b^2 = \\frac{1}{4}$ and $b$ is positive, the factor is $b = \\frac{1}{2}$."
+    }
+  ],
+  "explanation": [
+    "At $x = 0$ the output is $a$, so the point $(0, 12)$ gives $a = 12$.",
+    "Substitute the point $(2, 3)$ into $y = 12 \\cdot b^x$ to get $12b^2 = 3$.",
+    "Divide both sides by $12$ to get $b^2 = \\frac{3}{12} = \\frac{1}{4}$.",
+    "Take the positive square root, because $b > 0$, to get $b = \\frac{1}{2}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Fill in the middle",
+      "steps": [
+        "Going from $x = 0$ to $x = 2$ multiplies by $b$ twice, and $12$ becomes $3$.",
+        "Halving twice works: $12$ becomes $6$ at $x = 1$ and then $3$ at $x = 2$.",
+        "So the factor for one step is $b = \\frac{1}{2}$."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-functions",
+    "decay-factor",
+    "write-the-rule"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Find the factor of an exponential function from two points.",
+  "topic": "Growth and decay factors"
+}

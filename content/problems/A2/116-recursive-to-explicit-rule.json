@@ -1,0 +1,73 @@
+{
+  "id": "A2.116",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 6,
+  "standard": "A2.SEQ.A.3",
+  "difficulty": 2,
+  "prompt": "A sequence is defined by $a_1 = 3$ and $a_n = a_{n-1} + 5$. Which explicit rule gives the same sequence?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$a_n = 5n + 3$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$a_n = 3n + 5$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$a_n = 5n - 2$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$a_n = 3n + 2$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The recursive rule tells you the first term and the common difference; put them into the explicit form.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The recursive rule tells you the first term and the common difference; put them into the explicit form."
+    },
+    {
+      "level": "guide",
+      "text": "Here $a_1 = 3$ and $d = 5$, so $a_n = 3 + 5(n - 1)$. Expand the bracket and collect terms."
+    },
+    {
+      "level": "reveal",
+      "text": "Expanding gives $a_n = 5n - 2$, which is choice C."
+    }
+  ],
+  "explanation": [
+    "The rule adds $5$ each time, so the sequence is arithmetic with $a_1 = 3$ and $d = 5$.",
+    "The explicit form for this sequence is $a_n = a_1 + (n - 1)d = 3 + 5(n - 1)$.",
+    "Expanding the bracket gives $3 + 5n - 5 = 5n - 2$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test the first two terms",
+      "steps": [
+        "The sequence starts $3, 8, 13$, so a correct rule must give $3$ when $n = 1$ and $8$ when $n = 2$.",
+        "Choices A and B give $8$ at $n = 1$ and choice D gives $5$, so they fail.",
+        "Choice C gives $5 - 2 = 3$ and $10 - 2 = 8$, so it is the rule."
+      ]
+    }
+  ],
+  "tags": [
+    "sequences",
+    "arithmetic-sequence",
+    "recursive-rule"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Convert a recursive rule to an explicit rule.",
+  "topic": "Arithmetic sequences"
+}

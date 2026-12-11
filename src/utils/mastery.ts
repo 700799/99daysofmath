@@ -154,6 +154,7 @@ function domainOfCluster(cluster: string): Domain {
   if (cluster.startsWith('5.')) return '5.F';
   // All Algebra 1 strands (A1.EQ.A, A1.LIN.B, …) live in the single A1 domain.
   if (cluster.startsWith('A1.')) return 'A1';
+  if (cluster.startsWith('A2.')) return 'A2';
   // All Precalculus strands (PC.TRIG.B, PC.LOG.A, …) live in the single PC domain.
   if (cluster.startsWith('PC.')) return 'PC';
   // The AP courses likewise: CALC.DER.A, STAT.INF.B, …

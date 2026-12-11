@@ -1,0 +1,70 @@
+{
+  "id": "A2.080",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 10,
+  "standard": "A2.RAT.G.2",
+  "difficulty": 3,
+  "prompt": "Two pumps working together drain a tank in $6$ hours. Working alone, the small pump takes $5$ hours longer than the large pump. How many hours does the large pump take alone?",
+  "answerType": "numeric",
+  "primaryAnswer": "10",
+  "alternativeAnswers": [
+    "10 hours",
+    "10 h",
+    "10.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Call the large pump's time $x$ hours, write each pump's hourly rate, and use the fact that rates add.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a version with known times: pumps that take $10$ and $15$ hours alone have rates $\\dfrac{1}{10} + \\dfrac{1}{15} = \\dfrac{1}{6}$, so together they take $6$ hours. The real problem runs this backward."
+    },
+    {
+      "level": "nudge",
+      "text": "Call the large pump's time $x$ hours, write each pump's hourly rate, and use the fact that rates add."
+    },
+    {
+      "level": "guide",
+      "text": "The rates are $\\dfrac{1}{x}$ and $\\dfrac{1}{x + 5}$, so $\\dfrac{1}{x} + \\dfrac{1}{x + 5} = \\dfrac{1}{6}$. Multiply every term by $6x(x + 5)$."
+    },
+    {
+      "level": "reveal",
+      "text": "This gives $x^2 - 7x - 30 = 0$, so $x = 10$ or $x = -3$, and the large pump takes $10$ hours."
+    }
+  ],
+  "explanation": [
+    "Let the large pump take $x$ hours, so the small pump takes $x + 5$ hours and the rates satisfy $\\dfrac{1}{x} + \\dfrac{1}{x + 5} = \\dfrac{1}{6}$.",
+    "Multiply every term by the LCD $6x(x + 5)$ to get $6(x + 5) + 6x = x(x + 5)$.",
+    "Expand and collect terms to get $x^2 - 7x - 30 = 0$, which factors as $(x - 10)(x + 3) = 0$.",
+    "A time cannot be negative, so $x = 10$ and the large pump takes $10$ hours alone."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Combine the rates first",
+      "steps": [
+        "Add the two rates over a common bottom: $\\dfrac{1}{x} + \\dfrac{1}{x + 5} = \\dfrac{2x + 5}{x(x + 5)}$.",
+        "Set this equal to $\\dfrac{1}{6}$ and cross-multiply to get $6(2x + 5) = x^2 + 5x$.",
+        "This is $x^2 - 7x - 30 = 0$ again, and its positive root is $x = 10$ hours."
+      ]
+    },
+    {
+      "title": "Guess and check with rates",
+      "steps": [
+        "Together they take $6$ hours, so each pump alone must take longer than $6$ hours.",
+        "Try $x = 9$: the rates $\\dfrac{1}{9} + \\dfrac{1}{14}$ add to $\\dfrac{23}{126}$, which is more than $\\dfrac{1}{6}$, so the pumps are too fast.",
+        "Try $x = 10$: the rates $\\dfrac{1}{10} + \\dfrac{1}{15} = \\dfrac{5}{30} = \\dfrac{1}{6}$ fit exactly, so the answer is $10$ hours."
+      ]
+    }
+  ],
+  "tags": [
+    "work-rate",
+    "rational-equation",
+    "quadratic",
+    "word-problem"
+  ],
+  "estimatedSeconds": 160,
+  "learningObjective": "Solve a work-rate problem that leads to a quadratic equation.",
+  "topic": "Work-rate problems"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "A2.077",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 7,
+  "standard": "A2.RAT.G.1",
+  "difficulty": 2,
+  "prompt": "Pipe A fills a tank in $4$ hours. Pipe B fills the same tank in $12$ hours. How many hours does it take to fill the tank with both pipes open?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3 hours",
+    "3 h",
+    "3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Times do not add, but rates do. Think about the part of the tank each pipe fills in one hour.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Times do not add, but rates do. Think about the part of the tank each pipe fills in one hour."
+    },
+    {
+      "level": "guide",
+      "text": "The hourly rates are $\\dfrac{1}{4}$ and $\\dfrac{1}{12}$ of the tank. Add them using a common bottom of $12$."
+    },
+    {
+      "level": "reveal",
+      "text": "Together they fill $\\dfrac{4}{12} = \\dfrac{1}{3}$ of the tank each hour, so the tank takes $3$ hours."
+    }
+  ],
+  "explanation": [
+    "In one hour pipe A fills $\\dfrac{1}{4}$ of the tank and pipe B fills $\\dfrac{1}{12}$ of it.",
+    "Together they fill $\\dfrac{1}{4} + \\dfrac{1}{12} = \\dfrac{3}{12} + \\dfrac{1}{12} = \\dfrac{4}{12} = \\dfrac{1}{3}$ of the tank per hour.",
+    "At one third of a tank per hour, the whole tank takes $3$ hours."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count tanks in twelve hours",
+      "steps": [
+        "In $12$ hours pipe A could fill $3$ tanks and pipe B could fill $1$ tank.",
+        "Together that is $4$ tanks in $12$ hours.",
+        "One tank therefore takes $12 \\div 4 = 3$ hours with both pipes open."
+      ]
+    }
+  ],
+  "tags": [
+    "work-rate",
+    "rational-equation",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Solve a work-rate problem by adding rates.",
+  "topic": "Work-rate problems"
+}

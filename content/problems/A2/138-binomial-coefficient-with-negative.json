@@ -1,0 +1,68 @@
+{
+  "id": "A2.138",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 8,
+  "standard": "A2.PROB.F.2",
+  "difficulty": 3,
+  "prompt": "What is the coefficient of $x^2$ in the expansion of $(3x - 2)^4$?",
+  "answerType": "numeric",
+  "primaryAnswer": "216",
+  "alternativeAnswers": [
+    "216.0",
+    "216x^2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Treat the two parts of the binomial as whole pieces, each raised to its own power.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try the coefficient of $x$ in $(3x - 2)^2$. The middle term is $2 \\cdot (3x) \\cdot (-2) = -12x$, so the coefficient is $-12$. Notice that the $3$ and the $-2$ both go into the product, along with the coefficient $2$ from Pascal's triangle."
+    },
+    {
+      "level": "nudge",
+      "text": "Treat the two parts of the binomial as whole pieces, each raised to its own power."
+    },
+    {
+      "level": "guide",
+      "text": "Use $a = 3x$ and $b = -2$. The term with $x^2$ is $_{4}C_{2}\\,(3x)^2(-2)^2$. Work out each of the three pieces before multiplying."
+    },
+    {
+      "level": "reveal",
+      "text": "The term is $6 \\cdot 9x^2 \\cdot 4 = 216x^2$, so the coefficient is $216$."
+    }
+  ],
+  "explanation": [
+    "Write the binomial as $(a + b)^4$ with $a = 3x$ and $b = -2$.",
+    "The term containing $x^2$ needs $a^2$, so it is $_{4}C_{2}\\, a^2 b^2 = {}_{4}C_{2}\\,(3x)^2(-2)^2$.",
+    "Work out the three pieces one at a time: $_{4}C_{2} = 6$, $(3x)^2 = 9x^2$ and $(-2)^2 = 4$.",
+    "Multiplying gives $6 \\times 9 \\times 4 = 216$, so the coefficient of $x^2$ is $216$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Pick from four brackets",
+      "steps": [
+        "Think of four copies of $(3x - 2)$ multiplied together, taking $3x$ from two of them and $-2$ from the other two.",
+        "There are $_{4}C_{2} = 6$ ways to choose which two brackets give the $3x$.",
+        "Each way gives the same product $(3x)(3x)(-2)(-2) = 36x^2$, and six of them make $6 \\times 36 = 216$."
+      ]
+    },
+    {
+      "title": "Square it twice",
+      "steps": [
+        "First $(3x - 2)^2 = 9x^2 - 12x + 4$, and the fourth power is this trinomial times itself.",
+        "The $x^2$ terms of the product come from $9x^2 \\cdot 4$, $(-12x)(-12x)$ and $4 \\cdot 9x^2$.",
+        "Adding them gives $36 + 144 + 36 = 216$, so the coefficient is $216$."
+      ]
+    }
+  ],
+  "tags": [
+    "binomial-theorem",
+    "coefficients",
+    "negative-terms"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Find a coefficient when both parts of the binomial carry numbers.",
+  "topic": "Binomial theorem"
+}

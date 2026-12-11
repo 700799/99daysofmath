@@ -1,0 +1,66 @@
+{
+  "id": "A2.119",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 9,
+  "standard": "A2.SEQ.F.1",
+  "difficulty": 3,
+  "prompt": "Find the sum of the infinite geometric series $9 + 3 + 1 + \\frac{1}{3} + \\dots$ Give your answer as a fraction or a decimal.",
+  "answerType": "fraction",
+  "primaryAnswer": "27/2",
+  "alternativeAnswers": [
+    "13.5",
+    "13 1/2",
+    "13.50"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the common ratio, check that its size is less than one, then use the infinite sum formula.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$ has $a_1 = 1$ and $r = \\frac{1}{2}$, so its sum is $\\frac{1}{1 - \\frac{1}{2}} = 2$. Use the same formula here."
+    },
+    {
+      "level": "nudge",
+      "text": "Find the common ratio, check that its size is less than one, then use the infinite sum formula."
+    },
+    {
+      "level": "guide",
+      "text": "The ratio is $3 \\div 9 = \\frac{1}{3}$, so $S = \\frac{a_1}{1 - r} = \\frac{9}{1 - \\frac{1}{3}}$. Simplify the bottom first."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $9 \\div \\frac{2}{3} = \\frac{27}{2}$, which is $13.5$ as a decimal."
+    }
+  ],
+  "explanation": [
+    "Each term is one third of the term before, so $r = \\frac{1}{3}$, and the series has a sum because $|r| < 1$.",
+    "The infinite sum formula then gives the value $S = \\frac{a_1}{1 - r} = \\frac{9}{1 - \\frac{1}{3}} = \\frac{9}{\\frac{2}{3}}$.",
+    "Dividing by $\\frac{2}{3}$ means multiplying by $\\frac{3}{2}$, so the sum is $S = \\frac{27}{2} = 13.5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Multiply and subtract",
+      "steps": [
+        "Call the sum $S$; one third of it is $\\frac{S}{3} = 3 + 1 + \\frac{1}{3} + \\dots$, which is $S$ without its first term.",
+        "Subtracting leaves $S - \\frac{S}{3} = 9$, which means $\\frac{2S}{3} = 9$ and the sum is $S = \\frac{27}{2}$."
+      ]
+    },
+    {
+      "title": "Watch the partial sums",
+      "steps": [
+        "The running totals are $9$, $12$, $13$, $13\\frac{1}{3}$ and $13\\frac{4}{9}$, and each step closes two thirds of the gap to $13.5$.",
+        "The gap keeps shrinking toward zero, so the totals approach $13.5 = \\frac{27}{2}$."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "geometric-series",
+    "infinite-series"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Find the sum of an infinite geometric series with |r| < 1.",
+  "topic": "Infinite geometric series"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "A2.124",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 4,
+  "standard": "A2.CONIC.C.1",
+  "difficulty": 2,
+  "prompt": "The parabola $x^2 = 20y$ has its vertex at the origin and its focus at $(0, p)$. What is $p$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0",
+    "p = 5",
+    "p=5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Match the equation to the focus form of a parabola and compare the numbers in front of the variable.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Match the equation to the focus form of a parabola and compare the numbers in front of the variable."
+    },
+    {
+      "level": "guide",
+      "text": "The focus form is $x^2 = 4py$. Here the coefficient of $y$ is $20$, so set $4p = 20$ and solve for $p$."
+    },
+    {
+      "level": "reveal",
+      "text": "Dividing gives $p = 20 \\div 4 = 5$, so the focus is at $(0, 5)$."
+    }
+  ],
+  "explanation": [
+    "A parabola with vertex at the origin and focus $(0, p)$ has the equation $x^2 = 4py$.",
+    "Comparing this form with the given equation $x^2 = 20y$ shows that $4p = 20$.",
+    "Dividing both sides by $4$ gives $p = 5$, so the focus is $(0, 5)$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check with the distance rule",
+      "steps": [
+        "If $p = 5$, the focus is $(0, 5)$ and the directrix is the line $y = -5$.",
+        "The point $(10, 5)$ is on the curve, since $10^2 = 100 = 20 \\times 5$.",
+        "It is $10$ from the focus and $5 + 5 = 10$ from the directrix, so $p = 5$ fits the definition."
+      ]
+    }
+  ],
+  "tags": [
+    "parabolas",
+    "focus",
+    "directrix"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find the focus of a parabola written as x² = 4py.",
+  "topic": "Parabolas"
+}

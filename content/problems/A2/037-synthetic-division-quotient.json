@@ -1,0 +1,56 @@
+{
+  "id": "A2.037",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 7,
+  "standard": "A2.POLY.D.2",
+  "difficulty": 2,
+  "prompt": "Use synthetic division to divide $2x^3 - 3x^2 - 11x + 6$ by $x - 3$. The quotient is $2x^2 + bx + c$. What is $b$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "b = 3",
+    "3x",
+    "3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Synthetic division uses only the coefficients, and the number in the box is the value that makes the divisor zero.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Synthetic division uses only the coefficients, and the number in the box is the value that makes the divisor zero."
+    },
+    {
+      "level": "guide",
+      "text": "Put $3$ in the box and write the coefficients $2$, $-3$, $-11$, $6$. Bring down the $2$, multiply it by $3$, and add the result to $-3$."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom row is $2$, $3$, $-2$, $0$, so the quotient is $2x^2 + 3x - 2$ and $b = 3$."
+    }
+  ],
+  "explanation": [
+    "The divisor $x - 3$ is zero at $x = 3$, so use $3$ with the coefficients $2$, $-3$, $-11$, $6$.",
+    "Bring down the $2$, then multiply and add: $2 \\times 3 = 6$ and $-3 + 6 = 3$.",
+    "Continue the same two moves: $3 \\times 3 = 9$ and $-11 + 9 = -2$, then $-2 \\times 3 = -6$ and $6 + (-6) = 0$.",
+    "The bottom row $2$, $3$, $-2$ gives the quotient $2x^2 + 3x - 2$, so $b = 3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Match the x squared terms",
+      "steps": [
+        "The quotient times the divisor must rebuild the dividend: $(x - 3)(2x^2 + bx + c)$.",
+        "The $x^2$ terms of that product are $bx^2$ and $-6x^2$, and they must total $-3x^2$.",
+        "So $b - 6 = -3$, which gives the coefficient we want, $b = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "synthetic-division",
+    "polynomials",
+    "quotient"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Divide by x − c with synthetic division.",
+  "topic": "Synthetic division"
+}

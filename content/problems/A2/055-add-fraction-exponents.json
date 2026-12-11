@@ -1,0 +1,72 @@
+{
+  "id": "A2.055",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 5,
+  "standard": "A2.RAD.D",
+  "difficulty": 2,
+  "prompt": "For $x > 0$, which expression equals $x^{1/2} \\cdot x^{1/3}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x^{1/6}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$x^{2/5}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x^{5/6}$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$x^{1/5}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Multiplying powers of the same base means adding the exponents, even when they are fractions.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiplying powers of the same base means adding the exponents, even when they are fractions."
+    },
+    {
+      "level": "guide",
+      "text": "Add $\\frac{1}{2} + \\frac{1}{3}$ using the common denominator $6$, which turns them into $\\frac{3}{6}$ and $\\frac{2}{6}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The sum is $\\frac{5}{6}$, so the product is $x^{5/6}$, choice C."
+    }
+  ],
+  "explanation": [
+    "The bases match, so the product rule for exponents says to add the exponents.",
+    "With a common denominator of $6$, the sum is $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.",
+    "The product is $x^{5/6}$, which is the expression in choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test with a number",
+      "steps": [
+        "Let $x = 64$, so $x^{1/2} = 8$ and $x^{1/3} = 4$, and the product is $32$.",
+        "Choice C gives $64^{5/6} = 2^5 = 32$, because the sixth root of $64$ is $2$.",
+        "Choice A gives only $2$, so the matching expression is choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-exponents",
+    "exponent-rules"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Multiply powers with fractional exponents.",
+  "topic": "Exponent rules"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "A2.105",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 5,
+  "standard": "A2.SYS.E.1",
+  "difficulty": 2,
+  "prompt": "Find the determinant of $\\begin{bmatrix} 5 & 2 \\\\ 3 & 4 \\end{bmatrix}$.",
+  "answerType": "numeric",
+  "primaryAnswer": "14",
+  "alternativeAnswers": [
+    "14.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Multiply along each diagonal and subtract one product from the other, in the right order.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiply along each diagonal and subtract one product from the other, in the right order."
+    },
+    {
+      "level": "guide",
+      "text": "The main diagonal gives $5 \\times 4$ and the other diagonal gives $2 \\times 3$. Subtract the second from the first."
+    },
+    {
+      "level": "reveal",
+      "text": "So the determinant of the matrix is $20 - 6 = 14$."
+    }
+  ],
+  "explanation": [
+    "The determinant of a $2 \\times 2$ matrix with rows $a, b$ and $c, d$ is $ad - bc$.",
+    "Here the main diagonal product is $5 \\times 4 = 20$ and the other diagonal product is $2 \\times 3 = 6$.",
+    "Subtracting gives $20 - 6 = 14$, so the determinant is $14$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Area of a parallelogram",
+      "steps": [
+        "The determinant is the area of the parallelogram whose sides are the columns $(5, 3)$ and $(2, 4)$.",
+        "That parallelogram fits in a $7$ by $7$ box of area $49$, with corner pieces of total area $12 + 15 + 8 = 35$ left over.",
+        "The area is $49 - 35 = 14$, which matches the determinant $14$."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "determinant"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Compute the determinant of a 2 by 2 matrix.",
+  "topic": "Determinants"
+}

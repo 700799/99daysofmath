@@ -1,0 +1,54 @@
+{
+  "id": "A2.056",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 6,
+  "standard": "A2.RAD.E",
+  "difficulty": 2,
+  "prompt": "Simplify $3\\sqrt{12} + 2\\sqrt{27}$. The answer has the form $k\\sqrt{3}$. What is $k$?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "k=12",
+    "k = 12"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Simplify each radical first, because they may turn into like radicals that can be added.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Simplify each radical first, because they may turn into like radicals that can be added."
+    },
+    {
+      "level": "guide",
+      "text": "Use $\\sqrt{12} = 2\\sqrt{3}$ and $\\sqrt{27} = 3\\sqrt{3}$. Multiply each by the number in front, then add."
+    },
+    {
+      "level": "reveal",
+      "text": "The two terms become $6\\sqrt{3} + 6\\sqrt{3} = 12\\sqrt{3}$, so $k$ is $12$."
+    }
+  ],
+  "explanation": [
+    "Since $12 = 4 \\times 3$, the first radical simplifies to $\\sqrt{12} = 2\\sqrt{3}$.",
+    "Since $27 = 9 \\times 3$, the second radical simplifies to $\\sqrt{27} = 3\\sqrt{3}$.",
+    "After substituting these, the expression becomes $3(2\\sqrt{3}) + 2(3\\sqrt{3}) = 6\\sqrt{3} + 6\\sqrt{3}$.",
+    "Like radicals add like like terms, giving $12\\sqrt{3}$, so $k = 12$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Move the outside numbers in",
+      "steps": [
+        "Square each outside number and move it under the root: $3\\sqrt{12} = \\sqrt{9 \\times 12} = \\sqrt{108}$ and $2\\sqrt{27} = \\sqrt{4 \\times 27} = \\sqrt{108}$.",
+        "The two terms are equal, so the sum is $2\\sqrt{108}$.",
+        "Since $108 = 36 \\times 3$, the sum simplifies to $2 \\times 6\\sqrt{3} = 12\\sqrt{3}$, so $k = 12$."
+      ]
+    }
+  ],
+  "tags": [
+    "adding-radicals",
+    "simplifying-radicals"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Simplify radicals so that like radicals can be added.",
+  "topic": "Adding radicals"
+}

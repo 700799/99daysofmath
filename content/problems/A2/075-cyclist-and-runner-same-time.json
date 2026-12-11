@@ -1,0 +1,57 @@
+{
+  "id": "A2.075",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 5,
+  "standard": "A2.RAT.E.1",
+  "difficulty": 2,
+  "prompt": "A cyclist rides $30$ km at a speed of $x$ km/h. In the same amount of time, a runner covers $12$ km at a speed of $x - 9$ km/h. What is the cyclist's speed $x$, in km/h?",
+  "answerType": "numeric",
+  "primaryAnswer": "15",
+  "alternativeAnswers": [
+    "15 km/h",
+    "x=15",
+    "x = 15",
+    "15.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Time equals distance divided by speed, and the two times are equal.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Time equals distance divided by speed, and the two times are equal."
+    },
+    {
+      "level": "guide",
+      "text": "Write the equal times as $\\dfrac{30}{x} = \\dfrac{12}{x - 9}$, then multiply both sides by $x(x - 9)$ to clear the fractions."
+    },
+    {
+      "level": "reveal",
+      "text": "This gives $30(x - 9) = 12x$, so $18x = 270$ and the cyclist rides at $15$ km/h."
+    }
+  ],
+  "explanation": [
+    "Each time is a distance divided by a speed, so equal times give $\\dfrac{30}{x} = \\dfrac{12}{x - 9}$.",
+    "Multiply both sides by the LCD $x(x - 9)$ to get $30(x - 9) = 12x$.",
+    "Expand to $30x - 270 = 12x$, then collect terms to get $18x = 270$.",
+    "Divide by $18$ to find $x = 15$, so the cyclist rides at $15$ km/h."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare the distances",
+      "steps": [
+        "In equal times, speeds are in the same ratio as distances, and $30 : 12$ simplifies to $5 : 2$.",
+        "So the speeds are $5$ parts and $2$ parts, and they differ by $3$ parts, which equals $9$ km/h.",
+        "One part is $3$ km/h, so the cyclist's speed is $5 \\times 3 = 15$ km/h."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-equation",
+    "rates",
+    "word-problem"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Set up and solve a rational equation from equal travel times.",
+  "topic": "Solving rational equations"
+}

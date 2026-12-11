@@ -1,0 +1,64 @@
+{
+  "id": "A2.026",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 6,
+  "standard": "A2.CPLX.D.1",
+  "difficulty": 2,
+  "prompt": "A hiking map is drawn on the complex plane, where $1$ unit is $1$ kilometer. The camp is at $0$ and a waterfall is at $6 + 8i$. What is the straight-line distance, in kilometers, from the camp to the waterfall?",
+  "answerType": "numeric",
+  "primaryAnswer": "10",
+  "alternativeAnswers": [
+    "10 km",
+    "10.0",
+    "10 kilometers"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Plot the number as a point: the real part is the distance across and the imaginary part is the distance up.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Plot the number as a point: the real part is the distance across and the imaginary part is the distance up."
+    },
+    {
+      "level": "guide",
+      "text": "The point is $6$ across and $8$ up, so the distance is the hypotenuse of a right triangle with legs $6$ and $8$. Set up $\\sqrt{6^2 + 8^2}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The straight-line distance is $\\sqrt{36 + 64} = \\sqrt{100}$, which is $10$ kilometers."
+    }
+  ],
+  "explanation": [
+    "The number $6 + 8i$ is the point $6$ units across and $8$ units up from the camp.",
+    "Those two moves are the legs of a right triangle, and the straight path is its hypotenuse.",
+    "By the Pythagorean theorem the distance is $\\sqrt{6^2 + 8^2} = \\sqrt{100}$.",
+    "So the waterfall is $10$ kilometers from the camp."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Scale a 3-4-5 triangle",
+      "steps": [
+        "The legs $6$ and $8$ are double the legs of the well-known $3$-$4$-$5$ right triangle.",
+        "Doubling every side of that triangle doubles the hypotenuse from $5$ to $10$.",
+        "So the straight-line distance is $10$ kilometers."
+      ]
+    },
+    {
+      "title": "Multiply by the conjugate",
+      "steps": [
+        "The product of a complex number and its conjugate is the square of its distance from $0$.",
+        "Here that product works out to be $(6 + 8i)(6 - 8i) = 36 + 64 = 100$.",
+        "The square root of $100$ is $10$, so the distance is $10$ kilometers."
+      ]
+    }
+  ],
+  "tags": [
+    "complex-plane",
+    "distance",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Find the distance from 0 to a point on the complex plane.",
+  "topic": "The complex plane"
+}

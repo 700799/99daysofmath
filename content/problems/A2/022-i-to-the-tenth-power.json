@@ -1,0 +1,73 @@
+{
+  "id": "A2.022",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 2,
+  "standard": "A2.CPLX.A.2",
+  "difficulty": 1,
+  "prompt": "The powers of $i$ repeat in a cycle of four: $i,\\ -1,\\ -i,\\ 1$. What is $i^{10}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$1$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$i$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$-1$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$-i$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Every group of four factors of $i$ multiplies to $1$, so only the leftover factors matter.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Every group of four factors of $i$ multiplies to $1$, so only the leftover factors matter."
+    },
+    {
+      "level": "guide",
+      "text": "Divide the exponent $10$ by $4$. It goes in twice with a remainder, so $i^{10}$ equals $i$ raised to that remainder."
+    },
+    {
+      "level": "reveal",
+      "text": "The remainder is $2$ and $i^2 = -1$, so the answer is choice C."
+    }
+  ],
+  "explanation": [
+    "Divide the exponent by $4$, because $i^4 = 1$ and full groups of four change nothing.",
+    "Since $10 = 4 \\times 2 + 2$, the power $i^{10}$ equals $(i^4)^2 \\times i^2$, which is just $i^2$.",
+    "By definition $i^2 = -1$, so $i^{10} = -1$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use pairs of i",
+      "steps": [
+        "Group the ten factors in pairs, since each pair is $i^2 = -1$.",
+        "Ten factors make five pairs, so $i^{10} = (-1)^5$.",
+        "An odd power of $-1$ is $-1$, so the answer is choice C."
+      ]
+    }
+  ],
+  "tags": [
+    "imaginary-unit",
+    "powers-of-i",
+    "complex-numbers"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Simplify a power of i using the cycle of four.",
+  "topic": "Powers of i"
+}

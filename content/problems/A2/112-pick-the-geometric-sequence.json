@@ -1,0 +1,72 @@
+{
+  "id": "A2.112",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 2,
+  "standard": "A2.SEQ.B.1",
+  "difficulty": 1,
+  "prompt": "Which sequence is geometric?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$2, 4, 6, 8, \\dots$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3, 6, 12, 24, \\dots$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$1, 4, 9, 16, \\dots$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$10, 7, 4, 1, \\dots$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A geometric sequence multiplies by the same number each step, so divide neighbors and compare.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A geometric sequence multiplies by the same number each step, so divide neighbors and compare."
+    },
+    {
+      "level": "guide",
+      "text": "In choice A the quotients are $4 \\div 2 = 2$ and $6 \\div 4 = 1.5$, which do not match. Test the other choices the same way."
+    },
+    {
+      "level": "reveal",
+      "text": "Only choice B has a constant ratio, which is $2$, so the answer is B."
+    }
+  ],
+  "explanation": [
+    "A geometric sequence has the same ratio between every pair of neighbors.",
+    "In choice B, $6 \\div 3 = 2$, $12 \\div 6 = 2$ and $24 \\div 12 = 2$, so the ratio is always $2$.",
+    "Choices A and D have a constant difference and choice C is the square numbers, so the answer is B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Look at the differences",
+      "steps": [
+        "Choices A and D change by a fixed amount, $+2$ and $-3$, so they are arithmetic.",
+        "Choice C has differences $3, 5, 7$ and ratios $4$ and $2.25$, so it is neither type.",
+        "Choice B doubles every time, which makes it the geometric one."
+      ]
+    }
+  ],
+  "tags": [
+    "sequences",
+    "geometric-sequence"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Recognize a geometric sequence from its terms.",
+  "topic": "Geometric sequences"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "A2.083",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 3,
+  "standard": "A2.EXP.B.1",
+  "difficulty": 2,
+  "prompt": "A phone loses $15\\%$ of its value each year. Each year's value is the previous year's value multiplied by what number? Give a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.85",
+  "alternativeAnswers": [
+    ".85",
+    "0.850",
+    "17/20"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Think about what percent of the value is still there after the drop.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Think about what percent of the value is still there after the drop."
+    },
+    {
+      "level": "guide",
+      "text": "The phone starts each year at $100\\%$ of its value and loses $15\\%$. Subtract to find the percent kept, then write it as a decimal."
+    },
+    {
+      "level": "reveal",
+      "text": "The phone keeps $85\\%$ of its value, so the multiplier is $0.85$."
+    }
+  ],
+  "explanation": [
+    "A drop of $15\\%$ means the phone keeps $100\\% - 15\\% = 85\\%$ of its value.",
+    "Keeping $85\\%$ of an amount is the same as multiplying it by $0.85$.",
+    "So each year's value is the previous value times $0.85$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the factor rule",
+      "steps": [
+        "For a decrease at rate $r$ the factor for one period is $b = 1 - r$.",
+        "Here the rate is $r = 0.15$, so the factor is $b = 1 - 0.15 = 0.85$."
+      ]
+    },
+    {
+      "title": "Test it on 100 dollars",
+      "steps": [
+        "Suppose the phone is worth $100$ dollars at the start of a year.",
+        "It loses $15$ dollars, so it is worth $85$ dollars at the end.",
+        "The ratio of new to old is $85 \\div 100 = 0.85$, which is the multiplier."
+      ]
+    }
+  ],
+  "tags": [
+    "percent-change",
+    "decay-factor",
+    "word-problem"
+  ],
+  "estimatedSeconds": 50,
+  "learningObjective": "Write a percent decrease as a single multiplier.",
+  "topic": "Percent change as a multiplier"
+}

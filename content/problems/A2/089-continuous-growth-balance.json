@@ -1,0 +1,71 @@
+{
+  "id": "A2.089",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 9,
+  "standard": "A2.EXP.E.1",
+  "difficulty": 3,
+  "prompt": "An account starts with $500$ dollars and earns $5\\%$ interest per year, compounded continuously. Use $A = Pe^{rt}$ with $e \\approx 2.718$ to find the balance after $20$ years, to the nearest dollar.",
+  "answerType": "numeric",
+  "primaryAnswer": "1359",
+  "alternativeAnswers": [
+    "1,359",
+    "1359.14",
+    "1359 dollars"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 1,
+  "hint": "Work out the exponent $rt$ before anything else, and notice how simple it turns out to be.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $100$ dollars at $10\\%$ for $10$ years. The exponent is $rt = 0.10 \\cdot 10 = 1$, so $A = 100e^1 \\approx 271.80$ dollars. Find the exponent $rt$ for this problem in the same way."
+    },
+    {
+      "level": "nudge",
+      "text": "Work out the exponent $rt$ before anything else, and notice how simple it turns out to be."
+    },
+    {
+      "level": "guide",
+      "text": "Here $r = 0.05$ and $t = 20$, so the exponent is $rt = 0.05 \\cdot 20$. Put that exponent on $e$ and multiply by $500$."
+    },
+    {
+      "level": "reveal",
+      "text": "The exponent is $1$, so the balance is $A = 500e \\approx 500 \\cdot 2.718 = 1359$ dollars."
+    }
+  ],
+  "explanation": [
+    "Write the rate as a decimal, so $P = 500$, $r = 0.05$ and $t = 20$.",
+    "The exponent on $e$ is the rate times the time, $rt = 0.05 \\cdot 20 = 1$.",
+    "So the balance is $A = 500e^1$, which is just $500e$.",
+    "Using $e \\approx 2.718$ gives a balance of about $A \\approx 500 \\cdot 2.718 = 1359$ dollars."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Estimate, then refine",
+      "steps": [
+        "Since $e$ is a little less than $3$, the balance is a little less than $500 \\cdot 3 = 1500$.",
+        "More exactly, split $2.718$ into two parts: $500 \\cdot 2.7 = 1350$ and $500 \\cdot 0.018 = 9$.",
+        "Adding the two parts gives $1350 + 9 = 1359$ dollars."
+      ]
+    },
+    {
+      "title": "Multiply by 1000, then halve",
+      "steps": [
+        "Multiplying by $500$ is the same as multiplying by $1000$ and then halving.",
+        "First $1000 \\cdot 2.718 = 2718$, which only moves the decimal point.",
+        "Half of $2718$ is $1359$, so the balance is about $1359$ dollars."
+      ]
+    }
+  ],
+  "tags": [
+    "continuous-growth",
+    "number-e",
+    "compound-interest",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Use the continuous growth formula with the number e.",
+  "topic": "The number e and continuous growth"
+}

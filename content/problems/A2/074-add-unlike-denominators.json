@@ -1,0 +1,74 @@
+{
+  "id": "A2.074",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 4,
+  "standard": "A2.RAT.C",
+  "difficulty": 2,
+  "prompt": "Which expression equals $\\dfrac{3}{x} + \\dfrac{2}{x + 1}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\dfrac{5}{2x + 1}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{5x + 3}{x(x + 1)}$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$\\dfrac{5}{x(x + 1)}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{5x + 2}{x(x + 1)}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Fractions can be added only after both are rewritten over the same bottom.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Fractions can be added only after both are rewritten over the same bottom."
+    },
+    {
+      "level": "guide",
+      "text": "The LCD is $x(x + 1)$. Rewrite the fractions as $\\dfrac{3(x + 1)}{x(x + 1)}$ and $\\dfrac{2x}{x(x + 1)}$, then add the tops."
+    },
+    {
+      "level": "reveal",
+      "text": "The tops add to $3x + 3 + 2x = 5x + 3$, so the sum is $\\dfrac{5x + 3}{x(x + 1)}$, choice B."
+    }
+  ],
+  "explanation": [
+    "The bottoms $x$ and $x + 1$ share no factor, so the LCD is $x(x + 1)$.",
+    "Multiply the first fraction by $\\dfrac{x + 1}{x + 1}$ and the second by $\\dfrac{x}{x}$ so that both have the LCD underneath.",
+    "Add the two tops and combine like terms to get $3(x + 1) + 2x = 5x + 3$.",
+    "The sum is $\\dfrac{5x + 3}{x(x + 1)}$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test a value of x",
+      "steps": [
+        "Put $x = 1$ into the original sum to get $3 + 1 = 4$.",
+        "At $x = 1$ the four choices give $\\dfrac{5}{3}$, $\\dfrac{8}{2} = 4$, $\\dfrac{5}{2}$ and $\\dfrac{7}{2}$.",
+        "Only choice B matches the value $4$, so B is the sum."
+      ]
+    }
+  ],
+  "tags": [
+    "add",
+    "rational-expression",
+    "common-denominator"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Add two rational expressions with different denominators.",
+  "topic": "Adding rational expressions"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "A2.053",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 3,
+  "standard": "A2.RAD.C",
+  "difficulty": 2,
+  "prompt": "In simplest form, $\\sqrt{72} = a\\sqrt{2}$. What is the value of $a$?",
+  "answerType": "numeric",
+  "primaryAnswer": "6",
+  "alternativeAnswers": [
+    "a=6",
+    "a = 6"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the largest perfect square that divides the number under the root.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find the largest perfect square that divides the number under the root."
+    },
+    {
+      "level": "guide",
+      "text": "Write $72 = 36 \\times 2$, so $\\sqrt{72} = \\sqrt{36} \\times \\sqrt{2}$. Take the square root of the perfect square."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $\\sqrt{36} = 6$, the simplest form is $6\\sqrt{2}$ and $a$ is $6$."
+    }
+  ],
+  "explanation": [
+    "The largest perfect square dividing $72$ is $36$, because $72 = 36 \\times 2$.",
+    "The product rule splits the root: $\\sqrt{72} = \\sqrt{36} \\times \\sqrt{2}$.",
+    "Taking the square root of $36$ gives $6\\sqrt{2}$, so $a = 6$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use prime factors",
+      "steps": [
+        "Break $72$ into its prime factors, which are $2 \\times 2 \\times 2 \\times 3 \\times 3$.",
+        "Each matching pair leaves the root as one number, so a $2$ and a $3$ come out.",
+        "Outside the root is $2 \\times 3 = 6$ and inside is the leftover $2$, so $a = 6$."
+      ]
+    }
+  ],
+  "tags": [
+    "simplifying-radicals",
+    "product-rule"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Simplify a square root by pulling out a perfect square.",
+  "topic": "Simplifying radicals"
+}

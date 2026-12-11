@@ -1,0 +1,57 @@
+{
+  "id": "A2.087",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 7,
+  "standard": "A2.EXP.D.1",
+  "difficulty": 2,
+  "prompt": "You deposit $1000$ dollars in an account that pays $8\\%$ interest per year, compounded twice a year. Using $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$, what is the balance in dollars after $1$ year?",
+  "answerType": "numeric",
+  "primaryAnswer": "1081.60",
+  "alternativeAnswers": [
+    "1081.6",
+    "1,081.60",
+    "1081.60 dollars"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.01,
+  "hint": "Compounding twice a year splits the yearly rate into two equal parts, one for each half year.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Compounding twice a year splits the yearly rate into two equal parts, one for each half year."
+    },
+    {
+      "level": "guide",
+      "text": "Each half year pays $0.08 \\div 2 = 0.04$, and there are $2$ periods in the year. So the balance is $1000(1.04)^2$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $1.04^2 = 1.0816$, the balance after one year is $1081.60$ dollars."
+    }
+  ],
+  "explanation": [
+    "Here $P = 1000$, $r = 0.08$, $n = 2$ and $t = 1$ are the values to substitute.",
+    "The rate for one period is $\\frac{0.08}{2} = 0.04$, and the number of periods is $2 \\cdot 1 = 2$.",
+    "So the balance is $A = 1000(1.04)^2$, and squaring the factor gives $1.04^2 = 1.0816$.",
+    "Multiplying by the principal gives a balance of $A = 1000 \\cdot 1.0816 = 1081.60$ dollars."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Follow the balance",
+      "steps": [
+        "After six months the bank adds $4\\%$ of $1000$, which is $40$, making $1040$.",
+        "After the next six months it adds $4\\%$ of $1040$, which is $41.60$.",
+        "The balance after one year is $1040 + 41.60 = 1081.60$ dollars."
+      ]
+    }
+  ],
+  "tags": [
+    "compound-interest",
+    "exponential-growth",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Use the compound interest formula with more than one period a year.",
+  "topic": "Compound interest"
+}

@@ -21,6 +21,7 @@ const EXPECTED_BY_DOMAIN: Record<string, { count: number; units: number }> = {
   '6.SP': { count: 100, units: 10 },
   A1: { count: 140, units: 14 },
   GEO: { count: 140, units: 14 },
+  A2: { count: 140, units: 14 },
   TRIG: { count: 140, units: 14 },
   PC: { count: 140, units: 14 },
   SAT: { count: 180, units: 18 },
@@ -29,8 +30,8 @@ const EXPECTED_BY_DOMAIN: Record<string, { count: number; units: number }> = {
 };
 
 describe('problems bank — structure', () => {
-  it('contains exactly 1800 problems', () => {
-    expect(PROBLEMS).toHaveLength(1800);
+  it('contains exactly 1940 problems', () => {
+    expect(PROBLEMS).toHaveLength(1940);
   });
 
   it('every id is globally unique', () => {
@@ -165,7 +166,7 @@ describe('problems bank — units 7-10 quality bar', () => {
   // unit 10. The course-length domains — Algebra 1, Geometry, Trigonometry and
   // Precalculus run to unit 14, SAT Math to unit 18 — each have their own
   // (stricter) bar below.
-  const COURSE_LENGTH: string[] = ['A1', 'GEO', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT'];
+  const COURSE_LENGTH: string[] = ['A1', 'A2', 'GEO', 'TRIG', 'PC', 'SAT', 'CALC', 'STAT'];
   const advanced = PROBLEMS.filter((p) => p.unit >= 7 && !COURSE_LENGTH.includes(p.domain));
 
   it('covers every unit past 6 in the grade-level domains', () => {

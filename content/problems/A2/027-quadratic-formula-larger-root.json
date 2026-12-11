@@ -1,0 +1,56 @@
+{
+  "id": "A2.027",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 7,
+  "standard": "A2.CPLX.E.1",
+  "difficulty": 2,
+  "prompt": "Use the quadratic formula to solve $2x^2 + 5x - 3 = 0$. What is the larger of the two solutions? Give a fraction in lowest terms.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/2",
+  "alternativeAnswers": [
+    "0.5",
+    ".5",
+    "x = 1/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Name the three coefficients with their signs, then work out the number under the square root before anything else.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Name the three coefficients with their signs, then work out the number under the square root before anything else."
+    },
+    {
+      "level": "guide",
+      "text": "Here $a = 2$, $b = 5$ and $c = -3$, so $b^2 - 4ac = 25 + 24$. Put its square root into $x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The solutions are $\\dfrac{-5 \\pm 7}{4}$, which are $\\dfrac{1}{2}$ and $-3$, so the larger one is $\\dfrac{1}{2}$."
+    }
+  ],
+  "explanation": [
+    "Read off $a = 2$, $b = 5$ and $c = -3$ from the equation in standard form.",
+    "The discriminant is $5^2 - 4(2)(-3) = 25 + 24 = 49$, and its square root is $7$.",
+    "The formula gives $x = \\dfrac{-5 \\pm 7}{4}$, so the two solutions are $x = \\dfrac{2}{4} = \\dfrac{1}{2}$ and $x = \\dfrac{-12}{4} = -3$.",
+    "The larger of the two solutions is $\\dfrac{1}{2}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Factor the quadratic",
+      "steps": [
+        "Look for two binomials with product $2x^2 + 5x - 3$; the pair $(2x - 1)(x + 3)$ works.",
+        "Check the middle term: the outer and inner products are $6x$ and $-x$, which combine to $5x$.",
+        "Setting each factor to zero gives $x = \\dfrac{1}{2}$ or $x = -3$, so the larger solution is $\\dfrac{1}{2}$."
+      ]
+    }
+  ],
+  "tags": [
+    "quadratic-formula",
+    "discriminant",
+    "solving-equations"
+  ],
+  "estimatedSeconds": 90,
+  "learningObjective": "Solve a quadratic equation with the quadratic formula.",
+  "topic": "The quadratic formula"
+}

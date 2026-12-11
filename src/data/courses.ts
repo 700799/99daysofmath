@@ -17,6 +17,7 @@ export type CourseId =
   | 'sportsodds'
   | 'precalc'
   | 'trig'
+  | 'algebra2'
   | 'algebra1'
   | 'geometry'
   | 'grade6'
@@ -118,6 +119,17 @@ export const COURSES: Course[] = [
     blurb:
       'Degrees and radians, right-triangle trig, the unit circle, graphs of sine and cosine, the reciprocal and inverse functions, identities, equations, and the Laws of Sines and Cosines.',
     strands: [{ domain: 'TRIG', label: 'Trigonometry' }],
+  },
+  {
+    id: 'algebra2',
+    name: 'Algebra 2',
+    short: 'Algebra 2',
+    emoji: '🧬',
+    color: DOMAIN_COLORS.A2,
+    kicker: 'The second algebra course',
+    blurb:
+      'Function transformations, quadratics and complex numbers, polynomial division and graphs, radicals and rational exponents, rational expressions, exponentials and logarithms, systems and matrices, sequences and series, conic sections, and counting and probability.',
+    strands: [{ domain: 'A2', label: 'Algebra 2' }],
   },
   {
     id: 'algebra1',
@@ -235,6 +247,7 @@ export const COURSE_FIT: Record<CourseId, string> = {
   grade5: 'Still building multiplication, fractions and decimals.',
   grade6: 'Comfortable with fractions and decimals; ready for ratios, negatives and variables.',
   algebra1: 'Can solve with variables and want equations, lines and quadratics.',
+  algebra2: 'Finished Algebra 1 and ready for complex numbers, logarithms and harder functions.',
   geometry: 'Ready for shapes, proof, and reasoning about why things are true.',
   trig: 'Know right triangles and want angles, the unit circle and waves.',
   precalc: 'Finished Algebra 2 and heading toward calculus.',

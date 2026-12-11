@@ -1,0 +1,57 @@
+{
+  "id": "A2.035",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 5,
+  "standard": "A2.POLY.C.2",
+  "difficulty": 2,
+  "prompt": "A square patio has sides of $x$ meters, where $x$ is more than $6$. It is rebuilt $6$ m longer in one direction and $6$ m shorter in the other. By how many square meters is the new patio smaller than the old one?",
+  "answerType": "numeric",
+  "primaryAnswer": "36",
+  "alternativeAnswers": [
+    "36 m^2",
+    "36 square meters",
+    "36.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Write each area as a product, and notice that the new sides are a sum and a difference of the same two numbers.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Write each area as a product, and notice that the new sides are a sum and a difference of the same two numbers."
+    },
+    {
+      "level": "guide",
+      "text": "The old area is $x^2$ and the new area is $(x + 6)(x - 6)$. Expand the new area with the pattern $(a + b)(a - b) = a^2 - b^2$ and compare."
+    },
+    {
+      "level": "reveal",
+      "text": "The new area is $x^2 - 36$, so the new patio is smaller by $36$ square meters."
+    }
+  ],
+  "explanation": [
+    "The old patio is a square, so its area is $x^2$ square meters.",
+    "The new patio measures $x + 6$ by $x - 6$, and $(x + 6)(x - 6) = x^2 - 36$.",
+    "Subtracting the new area from the old one gives $x^2 - (x^2 - 36) = 36$.",
+    "So the new patio is $36$ square meters smaller, whatever the value of $x$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Try a number",
+      "steps": [
+        "Suppose the old side is $10$ meters, so the old area is $100$ square meters.",
+        "The new patio is $16$ by $4$, which has area $64$ square meters.",
+        "The difference is $100 - 64 = 36$ square meters, matching the pattern for any $x$."
+      ]
+    }
+  ],
+  "tags": [
+    "special-products",
+    "difference-of-squares",
+    "area",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Use the sum times difference pattern in context.",
+  "topic": "Special products"
+}

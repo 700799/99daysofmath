@@ -1,0 +1,54 @@
+{
+  "id": "A2.014",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 4,
+  "standard": "A2.QUAD.B.2",
+  "difficulty": 2,
+  "prompt": "Completing the square gives $x^2 - 8x + 21 = (x - 4)^2 + k$. What is $k$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0",
+    "k = 5",
+    "+5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Expand the square on the right and compare its constant with the $21$ on the left.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Expand the square on the right and compare its constant with the $21$ on the left."
+    },
+    {
+      "level": "guide",
+      "text": "The square expands to $(x - 4)^2 = x^2 - 8x + 16$. Ask what must be added to $16$ to reach $21$."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $16 + 5 = 21$, the missing number is $k = 5$."
+    }
+  ],
+  "explanation": [
+    "Half of $-8$ is $-4$ and its square is $16$, so the perfect square is $x^2 - 8x + 16 = (x - 4)^2$.",
+    "The original has $21$ where the perfect square has $16$, a difference of $21 - 16 = 5$.",
+    "That leftover is the constant, so $x^2 - 8x + 21 = (x - 4)^2 + 5$ and $k = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the vertex",
+      "steps": [
+        "The number $k$ is the value of the function at its vertex, where $x = 4$.",
+        "Substituting that input into the left side gives $16 - 32 + 21 = 5$, so $k = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "completing-the-square",
+    "vertex-form",
+    "quadratics"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Complete the square when the leading coefficient is 1.",
+  "topic": "Completing the square"
+}

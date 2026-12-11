@@ -1,0 +1,52 @@
+{
+  "id": "A2.114",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 4,
+  "standard": "A2.SEQ.B.2",
+  "difficulty": 2,
+  "prompt": "A geometric sequence begins $5, 10, 20, \\dots$ What is its $6$th term?",
+  "answerType": "numeric",
+  "primaryAnswer": "160",
+  "alternativeAnswers": [
+    "160.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find the number each term is multiplied by, and count how many multiplications reach the sixth term.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find the number each term is multiplied by, and count how many multiplications reach the sixth term."
+    },
+    {
+      "level": "guide",
+      "text": "The ratio is $2$, and term $6$ is $5$ multiplications after term $1$. Use $a_n = a_1 \\cdot r^{n-1}$."
+    },
+    {
+      "level": "reveal",
+      "text": "So the sixth term of the sequence is $5 \\times 2^5 = 5 \\times 32 = 160$."
+    }
+  ],
+  "explanation": [
+    "Dividing neighbors gives the common ratio $10 \\div 5 = 2$.",
+    "The explicit rule is $a_n = a_1 \\cdot r^{n-1}$, so the term we want is $a_6 = 5 \\cdot 2^5$.",
+    "Since $2^5 = 32$, the sixth term of the sequence is $5 \\times 32 = 160$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "List the terms",
+      "steps": [
+        "Keep doubling from the first term to list six terms: $5, 10, 20, 40, 80, 160$.",
+        "The sixth number in that list is $160$, which agrees with the formula."
+      ]
+    }
+  ],
+  "tags": [
+    "sequences",
+    "geometric-sequence",
+    "explicit-rule"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find a term of a geometric sequence with the explicit rule.",
+  "topic": "Geometric sequences"
+}

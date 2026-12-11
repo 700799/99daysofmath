@@ -1,0 +1,52 @@
+{
+  "id": "A2.132",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 2,
+  "standard": "A2.PROB.B.1",
+  "difficulty": 1,
+  "prompt": "What is the value of $5!$?",
+  "answerType": "numeric",
+  "primaryAnswer": "120",
+  "alternativeAnswers": [
+    "120.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A factorial multiplies a whole number by every whole number below it, down to one.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A factorial multiplies a whole number by every whole number below it, down to one."
+    },
+    {
+      "level": "guide",
+      "text": "Write out $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1$ and multiply from the left, starting with $5 \\times 4$."
+    },
+    {
+      "level": "reveal",
+      "text": "The product is $20 \\times 6 = 120$, so the value of $5!$ is $120$."
+    }
+  ],
+  "explanation": [
+    "The symbol $5!$ means the product of every whole number from $5$ down to $1$, which is $5 \\times 4 \\times 3 \\times 2 \\times 1$.",
+    "Multiply in pairs to keep it simple: $5 \\times 4 = 20$ and $3 \\times 2 \\times 1 = 6$.",
+    "Multiplying the two results gives $20 \\times 6 = 120$, so $5! = 120$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Build up from smaller factorials",
+      "steps": [
+        "Each factorial is the next whole number times the one before: $3! = 6$ and $4! = 4 \\times 6 = 24$.",
+        "One more step of the same kind gives $5! = 5 \\times 4! = 5 \\times 24$.",
+        "Five times $24$ is $120$, so the value of $5!$ is $120$."
+      ]
+    }
+  ],
+  "tags": [
+    "factorials",
+    "arithmetic"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Evaluate a factorial.",
+  "topic": "Factorials"
+}

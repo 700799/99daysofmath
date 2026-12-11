@@ -1,0 +1,70 @@
+{
+  "id": "A2.040",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 10,
+  "standard": "A2.POLY.F.1",
+  "difficulty": 3,
+  "prompt": "A small company's monthly profit, in thousands of dollars, is modeled by $P(x) = x^3 - 7x^2 + 14x - 8$, where $x$ is the number of machines it runs. The company breaks even when $P(x) = 0$, and one break-even point is $x = 1$. What is the largest break-even value of $x$?",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [
+    "x = 4",
+    "4 machines",
+    "4.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "If $P(1) = 0$, the factor theorem says that $x - 1$ is a factor, so dividing by it leaves a simpler polynomial.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $x^2 - 5x + 4$ with the known zero $x = 1$. Dividing by $x - 1$ leaves $x - 4$, so the other zero is $4$. The real problem leaves a quadratic after the division."
+    },
+    {
+      "level": "nudge",
+      "text": "If $P(1) = 0$, the factor theorem says that $x - 1$ is a factor, so dividing by it leaves a simpler polynomial."
+    },
+    {
+      "level": "guide",
+      "text": "Divide by $x - 1$ with synthetic division: use $1$ and the coefficients $1$, $-7$, $14$, $-8$. The bottom row gives a quadratic that you can factor."
+    },
+    {
+      "level": "reveal",
+      "text": "The quotient is $x^2 - 6x + 8 = (x - 2)(x - 4)$, so the zeros are $1$, $2$ and $4$, and the largest is $4$."
+    }
+  ],
+  "explanation": [
+    "Since $P(1) = 0$, the factor theorem says $x - 1$ is a factor of $P(x)$.",
+    "Synthetic division by $x - 1$ gives the bottom row $1$, $-6$, $8$, $0$, so the quotient is $x^2 - 6x + 8$.",
+    "The quotient factors as $(x - 2)(x - 4)$, so the whole polynomial is $P(x) = (x - 1)(x - 2)(x - 4)$.",
+    "The break-even points are $1$, $2$ and $4$, so the largest is $x = 4$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test the likely whole numbers",
+      "steps": [
+        "Whole-number zeros must divide the constant $8$, so try $2$, $4$ and $8$.",
+        "Substituting each one gives $P(2) = 8 - 28 + 28 - 8 = 0$, then $P(4) = 64 - 112 + 56 - 8 = 0$, and $P(8) = 168$.",
+        "A cubic has at most three zeros, and they are $1$, $2$ and $4$, so the largest is $4$."
+      ]
+    },
+    {
+      "title": "Use the sum and the product",
+      "steps": [
+        "For this cubic the three zeros add to $7$ and multiply to $8$.",
+        "One zero is $1$, so the other two add to $6$ and multiply to $8$.",
+        "The numbers $2$ and $4$ do both, so the largest break-even value is $4$."
+      ]
+    }
+  ],
+  "tags": [
+    "factor-theorem",
+    "synthetic-division",
+    "zeros",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Use the factor theorem to factor a cubic completely.",
+  "topic": "The factor theorem"
+}

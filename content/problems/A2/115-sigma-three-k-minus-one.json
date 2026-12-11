@@ -1,0 +1,51 @@
+{
+  "id": "A2.115",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 5,
+  "standard": "A2.SEQ.C.1",
+  "difficulty": 2,
+  "prompt": "Evaluate $\\displaystyle\\sum_{k=1}^{4} (3k - 1)$.",
+  "answerType": "numeric",
+  "primaryAnswer": "26",
+  "alternativeAnswers": [
+    "26.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Sigma means add: substitute each whole number from the bottom value to the top value into the rule.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Sigma means add: substitute each whole number from the bottom value to the top value into the rule."
+    },
+    {
+      "level": "guide",
+      "text": "The values $k = 1, 2, 3, 4$ give the terms $2$, $5$, $8$ and $11$. Now add them."
+    },
+    {
+      "level": "reveal",
+      "text": "Adding the four terms gives $2 + 5 + 8 + 11 = 26$."
+    }
+  ],
+  "explanation": [
+    "The counter $k$ runs through $1$, $2$, $3$ and $4$, and each value goes into $3k - 1$.",
+    "This produces the four terms $2$, $5$, $8$ and $11$, one for each value.",
+    "Adding them gives $2 + 5 + 8 + 11 = 26$, so the sum is $26$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Pair the terms",
+      "steps": [
+        "The four terms are arithmetic, so the first and last add to $2 + 11 = 13$, and so do the middle two.",
+        "Two pairs of $13$ make $26$, which is the same total."
+      ]
+    }
+  ],
+  "tags": [
+    "series",
+    "sigma-notation"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Evaluate a sum written in sigma notation.",
+  "topic": "Sigma notation"
+}

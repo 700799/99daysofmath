@@ -1,0 +1,71 @@
+{
+  "id": "A2.071",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 1,
+  "standard": "A2.RAT.A.1",
+  "difficulty": 1,
+  "prompt": "Which value of $x$ is excluded from the expression $\\dfrac{5}{x - 4}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x = 0$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$x = 5$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x = -4$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$x = 4$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A fraction has no value when its bottom is zero, so look for the input that causes that.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A fraction has no value when its bottom is zero, so look for the input that causes that."
+    },
+    {
+      "level": "guide",
+      "text": "Set the bottom equal to zero by writing $x - 4 = 0$, and solve for $x$."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom is zero when $x = 4$, so the excluded value is $4$, choice D."
+    }
+  ],
+  "explanation": [
+    "Division by zero is undefined, so the bottom $x - 4$ must not be zero.",
+    "Solving $x - 4 = 0$ shows that the bottom is zero only at $x = 4$.",
+    "So $x = 4$ is the excluded value, which is choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test each choice",
+      "steps": [
+        "Put each choice into the bottom: $0 - 4 = -4$, $5 - 4 = 1$ and $-4 - 4 = -8$ are all non-zero.",
+        "Only $x = 4$ gives $4 - 4 = 0$ on the bottom, so $4$ is excluded, choice D."
+      ]
+    }
+  ],
+  "tags": [
+    "excluded-values",
+    "rational-expression"
+  ],
+  "estimatedSeconds": 35,
+  "learningObjective": "Find the excluded value of a simple rational expression.",
+  "topic": "Excluded values"
+}

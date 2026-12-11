@@ -1,0 +1,73 @@
+{
+  "id": "A2.032",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 2,
+  "standard": "A2.POLY.B.1",
+  "difficulty": 1,
+  "prompt": "Add the polynomials: $(3x^2 + 2x - 5) + (x^2 - 6x + 1)$.",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$4x^2 + 8x - 6$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$4x^2 - 4x - 4$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$3x^4 - 4x - 4$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$4x^4 - 4x^2 - 4$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Only like terms combine, and adding like terms never changes the power of $x$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Only like terms combine, and adding like terms never changes the power of $x$."
+    },
+    {
+      "level": "guide",
+      "text": "Group the terms by power: $(3x^2 + x^2)$, then $(2x - 6x)$, then $(-5 + 1)$. Add the coefficients in each group."
+    },
+    {
+      "level": "reveal",
+      "text": "The groups give $4x^2$, $-4x$ and $-4$, so the sum is $4x^2 - 4x - 4$, choice B."
+    }
+  ],
+  "explanation": [
+    "Group the like terms so each power is together: $(3x^2 + x^2) + (2x - 6x) + (-5 + 1)$.",
+    "Add the coefficients in each group while keeping the powers of $x$ the same.",
+    "The sum is $4x^2 - 4x - 4$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test with a number",
+      "steps": [
+        "Put $x = 2$ into the two polynomials: they give $11$ and $-7$, which add to $4$.",
+        "Choice B gives $16 - 8 - 4 = 4$ when $x = 2$, and the other choices give $26$, $36$ and $44$.",
+        "Only choice B matches, so the answer is choice B."
+      ]
+    }
+  ],
+  "tags": [
+    "polynomials",
+    "like-terms",
+    "addition"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Add polynomials by combining like terms.",
+  "topic": "Adding and subtracting polynomials"
+}

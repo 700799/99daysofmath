@@ -15,6 +15,7 @@ const EMOJI_BY_DOMAIN: Record<string, string> = {
   '6.SP': '📊',
   A1: '🚀',
   GEO: '📏',
+  A2: '🧬',
   TRIG: '📡',
   PC: '🎢',
   SAT: '🎯',

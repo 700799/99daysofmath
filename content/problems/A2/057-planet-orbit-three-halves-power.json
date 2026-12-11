@@ -1,0 +1,54 @@
+{
+  "id": "A2.057",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 7,
+  "standard": "A2.RAD.B.2",
+  "difficulty": 2,
+  "prompt": "For planets circling the Sun, the time $T$ for one orbit, in years, is $T = d^{3/2}$, where $d$ is the planet's distance from the Sun in astronomical units. A small planet orbits at $d = 4$. How many years does one orbit take?",
+  "answerType": "numeric",
+  "primaryAnswer": "8",
+  "alternativeAnswers": [
+    "8 years"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Read the exponent as a root and a power: the bottom number is the root and the top number is the power.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Read the exponent as a root and a power: the bottom number is the root and the top number is the power."
+    },
+    {
+      "level": "guide",
+      "text": "Write $4^{3/2}$ as $\\left(\\sqrt{4}\\right)^3$. Find the square root first, and then cube the result."
+    },
+    {
+      "level": "reveal",
+      "text": "The square root of $4$ is $2$ and $2^3 = 8$, so one orbit takes $8$ years."
+    }
+  ],
+  "explanation": [
+    "Substitute the distance into the formula to get $T = 4^{3/2}$.",
+    "The denominator $2$ means square root, so first find $\\sqrt{4} = 2$.",
+    "The numerator $3$ means cube the result, so $2^3 = 8$.",
+    "One orbit of this planet takes $8$ years."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Power first, then root",
+      "steps": [
+        "Cube the distance first to get the larger number $4^3 = 64$.",
+        "Then take the square root, because the exponent has a $2$ underneath: $\\sqrt{64} = 8$.",
+        "Either order gives the same orbit time of $8$ years."
+      ]
+    }
+  ],
+  "tags": [
+    "rational-exponents",
+    "evaluating",
+    "word-problem"
+  ],
+  "estimatedSeconds": 75,
+  "learningObjective": "Evaluate a rational exponent in a formula.",
+  "topic": "Rational exponents"
+}

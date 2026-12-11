@@ -1,0 +1,70 @@
+{
+  "id": "A2.029",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 9,
+  "standard": "A2.CPLX.F.1",
+  "difficulty": 3,
+  "prompt": "A rectangular garden is to be fenced with exactly $40$ m of fence, so its two side lengths are $x$ and $20 - x$ meters. An area of $A$ square meters is possible only if $x(20 - x) = A$ has a real solution. What is the largest possible area $A$?",
+  "answerType": "numeric",
+  "primaryAnswer": "100",
+  "alternativeAnswers": [
+    "100 m^2",
+    "100 square meters",
+    "100.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A quadratic equation has a real solution exactly when its discriminant is zero or positive.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $8$ m of fence, where the sides are $x$ and $4 - x$. Then $x^2 - 4x + A = 0$ has discriminant $16 - 4A$, which is not negative only when $A \\le 4$. Do the same with $20$ in place of $4$."
+    },
+    {
+      "level": "nudge",
+      "text": "A quadratic equation has a real solution exactly when its discriminant is zero or positive."
+    },
+    {
+      "level": "guide",
+      "text": "Rewrite the equation as $x^2 - 20x + A = 0$. Its discriminant is $(-20)^2 - 4(1)(A) = 400 - 4A$. Find the values of $A$ that keep this from being negative."
+    },
+    {
+      "level": "reveal",
+      "text": "The condition $400 - 4A \\ge 0$ gives $A \\le 100$, so the largest possible area is $100$ square meters."
+    }
+  ],
+  "explanation": [
+    "Expand and rearrange $x(20 - x) = A$ into standard form: $x^2 - 20x + A = 0$.",
+    "The discriminant of that equation is $(-20)^2 - 4(1)(A) = 400 - 4A$.",
+    "A real side length exists only when $400 - 4A \\ge 0$, which means $A \\le 100$.",
+    "So the largest possible area is $100$ square meters, reached when the discriminant is exactly zero."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Complete the square",
+      "steps": [
+        "Rewrite the area by completing the square: $20x - x^2 = 100 - (x - 10)^2$.",
+        "The squared part $(x - 10)^2$ is never negative, so the area can never be more than $100$.",
+        "The area equals $100$ square meters when $x = 10$, so that is the largest value."
+      ]
+    },
+    {
+      "title": "Use the symmetry of the sides",
+      "steps": [
+        "The two sides $x$ and $20 - x$ always add to $20$, and swapping them gives the same area.",
+        "The area graph is a parabola that is symmetric about $x = 10$, so its highest point is there.",
+        "At $x = 10$ the garden is a $10$ by $10$ square with area $100$ square meters."
+      ]
+    }
+  ],
+  "tags": [
+    "discriminant",
+    "quadratic-equations",
+    "optimization",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Use the discriminant to decide when a real solution exists.",
+  "topic": "The discriminant"
+}

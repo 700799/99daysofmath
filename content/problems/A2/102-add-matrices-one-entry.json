@@ -1,0 +1,51 @@
+{
+  "id": "A2.102",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 2,
+  "standard": "A2.SYS.C.2",
+  "difficulty": 1,
+  "prompt": "Let $A = \\begin{bmatrix} 3 & -1 \\\\ 2 & 5 \\end{bmatrix}$ and $B = \\begin{bmatrix} 4 & 6 \\\\ -2 & 1 \\end{bmatrix}$. What is the entry in row $1$, column $2$ of $A + B$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Matrices add entry by entry, so you only need the two entries in that one position.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Matrices add entry by entry, so you only need the two entries in that one position."
+    },
+    {
+      "level": "guide",
+      "text": "Row $1$, column $2$ is the top right corner. Those entries are $-1$ in $A$ and $6$ in $B$."
+    },
+    {
+      "level": "reveal",
+      "text": "Adding the two entries gives $-1 + 6 = 5$, so the entry is $5$."
+    }
+  ],
+  "explanation": [
+    "To add two matrices, add the entries that sit in the same position.",
+    "Row $1$, column $2$ is the top right entry, which is $-1$ in $A$ and $6$ in $B$.",
+    "Their sum is $-1 + 6 = 5$, so the entry of $A + B$ is $5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add the whole matrix",
+      "steps": [
+        "Adding every position gives the full sum $A + B = \\begin{bmatrix} 7 & 5 \\\\ 0 & 6 \\end{bmatrix}$.",
+        "The top right entry of that sum, in row $1$ and column $2$, is $5$."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "matrix-addition"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Add two matrices entry by entry.",
+  "topic": "Matrices"
+}

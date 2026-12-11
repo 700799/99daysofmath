@@ -1,0 +1,56 @@
+{
+  "id": "A2.017",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 7,
+  "standard": "A2.QUAD.D.1",
+  "difficulty": 2,
+  "prompt": "A ball is kicked from the ground. Its height in meters after $t$ seconds is $h(t) = -5t^2 + 30t$. After how many seconds does it land back on the ground?",
+  "answerType": "numeric",
+  "primaryAnswer": "6",
+  "alternativeAnswers": [
+    "6 seconds",
+    "6 s",
+    "6.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The ball is on the ground whenever its height is zero, so set the function equal to $0$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The ball is on the ground whenever its height is zero, so set the function equal to $0$."
+    },
+    {
+      "level": "guide",
+      "text": "Factor $-5t^2 + 30t = -5t(t - 6)$. A product is zero when one of its factors is zero."
+    },
+    {
+      "level": "reveal",
+      "text": "The factors give $t = 0$ at the kick and $t = 6$ at the landing, so the answer is $6$ seconds."
+    }
+  ],
+  "explanation": [
+    "Landing means the height is zero, so solve $-5t^2 + 30t = 0$.",
+    "Factoring out the common factor $-5t$ gives $-5t(t - 6) = 0$, so $t = 0$ or $t = 6$.",
+    "The time $t = 0$ is the kick, so the ball lands after $6$ seconds."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Complete the square",
+      "steps": [
+        "Rewrite the height as $-5(t^2 - 6t) = -5(t - 3)^2 + 45$, so the peak is at $t = 3$.",
+        "The flight is symmetric about its peak, so coming down takes as long as going up.",
+        "The ball therefore lands at the time $t = 3 + 3 = 6$ seconds."
+      ]
+    }
+  ],
+  "tags": [
+    "projectile",
+    "zeros",
+    "quadratic-models",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Find when a projectile lands from its height function.",
+  "topic": "Quadratic models"
+}

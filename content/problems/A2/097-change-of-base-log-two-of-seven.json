@@ -1,0 +1,55 @@
+{
+  "id": "A2.097",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 7,
+  "standard": "A2.LOG.D.1",
+  "difficulty": 2,
+  "prompt": "Use $\\log 7 \\approx 0.845$ and $\\log 2 \\approx 0.301$ to find $\\log_2 7$. Round to two decimal places.",
+  "answerType": "numeric",
+  "primaryAnswer": "2.81",
+  "alternativeAnswers": [
+    "2.807",
+    "2.8074"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.01,
+  "hint": "A log in an unusual base can be written as a quotient of two base $10$ logs.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A log in an unusual base can be written as a quotient of two base $10$ logs."
+    },
+    {
+      "level": "guide",
+      "text": "The change of base formula gives $\\log_2 7 = \\frac{\\log 7}{\\log 2} \\approx \\frac{0.845}{0.301}$. Carry out the division."
+    },
+    {
+      "level": "reveal",
+      "text": "The quotient is about $2.807$, so $\\log_2 7 \\approx 2.81$ to two decimal places."
+    }
+  ],
+  "explanation": [
+    "The change of base formula says $\\log_b x = \\frac{\\log x}{\\log b}$.",
+    "Here that gives a quotient of the two given values: $\\log_2 7 = \\frac{\\log 7}{\\log 2} \\approx \\frac{0.845}{0.301}$.",
+    "Dividing gives about $2.807$, which rounds to $2.81$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check by estimating",
+      "steps": [
+        "Since $2^2 = 4$ and $2^3 = 8$, the answer must be between $2$ and $3$.",
+        "Because $7$ is close to $8$, the log should be close to $3$.",
+        "The quotient $0.845 \\div 0.301 \\approx 2.81$ fits that estimate, so it is the answer."
+      ]
+    }
+  ],
+  "tags": [
+    "change-of-base",
+    "logarithms",
+    "evaluate-logs"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Use the change of base formula to evaluate a log in any base.",
+  "topic": "Change of base"
+}

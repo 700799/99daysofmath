@@ -1,0 +1,70 @@
+{
+  "id": "A2.139",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 9,
+  "standard": "A2.PROB.G.1",
+  "difficulty": 3,
+  "prompt": "A bowl holds $6$ red apples and $4$ green apples. Two apples are taken at random, both at once. What is the probability that both are red? Give your answer as a fraction in lowest terms.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/3",
+  "alternativeAnswers": [
+    "15/45",
+    "30/90",
+    "0.333",
+    "0.3333"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Every pair of apples is equally likely, so compare the number of red pairs with the number of all pairs.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a bowl with $3$ red apples and $1$ green apple. There are $_{4}C_{2} = 6$ pairs in all and $_{3}C_{2} = 3$ pairs of red apples, so the probability of two reds is $\\tfrac{3}{6} = \\tfrac{1}{2}$."
+    },
+    {
+      "level": "nudge",
+      "text": "Every pair of apples is equally likely, so compare the number of red pairs with the number of all pairs."
+    },
+    {
+      "level": "guide",
+      "text": "Count all pairs from the $10$ apples with $_{10}C_{2}$, and count the pairs of red apples with $_{6}C_{2}$. Then write the second count over the first."
+    },
+    {
+      "level": "reveal",
+      "text": "There are $15$ red pairs out of $45$ pairs, so the probability is $\\tfrac{15}{45} = \\tfrac{1}{3}$."
+    }
+  ],
+  "explanation": [
+    "The order of the two apples does not matter, so count pairs with combinations.",
+    "All pairs: $_{10}C_{2} = \\dfrac{10 \\times 9}{2} = 45$ pairs can be taken from the bowl.",
+    "Red pairs: $_{6}C_{2} = \\dfrac{6 \\times 5}{2} = 15$ of those pairs are two red apples.",
+    "The probability is $\\dfrac{15}{45}$, which simplifies to $\\dfrac{1}{3}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Take the apples one at a time",
+      "steps": [
+        "The first apple is red with probability $\\tfrac{6}{10}$.",
+        "If it is red, $5$ red apples remain among $9$, so the second is red with probability $\\tfrac{5}{9}$.",
+        "Both must happen, so multiplying the two chances gives $\\tfrac{6}{10} \\times \\tfrac{5}{9} = \\tfrac{30}{90} = \\tfrac{1}{3}$."
+      ]
+    },
+    {
+      "title": "Sort every pair by color",
+      "steps": [
+        "There are $15$ pairs of two reds and $_{4}C_{2} = 6$ pairs of two greens.",
+        "A mixed pair takes one of $6$ reds and one of $4$ greens, which is $6 \\times 4 = 24$ pairs.",
+        "The total is $15 + 6 + 24 = 45$ pairs, and the red pairs are $\\tfrac{15}{45} = \\tfrac{1}{3}$ of them."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "combinations",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Find a probability by counting groups with combinations.",
+  "topic": "Probability with combinations"
+}

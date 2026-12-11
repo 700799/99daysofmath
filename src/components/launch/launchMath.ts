@@ -3,7 +3,7 @@ import { UNIT_COUNT_BY_DOMAIN } from '../../utils/encouragement';
 import type { Domain } from '../../types/problem';
 
 /** Bays run left to right from 5th grade up to the AP courses. */
-export const BAY_ORDER: CourseId[] = ['grade5', 'grade6', 'algebra1', 'geometry', 'trig', 'precalc', 'sat', 'calcab', 'apstats', 'sportsodds'];
+export const BAY_ORDER: CourseId[] = ['grade5', 'grade6', 'algebra1', 'geometry', 'algebra2', 'trig', 'precalc', 'sat', 'calcab', 'apstats', 'sportsodds'];
 
 type StarsByDomain = Partial<Record<Domain, { unitStars: Record<number, number> } | undefined>>;
 

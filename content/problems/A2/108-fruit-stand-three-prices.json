@@ -1,0 +1,70 @@
+{
+  "id": "A2.108",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 8,
+  "standard": "A2.SYS.A.2",
+  "difficulty": 3,
+  "prompt": "At a fruit stand, one bag of apples, one bunch of bananas and one box of cherries cost $10$ dollars in total. Two bags of apples, one bunch of bananas and three boxes of cherries cost $23$ dollars. Three bags of apples, two bunches of bananas and one box of cherries cost $18$ dollars. How many dollars does one box of cherries cost?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5 dollars",
+    "5.0",
+    "5.00"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Use the first equation to cancel the banana term from each of the other two equations.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: if $a + c = 8$ and $a - c = -2$, subtracting the second from the first gives $2c = 10$, so $c = 5$. Aim to shrink the real system down to two equations like these."
+    },
+    {
+      "level": "nudge",
+      "text": "Use the first equation to cancel the banana term from each of the other two equations."
+    },
+    {
+      "level": "guide",
+      "text": "With $a + b + c = 10$, subtract it from $2a + b + 3c = 23$ to get $a + 2c = 13$. Subtract twice it from $3a + 2b + c = 18$ to get $a - c = -2$."
+    },
+    {
+      "level": "reveal",
+      "text": "Subtracting those gives $3c = 15$, so one box of cherries costs $5$ dollars."
+    }
+  ],
+  "explanation": [
+    "Let $a$, $b$ and $c$ be the three prices, so $a + b + c = 10$, $2a + b + 3c = 23$ and $3a + 2b + c = 18$.",
+    "Subtract the first equation from the second to remove $b$, which leaves $a + 2c = 13$.",
+    "Subtract twice the first equation from the third to remove $b$ again, which leaves $a - c = -2$.",
+    "Subtract these two results to remove $a$: $3c = 15$, so one box of cherries costs $5$ dollars."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Substitute for b",
+      "steps": [
+        "From the first equation, $b = 10 - a - c$; put this into the other two equations.",
+        "The second becomes $a + 2c = 13$ and the third becomes $a - c = -2$.",
+        "So $a = c - 2$, and then $c - 2 + 2c = 13$ gives a cherry price of $c = 5$ dollars."
+      ]
+    },
+    {
+      "title": "Eliminate a first",
+      "steps": [
+        "Subtract twice the first equation from the second to remove $a$, leaving $-b + c = 3$.",
+        "Subtract three times the first equation from the third to remove $a$, leaving $-b - 2c = -12$.",
+        "Subtracting these two results leaves $3c = 15$, so again $c = 5$ dollars."
+      ]
+    }
+  ],
+  "tags": [
+    "systems",
+    "three-variables",
+    "elimination",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Model a situation with three linear equations and solve it.",
+  "topic": "Systems in three variables"
+}

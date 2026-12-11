@@ -1,0 +1,68 @@
+{
+  "id": "A2.038",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 8,
+  "standard": "A2.POLY.E.1",
+  "difficulty": 3,
+  "prompt": "When $x^3 + kx^2 - 4x + 3$ is divided by $x - 2$, the remainder is $15$. What is $k$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "k = 3",
+    "3.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The remainder theorem says the remainder on dividing by $x - c$ is the value of the polynomial at $x = c$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: when $x^2 + kx + 1$ is divided by $x - 1$ the remainder is $5$. Substituting $x = 1$ gives $1 + k + 1 = 5$, so $k = 3$. Use the same idea with $x = 2$ here."
+    },
+    {
+      "level": "nudge",
+      "text": "The remainder theorem says the remainder on dividing by $x - c$ is the value of the polynomial at $x = c$."
+    },
+    {
+      "level": "guide",
+      "text": "Substitute $x = 2$ to get $8 + 4k - 8 + 3$, and set that expression equal to $15$. Simplify the left side before solving."
+    },
+    {
+      "level": "reveal",
+      "text": "The equation $4k + 3 = 15$ gives $4k = 12$, so the answer is $k = 3$."
+    }
+  ],
+  "explanation": [
+    "By the remainder theorem, the remainder on dividing by $x - 2$ is the value of the polynomial at $x = 2$.",
+    "Substituting and then simplifying gives $2^3 + k(2)^2 - 4(2) + 3 = 8 + 4k - 8 + 3$, which is $4k + 3$.",
+    "Set the remainder equal to $15$: $4k + 3 = 15$, so $4k = 12$.",
+    "Dividing both sides by $4$ gives the answer $k = 3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Synthetic division with k",
+      "steps": [
+        "Use $2$ in the box with the coefficients $1$, $k$, $-4$, $3$.",
+        "The bottom row is $1$, then $k + 2$, then $-4 + 2(k + 2) = 2k$, then $3 + 4k$.",
+        "The last entry is the remainder, so $3 + 4k = 15$ and $k = 3$."
+      ]
+    },
+    {
+      "title": "Start from k equal to zero",
+      "steps": [
+        "With $k = 0$ the value at $x = 2$ is $8 - 8 + 3 = 3$, so the remainder would be $3$.",
+        "Each increase of $1$ in $k$ adds $2^2 = 4$ to the remainder, and the remainder must rise by $12$.",
+        "Since $12 \\div 4 = 3$, the value of $k$ that is needed is $k = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "remainder-theorem",
+    "polynomials",
+    "solving-equations"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Use the remainder theorem to find an unknown coefficient.",
+  "topic": "The remainder theorem"
+}

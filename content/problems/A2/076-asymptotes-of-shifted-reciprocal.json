@@ -1,0 +1,73 @@
+{
+  "id": "A2.076",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 6,
+  "standard": "A2.RAT.F",
+  "difficulty": 2,
+  "prompt": "What are the asymptotes of the graph of $y = \\dfrac{1}{x - 3} + 5$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x = 3$ and $y = 5$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$x = -3$ and $y = 5$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x = 5$ and $y = 3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$x = 3$ and $y = -5$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The vertical asymptote sits where the bottom is zero, and the horizontal one is the height the curve approaches far from the center.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The vertical asymptote sits where the bottom is zero, and the horizontal one is the height the curve approaches far from the center."
+    },
+    {
+      "level": "guide",
+      "text": "Solve $x - 3 = 0$ for the vertical line. For the horizontal line, think about what $\\dfrac{1}{x - 3}$ gets close to when $x$ is very large."
+    },
+    {
+      "level": "reveal",
+      "text": "The bottom is zero at $x = 3$ and the fraction fades to $0$, leaving $y = 5$, so choice A is correct."
+    }
+  ],
+  "explanation": [
+    "Compare with $y = \\dfrac{1}{x - h} + k$, which has asymptotes $x = h$ and $y = k$.",
+    "Here $h = 3$ because the bottom $x - 3$ is zero at $x = 3$, and $k = 5$ is the number added.",
+    "So the asymptotes are $x = 3$ and $y = 5$, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Shift the parent graph",
+      "steps": [
+        "The graph of $y = \\dfrac{1}{x}$ has asymptotes $x = 0$ and $y = 0$.",
+        "Replacing $x$ with $x - 3$ moves everything right $3$, and adding $5$ moves everything up $5$.",
+        "The asymptotes move with the graph to $x = 3$ and $y = 5$, choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "asymptotes",
+    "reciprocal-function",
+    "graph"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Identify the asymptotes of a shifted reciprocal function.",
+  "topic": "Graph of 1/x"
+}

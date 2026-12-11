@@ -1,0 +1,53 @@
+{
+  "id": "A2.007",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 7,
+  "standard": "A2.FUN.C.1",
+  "difficulty": 2,
+  "prompt": "A taxi ride of $m$ miles costs $C(m) = 2m + 3$ dollars. A ride cost $17$ dollars. Undo the function to find how many miles the ride was.",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [
+    "7 miles",
+    "7.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The inverse works backward: start from the cost and undo each step of the rule in reverse order.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The inverse works backward: start from the cost and undo each step of the rule in reverse order."
+    },
+    {
+      "level": "guide",
+      "text": "Set $2m + 3 = 17$. Undo the $+3$ first by subtracting $3$, and then undo the doubling."
+    },
+    {
+      "level": "reveal",
+      "text": "Subtracting gives $2m = 14$ and halving gives $m = 7$, so the ride was $7$ miles."
+    }
+  ],
+  "explanation": [
+    "The rule doubles the miles and then adds $3$, so the inverse subtracts $3$ and then halves.",
+    "Subtract the fixed fee from the cost: $17 - 3 = 14$ dollars paid for distance.",
+    "Divide by the rate of $2$ dollars per mile: $14 \\div 2 = 7$, so the ride was $7$ miles."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Write the inverse rule",
+      "steps": [
+        "Swap the roles in $c = 2m + 3$ and solve for $m$ to get $m = \\dfrac{c - 3}{2}$.",
+        "Substituting the cost gives $m = \\dfrac{17 - 3}{2} = 7$, so the ride was $7$ miles."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-functions",
+    "linear-functions",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Use an inverse to recover an input from an output.",
+  "topic": "Inverse functions"
+}

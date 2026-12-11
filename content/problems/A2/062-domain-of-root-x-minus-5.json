@@ -1,0 +1,72 @@
+{
+  "id": "A2.062",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 2,
+  "standard": "A2.RAD.H",
+  "difficulty": 1,
+  "prompt": "What is the domain of $f(x) = \\sqrt{x - 5}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x \\ge -5$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$x \\ge 5$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$x \\le 5$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "all real numbers",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A real square root needs the expression under the radical to be zero or more.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A real square root needs the expression under the radical to be zero or more."
+    },
+    {
+      "level": "guide",
+      "text": "Write the condition on the inside as $x - 5 \\ge 0$ and solve it for $x$."
+    },
+    {
+      "level": "reveal",
+      "text": "Adding $5$ to both sides gives $x \\ge 5$, which is choice B."
+    }
+  ],
+  "explanation": [
+    "A square root has a real value only when the inside is $0$ or more.",
+    "So every allowed input must satisfy the condition $x - 5 \\ge 0$.",
+    "Adding $5$ to both sides gives the domain $x \\ge 5$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test numbers on each side of 5",
+      "steps": [
+        "Try $x = 4$: the inside is $-1$, and $\\sqrt{-1}$ is not a real number, so $4$ is not allowed.",
+        "Try $x = 5$ and $x = 9$: the outputs are $\\sqrt{0} = 0$ and $\\sqrt{4} = 2$, so both are allowed.",
+        "The allowed inputs start at $5$ and continue upward, so the domain is $x \\ge 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "domain",
+    "square-root-function"
+  ],
+  "estimatedSeconds": 45,
+  "learningObjective": "Find the domain of a square-root function by setting the radicand at least zero.",
+  "topic": "Domain of a radical function"
+}

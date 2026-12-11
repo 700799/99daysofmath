@@ -1,0 +1,71 @@
+{
+  "id": "A2.130",
+  "domain": "A2",
+  "unit": 13,
+  "orderInUnit": 10,
+  "standard": "A2.CONIC.C.2",
+  "difficulty": 3,
+  "prompt": "The cross-section of a satellite dish is a parabola. The dish is $40$ cm across and $5$ cm deep. The receiver must sit at the focus. How many centimeters above the lowest point of the dish is the focus?",
+  "answerType": "numeric",
+  "primaryAnswer": "20",
+  "alternativeAnswers": [
+    "20.0",
+    "20 cm",
+    "20 centimeters",
+    "p = 20"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Place the lowest point of the dish at the origin and find a point on the rim.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a dish $8$ cm across and $1$ cm deep. With the lowest point at the origin, the rim point is $(4, 1)$. Putting it into $x^2 = 4py$ gives $16 = 4p$, so $p = 4$ and the focus is $4$ cm up."
+    },
+    {
+      "level": "nudge",
+      "text": "Place the lowest point of the dish at the origin and find a point on the rim."
+    },
+    {
+      "level": "guide",
+      "text": "The rim is $20$ cm from the center line and $5$ cm up, so $(20, 5)$ is on the curve. Substitute it into $x^2 = 4py$ and solve for $p$."
+    },
+    {
+      "level": "reveal",
+      "text": "The equation $400 = 20p$ gives $p = 20$, so the focus is $20$ cm above the lowest point."
+    }
+  ],
+  "explanation": [
+    "Put the lowest point of the dish at the origin, so the parabola is $x^2 = 4py$ with focus $(0, p)$.",
+    "The dish is $40$ cm across and $5$ cm deep, so the rim point $(20, 5)$ lies on the curve.",
+    "Substituting the rim point into the equation gives $20^2 = 4p(5)$, which is $400 = 20p$.",
+    "Dividing by $20$ gives $p = 20$, so the focus is $20$ cm above the lowest point."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Start from the form with a",
+      "steps": [
+        "Write the dish as $y = ax^2$ and use the rim point: $5 = a(400)$, so $a = \\tfrac{1}{80}$.",
+        "Solving the focus form for $y$ gives $y = \\tfrac{1}{4p}x^2$, and comparing it with $y = \\tfrac{1}{80}x^2$ shows that $4p = 80$.",
+        "So $p = 20$, and the focus is $20$ cm above the lowest point."
+      ]
+    },
+    {
+      "title": "Confirm with the distance rule",
+      "steps": [
+        "If $p = 20$, the focus is $(0, 20)$ and the directrix is the line $y = -20$.",
+        "The rim point $(20, 5)$ is $\\sqrt{20^2 + 15^2} = 25$ cm from the focus.",
+        "It is also $5 + 20 = 25$ cm from the directrix, so the two distances match and $p = 20$ is correct."
+      ]
+    }
+  ],
+  "tags": [
+    "parabolas",
+    "focus",
+    "modeling",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Model a dish with a parabola and locate its focus.",
+  "topic": "Parabolas"
+}

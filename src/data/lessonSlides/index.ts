@@ -25,6 +25,13 @@ import { CALC_SLIDES_U01_07 } from './calc_u01_07';
 import { CALC_SLIDES_U08_14 } from './calc_u08_14';
 import { STAT_SLIDES_U01_07 } from './stat_u01_07';
 import { STAT_SLIDES_U08_14 } from './stat_u08_14';
+import { A2_SLIDES_U01_02 } from './a2_u01_02';
+import { A2_SLIDES_U03_04 } from './a2_u03_04';
+import { A2_SLIDES_U05_06 } from './a2_u05_06';
+import { A2_SLIDES_U07_08 } from './a2_u07_08';
+import { A2_SLIDES_U09_10 } from './a2_u09_10';
+import { A2_SLIDES_U11_12 } from './a2_u11_12';
+import { A2_SLIDES_U13_14 } from './a2_u13_14';
 import { ODDS_SLIDES_U01_02 } from './odds_u01_02';
 import { ODDS_SLIDES_U03_04 } from './odds_u03_04';
 import { ODDS_SLIDES_U05_06 } from './odds_u05_06';
@@ -62,6 +69,13 @@ export const LESSON_SLIDES: SlideBank = {
   ...CALC_SLIDES_U08_14,
   ...STAT_SLIDES_U01_07,
   ...STAT_SLIDES_U08_14,
+  ...A2_SLIDES_U01_02,
+  ...A2_SLIDES_U03_04,
+  ...A2_SLIDES_U05_06,
+  ...A2_SLIDES_U07_08,
+  ...A2_SLIDES_U09_10,
+  ...A2_SLIDES_U11_12,
+  ...A2_SLIDES_U13_14,
   ...ODDS_SLIDES_U01_02,
   ...ODDS_SLIDES_U03_04,
   ...ODDS_SLIDES_U05_06,

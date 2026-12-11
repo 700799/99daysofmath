@@ -1,0 +1,69 @@
+{
+  "id": "A2.078",
+  "domain": "A2",
+  "unit": 8,
+  "orderInUnit": 8,
+  "standard": "A2.RAT.D",
+  "difficulty": 3,
+  "prompt": "The complex fraction $\\dfrac{\\frac{1}{2} + \\frac{1}{x}}{\\frac{1}{4} - \\frac{1}{x^2}}$ simplifies to $\\dfrac{2x}{x - 2}$ for every allowed $x$. Use the simplified form, or the original, to find its value when $x = 6$.",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3.0",
+    "3/1",
+    "6/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The main fraction bar means division, so find one number for the top and one for the bottom, or use the simplified form.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: $\\dfrac{1/2}{1/4}$ means $\\dfrac{1}{2} \\div \\dfrac{1}{4} = \\dfrac{1}{2} \\times 4 = 2$. A complex fraction is its top divided by its bottom, however long the pieces are."
+    },
+    {
+      "level": "nudge",
+      "text": "The main fraction bar means division, so find one number for the top and one for the bottom, or use the simplified form."
+    },
+    {
+      "level": "guide",
+      "text": "With $x = 6$ the simplified form is $\\dfrac{2 \\times 6}{6 - 2}$. In the original, the top is $\\dfrac{1}{2} + \\dfrac{1}{6}$ and the bottom is $\\dfrac{1}{4} - \\dfrac{1}{36}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The simplified form gives $\\dfrac{12}{4} = 3$, so the value is $3$."
+    }
+  ],
+  "explanation": [
+    "Multiply the top and bottom of the complex fraction by the LCD $4x^2$ to get $\\dfrac{2x^2 + 4x}{x^2 - 4}$.",
+    "Factor to get $\\dfrac{2x(x + 2)}{(x - 2)(x + 2)}$ and cancel $x + 2$, which confirms the form $\\dfrac{2x}{x - 2}$.",
+    "Substitute $x = 6$ into the simplified form to get $\\dfrac{12}{4}$.",
+    "So the value of the complex fraction at $x = 6$ is $3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Substitute into the original",
+      "steps": [
+        "With $x = 6$ the top of the complex fraction is $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$.",
+        "The bottom of the complex fraction is $\\dfrac{1}{4} - \\dfrac{1}{36} = \\dfrac{9}{36} - \\dfrac{1}{36} = \\dfrac{8}{36} = \\dfrac{2}{9}$.",
+        "Dividing the top by the bottom gives $\\dfrac{2}{3} \\div \\dfrac{2}{9} = \\dfrac{2}{3} \\times \\dfrac{9}{2} = 3$."
+      ]
+    },
+    {
+      "title": "Combine, then divide",
+      "steps": [
+        "The top is $\\dfrac{x + 2}{2x}$ and the bottom is $\\dfrac{x^2 - 4}{4x^2}$ when each is written as one fraction.",
+        "Dividing means multiplying by the reciprocal: $\\dfrac{x + 2}{2x} \\cdot \\dfrac{4x^2}{(x - 2)(x + 2)} = \\dfrac{2x}{x - 2}$.",
+        "At $x = 6$ the simplified form has the value $\\dfrac{12}{4} = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "complex-fraction",
+    "rational-expression",
+    "simplify"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Simplify and evaluate a complex fraction.",
+  "topic": "Complex fractions"
+}

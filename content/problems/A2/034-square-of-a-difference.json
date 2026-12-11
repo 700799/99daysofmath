@@ -1,0 +1,74 @@
+{
+  "id": "A2.034",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 4,
+  "standard": "A2.POLY.C.1",
+  "difficulty": 2,
+  "prompt": "Which polynomial equals $(3x - 5)^2$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$9x^2 + 25$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$9x^2 - 25$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$9x^2 - 15x + 25$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$9x^2 - 30x + 25$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The square of a difference has three terms, because the two middle products do not cancel.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The square of a difference has three terms, because the two middle products do not cancel."
+    },
+    {
+      "level": "guide",
+      "text": "Use the pattern $(a - b)^2 = a^2 - 2ab + b^2$ with $a = 3x$ and $b = 5$. Work out the three pieces $a^2$, then $2ab$, then $b^2$."
+    },
+    {
+      "level": "reveal",
+      "text": "The pieces are $9x^2$, $30x$ and $25$, so the result is $9x^2 - 30x + 25$, choice D."
+    }
+  ],
+  "explanation": [
+    "Match the expression to the pattern $(a - b)^2 = a^2 - 2ab + b^2$ with $a = 3x$ and $b = 5$.",
+    "The first term is $(3x)^2 = 9x^2$ and the last term is $5^2 = 25$.",
+    "The middle term is twice the product, with a minus sign: $-2(3x)(5) = -30x$.",
+    "Together these give $9x^2 - 30x + 25$, which is choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test with a number",
+      "steps": [
+        "Put $x = 1$ into the original expression to get $(3 - 5)^2 = 4$.",
+        "At $x = 1$ the four choices give $34$, $-16$, $19$ and $4$.",
+        "Only choice D gives $4$, so the answer is choice D."
+      ]
+    }
+  ],
+  "tags": [
+    "special-products",
+    "polynomials",
+    "multiplication"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Expand the square of a binomial.",
+  "topic": "Special products"
+}

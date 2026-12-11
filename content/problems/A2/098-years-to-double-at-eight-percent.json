@@ -1,0 +1,71 @@
+{
+  "id": "A2.098",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 8,
+  "standard": "A2.LOG.E.2",
+  "difficulty": 3,
+  "prompt": "A savings balance grows by $8\\%$ each year, so after $t$ years it has been multiplied by $1.08^t$. How many years does it take to double? Use $\\log 2 \\approx 0.3010$ and $\\log 1.08 \\approx 0.0334$, and round to the nearest tenth.",
+  "answerType": "numeric",
+  "primaryAnswer": "9.0",
+  "alternativeAnswers": [
+    "9",
+    "9.01",
+    "9.0 years"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "The unknown time is an exponent, so you need logs to bring it down where you can solve for it.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: how long does it take to double at $100\\%$ growth per year? Solve $2^t = 2$, which gives $t = 1$ year. For $8\\%$ growth the factor is $1.08$, so the equation is $1.08^t = 2$."
+    },
+    {
+      "level": "nudge",
+      "text": "The unknown time is an exponent, so you need logs to bring it down where you can solve for it."
+    },
+    {
+      "level": "guide",
+      "text": "Solve $1.08^t = 2$. Taking logs of both sides gives $t \\log 1.08 = \\log 2$, so $t = \\frac{0.3010}{0.0334}$. Carry out that division."
+    },
+    {
+      "level": "reveal",
+      "text": "The quotient is about $9.01$, so the balance doubles in about $9.0$ years."
+    }
+  ],
+  "explanation": [
+    "After $t$ years the balance is $P(1.08)^t$, and doubling means $P(1.08)^t = 2P$.",
+    "Divide both sides by $P$ to get $1.08^t = 2$.",
+    "Take the log of both sides and use the power property: $t \\log 1.08 = \\log 2$.",
+    "Divide to get $t = \\frac{0.3010}{0.0334} \\approx 9.01$, which is $9.0$ years to the nearest tenth."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use change of base",
+      "steps": [
+        "The equation $1.08^t = 2$ says that $t$ is the exponent on $1.08$ that gives $2$.",
+        "By the definition of a log, that exponent is $t = \\log_{1.08} 2$.",
+        "Change of base turns it into the quotient $\\frac{\\log 2}{\\log 1.08} \\approx \\frac{0.3010}{0.0334}$, which is about $9.0$ years."
+      ]
+    },
+    {
+      "title": "Check with repeated squaring",
+      "steps": [
+        "Squaring the yearly factor gives $1.08^2 \\approx 1.166$, the growth over two years.",
+        "Squaring twice more gives the growth over four and eight years: $1.08^4 \\approx 1.360$ and $1.08^8 \\approx 1.851$.",
+        "One more year gives $1.851 \\cdot 1.08 \\approx 1.999$, so doubling takes about $9.0$ years."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-equations",
+    "solve-with-logs",
+    "doubling-time",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Solve an exponential equation with logs to find a doubling time.",
+  "topic": "Solving exponential equations"
+}

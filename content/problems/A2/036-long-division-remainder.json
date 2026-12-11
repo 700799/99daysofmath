@@ -1,0 +1,55 @@
+{
+  "id": "A2.036",
+  "domain": "A2",
+  "unit": 4,
+  "orderInUnit": 6,
+  "standard": "A2.POLY.D.1",
+  "difficulty": 2,
+  "prompt": "Use long division to divide $6x^2 + 7x - 1$ by $2x + 3$. What is the remainder?",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "remainder 2",
+    "2.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Divide the leading terms, multiply the whole divisor by the result, subtract, and then repeat with what is left.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Divide the leading terms, multiply the whole divisor by the result, subtract, and then repeat with what is left."
+    },
+    {
+      "level": "guide",
+      "text": "First $6x^2 \\div 2x = 3x$, and $3x(2x + 3) = 6x^2 + 9x$. Subtracting leaves $-2x - 1$. Now divide $-2x$ by $2x$ and carry on."
+    },
+    {
+      "level": "reveal",
+      "text": "The next quotient term is $-1$, and $(-2x - 1) - (-2x - 3) = 2$, so the remainder is $2$."
+    }
+  ],
+  "explanation": [
+    "Divide the leading terms: $6x^2 \\div 2x = 3x$, the first term of the quotient.",
+    "Multiply and subtract: $(6x^2 + 7x) - (6x^2 + 9x) = -2x$, then bring down the $-1$.",
+    "Divide again to get $-2x \\div 2x = -1$, then subtract to get $(-2x - 1) - (-2x - 3) = 2$.",
+    "The quotient is $3x - 1$ and the remainder is $2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Substitute the zero of the divisor",
+      "steps": [
+        "The divisor $2x + 3$ is zero when $x = -\\dfrac{3}{2}$, and the remainder equals the dividend at that value.",
+        "Substituting that value into the dividend gives $6 \\times \\dfrac{9}{4} + 7 \\times \\left(-\\dfrac{3}{2}\\right) - 1 = 13.5 - 10.5 - 1$.",
+        "That equals $2$, so the remainder is $2$."
+      ]
+    }
+  ],
+  "tags": [
+    "long-division",
+    "polynomials",
+    "remainder"
+  ],
+  "estimatedSeconds": 100,
+  "learningObjective": "Divide polynomials with long division.",
+  "topic": "Long division"
+}

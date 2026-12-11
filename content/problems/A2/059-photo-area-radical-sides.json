@@ -1,0 +1,68 @@
+{
+  "id": "A2.059",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 9,
+  "standard": "A2.RAD.E.1",
+  "difficulty": 3,
+  "prompt": "A rectangular photo measures $\\left(\\sqrt{12} + \\sqrt{3}\\right)$ inches by $\\left(\\sqrt{27} - \\sqrt{3}\\right)$ inches. What is its area in square inches?",
+  "answerType": "numeric",
+  "primaryAnswer": "18",
+  "alternativeAnswers": [
+    "18 square inches",
+    "18 in^2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Simplify each radical first, combine the like radicals inside each bracket, and then multiply the two lengths.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: a rectangle measuring $\\sqrt{8}$ by $\\sqrt{2}$. Multiply under one root: $\\sqrt{8 \\times 2} = \\sqrt{16} = 4$ square inches."
+    },
+    {
+      "level": "nudge",
+      "text": "Simplify each radical first, combine the like radicals inside each bracket, and then multiply the two lengths."
+    },
+    {
+      "level": "guide",
+      "text": "Use $\\sqrt{12} = 2\\sqrt{3}$ and $\\sqrt{27} = 3\\sqrt{3}$. The sides become $3\\sqrt{3}$ and $2\\sqrt{3}$. Multiply them."
+    },
+    {
+      "level": "reveal",
+      "text": "The area is $3\\sqrt{3} \\times 2\\sqrt{3} = 6 \\times 3 = 18$ square inches."
+    }
+  ],
+  "explanation": [
+    "Simplify the two larger radicals: $\\sqrt{12} = 2\\sqrt{3}$ and $\\sqrt{27} = 3\\sqrt{3}$.",
+    "The length is $2\\sqrt{3} + \\sqrt{3} = 3\\sqrt{3}$ and the width is $3\\sqrt{3} - \\sqrt{3} = 2\\sqrt{3}$.",
+    "Multiply the outside numbers and the roots separately: $3 \\times 2 = 6$ and $\\sqrt{3} \\times \\sqrt{3} = 3$.",
+    "The area of the photo is $6 \\times 3 = 18$ square inches."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Expand with the distributive property",
+      "steps": [
+        "Multiply every term by every term: $\\sqrt{12}\\sqrt{27} - \\sqrt{12}\\sqrt{3} + \\sqrt{3}\\sqrt{27} - \\sqrt{3}\\sqrt{3}$.",
+        "These four products simplify to whole numbers: $\\sqrt{324} = 18$, $\\sqrt{36} = 6$, $\\sqrt{81} = 9$ and $3$.",
+        "So the area is $18 - 6 + 9 - 3 = 18$ square inches."
+      ]
+    },
+    {
+      "title": "Estimate with decimals",
+      "steps": [
+        "With $\\sqrt{3} \\approx 1.732$, the length is about $3.464 + 1.732 = 5.196$ inches.",
+        "In the same way, the width is about $5.196 - 1.732 = 3.464$ inches.",
+        "Their product is about $18.0$, which confirms the exact area of $18$ square inches."
+      ]
+    }
+  ],
+  "tags": [
+    "multiplying-radicals",
+    "adding-radicals",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130,
+  "learningObjective": "Combine and multiply radical expressions in an area problem.",
+  "topic": "Multiplying radicals"
+}

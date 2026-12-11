@@ -1,0 +1,72 @@
+{
+  "id": "A2.106",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 6,
+  "standard": "A2.SYS.D.1",
+  "difficulty": 2,
+  "prompt": "Which matrix is the product $\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\begin{bmatrix} 1 & 4 \\\\ 2 & 5 \\end{bmatrix}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\begin{bmatrix} 2 & 4 \\\\ 0 & 15 \\end{bmatrix}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\begin{bmatrix} 2 & 13 \\\\ 4 & 17 \\end{bmatrix}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\begin{bmatrix} 4 & 13 \\\\ 6 & 15 \\end{bmatrix}$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$\\begin{bmatrix} 3 & 5 \\\\ 2 & 8 \\end{bmatrix}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Each entry of a product is one row of the first matrix times one column of the second.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Each entry of a product is one row of the first matrix times one column of the second."
+    },
+    {
+      "level": "guide",
+      "text": "The top left entry is row $1$ times column $1$: $2(1) + 1(2)$. Build the other three entries the same way."
+    },
+    {
+      "level": "reveal",
+      "text": "The four entries are $4$, $13$, $6$ and $15$, which is choice C."
+    }
+  ],
+  "explanation": [
+    "Row $1$ times column $1$ is $2(1) + 1(2) = 4$, and row $1$ times column $2$ is $2(4) + 1(5) = 13$.",
+    "Row $2$ times column $1$ is $0(1) + 3(2) = 6$, and row $2$ times column $2$ is $0(4) + 3(5) = 15$.",
+    "The product has rows $4, 13$ and $6, 15$, which is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Rule out the others",
+      "steps": [
+        "Choice A multiplies matching entries and choice D adds them, and neither is a matrix product.",
+        "Choice B is the product in the opposite order, and its top left entry is $1(2) + 4(0) = 2$.",
+        "The true top left entry is $2(1) + 1(2) = 4$, and only choice C has it."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "matrix-multiplication"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Multiply two 2 by 2 matrices.",
+  "topic": "Matrix multiplication"
+}

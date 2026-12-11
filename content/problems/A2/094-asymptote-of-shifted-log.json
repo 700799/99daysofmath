@@ -1,0 +1,74 @@
+{
+  "id": "A2.094",
+  "domain": "A2",
+  "unit": 10,
+  "orderInUnit": 4,
+  "standard": "A2.LOG.B.1",
+  "difficulty": 2,
+  "prompt": "What is the vertical asymptote of the graph of $y = \\log_2 (x - 3)$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x = 3$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$x = 0$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x = -3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$y = 3$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The graph of a log dives down at the edge of its domain, where the input of the log reaches $0$.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The graph of a log dives down at the edge of its domain, where the input of the log reaches $0$."
+    },
+    {
+      "level": "guide",
+      "text": "The input here is $x - 3$. Set $x - 3 = 0$ to find where the edge of the domain is."
+    },
+    {
+      "level": "reveal",
+      "text": "The input is $0$ at $x = 3$, so the asymptote is $x = 3$, which is choice A."
+    }
+  ],
+  "explanation": [
+    "The parent graph $y = \\log_2 x$ has the vertical asymptote $x = 0$.",
+    "Replacing $x$ with $x - 3$ shifts the whole graph $3$ units to the right.",
+    "The asymptote shifts with it, so it is the line $x = 3$, which is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the domain",
+      "steps": [
+        "A log needs a positive input, so $x - 3 > 0$, which means $x > 3$.",
+        "The graph exists only to the right of $3$ and drops steeply as $x$ gets close to $3$.",
+        "That boundary line $x = 3$ is the vertical asymptote."
+      ]
+    }
+  ],
+  "tags": [
+    "log-graphs",
+    "asymptote",
+    "domain",
+    "transformations"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find the vertical asymptote of a horizontally shifted log graph.",
+  "topic": "Graphs of log functions"
+}

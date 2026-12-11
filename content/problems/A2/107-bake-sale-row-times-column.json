@@ -1,0 +1,53 @@
+{
+  "id": "A2.107",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 7,
+  "standard": "A2.SYS.D.2",
+  "difficulty": 2,
+  "prompt": "A bake sale lists its prices in the row matrix $\\begin{bmatrix} 3 & 2 \\end{bmatrix}$: a muffin costs $3$ dollars and a cookie costs $2$ dollars. Saturday's sales are the column matrix $\\begin{bmatrix} 20 \\\\ 15 \\end{bmatrix}$: $20$ muffins and $15$ cookies. Multiply the row by the column. How many dollars did the sale take in?",
+  "answerType": "numeric",
+  "primaryAnswer": "90",
+  "alternativeAnswers": [
+    "90 dollars",
+    "90.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A row times a column means multiply the matching pairs and then add the results.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A row times a column means multiply the matching pairs and then add the results."
+    },
+    {
+      "level": "guide",
+      "text": "Pair each price with its quantity: $3 \\times 20$ for muffins and $2 \\times 15$ for cookies."
+    },
+    {
+      "level": "reveal",
+      "text": "The sale took in $60 + 30 = 90$ dollars in total."
+    }
+  ],
+  "explanation": [
+    "A row times a column multiplies the first entries together, then the second entries, and adds the two products.",
+    "The muffins bring in $3 \\times 20 = 60$ dollars and the cookies bring in $2 \\times 15 = 30$ dollars.",
+    "Adding gives $60 + 30 = 90$, so the sale took in $90$ dollars."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Think in sets",
+      "steps": [
+        "One muffin and one cookie together cost $5$ dollars, so $15$ such sets cost $75$ dollars.",
+        "The $5$ extra muffins add $5 \\times 3 = 15$ dollars, for a total of $90$ dollars."
+      ]
+    }
+  ],
+  "tags": [
+    "matrices",
+    "matrix-multiplication",
+    "word-problem"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Use a row times a column to find a total.",
+  "topic": "Matrix multiplication"
+}

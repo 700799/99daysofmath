@@ -125,6 +125,7 @@ describe('every course is taught with pictures, not just prose', () => {
       PC: 14,
       SAT: 18,
       GEO: 14,
+      A2: 14,
       TRIG: 14,
       CALC: 14,
       STAT: 14,

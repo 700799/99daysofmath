@@ -1,0 +1,69 @@
+{
+  "id": "A2.068",
+  "domain": "A2",
+  "unit": 7,
+  "orderInUnit": 8,
+  "standard": "A2.RAD.L",
+  "difficulty": 3,
+  "prompt": "Let $f(x) = (x - 1)^2 + 2$ for $x \\ge 1$. Find $f^{-1}(18)$.",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "x=5",
+    "x = 5",
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The inverse runs the function backward: find the input whose output is the given number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $g(x) = x^2$ for $x \\ge 0$. To find $g^{-1}(9)$, ask which allowed input gives the output $9$. That is $3$. The real problem asks the same question with a longer rule."
+    },
+    {
+      "level": "nudge",
+      "text": "The inverse runs the function backward: find the input whose output is the given number."
+    },
+    {
+      "level": "guide",
+      "text": "Solve $(x - 1)^2 + 2 = 18$. Subtract $2$ first, then take a square root, keeping in mind that $x \\ge 1$."
+    },
+    {
+      "level": "reveal",
+      "text": "From $(x - 1)^2 = 16$ and $x \\ge 1$ we get $x - 1 = 4$, so $f^{-1}(18) = 5$."
+    }
+  ],
+  "explanation": [
+    "The value $f^{-1}(18)$ is the input $x$ for which $f(x) = 18$, so solve $(x - 1)^2 + 2 = 18$.",
+    "Subtract $2$ from both sides to get $(x - 1)^2 = 16$.",
+    "Because $x \\ge 1$, the quantity $x - 1$ is not negative, so $x - 1 = 4$ and not $-4$.",
+    "Adding $1$ to both sides gives $x = 5$, so the answer is $f^{-1}(18) = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find the inverse rule first",
+      "steps": [
+        "Swap the letters in $y = (x - 1)^2 + 2$ to get $x = (y - 1)^2 + 2$, then solve for $y$.",
+        "Subtracting $2$ and taking the positive root gives $y = 1 + \\sqrt{x - 2}$, so $f^{-1}(x) = 1 + \\sqrt{x - 2}$.",
+        "Then put $18$ into the inverse rule to get $f^{-1}(18) = 1 + \\sqrt{16} = 1 + 4 = 5$."
+      ]
+    },
+    {
+      "title": "Undo the steps in reverse",
+      "steps": [
+        "The function subtracts $1$, then squares, then adds $2$, so the inverse undoes these in the opposite order.",
+        "Start from $18$ and subtract $2$ to get $16$, then take the positive square root to get $4$.",
+        "Finally add $1$ to get $5$, so the answer is $f^{-1}(18) = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-functions",
+    "power-function",
+    "square-root"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Evaluate the inverse of a restricted quadratic function.",
+  "topic": "Inverses of power functions"
+}

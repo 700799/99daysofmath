@@ -1,0 +1,69 @@
+{
+  "id": "A2.028",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 8,
+  "standard": "A2.CPLX.E.2",
+  "difficulty": 3,
+  "prompt": "The solutions of $x^2 - 6x + 34 = 0$ are the complex numbers $a + bi$ and $a - bi$ with $b > 0$. What is $b$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "b = 5",
+    "5i",
+    "5.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A negative discriminant means the square root in the quadratic formula is an imaginary number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $x^2 + 9 = 0$ first. Then $x^2 = -9$, so $x = \\pm 3i$. The real problem works the same way once the formula has dealt with the middle term."
+    },
+    {
+      "level": "nudge",
+      "text": "A negative discriminant means the square root in the quadratic formula is an imaginary number."
+    },
+    {
+      "level": "guide",
+      "text": "Here $a = 1$, $b = -6$ and $c = 34$, so the discriminant is $36 - 136 = -100$. Write its square root with $i$ and divide the whole top by $2$."
+    },
+    {
+      "level": "reveal",
+      "text": "The solutions are $\\dfrac{6 \\pm 10i}{2} = 3 \\pm 5i$, so the imaginary part is $b = 5$."
+    }
+  ],
+  "explanation": [
+    "The discriminant is $(-6)^2 - 4(1)(34) = 36 - 136 = -100$, which is negative.",
+    "Its square root is $\\sqrt{-100} = 10i$, an imaginary number.",
+    "The quadratic formula gives $x = \\dfrac{6 \\pm 10i}{2}$, and dividing both parts by $2$ gives $x = 3 \\pm 5i$.",
+    "The imaginary part of the solutions is therefore $b = 5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Complete the square",
+      "steps": [
+        "Move the constant across to get $x^2 - 6x = -34$, then add $9$ to both sides.",
+        "The equation becomes $(x - 3)^2 = -25$, and taking square roots gives $x - 3 = \\pm 5i$.",
+        "The solutions are $3 \\pm 5i$, which means the value asked for is $b = 5$."
+      ]
+    },
+    {
+      "title": "Use the sum and the product",
+      "steps": [
+        "The two solutions add to $6$, and $(a + bi) + (a - bi) = 2a$, so $a = 3$.",
+        "The two solutions multiply to $34$, and $(a + bi)(a - bi) = a^2 + b^2$, so $9 + b^2 = 34$.",
+        "That gives $b^2 = 25$, and since $b$ is positive, $b = 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "quadratic-formula",
+    "complex-solutions",
+    "discriminant"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Solve a quadratic equation whose solutions are complex.",
+  "topic": "The quadratic formula"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "A2.136",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 6,
+  "standard": "A2.PROB.E.1",
+  "difficulty": 2,
+  "prompt": "Which expression is equal to $(a + b)^3$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$a^3 + b^3$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$a^3 + 3a^2b + 3ab^2 + b^3$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$a^3 + a^2b + ab^2 + b^3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$a^3 + 3ab + b^3$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The coefficients of a binomial power come from one row of Pascal's triangle.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The coefficients of a binomial power come from one row of Pascal's triangle."
+    },
+    {
+      "level": "guide",
+      "text": "Row $3$ of the triangle is $1, 3, 3, 1$. Attach falling powers of $a$ and rising powers of $b$ so that the exponents in each term add to $3$."
+    },
+    {
+      "level": "reveal",
+      "text": "The expansion is $a^3 + 3a^2b + 3ab^2 + b^3$, which is choice B."
+    }
+  ],
+  "explanation": [
+    "The binomial theorem uses row $3$ of Pascal's triangle, which is $1, 3, 3, 1$, as the coefficients.",
+    "The powers of $a$ fall from $3$ to $0$ while the powers of $b$ rise from $0$ to $3$.",
+    "Putting these together gives $a^3 + 3a^2b + 3ab^2 + b^3$, which is choice B."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test with numbers",
+      "steps": [
+        "A true identity works for every value, so let $a = 1$ and $b = 1$, which makes $(a + b)^3 = 2^3 = 8$.",
+        "The four choices give $2$, $8$, $4$ and $5$ in that order.",
+        "Only choice B gives $8$, so it is the correct expansion."
+      ]
+    }
+  ],
+  "tags": [
+    "binomial-theorem",
+    "pascals-triangle",
+    "expanding"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Expand a binomial cube with row 3 of Pascal's triangle.",
+  "topic": "Binomial theorem"
+}

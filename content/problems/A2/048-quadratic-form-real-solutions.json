@@ -1,0 +1,68 @@
+{
+  "id": "A2.048",
+  "domain": "A2",
+  "unit": 5,
+  "orderInUnit": 8,
+  "standard": "A2.POLY.L",
+  "difficulty": 3,
+  "prompt": "How many real solutions does the equation $x^4 - 5x^2 - 36 = 0$ have?",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "two"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Treat $x^2$ as a single quantity, solve the quadratic, and then check which values can be a real square.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one: $x^4 - 16 = 0$. It factors as $(x^2 - 4)(x^2 + 4) = 0$. Only $x^2 = 4$ gives real answers, $x = 2$ and $x = -2$, so there are $2$ real solutions."
+    },
+    {
+      "level": "nudge",
+      "text": "Treat $x^2$ as a single quantity, solve the quadratic, and then check which values can be a real square."
+    },
+    {
+      "level": "guide",
+      "text": "Let $u = x^2$, so $u^2 - 5u - 36 = 0$ and $(u - 9)(u + 4) = 0$. Now ask whether $x^2 = 9$ and $x^2 = -4$ have real solutions."
+    },
+    {
+      "level": "reveal",
+      "text": "Only $x^2 = 9$ works, giving $x = 3$ and $x = -3$, so there are $2$ real solutions."
+    }
+  ],
+  "explanation": [
+    "Let $u = x^2$, which turns the equation into the quadratic $u^2 - 5u - 36 = 0$.",
+    "This factors as $(u - 9)(u + 4) = 0$, so the two values are $u = 9$ and $u = -4$.",
+    "The equation $x^2 = 9$ has two real solutions, $x = 3$ and $x = -3$.",
+    "The equation $x^2 = -4$ has no real solution because a real square is never negative.",
+    "So the original equation has $2$ real solutions."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Factor without substituting",
+      "steps": [
+        "Factor directly as $(x^2 - 9)(x^2 + 4) = 0$ and check by multiplying out.",
+        "The first bracket is a difference of squares, $(x - 3)(x + 3)$, which gives two real zeros.",
+        "The second bracket $x^2 + 4$ is at least $4$ for every real $x$, so the total is $2$ real solutions."
+      ]
+    },
+    {
+      "title": "Think about the graph",
+      "steps": [
+        "The graph of $y = x^4 - 5x^2 - 36$ is symmetric about the $y$-axis and both ends rise.",
+        "At $x = 0$ the output is $-36$, and the lowest points are lower still, so the curve stays below the axis between its two arms.",
+        "Each rising arm crosses the axis exactly once, which gives $2$ real solutions."
+      ]
+    }
+  ],
+  "tags": [
+    "quadratic-form",
+    "factoring",
+    "real-solutions"
+  ],
+  "estimatedSeconds": 110,
+  "learningObjective": "Solve a quartic in quadratic form and keep only the real solutions.",
+  "topic": "Quadratic form"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "A2.086",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 6,
+  "standard": "A2.EXP.B.2",
+  "difficulty": 2,
+  "prompt": "A town has $8000$ people and its population grows by $5\\%$ each year. How many people live there after $2$ years?",
+  "answerType": "numeric",
+  "primaryAnswer": "8820",
+  "alternativeAnswers": [
+    "8,820",
+    "8820 people",
+    "8820.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A percent increase each year is one multiplication, used once for every year.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A percent increase each year is one multiplication, used once for every year."
+    },
+    {
+      "level": "guide",
+      "text": "Growth of $5\\%$ means multiplying by $1.05$. For two years the population is $8000 \\cdot 1.05^2$. Find $1.05^2$ first."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $1.05^2 = 1.1025$, the population is $8000 \\cdot 1.1025 = 8820$ people."
+    }
+  ],
+  "explanation": [
+    "Growing by $5\\%$ means multiplying by $1 + 0.05 = 1.05$ each year.",
+    "After two years the population is $8000 \\cdot 1.05^2$.",
+    "Squaring the factor gives $1.05^2 = 1.1025$ for the two years together.",
+    "Multiplying by the starting population gives $8000 \\cdot 1.1025 = 8820$ people."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "One year at a time",
+      "steps": [
+        "In the first year the town gains $5\\%$ of $8000$, which is $400$, reaching $8400$.",
+        "In the second year it gains $5\\%$ of $8400$, which is $420$.",
+        "Adding gives $8400 + 420 = 8820$ people after two years."
+      ]
+    }
+  ],
+  "tags": [
+    "percent-change",
+    "exponential-growth",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80,
+  "learningObjective": "Model repeated percent growth with an exponential function.",
+  "topic": "Percent change as a multiplier"
+}

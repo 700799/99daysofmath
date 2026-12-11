@@ -1,0 +1,52 @@
+{
+  "id": "A2.051",
+  "domain": "A2",
+  "unit": 6,
+  "orderInUnit": 1,
+  "standard": "A2.RAD.A",
+  "difficulty": 1,
+  "prompt": "Evaluate $\\sqrt[3]{-125}$.",
+  "answerType": "numeric",
+  "primaryAnswer": "-5",
+  "alternativeAnswers": [
+    "−5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A cube root asks which number, used as a factor three times, gives the number inside.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A cube root asks which number, used as a factor three times, gives the number inside."
+    },
+    {
+      "level": "guide",
+      "text": "You know $5 \\times 5 \\times 5 = 125$. Decide what sign the root needs so that the cube comes out negative."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $(-5)^3 = -125$, the cube root is $-5$."
+    }
+  ],
+  "explanation": [
+    "The cube root of $-125$ is the number whose cube is $-125$.",
+    "Since $5^3 = 125$, and a negative number cubed stays negative, try $-5$.",
+    "Checking by multiplying, $(-5)(-5)(-5) = 25 \\times (-5) = -125$, so the answer is $-5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Pull out the negative",
+      "steps": [
+        "Write $-125$ as $-1 \\times 125$ and take the cube root of each factor.",
+        "The cube root of $-1$ is $-1$, and the cube root of $125$ is $5$.",
+        "Multiplying the two roots together gives the answer $-5$."
+      ]
+    }
+  ],
+  "tags": [
+    "nth-roots",
+    "cube-root"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Evaluate an odd root of a negative number.",
+  "topic": "nth roots"
+}

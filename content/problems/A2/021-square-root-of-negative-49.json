@@ -1,0 +1,54 @@
+{
+  "id": "A2.021",
+  "domain": "A2",
+  "unit": 3,
+  "orderInUnit": 1,
+  "standard": "A2.CPLX.A.1",
+  "difficulty": 1,
+  "prompt": "The square root of a negative number can be written with the imaginary unit $i$, where $i^2 = -1$. If $\\sqrt{-49} = bi$ with $b$ positive, what is $b$?",
+  "answerType": "numeric",
+  "primaryAnswer": "7",
+  "alternativeAnswers": [
+    "7i",
+    "b = 7"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Split the negative number into a positive number times $-1$, then take the square root of each part.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Split the negative number into a positive number times $-1$, then take the square root of each part."
+    },
+    {
+      "level": "guide",
+      "text": "Write $\\sqrt{-49} = \\sqrt{49} \\times \\sqrt{-1}$. The second root is $i$, so you only need the first root."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $\\sqrt{49} = 7$, the root is $7i$ and so $b = 7$."
+    }
+  ],
+  "explanation": [
+    "Write $-49$ as $49 \\times (-1)$ so the negative sign is separated from the size of the number.",
+    "Take the root of each factor: $\\sqrt{49} = 7$ and $\\sqrt{-1} = i$ by the definition of $i$.",
+    "So $\\sqrt{-49} = 7i$, which means the value of $b$ is $7$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check by squaring",
+      "steps": [
+        "If the root is $bi$, then squaring it must give back $-49$.",
+        "Squaring gives $(bi)^2 = b^2 i^2 = -b^2$, so the number we need has $b^2 = 49$.",
+        "The positive number whose square is $49$ is $7$, so $b = 7$."
+      ]
+    }
+  ],
+  "tags": [
+    "imaginary-unit",
+    "square-roots",
+    "complex-numbers"
+  ],
+  "estimatedSeconds": 40,
+  "learningObjective": "Write the square root of a negative number using i.",
+  "topic": "The imaginary unit"
+}

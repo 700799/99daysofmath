@@ -1,0 +1,51 @@
+{
+  "id": "A2.111",
+  "domain": "A2",
+  "unit": 12,
+  "orderInUnit": 1,
+  "standard": "A2.SEQ.A.1",
+  "difficulty": 1,
+  "prompt": "The sequence $4, 9, 14, 19, \\dots$ is arithmetic. What is the next term?",
+  "answerType": "numeric",
+  "primaryAnswer": "24",
+  "alternativeAnswers": [
+    "24.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Find what is added to get from each term to the next, then add it once more.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Find what is added to get from each term to the next, then add it once more."
+    },
+    {
+      "level": "guide",
+      "text": "The differences are $9 - 4$, $14 - 9$ and $19 - 14$. They are all the same number."
+    },
+    {
+      "level": "reveal",
+      "text": "The common difference is $5$, so the next term is $19 + 5 = 24$."
+    }
+  ],
+  "explanation": [
+    "An arithmetic sequence adds the same number, the common difference, at every step.",
+    "Here $9 - 4 = 5$ and $14 - 9 = 5$, so the common difference is $5$.",
+    "Adding it to the last term gives $19 + 5 = 24$ as the next term."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the explicit rule",
+      "steps": [
+        "The rule is $a_n = 4 + 5(n - 1)$, and the next term is the fifth one.",
+        "Substituting $n = 5$ into that rule gives $4 + 5(4) = 24$, the same answer."
+      ]
+    }
+  ],
+  "tags": [
+    "sequences",
+    "arithmetic-sequence"
+  ],
+  "estimatedSeconds": 30,
+  "learningObjective": "Extend an arithmetic sequence.",
+  "topic": "Arithmetic sequences"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "A2.134",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 4,
+  "standard": "A2.PROB.D.1",
+  "difficulty": 2,
+  "prompt": "Evaluate $_{8}C_{3}$, the number of ways to choose $3$ things from $8$ when order does not matter.",
+  "answerType": "numeric",
+  "primaryAnswer": "56",
+  "alternativeAnswers": [
+    "56.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Count the ordered picks first, then remove the repeats that differ only in order.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Count the ordered picks first, then remove the repeats that differ only in order."
+    },
+    {
+      "level": "guide",
+      "text": "There are $8 \\times 7 \\times 6$ ordered picks of $3$. Each group of $3$ appears $3! = 6$ times in that count, so divide by $6$."
+    },
+    {
+      "level": "reveal",
+      "text": "Dividing the ordered picks by six gives $336 \\div 6 = 56$."
+    }
+  ],
+  "explanation": [
+    "The formula is $_{8}C_{3} = \\dfrac{8!}{3!\\,5!}$, and the $5!$ cancels the tail of $8!$.",
+    "After that cancelling, what is left is $\\dfrac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = \\dfrac{336}{6}$.",
+    "Dividing $336$ by $6$ gives $56$, so the value is $_{8}C_{3} = 56$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add two entries of Pascal's triangle",
+      "steps": [
+        "Row $7$ of Pascal's triangle, counting the top as row $0$, is $1, 7, 21, 35, 35, 21, 7, 1$.",
+        "Each entry of row $8$ is the sum of the two above it, so $_{8}C_{3} = {}_{7}C_{2} + {}_{7}C_{3}$.",
+        "That sum is $21 + 35 = 56$, which matches the formula."
+      ]
+    }
+  ],
+  "tags": [
+    "combinations",
+    "factorials",
+    "pascals-triangle"
+  ],
+  "estimatedSeconds": 70,
+  "learningObjective": "Evaluate a combination.",
+  "topic": "Combinations"
+}

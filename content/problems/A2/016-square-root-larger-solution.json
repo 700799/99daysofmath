@@ -1,0 +1,54 @@
+{
+  "id": "A2.016",
+  "domain": "A2",
+  "unit": 2,
+  "orderInUnit": 6,
+  "standard": "A2.QUAD.C.1",
+  "difficulty": 2,
+  "prompt": "The equation $(x - 2)^2 = 49$ has two solutions. What is the larger one?",
+  "answerType": "numeric",
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "9.0",
+    "x = 9"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A squared quantity equals $49$ when the quantity itself is the positive or the negative square root.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A squared quantity equals $49$ when the quantity itself is the positive or the negative square root."
+    },
+    {
+      "level": "guide",
+      "text": "Take square roots to get $x - 2 = 7$ or $x - 2 = -7$. Solve each small equation for $x$."
+    },
+    {
+      "level": "reveal",
+      "text": "The solutions are $9$ and $-5$, so the larger one is $9$."
+    }
+  ],
+  "explanation": [
+    "Taking the square root of both sides gives $x - 2 = \\pm 7$, because $7^2$ and $(-7)^2$ both equal $49$.",
+    "Adding $2$ to each case gives $x = 2 + 7 = 9$ or $x = 2 - 7 = -5$.",
+    "The larger of the two solutions is $9$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Distances on a number line",
+      "steps": [
+        "The equation says the distance from $x$ to $2$, squared, is $49$, so that distance is $7$.",
+        "Seven steps to the right of $2$ is $9$, and seven steps to the left is $-5$.",
+        "The larger solution is the one on the right, $9$."
+      ]
+    }
+  ],
+  "tags": [
+    "square-roots",
+    "solving-quadratics",
+    "quadratics"
+  ],
+  "estimatedSeconds": 55,
+  "learningObjective": "Solve a quadratic equation by taking square roots.",
+  "topic": "Solving by square roots"
+}

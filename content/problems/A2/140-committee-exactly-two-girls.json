@@ -1,0 +1,70 @@
+{
+  "id": "A2.140",
+  "domain": "A2",
+  "unit": 14,
+  "orderInUnit": 10,
+  "standard": "A2.PROB.G.2",
+  "difficulty": 3,
+  "prompt": "A club has $5$ girls and $3$ boys. A committee of $3$ members is chosen at random. What is the probability that the committee has exactly $2$ girls? Give your answer as a fraction in lowest terms.",
+  "answerType": "fraction",
+  "primaryAnswer": "15/28",
+  "alternativeAnswers": [
+    "30/56",
+    "0.536",
+    "0.5357"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A committee with exactly two girls must also contain one boy, and each part is chosen separately.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a club with $2$ girls and $2$ boys and a committee of $2$. There are $_{4}C_{2} = 6$ committees, and $2 \\times 2 = 4$ of them have exactly one girl and one boy, so that probability is $\\tfrac{4}{6} = \\tfrac{2}{3}$."
+    },
+    {
+      "level": "nudge",
+      "text": "A committee with exactly two girls must also contain one boy, and each part is chosen separately."
+    },
+    {
+      "level": "guide",
+      "text": "Choose $2$ of the $5$ girls in $_{5}C_{2}$ ways and $1$ of the $3$ boys in $_{3}C_{1}$ ways, and multiply. Compare with all $_{8}C_{3}$ committees."
+    },
+    {
+      "level": "reveal",
+      "text": "There are $10 \\times 3 = 30$ such committees out of $56$, so the probability is $\\tfrac{30}{56} = \\tfrac{15}{28}$."
+    }
+  ],
+  "explanation": [
+    "All committees: $_{8}C_{3} = \\dfrac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56$ groups of three can be chosen.",
+    "Two girls can be chosen in $_{5}C_{2} = 10$ ways, and one boy in $_{3}C_{1} = 3$ ways.",
+    "Any pair of girls can join any boy, so there are $10 \\times 3 = 30$ committees with exactly $2$ girls.",
+    "The probability is $\\dfrac{30}{56}$, which simplifies to $\\dfrac{15}{28}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Choose the members one at a time",
+      "steps": [
+        "The order girl, girl, boy has probability $\\tfrac{5}{8} \\times \\tfrac{4}{7} \\times \\tfrac{3}{6} = \\tfrac{60}{336}$.",
+        "The boy could be chosen first, second or third, and each of these three orders has the same probability.",
+        "Adding the three equal chances, the probability is $3 \\times \\tfrac{60}{336} = \\tfrac{180}{336} = \\tfrac{15}{28}$."
+      ]
+    },
+    {
+      "title": "Check by counting every case",
+      "steps": [
+        "Committees with $0$, $1$, $2$ and $3$ girls number $1$, $5 \\times 3 = 15$, $10 \\times 3 = 30$ and $10$.",
+        "These add to $1 + 15 + 30 + 10 = 56$, which matches the count of all committees.",
+        "The case with exactly $2$ girls is $30$ of the $56$, which is $\\tfrac{15}{28}$."
+      ]
+    }
+  ],
+  "tags": [
+    "probability",
+    "combinations",
+    "counting-principle",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150,
+  "learningObjective": "Find the probability of a mixed group using products of combinations.",
+  "topic": "Probability with combinations"
+}

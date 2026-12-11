@@ -1,0 +1,70 @@
+{
+  "id": "A2.110",
+  "domain": "A2",
+  "unit": 11,
+  "orderInUnit": 10,
+  "standard": "A2.SYS.B.2",
+  "difficulty": 3,
+  "prompt": "A ball is kicked from the bottom of a hill. Measured in meters, the ball follows the path $y = -x^2 + 8x$ and the hillside follows $y = 2x$, where $x$ is the horizontal distance from the kick. How many meters above the starting point is the ball when it lands on the hill?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12 m",
+    "12 meters",
+    "12.0"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The ball lands where its path and the hillside have the same height, so set the two rules equal.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try a smaller one first: $y = -x^2 + 4x$ and $y = x$ meet where $-x^2 + 4x = x$, so $x^2 - 3x = 0$ and $x = 0$ or $x = 3$. The landing point is $(3, 3)$. Do the same with the real equations."
+    },
+    {
+      "level": "nudge",
+      "text": "The ball lands where its path and the hillside have the same height, so set the two rules equal."
+    },
+    {
+      "level": "guide",
+      "text": "Setting $-x^2 + 8x = 2x$ and moving everything to one side gives $x^2 - 6x = 0$. Factor out $x$."
+    },
+    {
+      "level": "reveal",
+      "text": "The landing point has $x = 6$, and the hill is $2(6) = 12$ meters high there."
+    }
+  ],
+  "explanation": [
+    "The ball is on the hill where both rules give the same height, so $-x^2 + 8x = 2x$.",
+    "Rearranging gives $x^2 - 6x = 0$, which factors as $x(x - 6) = 0$, so $x = 0$ or $x = 6$.",
+    "The solution $x = 0$ is the kick itself, so the ball lands at $x = 6$.",
+    "The height there is $y = 2(6) = 12$, so the ball lands $12$ meters above the start."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Table of values",
+      "steps": [
+        "Compare heights at whole distances: at $x = 5$ the ball is at $15$ and the hill at $10$, so the ball is still in the air.",
+        "At $x = 6$ the ball is at $-36 + 48 = 12$ and the hill is at $12$, so they meet.",
+        "The landing height is therefore $12$ meters."
+      ]
+    },
+    {
+      "title": "Height above the hill",
+      "steps": [
+        "The gap between ball and hill is $(-x^2 + 8x) - 2x = -x^2 + 6x = x(6 - x)$.",
+        "This gap is zero at $x = 0$ and again at $x = 6$, where the ball has come back to the hill.",
+        "Using the path at $x = 6$ gives a height of $-36 + 48 = 12$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "systems",
+    "line-and-parabola",
+    "quadratics",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120,
+  "learningObjective": "Solve a system of a line and a parabola in context.",
+  "topic": "Line and parabola"
+}

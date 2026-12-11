@@ -1,0 +1,54 @@
+{
+  "id": "A2.004",
+  "domain": "A2",
+  "unit": 1,
+  "orderInUnit": 4,
+  "standard": "A2.FUN.A.3",
+  "difficulty": 2,
+  "prompt": "The function $g(x) = \\sqrt{x - 5} + 2$ only accepts inputs that keep the square root real. What is the smallest number in the domain of $g$?",
+  "answerType": "numeric",
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5.0",
+    "x = 5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "A square root of a negative number is not real, so the expression under the root must be zero or more.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A square root of a negative number is not real, so the expression under the root must be zero or more."
+    },
+    {
+      "level": "guide",
+      "text": "Write the condition $x - 5 \\ge 0$ and solve it for $x$ by adding $5$ to both sides."
+    },
+    {
+      "level": "reveal",
+      "text": "The condition gives $x \\ge 5$, so the smallest input allowed is $5$."
+    }
+  ],
+  "explanation": [
+    "The square root needs the inside, $x - 5$, to be at least $0$.",
+    "Adding $5$ to both sides of $x - 5 \\ge 0$ gives the domain $x \\ge 5$.",
+    "The domain starts at $5$, so the smallest number in it is $5$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Shift the parent graph",
+      "steps": [
+        "The parent $y = \\sqrt{x}$ starts at $x = 0$ and runs to the right.",
+        "Replacing $x$ with $x - 5$ shifts the whole graph right $5$, and the $+2$ only moves it up.",
+        "The shifted graph starts at $x = 5$, which is the smallest input."
+      ]
+    }
+  ],
+  "tags": [
+    "domain",
+    "square-root",
+    "parent-functions"
+  ],
+  "estimatedSeconds": 55,
+  "learningObjective": "Find the domain of a square root function.",
+  "topic": "Domain and range"
+}

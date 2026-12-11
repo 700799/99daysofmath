@@ -1,0 +1,73 @@
+{
+  "id": "A2.084",
+  "domain": "A2",
+  "unit": 9,
+  "orderInUnit": 4,
+  "standard": "A2.EXP.C.1",
+  "difficulty": 2,
+  "prompt": "What is the horizontal asymptote of the graph of $y = 4\\left(\\frac{1}{2}\\right)^x + 3$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$y = 0$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$y = 4$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$y = 7$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$y = 3$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Ask what happens to the power part of the function when $x$ becomes very large.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Ask what happens to the power part of the function when $x$ becomes very large."
+    },
+    {
+      "level": "guide",
+      "text": "As $x$ grows, $4\\left(\\frac{1}{2}\\right)^x$ shrinks toward $0$. See what the whole expression gets close to when that part is nearly $0$."
+    },
+    {
+      "level": "reveal",
+      "text": "The outputs approach $0 + 3$, so the asymptote is $y = 3$, which is choice D."
+    }
+  ],
+  "explanation": [
+    "The graph of $y = 4\\left(\\frac{1}{2}\\right)^x$ has the horizontal asymptote $y = 0$.",
+    "Adding $3$ shifts every point of the graph up by $3$ units.",
+    "The asymptote moves up with the graph, so it is $y = 3$, which is choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Try large inputs",
+      "steps": [
+        "At $x = 10$ the power part is $4 \\div 1024$, which is about $0.004$.",
+        "So the output is about $3.004$, and bigger inputs bring it even closer to $3$.",
+        "The outputs approach $3$ but stay above it, so the asymptote is $y = 3$."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential-graphs",
+    "asymptote",
+    "transformations"
+  ],
+  "estimatedSeconds": 60,
+  "learningObjective": "Find the horizontal asymptote of a vertically shifted exponential graph.",
+  "topic": "Graphs of exponential functions"
+}
