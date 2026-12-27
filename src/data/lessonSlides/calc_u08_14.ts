@@ -1353,7 +1353,7 @@ const speedFig = (): SlideArt => {
     b += at(ax, t + 1, v / 2, `${v} × 2`, { color: SKY, size: 12 });
   }
   for (const [t, v] of data) b += dot(ax.X(t), ax.Y(v), 5, AMB);
-  b += at(ax, 6, 22, '22 unused', { dx: 10, dy: 4, color: ROSE, anchor: 'start' });
+  b += at(ax, 6, 22, '22 unused', { dy: -10, color: ROSE });
   b += at(ax, 3, 24.5, '(10 + 14 + 20) × 2 = 88 m', { color: VIO, size: 12 });
   return art('Four speedometer readings at two second intervals, with three left-edge rectangles of heights 10, 14 and 20 shaded under them', b, 'Each rectangle is speed × time = distance. The last reading never gets used in a left sum.');
 };

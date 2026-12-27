@@ -16,6 +16,7 @@ import { ReadAloud } from './ReadAloud';
 import { DOMAIN_EMOJI } from '../types/problem';
 import { stickerById } from '../utils/encouragement';
 import { Mascot } from './Mascot';
+import { Scripts } from './MathProse';
 import { ArtView, CompareView, FormulaView, RichText, StepsView, TableView } from './SlideBlocks';
 
 interface Props {
@@ -485,7 +486,7 @@ function ConceptPage({ lesson }: { lesson: Lesson }) {
             <span className="shrink-0 w-7 h-7 rounded-full bg-accent-soft text-accent font-display font-extrabold text-sm flex items-center justify-center">
               {i + 1}
             </span>
-            <span className="text-[15px] text-ink leading-snug">{s}</span>
+            <span className="text-[15px] text-ink leading-snug"><Scripts text={s} /></span>
           </li>
         ))}
       </ol>
@@ -530,7 +531,7 @@ function SlidePage({ slide }: { slide: LessonSlide }) {
         <ReadAloud text={[slide.head, slide.body]} label="" />
       </div>
 
-      <h3 className="mt-3 text-[22px] font-display font-extrabold leading-tight text-ink">{slide.head}</h3>
+      <h3 className="mt-3 text-[22px] font-display font-extrabold leading-tight text-ink"><Scripts text={slide.head} /></h3>
 
       {/* The picture first — it is the point of the card. */}
       {lead && <div className={`mt-3 rounded-2xl border-2 px-2 py-3 ${st.card}`}>{lead}</div>}
@@ -565,7 +566,7 @@ function SlidePage({ slide }: { slide: LessonSlide }) {
       {slide.alt && (
         <div className="mt-3 rounded-2xl border-2 border-ok/40 bg-ok-soft px-3 py-2.5">
           <div className="font-display text-[11px] font-extrabold uppercase tracking-wider text-ok">
-            🔁 Another way · {slide.alt.title}
+            🔁 Another way · <Scripts text={slide.alt.title} />
           </div>
           <RichText text={slide.alt.text} className="mt-1" />
         </div>
@@ -594,7 +595,7 @@ function ExamplePage({
       <PageTitle eyebrow={`Worked example ${index + 1} of ${total}`} title="Try in your head first" />
       <div className="mt-3 rounded-2xl bg-surface-2 border-2 border-line p-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="text-base font-display font-extrabold text-ink flex-1">{ex.q}</div>
+          <div className="text-base font-display font-extrabold text-ink flex-1"><Scripts text={ex.q} /></div>
           <ReadAloud
             text={open ? [ex.q, ...ex.steps, `Answer: ${ex.answer}`] : [ex.q]}
             label=""
@@ -613,13 +614,13 @@ function ExamplePage({
                   <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xs font-extrabold text-on-accent">
                     {i + 1}
                   </span>
-                  <span className="min-w-0 flex-1 text-[15px] leading-snug text-ink">{s}</span>
+                  <span className="min-w-0 flex-1 text-[15px] leading-snug text-ink"><Scripts text={s} /></span>
                 </li>
               ))}
             </ol>
             {ansShown ? (
               <div className="mt-3 inline-flex items-center gap-1.5 bg-ok-soft text-ok font-display font-extrabold text-sm rounded-full px-3 py-1">
-                ✅ Answer: {ex.answer}
+                ✅ Answer: <Scripts text={ex.answer} />
               </div>
             ) : (
               <button
@@ -663,7 +664,7 @@ function PracticePage({
     <div>
       <PageTitle eyebrow={`Try it · question ${index + 1} of ${total}`} title="Your turn" />
       <div className="mt-3 rounded-2xl border-2 border-line p-4">
-        <div className="text-base font-display font-extrabold text-ink">{item.q}</div>
+        <div className="text-base font-display font-extrabold text-ink"><Scripts text={item.q} /></div>
         <div className="mt-3 flex gap-2">
           <input
             type="text"
@@ -705,12 +706,12 @@ function PracticePage({
                   <span className="text-ink-dim font-display font-bold w-4 shrink-0">
                     {i + 1}.
                   </span>
-                  <span>{s}</span>
+                  <span><Scripts text={s} /></span>
                 </li>
               ))}
             </ol>
             <div className="mt-2 inline-flex items-center gap-1.5 bg-ok-soft text-ok font-display font-extrabold text-sm rounded-full px-3 py-1">
-              Answer: {item.answers[0]}
+              Answer: <Scripts text={item.answers[0]} />
             </div>
           </div>
         )}
@@ -738,7 +739,7 @@ export function HintLadder({ steps, shown, onMore }: { steps: string[]; shown: n
               <span className="shrink-0 font-display text-xs font-extrabold uppercase tracking-wide text-warn">
                 Hint {i + 1}
               </span>
-              <span>{s}</span>
+              <span><Scripts text={s} /></span>
             </li>
           ))}
         </ol>
@@ -767,7 +768,7 @@ function WatchOutPage({ lesson, hasPractice }: { lesson: Lesson; hasPractice: bo
           <div className="text-3xl">⚠️</div>
           <ReadAloud text={lesson.watchOut} label="" />
         </div>
-        <p className="text-sm text-warn mt-1.5 leading-snug">{lesson.watchOut}</p>
+        <p className="text-sm text-warn mt-1.5 leading-snug"><Scripts text={lesson.watchOut} /></p>
       </div>
       <div className="mt-3 text-sm text-ink-muted text-center">
         {hasPractice ? 'Ready? Finish to earn XP and start practice.' : 'Tap finish to earn your XP.'}
