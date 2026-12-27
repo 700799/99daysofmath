@@ -401,9 +401,11 @@ describe.each([
 ] as const)('problems bank — %s quality bar', (domain, strands, wordShare) => {
   const bank = PROBLEMS.filter((p) => p.domain === domain);
 
-  it('is a 14-unit course of 140 problems, 10 per unit', () => {
-    expect(bank).toHaveLength(140);
-    for (let u = 1; u <= 14; u++) {
+  const units = domain === 'CALC' ? 17 : 14;
+
+  it('has ten problems in every unit', () => {
+    expect(bank).toHaveLength(units * 10);
+    for (let u = 1; u <= units; u++) {
       expect(bank.filter((p) => p.unit === u), `${domain} unit ${u}`).toHaveLength(10);
     }
   });

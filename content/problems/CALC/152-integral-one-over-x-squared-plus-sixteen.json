@@ -1,0 +1,70 @@
+{
+  "id": "CALC.152",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 2,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 1,
+  "prompt": "Which expression equals $\\displaystyle\\int \\frac{1}{x^2 + 16}\\,dx$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\arctan\\dfrac{x}{4} + C$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{1}{4}\\arctan\\dfrac{x}{4} + C$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$\\ln(x^2 + 16) + C$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\arcsin\\dfrac{x}{4} + C$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A constant over a sum of squares matches one of the inverse trig forms. Which one, and what goes in front?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A constant over a sum of squares matches one of the inverse trig forms. Which one, and what goes in front?"
+    },
+    {
+      "level": "guide",
+      "text": "Match the denominator $x^2 + 16$ with $x^2 + a^2$, so $a = 4$. Then use the arctangent form $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C$."
+    },
+    {
+      "level": "reveal",
+      "text": "With $a = 4$ the antiderivative is $\\frac{1}{4}\\arctan\\frac{x}{4} + C$, choice B."
+    }
+  ],
+  "explanation": [
+    "The denominator is a sum of squares and the top is constant, so this is the arctangent form with $a^2 = 16$ and $a = 4$.",
+    "The formula puts $\\frac{1}{a}$ in front and $\\frac{x}{a}$ inside, which gives $\\frac{1}{4}\\arctan\\frac{x}{4} + C$.",
+    "That is choice B. Choice A forgets the factor in front, choice C would need $2x$ on top, and choice D belongs to $\\frac{1}{\\sqrt{16 - x^2}}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Differentiate to check",
+      "steps": [
+        "The derivative of $\\frac{1}{4}\\arctan\\frac{x}{4}$ is $\\frac{1}{4} \\cdot \\frac{1}{1 + x^2/16} \\cdot \\frac{1}{4}$ by the chain rule.",
+        "Multiply the top and bottom by $16$ to simplify it to $\\frac{1}{16 + x^2}$, which is the integrand.",
+        "The other choices do not differentiate to the integrand, so choice B is the answer."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-trig",
+    "antiderivative"
+  ],
+  "estimatedSeconds": 45
+}

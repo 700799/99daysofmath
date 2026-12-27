@@ -1,0 +1,68 @@
+{
+  "id": "CALC.159",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 9,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 3,
+  "prompt": "The integral $\\displaystyle\\int_1^2 \\frac{1}{\\sqrt{3 + 2x - x^2}}\\,dx$ equals $k\\pi$. Find $k$ as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/6",
+  "alternativeAnswers": [
+    "0.1667",
+    "0.167"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "Complete the square under the root. Because $x^2$ has a minus sign, factor out $-1$ from the $x$-terms first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $\\int_0^1 \\frac{1}{\\sqrt{4 - u^2}}\\,du$. Here $a = 2$, so it equals $\\arcsin\\frac{1}{2} - \\arcsin 0$. Now look for a shift that turns your integral into this shape."
+    },
+    {
+      "level": "nudge",
+      "text": "Complete the square under the root. Because $x^2$ has a minus sign, factor out $-1$ from the $x$-terms first."
+    },
+    {
+      "level": "guide",
+      "text": "Write $3 + 2x - x^2 = 4 - (x - 1)^2$. With $u = x - 1$ the limits become $0$ and $1$, and an antiderivative is $\\arcsin\\frac{u}{2}$. Evaluate it at both limits."
+    },
+    {
+      "level": "reveal",
+      "text": "The value of the integral is $\\arcsin\\frac{1}{2} = \\frac{\\pi}{6}$, so $k = \\frac{1}{6}$."
+    }
+  ],
+  "explanation": [
+    "Complete the square under the root: $3 + 2x - x^2 = 3 - (x^2 - 2x) = 3 - \\left[(x - 1)^2 - 1\\right] = 4 - (x - 1)^2$.",
+    "Substitute $u = x - 1$, so $du = dx$. The limits change to $u = 0$ and $u = 1$, and the integral becomes $\\int_0^1 \\frac{du}{\\sqrt{4 - u^2}}$.",
+    "This is the arcsine form with $a = 2$, so its value is $\\left[\\arcsin\\frac{u}{2}\\right]_0^1 = \\arcsin\\frac{1}{2} - \\arcsin 0$.",
+    "In radians, $\\arcsin\\frac{1}{2} = \\frac{\\pi}{6}$ and $\\arcsin 0 = 0$, so the integral is $\\frac{\\pi}{6}$ and $k = \\frac{1}{6}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Stay in x",
+      "steps": [
+        "An antiderivative written in $x$ is $\\arcsin\\frac{x - 1}{2}$, and its derivative is $\\frac{1}{\\sqrt{4 - (x - 1)^2}}$, which is the integrand.",
+        "Plug in the original limits: at $x = 2$ it is $\\arcsin\\frac{1}{2} = \\frac{\\pi}{6}$, and at $x = 1$ it is $\\arcsin 0 = 0$.",
+        "The difference is $\\frac{\\pi}{6}$, so the number multiplying $\\pi$ is $\\frac{1}{6}$."
+      ]
+    },
+    {
+      "title": "Check the size",
+      "steps": [
+        "At $x = 1$ the integrand is $\\frac{1}{\\sqrt{4}} = 0.5$, and at $x = 2$ it is $\\frac{1}{\\sqrt{3}} \\approx 0.577$, with a steady rise between.",
+        "The interval has width $1$, so the integral must lie between $0.5$ and $0.577$.",
+        "The value $\\frac{\\pi}{6} \\approx 0.524$ fits, which supports the answer $k = \\frac{1}{6}$."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-trig",
+    "completing-the-square",
+    "definite-integral",
+    "multi-step"
+  ],
+  "estimatedSeconds": 130
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CALC.156",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 6,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 2,
+  "prompt": "From 6 a.m. to 6 p.m. the temperature in a town is modeled by $T(t) = 60 + 12\\sin\\left(\\dfrac{\\pi t}{12}\\right)$ degrees Fahrenheit, where $t$ is the number of hours after 6 a.m. and the angle is in radians. Find the average temperature over these $12$ hours. Round to the nearest tenth of a degree.",
+  "answerType": "numeric",
+  "primaryAnswer": "67.6",
+  "alternativeAnswers": [
+    "67.64",
+    "67.639"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "An average over a whole time interval is an integral divided by the length of that interval.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "An average over a whole time interval is an integral divided by the length of that interval."
+    },
+    {
+      "level": "guide",
+      "text": "Set up $\\frac{1}{12}\\int_0^{12}\\left(60 + 12\\sin\\frac{\\pi t}{12}\\right)dt$. An antiderivative of $12\\sin\\frac{\\pi t}{12}$ is $-\\frac{144}{\\pi}\\cos\\frac{\\pi t}{12}$. Evaluate from $0$ to $12$."
+    },
+    {
+      "level": "reveal",
+      "text": "The average is $60 + \\frac{24}{\\pi} \\approx 67.6$ degrees Fahrenheit."
+    }
+  ],
+  "explanation": [
+    "The average value of a continuous function is $\\frac{1}{b - a}\\int_a^b T(t)\\,dt$, so here it is $\\frac{1}{12}\\int_0^{12} T(t)\\,dt$.",
+    "The constant part gives $60 \\cdot 12 = 720$. The sine part gives $-\\frac{144}{\\pi}(\\cos \\pi - \\cos 0) = \\frac{288}{\\pi}$.",
+    "Divide the total by $12$ to get $60 + \\frac{24}{\\pi} \\approx 60 + 7.64$, so the average temperature is about $67.6$ degrees."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the average of one arch",
+      "steps": [
+        "The average height of one arch of the sine curve is $\\frac{2}{\\pi} \\approx 0.637$, and stretching the arch sideways does not change its average height.",
+        "From $t = 0$ to $t = 12$ the angle runs from $0$ to $\\pi$, which is exactly one arch, and it is multiplied by $12$ here.",
+        "So the average temperature for the day is $60 + 12 \\cdot \\frac{2}{\\pi} \\approx 60 + 7.6 = 67.6$ degrees."
+      ]
+    }
+  ],
+  "tags": [
+    "average-value",
+    "trig-integral",
+    "word-problem"
+  ],
+  "estimatedSeconds": 110
+}

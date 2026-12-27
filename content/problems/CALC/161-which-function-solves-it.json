@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 1,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 1,
   "prompt": "Which function is a solution of the differential equation $\\frac{dy}{dx} = 3y$?",
   "answerType": "multiple-choice",

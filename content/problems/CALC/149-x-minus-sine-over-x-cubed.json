@@ -1,0 +1,68 @@
+{
+  "id": "CALC.149",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 9,
+  "standard": "CALC.LIM.C.1",
+  "difficulty": 3,
+  "prompt": "Find $\\displaystyle\\lim_{x \\to 0} \\frac{x - \\sin x}{x^3}$. Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/6",
+  "alternativeAnswers": [
+    "0.1667",
+    "0.167"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "Use L'Hospital's rule more than once. Check the form again after each step, and stop as soon as it is settled.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$. It is $\\frac{0}{0}$, and one use of the rule gives $\\frac{\\sin x}{2x}$, still $\\frac{0}{0}$. A second use gives $\\frac{\\cos x}{2} \\to \\frac{1}{2}$."
+    },
+    {
+      "level": "nudge",
+      "text": "Use L'Hospital's rule more than once. Check the form again after each step, and stop as soon as it is settled."
+    },
+    {
+      "level": "guide",
+      "text": "The first use gives $\\frac{1 - \\cos x}{3x^2}$, which is still $\\frac{0}{0}$. The second gives $\\frac{\\sin x}{6x}$, again $\\frac{0}{0}$. Use the rule one more time."
+    },
+    {
+      "level": "reveal",
+      "text": "The third use gives $\\frac{\\cos x}{6}$, so the limit is $\\frac{1}{6}$."
+    }
+  ],
+  "explanation": [
+    "At $x = 0$ the top is $0 - 0$ and the bottom is $0$, so the form is $\\frac{0}{0}$ and the rule gives $\\frac{1 - \\cos x}{3x^2}$.",
+    "That new ratio is also $\\frac{0}{0}$, because $1 - \\cos 0 = 0$, so use the rule again to get $\\frac{\\sin x}{6x}$.",
+    "This is $\\frac{0}{0}$ once more, and a third use gives $\\frac{\\cos x}{6}$, whose bottom is no longer zero.",
+    "Now let $x \\to 0$: since $\\cos 0 = 1$, the limit is $\\frac{1}{6}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Stop early with a known limit",
+      "steps": [
+        "One use of the rule gives $\\frac{1 - \\cos x}{3x^2}$, which is $\\frac{1}{3}$ times a limit you may already know.",
+        "Since $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$, no more derivatives are needed.",
+        "Multiply the two numbers to get $\\frac{1}{3} \\cdot \\frac{1}{2} = \\frac{1}{6}$ for the limit."
+      ]
+    },
+    {
+      "title": "Check with a small number",
+      "steps": [
+        "In radians, $\\sin 0.1 \\approx 0.0998334$, so the top is about $0.1 - 0.0998334 = 0.0001666$.",
+        "The bottom is $0.1^3 = 0.001$, so the ratio is about $0.1666$.",
+        "This is very close to $\\frac{1}{6} \\approx 0.1667$, which supports the exact answer of $\\frac{1}{6}$."
+      ]
+    }
+  ],
+  "tags": [
+    "lhospital",
+    "indeterminate-form",
+    "limits",
+    "multi-step"
+  ],
+  "estimatedSeconds": 110
+}

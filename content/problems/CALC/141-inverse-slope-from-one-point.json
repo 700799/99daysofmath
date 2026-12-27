@@ -1,0 +1,50 @@
+{
+  "id": "CALC.141",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 1,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 1,
+  "prompt": "A differentiable function $f$ has an inverse $g$. If $f(3) = 7$ and $f'(3) = 4$, what is $g'(7)$? Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/4",
+  "alternativeAnswers": [
+    "0.25"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The graphs of $f$ and $g$ are mirror images, so run and rise trade places. How is the slope of $g$ related to the slope of $f$ at the matching point?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The graphs of $f$ and $g$ are mirror images, so run and rise trade places. How is the slope of $g$ related to the slope of $f$ at the matching point?"
+    },
+    {
+      "level": "guide",
+      "text": "Since $f(3) = 7$, the matching input is $g(7) = 3$. Use the rule $g'(7) = \\frac{1}{f'(g(7))} = \\frac{1}{f'(3)}$ with the slope you were given."
+    },
+    {
+      "level": "reveal",
+      "text": "The slope of the inverse is $g'(7) = \\frac{1}{f'(3)} = \\frac{1}{4}$."
+    }
+  ],
+  "explanation": [
+    "The inverse undoes $f$, so $f(3) = 7$ means that $g(7) = 3$.",
+    "The inverse rule says $g'(x) = \\frac{1}{f'(g(x))}$ whenever the slope in the denominator is not zero, so $g'(7) = \\frac{1}{f'(3)}$.",
+    "Put in the given slope $f'(3) = 4$ to get the answer, $g'(7) = \\frac{1}{4}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Swap run and rise",
+      "steps": [
+        "At $(3, 7)$ on $f$, moving $1$ to the right raises the graph by about $4$.",
+        "On the inverse the point is $(7, 3)$ and the two directions trade places, so moving $4$ to the right raises the graph by about $1$.",
+        "The slope is rise over run, so it is $\\frac{1}{4}$ at the matching point."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-function",
+    "derivative-of-inverse"
+  ],
+  "estimatedSeconds": 40
+}

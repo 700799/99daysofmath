@@ -1,0 +1,53 @@
+{
+  "id": "CALC.147",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 7,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 2,
+  "prompt": "A camera on level ground is $40$ meters from the spot where a drone takes off. The drone rises straight up. When it is $h$ meters high, the camera's angle of elevation is $\\theta = \\arctan\\left(\\dfrac{h}{40}\\right)$ radians. Find $\\dfrac{d\\theta}{dh}$ when $h = 30$, in radians per meter. Give your answer as a decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "0.016",
+  "alternativeAnswers": [
+    "2/125",
+    ".016"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.0001,
+  "hint": "The angle is an arctangent with an inside function. Which rule brings in the derivative of the inside?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The angle is an arctangent with an inside function. Which rule brings in the derivative of the inside?"
+    },
+    {
+      "level": "guide",
+      "text": "The chain rule gives $\\frac{d\\theta}{dh} = \\frac{1}{1 + (h/40)^2} \\cdot \\frac{1}{40}$. At $h = 30$ the inside is $\\frac{30}{40} = 0.75$, so work out $1 + 0.75^2$."
+    },
+    {
+      "level": "reveal",
+      "text": "The rate is $\\frac{1}{1.5625} \\cdot \\frac{1}{40} = 0.64 \\cdot 0.025 = 0.016$ radians per meter."
+    }
+  ],
+  "explanation": [
+    "Differentiate the arctangent and multiply by the derivative of the inside, $\\frac{1}{40}$: $\\frac{d\\theta}{dh} = \\frac{1}{1 + (h/40)^2} \\cdot \\frac{1}{40}$.",
+    "At $h = 30$ the inside is $0.75$, so the first factor is $\\frac{1}{1 + 0.5625} = \\frac{1}{1.5625} = 0.64$.",
+    "Multiply the two factors: $0.64 \\cdot \\frac{1}{40} = 0.016$. The angle grows by about $0.016$ radians for each extra meter of height."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Clear the fraction first",
+      "steps": [
+        "Multiply the top and bottom of the derivative by $40^2$ to get the simpler form $\\frac{d\\theta}{dh} = \\frac{40}{1600 + h^2}$.",
+        "The denominator is the square of the straight-line distance from camera to drone, which is $50$ meters here, since $30$, $40$, $50$ is a right triangle.",
+        "So the rate is $\\frac{40}{2500} = 0.016$ radians per meter, with no decimals along the way."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-trig",
+    "rate-of-change",
+    "word-problem"
+  ],
+  "estimatedSeconds": 90
+}

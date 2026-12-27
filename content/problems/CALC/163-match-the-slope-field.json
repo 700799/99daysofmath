@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 3,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 2,
   "prompt": "In a slope field, all the segments along any horizontal row are parallel. The segments are flat along the row $y = 2$ and nowhere else. They have positive slope below that row and negative slope above it. Which differential equation could it be?",
   "answerType": "multiple-choice",

@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 9,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 3,
   "prompt": "A drink at $4$ degrees Celsius is taken out into a $24$ degree room. It warms at a rate proportional to the difference between the room temperature and its own temperature. After $10$ minutes it is at $14$ degrees. What is its temperature, in degrees Celsius, after $30$ minutes? Give the exact decimal.",
   "answerType": "numeric",

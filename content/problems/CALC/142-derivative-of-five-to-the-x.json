@@ -1,0 +1,70 @@
+{
+  "id": "CALC.142",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 2,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 1,
+  "prompt": "What is the derivative of $y = 5^x$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x \\cdot 5^{x-1}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$5^x$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$5^x \\ln 5$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{5^x}{\\ln 5}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The variable is in the exponent, so the power rule does not apply. What extra constant appears when the base is not $e$?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The variable is in the exponent, so the power rule does not apply. What extra constant appears when the base is not $e$?"
+    },
+    {
+      "level": "guide",
+      "text": "Write the base with $e$: $5^x = e^{x \\ln 5}$. Now use the chain rule, multiplying by the derivative of $x \\ln 5$."
+    },
+    {
+      "level": "reveal",
+      "text": "The derivative is $5^x \\ln 5$, which is choice C."
+    }
+  ],
+  "explanation": [
+    "Rewrite the function with base $e$, because that derivative is known: $5^x = e^{x \\ln 5}$.",
+    "The chain rule multiplies by the derivative of the exponent, which is the constant $\\ln 5$, so $y' = e^{x \\ln 5} \\cdot \\ln 5$.",
+    "Change back to base $5$ to get $y' = 5^x \\ln 5$, which is choice C. Choice A misuses the power rule, choice B is only right for base $e$, and choice D is the antiderivative."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test the slope at zero",
+      "steps": [
+        "Every choice can be checked at $x = 0$, where the slope of $5^x$ is close to $\\frac{5^{0.001} - 1}{0.001} \\approx 1.61$.",
+        "Choice A gives $0$, choice B gives $1$, choice C gives $\\ln 5 \\approx 1.61$, and choice D gives about $0.62$.",
+        "Only choice C matches the measured slope, so the derivative is $5^x \\ln 5$."
+      ]
+    }
+  ],
+  "tags": [
+    "exponential",
+    "derivative-rules"
+  ],
+  "estimatedSeconds": 35
+}

@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 10,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 3,
   "prompt": "A savings account holds $12{,}000$ dollars. It earns interest continuously at $5\\%$ of the balance per year, and money is taken out continuously at $1000$ dollars per year. After how many years is the account empty? Round to the nearest tenth of a year.",
   "answerType": "numeric",

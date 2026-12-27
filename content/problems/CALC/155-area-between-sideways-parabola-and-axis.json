@@ -1,0 +1,48 @@
+{
+  "id": "CALC.155",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 5,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 2,
+  "prompt": "Find the area of the region enclosed by the curve $x = 6y - y^2$ and the $y$-axis.",
+  "answerType": "numeric",
+  "primaryAnswer": "36",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The curve is already written as $x$ in terms of $y$, so use horizontal strips. Which edge is on the right?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The curve is already written as $x$ in terms of $y$, so use horizontal strips. Which edge is on the right?"
+    },
+    {
+      "level": "guide",
+      "text": "The edges meet where $6y - y^2 = 0$, so $y = 0$ and $y = 6$. The curve is on the right of $x = 0$ between them, so the area is $\\int_0^6 (6y - y^2)\\,dy$."
+    },
+    {
+      "level": "reveal",
+      "text": "The area is $\\left[3y^2 - \\frac{y^3}{3}\\right]_0^6 = 108 - 72 = 36$ square units."
+    }
+  ],
+  "explanation": [
+    "Find where the curve meets the $y$-axis, the line $x = 0$: $y(6 - y) = 0$ gives $y = 0$ and $y = 6$.",
+    "At $y = 1$ the curve is at $x = 5 > 0$, so the curve is the right edge and the axis is the left edge. The area is $\\int_0^6 (6y - y^2 - 0)\\,dy$.",
+    "Integrate with respect to $y$ and evaluate: $\\left[3y^2 - \\frac{y^3}{3}\\right]_0^6 = 108 - 72 = 36$. The area is $36$ square units."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Two thirds of a box",
+      "steps": [
+        "The sideways parabola reaches farthest right at $y = 3$, where $x = 18 - 9 = 9$.",
+        "The region fits in a box that is $6$ tall and $9$ wide, and a parabola always fills two thirds of such a box.",
+        "So the area is $\\frac{2}{3} \\cdot 6 \\cdot 9 = 36$ square units, the same as the integral."
+      ]
+    }
+  ],
+  "tags": [
+    "area",
+    "integrate-with-respect-to-y"
+  ],
+  "estimatedSeconds": 75
+}

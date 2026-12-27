@@ -1,0 +1,64 @@
+{
+  "id": "CALC.158",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 8,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 3,
+  "prompt": "The region bounded by $y = \\sqrt{x}$, the $x$-axis and $x = 4$ is rotated about the line $y = 3$. The volume of the solid is $k\\pi$ cubic units. Find $k$.",
+  "answerType": "numeric",
+  "primaryAnswer": "24",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The line of rotation is above the region. Which edge of the region is farther from it, the curve or the $x$-axis?",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up: at $x = 1$ the curve is at height $1$. From the line $y = 3$, the $x$-axis is $3$ away and the curve is $3 - 1 = 2$ away. So that washer has outer radius $3$, inner radius $2$ and area $\\pi(9 - 4) = 5\\pi$."
+    },
+    {
+      "level": "nudge",
+      "text": "The line of rotation is above the region. Which edge of the region is farther from it, the curve or the $x$-axis?"
+    },
+    {
+      "level": "guide",
+      "text": "The outer radius is $R = 3$ and the inner radius is $r = 3 - \\sqrt{x}$. Then $R^2 - r^2 = 9 - (9 - 6\\sqrt{x} + x) = 6\\sqrt{x} - x$. Integrate this from $0$ to $4$."
+    },
+    {
+      "level": "reveal",
+      "text": "The integral is $32 - 8 = 24$, so the volume is $24\\pi$ and $k = 24$."
+    }
+  ],
+  "explanation": [
+    "Measure each radius from the line $y = 3$. The $x$-axis is farther away, so $R = 3$, and the curve is nearer, so $r = 3 - \\sqrt{x}$.",
+    "Square each radius first and only then subtract: $R^2 - r^2 = 9 - (3 - \\sqrt{x})^2 = 6\\sqrt{x} - x$.",
+    "Integrate each term with the power rule: $V = \\pi\\int_0^4 (6\\sqrt{x} - x)\\,dx = \\pi\\left[4x^{3/2} - \\frac{x^2}{2}\\right]_0^4$.",
+    "At $x = 4$ this is $4 \\cdot 8 - 8 = 24$, and at $x = 0$ it is $0$, so the volume is $24\\pi$ and $k = 24$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Cylinder minus the empty part",
+      "steps": [
+        "Rotating the whole strip between $y = 0$ and $y = 3$ gives a solid cylinder with radius $3$ and length $4$, so its volume is $36\\pi$.",
+        "The empty part between the curve and the line has radius $3 - \\sqrt{x}$, so its volume is $\\pi\\int_0^4 (9 - 6\\sqrt{x} + x)\\,dx = \\pi(36 - 32 + 8) = 12\\pi$.",
+        "Subtract the hole from the cylinder to get $36\\pi - 12\\pi = 24\\pi$, so $k = 24$."
+      ]
+    },
+    {
+      "title": "Use cylindrical shells",
+      "steps": [
+        "Slice the region into horizontal strips at height $y$ from $0$ to $2$. Each strip has length $4 - y^2$ and is $3 - y$ from the line. (Shells are not required on the AB exam.)",
+        "Adding up the thin shells gives the volume $2\\pi\\int_0^2 (3 - y)(4 - y^2)\\,dy = 2\\pi\\int_0^2 (12 - 4y - 3y^2 + y^3)\\,dy$.",
+        "Evaluating the shell integral gives $2\\pi(24 - 8 - 8 + 4) = 24\\pi$, which confirms that $k = 24$."
+      ]
+    }
+  ],
+  "tags": [
+    "volume",
+    "washer-method",
+    "other-axis",
+    "multi-step"
+  ],
+  "estimatedSeconds": 140
+}

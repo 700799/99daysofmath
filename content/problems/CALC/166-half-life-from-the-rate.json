@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 6,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 2,
   "prompt": "A radioactive sample decays so that its mass $A$, in grams, satisfies $\\frac{dA}{dt} = -0.05A$, where $t$ is in days. How many days does it take for half of the sample to decay? Round to the nearest tenth of a day.",
   "answerType": "numeric",

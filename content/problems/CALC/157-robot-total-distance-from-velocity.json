@@ -1,0 +1,50 @@
+{
+  "id": "CALC.157",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 7,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 2,
+  "prompt": "A robot moves along a straight track with velocity $v(t) = 3t^2 - 12t + 9$ meters per second for $0 \\le t \\le 4$ seconds. What total distance does it travel, in meters?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Total distance counts backward motion as positive. When does the robot change direction?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Total distance counts backward motion as positive. When does the robot change direction?"
+    },
+    {
+      "level": "guide",
+      "text": "Factor: $v(t) = 3(t - 1)(t - 3)$, so split at $t = 1$ and $t = 3$. With $s(t) = t^3 - 6t^2 + 9t$, find $s(0)$, $s(1)$, $s(3)$ and $s(4)$."
+    },
+    {
+      "level": "reveal",
+      "text": "The three pieces have sizes $4$, $4$ and $4$, so the total distance is $12$ meters."
+    }
+  ],
+  "explanation": [
+    "Total distance is $\\int_0^4 |v(t)|\\,dt$, so find where the velocity is zero: $3(t - 1)(t - 3) = 0$ at $t = 1$ and $t = 3$.",
+    "An antiderivative gives the position from the start, $s(t) = t^3 - 6t^2 + 9t$, with $s(0) = 0$, $s(1) = 4$, $s(3) = 0$ and $s(4) = 4$.",
+    "The changes on the three pieces are $+4$, $-4$ and $+4$. Add their sizes to get a total distance of $12$ meters, even though the displacement is only $4$ meters."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Displacement plus the correction",
+      "steps": [
+        "The displacement is $\\int_0^4 v(t)\\,dt = s(4) - s(0) = 4$ meters, which lets the backward motion cancel.",
+        "The robot moves backward only for $1 < t < 3$, and it covers $4$ meters while doing so.",
+        "Those $4$ meters were subtracted when they should have been added, so add them back twice: $4 + 2 \\cdot 4 = 12$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "total-distance",
+    "velocity",
+    "motion",
+    "word-problem"
+  ],
+  "estimatedSeconds": 100
+}

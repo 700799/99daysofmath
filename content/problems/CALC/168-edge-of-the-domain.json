@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 8,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 3,
   "prompt": "Let $y$ be the solution of $\\frac{dy}{dx} = 6x^2y^2$ with $y(0) = \\frac{1}{16}$. The largest interval containing $x = 0$ on which this solution is valid is $x < b$. Find $b$.",
   "answerType": "numeric",

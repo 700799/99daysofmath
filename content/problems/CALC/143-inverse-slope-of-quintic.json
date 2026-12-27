@@ -1,0 +1,52 @@
+{
+  "id": "CALC.143",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 3,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 2,
+  "prompt": "Let $f(x) = x^5 + 2x + 1$ and let $g$ be the inverse of $f$. Find $g'(4)$. Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/7",
+  "alternativeAnswers": [
+    "0.1429",
+    "0.143"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "You do not need a formula for $g$. Which input does $f$ send to $4$?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "You do not need a formula for $g$. Which input does $f$ send to $4$?"
+    },
+    {
+      "level": "guide",
+      "text": "Trying small whole numbers, $f(1) = 1 + 2 + 1 = 4$, so $g(4) = 1$. Next find $f'(x) = 5x^4 + 2$ and evaluate it at that input."
+    },
+    {
+      "level": "reveal",
+      "text": "The slope of $f$ at the matching input is $f'(1) = 7$, so $g'(4) = \\frac{1}{7}$."
+    }
+  ],
+  "explanation": [
+    "The derivative $f'(x) = 5x^4 + 2$ is always positive, so $f$ is increasing and has an inverse.",
+    "Find the matching input by solving $x^5 + 2x + 1 = 4$. The value $x = 1$ works, so $g(4) = 1$.",
+    "Use the inverse rule at that point: $g'(4) = \\frac{1}{f'(1)} = \\frac{1}{5 + 2} = \\frac{1}{7}$. The slope of the inverse at $4$ is $\\frac{1}{7}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Implicit differentiation",
+      "steps": [
+        "The inverse $y = g(x)$ satisfies $x = y^5 + 2y + 1$. Differentiate both sides with respect to $x$ to get $1 = (5y^4 + 2)\\frac{dy}{dx}$.",
+        "When $x = 4$ the equation gives $y = 1$, so $1 = 7\\,\\frac{dy}{dx}$ at that point.",
+        "Dividing both sides by $7$ gives the slope of the inverse, $\\frac{1}{7}$."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-function",
+    "derivative-of-inverse"
+  ],
+  "estimatedSeconds": 70
+}

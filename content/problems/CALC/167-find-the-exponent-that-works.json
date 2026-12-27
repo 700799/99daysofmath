@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 7,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 2,
   "prompt": "For which positive number $r$ is $y = e^{rx}$ a solution of $y'' - y' - 6y = 0$?",
   "answerType": "numeric",

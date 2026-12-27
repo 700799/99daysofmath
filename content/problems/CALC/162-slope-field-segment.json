@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 2,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 1,
   "prompt": "A slope field is drawn for $\\frac{dy}{dx} = x - 2y$. What is the slope of the segment at the point $(4, -1)$?",
   "answerType": "numeric",

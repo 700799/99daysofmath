@@ -3,7 +3,7 @@
   "domain": "CALC",
   "unit": 17,
   "orderInUnit": 4,
-  "standard": "CALC.INT.C.1",
+  "standard": "CALC.INT.D.1",
   "difficulty": 2,
   "prompt": "Let $y$ be the solution of $\\frac{dy}{dx} = \\frac{2x}{y}$ with $y(0) = -1$. Find $y(2)$.",
   "answerType": "numeric",

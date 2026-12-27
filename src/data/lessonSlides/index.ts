@@ -23,6 +23,8 @@ import { TRIG_SLIDES_U01_07 } from './trig_u01_07';
 import { TRIG_SLIDES_U08_14 } from './trig_u08_14';
 import { CALC_SLIDES_U01_07 } from './calc_u01_07';
 import { CALC_SLIDES_U08_14 } from './calc_u08_14';
+import { CALC_SLIDES_U15_16 } from './calc_u15_16';
+import { CALC_SLIDES_U17 } from './calc_u17';
 import { STAT_SLIDES_U01_07 } from './stat_u01_07';
 import { STAT_SLIDES_U08_14 } from './stat_u08_14';
 import { A2_SLIDES_U01_02 } from './a2_u01_02';
@@ -67,6 +69,8 @@ export const LESSON_SLIDES: SlideBank = {
   ...TRIG_SLIDES_U08_14,
   ...CALC_SLIDES_U01_07,
   ...CALC_SLIDES_U08_14,
+  ...CALC_SLIDES_U15_16,
+  ...CALC_SLIDES_U17,
   ...STAT_SLIDES_U01_07,
   ...STAT_SLIDES_U08_14,
   ...A2_SLIDES_U01_02,
