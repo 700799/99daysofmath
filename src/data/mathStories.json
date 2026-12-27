@@ -15,11 +15,11 @@
       },
       {
         "head": "The numbers",
-        "body": "One 7-inch pizza is about 38 in² of food. One 14-inch is about 154 in². Two 7-inchers together? Only 76 in² — barely half of the big one, for the same price."
+        "body": "One 7-inch pizza is about 38 in² of food. One 14-inch is about 154 in². Two 7-inchers together? Only about 76 in², just half of the big one, for the same price."
       },
       {
         "head": "Pick the big one",
-        "body": "Pick the big one — always. A bigger circle gives WAY more pizza per dollar than two small ones with the same total diameter, because area grows with the SQUARE of the size."
+        "body": "At the same price, pick the big one. One big circle holds twice as much pizza as two small ones with the same total diameter, because area grows with the SQUARE of the size."
       },
       {
         "head": "Work it with π ≈ 3",
@@ -45,7 +45,7 @@
     "domain": "5.F",
     "unit": 6,
     "title": "Story: The Olympic running shortcut",
-    "subtitle": "Why do sprinters cut to the inside of the lane?",
+    "subtitle": "How much running does a straight line save?",
     "beats": [
       {
         "head": "Track day",
@@ -133,7 +133,7 @@
     "beats": [
       {
         "head": "Italy, year 1202",
-        "body": "In Italy, year 1202, Fibonacci poses a puzzle: if a pair of rabbits produces a new pair every month, how many pairs will there be after a year? The answer hides a famous pattern."
+        "body": "In Italy, year 1202, Fibonacci poses a puzzle: if every pair of rabbits produces a new pair each month once it is two months old, how many pairs will there be after a year? The answer hides a famous pattern."
       },
       {
         "head": "Each month",
@@ -145,11 +145,11 @@
       },
       {
         "head": "It's everywhere",
-        "body": "It’s everywhere in nature: sunflower seeds spiral in Fibonacci counts, and so do pinecones, pineapples, and seashells. Nature loves this pattern because it packs new growth efficiently around old growth."
+        "body": "It often shows up in plants: count the spirals on a sunflower head, a pinecone, or a pineapple and you will usually get a Fibonacci number. The pattern appears because it packs new growth efficiently around old growth."
       },
       {
         "head": "Work the next terms",
-        "body": "Extend it yourself: after 21 comes 13 + 21 = 34, then 21 + 34 = 55, then 34 + 55 = 89. After twelve months, Fibonacci’s rabbit count reaches 144 pairs!"
+        "body": "Extend it yourself: after 21 comes 13 + 21 = 34, then 21 + 34 = 55, then 34 + 55 = 89. The twelfth number in the list is 144, so month twelve has 144 pairs of rabbits!"
       },
       {
         "head": "Pro tip: write the rule",
@@ -161,7 +161,7 @@
       },
       {
         "head": "The golden connection",
-        "body": "Divide neighboring Fibonacci numbers — 21 ÷ 13, 34 ÷ 21, 55 ÷ 34 — and the answers creep toward 1.618, the “golden ratio” that artists and architects have loved for centuries."
+        "body": "Divide neighboring Fibonacci numbers — 21 ÷ 13, 34 ÷ 21, 55 ÷ 34 — and the answers creep toward 1.618, the “golden ratio” that also appears in regular pentagons and five-pointed stars."
       }
     ],
     "learned": "A rule that links each term to the previous ones is called a RECURRENCE.",
@@ -217,7 +217,7 @@
     "beats": [
       {
         "head": "The inventor's prize",
-        "body": "Long ago, a wise man invented the game of chess. The delighted king offered him any reward he could name. The inventor smiled and asked for something that sounded humble: rice."
+        "body": "A very old legend says that a wise man invented the game of chess. The delighted king offered him any reward he could name. The inventor smiled and asked for something that sounded humble: rice."
       },
       {
         "head": "Sounds small",
@@ -229,7 +229,7 @@
       },
       {
         "head": "Bankrupt",
-        "body": "Square 64 alone needs 2⁶³ grains — about 9 quintillion, more rice than has ever existed on Earth. The king was bankrupted by exponents he mistook for simple addition."
+        "body": "Square 64 alone needs 2⁶³ grains — about 9 quintillion, far more rice than the whole world grows in a year. The king in the legend was bankrupted by exponents he mistook for simple addition."
       },
       {
         "head": "Feel the powers of 2",
@@ -259,11 +259,11 @@
     "beats": [
       {
         "head": "4,500 years ago",
-        "body": "About 4,500 years ago, Egyptians had no steel rulers or laser levels — yet the Great Pyramid’s corners are PERFECT right angles. How did they build so precisely with just rope and rocks?"
+        "body": "About 4,500 years ago, Egyptians had no steel rulers or laser levels, yet the corners of the Great Pyramid are within a small fraction of a degree of perfect right angles. How could anyone build so precisely?"
       },
       {
         "head": "A knotted rope",
-        "body": "Their tool was a knotted rope: 12 evenly spaced knots tied in a loop. Three workers pulled it tight into a triangle with sides of exactly 3, 4, and 5 knot-lengths."
+        "body": "A popular story says their tool was a knotted rope: 12 evenly spaced knots tied in a loop, pulled tight into a triangle with sides of 3, 4, and 5. No record proves they used it, but the trick really works."
       },
       {
         "head": "Why those numbers?",
@@ -287,7 +287,7 @@
       },
       {
         "head": "Why right angles matter",
-        "body": "Right angles make walls stand straight, floors lie flat, and bricks stack without leaning. One knotted rope solved a problem that every builder in history has faced: how do you trust a corner?"
+        "body": "Right angles make walls stand straight, floors lie flat, and bricks stack without leaning. A knotted rope can solve a problem that every builder in history has faced: how do you trust a corner?"
       }
     ],
     "learned": "The 3-4-5 ratio always makes a right angle. Ancient tech, still works.",
@@ -297,51 +297,51 @@
     "domain": "6.G",
     "unit": 2,
     "title": "Story: Hypatia of Alexandria",
-    "subtitle": "The first famous woman mathematician — 1,600 years ago.",
+    "subtitle": "One of the first famous women in mathematics, 1,600 years ago.",
     "beats": [
       {
         "head": "Ancient Egypt, 350 AD",
-        "body": "A baby girl named Hypatia is born around 350 AD in Alexandria, Egypt. Her father runs the most famous school of math and astronomy in the entire ancient world: the great Library of Alexandria."
+        "body": "A baby girl named Hypatia is born around 350 AD in Alexandria, Egypt, a city famous for its scholars and its great library. Her father, Theon, is a respected mathematician and astronomer who teaches there."
       },
       {
         "head": "Her dad's bet",
-        "body": "Most girls of her time would learn only to weave cloth and run a home. Her father makes a wild bet: he’ll teach her math, science, and philosophy — exactly as he’d teach a son. Hypatia turns out to be a prodigy."
+        "body": "Most girls of her time would learn only to weave cloth and run a home. Her father chooses differently: he teaches her math, science, and philosophy — exactly as he’d teach a son. Hypatia turns out to be a prodigy."
       },
       {
-        "head": "The shapes nobody could explain",
-        "body": "Hypatia falls in love with POLYGONS — triangles, squares, pentagons, hexagons. Especially the regular ones, where every side and every angle is exactly the same, because their perfect symmetry makes their properties predictable."
+        "head": "Shapes with perfect symmetry",
+        "body": "Hypatia studies the geometry of Euclid, which is full of POLYGONS: triangles, squares, pentagons, hexagons. The regular ones, where every side and every angle is exactly the same, have a perfect symmetry that makes them predictable."
       },
       {
         "head": "Why polygons matter",
-        "body": "Why did polygons matter so much? Builders used them to design pillars, sailors used them to navigate by the stars, and painters used them to make perspective work. Polygons were the LEGO bricks of the ancient world."
+        "body": "Why did polygons matter so much? Builders and mosaic makers used them in floors and walls, and astronomers used triangles to work out where the stars and planets would be. Polygons were the LEGO bricks of the ancient world."
       },
       {
         "head": "Slicing a cone",
-        "body": "Her best work explained “conic sections” — the shapes you get when you slice a cone at different angles. A level slice gives a circle; a tilted slice stretches it into an ellipse. One solid, a whole family of curves."
+        "body": "Ancient writers say she explained a famous book on “conic sections”, the shapes you get when you slice a cone at different angles. A level slice gives a circle; a tilted slice stretches it into an ellipse. One solid, a whole family of curves."
       },
       {
         "head": "Famous teacher",
-        "body": "By age 30, Hypatia is the most respected teacher in Alexandria. Students travel for months from Italy, Greece, Syria, and Persia just to sit in her classroom, and her name appears in letters all across the Mediterranean."
+        "body": "Hypatia becomes the most respected teacher in Alexandria. Students travel from other lands around the Mediterranean to sit in her classroom, and letters written to her by one of them, Synesius, still exist today."
       },
       {
         "head": "Her style",
-        "body": "Her style was hands-on: she wears a plain philosopher’s robe instead of fancy clothes and invents teaching tools — a hydrometer, an astrolabe — so students can SEE and touch the math instead of just hearing it described."
+        "body": "Reports say she wore a plain philosopher’s cloak and taught in public. Letters from her student Synesius show that she knew how to build instruments, such as an astrolabe for the stars, so people could SEE and touch the math."
       },
       {
         "head": "Dangerous times",
-        "body": "But Alexandria is splitting apart as different religious and political groups fight for power. Hypatia refuses to pick a side — she just wants to teach mathematics. In the year 415 AD, staying neutral makes her powerful enemies."
+        "body": "But Alexandria is splitting apart as different religious and political groups fight for power. Hypatia is a friend and adviser of the city’s governor, and that makes her enemies. In the year 415 AD, a mob kills her."
       },
       {
-        "head": "Her math survives",
-        "body": "Even though her enemies destroy much of her work, her students copy what they remember and carry it abroad to new schools. Her commentaries on polygons and conic sections survive for 1,600 years — long enough for us to read today."
+        "head": "What survives",
+        "body": "Most of what Hypatia wrote is lost. We know her from letters and histories, and some historians think her edits live on inside ancient math books we can still read, by Ptolemy and Diophantus. Her name has lasted for 1,600 years."
       },
       {
         "head": "Why she matters",
-        "body": "Hypatia proved that math has no gender, no nationality, and no religion. A polygon obeys the same rules for anyone who studies it carefully, and that fairness is the quiet foundation of every math class you will ever take."
+        "body": "Hypatia’s story reminds us that math has no gender, no nationality, and no religion. A polygon obeys the same rules for anyone who studies it carefully, and that fairness is the quiet foundation of every math class you will ever take."
       },
       {
         "head": "Polygon math you can do",
-        "body": "Here’s polygon math Hypatia knew: a hexagon splits into 6 identical triangles from its center. If each triangle has area 4, the hexagon’s area is 6 × 4 = 24. Split, solve, multiply."
+        "body": "Here’s polygon math from Hypatia’s time: a regular hexagon splits into 6 identical triangles from its center. If each triangle has area 4, the hexagon’s area is 6 × 4 = 24. Split, solve, multiply."
       },
       {
         "head": "Pro tip: cut shapes apart",
@@ -353,10 +353,10 @@
       },
       {
         "head": "Her legacy in your app",
-        "body": "When you compute the area of a triangle or figure out a composite shape in the Geometry unit, you’re using tools Hypatia taught in a stone classroom sixteen centuries ago. Good math never expires."
+        "body": "When you compute the area of a triangle or figure out a composite shape in the Geometry unit, you’re using geometry that teachers like Hypatia explained sixteen centuries ago. Good math never expires."
       }
     ],
-    "learned": "Polygons (3 sides, 4 sides, 6 sides…) are the LEGO bricks of geometry. Hypatia studied them 1,600 years ago and the same rules still work today.",
+    "learned": "Polygons (3 sides, 4 sides, 6 sides…) are the LEGO bricks of geometry. They were taught in Hypatia’s time, 1,600 years ago, and the same rules still work today.",
     "videoSrc": "6.G-2-story.mp4"
   },
   {
@@ -367,7 +367,7 @@
     "beats": [
       {
         "head": "Suspicious king",
-        "body": "A Greek king gave his goldsmith a lump of pure gold to make a crown. When it came back, the king grew suspicious: had the smith secretly mixed in cheaper silver and pocketed some gold?"
+        "body": "An old story says a Greek king gave his goldsmith a lump of pure gold to make a crown. When it came back, the king grew suspicious: had the smith secretly mixed in cheaper silver and pocketed some gold?"
       },
       {
         "head": "How to test?",
@@ -375,7 +375,7 @@
       },
       {
         "head": "Bath time",
-        "body": "At bath time, Archimedes hops into a full tub and water spills over the edge. Eureka! He realizes an object pushes aside water equal to its OWN volume — a way to measure any shape."
+        "body": "As the story goes, Archimedes hops into a full tub and water spills over the edge. Eureka! He realizes an object pushes aside water equal to its OWN volume — a way to measure any shape."
       },
       {
         "head": "Caught!",
@@ -413,23 +413,23 @@
       },
       {
         "head": "Math finds her",
-        "body": "At 13, Maryam fails her first math test and decides she HATES the subject. But the next year a different teacher hands her a genuine puzzle instead of a drill sheet. Maryam solves it… and falls completely in love."
+        "body": "In her first year of middle school, Maryam does poorly in math and loses her confidence. The next year she has a more encouraging teacher, and her marks climb. Hard puzzles start to feel like fun… and she falls completely in love."
       },
       {
         "head": "Olympiad champion",
-        "body": "By age 17, Maryam wins gold at the International Math Olympiad — the world’s hardest math contest for high schoolers — as the first Iranian girl ever on the team. The next year she returns and wins gold AGAIN."
+        "body": "By age 17, Maryam wins gold at the International Math Olympiad — the world’s hardest math contest for high schoolers — one of the first girls ever on Iran’s team. The next year she returns and wins gold AGAIN."
       },
       {
         "head": "Off to Harvard",
-        "body": "She moves to America for grad school at Harvard. Her working style is unusual: she draws GIANT doodles on huge sheets of paper spread across her office floor. Other professors think she’s odd. They are very wrong."
+        "body": "She moves to America for grad school at Harvard. Her working style is unusual: she draws the same shapes again and again on huge sheets of paper spread across the floor. It looks like doodling. It is really deep thinking."
       },
       {
         "head": "Her question",
-        "body": "Maryam studies SHAPES — but not flat ones. She explores CURVED surfaces like saddles, donuts, and pretzels, asking questions like: what is the SURFACE AREA of a wavy shape, and how exactly does it bend and stretch?"
+        "body": "Maryam studies SHAPES — but not flat ones. She explores CURVED surfaces like saddles, donuts, and pretzels, asking questions like: how many simple loops can you draw on one, and how does it change when you bend and stretch it?"
       },
       {
         "head": "Nets, but curved",
-        "body": "In school you learn nets — the flat pattern you fold up to make a cube or pyramid. Maryam asks the wild grown-up version of the same question: what does the “net” of a surface that BENDS everywhere look like?"
+        "body": "In school you learn nets — the flat pattern you fold up to make a cube or pyramid. Curved surfaces can be built that way too: glue the matching sides of a flat eight-sided shape together, and you get a two-holed donut."
       },
       {
         "head": "Why curves matter",
@@ -437,7 +437,7 @@
       },
       {
         "head": "The breakthrough",
-        "body": "After years of giant-paper doodling, Maryam proves a theorem about how curved surfaces deform that nobody had cracked before. Other mathematicians can hardly believe it, and her proof opens a brand-new branch of geometry."
+        "body": "After years of work, Maryam and her partner Alex Eskin prove a huge theorem about how these surfaces move and change. It is so powerful that other mathematicians nickname it the “magic wand” theorem."
       },
       {
         "head": "Fields Medal, 2014",
@@ -445,15 +445,15 @@
       },
       {
         "head": "Her secret",
-        "body": "Reporters ask for her secret. She answers: “I find it more enjoyable when it’s slow. The beauty comes when you give it time.” For Maryam math was art, and the doodling WAS the work."
+        "body": "What was her secret? Patience. She called herself a slow mathematician, and she once said that “the beauty of mathematics only shows itself to more patient followers.” For Maryam, the slow drawing and thinking WAS the work."
       },
       {
         "head": "Why she matters",
-        "body": "Maryam died young in 2017, but her ideas live on and keep growing. Kids around the world — especially girls in Iran — keep her photo on their walls as proof that math belongs to everyone, even the kid who failed her first test."
+        "body": "Maryam died young in 2017, but her ideas live on and keep growing. Kids around the world — especially girls in Iran — keep her photo on their walls as proof that math belongs to everyone, even a kid who once struggled with it."
       },
       {
         "head": "Nets you can try",
-        "body": "Try Maryam’s starting idea today: unfold a cereal box into its flat net and add up the six rectangle areas. That total IS the surface area. Curved shapes work the same way — just with bendier pieces."
+        "body": "Try the starting idea today: unfold a cereal box into its flat net and add up the six rectangle areas. That total IS the surface area. Curved shapes have surface area too, but most of them cannot be flattened without stretching."
       },
       {
         "head": "Pro tip: go slow on purpose",
@@ -468,7 +468,7 @@
         "body": "When you unfold nets and total up surface areas in the Geometry unit, you’re standing at the entrance of Maryam’s world. She simply kept walking — from cubes, to donuts, to the shape of the universe."
       }
     ],
-    "learned": "Surface area + nets aren't just for cubes — they describe any shape, even curvy ones. Maryam Mirzakhani proved it.",
+    "learned": "Surface area is not just for cubes. Curved shapes have it too, and Maryam Mirzakhani spent her life studying curvy surfaces.",
     "videoSrc": "6.G-4-story.mp4"
   },
   {
@@ -479,11 +479,11 @@
     "beats": [
       {
         "head": "Inside a hive",
-        "body": "Look inside any beehive and you’ll find cells built in PERFECT hexagons — every single one, six walls each. Bees have been building this exact shape for around 100 million years."
+        "body": "Look inside any beehive and you’ll find cells built in PERFECT hexagons — every single one, six walls each. Bees have been building this shape for many millions of years."
       },
       {
         "head": "Why not squares?",
-        "body": "Why not squares? Squares tile a surface just fine, and circles are strong but waste space between them. Among all shapes that tile perfectly, hexagons enclose the same area using the LEAST total wall material."
+        "body": "Why not squares? Squares tile a surface just fine, and circles are strong but waste space between them. Among shapes that tile perfectly, regular hexagons enclose the same area using the LEAST total wall material."
       },
       {
         "head": "Why it matters",
@@ -495,7 +495,7 @@
       },
       {
         "head": "Compare the perimeters",
-        "body": "Check the efficiency yourself: to enclose an area of about 10 square units, a triangle needs roughly 15 units of wall, a square 12.6, and a hexagon only about 11.8. Six sides wins."
+        "body": "Check the efficiency yourself: to enclose an area of about 10 square units, a triangle needs roughly 14.4 units of wall, a square 12.6, and a hexagon only about 11.8. Six sides wins."
       },
       {
         "head": "Pro tip: only 3 shapes tile",
@@ -521,7 +521,7 @@
     "beats": [
       {
         "head": "Maryland, 1731",
-        "body": "Benjamin Banneker is born in 1731 to a free Black father and a formerly enslaved mother in colonial Maryland. He gets only about six weeks of formal schooling — his family needs his hands on the tobacco farm."
+        "body": "Benjamin Banneker is born in 1731 to a free Black mother and a formerly enslaved father in colonial Maryland. He gets only a little formal schooling — his family needs his hands on the tobacco farm."
       },
       {
         "head": "He teaches himself",
@@ -529,23 +529,23 @@
       },
       {
         "head": "The wooden clock",
-        "body": "At 22, he borrows a pocket watch from a traveling salesman, takes it apart, and draws every tiny gear. Then he carves an entire LIFE-SIZE striking clock out of WOOD. His homemade clock keeps accurate time for 40 years."
+        "body": "At 22, he is said to borrow a pocket watch, take it apart, and draw every tiny gear. Then he carves an entire striking clock out of WOOD. His homemade clock keeps time for about 40 years."
       },
       {
         "head": "Stars on the ceiling",
-        "body": "Decades later, neighbors lend him a telescope. Benjamin teaches himself ASTRONOMY from books and observation, eventually predicting the exact moment of a solar eclipse — beating the published forecasts of famous European astronomers."
+        "body": "Decades later, neighbors lend him a telescope. Benjamin teaches himself ASTRONOMY from books and observation, and by 1789 he is working out when an eclipse of the Sun will happen, using nothing but books, patience, and arithmetic."
       },
       {
         "head": "The almanac",
-        "body": "He begins publishing an almanac — a yearly book of sunrise times, tide tables, weather predictions, and moon phases. Producing it means computing thousands of DECIMAL numbers entirely by hand, each one precise down to the second."
+        "body": "He begins publishing an almanac — a yearly book of sunrise times, tide tables, weather predictions, and moon phases. Producing it means working out thousands of numbers entirely by hand, each one a careful calculation about the sky."
       },
       {
         "head": "Why decimals matter",
-        "body": "Why do decimals matter so much here? Sunrise at 6.32 means 6 hours plus 32 hundredths of an hour. Being off by just 0.05 — three minutes — could ruin a farmer’s planting plan or a fisherman’s tide window."
+        "body": "Why does such precision matter? Try it with decimals. Sunrise at 6.32 means 6 hours plus 32 hundredths of an hour. Being off by just 0.05 — three minutes — could ruin a farmer’s planting plan or a fisherman’s tide window."
       },
       {
         "head": "Surveying D.C.",
-        "body": "In 1791, President Washington’s team picks Banneker to help survey the boundary of America’s new capital city. Using a telescope, the stars, and decimal arithmetic, he helps lay out the ten-mile square that becomes Washington, D.C."
+        "body": "In 1791, the surveyor Andrew Ellicott picks Banneker to help him survey the boundary of America’s new capital city. Using a telescope, a clock, and the stars, he helps start the ten-mile square that becomes Washington, D.C."
       },
       {
         "head": "The famous letter",
@@ -553,11 +553,11 @@
       },
       {
         "head": "Jefferson replies",
-        "body": "Jefferson writes back, admitting he is impressed, and forwards the almanac to the French Academy of Sciences as evidence of African American brilliance. Historians still study this exchange of letters today."
+        "body": "Jefferson writes back, admitting he is impressed, and forwards the almanac to the French Academy of Sciences in Paris. Historians still study this exchange of letters today."
       },
       {
         "head": "Decimals = precision",
-        "body": "Every calculation Banneker made — eclipses, tides, the survey angles of Washington — ran on DECIMALS. Each extra decimal place multiplies the precision by ten. Behind every almanac entry is exactly the math you practice today."
+        "body": "Eclipses, tides, and survey angles all need numbers finer than whole hours or whole degrees. Decimals are one neat way to write them. Each extra decimal place multiplies the precision by ten. That is the math you practice today."
       },
       {
         "head": "Decimal precision, worked out",
@@ -565,7 +565,7 @@
       },
       {
         "head": "Pro tip: estimate, then refine",
-        "body": "Pro tip: Banneker computed like this — rough answer first, then refine digit by digit. Estimate 6.3, check, adjust to 6.32. Working coarse-to-fine catches big errors before they poison hours of work."
+        "body": "Pro tip: work like a careful almanac maker. Rough answer first, then refine digit by digit. Estimate 6.3, check, adjust to 6.32. Working coarse-to-fine catches big errors before they poison hours of work."
       },
       {
         "head": "Trap: decimals aren’t minutes",
@@ -573,10 +573,10 @@
       },
       {
         "head": "Self-taught is still taught",
-        "body": "Banneker had six weeks of school and a candle. You have lessons, videos, and games in your pocket. His story’s real lesson: curiosity plus steady practice outruns any head start."
+        "body": "Banneker had very little school and a candle. You have lessons, videos, and games in your pocket. His story’s real lesson: curiosity plus steady practice outruns any head start."
       }
     ],
-    "learned": "Decimals turn 'about 6 hours' into 'exactly 6.32 hours'. Banneker used them by candlelight to predict the sky.",
+    "learned": "Decimals turn 'about 6 hours' into 'exactly 6.32 hours'. Precision like that is what Banneker chased by candlelight to predict the sky.",
     "videoSrc": "6.NS-1-story.mp4"
   },
   {
@@ -587,7 +587,7 @@
     "beats": [
       {
         "head": "Hospital visit",
-        "body": "Srinivasa Ramanujan was the world’s greatest self-taught mathematician, famous for seeing patterns nobody else could. One day his friend and collaborator G.H. Hardy visited him in a London hospital."
+        "body": "Srinivasa Ramanujan was one of the greatest self-taught mathematicians in history, famous for seeing patterns nobody else could. One day his friend and collaborator G.H. Hardy visited him in a London hospital."
       },
       {
         "head": "Boring taxi",
@@ -595,11 +595,11 @@
       },
       {
         "head": "Two ways!",
-        "body": "“1729 is the smallest number that is the sum of TWO cubes in two different ways!” he said. A cube means a number times itself twice: 1³ + 12³ works, AND so does 9³ + 10³."
+        "body": "“1729 is the smallest number that is the sum of TWO positive cubes in two different ways!” he said. A cube means a number times itself twice: 1³ + 12³ works, AND so does 9³ + 10³."
       },
       {
         "head": "Check it",
-        "body": "Check it yourself: 1 + 1,728 = 1,729, and 729 + 1,000 = 1,729. Both routes land on the same number. He saw both decompositions instantly, from a hospital bed."
+        "body": "Check it yourself: 1 + 1,728 = 1,729, and 729 + 1,000 = 1,729. Both routes land on the same number. He had the answer ready at once, from a hospital bed."
       },
       {
         "head": "Build the cubes",
@@ -629,11 +629,11 @@
     "beats": [
       {
         "head": "No zero?!",
-        "body": "Most ancient cultures had no symbol for “nothing” at all. Try doing math without zero — how do you tell 205 from 25, or mark an empty column? It’s a genuine nightmare."
+        "body": "Many ancient cultures had no symbol for “nothing” at all. Try doing math without zero — how do you tell 205 from 25, or mark an empty column? It’s a genuine nightmare."
       },
       {
         "head": "Indian breakthrough",
-        "body": "The breakthrough came from India: in 628 AD the mathematician Brahmagupta officially defined zero as a real number meaning “nothing here,” and wrote down rules for adding and multiplying with it."
+        "body": "The breakthrough came from India: in 628 AD the mathematician Brahmagupta treated zero as a number in its own right, not just a mark for an empty place, and wrote down rules for adding and multiplying with it."
       },
       {
         "head": "Negatives unlocked",
@@ -657,7 +657,7 @@
       },
       {
         "head": "From India to your phone",
-        "body": "Zero traveled from India through Arab mathematicians like al-Khwarizmi into Europe, arriving around 1200 AD with Fibonacci’s books. Eight centuries later, every app you open runs on oceans of zeros."
+        "body": "This zero traveled from India through scholars in Baghdad like al-Khwarizmi into Europe, arriving around 1200 AD with Fibonacci’s books. Eight centuries later, every app you open runs on oceans of zeros."
       }
     ],
     "learned": "Zero is the ANCHOR of the number line. Positives right, negatives left.",
@@ -667,7 +667,7 @@
     "domain": "6.NS",
     "unit": 5,
     "title": "Story: Katherine Johnson & Apollo",
-    "subtitle": "The mathematician who got Apollo 11 to the Moon.",
+    "subtitle": "A mathematician who helped get Apollo 11 to the Moon.",
     "beats": [
       {
         "head": "Math superstar",
@@ -679,7 +679,7 @@
       },
       {
         "head": "The trajectory",
-        "body": "Katherine calculated the EXACT curve a rocket must follow from Earth to the Moon — every (x, y) point along the path, accounting for gravity bending the route the entire way."
+        "body": "Katherine helped calculate the curve a spacecraft must follow between Earth and the Moon, point after point along the path, with gravity bending the route the entire way."
       },
       {
         "head": "Astronaut's choice",
@@ -687,7 +687,7 @@
       },
       {
         "head": "We made it",
-        "body": "Her calculations helped Apollo 11 land on the Moon in July 1969 and — just as critically — return home safely. The humble coordinate plane carried humans to another world."
+        "body": "Her calculations, together with the work of thousands of others, helped Apollo 11 land on the Moon in July 1969 and — just as critically — return home safely. The humble coordinate plane carried humans to another world."
       },
       {
         "head": "Plot a mini-trajectory",
@@ -706,30 +706,30 @@
         "body": "Katherine’s story became the film Hidden Figures, but the math was no Hollywood prop: geometry, coordinates, and careful arithmetic. She received the Presidential Medal of Freedom at age 97 for that pencil-and-paper heroism."
       }
     ],
-    "learned": "The coordinate plane pinpoints any location — even a spacecraft (x, y) million miles from home.",
+    "learned": "The coordinate plane pinpoints any location with two numbers, (x, y), even for a spacecraft far from home.",
     "videoSrc": "6.NS-5-story.mp4"
   },
   {
     "domain": "6.NS",
     "unit": 7,
     "title": "Story: Gauss adds 1 to 100",
-    "subtitle": "A 7-year-old beats his teacher in 30 seconds.",
+    "subtitle": "A famous story about a schoolboy, a long sum, and a clever shortcut.",
     "beats": [
       {
         "head": "Long, long ago",
-        "body": "Long ago in Germany, young Carl Gauss sits in elementary school. His teacher is grumpy, the class is noisy, and the teacher wants everyone silently busy for a full hour."
+        "body": "A favorite story, retold many ways, goes like this. In Germany, young Carl Gauss sits in elementary school. His teacher is grumpy, the class is noisy, and the teacher wants everyone silently busy for a full hour."
       },
       {
         "head": "The mean assignment",
-        "body": "So she assigns the meanest problem she can think of: “Add every whole number from 1 to 100.” One hundred additions in a row — she expects it to take the class all day."
+        "body": "So he assigns the longest problem he can think of: “Add every whole number from 1 to 100.” One hundred additions in a row — he expects it to take the class all day."
       },
       {
         "head": "Gauss's trick",
         "body": "Gauss stares for a moment and sees a hidden structure: pair the ends! 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101… every pair sums to 101, and 100 numbers make exactly 50 pairs."
       },
       {
-        "head": "30 seconds later",
-        "body": "About thirty seconds later, Gauss walks up with his slate: 50 × 101 = 5,050. The teacher’s jaw drops. One clever pairing replaced ninety-nine tedious additions with a single multiplication."
+        "head": "Moments later",
+        "body": "Moments later, Gauss walks up with his slate: 50 × 101 = 5,050. The teacher’s jaw drops. One clever pairing replaced ninety-nine tedious additions with a single multiplication."
       },
       {
         "head": "Use the trick yourself",
@@ -755,11 +755,11 @@
     "domain": "6.NS",
     "unit": 10,
     "title": "Story: The fly that invented coordinates",
-    "subtitle": "How a sick man + a wandering fly = every coordinate plane ever.",
+    "subtitle": "A famous legend: a sick man, a wandering fly, and the coordinate plane.",
     "beats": [
       {
-        "head": "Paris, winter 1637",
-        "body": "Paris, winter 1637. The French philosopher René Descartes lies in bed with the flu, bored out of his mind. With nothing else to do, he stares at the ceiling above his bed."
+        "head": "The legend begins",
+        "body": "There is a famous legend about the French philosopher René Descartes, who published his geometry in 1637. It says he was lying sick in bed, bored out of his mind, staring at the ceiling above him."
       },
       {
         "head": "Enter: the fly",
@@ -775,7 +775,7 @@
       },
       {
         "head": "x and y are born",
-        "body": "Descartes names the across-number “x” and the up-number “y.” Every point on the ceiling — every point on ANY flat surface — can now be named with an ordered pair of numbers: (x, y)."
+        "body": "Today we name the across-number “x” and the up-number “y.” Every point on the ceiling, and every point on ANY flat surface, can now be named with an ordered pair of numbers: (x, y)."
       },
       {
         "head": "The big leap",
@@ -783,7 +783,7 @@
       },
       {
         "head": "Math fuses with geometry",
-        "body": "Before Descartes, algebra and geometry were separate school subjects. He glued them together forever: equations became pictures, pictures became equations. Mathematicians call it the greatest merger in math history."
+        "body": "Before Descartes, algebra and geometry were separate school subjects. He and another Frenchman, Pierre de Fermat, joined them together: equations became pictures, pictures became equations. It was one of the greatest mergers in math history."
       },
       {
         "head": "Every screen, every map",
@@ -791,7 +791,7 @@
       },
       {
         "head": "Apollo and beyond",
-        "body": "Three hundred years later, NASA plotted Apollo 11’s path to the Moon on Descartes’ coordinate plane — with Katherine Johnson doing those calculations by hand. Same fly-on-the-ceiling idea, scaled to the Moon."
+        "body": "Three hundred years later, NASA plotted Apollo 11’s path to the Moon on Descartes’ coordinate plane — with Katherine Johnson helping do the calculations. Same fly-on-the-ceiling idea, scaled to the Moon."
       },
       {
         "head": "Look around",
@@ -811,10 +811,10 @@
       },
       {
         "head": "From flu to framework",
-        "body": "One bored sick day produced the framework for graphs, GPS, animation, and rocket science. Keep a notebook when you’re curious — Descartes’ ceiling doodle became the backbone of modern mathematics."
+        "body": "Whether or not the fly was real, the idea was. It became the framework for graphs, GPS, animation, and rocket science. Keep a notebook when you’re curious — a small question can grow into the backbone of modern mathematics."
       }
     ],
-    "learned": "Any point on a plane = two numbers, (x, y). Descartes saw it first while watching a fly walk on his ceiling.",
+    "learned": "Any point on a plane = two numbers, (x, y). Descartes published the idea in 1637, and legend says a fly on the ceiling gave it to him.",
     "videoSrc": "6.NS-10-story.mp4"
   },
   {
@@ -871,15 +871,15 @@
       },
       {
         "head": "Frequency trick",
-        "body": "But language leaves fingerprints: in ordinary English text the letter E appears about 13% of the time, T about 9%, A about 8%. Every language has its own stable ratio pattern."
+        "body": "Language leaves fingerprints: in ordinary English text the letter E appears about 13% of the time, T about 9%, A about 8%. Every language has its own stable ratios. In a simple code that swaps letters, counting gives the secret away."
       },
       {
         "head": "Pattern hunting",
-        "body": "Alan Turing and the team at Bletchley Park built machines that compared letter frequencies in coded messages against those known ratios — testing settings at superhuman speed until the fingerprint matched."
+        "body": "Enigma was built to hide those counts, so Alan Turing and the team at Bletchley Park went further. They guessed likely words, built machines to test settings, and counted how often letters matched when two messages were lined up."
       },
       {
         "head": "History changed",
-        "body": "Cracking Enigma is estimated to have shortened the war by two years or more. Counting letters and comparing RATIOS — humble statistics — literally saved millions of lives."
+        "body": "Cracking Enigma may have shortened the war by about two years, some historians estimate. Clever guessing, fast machines, and comparing RATIOS saved a great many lives."
       },
       {
         "head": "Try frequency counting",
@@ -895,7 +895,7 @@
       },
       {
         "head": "Statistics still guard secrets",
-        "body": "Modern cybersecurity still runs on Turing’s insight: computers detect spam, fraud, and hacked accounts by spotting when letter and number patterns drift from expected ratios. Statistical fingerprints never went out of style."
+        "body": "Modern cybersecurity uses the same idea: computers detect spam, fraud, and hacked accounts by spotting when letter and number patterns drift from expected ratios. Statistical fingerprints never went out of style."
       }
     ],
     "learned": "A ratio (E : everything else) is a powerful clue, even in spy stuff.",
@@ -921,7 +921,7 @@
       },
       {
         "head": "Keeper's job",
-        "body": "The keeper’s side of the math: only about 25% of penalties are saved, mostly when the dive guesses correctly. One save in four attempts — a genuinely tough job description."
+        "body": "The keeper’s side of the math: about 25% of penalties are not scored. Some of those are saved and the rest miss the goal or hit the post. Fewer than one in four is stopped by the keeper — a genuinely tough job."
       },
       {
         "head": "Expected goals, worked out",
@@ -947,11 +947,11 @@
     "domain": "6.SP",
     "unit": 1,
     "title": "Story: Tic-tac-toe strategy",
-    "subtitle": "Why do experts always take the CENTER first?",
+    "subtitle": "Why do so many players take the CENTER first?",
     "beats": [
       {
         "head": "First move",
-        "body": "Watch any tic-tac-toe expert and you’ll spot the same opening: they grab the CENTER square first, every single time. Is that superstition, or is there real math behind the habit?"
+        "body": "Watch people play tic-tac-toe and you’ll spot a favorite opening: they grab the CENTER square first. Is that superstition, or is there real math behind the habit?"
       },
       {
         "head": "Count the lines",
@@ -963,7 +963,7 @@
       },
       {
         "head": "Most chances",
-        "body": "By taking the center you start in the square with the MOST winning chances. It’s a counting decision, not luck — enumerate the options, then pick the spot with the highest count."
+        "body": "By taking the center you start in the square with the MOST winning chances. It’s a counting decision, not luck. A corner is also a strong opening, because it sets traps, but the center wins the line count."
       },
       {
         "head": "Verify the center’s count",
@@ -979,7 +979,7 @@
       },
       {
         "head": "Solved games",
-        "body": "Tic-tac-toe is fully “solved”: with perfect play by both sides, every game ends in a draw. Mathematicians proved it by counting all 255,168 possible games — counting, at heroic scale."
+        "body": "Tic-tac-toe is fully “solved”: with perfect play by both sides, every game ends in a draw. You can prove it by checking every line of play, and there are only 255,168 possible games — counting, at heroic scale."
       }
     ],
     "learned": "Counting OPTIONS helps you pick the smartest move.",
@@ -1031,19 +1031,19 @@
     "domain": "6.SP",
     "unit": 9,
     "title": "Story: Florence Nightingale",
-    "subtitle": "A nurse who used GRAPHS to save a million lives.",
+    "subtitle": "A nurse who used GRAPHS to change hospitals.",
     "beats": [
       {
-        "head": "London, 1820",
-        "body": "Florence Nightingale is born in 1820 to a wealthy British family. Her parents expect her to marry a duke and host elegant parties. Florence, stubborn and brilliant, has entirely other plans."
+        "head": "Florence, 1820",
+        "body": "Florence Nightingale is born in 1820 to a wealthy British family, in the Italian city she is named after. Her parents expect her to marry well and host elegant parties. Florence, stubborn and brilliant, has entirely other plans."
       },
       {
         "head": "Off to nursing school",
-        "body": "At 16 she announces she will become a NURSE. Her parents are horrified — nursing then is considered dirty, low-paid work far beneath her class. She studies mathematics and nursing anyway."
+        "body": "At 16 she feels called to serve others, and in her twenties she announces she will become a NURSE. Her parents are horrified — nursing then is considered dirty, low-paid work far beneath her class. She studies mathematics and nursing anyway."
       },
       {
         "head": "War, 1854",
-        "body": "In 1854 Britain is fighting a brutal war in Crimea, near modern Russia. Soldiers are dying by the thousands — but mostly NOT from battle wounds. Something invisible is killing them inside the hospitals."
+        "body": "In 1854 Britain is fighting a brutal war in Crimea, on the Black Sea. Soldiers are dying by the thousands — but mostly NOT from battle wounds. Something invisible is killing them inside the hospitals."
       },
       {
         "head": "What she found",
@@ -1051,15 +1051,15 @@
       },
       {
         "head": "The math nobody wanted",
-        "body": "Her ledger reveals the truth: of every 4 soldiers who entered the hospital, 1 was dying — not from bullets, but from disease, infection, and rotten food. Florence can prove it with numbers."
+        "body": "Her ledger reveals the truth: in that winter, about 1 of every 4 soldiers in the hospital was dying, and in the worst month even more — not from bullets, but from disease, infection, and filthy conditions. Florence can prove it with numbers."
       },
       {
         "head": "Nobody listens to numbers",
-        "body": "She mails report after report to the British generals, packed with careful tables. They ignore her. Long columns of numbers don’t move busy politicians — she realizes she needs something they cannot look away from."
+        "body": "Back in Britain after the war, she writes long reports packed with careful tables. But long columns of numbers don’t move busy politicians — she realizes she needs something they cannot look away from."
       },
       {
         "head": "Her invention",
-        "body": "So Florence invents a brand-new kind of chart: the ROSE DIAGRAM (also called a coxcomb). Each wedge is one month of the war, and the BIGGER the wedge, the MORE soldiers died that month."
+        "body": "So Florence designs a striking kind of chart: the ROSE DIAGRAM (also called a coxcomb). Each wedge is one month of the war, and the BIGGER the wedge, the MORE soldiers died that month."
       },
       {
         "head": "BLUE for the truth",
@@ -1067,7 +1067,7 @@
       },
       {
         "head": "Hospitals get fixed",
-        "body": "Florence sends her rose diagram to Queen Victoria and Parliament. Within a year hospitals begin transforming: clean water, fresh bandages, decent food. The death rate collapses from 42% to just 2%."
+        "body": "The numbers also show what works. In 1855, after a team cleans the drains, water, and air of the war hospital, its death rate falls from 42% to about 2%. Her charts help persuade leaders to fix army hospitals at home."
       },
       {
         "head": "First woman in the club",
@@ -1075,7 +1075,7 @@
       },
       {
         "head": "Why she matters",
-        "body": "Every modern chart you meet — bar graphs, pie charts, line plots, infographics — descends from Florence’s insight: turn raw data into the RIGHT picture and the truth jumps out where words and tables failed."
+        "body": "Bar graphs and pie charts were already around, but Florence showed how powerful they could be. Her insight still guides charts today: turn raw data into the RIGHT picture and the truth jumps out where words and tables failed."
       },
       {
         "head": "Read her numbers",
@@ -1094,7 +1094,7 @@
         "body": "Modern hospitals still run on Nightingale’s method: dashboards track infections, and health agencies graph outbreaks to decide where help goes first. When you read a data display in this unit, you’re training for that work."
       }
     ],
-    "learned": "A good chart can tell a story numbers alone cannot. Florence proved it in 1854 and saved a million lives.",
+    "learned": "A good chart can tell a story numbers alone cannot. Florence Nightingale used one to win better, cleaner hospitals.",
     "videoSrc": "6.SP-9-story.mp4"
   }
 ]

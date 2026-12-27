@@ -680,7 +680,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'How favorites really did',
-    body: 'Through Super Bowl LIX, favorites won 37 of 58 games outright, about 64%. Against the spread they were 28 wins, 28 losses and 2 pushes. Totals went 29 over, 28 under and 1 push. The handicap turns a lopsided game into a coin flip.',
+    body: 'Through Super Bowl LIX, favorites won 37 of 58 games outright, about 64%. Against the spread they were 28 wins, 28 losses and 2 pushes. Totals went 29 over, 28 under and 1 push. The handicap turns a lopsided game into something close to a coin flip.',
     why: 'Favorites are the stronger teams, so they should win more than half of their games, and 64% fits that. The spread subtracts the expected winning margin, which removes exactly the advantage that made them favorites. What is left is the unpredictable part of a game, and that part falls either way about equally often.',
     formula: {
       tex: '\\frac{37}{58} \\approx 0.64 \\qquad \\frac{28}{28 + 28} = 0.5',
@@ -794,7 +794,7 @@ const ODDS_12: LessonSlide[] = [
       answer: '\\approx 1.8 \\text{ expected wins}',
     },
     art: underdogsFig,
-    alt: { title: 'Use one average chance', text: 'The five listed chances are all close to 36 percent, which is their average. Five series at about 36 percent each give 5 times 0.36, which is 1.8 expected wins. So even before looking at results, nobody should expect zero upsets from this group. Fewer than one upset would be the real surprise.' },
+    alt: { title: 'Use one average chance', text: 'The five listed chances are all close to 36 percent, which is their average. Five series at about 36 percent each give 5 times 0.36, which is 1.8 expected wins. So even before looking at results, nobody should expect zero upsets from this group. If the listed chances were right, no upsets at all would happen only about 1 time in 9.' },
   },
   {
     kind: 'example',

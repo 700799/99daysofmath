@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "ODDS.PROB.A.3",
   "difficulty": 2,
-  "prompt": "Four players practise free throws. Which player has the highest probability of making a free throw, based on these records?",
+  "prompt": "Four players practice free throws. Which player has the highest probability of making a free throw, based on these records?",
   "answerType": "multiple-choice",
   "choices": [
     {

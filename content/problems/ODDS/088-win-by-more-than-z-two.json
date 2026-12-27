@@ -43,7 +43,7 @@
     {
       "title": "Mark the curve in steps of 12",
       "steps": [
-        "Starting from the centre at $4$, the marks one and two standard deviations up are $16$ and $28$.",
+        "Starting from the center at $4$, the marks one and two standard deviations up are $16$ and $28$.",
         "So $28$ sits at the second mark, and the middle $95\\%$ runs from $-20$ to $28$.",
         "The remaining $5\\%$ is shared equally by the two ends, leaving $2.5\\%$ above $28$."
       ]

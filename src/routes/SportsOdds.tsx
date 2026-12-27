@@ -288,7 +288,7 @@ function LongRun() {
           {ev < -0.0005
             ? 'The offered odds are below fair, so the line drifts down. One run can end up, but the average of many runs is a loss.'
             : ev > 0.0005
-              ? 'These odds are above fair, which real prices are not: the margin always sits on the other side.'
+              ? 'These odds are above fair, which listed prices are usually not: the margin normally sits on the other side.'
               : 'These are the fair odds: the line wanders but has no drift.'}
         </p>
       </div>
@@ -413,7 +413,7 @@ export function SportsOdds() {
         <div className="min-w-0 flex-1">
           <div className="font-display text-[15px] font-extrabold text-ink">The Sports Odds course</div>
           <div className="mt-0.5 text-sm text-ink-muted">
-            Ten illustrated units, from a win-loss record to Pythagorean expectation, ratings and luck versus skill.
+            Twelve illustrated units, from a win-loss record to ratings, luck versus skill, and real Super Bowls and NBA Finals.
           </div>
         </div>
         <div className="shrink-0 font-mono text-ink-dim">→</div>

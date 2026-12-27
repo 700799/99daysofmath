@@ -41,7 +41,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Where the word "algebra" comes from',
-        body: 'He wrote a book whose title includes the words al-jabr, which means "restoring" or "completing". Copied into Latin, al-jabr became algebra. So every algebra class on Earth is named after one chapter of one book from Baghdad.',
+        body: 'He wrote a book whose title includes the words al-jabr, which means "restoring" or "completing". Copied into Latin, al-jabr became algebra. So every algebra class on Earth is named after one word in the title of one book from Baghdad.',
         figure: draw(
           'A two-pan balance with al-jabr labelled as adding the same weight to both pans',
           line(200, 80, 200, 250, DIM, 5) +
@@ -196,7 +196,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Measuring a pyramid with a shadow',
-        body: 'In Egypt he was asked how tall the Great Pyramid was. He planted a stick and waited until its shadow was exactly as long as the stick. At that moment, he said, the pyramid’s shadow must equal the pyramid’s height too. No climbing needed.',
+        body: 'A story told by later Greek writers says that in Egypt he measured the Great Pyramid. He planted a stick and waited until its shadow was exactly as long as the stick. At that moment, he said, the pyramid’s shadow, measured from the center of its base, must equal its height too. No climbing needed.',
         figure: draw(
           'Sun rays at 45 degrees: a stick with a shadow its own length, and a pyramid with a shadow its own height',
           line(60, 250, 370, 250, DIM, 3) +
@@ -222,7 +222,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'How far is that ship?',
-        body: 'Thales also found the distance to a ship at sea from a tower. Line up the ship with a mark on the ground, note the angle, and build the same small triangle on land where you can pace it out. Similar triangles turn a distance you can’t walk into one you can.',
+        body: 'He is also said to have found the distance to a ship at sea from a tower. Line up the ship with a mark on the ground, note the angle, and build the same small triangle on land where you can pace it out. Similar triangles turn a distance you can’t walk into one you can.',
         figure: draw(
           'A tower on shore, a sight line to a ship, and a small similar triangle on land',
           line(30, 230, 370, 230, DIM, 3) +
@@ -296,7 +296,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
             arc(335, 150, 20, 45, 90, HI, 2.5) +
             arc(335, 150, 20, 225, 90, HI, 2.5) +
             label(335, 240, 'vertical', { size: 13 }) +
-            label(200, 40, 'the first proofs in history', { size: 17, fill: HI }),
+            label(200, 40, 'credited to Thales', { size: 17, fill: HI }),
         ),
       },
       {
@@ -314,12 +314,12 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Ratios in the marketplace',
-        body: 'Thales was a merchant, and his proportions worked for trade too. If 3 jars of oil cost 12 coins, what do 7 jars cost? Set up the same ratio and cross-multiply. The geometry of similar triangles and the arithmetic of fair prices are the same idea.',
+        body: 'Some writers say Thales was also a merchant. Proportions work for trade too. If 3 jars of oil cost 12 coins, what do 7 jars cost? Set up the same ratio and cross-multiply. The geometry of similar triangles and the arithmetic of fair prices are the same idea.',
         figure: tex(['\\frac{3}{12} = \\frac{7}{x}', '3x = 84', 'x = 28\\text{ coins}'], 'Same ratio, bigger amount'),
       },
       {
         head: 'From Thales to Euclid',
-        body: 'Thales taught that a claim needs a reason. His student Pythagoras carried the idea on, and three centuries later Euclid gathered it all into the Elements. The whole tradition of proof, the thing that makes math different from opinion, starts with him.',
+        body: 'Thales taught that a claim needs a reason. Pythagoras, who was younger, carried the idea on, and three centuries later Euclid gathered it all into the Elements. The whole tradition of proof, the thing that makes math different from opinion, starts with him.',
         figure: draw(
           'A timeline from 650 BC to 250 BC marking Thales, Pythagoras and Euclid',
           timeline(650, 250, [{ at: 600, text: 'Thales', hi: true }, { at: 530, text: 'Pythagoras' }, { at: 300, text: 'Euclid' }], (n) => `${n} BC`) +
@@ -432,8 +432,8 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'The math of the shift',
-        body: 'The two sight lines and the baseline between the cities make a long thin triangle. Knowing the baseline and the tiny angle, the far side follows from the tangent. His answer was about 60 to 67 Earth radii. The true figure is 60. He was right to within a few percent.',
-        figure: tex(['d = \\frac{b}{\\tan p}', 'd \\approx 60\\text{ Earth radii}'], 'A short baseline and a tiny angle give a huge distance'),
+        body: 'The two sight lines and the baseline between the cities make a long thin triangle. Knowing the baseline and the tiny angle, the far side follows from the tangent. His average answer was about 67 Earth radii. The true average is about 60, so he was only about 12 percent off.',
+        figure: tex(['d = \\frac{b}{\\tan p}', 'd \\approx 60\\text{ Earth radii (true average)}'], 'A short baseline and a tiny angle give a huge distance'),
       },
       {
         head: 'A catalogue of 850 stars',
@@ -450,7 +450,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'The Earth wobbles',
-        body: 'Comparing his star positions with records 150 years older, he saw that every star had drifted by about a degree per century. The whole sky was slowly turning. The cause is a wobble of the Earth’s axis, like a spinning top, that takes 26,000 years to go around.',
+        body: 'Comparing his star positions with records 150 years older, he saw that every star had drifted by at least a degree per century. (Today we measure about 1.4 degrees.) The whole sky was slowly turning. The cause is a wobble of the Earth’s axis, like a spinning top, that takes 26,000 years to go around.',
         figure: draw(
           'A tilted spinning globe whose axis traces a circle above it',
           `<circle cx="200" cy="200" r="70" fill="none" stroke="${SKY}" stroke-width="3"/>` +
@@ -459,7 +459,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
             `<ellipse cx="200" cy="90" rx="60" ry="18" fill="none" stroke="${HI}" stroke-width="2.5" stroke-dasharray="6 5"/>` +
             `<circle cx="240" cy="102" r="6" fill="${HI}"/>` +
             arrow(150, 80, 168, 76, HI, 2.5) +
-            label(200, 40, '1° per century', { size: 17, fill: HI }) +
+            label(200, 40, 'at least 1° per century', { size: 17, fill: HI }) +
             label(200, 300, 'one full wobble ≈ 26,000 years', { size: 13, fill: DIM }),
         ),
       },
@@ -491,7 +491,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Trigonometry today',
-        body: 'GPS finds your position from angles to satellites. Every sound you hear is a sine wave, and every game engine turns the world by sines and cosines dozens of times a second. The chord table was the first draft of all of it.',
+        body: 'GPS uses the geometry of triangles in space to find your position. Every steady sound can be built from sine waves, and every game engine turns the world by sines and cosines dozens of times a second. The chord table was the first draft of all of it.',
         figure: draw(
           'One period of a sine wave with its period and amplitude marked',
           line(30, 170, 370, 170, DIM, 2) +
@@ -527,7 +527,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
     slides: [
       {
         head: 'The laird of Merchiston',
-        body: 'John Napier was a Scottish landowner who lived in a castle near Edinburgh. Neighbours whispered that he was a magician, partly because he kept a black rooster and partly because he spent twenty years alone with columns of numbers. He was building a machine made of arithmetic.',
+        body: 'John Napier was a Scottish landowner who lived in a castle near Edinburgh. Neighbors whispered that he was a magician, partly because he kept a black rooster and partly because he spent twenty years alone with columns of numbers. He was building a machine made of arithmetic.',
         figure: draw(
           'A timeline from 1540 to 1630 marking Napier’s life and his books of 1614 and 1617',
           timeline(1540, 1630, [{ at: 1550, text: 'born 1550' }, { at: 1614, text: 'logarithms 1614', hi: true }, { at: 1617, text: 'dies 1617' }], (n) => `${n}`) +
@@ -584,7 +584,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       {
         head: 'Multiply by adding',
         body: 'To multiply 2 by 1000, look up their logs: about 0.301 and exactly 3. Add them: 3.301. Then look up which number has log 3.301. It is 2000. Three lookups and one addition replaced the multiplication, and it works for any two numbers in the table.',
-        figure: tex(['\\log 2 + \\log 1000 = 0.301 + 3 = 3.301', '10^{3.301} = 2000'], 'Look up, add, look back'),
+        figure: tex(['\\log 2 + \\log 1000 = 0.301 + 3 = 3.301', '10^{3.301} \\approx 2000'], 'Look up, add, look back'),
       },
       {
         head: 'Napier’s bones',
@@ -614,7 +614,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Briggs and base 10',
-        body: 'When the London professor Henry Briggs read Napier’s book, he travelled to Edinburgh, and the two men sat in silence for a quarter of an hour in admiration before speaking. They agreed logs should use base 10, and Briggs spent years computing 30,000 of them by hand.',
+        body: 'When the London professor Henry Briggs read Napier’s book, he traveled to Edinburgh, and the two men sat in silence for a quarter of an hour in admiration before speaking. They agreed logs should use base 10, and Briggs spent years computing 30,000 of them by hand.',
         figure: draw(
           'A timeline from 1610 to 1630 marking the Descriptio, the bones, Briggs’ visit and his table',
           timeline(1612, 1626, [{ at: 1614, text: 'Descriptio', hi: true }, { at: 1615, text: 'Briggs visits' }, { at: 1617, text: 'bones' }, { at: 1624, text: '30,000 logs' }], (n) => `${n}`) +
@@ -658,7 +658,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'The natural one',
-        body: 'Napier’s own logs were, without his knowing it, nearly the logs of a special number close to 2.718. Euler later named it e. It is the base that growth chooses for itself: money with continuous interest, cooling coffee, spreading rumours. Its log is called the natural log.',
+        body: 'Napier’s own logs were, without his knowing it, closely tied to a special number close to 2.718. Euler later named it e. It is the base that growth chooses for itself: money with continuous interest, cooling coffee, spreading rumors. Its log is called the natural log.',
         figure: tex(['e \\approx 2.71828', '\\ln e = 1', 'y = e^{x}'], 'The base that growth picks on its own'),
       },
       {
@@ -680,7 +680,7 @@ export const HS_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
     slides: [
       {
         head: 'From Budapest to Stanford',
-        body: 'George Pólya was born in Budapest, taught in Zürich, and fled Europe for Stanford in 1940. He was a fine mathematician, but his most famous book is only 250 pages and has no hard theorems: How to Solve It, a guide to thinking, has sold over a million copies.',
+        body: 'George Pólya was born in Budapest, taught in Zürich, and left Europe for the United States in 1940, soon settling at Stanford. He was a fine mathematician, but his most famous book is only 250 pages and has no hard theorems: How to Solve It, a guide to thinking, has sold over a million copies.',
         figure: draw(
           'A timeline from 1880 to 1990 marking Pólya’s birth, Zürich, Stanford and How to Solve It',
           timeline(1880, 1990, [{ at: 1887, text: 'born 1887' }, { at: 1914, text: 'Zürich' }, { at: 1945, text: 'How to Solve It', hi: true }, { at: 1985, text: 'dies 1985' }], (n) => `${n}`) +

@@ -348,7 +348,7 @@ const u2Open: SlideArt = art(
 );
 
 const u2PartWhole: SlideArt = art(
-  'Five tiles: three green W and two red L. Small braces under each colour give the parts 3 and 2, for odds of 3 to 2. A long brace under all five gives the whole, for a probability of 3/5.',
+  'Five tiles: three green W and two red L. Small braces under each color give the parts 3 and 2, for odds of 3 to 2. A long brace under all five gives the whole, for a probability of 3/5.',
   tiles('WWWLL', 75, 14, 50, 5, 38) +
     brace(75, 222, 64, '3', EMR) +
     brace(225, 322, 64, '2', ROSE) +

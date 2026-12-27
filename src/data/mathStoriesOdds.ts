@@ -123,7 +123,7 @@ export const ODDS_STORIES: Story[] = [
       },
       {
         head: 'Why it matters',
-        body: 'That one idea, each outcome times its chance and then added up, is expected value. It is how every price, forecast and prediction about an uncertain result is judged today. Unit 5 of this course is where you use it: you will work out what a stake is worth on average, and see why a price with a margin built in loses in the long run.',
+        body: 'That one idea, each outcome times its chance and then added up, is expected value. It is still a main tool for judging prices, forecasts and predictions about uncertain results. Unit 5 of this course is where you use it: you will work out what a stake is worth on average, and see why a price with a margin built in loses in the long run.',
         figure: tex(
           ['E = p_1 x_1 + p_2 x_2 + \\cdots', 'E_A = \\tfrac{3}{4}(64) + \\tfrac{1}{4}(0) = 48'],
           'Unit 5: expected value and the long run',

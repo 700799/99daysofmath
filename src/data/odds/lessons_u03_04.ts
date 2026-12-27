@@ -12,8 +12,8 @@ export const ODDS_LESSONS_U03_04: Lesson[] = [
       'DECIMAL odds give the total returned per point staked, with the stake included. At 2.50 a winning 1-point stake returns 2.50 points: 1 point back and 1.50 profit. Implied probability = 1 ÷ decimal, so 2.50 implies 1 ÷ 2.50 = 0.40 = 40%.',
       'FRACTIONAL odds a/b give the profit a on a stake of b. At 5/2 a 2-point stake makes 5 points of profit and returns 7. Implied probability = b ÷ (a + b), the stake as a share of the return: 2 ÷ 7, about 28.6%.',
       'MONEYLINE odds are built around 100. A minus line −n means stake n to win 100, with implied probability n ÷ (n + 100). A plus line +n means stake 100 to win n, with implied probability 100 ÷ (n + 100). So −150 implies 150 ÷ 250 = 60% and +200 implies 100 ÷ 300 = 33.3%.',
-      'To CONVERT, remember what each format counts. Decimal = fraction + 1. A plus line is the fraction times 100 (5/2 is +250). A minus line is 100 divided by the fraction (1/2 is −200).',
-      'The FAVORITE is the team with the highest implied probability: the smallest decimal, the smallest fraction, or the minus sign. RETURN = stake × decimal odds and includes the stake. PROFIT = return − stake.',
+      'To CONVERT, remember what each format counts. Decimal = fraction + 1. For a fraction of 1 or more, the plus line is the fraction times 100 (5/2 is +250). For a fraction below 1, the minus line is 100 divided by the fraction (1/2 is −200).',
+      'The FAVORITE is the team with the highest implied probability: the smallest decimal, the smallest fraction, or the minus sign (if both teams have one, the bigger number after it). RETURN = stake × decimal odds and includes the stake. PROFIT = return − stake.',
     ],
     examples: [
       { q: 'The Rockets are listed at decimal odds 2.50. What is the implied probability?', steps: ['Implied probability = 1 ÷ decimal odds.', '1 ÷ 2.50 = 2 ÷ 5 = 0.40.', 'As a percent, 0.40 is 40%.'], answer: '40%' },
@@ -26,7 +26,7 @@ export const ODDS_LESSONS_U03_04: Lesson[] = [
       { q: 'The Owls are listed at +300 on the moneyline. What is the implied probability, as a percent?', answers: ['25%', '25', '0.25', '1/4'], steps: ['A plus line means a stake of 100 wins the number shown.', 'The total return is the stake plus profit: 100 + 300 = 400.', 'Divide the stake by the return: 100 ÷ 400 = 0.25, which is 25%.'] },
       { q: 'A 6-point stake wins at fractional odds 3/2. How many points of profit does it make?', answers: ['9', '9 points'], steps: ['Fractional odds 3/2 mean 3 points of profit for every 2 points staked.', 'That is 3 ÷ 2 = 1.5 points of profit for each point.', 'Multiply by the stake: 6 × 1.5 = 9 points of profit.'] },
     ],
-    watchOut: 'Return is not profit. Decimal odds give the RETURN, which includes the stake; fractional and moneyline odds give the PROFIT. And bigger odds do not mean a stronger team: the bigger the odds, the smaller the implied probability.',
+    watchOut: 'Return is not profit. Decimal odds give the RETURN, which includes the stake; fractional and moneyline odds give the PROFIT. And bigger odds do not mean a stronger team: the bigger the decimal or fraction, the smaller the implied probability.',
   },
 
   // ---------------- ODDS Unit 4: The margin ----------------

@@ -102,7 +102,7 @@ export const AP_STORIES: Story[] = [
     beats: [
       {
         head: 'A shape with a curved edge',
-        body: 'Around 250 BC, in Syracuse on the island of Sicily, Archimedes took on a problem the Greeks had never cracked. They could find the area of any shape with straight sides by cutting it into triangles. But a region with a curved edge, like the one between a parabola and a straight chord, had no formula at all.',
+        body: 'Around 250 BC, in Syracuse on the island of Sicily, Archimedes took on a problem the Greeks had never cracked. They could find the area of any shape with straight sides by cutting it into triangles. A few curved shapes, such as the circle, had been studied. But nobody had found the area between a parabola and a straight chord.',
         figure: draw(
           'A parabola with a chord across it and the region between them shaded, marked area = ?',
           SEGMENT(HI, 0.35) + PARABOLA + CHORD +
@@ -221,7 +221,7 @@ export const AP_STORIES: Story[] = [
       },
       {
         head: 'Rectangles instead of triangles',
-        body: 'Calculus arrived in the 1660s with Newton and Leibniz, and in 1854 Bernhard Riemann gave the area under a curve its modern definition. Cut the region into n thin rectangles, add their areas, and let n grow without limit. Eight rectangles under our parabola give 1.344. Sixteen give 1.336. The limit is exactly four thirds, the number Archimedes found with triangles.',
+        body: 'Calculus arrived in the 1660s and 1670s with Newton and Leibniz, and in 1854 Bernhard Riemann gave the area under a curve its modern definition. Cut the region into n thin rectangles, add their areas, and let n grow without limit. Eight rectangles under our parabola give 1.344. Sixteen give 1.336. The limit is exactly four thirds, the number Archimedes found with triangles.',
         figure: draw(
           'Eight midpoint rectangles filling the parabolic segment, their total 1.344 beside the exact area 4/3',
           Array.from({ length: 8 }, (_, k) => {
@@ -255,13 +255,13 @@ export const AP_STORIES: Story[] = [
     subtitle: 'Eight cups, a shuffled order, and the one-in-seventy chance that started the significance test',
     learned: 'Randomize the experiment, assume the effect is not real, and ask how rare the result would be by luck alone. One in seventy is rare enough to believe her.',
     learnedFigure: tex(
-      ['\\binom{8}{4} = 70, \\qquad P(\\text{perfect by luck}) = \\tfrac{1}{70} \\approx 0.014', '0.014 < 0.05 \\;\\Rightarrow\\; \\text{not luck: she can tell}'],
+      ['\\binom{8}{4} = 70, \\qquad P(\\text{perfect by luck}) = \\tfrac{1}{70} \\approx 0.014', '0.014 < 0.05 \\;\\Rightarrow\\; \\text{strong evidence she can tell}'],
       'Randomize, then ask how much luck it would take',
     ),
     beats: [
       {
         head: 'Tea at Rothamsted',
-        body: 'In the late 1920s, at the Rothamsted agricultural research station in England, the scientists took tea together each afternoon. One day Ronald Fisher handed a cup to Dr Muriel Bristol, an algae specialist, and she declined it: he had poured the milk in after the tea, and she preferred it the other way. She could taste the difference, she said. Fisher did not believe her.',
+        body: 'In the 1920s, at the Rothamsted agricultural research station in England, the scientists took tea together each afternoon. One day Ronald Fisher handed a cup to Dr Muriel Bristol, an algae specialist, and she declined it: he had poured the milk in after the tea, and she preferred it the other way. She could taste the difference, she said. Fisher did not believe her.',
         figure: draw(
           'Two teacups side by side, one with milk poured first and one with tea poured first, and a question mark between them',
           cup(110, 120, 80, 64, MILK) + cup(290, 120, 80, 64, TEA) +
@@ -269,7 +269,7 @@ export const AP_STORIES: Story[] = [
             label(110, 230, 'milk first', { size: 14, fill: INK }) +
             label(290, 230, 'tea first', { size: 14, fill: HI }) +
             label(200, 40, 'can she taste the difference?', { size: 15, fill: HI }) +
-            label(200, 290, 'Rothamsted, England, late 1920s', { size: 13, fill: DIM }),
+            label(200, 290, 'Rothamsted, England, 1920s', { size: 13, fill: DIM }),
         ),
       },
       {
@@ -342,7 +342,7 @@ export const AP_STORIES: Story[] = [
       },
       {
         head: 'A line in the sand',
-        body: 'Here is Fisher’s logic, and it runs every significance test since. Start by assuming she cannot tell; call that the null hypothesis. Work out how likely her result would be under that assumption. A perfect score is one in seventy, about 1.4 percent, so rare that the assumption looks wrong. Three right, at 24 percent, is nothing special. Fisher drew the line at one in twenty: five percent.',
+        body: 'Here is Fisher’s logic, and significance tests still follow it. Start by assuming she cannot tell; call that the null hypothesis. Work out how likely her result would be under that assumption. A perfect score is one in seventy, about 1.4 percent, so rare that the assumption looks wrong. Three right, at 24 percent, is nothing special. Fisher drew the line at one in twenty: five percent.',
         figure: draw(
           'A probability scale from 0 to 30 percent with a dashed line at 5 percent, a dot at 1.4 percent for all four right and a dot at 24 percent for three or more right',
           `<rect x="50" y="165" width="50" height="30" fill="${OK}" opacity="0.25"/>` +
@@ -371,21 +371,21 @@ export const AP_STORIES: Story[] = [
       },
       {
         head: 'From teacups to wheat fields',
-        body: 'Fisher’s real job at Rothamsted was crop trials, and the teacups were a field experiment in miniature. Which fertiliser grows more wheat? Split the field into plots, assign the fertilisers to plots at random, and repeat each treatment on several plots. Random assignment means soil, drainage and sunshine cannot quietly favour one side. Afterwards, compare the yields against what chance alone could produce.',
+        body: 'Fisher’s real job at Rothamsted was crop trials, and the teacups were a field experiment in miniature. Which fertilizer grows more wheat? Split the field into plots, assign the fertilizers to plots at random, and repeat each treatment on several plots. Random assignment means soil, drainage and sunshine cannot quietly favor one side. Afterwards, compare the yields against what chance alone could produce.',
         figure: draw(
-          'A field divided into a four by four grid of plots, each labelled A or B for its fertiliser in a random arrangement',
+          'A field divided into a four by four grid of plots, each labelled A or B for its fertilizer in a random arrangement',
           ['ABBA', 'BBAA', 'AABA', 'BABB'].map((row, r) => [...row].map((t, c) => {
             const x = 100 + c * 50, y = 80 + r * 40;
             return `<rect x="${x}" y="${y}" width="50" height="40" fill="${t === 'A' ? OK : SKY}" stroke="${DARK}" stroke-width="2"/>` + label(x + 25, y + 25, t, { size: 14, fill: DARK });
           }).join('')).join('') +
-            label(200, 46, 'fertiliser A or B, plot by plot, at random', { size: 13, fill: HI }) +
+            label(200, 46, 'fertilizer A or B, plot by plot, at random', { size: 13, fill: HI }) +
             label(200, 268, 'Rothamsted wheat plots', { size: 13, fill: DIM }) +
             label(200, 298, 'randomize, replicate, compare', { size: 15, fill: HI }),
         ),
       },
       {
         head: 'Every clinical trial since',
-        body: 'That recipe runs every modern drug trial: volunteers assigned to treatment or placebo by chance, then a p-value that asks how much luck the result would take. An observational study cannot do this; people who choose tea may differ in a dozen other ways, and those differences, called confounders, hide inside the result. Unit 6 of this course is exactly that line: experiments versus observational studies, randomization versus confounding.',
+        body: 'That recipe still runs in the best drug trials: volunteers assigned to treatment or placebo by chance, then a p-value that asks how much luck the result would take. An observational study cannot do this; people who choose tea may differ in a dozen other ways, and those differences, called confounders, hide inside the result. Unit 6 of this course is exactly that line: experiments versus observational studies, randomization versus confounding.',
         figure: draw(
           'A randomized experiment: a box of volunteers, an arrow to a coin flip, then arrows to a treatment group and a placebo group to be compared',
           `<rect x="40" y="140" width="100" height="40" rx="6" fill="none" stroke="${INK}" stroke-width="3"/>` +

@@ -121,6 +121,8 @@ export interface OddsQuestion {
 
 const pick = <T,>(xs: T[], r: () => number): T => xs[Math.floor(r() * xs.length)];
 const pct = (p: number, dp = 1) => Number((p * 100).toFixed(dp));
+/** '=' when the percent is exact at one decimal place, '\\approx' when it was rounded. */
+const rel = (p: number) => (Math.abs(p * 100 - pct(p)) < 1e-9 ? '=' : '\\approx');
 const TEAMS = ['the Comets', 'the Falcons', 'the Tigers', 'the Rockets', 'the Wolves', 'the Sharks', 'the Hornets', 'the Bears'];
 
 function tiers(nudge: string, guide: string, reveal: string): HintStep[] {
@@ -179,7 +181,7 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
           title: 'Picture the games',
           steps: [
             `Imagine $${a + b}$ games that go exactly as the odds say: the team loses $${a}$ of them and wins $${b}$.`,
-            `Winning $${b}$ games out of $${a + b}$ is $${b} \\div ${a + b} = ${pct(p)}\\%$ of the time.`,
+            `Winning $${b}$ ${b === 1 ? 'game' : 'games'} out of $${a + b}$ is $${b} \\div ${a + b} = ${pct(p)}\\%$ of the time.`,
           ],
         },
       };
@@ -193,18 +195,18 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
         hints: tiers(
           'Decimal odds say how many points come back for each point staked, stake included. Short odds mean a likely result. Which operation turns a big chance into a small number?',
           `The implied probability is $1$ divided by the decimal odds, so work out $1 \\div ${d}$ and write it as a percent.`,
-          `$1 \\div ${d} = ${p.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}$, so the odds imply a chance of $${pct(p)}\\%$.`,
+          `$1 \\div ${d} ${p === Number(p.toFixed(4)) ? '=' : '\\approx'} ${p.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}$, so the odds imply a chance of $${pct(p)}\\%$.`,
         ),
         explanation: [
           `Decimal odds of $${d}$ return $${d}$ points for every $1$ point staked if the team wins.`,
           `At a fair price, staking $1$ point should bring back $1$ point on average, so probability times $${d}$ must equal $1$.`,
-          `Dividing both sides by $${d}$ gives a probability of $1 \\div ${d} = ${pct(p)}\\%$.`,
+          `Dividing both sides by $${d}$ gives a probability of $1 \\div ${d} ${rel(p)} ${pct(p)}\\%$.`,
         ],
         alternative: {
           title: 'Break-even count',
           steps: [
             `Stake $1$ point on each of $100$ games at odds of $${d}$. You pay $100$ points in total.`,
-            `Each win returns $${d}$ points, so you need $100 \\div ${d} = ${pct(p)}$ wins to get your $100$ points back. Winning $${pct(p)}$ games in $100$ is $${pct(p)}\\%$.`,
+            `Each win returns $${d}$ points, so you need $100 \\div ${d} ${rel(p)} ${pct(p)}$ wins to get your $100$ points back. Winning $${pct(p)}$ games in $100$ is $${pct(p)}\\%$.`,
           ],
         },
       };
@@ -226,27 +228,27 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
             ? `Risking $${n}$ to win $100$ means $${n}$ parts against $100$ parts. The implied probability is $\\frac{${n}}{${n} + 100}$.`
             : `Risking $100$ to win $${n}$ means $100$ parts against $${n}$ parts. The implied probability is $\\frac{100}{${n} + 100}$.`,
           fav
-            ? `$\\frac{${n}}{${n + 100}} = ${pct(p)}\\%$, so the line implies a $${pct(p)}\\%$ chance.`
-            : `$\\frac{100}{${n + 100}} = ${pct(p)}\\%$, so the line implies a $${pct(p)}\\%$ chance.`,
+            ? `$\\frac{${n}}{${n + 100}} ${rel(p)} ${pct(p)}\\%$, so the line implies a chance of $${pct(p)}\\%$.`
+            : `$\\frac{100}{${n + 100}} ${rel(p)} ${pct(p)}\\%$, so the line implies a chance of $${pct(p)}\\%$.`,
         ),
         explanation: fav
           ? [
               `A line of $${shown}$ means a stake of $${n}$ wins a profit of $100$.`,
               `The price is fair when the chance of losing $${n}$ balances the chance of winning $100$, so the stake is the winning share of the total $${n} + 100$.`,
-              `So the probability the line implies is $\\frac{${n}}{${n + 100}} = ${pct(p)}\\%$.`,
+              `So the probability the line implies is $\\frac{${n}}{${n + 100}} ${rel(p)} ${pct(p)}\\%$.`,
             ]
           : [
               `A line of $${shown}$ means a stake of $100$ wins a profit of $${n}$.`,
               `The price is fair when the chance of losing $100$ balances the chance of winning $${n}$, so the stake is the winning share of the total $100 + ${n}$.`,
-              `So the probability the line implies is $\\frac{100}{${n + 100}} = ${pct(p)}\\%$.`,
+              `So the probability the line implies is $\\frac{100}{${n + 100}} ${rel(p)} ${pct(p)}\\%$.`,
             ],
         alternative: {
           title: 'Convert to decimal odds first',
           steps: [
             fav
-              ? `A stake of $${n}$ returns $${n} + 100 = ${n + 100}$, so each point returns $${n + 100} \\div ${n} = ${moneylineToDecimal(line).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}$ points. Those are the decimal odds.`
+              ? `A stake of $${n}$ returns $${n} + 100 = ${n + 100}$, so each point returns $${n + 100} \\div ${n} ${moneylineToDecimal(line) === Number(moneylineToDecimal(line).toFixed(3)) ? '=' : '\\approx'} ${moneylineToDecimal(line).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}$ points. Those are the decimal odds.`
               : `A stake of $100$ returns $100 + ${n} = ${n + 100}$, so each point returns $${n + 100} \\div 100 = ${moneylineToDecimal(line).toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}$ points. Those are the decimal odds.`,
-            `The implied probability is $1$ divided by the decimal odds, which is $${pct(p)}\\%$.`,
+            `The implied probability is $1$ divided by the decimal odds, which is ${rel(p) === '=' ? '' : 'about '}$${pct(p)}\\%$.`,
           ],
         },
       };
@@ -258,22 +260,22 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
       const m = overround([p1, p2]);
       return {
         kind, unit: '%', answer: pct(m), tolerance: 0.4,
-        prompt: `In a game with only two outcomes, one team is listed at decimal odds of $${d1}$ and the other at $${d2}$. By how many percentage points do the two implied probabilities add up to more than $100\\%$?`,
+        prompt: `In a game with only two outcomes, one team is listed at decimal odds of $${d1}$ and the other at $${d2}$. By how many percentage points do the two implied probabilities add up to more than $100\\%$? Round to one decimal place if needed.`,
         hints: tiers(
           'One of the two teams must win, so true probabilities add to exactly 100%. What would you compare the listed odds with?',
           `Turn each price into a probability with $1 \\div \\text{odds}$: $1 \\div ${d1}$ and $1 \\div ${d2}$. Add the two percents and see how far past $100$ they go.`,
-          `The two add to $${pct(p1)}\\% + ${pct(p2)}\\% = ${pct(p1 + p2)}\\%$, which is $${pct(m)}$ points over $100\\%$.`,
+          `The two add to $${pct(p1)}\\% + ${pct(p2)}\\% ${rel(p1 + p2)} ${pct(p1 + p2)}\\%$, which is ${rel(m) === '=' ? '' : 'about '}$${pct(m)}$ points over $100\\%$.`,
         ),
         explanation: [
-          `Find the probability each price implies: $1 \\div ${d1} = ${pct(p1)}\\%$ and $1 \\div ${d2} = ${pct(p2)}\\%$.`,
-          `Add them: $${pct(p1)}\\% + ${pct(p2)}\\% = ${pct(p1 + p2)}\\%$. Real probabilities of two outcomes that cover everything add to $100\\%$.`,
-          `The extra $${pct(m)}$ points are the margin built into the prices. It is why both prices are a little worse than fair.`,
+          `Find the probability each price implies: $1 \\div ${d1} ${rel(p1)} ${pct(p1)}\\%$ and $1 \\div ${d2} ${rel(p2)} ${pct(p2)}\\%$.`,
+          `Add them: $${pct(p1)}\\% + ${pct(p2)}\\% ${rel(p1 + p2)} ${pct(p1 + p2)}\\%$. Real probabilities of two outcomes that cover everything add to $100\\%$.`,
+          `The extra ${rel(m) === '=' ? '' : 'of about '}$${pct(m)}$ points are the margin built into the prices. It is why both prices are a little worse than fair.`,
         ],
         alternative: {
           title: 'Stake to get 100 back either way',
           steps: [
-            `To get $100$ points back whichever team wins, stake $100 \\div ${d1} = ${pct(p1)}$ points on one and $100 \\div ${d2} = ${pct(p2)}$ points on the other.`,
-            `That costs $${pct(p1 + p2)}$ points to be sure of getting $100$ back, a certain loss of $${pct(m)}$ points. That loss is the margin.`,
+            `To get $100$ points back whichever team wins, stake $100 \\div ${d1} ${rel(p1)} ${pct(p1)}$ points on one and $100 \\div ${d2} ${rel(p2)} ${pct(p2)}$ points on the other.`,
+            `That costs ${rel(m) === '=' ? '' : 'about '}$${pct(p1 + p2)}$ points to be sure of getting $100$ back, a certain loss of ${rel(m) === '=' ? '' : 'about '}$${pct(m)}$ points. That loss is the margin.`,
           ],
         },
       };
@@ -281,7 +283,7 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
     case 'value': {
       const [pw, d] = pick([[0.5, 1.91], [0.5, 1.8], [0.25, 3.6], [0.4, 2.3], [0.6, 1.6], [0.2, 4.5], [0.75, 1.25]], r);
       const ev = expectedValue(pw, d);
-      const per100 = Number((ev * 100).toFixed(1));
+      const per100 = Number((ev * 100).toFixed(2));
       return {
         kind, unit: 'points', answer: per100, tolerance: 0.6,
         prompt: `A team truly has a $${pct(pw, 0)}\\%$ chance of winning, and it is listed at decimal odds of $${d}$. On average, how many points does a $100$-point stake gain or lose? Give a negative number for a loss.`,
@@ -298,8 +300,8 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
         alternative: {
           title: 'Compare with the fair price',
           steps: [
-            `A $${pct(pw, 0)}\\%$ chance deserves fair decimal odds of $1 \\div ${pw} = ${Number(probToDecimal(pw).toFixed(2))}$.`,
-            `The listed odds of $${d}$ return $${pw} \\times ${d} = ${Number((pw * d).toFixed(3))}$ points per point staked on average, so $100$ points come back as $${Number((pw * d * 100).toFixed(1))}$: a change of $${per100}$ points.`,
+            `A $${pct(pw, 0)}\\%$ chance deserves fair decimal odds of $1 \\div ${pw} ${Math.abs(1 / pw - Number(probToDecimal(pw).toFixed(2))) < 1e-9 ? '=' : '\\approx'} ${Number(probToDecimal(pw).toFixed(2))}$.`,
+            `The listed odds of $${d}$ return $${pw} \\times ${d} = ${Number((pw * d).toFixed(4))}$ points per point staked on average, so $100$ points come back as $${Number((pw * d * 100).toFixed(2))}$: a change of $${per100}$ points.`,
           ],
         },
       };
@@ -312,21 +314,21 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
       const product = ps.join(' \\times ');
       return {
         kind, unit: '%', answer: pct(p), tolerance: 0.6,
-        prompt: `${ps.length === 2 ? 'Two' : 'Three'} games are independent. The favorites have win probabilities of ${list}. What is the probability that ${ps.length === 2 ? 'both' : 'all three'} favorites win, as a percent?`,
+        prompt: `${ps.length === 2 ? 'Two' : 'Three'} games are independent. The home teams have win probabilities of ${list}. What is the probability that ${ps.length === 2 ? 'both' : 'all three'} home teams win, as a percent?`,
         hints: tiers(
           'Each game is its own event and one result does not change another. Does needing several things to happen make the chance bigger or smaller?',
           `For independent events, the chance that all of them happen is the product of the separate chances. Write the percents as decimals and multiply: $${product}$.`,
-          `$${product} = ${Number(p.toFixed(4))}$, so the chance that every favorite wins is $${pct(p)}\\%$.`,
+          `$${product} = ${Number(p.toFixed(4))}$, so the chance that every home team wins is $${pct(p)}\\%$.`,
         ),
         explanation: [
           `The games do not affect each other, so they are independent events.`,
           `For independent events, multiply the probabilities to get the chance that every one happens: $${product}$.`,
-          `The product is $${Number(p.toFixed(4))}$, so all the favorites win about $${pct(p)}\\%$ of the time, less often than any single one of them.`,
+          `The product is $${Number(p.toFixed(4))}$, so all the home teams win about $${pct(p)}\\%$ of the time, less often than any single one of them.`,
         ],
         alternative: {
           title: 'Follow 1,000 tries',
           steps: [
-            `Imagine $1000$ attempts. The first favorite wins in about $${Math.round(1000 * ps[0])}$ of them.`,
+            `Imagine $1000$ attempts. The first home team wins in about $${Math.round(1000 * ps[0])}$ of them.`,
             `Of those, the next wins in a share of $${ps[1]}$${ps[2] ? `, and the last in a share of $${ps[2]}$` : ''}, leaving about $${Math.round(1000 * p)}$ attempts where all win. That is $${pct(p)}\\%$.`,
           ],
         },
@@ -335,10 +337,11 @@ export function makeOddsQuestion(kind: OddsKind, r: () => number): OddsQuestion 
     case 'expected': {
       const [p, n, what] = pick<[number, number, string]>([[0.8, 25, 'free throws'], [0.3, 40, 'at-bats'], [0.45, 20, 'three-point shots'], [0.75, 16, 'penalty kicks'], [0.6, 15, 'games'], [0.35, 60, 'shots on goal']], r);
       const e = Number((p * n).toFixed(2));
-      const success = what === 'games' ? 'wins' : what === 'at-bats' ? 'hits' : 'successes';
+      const success = what === 'games' ? 'wins' : what === 'at-bats' ? 'hits' : what === 'penalty kicks' || what === 'shots on goal' ? 'goals' : 'makes';
+      const opening = what === 'games' ? `A team wins $${pct(p, 0)}\\%$ of its games.` : what === 'at-bats' ? `A batter gets a hit in $${pct(p, 0)}\\%$ of at-bats.` : what === 'penalty kicks' || what === 'shots on goal' ? `A player scores on $${pct(p, 0)}\\%$ of ${what}.` : `A player makes $${pct(p, 0)}\\%$ of ${what}.`;
       return {
         kind, unit: success, answer: e, tolerance: 0.26,
-        prompt: `A player succeeds on $${pct(p, 0)}\\%$ of ${what}. Over the next $${n}$ ${what}, how many ${success} should you expect?`,
+        prompt: `${opening} Over the next $${n}$ ${what}, how many ${success} should you expect?`,
         hints: tiers(
           'A percent is a rate "per hundred". You want the same rate applied to a different number of tries.',
           `Write $${pct(p, 0)}\\%$ as the decimal $${p}$ and multiply it by the number of tries: $${p} \\times ${n}$.`,
