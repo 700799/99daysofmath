@@ -60,7 +60,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'format',
     title: 'Math is two modules of 22 questions, 35 minutes each',
     body:
-      'That is 44 scored questions in 70 minutes, or about 95 seconds per question. Each module is its own timed block — you can move freely within a module, but once you submit one you cannot return to it. Plan your pacing per module, never across the whole section.',
+      'That is 44 questions in 70 minutes, or about 95 seconds per question. A few of them (two per module) are unscored trial questions, but nothing marks them, so treat every question as if it counts. Each module is its own timed block — you can move freely within a module, but once you submit one you cannot return to it. Plan your pacing per module, never across the whole section.',
   },
   {
     id: 'fmt-adaptive',
@@ -81,7 +81,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'format',
     title: 'There is no wrong-answer penalty — never leave a blank',
     body:
-      'A blank and a wrong answer score identically. With four choices, a pure guess is worth 25%; eliminating one choice makes it 33%. In the last minute of a module, fill every remaining bubble with the same letter and move on.',
+      'A blank and a wrong answer score identically. With four choices, a pure guess is worth 25%; eliminating one choice makes it 33%. In the last minute of a module, pick an answer for every remaining multiple-choice question, type a sensible number in any open entry box, and move on.',
   },
   {
     id: 'fmt-order',
@@ -95,7 +95,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'format',
     title: 'Know the blueprint weighting cold',
     body:
-      'Algebra is about 13-15 questions, Advanced Math 13-15, Problem-Solving and Data Analysis 5-7, and Geometry and Trigonometry 5-7. If your study time is split evenly across those four areas, you are over-investing in geometry by roughly a factor of two.',
+      'Algebra is about 13-15 questions, Advanced Math 13-15, Problem-Solving and Data Analysis 5-7, and Geometry and Trigonometry 5-7. An even four-way split of your study time gives geometry 25% of your effort for about 15% of the questions.',
   },
   {
     id: 'fmt-flag',
@@ -107,9 +107,9 @@ export const SAT_TIPS: SatTip[] = [
   {
     id: 'fmt-annotate',
     category: 'format',
-    title: 'The annotation tool is for questions, not for math',
+    title: 'Mark up math questions on scratch paper',
     body:
-      'Highlighting a clause like "no more than" or "in terms of x" is worth the two seconds. Do not try to do arithmetic in the annotation box — use the scratch paper you are given for that.',
+      'The highlight-and-notes tool belongs to the Reading and Writing section. In Math you get the calculator and the reference sheet instead. So when a question hinges on a phrase like "no more than" or "in terms of x", jot that phrase on your scratch paper before you start the algebra.',
   },
 
   // ───────────────────────── timing ─────────────────────────
@@ -183,15 +183,15 @@ export const SAT_TIPS: SatTip[] = [
     category: 'desmos',
     title: 'Any single-variable equation can be solved by graphing',
     body:
-      'Type the left side as y₁ and the right side as y₂, then click the intersection. This works when the algebra is ugly, when you are unsure of your factoring, and as a check when you are sure.',
-    example: 'Solve 2(x−3)² = 5x + 4\n  y₁ = 2(x−3)^2\n  y₂ = 5x + 4\nClick both intersection points: x ≈ 0.72 and x ≈ 5.53',
+      'Type y = the left side on one line and y = the right side on the next, then click the intersection. The x-coordinate is the solution. This works when the algebra is ugly, when you are unsure of your factoring, and as a check when you are sure.',
+    example: 'Solve 2(x−3)² = 5x + 4\n  y = 2(x−3)^2\n  y = 5x + 4\nClick both intersection points: x ≈ 0.92 and x ≈ 7.58',
   },
   {
     id: 'des-systems',
     category: 'desmos',
     title: 'Systems: type both equations, click the intersection',
     body:
-      'Desmos accepts equations in any form — you do not need to solve for y first. Enter 3x + 2y = 12 exactly as written. For a system, enter both and click where the curves cross; the coordinates appear as a labelled point.',
+      'Desmos accepts equations in any form — you do not need to solve for y first. Enter 3x + 2y = 12 exactly as written. For a system, enter both and click where the curves cross; the coordinates appear as a labeled point.',
   },
   {
     id: 'des-regression',
@@ -213,7 +213,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'desmos',
     title: 'Graph a parabola to read the vertex instead of completing the square',
     body:
-      'Type the quadratic, then click the turning point. Desmos labels it exactly. Completing the square is still worth knowing for "which form displays the vertex" questions, but for a numeric answer, graph it.',
+      'Type the quadratic, then click the turning point. Desmos labels its coordinates (long decimals are rounded). Completing the square is still worth knowing for "which form displays the vertex" questions, but for a numeric answer, graph it.',
   },
   {
     id: 'des-table-check',
@@ -257,7 +257,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'entry',
     title: 'Negatives are allowed; percent signs and commas are not',
     body:
-      'You may enter a minus sign. You may not enter %, $, or a comma. An answer of 2,500 dollars is entered as 2500. An answer of 45% is entered as 45 if the question asks for a percent, or 0.45 if it asks for a decimal — read which.',
+      'You may enter a minus sign. You may not enter %, \\$, or a comma. An answer of 2,500 dollars is entered as 2500. An answer of 45% is entered as 45 if the question asks for a percent, or 0.45 if it asks for a decimal — read which.',
   },
   {
     id: 'ent-fraction',
@@ -269,9 +269,9 @@ export const SAT_TIPS: SatTip[] = [
   {
     id: 'ent-decimal',
     category: 'entry',
-    title: 'Decimals: fill the box, truncate or round, never round early',
+    title: 'Long decimals: give at least three decimal digits, or use the fraction',
     body:
-      'The answer field holds five characters for a positive value, six with a minus sign. For a repeating decimal like 2/3, enter .6666 or .6667 — both are accepted. Entering .67 is not. When in doubt, enter the fraction instead.',
+      'The answer field holds five characters for a positive value, six with a minus sign. If a decimal does not fit, cut it off or round it at the last digit that fits. For 2/3, the entries .6666, .6667, 0.666, and 0.667 are all accepted. Entries like .66 and .67 are too short and are marked wrong. When in doubt, enter the fraction instead.',
   },
   {
     id: 'ent-no-units',
@@ -315,9 +315,9 @@ export const SAT_TIPS: SatTip[] = [
   {
     id: 'tec-what-asked',
     category: 'technique',
-    title: 'Underline what is actually being asked before you solve',
+    title: 'Write down what is actually being asked before you solve',
     body:
-      'The SAT routinely solves for x and then asks for 3x − 1, or gives you the price per item and asks for the total. The most common wrong answer on the test is the correct value of the wrong quantity — and it is always one of the choices.',
+      'The SAT routinely solves for x and then asks for 3x − 1, or gives you the price per item and asks for the total. The most common wrong answer on the test is the correct value of the wrong quantity — and it is often one of the choices.',
   },
   {
     id: 'tec-translate',
@@ -346,7 +346,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'technique',
     title: 'Redraw every geometry figure on scratch paper',
     body:
-      'Copy it, then write every given directly onto your copy — lengths, angle marks, right angles. Figures on screen are not drawn to scale unless stated, and the act of labelling usually reveals the relationship the question is built on.',
+      'Copy it, then write every given directly onto your copy — lengths, angle marks, right angles. The act of labeling usually reveals the relationship the question is built on.',
   },
   {
     id: 'tec-hidden',
@@ -498,7 +498,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'ADV',
     title: 'Linear adds the same amount; exponential multiplies by the same factor',
     body:
-      'Given a table, take differences. Constant differences mean linear. Constant ratios mean exponential. This one check answers every "which model fits" question.',
+      'Given a table, take differences. Constant differences mean linear. Constant ratios mean exponential. First make sure the x-values go up by equal steps, because both checks depend on it.',
   },
   {
     id: 'adv-factor-theorem',
@@ -539,9 +539,9 @@ export const SAT_TIPS: SatTip[] = [
     id: 'dat-mean-median',
     category: 'data',
     area: 'PSDA',
-    title: 'Outliers drag the mean and leave the median alone',
+    title: 'Outliers drag the mean and barely move the median',
     body:
-      'In a right-skewed set the mean exceeds the median; in a left-skewed set it is below. Questions about adding an extreme value to a data set are testing exactly this asymmetry.',
+      'In a right-skewed set the mean is usually above the median; in a left-skewed set it is usually below. Questions about adding an extreme value to a data set are testing exactly this asymmetry.',
   },
   {
     id: 'dat-sd-intuition',
@@ -573,7 +573,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'PSDA',
     title: 'Reverse percent: divide by the multiplier',
     body:
-      'If a price after a 25% discount is $60, the original satisfies 0.75p = 60, so p = 80. Do not add 25% back to $60 — that gives $75 and is one of the choices.',
+      'If a price after a 25% discount is \\$60, the original satisfies 0.75p = 60, so p = 80. Do not add 25% back to \\$60. That gives \\$75, a common trap answer, because the 25% was taken from the original price.',
   },
   {
     id: 'dat-two-way',
@@ -597,7 +597,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'PSDA',
     title: 'A larger sample narrows the margin of error',
     body:
-      'The interval is the estimate plus or minus the margin. Any plausible value in that interval is consistent with the data — questions asking what is "supported" mean "inside the interval".',
+      'The interval is the estimate plus or minus the margin. Any value in that interval is consistent with the data — questions asking what is "supported" mean "inside the interval".',
   },
   {
     id: 'dat-best-fit',
@@ -656,7 +656,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'GEO',
     title: 'Scaling by k multiplies area by k² and volume by k³',
     body:
-      'Double every length and area quadruples while volume becomes eight times larger. A large share of similarity questions test only this, and the trap answer is always the one that scaled linearly.',
+      'Double every length and area quadruples while volume becomes eight times larger. A large share of similarity questions test only this, and the classic trap answer is the one that scaled linearly.',
   },
   {
     id: 'geo-circle-eq',
@@ -664,7 +664,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'GEO',
     title: 'Circle equations: (x−h)² + (y−k)² = r²',
     body:
-      'The centre signs are opposite what they look like — (x−3)² means h = 3. The right side is r², not r, so a right side of 25 means radius 5. Both are standard trap points.',
+      'The center signs are opposite what they look like — (x−3)² means h = 3. The right side is r², not r, so a right side of 25 means radius 5. Both are standard trap points.',
   },
   {
     id: 'geo-complete-circle',
@@ -672,8 +672,8 @@ export const SAT_TIPS: SatTip[] = [
     area: 'GEO',
     title: 'An expanded circle equation needs completing the square — twice',
     body:
-      'Group the x terms and the y terms, complete each square, and move the constants. Once in standard form the centre and radius are readable.',
-    example: 'x² + y² − 6x + 4y = 12\n(x² − 6x + 9) + (y² + 4y + 4) = 12 + 9 + 4\n(x − 3)² + (y + 2)² = 25 → centre (3, −2), r = 5',
+      'Group the x terms and the y terms, complete each square, and move the constants. Once in standard form the center and radius are readable.',
+    example: 'x² + y² − 6x + 4y = 12\n(x² − 6x + 9) + (y² + 4y + 4) = 12 + 9 + 4\n(x − 3)² + (y + 2)² = 25 → center (3, −2), r = 5',
   },
   {
     id: 'geo-arc',
@@ -695,9 +695,9 @@ export const SAT_TIPS: SatTip[] = [
     id: 'geo-not-to-scale',
     category: 'geometry',
     area: 'GEO',
-    title: 'Never measure the figure',
+    title: 'Use the figure to estimate, never to prove',
     body:
-      'Diagrams are not drawn to scale unless the question says so. An angle that looks like 90° is 90° only if it is marked or stated. Work from the givens, not the picture.',
+      'SAT figures are drawn to scale unless a note says "Figure not drawn to scale". That makes a figure good for ruling out silly choices. It does not make it exact: an angle that looks like 90° could be 88°, so treat it as 90° only if it is marked, stated, or follows from the givens.',
   },
   {
     id: 'geo-formula-sheet',
@@ -705,7 +705,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'GEO',
     title: 'The reference sheet has the formulas — but looking them up costs time',
     body:
-      'Areas, volumes, the special triangles, and the 360°/2π facts are all provided. Knowing them cold is still worth it: each lookup costs about fifteen seconds, and geometry questions cluster near the end of a module where you have the least time.',
+      'Basic areas, volumes, the Pythagorean theorem, the special triangles, the 360°/2π facts, and the 180° triangle sum are all provided. Knowing them cold is still worth it: each lookup costs about fifteen seconds and breaks your train of thought.',
   },
 
   // ───────────────────────── errors ─────────────────────────
@@ -927,7 +927,7 @@ export const SAT_TIPS: SatTip[] = [
     title: 'Solve exponential equations by matching bases',
     body:
       'When both sides can be written over one base, set the exponents equal. It is the intended route on every "solve for x in the exponent" question that has clean numbers.',
-    example: '8^x = 2^{12}\n(2^3)^x = 2^{12}, so 3x = 12 and x = 4',
+    example: '8^x = 2^12\n(2^3)^x = 2^(3x) = 2^12, so 3x = 12 and x = 4',
   },
   {
     id: 'dat-weighted-average',
@@ -935,7 +935,7 @@ export const SAT_TIPS: SatTip[] = [
     area: 'PSDA',
     title: 'A combined average leans toward the larger group',
     body:
-      'Twenty students averaging 80 combined with ten averaging 90 gives (1600 + 900)/30 = 83.3 — not 85. Averaging the averages is only legal when the groups are the same size, and the midpoint answer is always among the choices.',
+      'Twenty students averaging 80 combined with ten averaging 90 gives (1600 + 900)/30 = 83.3 — not 85. Averaging the averages is only legal when the groups are the same size, and the plain midpoint is a favorite trap answer.',
   },
   {
     id: 'dat-percent-of-percent',
@@ -1005,7 +1005,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'technique',
     title: 'Write the requested quantity at the top of your scratch work',
     body:
-      'Literally write "want: 2x − y" before solving. The single most common way to lose a multi-step question is to stop at x — which is always among the choices. The note at the top is what makes you take the last step.',
+      'Literally write "want: 2x − y" before solving. The single most common way to lose a multi-step question is to stop at x, which is often among the choices. The note at the top is what makes you take the last step.',
   },
   {
     id: 'tec-restart-clean',
@@ -1061,7 +1061,7 @@ export const SAT_TIPS: SatTip[] = [
     category: 'format',
     title: 'Tour the reference sheet before test week, not during the test',
     body:
-      'It has: area and volume formulas, the two special right triangles, and the circle facts (360°, 2π). It does NOT have: the quadratic formula, the slope formula, midpoint, distance, or any trig identity. Knowing the boundary tells you exactly what to memorize.',
+      'It has: circle, rectangle, and triangle area; circumference; volume formulas; the Pythagorean theorem; the two special right triangles; the circle facts (360°, 2π); and the 180° triangle sum. It does NOT have: the quadratic formula, slope, midpoint, distance, trapezoid area, the circle equation, or any trig ratios or identities. Knowing the boundary tells you exactly what to memorize.',
   },
 ];
 

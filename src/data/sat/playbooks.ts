@@ -25,7 +25,7 @@ export interface SatPlaybook {
   title: string;
   /** What the College Board asks here, and why it is worth your time. */
   overview: string;
-  /** Roughly how many of the 44 scored questions come from this unit. */
+  /** Roughly how many of the 44 questions come from this unit. */
   frequency: string;
   /** Named methods, ordered by what to try first. */
   methods: PlaybookMethod[];
@@ -117,19 +117,19 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     ],
     mustKnow: [
       'No solution ⟺ same slope, different constant (parallel lines that never meet).',
-      'Infinitely many ⟺ the two sides are literally the same expression.',
+      'Infinitely many ⟺ the two sides simplify to the same expression.',
       'To solve a literal equation, treat every other letter as if it were a number. The steps do not change.',
       'To clear fractions, multiply EVERY term by the least common denominator — including the terms that had no fraction.',
     ],
     traps: [
       'Distributing a negative and dropping the sign on the second term.',
       'Solving for x when the question asks for 3x − 1, or for a different variable entirely.',
-      'Reading "no solution" as "x = 0". Those are completely different answers, and both appear as choices.',
+      'Reading "no solution" as "x = 0". Those are completely different answers: x = 0 is one solution.',
       'Distributing a factor into only the first term inside the parentheses.',
-      'Answering “x = 0” for an equation that has no solution — a value and no-value are different claims, and both appear as choices.',
+      'Mixing up what is left when x cancels: a true statement like 0 = 0 means infinitely many solutions, a false one like 0 = 7 means none.',
     ],
     desmos:
-      'Graph the left side as y₁ and the right side as y₂, then click the intersection. This solves any single-variable equation and doubles as a check when the algebra is uncertain. Parallel lines with no intersection is what "no solution" looks like.',
+      'Graph y = left side and y = right side as two lines, then click the intersection and read its x-coordinate. This solves any single-variable equation and doubles as a check when the algebra is uncertain. Parallel lines with no intersection is what "no solution" looks like.',
     timing:
       '30-45 seconds. If you are past a minute on a one-variable linear equation, you have made an arithmetic error — restart cleanly rather than hunting for it.',
     mastery: [
@@ -143,7 +143,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     area: 'ALG',
     title: 'Linear Functions and Rate of Change',
     overview:
-      'Function notation plus interpretation. About half the questions here are pure computation — evaluate f(3), find the slope — and about half ask what a number *means* in a real context. The interpretation questions are free points once you learn to say the units out loud.',
+      'Function notation plus interpretation. About half the questions here are pure computation — evaluate f(3), find the slope — and about half ask what a number means in a real context. The interpretation questions are free points once you learn to say the units out loud.',
     frequency: 'About 3-4 questions per section, split between computation and interpretation.',
     methods: [
       {
@@ -173,7 +173,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     ],
     examples: [
       {
-        q: 'A moving company charges C(t) = 32t + 150. What does 32 represent?',
+        q: 'A moving company charges C(t) = 32t + 150 dollars for t hours of work. What does 32 represent?',
         steps: [
           'C is in dollars and t is in hours, so the coefficient of t has units of dollars per hour.',
           'That is the cost of each additional hour of work.',
@@ -218,7 +218,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     traps: [
       'Subtracting the y-values in one order and the x-values in the other, flipping the sign of the slope.',
       'Confusing "the cost of a one-hour job" (32 + 150) with "the cost per hour" (32).',
-      'On interpretation questions, every wrong choice is a true statement about a different feature of the model.',
+      'On interpretation questions, picking a choice that correctly describes a different feature of the model.',
       'Evaluating f(−3) when the question asks for the x that makes f(x) = −3 — input and output reversed.',
       'Computing a slope from a table with the columns read in opposite orders, which gives the reciprocal or the wrong sign.',
     ],
@@ -253,7 +253,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'Compute the slope from the two points.',
           'Substitute either point into y = mx + b and solve for b.',
-          'Verify with the *other* point — this catches an arithmetic slip immediately.',
+          'Verify with the other point — this catches an arithmetic slip immediately.',
         ],
       },
       {
@@ -280,7 +280,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'The slope of Ax + By = C is −A/B, so here it is −3/k.',
           'Set −3/k = 3/2 and cross-multiply: −6 = 3k.',
-          'k = −2. Note the target slope was positive while the numerator was, so k had to be negative.',
+          'k = −2. Check: −3/(−2) = 3/2 ✓. The slope is positive only because k is negative.',
         ],
         answer: 'k = −2',
       },
@@ -314,7 +314,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'Sign errors when dividing a standard-form equation by a negative coefficient.',
       'Stopping at the equation when the question asked for one specific feature of it.',
       'Swapping the intercept shortcuts: for Ax + By = C the x-intercept is C/A and the y-intercept is C/B — not the other way round.',
-      'Verifying a candidate line against only one of the two given points; one distractor always passes through exactly one.',
+      'Verifying a candidate line against only one of the two given points; a wrong choice often passes through exactly one.',
     ],
     desmos:
       'Type equations in any form — Desmos accepts 3x + 2y = 12 directly. To test a candidate equation against given points, graph it and see whether the points sit on the line.',
@@ -361,11 +361,11 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     ],
     examples: [
       {
-        q: '3 adult and 2 child tickets cost $34; 2 adult and 5 child cost $41. Find the adult price.',
+        q: '3 adult and 2 child tickets cost \\$34; 2 adult and 5 child cost \\$41. Find the adult price.',
         steps: [
           'Write 3a + 2c = 34 and 2a + 5c = 41.',
           'Scale to a common c coefficient of 10: 15a + 10c = 170 and 4a + 10c = 82.',
-          'Subtract: 11a = 88, so a = $8 (and c = $5). Check both equations ✓',
+          'Subtract: 11a = 88, so a = 8 and c = 5: an adult ticket costs 8 dollars. Check both equations ✓',
         ],
         answer: '$8',
       },
@@ -492,7 +492,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       },
     ],
     mustKnow: [
-      'Multiplying or dividing by a negative reverses the inequality. Nothing else does.',
+      'Multiplying or dividing by a negative reverses the inequality. Adding, subtracting, and multiplying or dividing by a positive do not.',
       'For a compound inequality, operate on all three parts simultaneously.',
       'Counting integers from a to b inclusive gives b − a + 1 — the "+1" is what people forget.',
       'For a maximum under ≤ take the floor of the bound; for a minimum under ≥ take the ceiling. The context (boxes, people, tickets) forces whole numbers.',
@@ -591,13 +591,13 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'x⁻ⁿ = 1/xⁿ, and x^(m/n) is the nth root of x to the mth power.',
       'A variable with no written exponent has exponent 1.',
       'You may cancel factors, never terms — which is why factoring comes first.',
-      '√a · √b = √(ab): split a radical at its largest perfect-square factor to simplify it, and multiply radicals by merging them.',
+      'For a, b ≥ 0, √a · √b = √(ab): split a radical at its largest perfect-square factor to simplify it, and multiply radicals by merging them.',
     ],
     traps: [
       'Adding exponents when the rule calls for multiplying them, or vice versa.',
       'In (2x³)², forgetting to square the coefficient as well as the variable.',
       'Reading a negative exponent as a negative number.',
-      'Applying an outside exponent to only one factor of a product — (2x³)² must square the 2 as well.',
+      'Squaring a sum term by term: (x + 5)² is x² + 10x + 25, not x² + 25.',
       '“Cancelling” terms across a + sign; only factors multiplying the whole top and bottom may cancel.',
     ],
     desmos:
@@ -616,7 +616,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'Quadratic Equations and the Discriminant',
     overview:
       'Solving quadratics three ways, plus the discriminant questions that ask how many real solutions exist — or what value of a parameter forces exactly one. Those parameter questions are a reliable feature of the harder module.',
-    frequency: 'About 3 questions per section, at least one involving the discriminant.',
+    frequency: 'About 3 questions per section, often including one that uses the discriminant.',
     methods: [
       {
         name: 'Try factoring first',
@@ -739,7 +739,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     ],
     examples: [
       {
-        q: 'A ball\'s height is h(t) = −16t² + 64t. Find the maximum height.',
+        q: 'A ball\'s height in feet after t seconds is h(t) = −16t² + 64t. Find the maximum height.',
         steps: [
           'The leading coefficient is negative, so the vertex is a maximum.',
           'Vertex at t = −64/(2 · −16) = 2 seconds.',
@@ -782,14 +782,14 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'In every form, the y-intercept is f(0) — for standard form that is c, with no work at all.',
     ],
     traps: [
-      'Giving the vertex x-coordinate when the question asked for the maximum *value* (the y-coordinate), or the reverse.',
+      'Giving the vertex x-coordinate when the question asked for the maximum value (the y-coordinate), or the reverse.',
       'Sign errors on h — (x + 3)² has vertex x = −3.',
       'Forgetting that the zeros alone do not determine a parabola; a third point is needed to pin down a.',
-      'Reading a(x + h)² as having vertex +h; the vertex x is what zeroes the inside, so (x + 3)² means x = −3.',
+      'Forgetting the a in −b/2a: for 2x² − 12x + 5 the vertex is at x = 12/4 = 3, not 12/2 = 6.',
       'Assuming the y-intercept is the vertex; they coincide only when b = 0 and the axis is the y-axis itself.',
     ],
     desmos:
-      'Graph the quadratic and click the turning point — Desmos labels the vertex exactly. Only fall back on completing the square when the question wants the rewritten *expression* rather than a number.',
+      'Graph the quadratic and click the turning point — Desmos labels its coordinates. Only fall back on completing the square when the question wants the rewritten expression rather than a number.',
     timing:
       '45-90 seconds. "Which form displays…" questions should take 20 seconds; projectile models take the longest.',
     mastery: [
@@ -819,7 +819,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'p(a) = 0 ⟺ (x − a) is a factor of p(x). The sign flips.',
           'Given one zero, divide it out to reduce a cubic to a quadratic you can factor.',
-          'Integer zeros can only be divisors of the constant term, which keeps the search short.',
+          'When the coefficients are integers and the constant term is not 0, any integer zero must divide the constant term. That keeps the search short.',
         ],
       },
       {
@@ -876,11 +876,11 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'Squaring both sides is safe only when both sides are known nonnegative — which is exactly why the check afterwards is mandatory, not optional.',
     ],
     traps: [
-      'Skipping the extraneous check on a radical or rational equation. The invented solution is always an answer choice.',
+      'Skipping the extraneous check on a radical or rational equation. The invented solution is often an answer choice.',
       'Getting the sign backwards on the Factor Theorem: a zero of 3 means the factor (x − 3), not (x + 3).',
       'Forgetting that a value making a denominator zero is excluded no matter what the algebra says.',
       'Multiplying only one side of an equation by the common denominator.',
-      'Reporting “two solutions” for a radical equation before substituting both back — squaring routinely invents one.',
+      'Stopping at x when a system question asks for y, for the point, or for the number of intersections.',
     ],
     desmos:
       'The strongest use case on the whole test. Graph both curves and click the intersections — this answers "how many solutions" instantly and gives the coordinates. For polynomials, graph and read the x-intercepts rather than dividing by hand.',
@@ -919,7 +919,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       {
         name: 'Distinguish linear from exponential',
         steps: [
-          'Take differences between consecutive outputs. Constant differences mean linear.',
+          'Check that the inputs go up by equal steps, then take differences between consecutive outputs. Constant differences mean linear.',
           'Take ratios. Constant ratios mean exponential.',
           'Both checks take ten seconds together and settle any "which model fits" question.',
         ],
@@ -936,9 +936,9 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         answer: 'P = 2000(2)^(t/5)',
       },
       {
-        q: 'f(x) = abˣ with f(1) = 12 and f(3) = 48. Find a.',
+        q: 'f(x) = abˣ, with a and b positive, has f(1) = 12 and f(3) = 48. Find a.',
         steps: [
-          'Divide the two: f(3)/f(1) = b² = 48/12 = 4, so b = 2.',
+          'Divide the two: f(3)/f(1) = b² = 48/12 = 4, and b is positive, so b = 2.',
           'Substitute back: a(2) = 12, so a = 6.',
           'The function is f(x) = 6 · 2ˣ.',
         ],
@@ -972,7 +972,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     traps: [
       'Reading a base of 0.85 as "decreases by 85%" when it means "decreases by 15%".',
       'Multiplying the exponent by the period instead of dividing.',
-      'Modelling a percent change as repeated addition — that is linear, and it will be a choice.',
+      'Modeling a percent change as repeated addition — that is linear, and it will be a choice.',
       'Reading “increases by a factor of 3” as +3 rather than ×3.',
       'Applying the percent to the original amount every period — that is simple interest, and the model is then linear, not exponential.',
     ],
@@ -994,7 +994,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'Ratios, Rates, Proportions, and Units',
     overview:
       'Setting up proportions and chaining unit conversions. The arithmetic is never the hard part; the difficulty is deciding which way to divide, and dimensional analysis decides that for you.',
-    frequency: 'About 2 questions per section.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Set up a proportion with matching units',
@@ -1088,7 +1088,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'Percentages, Percent Change, and Interest',
     overview:
       'Percent of, percent change, reverse percent, and successive multipliers. Almost every question in this unit is built on one asymmetry: the percentage is taken from a base, and the base changes.',
-    frequency: 'About 2 questions per section.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Use multipliers, not two-step arithmetic',
@@ -1120,7 +1120,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         q: 'A $200 item is discounted 20%, then a further 10% comes off the sale price. Final price?',
         steps: [
           'First discount: 200 × 0.80 = $160.',
-          'Second discount applies to $160: 160 × 0.90 = $144.',
+          'Second discount applies to the 160, not the 200: 160 × 0.90 = \\$144.',
           'Or combine: 200 × 0.72 = $144.',
         ],
         answer: '$144',
@@ -1182,7 +1182,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'One-Variable Data: Center, Spread, and Shape',
     overview:
       'Mean, median, range, and standard deviation — but conceptually rather than computationally. The SAT never asks you to calculate a standard deviation; it asks you to compare two data sets, or to predict what an outlier does.',
-    frequency: 'About 2 questions per section.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Work with totals, not averages',
@@ -1195,9 +1195,9 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       {
         name: 'Read skew to compare mean and median',
         steps: [
-          'Right-skewed (a high straggler): mean > median.',
-          'Left-skewed (a low straggler): mean < median.',
-          'Symmetric: roughly equal. The mean chases outliers; the median ignores them.',
+          'Right-skewed (a high straggler): usually mean > median.',
+          'Left-skewed (a low straggler): usually mean < median.',
+          'Symmetric: roughly equal. The mean chases outliers; the median barely moves.',
         ],
       },
       {
@@ -1276,7 +1276,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'Two-Variable Data, Probability, and Inference',
     overview:
       'Scatterplots, lines of best fit, two-way tables, and what a study is actually entitled to conclude. The probability questions are read off tables, so the only real difficulty is choosing the correct denominator.',
-    frequency: 'About 2-3 questions per section.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Find the denominator before the numerator',
@@ -1371,8 +1371,8 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     area: 'GEO',
     title: 'Lines, Angles, and Triangles',
     overview:
-      'Angle chasing. Parallel lines cut by a transversal produce only two distinct angle measures, which collapses a page of vocabulary into one idea. Add the triangle sum and the exterior angle theorem and this unit is largely complete.',
-    frequency: 'About 2 questions per section.',
+      'Angle chasing. Parallel lines cut by a transversal produce at most two distinct angle measures, which collapses a page of vocabulary into one idea. Add the triangle sum and the exterior angle theorem and this unit is largely complete.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Chase angles through parallel lines',
@@ -1444,7 +1444,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'Vertical angles are equal, and a linear pair sums to 180° — the two facts that unlock every crossing-lines figure.',
     ],
     traps: [
-      'Measuring the figure. Diagrams are not to scale unless stated.',
+      'Reading an exact measure off the figure. SAT figures are to scale unless a note says otherwise, so use them to estimate and the givens to solve.',
       'Assuming a right angle because it looks like one — it counts only if marked or stated.',
       'Mixing up the vertex angle and the base angles of an isosceles triangle.',
       'Assuming lines are parallel because they look it — every parallel-angle rule requires the parallel marks or a statement.',
@@ -1465,8 +1465,8 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     area: 'GEO',
     title: 'Area, Volume, and Similarity',
     overview:
-      'Formulas plus one big idea: scaling. Most similarity questions test only that lengths scale by k, areas by k², and volumes by k³ — and the trap answer is always the one that scaled linearly.',
-    frequency: 'About 2 questions per section.',
+      'Formulas plus one big idea: scaling. Most similarity questions test only that lengths scale by k, areas by k², and volumes by k³ — and the classic trap answer is the one that scaled linearly.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Volume = base area × height',
@@ -1480,7 +1480,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         name: 'Composite area by subtraction',
         steps: [
           'Compute the whole region, then subtract the hole.',
-          'This beats carving the leftover shape into pieces, every time.',
+          'This is usually faster than carving the leftover shape into pieces.',
           'It is the standard move for shaded-region and leftover-area questions.',
         ],
       },
@@ -1499,7 +1499,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'Area is two-dimensional, so the factor applies twice.',
           'The area ratio is 1 : 3² = 1 : 9.',
-          'Verify: a 2-by-2 triangle has area 2; scaled to 6-by-6 it has area 18, and 18/2 = 9 ✓',
+          'Verify: a right triangle with legs 2 and 2 has area 2; with legs 6 and 6 it has area 18, and 18/2 = 9 ✓',
         ],
         answer: '1 : 9',
       },
@@ -1535,7 +1535,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       'Triangle area = ½bh; circle area = πr²; circumference = 2πr.',
       'Cone, pyramid, and sphere formulas are on the reference sheet — but each lookup costs about 15 seconds.',
       'Doubling every dimension multiplies volume by 8, not by 2.',
-      'Trapezoid area = ½(b₁ + b₂)h. It is on the reference sheet, but recognizing “average the parallel sides” makes it unforgettable.',
+      'Trapezoid area = ½(b₁ + b₂)h. It is NOT on the reference sheet. Remember it as “average the parallel sides, times the height”.',
     ],
     traps: [
       'Forgetting the ½ in the triangle area formula.',
@@ -1560,7 +1560,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     title: 'Right Triangles and Trigonometry',
     overview:
       'Pythagoras, the two special right triangles, SOH-CAH-TOA, and the complementary-angle identity. Recognizing a Pythagorean triple or a special triangle on sight is worth more here than any other memorization on the test.',
-    frequency: 'About 2 questions per section.',
+    frequency: 'About 1-2 questions per section.',
     methods: [
       {
         name: 'Recognize before you compute',
@@ -1575,7 +1575,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'The hypotenuse is always opposite the right angle and never changes.',
           '"Opposite" and "adjacent" swap depending on which acute angle you are using.',
-          'Then apply SOH-CAH-TOA to the labelled sides.',
+          'Then apply SOH-CAH-TOA to the labeled sides.',
         ],
       },
       {
@@ -1633,7 +1633,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     ],
     traps: [
       'Adding when you should subtract to find a leg — the answer must come out smaller than the hypotenuse.',
-      'Using the sides labelled for one acute angle while solving for the other.',
+      'Using the sides labeled for one acute angle while solving for the other.',
       'Mixing up the √2 and √3 of the two special triangles.',
       'Evaluating trig in the wrong calculator mode — degrees in radian mode is a silent, plausible-looking error.',
       'Applying SOH-CAH-TOA in a triangle with no right angle; the ratios are defined for right triangles only.',
@@ -1659,8 +1659,8 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
       {
         name: 'Read a circle from standard form',
         steps: [
-          '(x − h)² + (y − k)² = r² has centre (h, k) and radius r.',
-          'The centre signs are opposite how they read: (x − 3) means h = 3.',
+          '(x − h)² + (y − k)² = r² has center (h, k) and radius r.',
+          'The center signs are opposite how they read: (x − 3) means h = 3.',
           'The right side is r², not r — take the square root.',
         ],
       },
@@ -1669,7 +1669,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'Group the x terms and the y terms, with constants on the right.',
           'Complete each square, adding the same amount to BOTH sides each time.',
-          'Read the centre and radius off the resulting standard form.',
+          'Read the center and radius off the resulting standard form.',
         ],
       },
       {
@@ -1687,7 +1687,7 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
         steps: [
           'Group: (x² − 6x) + (y² + 4y) = 12.',
           'Complete both squares, adding 9 and 4 to each side: (x − 3)² + (y + 2)² = 25.',
-          'r² = 25, so r = 5 and the centre is (3, −2).',
+          'r² = 25, so r = 5 and the center is (3, −2).',
         ],
         answer: 'r = 5',
       },
@@ -1722,18 +1722,18 @@ export const SAT_PLAYBOOKS: SatPlaybook[] = [
     mustKnow: [
       'π radians = 180°. Multiply by π/180 or 180/π, whichever cancels the unit you are leaving.',
       'Arc length s = rθ works only when θ is in radians.',
-      'The centre signs flip; the right side is the radius squared.',
+      'The center signs flip; the right side is the radius squared.',
       'The center is the midpoint of any diameter, and the radius is half the diameter\'s length — the distance and midpoint formulas in disguise.',
     ],
     traps: [
       'Answering 25 for the radius when the equation shows r² = 25.',
-      'Getting the centre signs backwards.',
+      'Getting the center signs backwards.',
       'Completing the square without adding the same amount to the right side — twice, once per variable.',
       'Substituting the diameter into r² — halve it first.',
       'Reading the constant of an EXPANDED circle equation as r² before completing the square; the true r² appears only in standard form.',
     ],
     desmos:
-      'Type the circle equation in either form and Desmos draws it, letting you read the centre and radius visually. A genuine shortcut on completing-the-square questions.',
+      'Type the circle equation in either form and Desmos draws it, letting you read the center and radius visually. A genuine shortcut on completing-the-square questions.',
     timing:
       '45-100 seconds. Reading standard form is 30 seconds; completing the square is the most expensive question in this unit.',
     mastery: [

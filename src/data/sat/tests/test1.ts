@@ -58,11 +58,11 @@ const module1: SatTestQuestion[] = [
     choices: [
       { id: 'A', label: 'The membership fee before any training' },
       { id: 'B', label: 'The cost per hour of training' },
-      { id: 'C', label: 'The total cost of one hour of training' },
+      { id: 'C', label: 'The total bill for someone who trains for one hour' },
       { id: 'D', label: 'The number of hours included in the membership' },
     ],
     answer: 'B',
-    explanation: ['$C$ is in dollars and $h$ is in hours, so the coefficient of $h$ has units of dollars per hour.', 'That is the cost of each additional hour.', 'The $25$ is the fixed fee; a one-hour session costs $25 + 12 = \\$37$, which is what choice C describes.'],
+    explanation: ['$C$ is in dollars and $h$ is in hours, so the coefficient of $h$ has units of dollars per hour.', 'That is the cost of each additional hour.', 'The $25$ is the fixed fee, so someone who trains for one hour is billed $25 + 12 = 37$ dollars in total. That is choice C, not the $12$.'],
     proTip: 'Say the slope units out loud — "dollars per hour" — and usually only one choice can match.',
   },
   {
@@ -174,7 +174,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$40$' }, { id: 'B', label: '$60$' }, { id: 'C', label: '$70$' }, { id: 'D', label: '$120$' }],
     answer: 'B',
     explanation: ['The interior angles of a triangle sum to $180°$.', '$55 + 65 = 120$.', '$180 - 120 = 60°$.'],
-    proTip: 'The triangle sum is not on the reference sheet, and it appears on nearly every test. Know it cold.',
+    proTip: 'The 180° triangle sum is printed on the reference sheet, but you will use it so often that looking it up wastes time. Know it cold.',
   },
   {
     id: 'T1.M1.20', area: 'GEO', unit: 17, module: 1, n: 20, difficulty: 2,
@@ -273,20 +273,20 @@ const module2: SatTestQuestion[] = [
     proTip: '"Greater" among negatives means closer to zero. $-0.5 > -3$, and reading this backwards is a standard trap.',
   },
   {
-    id: 'T1.M2.09', area: 'ADV', unit: 6, module: 2, n: 9, difficulty: 3,
+    id: 'T1.M2.09', area: 'ADV', unit: 8, module: 2, n: 9, difficulty: 3,
     prompt: 'Which expression is equivalent to $x^2 - 10x + 3$?',
     answerType: 'multiple-choice',
     choices: [{ id: 'A', label: '$(x - 5)^2 - 22$' }, { id: 'B', label: '$(x - 5)^2 + 3$' }, { id: 'C', label: '$(x + 5)^2 - 22$' }, { id: 'D', label: '$(x - 10)^2 - 97$' }],
     answer: 'A',
     explanation: ['Half of $-10$ is $-5$; squared is $25$. Add and subtract $25$.', '$(x^2 - 10x + 25) - 25 + 3 = (x - 5)^2 - 22$.', 'The vertex is $(5, -22)$.'],
-    proTip: 'Verify by testing $x = 0$: the original gives $3$, and $(0-5)^2 - 22 = 3$ ✓. One substitution kills three choices.',
+    proTip: 'Verify by testing $x = 1$: the original gives $1 - 10 + 3 = -6$, and $(1-5)^2 - 22 = -6$ ✓. No other choice gives $-6$. Do not test $x = 0$ here, because choices C and D also give $3$ there.',
   },
   {
     id: 'T1.M2.10', area: 'ADV', unit: 7, module: 2, n: 10, difficulty: 3,
     prompt: 'The graph of $f(x) = x^2 + kx + 25$ touches the $x$-axis at exactly one point, and $k$ is positive. What is the value of $k$?',
     answerType: 'numeric', answer: '10',
     explanation: ['Exactly one point means the discriminant is zero: $k^2 - 4(1)(25) = 0$.', '$k^2 = 100$, so $k = \\pm 10$.', 'Since $k$ is positive, $k = 10$. Check: $x^2 + 10x + 25 = (x + 5)^2$ ✓'],
-    proTip: 'Tangency to the x-axis means a perfect square trinomial. The condition on the sign exists because both roots are otherwise valid.',
+    proTip: 'Tangency to the x-axis means a perfect square trinomial. The question says $k$ is positive because $-10$ would also work: $x^2 - 10x + 25 = (x - 5)^2$.',
   },
   {
     id: 'T1.M2.11', area: 'ADV', unit: 9, module: 2, n: 11, difficulty: 2,
@@ -336,7 +336,7 @@ const module2: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$67.20$' }, { id: 'B', label: '$68$' }, { id: 'C', label: '$80$' }, { id: 'D', label: '$120$' }],
     answer: 'C',
     explanation: ['A $40\\%$ discount means paying $60\\%$ of the original: $0.60p = 48$.', '$p = \\dfrac{48}{0.6} = 80$.', 'Check: $40\\%$ of $80$ is $32$, and $80 - 32 = 48$ ✓'],
-    proTip: 'Reverse a percent by DIVIDING by the multiplier. Adding 40% back to $48 gives $67.20 — a wrong answer that will be offered.',
+    proTip: 'Reverse a percent by DIVIDING by the multiplier. Adding 40% back to \\$48 gives \\$67.20, which is choice A. It is wrong because the 40% was taken from the original price, not from \\$48.',
   },
   {
     id: 'T1.M2.17', area: 'PSDA', unit: 12, module: 2, n: 17, difficulty: 3,

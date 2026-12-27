@@ -13,7 +13,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$3$' }, { id: 'B', label: '$4$' }, { id: 'C', label: '$\\tfrac{22}{7}$' }, { id: 'D', label: '$28$' }],
     answer: 'B',
     explanation: ['Add $3$ to both sides: $7x = 28$.', 'Divide by $7$: $x = 4$.'],
-    proTip: 'Choice C is what you get by dividing before adding. Undo operations in reverse order: addition first, then multiplication.',
+    proTip: 'Choice C is what you get by subtracting 3 instead of adding it. Undo operations in reverse order: addition first, then multiplication.',
   },
   {
     id: 'T2.M1.02', area: 'ALG', unit: 2, module: 1, n: 2, difficulty: 1,
@@ -57,7 +57,7 @@ const module1: SatTestQuestion[] = [
     answerType: 'multiple-choice',
     choices: [
       { id: 'A', label: 'The volume when the tank is empty' },
-      { id: 'B', label: 'The number of liters drained each minute' },
+      { id: 'B', label: 'The change in volume, in liters, each minute' },
       { id: 'C', label: 'The number of minutes to empty the tank' },
       { id: 'D', label: 'The starting volume of the tank' },
     ],
@@ -140,7 +140,7 @@ const module1: SatTestQuestion[] = [
     prompt: '$15$ is what percent of $60$?',
     answerType: 'numeric', answer: '25',
     explanation: ['Divide the part by the whole: $\\dfrac{15}{60} = 0.25$.', 'As a percent, $25\\%$.'],
-    proTip: 'The number after "of" is the whole and goes in the denominator. Dividing the other way gives 400% — a trap answer.',
+    proTip: 'The number after "of" is the whole and goes in the denominator. Dividing the other way gives 400%, which cannot be right when 15 is less than 60.',
   },
   {
     id: 'T2.M1.16', area: 'PSDA', unit: 11, module: 1, n: 16, difficulty: 2,
@@ -278,13 +278,13 @@ const module2: SatTestQuestion[] = [
     proTip: 'Never divide both sides by x — it silently destroys the root x = 0. Factor instead and keep both.',
   },
   {
-    id: 'T2.M2.09', area: 'ADV', unit: 6, module: 2, n: 9, difficulty: 3,
+    id: 'T2.M2.09', area: 'ADV', unit: 8, module: 2, n: 9, difficulty: 3,
     prompt: 'Which expression is equivalent to $x^2 + 8x + 3$?',
     answerType: 'multiple-choice',
     choices: [{ id: 'A', label: '$(x + 4)^2 - 13$' }, { id: 'B', label: '$(x + 4)^2 + 3$' }, { id: 'C', label: '$(x + 8)^2 - 61$' }, { id: 'D', label: '$(x - 4)^2 - 13$' }],
     answer: 'A',
     explanation: ['Half of $8$ is $4$; squared is $16$.', '$(x^2 + 8x + 16) - 16 + 3 = (x + 4)^2 - 13$.', 'The vertex is $(-4, -13)$.'],
-    proTip: 'Verify at $x = 0$: the original gives 3, and $(0+4)^2 - 13 = 3$ ✓. One substitution eliminates most wrong choices.',
+    proTip: 'Verify at $x = 1$: the original gives $1 + 8 + 3 = 12$, and $(1+4)^2 - 13 = 12$ ✓. No other choice gives 12. Testing $x = 0$ is not enough here, because choices C and D also give 3 there.',
   },
   {
     id: 'T2.M2.10', area: 'ADV', unit: 7, module: 2, n: 10, difficulty: 2,
@@ -368,7 +368,7 @@ const module2: SatTestQuestion[] = [
         '  Total    |   70  |   30  |  100',
       ].join('\n'),
     },
-    answerType: 'numeric', answer: '60', tolerance: 0.6,
+    answerType: 'numeric', answer: '60',
     explanation: ['"Of those who voted Yes" restricts you to that column, total $70$.', 'Of those, $42$ are seniors.', '$\\dfrac{42}{70} = 0.6 = 60\\%$.'],
     proTip: 'The phrase after "of" names the denominator. "Of all members" would give 42/100 = 42% instead.',
   },

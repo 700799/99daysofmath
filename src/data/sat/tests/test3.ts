@@ -31,7 +31,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$56$' }, { id: 'B', label: '$61$' }, { id: 'C', label: '$63$' }, { id: 'D', label: '$91$' }],
     answer: 'B',
     explanation: ['Substitute $n = 7$: $T = 8(7) + 5$.', '$= 56 + 5 = 61$ dollars.'],
-    proTip: 'The $5 is a one-time booking fee, not $5 per ticket. Multiplying it too gives 91 — a designed wrong answer.',
+    proTip: 'The \\$5 is charged once per order, not once per ticket. Multiplying it by 7 as well gives 91, which is choice D.',
   },
   {
     id: 'T3.M1.04', area: 'ALG', unit: 3, module: 1, n: 4, difficulty: 2,
@@ -49,7 +49,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$x < -3$' }, { id: 'B', label: '$x > -3$' }, { id: 'C', label: '$x < 3$' }, { id: 'D', label: '$x > 3$' }],
     answer: 'B',
     explanation: ['Subtract $5$: $-2x < 6$.', 'Divide by $-2$ and reverse the inequality: $x > -3$.', 'Check $x = 0$: $5 < 11$ ✓, and $0 > -3$ ✓'],
-    proTip: 'Test x = 0 — it satisfies the original, so the answer must include 0. That rules out A and C immediately.',
+    proTip: 'Test x = 0 — it satisfies the original, so the answer must include 0. That rules out A and D immediately. Choice C also contains 0, so try $x = 5$: $5 - 10 = -5 < 11$ works, and only choice B allows it.',
   },
   {
     id: 'T3.M1.06', area: 'ALG', unit: 4, module: 1, n: 6, difficulty: 2,
@@ -282,13 +282,13 @@ const module2: SatTestQuestion[] = [
     proTip: 'For a repeating decimal, enter the FRACTION. 1/3 is always accepted; 0.33 is not enough digits and will be marked wrong.',
   },
   {
-    id: 'T3.M2.09', area: 'ADV', unit: 6, module: 2, n: 9, difficulty: 3,
+    id: 'T3.M2.09', area: 'ADV', unit: 8, module: 2, n: 9, difficulty: 3,
     prompt: 'Which expression is equivalent to $x^2 - 12x + 5$?',
     answerType: 'multiple-choice',
     choices: [{ id: 'A', label: '$(x - 6)^2 - 31$' }, { id: 'B', label: '$(x - 6)^2 + 5$' }, { id: 'C', label: '$(x - 12)^2 - 139$' }, { id: 'D', label: '$(x + 6)^2 - 31$' }],
     answer: 'A',
     explanation: ['Half of $-12$ is $-6$; squared is $36$.', '$(x^2 - 12x + 36) - 36 + 5 = (x - 6)^2 - 31$.', 'The vertex is $(6, -31)$.'],
-    proTip: 'Test x = 0: the original gives 5, and $(0-6)^2 - 31 = 5$ ✓. Choices B, C, and D all fail this check.',
+    proTip: 'Test $x = 1$: the original gives $1 - 12 + 5 = -6$, and $(1-6)^2 - 31 = -6$ ✓. Choices B, C, and D all fail this check. Testing $x = 0$ rules out only choice B, because C and D also give 5 there.',
   },
   {
     id: 'T3.M2.10', area: 'ADV', unit: 7, module: 2, n: 10, difficulty: 3,
@@ -313,7 +313,7 @@ const module2: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$1620$' }, { id: 'B', label: '$1622.40$' }, { id: 'C', label: '$1650$' }, { id: 'D', label: '$1680$' }],
     answer: 'B',
     explanation: ['Year 1: $1500 \\times 1.04 = \\$1560$.', 'Year 2: $1560 \\times 1.04 = \\$1622.40$.', 'Or directly: $1500(1.04)^2 = 1622.40$.'],
-    proTip: 'Simple interest would give $1,620. The extra $2.40 is interest earned on the first year\'s interest — the whole point of compounding.',
+    proTip: 'Simple interest would give \\$1,620. The extra \\$2.40 is interest earned on the first year\'s interest — the whole point of compounding.',
   },
   {
     id: 'T3.M2.13', area: 'ADV', unit: 6, module: 2, n: 13, difficulty: 2,
@@ -368,7 +368,7 @@ const module2: SatTestQuestion[] = [
     prompt: 'A line of best fit is $y = 2x + 5$. One data point in the scatterplot is $(4, 15)$. What is the residual for that point?',
     answerType: 'numeric', answer: '2',
     explanation: ['Predicted: $2(4) + 5 = 13$.', 'Actual: $15$.', 'Residual $=$ actual $-$ predicted $= 15 - 13 = 2$, so the point sits above the line.'],
-    proTip: 'Actual minus predicted. Reversing the order gives −2, which will be an answer choice.',
+    proTip: 'Actual minus predicted. Reversing the order gives −2, which would mean the point is below the line. Here 15 is above 13, so the residual must be positive.',
   },
   {
     id: 'T3.M2.19', area: 'PSDA', unit: 14, module: 2, n: 19, difficulty: 3,
@@ -380,7 +380,7 @@ const module2: SatTestQuestion[] = [
     proTip: 'Build the interval first, then scan the choices. A larger sample would narrow it; a biased sample would not be fixed by it at all.',
   },
   {
-    id: 'T3.M2.20', area: 'GEO', unit: 15, module: 2, n: 20, difficulty: 3,
+    id: 'T3.M2.20', area: 'GEO', unit: 16, module: 2, n: 20, difficulty: 3,
     prompt: 'Triangle $ABC$ is similar to triangle $DEF$. Side $AB = 4$ corresponds to $DE = 10$, and side $BC = 6$. What is the length of side $EF$?',
     answerType: 'multiple-choice',
     choices: [{ id: 'A', label: '$9$' }, { id: 'B', label: '$12$' }, { id: 'C', label: '$15$' }, { id: 'D', label: '$25$' }],
