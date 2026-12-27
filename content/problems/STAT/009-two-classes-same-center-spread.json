@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "The classes have the same mean and median, but Class B is more spread out",
-      "correct": true
+      "label": "Class A is more spread out because its scores change by the same amount each time",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "Class A is more spread out because its scores change by the same amount each time",
-      "correct": false
+      "label": "The classes have the same mean and median, but Class B is more spread out",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Compare center first (mean and median), then spread (range or how far scores sit from the middle).",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "Range A $= 90 - 70 = 20$; range B $= 100 - 60 = 40$. Same center, B more spread: choice B."
+      "text": "Range A $= 90 - 70 = 20$; range B $= 100 - 60 = 40$. Same center, B more spread: choice D."
     }
   ],
   "explanation": [
     "Class A: $70 + 75 + 80 + 85 + 90 = 400$, so the mean is $80$; the middle value is $80$.",
     "Class B: $60 + 78 + 80 + 82 + 100 = 400$, so the mean is also $80$; the middle value is also $80$.",
-    "Spread differs: Class A ranges $20$ points, Class B ranges $40$ points and its extreme scores sit farther from $80$. Choice B."
+    "Spread differs: Class A ranges $20$ points, Class B ranges $40$ points and its extreme scores sit farther from $80$. Choice D."
   ],
   "alternativeExplanations": [
     {
@@ -63,15 +63,15 @@
       "steps": [
         "Both classes are centered at $80$, so measure how far each score sits from $80$. For Class A the distances are $10, 5, 0, 5, 10$, an average of $6$ points.",
         "For Class B the distances are $20, 2, 0, 2, 20$, an average of $8.8$ points.",
-        "A bigger typical distance from the same center means more variability, so the classes match in mean and median but Class B is more spread out. That is choice B."
+        "A bigger typical distance from the same center means more variability, so the classes match in mean and median but Class B is more spread out. That is choice D."
       ]
     },
     {
-      "title": "Why choice D is a trap",
+      "title": "Why choice B is a trap",
       "steps": [
         "Class A's scores step up by $5$ each time, which looks orderly, but spread measures how far values sit from the center, not whether they follow a pattern.",
         "Class A's farthest scores are only $10$ points from the middle value $80$, while Class B's farthest scores are $20$ points away.",
-        "So Class B, not Class A, has the greater spread. With equal means and medians of $80$, the correct comparison is choice B."
+        "So Class B, not Class A, has the greater spread. With equal means and medians of $80$, the correct comparison is choice D."
       ]
     }
   ],

@@ -12,7 +12,8 @@
     "0.0143",
     "0.014"
   ],
-  "acceptanceMode": "normalized",
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.0003,
   "hint": "If she is guessing, every possible set of $4$ cups is equally likely to be her choice. How many of those sets are completely right?",
   "hints": [
     {
@@ -36,7 +37,7 @@
   "explanation": [
     "Because the cups were put in RANDOM order, a guesser is equally likely to pick any set of $4$ cups.",
     "The number of possible sets is $\\binom{8}{4} = \\frac{8 \\times 7 \\times 6 \\times 5}{24} = 70$, and exactly one set is the correct one.",
-    "So $P(\\text{all 4 correct by guessing}) = \\frac{1}{70} \\approx 0.014$. When she got them all right, Fisher argued chance was a poor explanation: the first significance test."
+    "So $P(\\text{all 4 correct by guessing}) = \\frac{1}{70} \\approx 0.014$. A perfect score would be so unlikely under guessing that it is good evidence she is not guessing. That is the reasoning behind every significance test."
   ],
   "alternativeExplanations": [
     {

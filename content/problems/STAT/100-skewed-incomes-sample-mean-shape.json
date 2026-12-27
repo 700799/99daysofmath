@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "It is approximately normal with mean $\\mu$ and standard deviation $\\sigma/\\sqrt{50}$.",
-      "correct": true
+      "label": "Its mean is less than $\\mu$ because the sample pulls toward the typical household.",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "Its mean is less than $\\mu$ because the sample pulls toward the typical household.",
-      "correct": false
+      "label": "It is approximately normal with mean $\\mu$ and standard deviation $\\sigma/\\sqrt{50}$.",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Two separate facts: the CLT handles the SHAPE, and $\\sigma/\\sqrt{n}$ handles the SPREAD.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "B: approximately normal, centered at $\\mu$, with SD $\\sigma/\\sqrt{50}$."
+      "text": "D: approximately normal, centered at $\\mu$, with SD $\\sigma/\\sqrt{50}$."
     }
   ],
   "explanation": [
-    "The center of the sampling distribution is always $\\mu_{\\bar{x}} = \\mu$, so D is wrong because sample means are unbiased.",
+    "The center of the sampling distribution is always $\\mu_{\\bar{x}} = \\mu$, so B is wrong because sample means are unbiased.",
     "The spread is $\\sigma_{\\bar{x}} = \\sigma/\\sqrt{n} = \\sigma/\\sqrt{50}$, so C is wrong because it leaves out the square root of $n$.",
-    "The population is skewed, but $n = 50 \\ge 30$, so by the Central Limit Theorem $\\bar{x}$ is approximately normal. That rules out A, and B is correct."
+    "The population is skewed, but $n = 50 \\ge 30$, so by the Central Limit Theorem $\\bar{x}$ is approximately normal. That rules out A, and D is correct."
   ],
   "alternativeExplanations": [
     {
@@ -63,7 +63,7 @@
       "steps": [
         "With $n = 3$, the sampling distribution of $\\bar{x}$ would still be noticeably right-skewed — the CLT needs a decent sample size.",
         "Even then, its mean would be $\\mu$ and its SD would be $\\sigma/\\sqrt{3}$.",
-        "At $n = 50$ the skew has mostly averaged out, giving choice B."
+        "At $n = 50$ the skew has mostly averaged out, giving choice D."
       ]
     }
   ],

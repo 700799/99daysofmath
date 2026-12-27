@@ -11,9 +11,9 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
     concept: [
       'A CATEGORICAL variable sorts individuals into groups (eye color, favorite lunch). A QUANTITATIVE variable is a number you can average (height, commute time). A number used as a label, like a jersey number or zip code, is still categorical.',
       'Categorical data lives in a FREQUENCY TABLE, a BAR GRAPH, or a PIE CHART. The RELATIVE FREQUENCY of a group is its count divided by the total: 8 of 20 students is 8/20 = 0.40 = 40%.',
-      'Quantitative data lives in a DOT PLOT, a STEMPLOT, or a HISTOGRAM. A histogram groups values into equal-width bins; its bars touch because the number line is continuous.',
+      'Quantitative data lives in a DOT PLOT, a STEMPLOT, or a HISTOGRAM. A histogram groups values into equal-width bins; its bars touch because the number line is continuous. In a stemplot each leaf is one value: 2|3 means 23 when the stem is the tens digit.',
       'Describe a distribution with SOCS: Shape, Outliers, Center, Spread — always in context. Shape is symmetric, skewed right, or skewed left; it can be unimodal (one peak), bimodal, or uniform.',
-      'The SKEW is named for the TAIL, not the peak. A long tail stretching toward high values is skewed RIGHT. In a skewed-right distribution the mean is pulled above the median.',
+      'The SKEW is named for the TAIL, not the peak. A long tail stretching toward high values is skewed RIGHT. In a skewed-right distribution the mean is usually pulled above the median.',
       'A TWO-WAY TABLE shows two categorical variables at once. MARGINAL percents come from the totals on the edges; CONDITIONAL percents are computed inside one row or one column.',
     ],
     examples: [
@@ -39,10 +39,10 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
     objective: 'Measure center and spread, and decide which numbers are outliers.',
     concept: [
       'The MEAN is the balance point: add the values and divide by n. The MEDIAN is the middle value once the data are sorted (average the two middles when n is even).',
-      'QUARTILES cut the sorted data into quarters: Q1 is the median of the lower half, Q3 the median of the upper half (leave the overall median out when n is odd). The IQR = Q3 − Q1 measures the spread of the middle 50%.',
-      'The STANDARD DEVIATION s is the typical distance of a value from the mean: square each deviation, add, divide by n − 1, and take the square root.',
+      'QUARTILES cut the sorted data into quarters: Q1 is the median of the lower half, Q3 the median of the upper half (leave the overall median out when n is odd). The IQR = Q3 − Q1 measures the spread of the middle 50%. The RANGE = max − min is the simplest spread, but it depends only on the two extreme values.',
+      'The STANDARD DEVIATION s is the typical distance of a value from the mean: square each deviation, add, divide by n − 1, and take the square root. Adding a constant to every value shifts the mean and leaves s alone; multiplying every value by b multiplies the mean by b and s by |b|.',
       'The FIVE-NUMBER SUMMARY (min, Q1, median, Q3, max) draws a BOXPLOT. The box holds the middle half; the whiskers reach the smallest and largest values that are not outliers.',
-      'The 1.5 × IQR RULE: a value is an outlier if it is below Q1 − 1.5·IQR or above Q3 + 1.5·IQR. Outliers get their own dot beyond the whisker.',
+      'The 1.5 × IQR RULE: a value is an outlier if it is below Q1 − 1.5·IQR or above Q3 + 1.5·IQR. Outliers get their own dot beyond the whisker. On a CUMULATIVE RELATIVE FREQUENCY graph, the height at x is the proportion of values at or below x, so Q1, the median and Q3 are the x-values where the height is 0.25, 0.50 and 0.75.',
       'Median and IQR are RESISTANT: one wild value barely moves them. Mean and standard deviation are NOT — a single outlier drags them toward itself. Skewed data or outliers call for median and IQR.',
     ],
     examples: [
@@ -67,7 +67,7 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
     domain: 'STAT', unit: 3, title: 'The normal distribution and z-scores',
     objective: 'Standardize a value and turn it into an area under the normal curve.',
     concept: [
-      'A NORMAL distribution is a symmetric bell curve described by two numbers: its mean μ (the center) and its standard deviation σ (the distance from the center to where the curve changes from steep to flat). We write N(μ, σ).',
+      'A NORMAL distribution is a symmetric bell curve described by two numbers: its mean μ (the center) and its standard deviation σ (the distance from the center to the point where the curve stops bending downward and starts bending upward). We write N(μ, σ).',
       'The EMPIRICAL RULE: about 68% of values lie within 1σ of the mean, 95% within 2σ, and 99.7% within 3σ. Halve the leftover to get a tail: beyond 2σ on one side is about 2.5%.',
       'A Z-SCORE counts standard deviations from the mean: z = (x − μ) / σ. Negative z means below the mean. Z-scores let you compare values from different distributions.',
       'The standard normal table (or normalcdf) gives the AREA TO THE LEFT of z, which is the proportion of values below x. For an area to the right, subtract from 1; for an area between, subtract two left areas.',
@@ -88,7 +88,7 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
       { q: 'About what percent of values fall below z = −1? (Round to the nearest whole percent.)', answers: ['16%', '16', '0.16', '15.87%', '15.87', '0.1587'], steps: ['Area to the left of z = −1 is 0.1587.', 'That is about 16%.', 'Check with the empirical rule: 100% − 68% = 32% in both tails, 16% in each.'] },
       { q: 'IQ scores are N(100, 15). What score is the cutoff for the top 5%? (z = 1.645)', answers: ['125', '124.7', '124.68', '124.675'], steps: ['Top 5% means 95% to the left, so z = 1.645.', 'x = 100 + 1.645 × 15 = 100 + 24.7.', 'x ≈ 124.7, about 125.'] },
     ],
-    watchOut: 'The table always gives the area to the LEFT. "Above 650" is 1 − 0.9332, not 0.9332. And unstandardize with x = μ + zσ, never μ − zσ, unless z itself is negative.',
+    watchOut: 'The table always gives the area to the LEFT. "Above 650" is 1 − 0.9332, not 0.9332. And always unstandardize with x = μ + zσ. When z is negative, the formula subtracts for you, so never change the plus to a minus.',
   },
 
   // ---------------- STAT Unit 4 — Scatterplots, correlation and least-squares regression ----------------
@@ -100,15 +100,15 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
       'The CORRELATION r measures the direction and strength of a LINEAR relationship. It is between −1 and 1, has no units, and does not change if you swap x and y or change units. r near 0 means weak, r near ±1 means strong.',
       'The LEAST-SQUARES REGRESSION LINE ŷ = a + bx minimizes the sum of squared residuals. Its slope is b = r · (s_y / s_x) and it always passes through (x̄, ȳ), so a = ȳ − b·x̄.',
       'Interpret the SLOPE as "for each extra 1 unit of x, the PREDICTED y changes by b." Interpret the INTERCEPT as the predicted y when x = 0 (only if x = 0 makes sense).',
-      'A RESIDUAL is actual − predicted: y − ŷ. Positive means the point sits above the line. r² is the fraction of the variation in y explained by the linear relationship with x.',
-      'Predicting outside the range of the data is EXTRAPOLATION and is unreliable. And correlation is not causation: a strong r never proves that x causes y.',
+      'A RESIDUAL is actual − predicted: y − ŷ. Positive means the point sits above the line. r² is the fraction of the variation in y explained by the linear relationship with x. In a RESIDUAL PLOT (residuals against x), random scatter means a line fits well and a curved pattern means it does not.',
+      'Predicting outside the range of the data is EXTRAPOLATION and is unreliable. And correlation is not causation: a strong r never proves that x causes y. Watch for INFLUENTIAL POINTS too: one point far from the others, especially far out in x, can change the slope and r a lot.',
     ],
     examples: [
       { q: 'Hours studied and test score for five students: (1, 60), (2, 65), (3, 75), (4, 80), (5, 90). Describe the scatterplot.', steps: ['As hours go up, scores go up: the direction is positive.', 'The points fall close to a straight line: the form is linear and the strength is strong.', 'No unusual points. Positive, linear, strong relationship between hours and score.'], answer: 'positive, linear, strong' },
       { q: 'For the same data, x̄ = 3 and ȳ = 74. The deviations give Σ(x − x̄)(y − ȳ) = 75 and Σ(x − x̄)² = 10. Find the regression line.', steps: ['Slope b = 75 / 10 = 7.5.', 'The line passes through (x̄, ȳ) = (3, 74), so a = 74 − 7.5 × 3 = 74 − 22.5 = 51.5.', 'ŷ = 51.5 + 7.5x.'], answer: 'ŷ = 51.5 + 7.5x' },
       { q: 'Interpret the slope and intercept of ŷ = 51.5 + 7.5x (x = hours studied, y = score).', steps: ['Slope 7.5: for each additional hour studied, the predicted score rises by 7.5 points.', 'Intercept 51.5: a student who studies 0 hours is predicted to score 51.5.', 'Always say "predicted" — the line is a model, not a promise.'], answer: '+7.5 points per hour; 51.5 predicted at 0 hours' },
       { q: 'Using ŷ = 51.5 + 7.5x, predict the score for 3.5 hours, and find the residual for the student who studied 2 hours and scored 65.', steps: ['Prediction: 51.5 + 7.5 × 3.5 = 51.5 + 26.25 = 77.75.', 'For x = 2: ŷ = 51.5 + 15 = 66.5.', 'Residual = actual − predicted = 65 − 66.5 = −1.5. The point sits 1.5 below the line.'], answer: '77.75; residual −1.5' },
-      { q: 'For the study data, r = 0.993. Find and interpret r².', steps: ['r² = 0.993² ≈ 0.987.', 'About 98.7% of the variation in test scores is explained by the linear relationship with hours studied.', 'The other 1.3% is scatter the line cannot account for.'], answer: 'r² ≈ 0.987 (98.7%)' },
+      { q: 'For the study data, r = 0.9934. Find and interpret r².', steps: ['r² = 0.9934² ≈ 0.987.', 'About 98.7% of the variation in test scores is explained by the linear relationship with hours studied.', 'The other 1.3% is scatter the line cannot account for.'], answer: 'r² ≈ 0.987 (98.7%)' },
       { q: 'A classmate uses ŷ = 51.5 + 7.5x to predict the score after 20 hours of studying. What goes wrong?', steps: ['ŷ = 51.5 + 7.5 × 20 = 201.5, an impossible score.', 'The data only covered 1 to 5 hours; 20 is far outside that range.', 'This is extrapolation. The line is not trusted beyond the data.'], answer: '201.5 — impossible; extrapolation' },
     ],
     practice: [
@@ -154,10 +154,10 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
     domain: 'STAT', unit: 6, title: 'Experiments vs observational studies; randomization, confounding',
     objective: 'Tell an experiment from an observational study, and design one that can prove cause.',
     concept: [
-      'In an OBSERVATIONAL STUDY you record what people already do. In an EXPERIMENT you IMPOSE a treatment on the subjects. Only an experiment can show cause and effect.',
+      'In an OBSERVATIONAL STUDY you record what people already do. In an EXPERIMENT you IMPOSE a treatment on the subjects. Only an experiment with random assignment can show cause and effect.',
       'The EXPLANATORY variable (factor) is what you change; the RESPONSE is what you measure. A TREATMENT is one combination of factor levels: 2 fertilizers × 3 watering schedules = 6 treatments.',
       'A CONFOUNDING variable is tangled up with the explanatory variable, so you cannot tell which one caused the response. Students who eat breakfast may also sleep more; breakfast and sleep are confounded.',
-      'Three principles of good design: COMPARISON (a control or several treatments), RANDOM ASSIGNMENT (chance decides who gets what, which balances confounders), and REPLICATION (enough subjects in each group).',
+      'Three principles of good design: COMPARISON (a control or several treatments), RANDOM ASSIGNMENT (chance decides who gets what, which balances confounders), and REPLICATION (enough subjects in each group). A difference is STATISTICALLY SIGNIFICANT when it is too large to be explained well by the luck of the random assignment alone.',
       'A PLACEBO is a fake treatment; BLINDING keeps subjects (single-blind) or subjects and evaluators (double-blind) from knowing who got which treatment, so expectations cannot drive the response.',
       'BLOCKING groups subjects that are alike (by gender, age, starting ability) and randomizes within each block. MATCHED PAIRS is blocking with two: each pair, or each person twice, gets both treatments.',
     ],
@@ -175,7 +175,7 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
       { q: 'Students who sign up for tutoring score higher than those who do not. Can you conclude that tutoring caused the higher scores? (yes/no)', answers: ['no'], steps: ['Students chose tutoring themselves; nothing was assigned.', 'More motivated students may have signed up — motivation is confounded with tutoring.', 'No.'] },
       { q: 'In a matched pairs design with 30 subjects where each subject tries both treatments, how many treatments does each subject receive?', answers: ['2', 'two', 'both'], steps: ['Matched pairs with one person means that person is their own pair.', 'They get both treatments, in random order.', '2.'] },
     ],
-    watchOut: 'Random SAMPLING (who is in the study) and random ASSIGNMENT (who gets which treatment) are different things. Sampling lets you generalize; assignment lets you claim cause. An experiment without random assignment still proves nothing.',
+    watchOut: 'Random SAMPLING (who is in the study) and random ASSIGNMENT (who gets which treatment) are different things. Sampling lets you generalize; assignment lets you claim cause. An experiment without random assignment cannot establish cause.',
   },
 
   // ---------------- STAT Unit 7 — Probability rules, conditional probability and independence ----------------
@@ -183,7 +183,7 @@ export const STAT_LESSONS_U01_07: Lesson[] = [
     domain: 'STAT', unit: 7, title: 'Probability rules, conditional probability and independence',
     objective: 'Combine events with the addition and multiplication rules, and test for independence.',
     concept: [
-      'A probability is a number from 0 to 1, and all the outcomes in the SAMPLE SPACE add to 1. The COMPLEMENT rule: P(not A) = 1 − P(A). "At least one" problems are usually easiest through the complement.',
+      'A probability is a number from 0 to 1, and all the outcomes in the SAMPLE SPACE add to 1. The COMPLEMENT rule: P(not A) = 1 − P(A). "At least one" problems are usually easiest through the complement. The LAW OF LARGE NUMBERS says that over many trials the proportion of times an event happens settles near its probability, which is why a SIMULATION can estimate one: assign random digits to outcomes, run many trials, and divide the trials where the event happens by all the trials.',
       'The ADDITION RULE: P(A or B) = P(A) + P(B) − P(A and B). Subtract the overlap so it is not counted twice. If A and B are MUTUALLY EXCLUSIVE (cannot both happen), the overlap is 0.',
       'CONDITIONAL probability: P(A | B) = P(A and B) / P(B) — the chance of A once you know B happened. In a two-way table, "given B" means stay inside the B row or column.',
       'The MULTIPLICATION RULE: P(A and B) = P(A) · P(B | A). A tree diagram multiplies along a branch and adds the branches that fit the event.',

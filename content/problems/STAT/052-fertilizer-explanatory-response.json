@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "Explanatory: amount of fertilizer; response: tomato yield",
-      "correct": true
+      "label": "Explanatory: the plots; response: the gardener",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "Explanatory: the plots; response: the gardener",
-      "correct": false
+      "label": "Explanatory: amount of fertilizer; response: tomato yield",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The explanatory variable is the one you change on purpose. The response is what you measure afterward.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Fertilizer is explanatory; yield is the response. Choice B."
+      "text": "Fertilizer is explanatory; yield is the response. Choice D."
     }
   ],
   "explanation": [
     "The gardener controls the amount of fertilizer, so that is the explanatory variable (the treatment).",
     "The weight of tomatoes is the outcome that may depend on the fertilizer, so that is the response variable.",
-    "Choice B. The plots are the experimental units, not a variable."
+    "Choice D. The plots are the experimental units, not a variable."
   ],
   "alternativeExplanations": [
     {

@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "Randomized block design",
-      "correct": true
+      "label": "Matched pairs design",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "Matched pairs design",
-      "correct": false
+      "label": "Randomized block design",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Grouping subjects by something you expect to matter, BEFORE randomizing, has a specific name in experiments.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "That is a randomized block design: choice B."
+      "text": "That is a randomized block design: choice D."
     }
   ],
   "explanation": [
     "Sex is expected to affect weight loss, so the researchers block on it: men form one block, women another.",
     "Inside each block, subjects are randomly assigned to the program or the control.",
-    "Blocking removes the sex-to-sex variation from the comparison, making the treatment effect easier to see. Choice B. (Stratifying is the sampling cousin of blocking, but this is an experiment.)"
+    "Blocking removes the sex-to-sex variation from the comparison, making the treatment effect easier to see. Choice D. (Stratifying is the sampling cousin of blocking, but this is an experiment.)"
   ],
   "alternativeExplanations": [
     {

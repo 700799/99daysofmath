@@ -5,7 +5,7 @@
   "orderInUnit": 1,
   "standard": "STAT.INF.C.3",
   "difficulty": 1,
-  "prompt": "A regression of exam score on hours studied, from a random sample of $20$ students, gives this computer output:\n\nPredictor: Constant — Coef $12.5$, SE Coef $4.1$\nPredictor: Hours — Coef $3.2$, SE Coef $0.8$\nS $= 2.5$, R-Sq $= 64.0\\%$\n\nAccording to the model, by how many points does the predicted score rise for each additional hour studied?",
+  "prompt": "A regression of exam score on hours studied, from a random sample of $20$ students, gives this computer output:\n\nPredictor: Constant — Coef $12.5$, SE Coef $4.1$\nPredictor: Hours — Coef $3.2$, SE Coef $0.8$\nS $= 2.5$, R-Sq $= 47.1\\%$\n\nAccording to the model, by how many points does the predicted score rise for each additional hour studied?",
   "answerType": "numeric",
   "primaryAnswer": "3.2",
   "alternativeAnswers": [],

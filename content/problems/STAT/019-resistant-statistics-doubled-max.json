@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "The mean and the standard deviation",
-      "correct": true
+      "label": "All four: mean, median, SD and IQR",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "All four: mean, median, SD and IQR",
-      "correct": false
+      "label": "The mean and the standard deviation",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Resistant statistics depend on the POSITION of values in order, not their exact size. Non-resistant ones add up every value.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "The mean and SD use every value, so both increase. Median and IQR stay put. Choice A."
+      "text": "The mean and SD use every value, so both increase. Median and IQR stay put. Choice C."
     }
   ],
   "explanation": [
     "The doubled price is still the maximum, so the order of the homes does not change. The median (average of the 5th and 6th prices) and the quartiles are unchanged, so the IQR is unchanged.",
     "The mean adds every price, so it rises. The SD measures distance from the mean, and the new maximum sits much farther out, so the SD rises too.",
-    "Mean and SD change; median and IQR do not. Choice A."
+    "Mean and SD change; median and IQR do not. Choice C."
   ],
   "alternativeExplanations": [
     {

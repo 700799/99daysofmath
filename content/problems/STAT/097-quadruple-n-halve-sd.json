@@ -5,45 +5,46 @@
   "orderInUnit": 7,
   "standard": "STAT.PROB.C.3",
   "difficulty": 2,
-  "prompt": "A quality engineer samples $n = 50$ bottles to estimate the mean fill volume. She wants to cut the standard deviation of $\\bar{x}$ in HALF. How many bottles should she sample instead?",
+  "prompt": "Delivery times for store A have standard deviation $18$ minutes, and those for store B have standard deviation $28$ minutes. Independent random samples of $36$ deliveries from A and $49$ deliveries from B are taken. What is the standard deviation of the sampling distribution of $\\bar{x}_A - \\bar{x}_B$, in minutes?",
   "answerType": "numeric",
-  "primaryAnswer": "200",
+  "primaryAnswer": "5",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The standard deviation of $\\bar{x}$ is $\\sigma/\\sqrt{n}$. Notice that it depends on the square root of the sample size, not on $n$ directly.",
+  "hint": "Each sample mean varies on its own, so their difference varies too. Which measure of spread adds when two independent quantities are combined?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The standard deviation of $\\bar{x}$ is $\\sigma/\\sqrt{n}$. Notice that it depends on the square root of the sample size, not on $n$ directly."
+      "text": "Each sample mean varies on its own, so their difference varies too. Which measure of spread adds when two independent quantities are combined?"
     },
     {
       "level": "guide",
-      "text": "To halve $\\sigma/\\sqrt{n}$ the value of $\\sqrt{n}$ must double, which means $n$ itself must be multiplied by $4$. Apply that to $50$."
+      "text": "The variance of a sample mean is $\\frac{\\sigma^2}{n}$. Find it for each store, $\\frac{18^2}{36}$ and $\\frac{28^2}{49}$, add the two variances, and then take the square root."
     },
     {
       "level": "reveal",
-      "text": "$4 \\times 50 = 200$, so she should sample $200$ bottles."
+      "text": "$\\frac{324}{36} + \\frac{784}{49} = 9 + 16 = 25$ and $\\sqrt{25} = 5$, so the standard deviation of the difference is $5$ minutes."
     }
   ],
   "explanation": [
-    "The SD of the sample mean is $\\sigma/\\sqrt{n}$.",
-    "Halving it requires doubling $\\sqrt{n}$; doubling a square root means quadrupling $n$.",
-    "New sample size: $4 \\times 50 = 200$ bottles. Precision is expensive — twice the precision costs four times the data."
+    "Each sample mean has variance $\\frac{\\sigma^2}{n}$. For store A that is $\\frac{18^2}{36} = 9$ and for store B it is $\\frac{28^2}{49} = 16$.",
+    "The samples are independent, so the variances add, even though the sample means are being subtracted: $9 + 16 = 25$.",
+    "The square root turns the variance back into minutes: $\\sqrt{25} = 5$. Differences of sample means typically land within about $5$ minutes of the true difference in means."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check with numbers",
+      "title": "Two legs of a right triangle",
       "steps": [
-        "Pick a convenient value such as $\\sigma = 10$ mL. With $n = 50$ the standard deviation of $\\bar{x}$ is $\\frac{10}{\\sqrt{50}} \\approx 1.41$.",
-        "Doubling to $n = 100$ gives $\\frac{10}{10} = 1.00$, which is smaller but not yet half of $1.41$.",
-        "With $n = 200$ it is $\\frac{10}{\\sqrt{200}} \\approx 0.71$, half of $1.41$, so she needs $200$ bottles."
+        "Find each standard deviation first: $\\frac{18}{\\sqrt{36}} = 3$ minutes for A and $\\frac{28}{\\sqrt{49}} = 4$ minutes for B.",
+        "Independent standard deviations combine like the legs of a right triangle, not end to end, so the answer is not $3 + 4 = 7$ and not $4 - 3 = 1$.",
+        "The hypotenuse is $\\sqrt{3^2 + 4^2} = 5$, so the standard deviation of $\\bar{x}_A - \\bar{x}_B$ is $5$ minutes."
       ]
     }
   ],
   "tags": [
     "sampling-distribution",
-    "sample-size",
+    "difference-of-means",
+    "variances-add",
     "word-problem"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 75
 }

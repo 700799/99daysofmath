@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "Reject $H_0$; there is convincing evidence the mean fill is not 12 oz.",
-      "correct": true
+      "label": "Accept $H_0$; the mean fill is exactly 12 oz.",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "Accept $H_0$; the mean fill is exactly 12 oz.",
-      "correct": false
+      "label": "Reject $H_0$; there is convincing evidence the mean fill is not 12 oz.",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The decision in a significance test comes from comparing two numbers, the $p$-value and $\\alpha$.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Reject $H_0$: there is convincing evidence the mean fill is not 12 oz, which is choice A."
+      "text": "Reject $H_0$: there is convincing evidence the mean fill is not 12 oz, which is choice C."
     }
   ],
   "explanation": [
     "The $p$-value $0.03$ is the probability of a sample at least this extreme if the mean really were 12 oz.",
     "Since $0.03 < \\alpha = 0.05$, such a result is rare under $H_0$, so we reject $H_0$.",
-    "We never \"accept\" $H_0$ (C), and a test never proves a specific value (D). A is correct."
+    "We never \"accept\" $H_0$ (A), and a test never proves a specific value (D). C is correct."
   ],
   "alternativeExplanations": [
     {

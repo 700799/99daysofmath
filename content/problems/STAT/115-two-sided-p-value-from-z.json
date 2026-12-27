@@ -37,7 +37,7 @@
       "steps": [
         "If the alternative had been $p > 0.4$, the $p$-value would be just the upper tail: $0.0228$.",
         "The $\\ne$ alternative was chosen BEFORE seeing the data, so it must pay for both directions.",
-        "Doubling gives $0.0456$ — twice as hard to reach significance."
+        "Doubling gives $0.0456$, so the same data count as weaker evidence than in a one-sided test."
       ]
     }
   ],
