@@ -451,7 +451,7 @@ async function renderDeck(browser: Awaited<ReturnType<typeof chromium.launch>>, 
   const listFile = path.join(tmp, 'list.txt');
   fs.writeFileSync(listFile, list);
   const out = path.join(OUT_DIR, `${key}-lesson.mp4`);
-  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', 'fps=10,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-tune', 'stillimage', '-g', '50', '-movflags', '+faststart', '-an', out], { stdio: 'inherit' });
+  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', 'fps=10,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-tune', 'stillimage', '-g', '300', '-movflags', '+faststart', '-an', out], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error(`ffmpeg failed for ${key}`);
   fs.rmSync(tmp, { recursive: true, force: true });
   writeChapters(key);
