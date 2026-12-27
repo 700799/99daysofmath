@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "Moving left and slowing down",
-      "correct": true
+      "label": "Moving right and speeding up",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "Moving right and speeding up",
-      "correct": false
+      "label": "Moving left and slowing down",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Direction comes from the sign of $v$. Speeding up or slowing down depends on whether $v$ and $a$ have the same sign or opposite signs.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Negative velocity means moving left, and opposite signs mean slowing down. That is choice A."
+      "text": "Negative velocity means moving left, and opposite signs mean slowing down. That is choice C."
     }
   ],
   "explanation": [
     "The velocity is $v(2.5) = (2.5)^2 - 4(2.5) + 3 = 6.25 - 10 + 3 = -0.75 < 0$, so the particle moves left.",
     "The acceleration is the derivative of velocity, $a(t) = v'(t) = 2t - 4$, so $a(2.5) = 1 > 0$.",
-    "Velocity and acceleration have opposite signs, so the speed $|v|$ is decreasing: the particle is slowing down. Choice A. (Indeed it stops at $t = 3$, where $v = 0$.)"
+    "Velocity and acceleration have opposite signs, so the speed $|v|$ is decreasing: the particle is slowing down. Choice C. (Indeed it stops at $t = 3$, where $v = 0$.)"
   ],
   "alternativeExplanations": [
     {
@@ -58,7 +58,7 @@
       "steps": [
         "Compute the velocity just before the moment: $v(2.4) = 5.76 - 9.6 + 3 = -0.84$, so the speed is $0.84$ m/s.",
         "Compute it just after: $v(2.6) = 6.76 - 10.4 + 3 = -0.64$, so the speed is $0.64$ m/s.",
-        "The velocity stays negative while the speed drops from $0.84$ to $0.64$, so the particle is moving left and slowing down, choice A."
+        "The velocity stays negative while the speed drops from $0.84$ to $0.64$, so the particle is moving left and slowing down, choice C."
       ]
     }
   ],

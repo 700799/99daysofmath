@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2x \\cos(x^2)$",
-      "correct": true
+      "label": "$2x \\sin(x^2)$",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$2x \\sin(x^2)$",
-      "correct": false
+      "label": "$2x \\cos(x^2)$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The upper limit is $x^2$, not $x$. That makes $h$ a composition, $h(x) = G(x^2)$ where $G(u) = \\int_0^u \\cos t \\, dt$, so the chain rule is needed.",
@@ -49,20 +49,20 @@
     },
     {
       "level": "reveal",
-      "text": "The derivative is $h'(x) = 2x \\cos(x^2)$, which is choice A."
+      "text": "The derivative is $h'(x) = 2x \\cos(x^2)$, which is choice D."
     }
   ],
   "explanation": [
     "Write $h(x) = G(u)$ with $u = x^2$ and $G(u) = \\int_0^u \\cos t \\, dt$. By the FTC, $G'(u) = \\cos u$.",
     "The chain rule multiplies by the derivative of the upper limit: $h'(x) = G'(u) \\cdot \\frac{du}{dx} = \\cos(x^2) \\cdot 2x$.",
-    "That is choice A. Choice B forgets the chain rule factor, and C and D confuse \"derivative of the integral\" with actually integrating $\\cos$ to get $\\sin$."
+    "That is choice D. Choice B forgets the chain rule factor, and A and C confuse \"derivative of the integral\" with actually integrating $\\cos$ to get $\\sin$."
   ],
   "alternativeExplanations": [
     {
       "title": "Integrate first, then differentiate",
       "steps": [
         "Evaluate the integral directly, since an antiderivative of cosine is sine: $h(x) = [\\sin t]_0^{x^2} = \\sin(x^2) - \\sin 0 = \\sin(x^2)$.",
-        "Differentiate with the chain rule: $h'(x) = \\cos(x^2) \\cdot 2x$, which is choice A.",
+        "Differentiate with the chain rule: $h'(x) = \\cos(x^2) \\cdot 2x$, which is choice D.",
         "This route works here because $\\cos$ has a simple antiderivative. The Fundamental Theorem with the chain rule works even when it does not."
       ]
     },
@@ -71,7 +71,7 @@
       "steps": [
         "Pick $x = 1$ and estimate the slope of $h$. Since $h(x) = \\sin(x^2)$, $h(1) = \\sin 1 \\approx 0.84147$ and $h(1.001) = \\sin(1.002001) \\approx 0.84255$.",
         "The secant slope over that tiny step is $\\frac{0.84255 - 0.84147}{0.001} \\approx 1.08$.",
-        "At $x = 1$ the choices give $2\\cos 1 \\approx 1.08$, $\\cos 1 \\approx 0.54$, $\\sin 1 \\approx 0.84$ and $2\\sin 1 \\approx 1.68$. Only choice A matches."
+        "At $x = 1$ the choices give, in order, $2\\sin 1 \\approx 1.68$, $\\cos 1 \\approx 0.54$, $\\sin 1 \\approx 0.84$ and $2\\cos 1 \\approx 1.08$. Only choice D matches."
       ]
     }
   ],

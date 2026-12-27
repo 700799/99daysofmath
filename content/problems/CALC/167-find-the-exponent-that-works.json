@@ -1,0 +1,49 @@
+{
+  "id": "CALC.167",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 7,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 2,
+  "prompt": "For which positive number $r$ is $y = e^{rx}$ a solution of $y'' - y' - 6y = 0$?",
+  "answerType": "numeric",
+  "primaryAnswer": "3",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "You do not need to solve the equation. Substitute the function and its first two derivatives, and see what the equation says about the unknown number.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "You do not need to solve the equation. Substitute the function and its first two derivatives, and see what the equation says about the unknown number."
+    },
+    {
+      "level": "guide",
+      "text": "The derivatives are $y' = re^{rx}$ and $y'' = r^2e^{rx}$. Substitute them and factor out $e^{rx}$, which is never zero. That leaves a quadratic equation in $r$."
+    },
+    {
+      "level": "reveal",
+      "text": "The quadratic $r^2 - r - 6 = 0$ has the positive root $r = 3$."
+    }
+  ],
+  "explanation": [
+    "Differentiate twice with the chain rule. Each derivative brings down a factor of $r$: $y' = re^{rx}$ and $y'' = r^2e^{rx}$.",
+    "Substitute into the equation and factor: $e^{rx}(r^2 - r - 6) = 0$. Since $e^{rx}$ is never zero, the quadratic must be zero.",
+    "Factor it as $(r - 3)(r + 2) = 0$, so $r = 3$ or $r = -2$. The positive value is $r = 3$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Read it at one point",
+      "steps": [
+        "At $x = 0$ the function and its derivatives are $y = 1$, $y' = r$ and $y'' = r^2$, so the equation needs $r^2 - r = 6$.",
+        "Two numbers that differ by one and multiply to six are $3$ and $2$, and $3 \\cdot 2 = 6$ fits $r(r - 1)$.",
+        "So $r = 3$. It works at every $x$, because $9e^{3x} - 3e^{3x} - 6e^{3x} = 0$."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "verify-solution",
+    "second-derivative"
+  ],
+  "estimatedSeconds": 70
+}

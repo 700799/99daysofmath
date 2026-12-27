@@ -40,7 +40,7 @@
       "steps": [
         "The sine completes one cycle every $\\frac{2\\pi}{\\pi/6} = 12$ hours, so the tide goes from low to high in 6 hours, rising $4$ meters: an average of about $0.67$ m/h.",
         "The fastest rise is at mid-tide ($t = 0$), where $H'(0) = \\frac{\\pi}{3} \\approx 1.05$ m/h; by $t = 3$ the tide peaks and the rate is $0$.",
-        "At $t = 2$ we are two-thirds of the way to high tide, slowing down: $0.52$ m/h sits sensibly between $1.05$ and $0$."
+        "At $t = 2$ two of the three hours from mid-tide to high tide have passed, so the rise is slowing down: $0.52$ m/h sits sensibly between $1.05$ and $0$."
       ]
     }
   ],

@@ -1,0 +1,71 @@
+{
+  "id": "CALC.161",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 1,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 1,
+  "prompt": "Which function is a solution of the differential equation $\\frac{dy}{dx} = 3y$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$y = 3e^{x}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$y = e^{3x} + 4$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$y = 4e^{3x}$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$y = \\frac{3x^2}{2}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "A solution must make the equation true. Differentiate each choice and compare the result with three times the function.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A solution must make the equation true. Differentiate each choice and compare the result with three times the function."
+    },
+    {
+      "level": "guide",
+      "text": "The chain rule gives $\\frac{d}{dx}e^{3x} = 3e^{3x}$. Look for the choice where the derivative is exactly $3$ times the whole function, including any constant."
+    },
+    {
+      "level": "reveal",
+      "text": "The solution is $y = 4e^{3x}$, choice C, because its derivative $12e^{3x}$ equals $3 \\cdot 4e^{3x}$."
+    }
+  ],
+  "explanation": [
+    "To test a function, find its derivative and check whether it equals $3y$ for every $x$.",
+    "For $y = 4e^{3x}$ the chain rule gives $\\frac{dy}{dx} = 12e^{3x}$, and three times the function is $3 \\cdot 4e^{3x} = 12e^{3x}$. The two sides match.",
+    "The others fail. In A, $3e^x \\ne 9e^x$. In B, the derivative $3e^{3x}$ is not $3e^{3x} + 12$. In D, $3x \\ne \\frac{9x^2}{2}$. So the answer is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Recognize the form",
+      "steps": [
+        "The equation $\\frac{dy}{dt} = ky$ has the solutions $y = y_0e^{kt}$, and here the constant is $k = 3$.",
+        "So every solution is a number times $e^{3x}$, with nothing added to it.",
+        "Only choice C has that form, with the starting value $y_0 = 4$."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "verify-solution",
+    "exponential"
+  ],
+  "estimatedSeconds": 45
+}

@@ -1,0 +1,71 @@
+{
+  "id": "CALC.163",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 3,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 2,
+  "prompt": "In a slope field, all the segments along any horizontal row are parallel. The segments are flat along the row $y = 2$ and nowhere else. They have positive slope below that row and negative slope above it. Which differential equation could it be?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\frac{dy}{dx} = 2 - y$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$\\frac{dy}{dx} = y - 2$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\frac{dy}{dx} = 2 - x$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{dy}{dx} = (y - 2)^2$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Decide first which variable the slope depends on. If moving left or right never changes the slope, one of the letters cannot appear.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Decide first which variable the slope depends on. If moving left or right never changes the slope, one of the letters cannot appear."
+    },
+    {
+      "level": "guide",
+      "text": "The slope depends on $y$ only and is zero at $y = 2$. Test a point below that row, such as $y = 0$, and a point above it, such as $y = 3$, in the choices that remain."
+    },
+    {
+      "level": "reveal",
+      "text": "The equation is $\\frac{dy}{dx} = 2 - y$, choice A, which is positive below the row and negative above it."
+    }
+  ],
+  "explanation": [
+    "Segments along a row share one $y$-value. They are parallel, so the slope does not depend on $x$, and choice C is out.",
+    "All three remaining choices are zero at $y = 2$, so use the signs. At $y = 0$ the slope must be positive, and $y - 2 = -2$ rules out choice B.",
+    "At $y = 3$ the slope must be negative, but $(y - 2)^2 = 1$ rules out choice D. That leaves $\\frac{dy}{dx} = 2 - y$, choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Picture the solutions",
+      "steps": [
+        "Below the row the curves rise, and above it they fall, so solutions on both sides are pulled toward that height.",
+        "That is what happens when the rate is the gap from the function up to $2$, which is $2 - y$.",
+        "So the equation is $\\frac{dy}{dx} = 2 - y$, choice A. In choice B the solutions would move away from the row."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "slope-field",
+    "matching"
+  ],
+  "estimatedSeconds": 60
+}

@@ -37,11 +37,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Common trap",
+      "title": "Try times close to 2",
       "steps": [
-        "A tempting slip is to square the mass and forget the half: $3^2 \\cdot 6 = 54$ matches here only by coincidence, so check the structure and not just the number.",
-        "The formula squares the **speed**, so first use the power law to get $v^2 \\to 6^2 = 36$.",
-        "Then multiply by the mass limit $3$ and by the constant $\\frac{1}{2}$: $\\frac{1}{2}(3)(36) = 54$ joules."
+        "Suppose that near $t = 2$ the readings are $m = 3.1$ kg and $v = 5.9$ m/s. Then $K = \\frac{1}{2}(3.1)(5.9)^2 \\approx 53.96$ joules.",
+        "Suppose that even closer to $t = 2$ they are $m = 3.01$ kg and $v = 5.99$ m/s. Then $K = \\frac{1}{2}(3.01)(5.99)^2 \\approx 54.00$ joules.",
+        "Whenever $m$ is close to $3$ and $v$ is close to $6$, the energy is close to $\\frac{1}{2}(3)(36) = 54$ joules. Remember that only the **speed** is squared. Leaving out the square gives $\\frac{1}{2}(3)(6) = 9$, which is far too small."
       ]
     }
   ],

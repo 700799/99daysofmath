@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2x\\, e^{x^2}$",
-      "correct": true
+      "label": "$e^{2x}$",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$e^{2x}$",
-      "correct": false
+      "label": "$2x\\, e^{x^2}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "$e^x$ is its own derivative, but here the exponent is $x^2$, not $x$. That inside function needs the chain rule.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "The derivative is $y' = e^{x^2} \\cdot 2x = 2x\\, e^{x^2}$, which is choice A."
+      "text": "The derivative is $y' = e^{x^2} \\cdot 2x = 2x\\, e^{x^2}$, which is choice D."
     }
   ],
   "explanation": [
     "The outside function is $e^u$, whose derivative is $e^u$ (unchanged). The inside function is $u = x^2$.",
-    "The chain rule multiplies by the inside derivative: $y' = e^{x^2} \\cdot \\frac{d}{dx}(x^2) = 2x\\, e^{x^2}$, choice A.",
-    "Choice B drops the inside derivative. C misuses the power rule on an exponential. D confuses $e^{x^2}$ with $(e^x)^2 = e^{2x}$."
+    "The chain rule multiplies by the inside derivative: $y' = e^{x^2} \\cdot \\frac{d}{dx}(x^2) = 2x\\, e^{x^2}$, choice D.",
+    "Choice B drops the inside derivative. C misuses the power rule on an exponential. A confuses $e^{x^2}$ with $(e^x)^2 = e^{2x}$."
   ],
   "alternativeExplanations": [
     {
       "title": "Numerical check at $x = 1$",
       "steps": [
-        "Evaluate two candidates at $x = 1$: choice A gives $2e \\approx 5.44$ and choice B gives $e \\approx 2.72$.",
+        "Evaluate two candidates at $x = 1$: choice D gives $2e \\approx 5.44$ and choice B gives $e \\approx 2.72$.",
         "Estimate the real slope with a secant: $\\frac{e^{1.001^2} - e}{0.001} = \\frac{e^{1.002001} - e}{0.001} \\approx \\frac{2.72372 - 2.71828}{0.001} \\approx 5.44$.",
-        "Only choice A matches the measured slope. When the exponent is not plain $x$, the inside derivative cannot be left out."
+        "Only choice D matches the measured slope. When the exponent is not plain $x$, the inside derivative cannot be left out."
       ]
     }
   ],

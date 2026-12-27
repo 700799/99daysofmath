@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$u = x^2$, so $du = 2x \\, dx$ and the integral becomes $\\int \\cos u \\, du$",
-      "correct": true
+      "label": "$u = \\cos x$, so $du = -\\sin x \\, dx$",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$u = \\cos x$, so $du = -\\sin x \\, dx$",
-      "correct": false
+      "label": "$u = x^2$, so $du = 2x \\, dx$ and the integral becomes $\\int \\cos u \\, du$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Look for an \"inside\" function whose derivative also appears in the integrand (up to a constant).",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "With $u = x^2$ and $du = 2x \\, dx$ the integral becomes $\\int \\cos u \\, du = \\sin u + C = \\sin(x^2) + C$. That is choice A."
+      "text": "With $u = x^2$ and $du = 2x \\, dx$ the integral becomes $\\int \\cos u \\, du = \\sin u + C = \\sin(x^2) + C$. That is choice C."
     }
   ],
   "explanation": [
     "u-substitution undoes the chain rule. Choose $u$ = the inner function: $u = x^2$.",
     "Then $du = 2x \\, dx$, which absorbs the $2x \\, dx$ in the integrand exactly: $\\int \\cos u \\, du$.",
-    "Result: $\\sin u + C = \\sin(x^2) + C$. Choice A. The other substitutions leave leftover $x$'s that cannot be converted to $u$."
+    "Result: $\\sin u + C = \\sin(x^2) + C$. Choice C. Choice B leaves the $x^2$ inside the cosine, so the integral is no simpler. A and D bring in a sine factor that the integrand does not have."
   ],
   "alternativeExplanations": [
     {
       "title": "Check by differentiating",
       "steps": [
-        "Substitution A leads to $\\sin(x^2) + C$, so test that result by taking its derivative.",
+        "Substitution C leads to $\\sin(x^2) + C$, so test that result by taking its derivative.",
         "By the chain rule, $\\frac{d}{dx} \\sin(x^2) = \\cos(x^2) \\cdot 2x$, which is exactly the integrand.",
-        "So $u = x^2$ works, and it is choice A. The substitution is the chain rule read backwards."
+        "So $u = x^2$ works, and it is choice C. The substitution is the chain rule read backwards."
       ]
     }
   ],

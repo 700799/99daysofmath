@@ -1,0 +1,71 @@
+{
+  "id": "CALC.165",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 5,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 2,
+  "prompt": "A school has $800$ students. A rumor spreads at a rate proportional to the product of the number of students $N$ who have heard it and the number who have not heard it. Which differential equation describes this, where $k$ is a positive constant?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\frac{dN}{dt} = kN$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\frac{dN}{dt} = k(800 - N)$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\frac{dN}{dt} = \\frac{kN}{800 - N}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{dN}{dt} = kN(800 - N)$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Translate one phrase at a time. The word \"rate\" is a derivative, and \"proportional to\" means a constant times what follows.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Translate one phrase at a time. The word \"rate\" is a derivative, and \"proportional to\" means a constant times what follows."
+    },
+    {
+      "level": "guide",
+      "text": "The number who have heard it is $N$, so the number who have not is $800 - N$. The word \"product\" says how to combine these two amounts after the constant $k$."
+    },
+    {
+      "level": "reveal",
+      "text": "The equation is $\\frac{dN}{dt} = kN(800 - N)$, which is choice D."
+    }
+  ],
+  "explanation": [
+    "The rate at which the rumor spreads is how fast $N$ changes with time, which is $\\frac{dN}{dt}$.",
+    "Everyone in the school has either heard it or not, so $800 - N$ students have not heard it yet.",
+    "Proportional to the product means $k$ times both amounts multiplied together: $\\frac{dN}{dt} = kN(800 - N)$, choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Test the extreme cases",
+      "steps": [
+        "If nobody has heard it, then $N = 0$ and nobody can pass it on, so the rate must be zero. That rules out choice B.",
+        "If everyone has heard it, then $N = 800$ and the rate must be zero again. That rules out choices A and C.",
+        "Only choice D, $kN(800 - N)$, is zero in both cases."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "modeling",
+    "word-problem"
+  ],
+  "estimatedSeconds": 60
+}

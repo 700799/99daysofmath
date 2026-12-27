@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$-\\frac{x^2}{y^2}$",
-      "correct": true
+      "label": "$-3x^2$",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$-3x^2$",
-      "correct": false
+      "label": "$-\\frac{x^2}{y^2}$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Differentiate each side with respect to $x$. Remember that $y$ is a function of $x$, so $y^3$ needs the chain rule.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "Solving gives $\\frac{dy}{dx} = -\\frac{3x^2}{3y^2} = -\\frac{x^2}{y^2}$, which is choice A."
+      "text": "Solving gives $\\frac{dy}{dx} = -\\frac{3x^2}{3y^2} = -\\frac{x^2}{y^2}$, which is choice B."
     }
   ],
   "explanation": [
     "Differentiate each term: $\\frac{d}{dx}(x^3) = 3x^2$ and $\\frac{d}{dx}(y^3) = 3y^2 \\, y'$ by the chain rule. The constant $9$ gives $0$.",
-    "So $3x^2 + 3y^2 y' = 0$, and solving for the slope gives $y' = -\\frac{x^2}{y^2}$, choice A.",
-    "Choice B forgot that $y^3$ has a derivative at all, C dropped the sign, and D flipped the fraction."
+    "So $3x^2 + 3y^2 y' = 0$, and solving for the slope gives $y' = -\\frac{x^2}{y^2}$, choice B.",
+    "Choice A forgot that $y^3$ has a derivative at all, C dropped the sign, and D flipped the fraction."
   ],
   "alternativeExplanations": [
     {
       "title": "Test it at a real point",
       "steps": [
         "The point $(1, 2)$ is on the curve: $1 + 8 = 9$.",
-        "Choice A gives slope $-\\frac{1}{4}$ there. Nudge $x$ to $1.01$: then $y^3 = 9 - 1.030301 = 7.969699$, so $y \\approx 1.99749$, a drop of about $0.0025$ over $0.01$: slope about $-0.25$.",
-        "Only choice A matches the real slope."
+        "Choice B gives slope $-\\frac{1}{4}$ there. Nudge $x$ to $1.01$: then $y^3 = 9 - 1.030301 = 7.969699$, so $y \\approx 1.99749$, a drop of about $0.0025$ over $0.01$: slope about $-0.25$.",
+        "Only choice B matches the real slope."
       ]
     }
   ],

@@ -41,7 +41,7 @@
       "steps": [
         "Plot both velocity curves. From $t = 0$ to about $2.41$, the line $2t + 1$ is above the parabola $t^2$: A pulls ahead by that area.",
         "From $2.41$ to $3$ the parabola is on top: B gains back that (smaller) area.",
-        "Net area $= 3$: A is still $3$ m ahead at $t = 3$, but B will catch up soon after."
+        "Net area $= 3$: A is still $3$ m ahead at $t = 3$, but B is now faster and is closing the gap."
       ]
     }
   ],

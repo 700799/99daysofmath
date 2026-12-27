@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\int_2^5 x^2 \\, dx$",
-      "correct": true
+      "label": "$\\int_2^5 (2 + x)^2 \\, dx$",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$\\int_2^5 (2 + x)^2 \\, dx$",
-      "correct": false
+      "label": "$\\int_2^5 x^2 \\, dx$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Match the pieces of a right Riemann sum: the width $\\Delta x = \\frac{b - a}{n}$ and the sample point $x_k = a + k\\Delta x$.",
@@ -49,20 +49,20 @@
     },
     {
       "level": "reveal",
-      "text": "With $a = 2$, $b = 5$ and $f(x) = x^2$, the limit is $\\int_2^5 x^2 \\, dx$, which is choice A."
+      "text": "With $a = 2$, $b = 5$ and $f(x) = x^2$, the limit is $\\int_2^5 x^2 \\, dx$, which is choice C."
     }
   ],
   "explanation": [
     "A right Riemann sum has the form $\\sum_{k=1}^{n} f(a + k\\Delta x) \\, \\Delta x$ with $\\Delta x = \\frac{b - a}{n}$.",
     "Here $\\Delta x = \\frac{3}{n}$ (so the interval has length $3$) and $a + k\\Delta x = 2 + \\frac{3k}{n}$ (so $a = 2$ and $b = 5$). The summand squares $x_k$, so $f(x) = x^2$.",
-    "The limit is $\\int_2^5 x^2 \\, dx = \\frac{125 - 8}{3} = 39$. Choice A. (Choice C uses the right interval but squares $2 + x$ again, double-counting the shift.)"
+    "The limit is $\\int_2^5 x^2 \\, dx = \\frac{125 - 8}{3} = 39$. Choice C. (Choice A uses the right interval but squares $2 + x$ again, double-counting the shift.)"
   ],
   "alternativeExplanations": [
     {
       "title": "A second correct reading",
       "steps": [
         "You could also read $\\frac{3k}{n}$ as $x_k$ on $[0, 3]$ and the summand as $f(x_k) = (2 + x_k)^2$: that gives $\\int_0^3 (2 + x)^2 \\, dx$.",
-        "That integral also equals $39$ — it is the same area shifted left by $2$. Both readings are valid; only A appears among the choices.",
+        "That integral also equals $39$ — it is the same area shifted left by $2$. Both readings are valid; only C appears among the choices.",
         "Choice B drops the shift entirely and gives $\\int_0^3 x^2 = 9$, a different number."
       ]
     }

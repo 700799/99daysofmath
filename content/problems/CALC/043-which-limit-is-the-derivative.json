@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$",
-      "correct": true
+      "label": "$\\lim_{x \\to 3} (x^2 - 9)$",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$\\lim_{x \\to 3} (x^2 - 9)$",
-      "correct": false
+      "label": "$\\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The derivative is a limit of slopes: a change in $f$ divided by a change in $x$, as the change in $x$ shrinks to $0$.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "Since $f(3 + h) = (3 + h)^2$ and $f(3) = 9$, the derivative is $f'(3) = \\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$, which is choice A."
+      "text": "Since $f(3 + h) = (3 + h)^2$ and $f(3) = 9$, the derivative is $f'(3) = \\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$, which is choice C."
     }
   ],
   "explanation": [
     "Start from the definition of the derivative at a point: $f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$.",
     "With $a = 3$ and $f(x) = x^2$, the two values are $f(3 + h) = (3 + h)^2$ and $f(3) = 9$.",
-    "So $f'(3) = \\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$, choice A. B and C forget to divide by the run, and D forgets to subtract $f(3)$."
+    "So $f'(3) = \\lim_{h \\to 0} \\frac{(3 + h)^2 - 9}{h}$, choice C. A and B forget to divide by the run, and D forgets to subtract $f(3)$."
   ],
   "alternativeExplanations": [
     {
       "title": "Why the wrong ones fail",
       "steps": [
-        "B and C are limits of a change in height alone, and both equal $0$ — a tangent slope is not zero here.",
+        "A and B are limits of a change in height alone, and both equal $0$ — a tangent slope is not zero here.",
         "D is $\\frac{9 + \\text{small}}{\\text{tiny}}$, which blows up to infinity.",
-        "Only A is rise over run with the run shrinking: it equals $6$, the slope of the tangent at $x = 3$."
+        "Only C is rise over run with the run shrinking: it equals $6$, the slope of the tangent at $x = 3$."
       ]
     }
   ],

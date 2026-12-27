@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$f$ has a local maximum at $x = 1$ and a local minimum at $x = 5$.",
-      "correct": true
+      "label": "$f$ has local maxima at both $x = 1$ and $x = 5$.",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$f$ has local maxima at both $x = 1$ and $x = 5$.",
-      "correct": false
+      "label": "$f$ has a local maximum at $x = 1$ and a local minimum at $x = 5$.",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Positive $f'$ means $f$ is climbing; negative means falling. Picture the graph.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Rising then falling is a peak (local max at $1$); falling then rising is a valley (local min at $5$). Choice A."
+      "text": "Rising then falling is a peak (local max at $1$); falling then rising is a valley (local min at $5$). Choice C."
     }
   ],
   "explanation": [
     "First Derivative Test: where $f'$ changes from $+$ to $-$, $f$ has a local maximum. That happens at $x = 1$.",
     "Where $f'$ changes from $-$ to $+$, $f$ has a local minimum. That happens at $x = 5$.",
-    "Choice A. The derivative being zero at a point is not enough — it is the sign CHANGE that creates an extremum."
+    "Choice C. The derivative being zero at a point is not enough — it is the sign CHANGE that creates an extremum."
   ],
   "alternativeExplanations": [
     {
