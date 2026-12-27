@@ -1,4 +1,5 @@
 import type { Problem } from '../types/problem';
+import { sameExpression } from './expressionMatch';
 
 const WORD_MAP: Record<string, string> = {
   'one half': '1/2',
@@ -21,7 +22,7 @@ export function basicClean(input: string): string {
   return input
     .trim()
     .toLowerCase()
-    .replace(/[−]/g, '-') // unicode minus → ASCII
+    .replace(/[−–]/g, '-') // unicode minus or dash → ASCII
     .replace(/^["'`]+|["'`]+$/g, '')
     .replace(/[.,!?]+$/g, '')
     .replace(/\s+/g, ' ');
@@ -36,13 +37,40 @@ function applyWordMap(input: string): string {
   return out;
 }
 
+// Ways of writing a number that do not change it: "x = 5", "$5", "+5",
+// "45°", "1,000". Commas count only as proper thousands separators, so the
+// pair "3,4" and the list "1,2,3" are left alone.
+function stripNumberDress(s: string): string {
+  let out = s
+    .replace(/^[a-z]\s*=\s*(?=[-+$.\d])/, '')
+    .replace(/^([-+]?)\s*\$\s*/, '$1')
+    .replace(/^\+\s*/, '')
+    .replace(/\s*°$/, '')
+    .replace(/^-\s+(?=[.\d])/, '-')
+    .replace(/\s*\/\s*/g, '/');
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?%?$/.test(out)) out = out.replace(/,/g, '');
+  return out;
+}
+
+/** The prompt itself asks for a percent, so "25" and "25%" mean the same. */
+function asksForPercent(prompt: string): boolean {
+  return /(what|which|find the|give the|as a)\s+percent|percent(age)?\s+(increase|decrease|change|off|discount|error|markup)/i.test(
+    prompt.replace(/\*/g, ''),
+  );
+}
+
+/** "(3, 4)", "(3,4)" and "3, 4" are one pair; "1, 2, 3" and "1,2,3" one list. */
+function listForm(s: string): string | null {
+  return s.includes(',') ? basicClean(s).replace(/[()\s]/g, '') : null;
+}
+
 interface ParsedNumeric {
   value: number;
   form: 'fraction' | 'mixed' | 'percent' | 'decimal';
 }
 
 export function parseNumeric(input: string): ParsedNumeric | null {
-  const cleaned = applyWordMap(basicClean(input)).replace(/\s+/g, ' ').trim();
+  const cleaned = stripNumberDress(applyWordMap(basicClean(input)).replace(/\s+/g, ' ').trim());
 
   // Mixed number: "1 1/2"
   const mixed = cleaned.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/);
@@ -91,13 +119,29 @@ function approxEqual(a: number, b: number, tol: number): boolean {
 
 export function isEquivalent(userInput: string, problem: Problem): boolean {
   if (userInput == null) return false;
-  const candidates = [problem.primaryAnswer, ...problem.alternativeAnswers];
+  const listed = [problem.primaryAnswer, ...problem.alternativeAnswers];
+  // A percent answer is asked for as a percent, and the on-screen keypad has
+  // no % key, so the bare number is always an accepted way to write it.
+  const candidates = [
+    ...listed,
+    ...listed.filter((c) => /\d\s*%$/.test(c)).map((c) => c.replace(/\s*%$/, '')),
+  ];
+  if (problem.answerType !== 'multiple-choice' && asksForPercent(problem.prompt)) {
+    const bare = /^\s*(-?[\d.]+)\s*(%|percent)\s*$/i.exec(userInput);
+    if (bare && isEquivalent(bare[1], problem)) return true;
+  }
 
   // Multiple choice: compare on choice id (A/B/C/D) directly.
   if (problem.answerType === 'multiple-choice') {
     const u = basicClean(userInput).toUpperCase();
     return candidates.some((c) => c.toUpperCase() === u);
   }
+
+  // The same expression in another order or notation, and the same pair or
+  // list with other spacing.
+  if (listed.some((c) => sameExpression(userInput, c))) return true;
+  const list = listForm(userInput);
+  if (list !== null && listed.some((c) => listForm(c) === list)) return true;
 
   // Exact mode: post-clean string equality.
   if (problem.acceptanceMode === 'exact') {

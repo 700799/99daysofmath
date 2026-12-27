@@ -1,3 +1,5 @@
+import { parseNumeric } from './normalize';
+import { sameExpression } from './expressionMatch';
 import type { Domain } from '../types/problem';
 import LESSON_VIDEO_KEYS from './lessonVideoKeys.json';
 import PRACTICE_STEPS from './lessonPracticeSteps.json';
@@ -71,34 +73,24 @@ export function lessonKey(domain: Domain, unit: number): string {
 }
 
 // Tolerant answer check for in-lesson practice: matches any accepted string
-// (ignoring case/spaces/$/commas) or any numerically-equal value (so 0.5,
-// .50, and 1/2 all match).
+// (ignoring case, spaces, $ and commas), any numerically equal value (so 0.5,
+// .50 and 1/2 all match), or the same expression in another order.
 function normalize(s: string): string {
-  return s.trim().toLowerCase().replace(/[$,\s]/g, '');
+  // A mixed number keeps its gap: "1 1/2" must not read as 11/2.
+  return s.trim().toLowerCase().replace(/[−–]/g, '-').replace(/(\d)\s+(?=\d+\/\d)/g, '$1_').replace(/[$,\s]/g, '');
 }
 function numericValue(s: string): number | null {
-  const t = normalize(s).replace(/%$/, '');
-  const frac = t.match(/^(-?\d+)\/(\d+)$/);
-  if (frac) {
-    const d = parseInt(frac[2], 10);
-    return d === 0 ? null : parseInt(frac[1], 10) / d;
-  }
-  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
-  const n = Number(t);
-  return Number.isNaN(n) ? null : n;
+  return parseNumeric(s.trim().replace(/\s*%$/, ''))?.value ?? null;
 }
 export function lessonAnswerMatches(input: string, answers: string[]): boolean {
   if (!input.trim()) return false;
   const u = normalize(input);
-  if (answers.some((a) => normalize(a) === u)) return true;
+  if (answers.some((a) => normalize(a) === u || sameExpression(a, input))) return true;
   const uv = numericValue(input);
-  if (uv !== null) {
-    return answers.some((a) => {
-      const av = numericValue(a);
-      return av !== null && Math.abs(av - uv) < 1e-9;
-    });
-  }
-  return false;
+  return uv !== null && answers.some((a) => {
+    const av = numericValue(a);
+    return av !== null && Math.abs(av - uv) < 1e-9;
+  });
 }
 
 export const LESSONS: Lesson[] = [

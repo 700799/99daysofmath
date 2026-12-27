@@ -13,7 +13,7 @@ import { scaledScore } from './satScore';
 
 /** Numeric answers accept fractions, decimals, and stray formatting. */
 export function numericMatches(input: string, q: SatTestQuestion): boolean {
-  const clean = (s: string) => s.trim().toLowerCase().replace(/[$,%\s]/g, '');
+  const clean = (s: string) => s.trim().toLowerCase().replace(/[−–]/g, '-').replace(/[$,%\s]/g, '');
   const u = clean(input);
   if (!u) return false;
   const candidates = [q.answer, ...(q.alternativeAnswers ?? [])];
