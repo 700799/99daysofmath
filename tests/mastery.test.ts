@@ -75,7 +75,7 @@ describe('skillBreakdown', () => {
 
   it('includes every known cluster even with no data', () => {
     const { byCluster } = skillBreakdown({}, problems);
-    expect(byCluster.length).toBe(40);
+    expect(byCluster.length).toBe(41);
     expect(byCluster.every((c) => c.level === 'unassessed')).toBe(true);
   });
 });
