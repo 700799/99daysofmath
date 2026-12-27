@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "TRIG.IDENT.2",
   "difficulty": 3,
-  "prompt": "Find the exact value of $\\cos 105^\\circ$ using $105^\\circ = 60^\\circ + 45^\\circ$. Write it with \"sqrt\", for example \"(sqrt(2)-sqrt(6))/4\".",
+  "prompt": "Find the exact value of $\\cos 105^\\circ$ using $105^\\circ = 60^\\circ + 45^\\circ$. Write it with \"sqrt\", for example \"(sqrt(7)-sqrt(3))/2\".",
   "answerType": "expression",
   "primaryAnswer": "(sqrt(2)-sqrt(6))/4",
   "alternativeAnswers": [

@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up at $135^\\circ$, where $\\cos = -\\frac{\\sqrt{2}}{2}$ and $\\sin = \\frac{\\sqrt{2}}{2}$: the squares are $\\frac{1}{2}$ and $\\frac{1}{2}$, which add to $1$. Notice the minus sign disappeared in the squaring."
+      "text": "Warm up on one piece at $135^\\circ$, where $\\cos 135^\\circ = -\\frac{\\sqrt{2}}{2}$: its square is $\\frac{2}{4} = +\\frac{1}{2}$. The minus sign disappears in the squaring. Square both of your values first, then add."
     },
     {
       "level": "guide",

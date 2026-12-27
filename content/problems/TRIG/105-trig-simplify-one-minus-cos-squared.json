@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\sin^2\\theta$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$\\sin\\theta$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$-\\sin^2\\theta$",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\sin^2\\theta$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The expression is a rearranged piece of the Pythagorean identity that links the squares of sine and cosine.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The rearranged identity reads $1 - \\cos^2\\theta = \\sin^2\\theta$, which is choice A."
+      "text": "The rearranged identity reads $1 - \\cos^2\\theta = \\sin^2\\theta$, which is choice C."
     }
   ],
   "explanation": [
@@ -57,8 +57,8 @@
       "title": "Check with $\\theta = 60^\\circ$",
       "steps": [
         "At $\\theta = 60^\\circ$ the cosine is $\\frac{1}{2}$, so the expression equals $1 - \\frac{1}{4} = \\frac{3}{4}$.",
-        "Choice A gives $\\sin^2 60^\\circ = \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{3}{4}$, which matches the value just found.",
-        "Choice B gives about $0.866$, choice C gives $-\\frac{3}{4}$ and choice D gives $\\tan^2 60^\\circ = 3$, so only choice A, $\\sin^2\\theta$, survives."
+        "Choice C gives $\\sin^2 60^\\circ = \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{3}{4}$, which matches the value just found.",
+        "Choice A gives about $0.866$, choice B gives $-\\frac{3}{4}$ and choice D gives $\\tan^2 60^\\circ = 3$, so only choice C, $\\sin^2\\theta$, survives."
       ]
     }
   ],

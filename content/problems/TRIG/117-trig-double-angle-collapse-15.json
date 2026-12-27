@@ -29,13 +29,13 @@
     }
   ],
   "explanation": [
-    "Recognise the shape $2\\sin\\theta\\cos\\theta$, which is the double-angle formula for sine.",
+    "Recognize the shape $2\\sin\\theta\\cos\\theta$, which is the double-angle formula for sine.",
     "With $\\theta = 15^\\circ$ the expression collapses to a single sine: $\\sin(2 \\cdot 15^\\circ) = \\sin 30^\\circ$.",
     "From the $30$-$60$-$90$ triangle, $\\sin 30^\\circ = \\frac{1}{2}$, so the value is $0.5$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Why identities are worth memorising both ways",
+      "title": "Why identities are worth memorizing both ways",
       "steps": [
         "You could compute $\\sin 15^\\circ \\approx 0.2588$ and $\\cos 15^\\circ \\approx 0.9659$ and multiply: $2(0.2588)(0.9659) \\approx 0.5$.",
         "That works, but it is slow and only gives a decimal.",

@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$90^\\circ$",
-      "correct": true
+      "label": "$0^\\circ$",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$0^\\circ$",
-      "correct": false
+      "label": "$90^\\circ$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The question is \"which angle has cosine equal to $0$?\", not \"what is the cosine of $0$?\" Keep those two apart.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The $x$-coordinate is zero straight up, at $90^\\circ$, so $\\arccos(0) = 90^\\circ$, choice A."
+      "text": "The $x$-coordinate is zero straight up, at $90^\\circ$, so $\\arccos(0) = 90^\\circ$, choice B."
     }
   ],
   "explanation": [

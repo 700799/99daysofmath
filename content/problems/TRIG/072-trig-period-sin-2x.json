@@ -5,71 +5,71 @@
   "orderInUnit": 2,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 1,
-  "prompt": "What is the period of $y = \\sin(2x)$?",
+  "prompt": "What is the period of $y = 3\\cos(4x) - 1$, in radians?",
   "answerType": "multiple-choice",
   "choices": [
     {
       "id": "A",
-      "label": "$\\pi$",
-      "correct": true
+      "label": "$\\frac{2\\pi}{3}$",
+      "correct": false
     },
     {
       "id": "B",
+      "label": "$\\frac{\\pi}{2}$",
+      "correct": true
+    },
+    {
+      "id": "C",
       "label": "$2\\pi$",
       "correct": false
     },
     {
-      "id": "C",
-      "label": "$4\\pi$",
-      "correct": false
-    },
-    {
       "id": "D",
-      "label": "$\\frac{\\pi}{2}$",
+      "label": "$8\\pi$",
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "A number multiplying $x$ inside the sine changes how quickly the wave repeats. The usual period $2\\pi$ gets divided by that number.",
+  "hint": "Three numbers appear in this equation, but only one of them changes how often the wave repeats. Which one multiplies $x$?",
   "hints": [
     {
       "level": "nudge",
-      "text": "A number multiplying $x$ inside the sine changes how quickly the wave repeats. The usual period $2\\pi$ gets divided by that number."
+      "text": "Three numbers appear in this equation, but only one of them changes how often the wave repeats. Which one multiplies $x$?"
     },
     {
       "level": "guide",
-      "text": "The period of $y = \\sin(Bx)$ is $\\frac{2\\pi}{B}$. Here $B = 2$, so work out $\\frac{2\\pi}{2}$."
+      "text": "The $3$ sets the height and the $-1$ slides the graph down, so neither affects the period. Use $\\frac{2\\pi}{B}$ with $B = 4$."
     },
     {
       "level": "reveal",
-      "text": "The period is $\\frac{2\\pi}{2} = \\pi$, choice A, so the wave finishes a full cycle twice as fast."
+      "text": "The period is $\\frac{2\\pi}{4} = \\frac{\\pi}{2}$ radians, which is choice B."
     }
   ],
   "explanation": [
-    "For $y = \\sin(Bx)$ the period is $\\frac{2\\pi}{B}$, because the input reaches $2\\pi$ sooner when it is multiplied by $B$.",
-    "Here the number multiplying $x$ is $B = 2$, so the period is $\\frac{2\\pi}{2} = \\pi$.",
-    "A bigger $B$ squeezes the wave, so it repeats sooner, not later, and the period is $\\pi$."
+    "Match the equation with $y = A\\cos(Bx) + D$: here $A = 3$ is the amplitude, $B = 4$ multiplies $x$, and $D = -1$ is the midline.",
+    "Only $B$ changes the period. One cycle ends when the input $4x$ reaches $2\\pi$, so the period is $\\frac{2\\pi}{B} = \\frac{2\\pi}{4}$.",
+    "Simplifying the fraction gives a period of $\\frac{\\pi}{2}$, so four full waves fit where plain cosine makes one."
   ],
   "alternativeExplanations": [
     {
-      "title": "Chase the input",
+      "title": "Find two peaks in a row",
       "steps": [
-        "A sine curve completes one cycle when its input runs from $0$ to $2\\pi$.",
-        "The input here is $2x$, so we need $2x$ to travel from $0$ to $2\\pi$.",
-        "That means $x$ only travels from $0$ to $\\pi$ — the period is $\\pi$."
+        "The cosine is at its peak when its input is $0$, so one peak is at $4x = 0$, which means $x = 0$.",
+        "The next peak comes when the input is $2\\pi$, so $4x = 2\\pi$ and $x = \\frac{\\pi}{2}$.",
+        "The distance between neighboring peaks is one period, so the period is $\\frac{\\pi}{2}$, choice B."
       ]
     }
   ],
   "tags": [
     "period",
-    "horizontal-stretch"
+    "transformations"
   ],
   "estimatedSeconds": 35,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line opacity=\"0.55\" x1=\"36\" y1=\"113\" x2=\"354\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"346.1\" y1=\"117.3\" x2=\"354\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"346.1\" y1=\"108.7\" x2=\"354\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"44\" y1=\"198\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"48.3\" y1=\"33.9\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"39.7\" y1=\"33.9\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"118.5\" y1=\"109\" x2=\"118.5\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"118.5\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">π/2</text><line x1=\"193\" y1=\"109\" x2=\"193\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"193\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">π</text><line x1=\"267.5\" y1=\"109\" x2=\"267.5\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"267.5\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">3π/2</text><line x1=\"342\" y1=\"109\" x2=\"342\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"342\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">2π</text><line x1=\"40\" y1=\"54.9\" x2=\"48\" y2=\"54.9\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"58.9\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">1</text><line x1=\"40\" y1=\"113\" x2=\"48\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"117\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">0</text><line x1=\"40\" y1=\"171.1\" x2=\"48\" y2=\"171.1\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"175.1\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">-1</text><path d=\"M 44 113 L 45.1 110.2 L 46.3 107.4 L 47.4 104.6 L 48.6 101.8 L 49.7 99.1 L 50.9 96.4 L 52 93.7 L 53.2 91.1 L 54.3 88.5 L 55.5 86 L 56.6 83.6 L 57.8 81.2 L 58.9 78.9 L 60 76.6 L 61.2 74.5 L 62.3 72.4 L 63.5 70.5 L 64.6 68.6 L 65.8 66.8 L 66.9 65.2 L 68.1 63.7 L 69.2 62.2 L 70.4 60.9 L 71.5 59.7 L 72.7 58.7 L 73.8 57.8 L 74.9 57 L 76.1 56.3 L 77.2 55.7 L 78.4 55.3 L 79.5 55.1 L 80.7 54.9 L 81.8 54.9 L 83 55.1 L 84.1 55.3 L 85.3 55.7 L 86.4 56.3 L 87.6 57 L 88.7 57.8 L 89.8 58.7 L 91 59.7 L 92.1 60.9 L 93.3 62.2 L 94.4 63.7 L 95.6 65.2 L 96.7 66.8 L 97.9 68.6 L 99 70.5 L 100.2 72.4 L 101.3 74.5 L 102.5 76.6 L 103.6 78.9 L 104.7 81.2 L 105.9 83.6 L 107 86 L 108.2 88.5 L 109.3 91.1 L 110.5 93.7 L 111.6 96.4 L 112.8 99.1 L 113.9 101.8 L 115.1 104.6 L 116.2 107.4 L 117.4 110.2 L 118.5 113 L 119.6 115.8 L 120.8 118.6 L 121.9 121.4 L 123.1 124.2 L 124.2 126.9 L 125.4 129.6 L 126.5 132.3 L 127.7 134.9 L 128.8 137.5 L 130 140 L 131.1 142.4 L 132.3 144.8 L 133.4 147.1 L 134.5 149.4 L 135.7 151.5 L 136.8 153.6 L 138 155.5 L 139.1 157.4 L 140.3 159.2 L 141.4 160.8 L 142.6 162.3 L 143.7 163.8 L 144.9 165.1 L 146 166.3 L 147.2 167.3 L 148.3 168.2 L 149.4 169 L 150.6 169.7 L 151.7 170.3 L 152.9 170.7 L 154 170.9 L 155.2 171.1 L 156.3 171.1 L 157.5 170.9 L 158.6 170.7 L 159.8 170.3 L 160.9 169.7 L 162.1 169 L 163.2 168.2 L 164.3 167.3 L 165.5 166.3 L 166.6 165.1 L 167.8 163.8 L 168.9 162.3 L 170.1 160.8 L 171.2 159.2 L 172.4 157.4 L 173.5 155.5 L 174.7 153.6 L 175.8 151.5 L 177 149.4 L 178.1 147.1 L 179.2 144.8 L 180.4 142.4 L 181.5 140 L 182.7 137.5 L 183.8 134.9 L 185 132.3 L 186.1 129.6 L 187.3 126.9 L 188.4 124.2 L 189.6 121.4 L 190.7 118.6 L 191.9 115.8 L 193 113 L 194.1 110.2 L 195.3 107.4 L 196.4 104.6 L 197.6 101.8 L 198.7 99.1 L 199.9 96.4 L 201 93.7 L 202.2 91.1 L 203.3 88.5 L 204.5 86 L 205.6 83.6 L 206.8 81.2 L 207.9 78.9 L 209 76.6 L 210.2 74.5 L 211.3 72.4 L 212.5 70.5 L 213.6 68.6 L 214.8 66.8 L 215.9 65.2 L 217.1 63.7 L 218.2 62.2 L 219.4 60.9 L 220.5 59.7 L 221.7 58.7 L 222.8 57.8 L 223.9 57 L 225.1 56.3 L 226.2 55.7 L 227.4 55.3 L 228.5 55.1 L 229.7 54.9 L 230.8 54.9 L 232 55.1 L 233.1 55.3 L 234.3 55.7 L 235.4 56.3 L 236.6 57 L 237.7 57.8 L 238.8 58.7 L 240 59.7 L 241.1 60.9 L 242.3 62.2 L 243.4 63.7 L 244.6 65.2 L 245.7 66.8 L 246.9 68.6 L 248 70.5 L 249.2 72.4 L 250.3 74.5 L 251.5 76.6 L 252.6 78.9 L 253.7 81.2 L 254.9 83.6 L 256 86 L 257.2 88.5 L 258.3 91.1 L 259.5 93.7 L 260.6 96.4 L 261.8 99.1 L 262.9 101.8 L 264.1 104.6 L 265.2 107.4 L 266.4 110.2 L 267.5 113 L 268.6 115.8 L 269.8 118.6 L 270.9 121.4 L 272.1 124.2 L 273.2 126.9 L 274.4 129.6 L 275.5 132.3 L 276.7 134.9 L 277.8 137.5 L 279 140 L 280.1 142.4 L 281.3 144.8 L 282.4 147.1 L 283.5 149.4 L 284.7 151.5 L 285.8 153.6 L 287 155.5 L 288.1 157.4 L 289.3 159.2 L 290.4 160.8 L 291.6 162.3 L 292.7 163.8 L 293.9 165.1 L 295 166.3 L 296.2 167.3 L 297.3 168.2 L 298.4 169 L 299.6 169.7 L 300.7 170.3 L 301.9 170.7 L 303 170.9 L 304.2 171.1 L 305.3 171.1 L 306.5 170.9 L 307.6 170.7 L 308.8 170.3 L 309.9 169.7 L 311.1 169 L 312.2 168.2 L 313.3 167.3 L 314.5 166.3 L 315.6 165.1 L 316.8 163.8 L 317.9 162.3 L 319.1 160.8 L 320.2 159.2 L 321.4 157.4 L 322.5 155.5 L 323.7 153.6 L 324.8 151.5 L 326 149.4 L 327.1 147.1 L 328.2 144.8 L 329.4 142.4 L 330.5 140 L 331.7 137.5 L 332.8 134.9 L 334 132.3 L 335.1 129.6 L 336.3 126.9 L 337.4 124.2 L 338.6 121.4 L 339.7 118.6 L 340.9 115.8 L 342 113\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2.6\"/><text x=\"340\" y=\"14\" font-size=\"12\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"end\">y = sin 2x</text><line x1=\"44\" y1=\"40\" x2=\"193\" y2=\"40\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><line x1=\"44\" y1=\"35\" x2=\"44\" y2=\"45\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><line x1=\"193\" y1=\"35\" x2=\"193\" y2=\"45\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><text x=\"118.5\" y=\"50\" font-size=\"12\" font-weight=\"700\" fill=\"#8B5CF6\" text-anchor=\"middle\">period = ?</text></svg>",
-    "alt": "Graph of y = sin 2x, with period = ? marked"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 236\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line opacity=\"0.55\" x1=\"36\" y1=\"93.6\" x2=\"354\" y2=\"93.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"346.1\" y1=\"98\" x2=\"354\" y2=\"93.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"346.1\" y1=\"89.3\" x2=\"354\" y2=\"93.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"44\" y1=\"198\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"48.3\" y1=\"33.9\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line opacity=\"0.55\" x1=\"39.7\" y1=\"33.9\" x2=\"44\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"118.5\" y1=\"89.6\" x2=\"118.5\" y2=\"97.6\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"118.5\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">π/2</text><line x1=\"193\" y1=\"89.6\" x2=\"193\" y2=\"97.6\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"193\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">π</text><line x1=\"267.5\" y1=\"89.6\" x2=\"267.5\" y2=\"97.6\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"267.5\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">3π/2</text><line x1=\"342\" y1=\"89.6\" x2=\"342\" y2=\"97.6\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"342\" y=\"210\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">2π</text><line x1=\"40\" y1=\"54.9\" x2=\"48\" y2=\"54.9\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"58.9\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">2</text><line x1=\"40\" y1=\"113\" x2=\"48\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"117\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">-1</text><line x1=\"40\" y1=\"171.1\" x2=\"48\" y2=\"171.1\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.6\"/><text x=\"36\" y=\"175.1\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">-4</text><path d=\"M 44 54.9 L 45.1 55.2 L 46.3 56 L 47.4 57.3 L 48.6 59.2 L 49.7 61.6 L 50.9 64.4 L 52 67.7 L 53.2 71.4 L 54.3 75.5 L 55.5 80 L 56.6 84.8 L 57.8 89.8 L 58.9 95 L 60 100.5 L 61.2 106 L 62.3 111.6 L 63.5 117.2 L 64.6 122.8 L 65.8 128.3 L 66.9 133.6 L 68.1 138.7 L 69.2 143.6 L 70.4 148.3 L 71.5 152.6 L 72.7 156.5 L 73.8 160 L 74.9 163.1 L 76.1 165.7 L 77.2 167.8 L 78.4 169.4 L 79.5 170.5 L 80.7 171 L 81.8 171 L 83 170.5 L 84.1 169.4 L 85.3 167.8 L 86.4 165.7 L 87.6 163.1 L 88.7 160 L 89.8 156.5 L 91 152.6 L 92.1 148.3 L 93.3 143.6 L 94.4 138.7 L 95.6 133.6 L 96.7 128.3 L 97.9 122.8 L 99 117.2 L 100.2 111.6 L 101.3 106 L 102.5 100.5 L 103.6 95 L 104.7 89.8 L 105.9 84.8 L 107 80 L 108.2 75.5 L 109.3 71.4 L 110.5 67.7 L 111.6 64.4 L 112.8 61.6 L 113.9 59.2 L 115.1 57.3 L 116.2 56 L 117.4 55.2 L 118.5 54.9 L 119.6 55.2 L 120.8 56 L 121.9 57.3 L 123.1 59.2 L 124.2 61.6 L 125.4 64.4 L 126.5 67.7 L 127.7 71.4 L 128.8 75.5 L 130 80 L 131.1 84.8 L 132.3 89.8 L 133.4 95 L 134.5 100.5 L 135.7 106 L 136.8 111.6 L 138 117.2 L 139.1 122.8 L 140.3 128.3 L 141.4 133.6 L 142.6 138.7 L 143.7 143.6 L 144.9 148.3 L 146 152.6 L 147.2 156.5 L 148.3 160 L 149.4 163.1 L 150.6 165.7 L 151.7 167.8 L 152.9 169.4 L 154 170.5 L 155.2 171 L 156.3 171 L 157.5 170.5 L 158.6 169.4 L 159.8 167.8 L 160.9 165.7 L 162.1 163.1 L 163.2 160 L 164.3 156.5 L 165.5 152.6 L 166.6 148.3 L 167.8 143.6 L 168.9 138.7 L 170.1 133.6 L 171.2 128.3 L 172.4 122.8 L 173.5 117.2 L 174.7 111.6 L 175.8 106 L 177 100.5 L 178.1 95 L 179.2 89.8 L 180.4 84.8 L 181.5 80 L 182.7 75.5 L 183.8 71.4 L 185 67.7 L 186.1 64.4 L 187.3 61.6 L 188.4 59.2 L 189.6 57.3 L 190.7 56 L 191.9 55.2 L 193 54.9 L 194.1 55.2 L 195.3 56 L 196.4 57.3 L 197.6 59.2 L 198.7 61.6 L 199.9 64.4 L 201 67.7 L 202.2 71.4 L 203.3 75.5 L 204.5 80 L 205.6 84.8 L 206.8 89.8 L 207.9 95 L 209 100.5 L 210.2 106 L 211.3 111.6 L 212.5 117.2 L 213.6 122.8 L 214.8 128.3 L 215.9 133.6 L 217.1 138.7 L 218.2 143.6 L 219.4 148.3 L 220.5 152.6 L 221.7 156.5 L 222.8 160 L 223.9 163.1 L 225.1 165.7 L 226.2 167.8 L 227.4 169.4 L 228.5 170.5 L 229.7 171 L 230.8 171 L 232 170.5 L 233.1 169.4 L 234.3 167.8 L 235.4 165.7 L 236.6 163.1 L 237.7 160 L 238.8 156.5 L 240 152.6 L 241.1 148.3 L 242.3 143.6 L 243.4 138.7 L 244.6 133.6 L 245.7 128.3 L 246.9 122.8 L 248 117.2 L 249.2 111.6 L 250.3 106 L 251.5 100.5 L 252.6 95 L 253.7 89.8 L 254.9 84.8 L 256 80 L 257.2 75.5 L 258.3 71.4 L 259.5 67.7 L 260.6 64.4 L 261.8 61.6 L 262.9 59.2 L 264.1 57.3 L 265.2 56 L 266.4 55.2 L 267.5 54.9 L 268.6 55.2 L 269.8 56 L 270.9 57.3 L 272.1 59.2 L 273.2 61.6 L 274.4 64.4 L 275.5 67.7 L 276.7 71.4 L 277.8 75.5 L 279 80 L 280.1 84.8 L 281.3 89.8 L 282.4 95 L 283.5 100.5 L 284.7 106 L 285.8 111.6 L 287 117.2 L 288.1 122.8 L 289.3 128.3 L 290.4 133.6 L 291.6 138.7 L 292.7 143.6 L 293.9 148.3 L 295 152.6 L 296.2 156.5 L 297.3 160 L 298.4 163.1 L 299.6 165.7 L 300.7 167.8 L 301.9 169.4 L 303 170.5 L 304.2 171 L 305.3 171 L 306.5 170.5 L 307.6 169.4 L 308.8 167.8 L 309.9 165.7 L 311.1 163.1 L 312.2 160 L 313.3 156.5 L 314.5 152.6 L 315.6 148.3 L 316.8 143.6 L 317.9 138.7 L 319.1 133.6 L 320.2 128.3 L 321.4 122.8 L 322.5 117.2 L 323.7 111.6 L 324.8 106 L 326 100.5 L 327.1 95 L 328.2 89.8 L 329.4 84.8 L 330.5 80 L 331.7 75.5 L 332.8 71.4 L 334 67.7 L 335.1 64.4 L 336.3 61.6 L 337.4 59.2 L 338.6 57.3 L 339.7 56 L 340.9 55.2 L 342 54.9\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2.6\"/><text x=\"340\" y=\"14\" font-size=\"12\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"end\">y = 3 cos 4x − 1</text><line x1=\"44\" y1=\"40\" x2=\"118.5\" y2=\"40\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><line x1=\"44\" y1=\"35\" x2=\"44\" y2=\"45\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><line x1=\"118.5\" y1=\"35\" x2=\"118.5\" y2=\"45\" stroke=\"#8B5CF6\" stroke-width=\"2.2\"/><text x=\"81.3\" y=\"50\" font-size=\"12\" font-weight=\"700\" fill=\"#8B5CF6\" text-anchor=\"middle\">period = ?</text></svg>",
+    "alt": "Graph of y = 3 cos 4x − 1, with period = ? marked"
   }
 }

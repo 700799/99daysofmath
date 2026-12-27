@@ -39,7 +39,7 @@
     {
       "title": "Divide instead of subtracting twice",
       "steps": [
-        "$1000 \\div 360 = 2$ full turns with something left over.",
+        "$1000 \\div 360 \\approx 2.8$, so two full turns fit inside $1000^\\circ$ with something left over.",
         "Two full turns are $720^\\circ$, so the leftover is $1000 - 720 = 280^\\circ$."
       ]
     },

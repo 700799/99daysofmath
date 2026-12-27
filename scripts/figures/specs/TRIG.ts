@@ -64,7 +64,7 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.046': { kind: 'unit', angles: [{ deg: 135, label: '?', point: '(−√2/2, √2/2)' }] },
   'TRIG.047': { kind: 'unit', angles: [{ deg: 300, label: '300°' }] },
   'TRIG.048': { kind: 'unit', angles: [{ deg: 270, label: '270°', point: '(0, ?)' }] },
-  'TRIG.049': { kind: 'unit', angles: [{ deg: 150, label: '150°', point: '(?, y)' }], legs: { x: 'x = ?', r: '30 m' } },
+  'TRIG.049': { kind: 'unit', angles: [{ deg: 150, label: '150°', point: '(?, y)' }], legs: { x: 'x = ?', r: '30 m', rAbove: true }, axis: { value: '30', units: 'm' } },
   'TRIG.050': { kind: 'unit', angles: [{ deg: 120, label: '120°' }], legs: { x: 'cos 120°', y: 'sin 120°', r: '1' } },
 
   // ── U6 · reference angles and signs ──
@@ -93,18 +93,18 @@ const SPECS: Record<string, AngleFigure> = {
 
   // ── U8 · transformations and models ──
   'TRIG.071': { kind: 'wave', curves: [{ fn: 'sin', a: 3, k: 2, label: 'y = 3 sin x + 2' }], unit: 'rad', xMax: 2 * PI, midline: 'y = 2', max: 'max = ?' },
-  'TRIG.072': { kind: 'wave', curves: [{ fn: 'sin', b: 2, label: 'y = sin 2x' }], unit: 'rad', xMax: 2 * PI, period: 'period = ?' },
+  'TRIG.072': { kind: 'wave', curves: [{ fn: 'cos', a: 3, b: 4, k: -1, label: 'y = 3 cos 4x − 1' }], unit: 'rad', xMax: 2 * PI, period: 'period = ?' },
   'TRIG.073': { kind: 'wave', curves: [{ fn: 'sin', label: 'y = sin x' }, { fn: 'sin', h: PI / 3, label: 'y = sin(x − π/3)' }], unit: 'rad', xMax: 2 * PI },
-  'TRIG.074': { kind: 'wave', curves: [{ fn: 'sin', a: 18, k: 20, b: PI / 15, label: 'h(t)' }], unit: 't', xMax: 60, midline: 'centre height = ?', xLabel: 't (s)' },
+  'TRIG.074': { kind: 'wave', curves: [{ fn: 'sin', a: 18, k: 20, b: PI / 15, label: 'h(t)' }], unit: 't', xMax: 60, midline: 'center height = ?', xLabel: 't (s)' },
   'TRIG.075': { kind: 'wave', curves: [{ fn: 'cos', a: 4, k: 1, label: 'y = ?' }], unit: 'rad', xMax: 2 * PI, midline: 'y = 1', amplitude: '4', max: 'max at x = 0' },
   'TRIG.076': { kind: 'wave', curves: [{ fn: 'sin', a: 5, k: 7, b: PI / 6 }], unit: 't', xMax: 24, max: 'high tide 12 ft', min: 'low tide 2 ft', amplitude: '?', xLabel: 't (hours)' },
   'TRIG.077': { kind: 'wave', curves: [{ fn: 'sin', a: 3, k: 12, b: (2 * PI) / 365, h: 80, label: 'L(t)' }], unit: 't', xMax: 365, xStep: 100, midline: '12 h', max: 'longest day = ?', xLabel: 'day of year' },
   'TRIG.078': { kind: 'wave', curves: [{ fn: 'cos', a: 4, k: 7, b: PI / 6, label: 'T(x)' }], unit: 't', xMax: 24, period: 'period = ?', xLabel: 'months' },
-  'TRIG.079': { kind: 'ferris', diameter: 'diameter 40 m', clearance: '2 m', centre: 'centre = ?', period: 'one turn every 60 s' },
+  'TRIG.079': { kind: 'ferris', diameter: 'diameter 40 m', clearance: '2 m', centre: 'center = ?', period: 'one turn every 60 s' },
   'TRIG.080': { kind: 'wave', curves: [{ fn: 'sin', b: 2, label: 'y = sin 2x' }, { fn: 'sin', b: 2, h: PI / 4, label: 'y = sin(2x − π/2)' }], unit: 'rad', xMax: 2 * PI },
 
   // ── U9 · tangent and the reciprocal functions ──
-  'TRIG.081': { kind: 'right', opp: '1', adj: '1', hyp: '√2', angle: '45°', shape: { opp: 1, adj: 1 } },
+  'TRIG.081': { kind: 'unit', angles: [{ deg: 67.38, label: 'θ' }], legs: { x: 'cos θ = 5/13', y: 'sin θ = 12/13', r: '1' } },
   'TRIG.082': { kind: 'unit', angles: [{ deg: 60, label: 'θ' }], legs: { x: 'cos θ = ½', r: '1' } },
   'TRIG.083': { kind: 'wave', curves: [{ fn: 'tan', label: 'y = tan x' }], unit: 'rad', xMin: -PI / 2, xMax: (3 * PI) / 2, asymptotes: true, yMin: -4, yMax: 4, period: 'period = ?' },
   'TRIG.084': { kind: 'unit', angles: [{ deg: -19.5, label: 'θ' }], legs: { y: 'sin θ = −⅓', r: '1' } },
@@ -120,10 +120,10 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.092': { kind: 'unit', angles: [{ deg: 90, label: 'θ = ?' }], vline: { x: 0, label: 'x = 0' }, rangeArc: { from: 0, to: 180, label: 'arccos answers come from this half' } },
   'TRIG.093': { kind: 'right', opp: '1 ft', adj: '1 ft', angle: '?', shape: { opp: 1, adj: 1 }, ground: true },
   'TRIG.094': { kind: 'unit', angles: [{ deg: -30, label: 'θ = ?' }], hline: { y: -0.5, label: 'y = −½' }, rangeArc: { from: -90, to: 90, label: 'arcsin answers come from this half' } },
-  'TRIG.095': { kind: 'unit', angles: [{ deg: 0, label: '0°' }, { deg: 180, label: '180°' }], rangeArc: { from: 0, to: 180, label: 'the angles arccos can return' } },
+  'TRIG.095': { kind: 'unit', angles: [{ deg: 50, label: 'θ' }], vline: { x: 0.643, label: 'cos θ = x' } },
   'TRIG.096': { kind: 'right', hyp: '20 ft', opp: '3 ft', angle: '?', shape: { opp: 3, adj: 19.8 }, ground: true },
   'TRIG.097': { kind: 'unit', angles: [{ deg: 120, label: 'θ = ?' }], vline: { x: -0.5, label: 'x = −½' }, rangeArc: { from: 0, to: 180, label: 'arccos answers come from this half' } },
-  'TRIG.098': { kind: 'unit', angles: [{ deg: 150, label: '150°' }, { deg: 30, label: '30°' }], hline: { y: 0.5, label: 'sin = ½' }, rangeArc: { from: -90, to: 90, label: 'arcsin answers come from this half' } },
+  'TRIG.098': { kind: 'unit', angles: [{ deg: 150, label: '150°' }, { deg: 30, label: '?' }], hline: { y: 0.5, label: 'height = sin 150°' }, rangeArc: { from: -90, to: 90, label: 'arcsin answers come from this half' } },
   'TRIG.099': { kind: 'right', opp: '3', hyp: '5', adj: '?', angle: 'θ = arcsin ⅗', shape: { opp: 3, adj: 4 } },
   'TRIG.100': { kind: 'right', adj: '15 m', opp: '40 m', angle: '?', shape: { opp: 40, adj: 15 }, ground: true },
 
@@ -147,18 +147,18 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.115': { kind: 'unit', angles: [{ deg: 45, label: '45°' }, { deg: 75, label: '75°' }] },
   'TRIG.116': { kind: 'unit', angles: [{ deg: 45, label: '45°' }, { deg: 75, label: '75°' }] },
   'TRIG.117': { kind: 'unit', angles: [{ deg: 15, label: '15°' }, { deg: 30, label: '30°' }] },
-  'TRIG.118': { kind: 'wave', curves: [{ fn: 'cos', b: 2, label: 'cos 2x' }, { fn: 'sin', label: 'sin x', color: '#94A3B8' }], unit: 'deg', xMax: 360 },
+  'TRIG.118': { kind: 'wave', curves: [{ fn: 'cos', b: 2, label: 'y = 1 − 2 sin²(ωt)' }], unit: 'deg', xMax: 360, xLabel: 'ωt' },
   'TRIG.119': { kind: 'unit', angles: [{ deg: 60, label: '60°' }, { deg: 105, label: '105°' }] },
   'TRIG.120': { kind: 'unit', angles: [{ deg: 157.4, label: 'θ' }], legs: { x: 'cos θ = ?', y: 'sin θ = 5/13', r: '1' } },
 
   // ── U13 · trig equations ──
-  'TRIG.121': { kind: 'wave', curves: [{ fn: 'sin', label: 'y = sin x' }], unit: 'rad', xMax: 2 * PI, zeros: true },
+  'TRIG.121': { kind: 'wave', curves: [{ fn: 'sin', label: 'y = sin x' }], unit: 'rad', xMax: 2 * PI, zeros: true, openEnd: true },
   'TRIG.122': { kind: 'unit', angles: [{ deg: 60, label: '?' }, { deg: 300, label: '?' }], vline: { x: 0.5, label: 'cos θ = ½' } },
   'TRIG.123': { kind: 'unit', angles: [{ deg: 30, label: '?' }, { deg: 150, label: '?' }], hline: { y: 0.5, label: 'sin θ = ½' } },
   'TRIG.124': { kind: 'unit', angles: [{ deg: 45, label: '45°' }, { deg: 225, label: '?' }], diag: true },
   'TRIG.125': { kind: 'unit', angles: [{ deg: 210, label: '?' }, { deg: 330, label: '?' }], hline: { y: -0.5, label: 'sin θ = −½' } },
   'TRIG.126': { kind: 'wave', curves: [{ fn: 'cos', label: 'y = cos θ' }], unit: 'deg', xMax: 720, hline: { y: 1, label: 'cos θ = 1' } },
-  'TRIG.127': { kind: 'unit', angles: [{ deg: 0, label: '' }, { deg: 120, label: '?' }, { deg: 240, label: '?' }], vline: { x: -0.5, label: 'cos θ = −½' } },
+  'TRIG.127': { kind: 'unit', angles: [{ deg: 50, label: 'θ' }], legs: { x: 'cos θ', r: '1' } },
   'TRIG.128': { kind: 'wave', curves: [{ fn: 'sin', a: 4, k: 8, b: PI / 6, label: 'd(t)' }], unit: 't', xMax: 12, hline: { y: 10, label: 'depth 10 ft' }, xLabel: 't (hours)' },
   'TRIG.129': { kind: 'unit', angles: [{ deg: 30, label: '' }, { deg: 150, label: '' }, { deg: 270, label: '?' }], hline: { y: 0.5, label: 'sin x = ½' } },
   'TRIG.130': { kind: 'wave', curves: [{ fn: 'sin', b: 2, label: 'sin 2θ' }, { fn: 'cos', label: 'cos θ' }], unit: 'deg', xMax: 360 },
@@ -171,7 +171,7 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.135': { kind: 'triangle', shape: { A: 62, C: 48, b: 210 }, labels: { A: '62°', C: '48°', b: '210 m', c: 'AB = ?' } },
   'TRIG.136': { kind: 'triangle', shape: { a: 5, b: 6, c: 7 }, labels: { a: '5', b: '6', c: '7', C: '?' } },
   'TRIG.137': { kind: 'triangle', shape: { a: 30, b: 42, C: 70 }, labels: { a: '30 km', b: '42 km', C: '70°', c: '?' }, names: ['ship 1', 'ship 2', 'port'] },
-  'TRIG.138': { kind: 'ssa', A: 40, a: 8, b: 10, labels: { A: '40°', a: 'a = 8', b: 'b = 10' } },
+  'TRIG.138': { kind: 'ssa', A: 40, a: 8, b: 10, labels: { A: '40°', a: 'a = 8', b: 'b = 10' }, hinge: true },
   'TRIG.139': { kind: 'ssa', A: 35, a: 7, b: 9, labels: { A: '35°', a: 'a = 7', b: 'b = 9' } },
   'TRIG.140': { kind: 'triangle', shape: { a: 8, b: 15, c: 20 }, labels: { a: '8 m', b: '15 m', c: '20 m', C: '?' } },
 };

@@ -18,7 +18,7 @@
     },
     {
       "level": "guide",
-      "text": "Sine is negative in quadrants III and IV."
+      "text": "Sine is negative in quadrants III and IV, so measure $30^\\circ$ past $180^\\circ$ and $30^\\circ$ back from $360^\\circ$. Then compare the two angles."
     },
     {
       "level": "reveal",

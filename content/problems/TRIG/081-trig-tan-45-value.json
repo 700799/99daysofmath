@@ -5,49 +5,51 @@
   "orderInUnit": 1,
   "standard": "TRIG.GRAPH.3",
   "difficulty": 1,
-  "prompt": "What is the exact value of $\\tan 45^\\circ$?",
+  "prompt": "If $\\sin\\theta = \\frac{12}{13}$ and $\\cos\\theta = \\frac{5}{13}$, what is $\\tan\\theta$? Give a fraction or a decimal.",
   "answerType": "numeric",
-  "primaryAnswer": "1",
-  "alternativeAnswers": [],
+  "primaryAnswer": "12/5",
+  "alternativeAnswers": [
+    "2.4"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Tangent can be written as a quotient of the other two functions: $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$. Compare the sine and cosine at this angle.",
+  "hint": "Tangent is a quotient built from the two values you are given. Which one goes on top and which one goes on the bottom?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Tangent can be written as a quotient of the other two functions: $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$. Compare the sine and cosine at this angle."
+      "text": "Tangent is a quotient built from the two values you are given. Which one goes on top and which one goes on the bottom?"
     },
     {
       "level": "guide",
-      "text": "At $45^\\circ$ the sine and the cosine are the same number, $\\frac{\\sqrt{2}}{2}$, so the tangent is that number divided by itself."
+      "text": "Use $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$, which here is $\\frac{12}{13} \\div \\frac{5}{13}$. To divide by a fraction, multiply by its reciprocal."
     },
     {
       "level": "reveal",
-      "text": "A number divided by itself is $1$, so $\\tan 45^\\circ = 1$."
+      "text": "$\\frac{12}{13} \\times \\frac{13}{5} = \\frac{12}{5}$, so the tangent of the angle is $\\frac{12}{5}$, or $2.4$ as a decimal."
     }
   ],
   "explanation": [
-    "Write tangent as sine over cosine: $\\tan 45^\\circ = \\frac{\\sin 45^\\circ}{\\cos 45^\\circ} = \\frac{\\sqrt{2}/2}{\\sqrt{2}/2}$.",
-    "The top and bottom are identical because a $45$-$45$-$90$ triangle has two equal legs.",
-    "Any nonzero number divided by itself is $1$, so $\\tan 45^\\circ = 1$."
+    "Tangent is sine over cosine, so substitute the two given values: $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{12/13}{5/13}$.",
+    "Dividing by $\\frac{5}{13}$ is the same as multiplying by its reciprocal, which gives $\\frac{12}{13} \\times \\frac{13}{5}$.",
+    "The $13$s cancel, so the answer is $\\tan\\theta = \\frac{12}{5} = 2.4$."
   ],
   "alternativeExplanations": [
     {
-      "title": "From a right triangle",
+      "title": "Draw the triangle",
       "steps": [
-        "Draw a $45$-$45$-$90$ triangle; its two acute angles are equal, so its two legs are equal.",
-        "Tangent is opposite over adjacent, and for the $45^\\circ$ angle those are the two equal legs.",
-        "A length divided by an equal length is $1$, so $\\tan 45^\\circ = 1$, which is why a $45^\\circ$ ramp rises exactly as much as it runs."
+        "Sine is opposite over hypotenuse, so $\\sin\\theta = \\frac{12}{13}$ fits a right triangle with opposite side $12$ and hypotenuse $13$.",
+        "Cosine is adjacent over hypotenuse, so $\\cos\\theta = \\frac{5}{13}$ makes the adjacent side $5$. Check: $5^2 + 12^2 = 169 = 13^2$.",
+        "Tangent is opposite over adjacent, so $\\tan\\theta = \\frac{12}{5}$, and the hypotenuse is not needed at all."
       ]
     }
   ],
   "tags": [
     "tangent",
-    "special-angles"
+    "quotient"
   ],
   "estimatedSeconds": 30,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"112.5,195 262.5,45 262.5,195\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M 248.5 195 L 248.5 181 L 262.5 181\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M 142.5 195 A 30 30 0 0 0 133.7 173.8\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.5\"/><text x=\"147.8\" y=\"186.2\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">45°</text><text x=\"187.5\" y=\"215\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">1</text><text x=\"272.5\" y=\"125\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"start\">1</text><text x=\"176.2\" y=\"113.7\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">√2</text></svg>",
-    "alt": "A right triangle with opposite 1, adjacent 1, hypotenuse √2"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line opacity=\"0.45\" x1=\"36\" y1=\"150\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"154.3\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"145.7\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"150\" y1=\"264\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"154.3\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"145.7\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"250\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"50\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><line x1=\"150\" y1=\"45\" x2=\"150\" y2=\"55\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"138\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"150\" y1=\"245\" x2=\"150\" y2=\"255\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"136\" y=\"254\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><line x1=\"150\" y1=\"150\" x2=\"188.5\" y2=\"57.7\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"188.5\" cy=\"57.7\" r=\"5.5\" fill=\"#F59E0B\"/><path d=\"M 180 150 A 30 30 0 0 0 161.5 122.3\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2\"/><text x=\"187.4\" y=\"130\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">θ</text><line x1=\"188.5\" y1=\"57.7\" x2=\"188.5\" y2=\"150\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"150\" x2=\"188.5\" y2=\"150\" stroke=\"#10B981\" stroke-width=\"3\"/><text x=\"198.5\" y=\"108.8\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">sin θ = 12/13</text><text x=\"169.2\" y=\"168\" font-size=\"13\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"middle\">cos θ = 5/13</text><text x=\"148.9\" y=\"99.4\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">1</text></svg>",
+    "alt": "The unit circle with the angle θ marked"
   }
 }

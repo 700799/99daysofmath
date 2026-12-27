@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "TRIG.IDENT.1",
   "difficulty": 1,
-  "prompt": "Simplify $\\frac{\\sin\\theta}{\\cos\\theta}$ to a single trig function. Write your answer like \"tan(theta)\".",
+  "prompt": "Simplify $\\frac{\\sin\\theta}{\\cos\\theta}$ to a single trig function. Write your answer in a form like \"csc(theta)\".",
   "answerType": "expression",
   "primaryAnswer": "tan(theta)",
   "alternativeAnswers": [

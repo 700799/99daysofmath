@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2\\csc\\theta$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$2$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\csc\\theta$",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$2\\csc\\theta$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Two fractions with different denominators can only be added over a common denominator. Here that is the product $\\sin\\theta(1 + \\cos\\theta)$.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "The top is $2 + 2\\cos\\theta = 2(1 + \\cos\\theta)$, so the fraction reduces to $\\frac{2}{\\sin\\theta} = 2\\csc\\theta$, choice A."
+      "text": "The top is $2 + 2\\cos\\theta = 2(1 + \\cos\\theta)$, so the fraction reduces to $\\frac{2}{\\sin\\theta} = 2\\csc\\theta$, choice C."
     }
   ],
   "explanation": [
@@ -62,15 +62,15 @@
     {
       "title": "Sanity-check at $\\theta = 90^\\circ$",
       "steps": [
-        "At $90^\\circ$, $\\sin 90^\\circ = 1$ and $\\cos 90^\\circ = 0$, so the expression is $\\frac{1}{1} + \\frac{1}{1} = 2$; choice C gives $1$ and choice D is undefined there, so both are out.",
-        "Choices A and B both give $2$ at $90^\\circ$, so try $30^\\circ$: the expression is $\\frac{0.5}{1.866} + \\frac{1.866}{0.5} \\approx 0.268 + 3.732 = 4$.",
-        "Choice A gives $2\\csc 30^\\circ = 2 \\times 2 = 4$ while choice B stays at $2$, so the answer is $2\\csc\\theta$."
+        "At $90^\\circ$, $\\sin 90^\\circ = 1$ and $\\cos 90^\\circ = 0$, so the expression is $\\frac{1}{1} + \\frac{1}{1} = 2$; choice B gives $1$ and choice D is undefined there, so both are out.",
+        "Choices A and C both give $2$ at $90^\\circ$, so try $30^\\circ$: the expression is $\\frac{0.5}{1.866} + \\frac{1.866}{0.5} \\approx 0.268 + 3.732 = 4$.",
+        "Choice C gives $2\\csc 30^\\circ = 2 \\times 2 = 4$ while choice A stays at $2$, so the answer is $2\\csc\\theta$."
       ]
     },
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "The trap is answering $2$, choice B, by noticing that the two fractions are reciprocals of each other and assuming they add to $2$.",
+        "The trap is answering $2$, choice A, by noticing that the two fractions are reciprocals of each other and assuming they add to $2$.",
         "Reciprocals multiply to $1$; they add to $2$ only when each one happens to equal $1$.",
         "One test angle exposes it: at $\\theta = 30^\\circ$ the expression equals $4$, which matches $2\\csc\\theta$ and not $2$."
       ]

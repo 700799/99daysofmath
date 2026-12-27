@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 2,
-  "prompt": "A cosine curve has amplitude $4$, midline $y = 1$, period $2\\pi$, and reaches its maximum at $x = 0$. Write its equation, starting with $y =$ (you may leave off the \"$y =$\").",
+  "prompt": "A cosine curve has amplitude $4$, midline $y = 1$, period $2\\pi$, and reaches its maximum at $x = 0$. Write its equation, starting with $y =$ (you may leave off the \"$y =$\"). For example, type \"y = 2sin(x) - 3\".",
   "answerType": "expression",
   "primaryAnswer": "4cos(x) + 1",
   "alternativeAnswers": [

@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "TRIG.IDENT.2",
   "difficulty": 2,
-  "prompt": "Find the exact value of $\\sin 75^\\circ$ using $75^\\circ = 45^\\circ + 30^\\circ$. Write it with \"sqrt\", for example \"(sqrt(6)+sqrt(2))/4\".",
+  "prompt": "Find the exact value of $\\sin 75^\\circ$ using $75^\\circ = 45^\\circ + 30^\\circ$. Write it with \"sqrt\", for example \"(sqrt(5)+sqrt(3))/2\".",
   "answerType": "expression",
   "primaryAnswer": "(sqrt(6)+sqrt(2))/4",
   "alternativeAnswers": [

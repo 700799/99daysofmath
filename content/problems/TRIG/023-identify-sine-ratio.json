@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\frac{\\text{opposite}}{\\text{hypotenuse}}$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$\\frac{\\text{adjacent}}{\\text{hypotenuse}}$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\frac{\\text{opposite}}{\\text{adjacent}}$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$\\frac{\\text{hypotenuse}}{\\text{opposite}}$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{\\text{opposite}}{\\text{hypotenuse}}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Say the whole mnemonic SOH-CAH-TOA out loud. Each three-letter piece names one ratio and the two sides it uses.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Sine is opposite over hypotenuse, so $\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, choice A."
+      "text": "Sine is opposite over hypotenuse, so $\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, choice D."
     }
   ],
   "explanation": [

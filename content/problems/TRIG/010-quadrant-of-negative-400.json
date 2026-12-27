@@ -41,7 +41,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up with $-30^\\circ$: adding one turn gives $-30 + 360 = 330^\\circ$, just below the positive $x$-axis in Quadrant IV. Add turns the same way here, but you will need two of them."
+      "text": "Warm up with $-200^\\circ$: adding one turn gives $-200 + 360 = 160^\\circ$, which is between $90^\\circ$ and $180^\\circ$, so it ends in Quadrant II. Add turns the same way here, but you will need two of them."
     },
     {
       "level": "guide",

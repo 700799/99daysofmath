@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\sec^2\\theta$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$\\csc^2\\theta$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\cot^2\\theta$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$1$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\sec^2\\theta$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Tangent can be rewritten with sine and cosine. Try writing the whole expression as one fraction with $\\cos^2\\theta$ on the bottom.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The reciprocal of cosine is secant, so $\\frac{1}{\\cos^2\\theta} = \\sec^2\\theta$, choice A."
+      "text": "The reciprocal of cosine is secant, so $\\frac{1}{\\cos^2\\theta} = \\sec^2\\theta$, choice D."
     }
   ],
   "explanation": [
@@ -58,7 +58,7 @@
       "steps": [
         "Dividing $\\sin^2\\theta + \\cos^2\\theta = 1$ by $\\sin^2\\theta$ instead of $\\cos^2\\theta$ gives the third identity, $1 + \\cot^2\\theta = \\csc^2\\theta$.",
         "So the \"co\" functions travel together: cotangent pairs with cosecant, which leaves tangent paired with secant.",
-        "The expression here contains tangent, so its partner is secant: $1 + \\tan^2\\theta = \\sec^2\\theta$, choice A.",
+        "The expression here contains tangent, so its partner is secant: $1 + \\tan^2\\theta = \\sec^2\\theta$, choice D.",
         "A quick test at $45^\\circ$ agrees, because $1 + 1^2 = 2$ and $\\sec^2 45^\\circ = (\\sqrt{2})^2 = 2$."
       ]
     }

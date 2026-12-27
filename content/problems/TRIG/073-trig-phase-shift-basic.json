@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "Shifted right by $\\frac{\\pi}{3}$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "Shifted left by $\\frac{\\pi}{3}$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "Shifted down by $\\frac{\\pi}{3}$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "Stretched horizontally by $\\frac{\\pi}{3}$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Shifted right by $\\frac{\\pi}{3}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A change inside the parentheses moves the graph sideways, not up and down.",

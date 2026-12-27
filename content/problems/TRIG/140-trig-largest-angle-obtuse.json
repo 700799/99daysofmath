@@ -33,7 +33,7 @@
   "explanation": [
     "The largest angle faces the longest side, so let $c = 20$ and $a = 8$, $b = 15$.",
     "The rearranged Law of Cosines gives $\\cos C = \\frac{a^2 + b^2 - c^2}{2ab} = \\frac{64 + 225 - 400}{240} = \\frac{-111}{240} = -0.4625$.",
-    "A negative cosine means an obtuse angle: $C = \\arccos(-0.4625) \\approx 117.55^\\circ$, which rounds to $117.5^\\circ$."
+    "A negative cosine means an obtuse angle: $C = \\arccos(-0.4625) \\approx 117.549^\\circ$, which rounds to $117.5^\\circ$."
   ],
   "alternativeExplanations": [
     {
