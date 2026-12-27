@@ -35,6 +35,7 @@ async function main() {
     if (m) SPECS[d] = m;
   }
   let written = 0;
+  let kept = 0;
   const missing: string[] = [];
   for (const [domain, specs] of Object.entries(SPECS)) {
     const dir = path.join(ROOT, 'content', 'problems', domain);
@@ -50,6 +51,11 @@ async function main() {
       }
       const full = path.join(dir, file);
       const data = JSON.parse(fs.readFileSync(full, 'utf-8')) as Record<string, unknown>;
+      // hand-corrected in the problem file: the spec stays for the tests only
+      if (spec.keep && data.diagram) {
+        kept++;
+        continue;
+      }
       const { svg, alt } = renderFigure(spec);
       data.diagram = { kind: 'inline-svg', svg, alt };
       fs.writeFileSync(full, JSON.stringify(data, null, 2) + '\n', 'utf-8');
@@ -57,7 +63,7 @@ async function main() {
     }
     console.log(`${domain}: ${Object.keys(specs).length} figures`);
   }
-  console.log(`✓ wrote ${written} diagrams`);
+  console.log(`✓ wrote ${written} diagrams, kept ${kept} drawn by hand`);
   if (missing.length) {
     console.error(`✗ no problem file for: ${missing.join(', ')}`);
     process.exit(1);

@@ -537,7 +537,7 @@ const CALC_2: LessonSlide[] = [
       const ax = grid({ x: [-1, 6], y: [-1, 9] }, [1, 2, 3, 4, 5], [3, 6, 9]);
       const f = (x: number) => x + 3;
       return art(
-        'The line y = x + 3 with a hole at (3, 6), labelled as the place where plugging in gives 0 over 0',
+        'The line y = x + 3 with a hole at (3, 6), labeled as the place where plugging in gives 0 over 0',
         ax.body +
           title('plugging in x = 3 gives 0/0, the limit is 6') +
           ax.curve(cut(f, 3), AMB, 2.8) +
@@ -628,8 +628,8 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: '0/0 means "keep working"',
-    body: 'When substitution gives 0/0, you have hit an INDETERMINATE form. It does not mean the answer is 0 and it does not mean undefined. It means the top and bottom share a factor that is hiding the real answer. A nonzero top over 0, like 20/0, is different: that is a blow-up.',
-    why: 'Zero over zero says the top and bottom shrink to nothing together, and the answer depends on how fast each one shrinks. For (x² − 9)/(x − 3) the top shrinks 6 times as fast as the bottom near 3, so the ratio settles at 6, not 0 and not undefined.',
+    body: 'When substitution gives 0/0, you have hit an INDETERMINATE form. It does not mean the answer is 0 and it does not mean undefined. It means the top and bottom both shrink to 0, usually because they share a factor that hides the real answer. A nonzero top over 0, like 20/0, is different: that is a blow-up.',
+    why: 'Zero over zero says the top and bottom shrink to nothing together, and the answer depends on how fast each one shrinks. For (x² − 9)/(x − 3) the top stays about 6 times as big as the bottom near 3, so the ratio settles at 6, not 0 and not undefined.',
     art: (() => {
       const ax = grid({ x: [-5, 5], y: [-3, 3] }, [-4, -2, 2, 4], [-2, 2]);
       const f = (x: number) => (x - 3) / (x + 2);
@@ -780,7 +780,7 @@ const CALC_2: LessonSlide[] = [
     })(),
     steps: {
       steps: [
-        { tex: '\\frac{\\sqrt{4} - 2}{4 - 4} = \\frac{0}{0}', text: 'Substituting x = 4 gives (2 − 2)/(4 − 4) = 0/0. Nothing factors because of the root, so we need another way to expose the hidden common factor.' },
+        { tex: '\\frac{\\sqrt{4} - 2}{4 - 4} = \\frac{0}{0}', text: 'Substituting x = 4 gives (2 − 2)/(4 − 4) = 0/0. The root on top is not a polynomial we can factor the usual way, so we need another way to expose the hidden common factor.' },
         { tex: '\\frac{\\sqrt{x} - 2}{x - 4} \\cdot \\frac{\\sqrt{x} + 2}{\\sqrt{x} + 2}', text: 'Multiply top and bottom by the conjugate √x + 2. This is the same as multiplying by 1, so the value is unchanged, but it lets the root disappear.' },
         { tex: '= \\frac{x - 4}{(x - 4)(\\sqrt{x} + 2)}', text: 'On top, (√x − 2)(√x + 2) = x − 4, because (a − b)(a + b) = a² − b² and squaring a root gives back the number inside. The bottom stays a product.' },
         { tex: '= \\frac{1}{\\sqrt{x} + 2}', text: 'Cancel the (x − 4) from top and bottom, since x is near 4 but not equal to it. That leaves 1/(√x + 2).' },
@@ -880,14 +880,14 @@ const CALC_2: LessonSlide[] = [
   },
   {
     kind: 'protip',
-    head: 'Cancelling changes the graph by one point',
-    body: 'When you cancel (x − 3) from (x² − 9)/(x − 3), you get x + 3, a function that IS defined at 3. The two graphs match everywhere except at the single point x = 3. Since a limit never looks at that point, the two functions have the same limit there.',
+    head: 'One 0/0 to know by heart: sin u over u',
+    body: 'At x = 0 the fraction sin(5x)/x gives 0/0, and nothing factors. Use a known limit instead: sin u / u heads to 1 as u heads to 0, with u in radians. Make the bottom match the inside of the sine: sin(5x)/x = 5 · sin(5x)/(5x), which heads to 5 · 1 = 5.',
     formula: {
-      tex: '\\frac{x^2 - 9}{x - 3} = x + 3 \\ \\text{ for all } x \\ne 3 \\quad \\Longrightarrow \\quad \\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} (x + 3)',
-      note: 'Equal everywhere near c means equal limits at c. The point c itself is not "near c".',
+      tex: '\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1 \\quad \\Longrightarrow \\quad \\lim_{x \\to 0} \\frac{\\sin(5x)}{x} = 5 \\cdot 1 = 5',
+      note: 'For a tiny angle in radians, sin u is almost equal to u. At u = 0.1, sin u ≈ 0.0998 and the ratio is 0.998. The squeeze theorem proves the limit is exactly 1.',
       parts: [
-        { sym: 'x \\ne 3', means: 'the one input where the two formulas differ', tone: 'warn' },
-        { sym: '\\lim_{x \\to 3}', means: 'only cares about inputs near 3, never 3 itself', tone: 'ok' },
+        { sym: '\\tfrac{\\sin u}{u}', means: 'the bottom must be exactly what is inside the sine', tone: 'warn' },
+        { sym: '5 \\cdot 1', means: 'the 5 you multiplied by to make the bottom match, times the known limit', tone: 'ok' },
       ],
     },
   },
@@ -917,8 +917,8 @@ const CALC_2: LessonSlide[] = [
   },
   {
     kind: 'challenge',
-    head: 'Extra credit: a root inside a root',
-    body: 'Find the limit of (√(x + 9) − 3)/x as x → 0. A root hides inside the top, so combine a conjugate with some cancelling.',
+    head: 'Extra credit: another root on top',
+    body: 'Find the limit of (√(x + 9) − 3)/x as x → 0. There is a root on top, so combine a conjugate with some cancelling.',
     art: (() => {
       const ax = grid({ x: [-8, 8], y: [0, 0.4] }, [-4, 4], [0.1, 0.2, 0.3], { tickText: (v) => String(v).replace('-', '−') });
       const f = (x: number) => 1 / (Math.sqrt(x + 9) + 3);
@@ -1747,7 +1747,7 @@ const CALC_4: LessonSlide[] = [
       const ax = grid({ x: [0, 10], y: [0, 1200] }, [2, 4, 6, 8, 10], [500, 1000], { xLabel: 't', yLabel: 'P' });
       const P = (t: number) => 1000 / (1 + 9 * Math.exp(-t));
       return art(
-        'An S-shaped population curve starting at 100 fish and levelling off toward the dashed line at 1000 fish',
+        'An S-shaped population curve starting at 100 fish and leveling off toward the dashed line at 1000 fish',
         ax.body +
           title('the pond levels off at its carrying capacity') +
           line(ax.X(0), ax.Y(1000), ax.X(10), ax.Y(1000), ROSE, 2, '6 5') +
@@ -1756,7 +1756,7 @@ const CALC_4: LessonSlide[] = [
           lab(ax, 0.3, 190, 'start: 100 fish', { fill: SKY, anchor: 'start' }) +
           lab(ax, 9.8, 1090, 'ceiling: 1000 fish', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 'P = 1000/(1 + 9e^(−t))', { size: 12, fill: AMB, anchor: 'end' }),
-        'The curve can get as close to 1000 as it likes but never crosses it: that is what a horizontal asymptote is.',
+        'The curve gets as close to 1000 as you like. This one never crosses its asymptote, though some graphs do cross theirs.',
       );
     })(),
     steps: {
@@ -2415,7 +2415,7 @@ const CALC_6: LessonSlide[] = [
     art: (() => {
       const ax = grid({ x: [-1, 5], y: [-2, 10] }, [1, 2, 3, 4], [4, 8], { tickText: (v) => String(v).replace('-', '−') });
       return art(
-        'The flat line y = 7 and the falling line y = minus 2x plus 7 on one grid, labelled slope 0 and slope minus 2',
+        'The flat line y = 7 and the falling line y = minus 2x plus 7 on one grid, labeled slope 0 and slope minus 2',
         ax.body +
           title('a constant is flat; a line keeps its slope') +
           ax.curve(() => 7, EMR, 2.6) +
@@ -2811,14 +2811,14 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Why the slopes multiply',
-    body: 'Compare sin x with sin(3x). The inner 3x runs through its values three times as fast, so the wave is squeezed to a third of the width and every slope is three times steeper. At x = 0, sin x has slope 1 and sin(3x) has slope 3. The outer derivative cos(3x) gives the shape of the slope; the inner derivative 3 gives the scale.',
+    body: 'Compare sin x with sin(3x). The inner 3x runs through its values three times as fast, so the wave is squeezed to a third of the width and is three times steeper at matching points. At x = 0, sin x has slope 1 and sin(3x) has slope 3. The outer derivative cos(3x) gives the shape of the slope; the inner derivative 3 gives the scale.',
     why: 'Rates multiply along a chain, like gears. If x moves 1 unit, u = 3x moves 3 units, and sine changes by cos u for each unit of u, so sine changes by cos u times 3 for each unit of x. A 3-to-1 first gear times the second gear\'s ratio gives the total ratio.',
     art: (() => {
       const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3, 4], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
       return art(
         'The sine wave and the squeezed wave sine of 3x on one grid, with short tangent segments at the origin of slope 1 and slope 3',
         ax.body +
-          title('the inner 3 makes every slope three times steeper') +
+          title('the inner 3 makes the wave three times steeper') +
           ax.curve((u) => qsin(u), AMB, 2.8) +
           ax.curve((u) => qsin(3 * u), SKY, 2.2) +
           ax.curve((u) => (u < 0.5 ? (Math.PI / 2) * u : NaN), ROSE, 2.4) +
@@ -2827,7 +2827,7 @@ const CALC_7: LessonSlide[] = [
           lab(ax, 0.75, 0.45, 'slope 1', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 40, 'y = sin x', { size: 12, fill: AMB, anchor: 'end' }) +
           text(W - 24, 57, 'y = sin 3x', { size: 12, fill: SKY, anchor: 'end' }),
-        'Three full waves of sin 3x fit in one wave of sin x, so sin 3x is three times as steep everywhere.',
+        'Three full waves of sin 3x fit in one wave of sin x, so sin 3x is three times as steep at matching points of the wave.',
       );
     })(),
     formula: {

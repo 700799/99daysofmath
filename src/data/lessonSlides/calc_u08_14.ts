@@ -274,7 +274,7 @@ const U8: LessonSlide[] = [
     why: 'Since y depends on x, y² is really (y(x))², a function inside a function. The chain rule differentiates the outside (squaring gives 2y) and then multiplies by the derivative of the inside, which is dy/dx. A plain x has inside derivative dx/dx = 1, so it needs no extra tag.',
     art: flow([{ label: 'y²', color: AMB }, { label: 'power rule: 2y', color: SKY }, { label: 'chain tag: × dy/dx', color: ROSE }], { horizontal: true, title: 'What happens to a y-term', caption: 'Power rule first, then the dy/dx tag. An x-term needs no tag because dx/dx = 1.' }),
     formula: {
-      tex: 'x^{2} + y^{2} = 25 \;\\Longrightarrow\; 2x + 2y\\,\\frac{dy}{dx} = 0',
+      tex: 'x^{2} + y^{2} = 25 \\;\\Longrightarrow\\; 2x + 2y\\,\\frac{dy}{dx} = 0',
       note: 'The x-term differentiates as usual; the y-term carries its tag; the constant 25 becomes 0.',
       parts: [
         { sym: '2x', means: 'derivative of x², no tag needed', tone: 'ok' },
@@ -295,7 +295,7 @@ const U8: LessonSlide[] = [
         { title: 'Divide', tex: '\\tfrac{dy}{dx} = -\\tfrac{2x}{2y}', lines: ['Divide by the coefficient'], tone: 'ok' },
         { title: 'Simplify', tex: '\\tfrac{dy}{dx} = -\\tfrac{x}{y}', lines: ['Cancel the 2s'], tone: 'warn' },
       ],
-      note: 'Three algebra moves, every time: collect, factor out dy/dx, divide.',
+      note: 'Three algebra moves, every time: collect, factor out dy/dx, divide. For d²y/dx², differentiate dy/dx once more and replace each new dy/dx with the formula you just found.',
     },
   },
   {
@@ -303,7 +303,7 @@ const U8: LessonSlide[] = [
     head: 'Related rates: everything depends on time',
     body: 'When x and y both change with time t, differentiate the equation with respect to t instead. Now EVERY variable picks up its own rate: x² becomes 2x·dx/dt and y² becomes 2y·dy/dt. One equation links the quantities, so its derivative links their rates.',
     why: 'The equation x² + y² = 100 is true at every moment, so both sides stay equal as time passes. Two things that are always equal must change at equal rates, so you may differentiate both sides with respect to t. Each variable is a function of time, so the chain rule gives it its own rate.',
-    art: ladder({ base: 'x', wall: 'y', hyp: '10 ft', title: 'x² + y² = 100 at every instant', caption: 'As the base slides out, the top slides down. Both lengths are functions of t.', alt: 'A 10 foot ladder leaning on a wall, with the base distance labelled x and the height labelled y' }),
+    art: ladder({ base: 'x', wall: 'y', hyp: '10 ft', title: 'x² + y² = 100 at every instant', caption: 'As the base slides out, the top slides down. Both lengths are functions of t.', alt: 'A 10 foot ladder leaning on a wall, with the base distance labeled x and the height labeled y' }),
     formula: {
       tex: '2x\\,\\frac{dx}{dt} + 2y\\,\\frac{dy}{dt} = 0',
       note: 'The time-derivative of x² + y² = 100. Each variable carries its own rate.',
@@ -416,7 +416,7 @@ const U8: LessonSlide[] = [
         { tex: '2x\\,\\tfrac{dx}{dt} + 2y\\,\\tfrac{dy}{dt} = 0', text: 'Differentiate both sides with respect to t. Both x and y change with time, so each term gets its own rate by the chain rule, and the constant 100 becomes 0.' },
         { tex: 'y = \\sqrt{100 - 36} = 8', text: 'Find the height at this moment from the original equation: when x = 6, y² = 100 − 36 = 64, so y = 8. We need y as a number before solving.' },
         { tex: '2(6)(1) + 2(8)\\,\\tfrac{dy}{dt} = 0', text: 'Plug x = 6, dx/dt = 1 and y = 8 into the differentiated equation. Now that the differentiating is finished, the numbers are safe to use.' },
-        { tex: '16\\,\\tfrac{dy}{dt} = -12 \;\\Rightarrow\; \\tfrac{dy}{dt} = -\\tfrac{3}{4}', text: 'Solve: 16 dy/dt = −12, so dy/dt = −3/4. The minus sign means y is shrinking, so the top of the ladder moves down the wall.' },
+        { tex: '16\\,\\tfrac{dy}{dt} = -12 \\;\\Rightarrow\\; \\tfrac{dy}{dt} = -\\tfrac{3}{4}', text: 'Solve: 16 dy/dt = −12, so dy/dt = −3/4. The minus sign means y is shrinking, so the top of the ladder moves down the wall.' },
       ],
       answer: '\\dfrac{dy}{dt} = -\\dfrac{3}{4}\\ \\text{ft/s (down at 0.75 ft/s)}',
     },
@@ -428,7 +428,7 @@ const U8: LessonSlide[] = [
     art: cone({ top: '6 ft', height: '12 ft', r: 'r = 2 ft', h: 'h = 4 ft', level: 1 / 3, title: 'Water in a cone: r is always h/2', caption: 'The water is a smaller cone, similar to the tank, so r/h = 6/12.', inflow: '3 ft³/min', alt: 'A conical tank 12 feet tall with top radius 6 feet, filled with water to a depth of 4 feet where the water radius is 2 feet' }),
     steps: {
       steps: [
-        { tex: '\\tfrac{r}{h} = \\tfrac{6}{12} \;\\Rightarrow\; r = \\tfrac{h}{2}', text: 'The water forms a smaller cone similar to the tank, so its radius to height ratio matches the tank: r/h = 6/12. That gives r = h/2 at every depth.' },
+        { tex: '\\tfrac{r}{h} = \\tfrac{6}{12} \\;\\Rightarrow\\; r = \\tfrac{h}{2}', text: 'The water forms a smaller cone similar to the tank, so its radius to height ratio matches the tank: r/h = 6/12. That gives r = h/2 at every depth.' },
         { tex: 'V = \\tfrac{1}{3}\\pi\\left(\\tfrac{h}{2}\\right)^{2}h = \\tfrac{\\pi}{12}h^{3}', text: 'Substitute r = h/2 into the cone volume formula. This leaves V in terms of h alone, which is exactly the variable whose rate we want.' },
         { tex: '\\tfrac{dV}{dt} = \\tfrac{\\pi}{4}h^{2}\\,\\tfrac{dh}{dt}', text: 'Differentiate with respect to t. The power rule turns h³ into 3h² and the chain rule adds dh/dt, and 3 times π/12 simplifies to π/4.' },
         { tex: '3 = \\tfrac{\\pi}{4}(16)\\,\\tfrac{dh}{dt} = 4\\pi\\,\\tfrac{dh}{dt}', text: 'Plug in dV/dt = 3 and h = 4. Then (π/4)(16) simplifies to 4π, so the equation becomes 3 = 4π times dh/dt.' },
@@ -644,7 +644,7 @@ const cubic2Fig = (): SlideArt => {
   const g: Fn = (x) => x * x * x - 6 * x * x + 9 * x;
   return art(
     'The curve x cubed minus 6x squared plus 9x with its local maximum (1, 4), inflection point (2, 2) and local minimum (3, 0) marked',
-    cap('f(x) = x³ − 6x² + 9x, fully analysed') +
+    cap('f(x) = x³ − 6x² + 9x, fully analyzed') +
       ax.body +
       ax.curve(g, AMB, 2.8) +
       mark(ax, 1, 4, 'max (1, 4)', { dy: -12, color: EMR }) +
@@ -661,11 +661,11 @@ const U9: LessonSlide[] = [
     body: 'A curve rises, falls and bends, and its derivatives tell you exactly where. Today you will locate highs and lows with f′, bends with f″, and the one spot the Mean Value Theorem promises. By the end you can sketch f(x) = x³ − 3x from its derivatives alone.',
     art: cubicSketch(),
     formula: {
-      tex: 'f\\,\\text{rises where } f\\,\\!\\prime > 0, \\quad \\text{bends up where } f\\,\\!\\prime\\prime > 0',
+      tex: 'f\\,\\text{rises where } f^{\\prime} > 0, \\quad \\text{bends up where } f^{\\prime\\prime} > 0',
       note: 'Two derivatives, two questions: which way is it going, and which way is it bending?',
       parts: [
-        { sym: 'f\\,\\!\\prime', means: 'the slope — positive rising, negative falling', tone: 'ok' },
-        { sym: 'f\\,\\!\\prime\\prime', means: 'the bend — positive concave up, negative concave down', tone: 'accent' },
+        { sym: 'f^{\\prime}', means: 'the slope — positive rising, negative falling', tone: 'ok' },
+        { sym: 'f^{\\prime\\prime}', means: 'the bend — positive concave up, negative concave down', tone: 'accent' },
       ],
     },
   },
@@ -676,10 +676,10 @@ const U9: LessonSlide[] = [
     why: 'Picture the secant line joining the two ends of the graph. Slide a parallel line toward the curve until it just touches; at that touching point the tangent has the secant slope. Continuity and differentiability are what guarantee the touching point exists, since a jump or a corner could dodge it.',
     art: mvtFig(),
     formula: {
-      tex: 'f\\,\\!\\prime(c) = \\frac{f(b) - f(a)}{b - a}',
+      tex: 'f^{\\prime}(c) = \\frac{f(b) - f(a)}{b - a}',
       note: 'Tangent slope at c equals secant slope across the whole interval.',
       parts: [
-        { sym: 'f\\,\\!\\prime(c)', means: 'the instant rate at one special point c', tone: 'warn' },
+        { sym: 'f^{\\prime}(c)', means: 'the instant rate at one special point c', tone: 'warn' },
         { sym: '\\tfrac{f(b)-f(a)}{b-a}', means: 'the average rate: rise over run between the ends', tone: 'accent' },
         { sym: 'c', means: 'strictly between a and b — the theorem promises it exists', tone: 'ok' },
       ],
@@ -692,7 +692,7 @@ const U9: LessonSlide[] = [
     why: 'At the top of a smooth hill the curve is momentarily flat, so its slope is zero, and at a sharp corner the slope does not exist. Anywhere else the slope is defined and non-zero, so you are still climbing or descending and cannot be at a peak or valley. That is why only these points need checking.',
     art: signChart(-3, 3, [{ at: -1, label: 'x = −1' }, { at: 1, label: 'x = 1' }], [{ sign: '+', word: 'rising' }, { sign: '−', word: 'falling' }, { sign: '+', word: 'rising' }], { title: 'Sign chart of f′(x) = 3x² − 3 = 3(x − 1)(x + 1)', caption: 'Test one number in each gap: f′(−2) = 9, f′(0) = −3, f′(2) = 9.', alt: 'A sign chart for the derivative 3x squared minus 3, positive left of −1, negative between −1 and 1, positive right of 1' }),
     formula: {
-      tex: 'f\\,\\!\\prime(x) = 3x^{2} - 3 = 3(x - 1)(x + 1) = 0',
+      tex: 'f^{\\prime}(x) = 3x^{2} - 3 = 3(x - 1)(x + 1) = 0',
       note: 'Factor the derivative; its zeros are the candidates for a max or min.',
       parts: [
         { sym: 'x = -1', means: 'f′ goes + to −: the curve stops rising', tone: 'ok' },
@@ -722,12 +722,12 @@ const U9: LessonSlide[] = [
     why: 'The second derivative is the derivative of the slope. If it is positive the slopes keep increasing, so tangent lines tilt more and more upward as you move right, which makes a cup shape. If it is negative the slopes keep decreasing and the curve caps over like a frown.',
     art: concavityFig(),
     formula: {
-      tex: 'f\\,\\!\\prime\\prime > 0 \\Rightarrow \\text{concave up}, \\qquad f\\,\\!\\prime\\prime < 0 \\Rightarrow \\text{concave down}',
+      tex: 'f^{\\prime\\prime} > 0 \\Rightarrow \\text{concave up}, \\qquad f^{\\prime\\prime} < 0 \\Rightarrow \\text{concave down}',
       note: 'The derivative of the slope: is the slope itself increasing or decreasing?',
       parts: [
-        { sym: 'f\\,\\!\\prime\\prime > 0', means: 'slopes are increasing — a smile', tone: 'ok' },
-        { sym: 'f\\,\\!\\prime\\prime < 0', means: 'slopes are decreasing — a frown', tone: 'bad' },
-        { sym: 'f\\,\\!\\prime\\prime = 0', means: 'a possible inflection — check that the sign flips', tone: 'warn' },
+        { sym: 'f^{\\prime\\prime} > 0', means: 'slopes are increasing — a smile', tone: 'ok' },
+        { sym: 'f^{\\prime\\prime} < 0', means: 'slopes are decreasing — a frown', tone: 'bad' },
+        { sym: 'f^{\\prime\\prime} = 0', means: 'a possible inflection — check that the sign flips', tone: 'warn' },
       ],
     },
   },
@@ -760,8 +760,8 @@ const U9: LessonSlide[] = [
       steps: [
         { tex: 'f(4) = 16,\\quad f(1) = 1', text: 'Evaluate f(x) = x² at both endpoints: f(4) = 16 and f(1) = 1. These two points are the ends of the secant line whose slope we need.' },
         { tex: '\\tfrac{f(4) - f(1)}{4 - 1} = \\tfrac{15}{3} = 5', text: 'The average rate of change is rise over run between the ends, (16 − 1)/(4 − 1) = 5. This is the secant slope, and the MVT says some tangent matches it.' },
-        { tex: 'f\\,\\!\\prime(x) = 2x', text: 'Differentiate with the power rule to get f′(x) = 2x. This gives the instant rate at any point, which we will set equal to the average rate.' },
-        { tex: '2c = 5 \;\\Rightarrow\; c = 2.5', text: 'Set f′(c) = 5, so 2c = 5 and c = 2.5. The theorem needs c strictly between 1 and 4, and 2.5 is, so it is the promised point.' },
+        { tex: 'f^{\\prime}(x) = 2x', text: 'Differentiate with the power rule to get f′(x) = 2x. This gives the instant rate at any point, which we will set equal to the average rate.' },
+        { tex: '2c = 5 \\;\\Rightarrow\\; c = 2.5', text: 'Set f′(c) = 5, so 2c = 5 and c = 2.5. The theorem needs c strictly between 1 and 4, and 2.5 is, so it is the promised point.' },
       ],
       answer: 'c = 2.5',
     },
@@ -772,9 +772,9 @@ const U9: LessonSlide[] = [
     body: 'Find the critical points of f(x) = x³ − 3x and decide whether each is a max, a min or neither. Find where f′ = 0, then use the sign of f′ on each side.',
     steps: {
       steps: [
-        { tex: 'f\\,\\!\\prime(x) = 3x^{2} - 3 = 3(x - 1)(x + 1)', text: 'Differentiate with the power rule and factor out 3. Factoring turns f′ into a product, so its zeros can be read off directly.' },
+        { tex: 'f^{\\prime}(x) = 3x^{2} - 3 = 3(x - 1)(x + 1)', text: 'Differentiate with the power rule and factor out 3. Factoring turns f′ into a product, so its zeros can be read off directly.' },
         { tex: 'x = -1,\\quad x = 1', text: 'Set f′ = 0 and solve: each factor gives one zero. The critical points are x = −1 and x = 1, the only places the slope can change sign.' },
-        { tex: 'f\\,\\!\\prime(-2) = 9 > 0,\\quad f\\,\\!\\prime(0) = -3 < 0,\\quad f\\,\\!\\prime(2) = 9 > 0', text: 'Test one point in each of the three gaps, here −2, 0 and 2, to get the sign of f′. Between critical points f′ cannot change sign, so one test point speaks for the whole gap.' },
+        { tex: 'f^{\\prime}(-2) = 9 > 0,\\quad f^{\\prime}(0) = -3 < 0,\\quad f^{\\prime}(2) = 9 > 0', text: 'Test one point in each of the three gaps, here −2, 0 and 2, to get the sign of f′. Between critical points f′ cannot change sign, so one test point speaks for the whole gap.' },
         { tex: 'f(-1) = -1 + 3 = 2', text: 'The sign goes + to − at x = −1, so the curve rose and then fell: a local max. Its height is f(−1) = −1 + 3 = 2.' },
         { tex: 'f(1) = 1 - 3 = -2', text: 'The sign goes − to + at x = 1, so the curve fell and then rose: a local min. Its height is f(1) = 1 − 3 = −2.' },
       ],
@@ -802,10 +802,10 @@ const U9: LessonSlide[] = [
     body: 'Find the inflection point of f(x) = x³ − 3x, where the curve switches from bending one way to bending the other. Use the second derivative and check that its sign really flips.',
     steps: {
       steps: [
-        { tex: 'f\\,\\!\\prime(x) = 3x^{2} - 3', text: 'Differentiate with the power rule to get f′(x) = 3x² − 3. This is the slope function, and concavity is about how this slope itself changes.' },
-        { tex: 'f\\,\\!\\prime\\prime(x) = 6x', text: 'Differentiate again to get f″(x) = 6x. The second derivative says whether the slope is increasing (concave up) or decreasing (concave down).' },
-        { tex: '6x = 0 \;\\Rightarrow\; x = 0', text: 'Set f″ = 0 to find where the bend might flip: 6x = 0 gives x = 0. A flip can only happen where f″ is zero or undefined.' },
-        { tex: 'f\\,\\!\\prime\\prime(-1) = -6 < 0,\\quad f\\,\\!\\prime\\prime(1) = 6 > 0', text: 'Test one point on each side. f″(−1) = −6 is negative and f″(1) = 6 is positive, so the sign flips and x = 0 is a true inflection, not just a zero.' },
+        { tex: 'f^{\\prime}(x) = 3x^{2} - 3', text: 'Differentiate with the power rule to get f′(x) = 3x² − 3. This is the slope function, and concavity is about how this slope itself changes.' },
+        { tex: 'f^{\\prime\\prime}(x) = 6x', text: 'Differentiate again to get f″(x) = 6x. The second derivative says whether the slope is increasing (concave up) or decreasing (concave down).' },
+        { tex: '6x = 0 \\;\\Rightarrow\\; x = 0', text: 'Set f″ = 0 to find where the bend might flip: 6x = 0 gives x = 0. A flip can only happen where f″ is zero or undefined.' },
+        { tex: 'f^{\\prime\\prime}(-1) = -6 < 0,\\quad f^{\\prime\\prime}(1) = 6 > 0', text: 'Test one point on each side. f″(−1) = −6 is negative and f″(1) = 6 is positive, so the sign flips and x = 0 is a true inflection, not just a zero.' },
         { tex: 'f(0) = 0', text: 'Find the height with f(0) = 0. An inflection point is a point on the curve, so it needs both coordinates: (0, 0).' },
       ],
       answer: '\\text{inflection point } (0, 0)',
@@ -818,9 +818,9 @@ const U9: LessonSlide[] = [
     art: quarticFig(),
     steps: {
       steps: [
-        { tex: 'f\\,\\!\\prime(x) = 4x^{3} - 12x', text: 'Differentiate with the power rule: x⁴ gives 4x³ and 6x² gives 12x. This is the slope function, which we differentiate once more.' },
-        { tex: 'f\\,\\!\\prime\\prime(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)', text: 'Differentiate again and factor: 12x² − 12 = 12(x − 1)(x + 1). Factoring shows the zeros x = ±1, where the concavity might switch.' },
-        { tex: 'f\\,\\!\\prime\\prime(-2) = 36 > 0,\\quad f\\,\\!\\prime\\prime(0) = -12 < 0,\\quad f\\,\\!\\prime\\prime(2) = 36 > 0', text: 'Test a point in each gap, since f″ cannot change sign between its zeros. It is positive at −2, negative at 0 and positive at 2, so the curve is concave up outside ±1.' },
+        { tex: 'f^{\\prime}(x) = 4x^{3} - 12x', text: 'Differentiate with the power rule: x⁴ gives 4x³ and 6x² gives 12x. This is the slope function, which we differentiate once more.' },
+        { tex: 'f^{\\prime\\prime}(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)', text: 'Differentiate again and factor: 12x² − 12 = 12(x − 1)(x + 1). Factoring shows the zeros x = ±1, where the concavity might switch.' },
+        { tex: 'f^{\\prime\\prime}(-2) = 36 > 0,\\quad f^{\\prime\\prime}(0) = -12 < 0,\\quad f^{\\prime\\prime}(2) = 36 > 0', text: 'Test a point in each gap, since f″ cannot change sign between its zeros. It is positive at −2, negative at 0 and positive at 2, so the curve is concave up outside ±1.' },
         { tex: 'f(\\pm 1) = 1 - 6 = -5', text: 'Because f″ changes sign at x = ±1, both are inflection points. Their height is f(±1) = 1 − 6 = −5, matching the dots on the graph.' },
       ],
       answer: '\\text{concave up on } (-\\infty, -1) \\cup (1, \\infty)',
@@ -832,9 +832,9 @@ const U9: LessonSlide[] = [
     body: 'Classify the critical points of x³ − 3x without drawing a sign chart. Plug each critical point into f″ and read the sign.',
     steps: {
       steps: [
-        { tex: 'f\\,\\!\\prime\\prime(x) = 6x', text: 'Differentiate twice to get f″(x) = 6x. The second derivative tells which way the curve bends at each critical point, so no sign chart is needed.' },
-        { tex: 'f\\,\\!\\prime\\prime(-1) = -6 < 0', text: 'At the critical point x = −1, f″ = −6 is negative, so the curve is concave down there. A flat spot that bends down is the top of a hill: a local MAX.' },
-        { tex: 'f\\,\\!\\prime\\prime(1) = 6 > 0', text: 'At x = 1, f″ = 6 is positive, so the curve is concave up. A flat spot that bends up is the bottom of a valley: a local MIN.' },
+        { tex: 'f^{\\prime\\prime}(x) = 6x', text: 'Differentiate twice to get f″(x) = 6x. The second derivative tells which way the curve bends at each critical point, so no sign chart is needed.' },
+        { tex: 'f^{\\prime\\prime}(-1) = -6 < 0', text: 'At the critical point x = −1, f″ = −6 is negative, so the curve is concave down there. A flat spot that bends down is the top of a hill: a local MAX.' },
+        { tex: 'f^{\\prime\\prime}(1) = 6 > 0', text: 'At x = 1, f″ = 6 is positive, so the curve is concave up. A flat spot that bends up is the bottom of a valley: a local MIN. If f″ had been 0, the test would say nothing and you would go back to the sign chart.' },
       ],
       answer: '\\text{max at } x = -1,\\ \\text{min at } x = 1',
     },
@@ -848,7 +848,7 @@ const U9: LessonSlide[] = [
       steps: [
         { tex: '\\tfrac{150 - 0}{2 - 0} = 75 \\ \\text{mph}', text: 'Average speed is total distance over total time: 150 miles in 2 hours is 75 mph. This is the slope of the straight line joining the ends of the position graph.' },
         { tex: 's \\ \\text{continuous and differentiable}', text: 'Position is continuous and differentiable, because a car cannot teleport or change speed instantly, so the hypotheses of the Mean Value Theorem are met.' },
-        { tex: 's\\,\\!\\prime(c) = 75 \\ \\text{for some } c \\in (0, 2)', text: 'The MVT then gives a time c where the instant rate s′(c) equals the average rate. So at some instant the speedometer read exactly 75 mph.' },
+        { tex: 's^{\\prime}(c) = 75 \\ \\text{for some } c \\in (0, 2)', text: 'The MVT then gives a time c where the instant rate s′(c) equals the average rate. So at some instant the speedometer read exactly 75 mph.' },
         { tex: '75 > 70', text: 'Compare with the limit: 75 is bigger than 70, so at that instant the driver was speeding and the claim of never exceeding the limit fails.' },
       ],
       answer: '\\text{No: at some moment the speed was exactly 75 mph}',
@@ -872,8 +872,8 @@ const U9: LessonSlide[] = [
     body: 'y = x³ has f′(0) = 0, but 0 is not a max or a min: the curve just flattens for an instant and keeps climbing. f′ is positive on both sides. Always check that the sign of f′ actually changes before you call a critical point a max or min.',
     compare: {
       cols: [
-        { title: 'Assumed', tex: 'f\\,\\!\\prime(0) = 0 \\Rightarrow \\text{extreme}', lines: ['Skips the sign check', 'Wrong for y = x³'], tone: 'bad' },
-        { title: 'Checked', tex: 'f\\,\\!\\prime = 3x^{2} \\ge 0 \\text{ both sides}', lines: ['No sign change', 'Neither max nor min'], tone: 'ok' },
+        { title: 'Assumed', tex: 'f^{\\prime}(0) = 0 \\Rightarrow \\text{extreme}', lines: ['Skips the sign check', 'Wrong for y = x³'], tone: 'bad' },
+        { title: 'Checked', tex: 'f^{\\prime} = 3x^{2} \\ge 0 \\text{ both sides}', lines: ['No sign change', 'Neither max nor min'], tone: 'ok' },
       ],
       note: 'Critical point means candidate. The sign chart decides.',
     },
@@ -892,16 +892,16 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'challenge',
-    head: 'Extra credit: analyse f(x) = x³ − 6x² + 9x completely',
+    head: 'Extra credit: analyze f(x) = x³ − 6x² + 9x completely',
     body: 'Find every local extreme and the inflection point of f(x) = x³ − 6x² + 9x. Use f′ for the highs and lows and f″ for the bend.',
     art: cubic2Fig(),
     steps: {
       steps: [
-        { tex: 'f\\,\\!\\prime(x) = 3x^{2} - 12x + 9 = 3(x - 1)(x - 3)', text: 'Differentiate with the power rule and factor out 3, giving 3(x − 1)(x − 3). The zeros x = 1 and x = 3 are the critical points.' },
-        { tex: 'f\\,\\!\\prime(0) = 9 > 0,\\quad f\\,\\!\\prime(2) = -3 < 0,\\quad f\\,\\!\\prime(4) = 9 > 0', text: 'Test one point in each gap: f′(0) = 9, f′(2) = −3 and f′(4) = 9. The signs + − + show f rising, then falling, then rising.' },
+        { tex: 'f^{\\prime}(x) = 3x^{2} - 12x + 9 = 3(x - 1)(x - 3)', text: 'Differentiate with the power rule and factor out 3, giving 3(x − 1)(x − 3). The zeros x = 1 and x = 3 are the critical points.' },
+        { tex: 'f^{\\prime}(0) = 9 > 0,\\quad f^{\\prime}(2) = -3 < 0,\\quad f^{\\prime}(4) = 9 > 0', text: 'Test one point in each gap: f′(0) = 9, f′(2) = −3 and f′(4) = 9. The signs + − + show f rising, then falling, then rising.' },
         { tex: 'f(1) = 1 - 6 + 9 = 4', text: 'The sign goes + to − at x = 1, so f stops rising and starts falling: a local max, of height f(1) = 1 − 6 + 9 = 4.' },
         { tex: 'f(3) = 27 - 54 + 27 = 0', text: 'The sign goes − to + at x = 3, so f stops falling and starts rising: a local min, of height f(3) = 27 − 54 + 27 = 0.' },
-        { tex: 'f\\,\\!\\prime\\prime(x) = 6x - 12 = 0 \;\\Rightarrow\; x = 2', text: 'Differentiate again: f″(x) = 6x − 12 is zero at x = 2, negative before it and positive after, so the concavity flips there.' },
+        { tex: 'f^{\\prime\\prime}(x) = 6x - 12 = 0 \\;\\Rightarrow\\; x = 2', text: 'Differentiate again: f″(x) = 6x − 12 is zero at x = 2, negative before it and positive after, so the concavity flips there.' },
         { tex: 'f(2) = 8 - 24 + 18 = 2', text: 'Because the concavity flips, x = 2 is an inflection point. Its height is f(2) = 8 − 24 + 18 = 2, so the point is (2, 2), halfway between the max and the min.' },
       ],
       answer: '\\text{max } (1, 4),\\ \\text{min } (3, 0),\\ \\text{inflection } (2, 2)',
@@ -931,7 +931,7 @@ const areaParabola = (): SlideArt => {
   const ax = grid({ x: [0, 220], y: [0, 12] }, { x: [50, 100, 150, 200] , y: [4, 8, 12] }, { xLabel: 'x (m)', yLabel: 'area, thousands of m²' });
   const A: Fn = (x) => (200 * x - x * x) / 1000;
   return art(
-    'The area of a rectangular pen with 400 metres of fence, plotted against one side x: a parabola peaking at x = 100 with area 10,000 square metres',
+    'The area of a rectangular pen with 400 meters of fence, plotted against one side x: a parabola peaking at x = 100 with area 10,000 square meters',
     cap('A(x) = x(200 − x): the biggest pen') +
       ax.body +
       ax.curve((x) => (x <= 200 ? A(x) : NaN), AMB, 2.8) +
@@ -950,7 +950,7 @@ const penFig = (): SlideArt => {
   b += text(84, 134, '200 − x', { size: 13, fill: EMR, anchor: 'end' }) + text(316, 134, '200 − x', { size: 13, fill: EMR, anchor: 'start' });
   b += text(200, 134, 'A = x(200 − x)', { size: 15, fill: VIO });
   b += text(200, 244, 'two variables in, one variable out', { size: 11, op: 0.7 });
-  return art('A rectangle with the top and bottom sides labelled x and the left and right sides labelled 200 minus x, with its area written inside', b, 'The constraint turns y into 200 − x, so the area depends on x alone.');
+  return art('A rectangle with the top and bottom sides labeled x and the left and right sides labeled 200 minus x, with its area written inside', b, 'The constraint turns y into 200 − x, so the area depends on x alone.');
 };
 
 const boxCurve = (): SlideArt => {
@@ -1023,11 +1023,11 @@ const U10: LessonSlide[] = [
     body: 'Optimization means finding the biggest or smallest value of something real: the most area, the least material. Motion means reading velocity and acceleration from a position function. Both run on the same engine: a derivative set to zero tells you where something stops changing.',
     art: areaParabola(),
     formula: {
-      tex: 'A(x) = 200x - x^{2}, \\qquad A\\,\\!\\prime(x) = 200 - 2x = 0 \;\\Rightarrow\; x = 100',
+      tex: 'A(x) = 200x - x^{2}, \\qquad A^{\\prime}(x) = 200 - 2x = 0 \\;\\Rightarrow\\; x = 100',
       note: 'The pen with 400 m of fence is biggest when it is a 100 m square: 10,000 m².',
       parts: [
         { sym: 'A(x)', means: 'the quantity to optimize, in ONE variable', tone: 'accent' },
-        { sym: 'A\\,\\!\\prime = 0', means: 'the top of the hill: area stops growing', tone: 'ok' },
+        { sym: 'A^{\\prime} = 0', means: 'the top of the hill: area stops growing', tone: 'ok' },
         { sym: 'x = 100', means: 'the critical point, then check it is a max', tone: 'warn' },
       ],
     },
@@ -1039,7 +1039,7 @@ const U10: LessonSlide[] = [
     why: 'Calculus differentiates a function of one variable, so the constraint is needed to turn two variables into one. The fence length ties y to x, so the area depends on x alone. At the best x the area curve is at the top of a hill, where its slope A′ is zero.',
     art: penFig(),
     formula: {
-      tex: '2x + 2y = 400 \;\\Rightarrow\; y = 200 - x \;\\Rightarrow\; A = x(200 - x)',
+      tex: '2x + 2y = 400 \\;\\Rightarrow\\; y = 200 - x \\;\\Rightarrow\\; A = x(200 - x)',
       note: 'Constraint, substitute, differentiate. The constraint is what removes the second variable.',
       parts: [
         { sym: '2x + 2y = 400', means: 'the constraint: a fixed amount of fence', tone: 'accent' },
@@ -1070,7 +1070,7 @@ const U10: LessonSlide[] = [
     why: 'Velocity is how fast position changes, so it is the derivative of position, and acceleration is how fast velocity changes, so it is the derivative of velocity. The sign carries direction: if s is increasing then v is positive and the particle moves right. Speed ignores direction, so it is |v|.',
     art: flow([{ label: 's(t) position', color: SKY }, { label: 'v(t) = s′(t) velocity', color: AMB }, { label: 'a(t) = v′(t) acceleration', color: ROSE }], { horizontal: true, title: 'Differentiate to move right along the chain', caption: 'Each arrow is one derivative. Speed is the absolute value of v.' }),
     formula: {
-      tex: 'v(t) = s\\,\\!\\prime(t), \\qquad a(t) = v\\,\\!\\prime(t) = s\\,\\!\\prime\\prime(t), \\qquad \\text{speed} = |v(t)|',
+      tex: 'v(t) = s^{\\prime}(t), \\qquad a(t) = v^{\\prime}(t) = s^{\\prime\\prime}(t), \\qquad \\text{speed} = |v(t)|',
       note: 'Velocity has a direction; speed does not.',
       parts: [
         { sym: 'v > 0', means: 'moving right (or up)', tone: 'ok' },
@@ -1119,10 +1119,10 @@ const U10: LessonSlide[] = [
     body: 'You have 400 m of fence for a rectangular pen. What dimensions give the largest area? Write the area, use the fence constraint to reach one variable, then set the derivative to zero.',
     steps: {
       steps: [
-        { tex: '2x + 2y = 400 \;\\Rightarrow\; y = 200 - x', text: 'The fence is 400 m in total, so the perimeter equation 2x + 2y = 400 is the constraint. Solve it for y to get y = 200 − x, which will remove one variable.' },
+        { tex: '2x + 2y = 400 \\;\\Rightarrow\\; y = 200 - x', text: 'The fence is 400 m in total, so the perimeter equation 2x + 2y = 400 is the constraint. Solve it for y to get y = 200 − x, which will remove one variable.' },
         { tex: 'A = x(200 - x) = 200x - x^{2}', text: 'Put y = 200 − x into the area formula A = xy. That gives A in terms of x alone, which is what we need in order to differentiate.' },
-        { tex: 'A\\,\\!\\prime = 200 - 2x = 0 \;\\Rightarrow\; x = 100', text: 'Differentiate with the power rule and set A′ = 0, because the top of the area curve has a flat tangent. 200 − 2x = 0 gives x = 100.' },
-        { tex: 'A\\,\\!\\prime\\prime = -2 < 0', text: 'Check the second derivative: A″ = −2 is negative, so the area graph is concave down at x = 100. That makes the critical point a maximum, not a minimum.' },
+        { tex: 'A^{\\prime} = 200 - 2x = 0 \\;\\Rightarrow\\; x = 100', text: 'Differentiate with the power rule and set A′ = 0, because the top of the area curve has a flat tangent. 200 − 2x = 0 gives x = 100.' },
+        { tex: 'A^{\\prime\\prime} = -2 < 0', text: 'Check the second derivative: A″ = −2 is negative, so the area graph is concave down at x = 100. That makes the critical point a maximum, not a minimum.' },
         { tex: 'y = 200 - 100 = 100,\\quad A = 100 \\cdot 100 = 10{,}000', text: 'Back-substitute to find y = 200 − 100 = 100, and multiply to get the area 100 × 100 = 10,000. The best pen is a square.' },
       ],
       answer: '100\\ \\text{m} \\times 100\\ \\text{m},\\ \\text{area } 10{,}000\\ \\text{m}^{2}',
@@ -1135,9 +1135,9 @@ const U10: LessonSlide[] = [
     art: riverPen(),
     steps: {
       steps: [
-        { tex: '2x + y = 120 \;\\Rightarrow\; y = 120 - 2x', text: 'The river replaces one side, so only three sides need fence: two of length x and one of length y. The constraint is 2x + y = 120, so y = 120 − 2x.' },
+        { tex: '2x + y = 120 \\;\\Rightarrow\\; y = 120 - 2x', text: 'The river replaces one side, so only three sides need fence: two of length x and one of length y. The constraint is 2x + y = 120, so y = 120 − 2x.' },
         { tex: 'A = x(120 - 2x) = 120x - 2x^{2}', text: 'Substitute y into the area A = xy to get A = x(120 − 2x) = 120x − 2x². Now A depends on x alone and can be differentiated.' },
-        { tex: 'A\\,\\!\\prime = 120 - 4x = 0 \;\\Rightarrow\; x = 30', text: 'Differentiate with the power rule and set A′ = 0 to find the flat top of the area curve: 120 − 4x = 0 gives x = 30.' },
+        { tex: 'A^{\\prime} = 120 - 4x = 0 \\;\\Rightarrow\\; x = 30', text: 'Differentiate with the power rule and set A′ = 0 to find the flat top of the area curve: 120 − 4x = 0 gives x = 30.' },
         { tex: 'y = 120 - 60 = 60', text: 'Go back to the constraint to find the third side: y = 120 − 2(30) = 60. This is the side parallel to the river.' },
         { tex: 'A = 30 \\cdot 60 = 1800', text: 'Multiply 30 × 60 to get the area 1800 m². The second derivative A″ = −4 is negative, which confirms this is a maximum.' },
       ],
@@ -1151,7 +1151,7 @@ const U10: LessonSlide[] = [
     steps: {
       steps: [
         { tex: 'V = x(12 - 2x)^{2},\\quad 0 < x < 6', text: 'The cut-out squares have side x, so the base is 12 − 2x on each side and the height is x. The volume is V = x(12 − 2x)², and x must stay between 0 and 6.' },
-        { tex: 'V\\,\\!\\prime = (12 - 2x)^{2} + x \\cdot 2(12 - 2x)(-2)', text: 'Differentiate with the product rule: (first)′ times second, plus first times (second)′. The chain rule handles the squared bracket, which gives 2(12 − 2x)(−2).' },
+        { tex: 'V^{\\prime} = (12 - 2x)^{2} + x \\cdot 2(12 - 2x)(-2)', text: 'Differentiate with the product rule: (first)′ times second, plus first times (second)′. The chain rule handles the squared bracket, which gives 2(12 − 2x)(−2).' },
         { tex: '= (12 - 2x)\\big[(12 - 2x) - 4x\\big] = (12 - 2x)(12 - 6x)', text: 'Factor out the common (12 − 2x) from both terms. A product of factors is easy to set to zero, because each factor can be zero separately.' },
         { tex: '12 - 2x = 0 \\Rightarrow x = 6, \\qquad 12 - 6x = 0 \\Rightarrow x = 2', text: 'Set each factor to zero: x = 6 and x = 2. But x = 6 uses up the whole sheet and leaves no box (V = 0), so only x = 2 is a real candidate.' },
         { tex: 'V(2) = 2 \\cdot 8^{2} = 128', text: 'Evaluate V(2) = 2 · 8² = 128. The base is 12 − 4 = 8 on each side, so the box is 8 by 8 by 2, and 128 beats the zero at both ends of the domain.' },
@@ -1178,10 +1178,10 @@ const U10: LessonSlide[] = [
     body: 'A particle moves along a line with s(t) = t³ − 6t² + 9t for t ≥ 0. When is it at rest? Find the velocity, then solve for where it is zero.',
     steps: {
       steps: [
-        { tex: 'v(t) = s\\,\\!\\prime(t) = 3t^{2} - 12t + 9', text: 'Velocity is the derivative of position, so differentiate s(t) = t³ − 6t² + 9t with the power rule. This gives v(t) = 3t² − 12t + 9.' },
+        { tex: 'v(t) = s^{\\prime}(t) = 3t^{2} - 12t + 9', text: 'Velocity is the derivative of position, so differentiate s(t) = t³ − 6t² + 9t with the power rule. This gives v(t) = 3t² − 12t + 9.' },
         { tex: '= 3(t^{2} - 4t + 3)', text: 'The particle is at rest when v = 0. Pull out the common factor 3 first, which does not change where v is zero but makes the factoring easier.' },
         { tex: '= 3(t - 1)(t - 3)', text: 'Factor the quadratic t² − 4t + 3 into two brackets whose constants multiply to 3 and add to −4, namely −1 and −3.' },
-        { tex: 'v = 0 \;\\Rightarrow\; t = 1 \\text{ or } t = 3', text: 'Set each factor to zero, since a product is zero only when one of its factors is. So v = 0 at t = 1 and t = 3, the only instants the particle is at rest.' },
+        { tex: 'v = 0 \\;\\Rightarrow\\; t = 1 \\text{ or } t = 3', text: 'Set each factor to zero, since a product is zero only when one of its factors is. So v = 0 at t = 1 and t = 3, the only instants the particle is at rest.' },
       ],
       answer: 't = 1\\ \\text{and}\\ t = 3',
     },
@@ -1193,9 +1193,9 @@ const U10: LessonSlide[] = [
     steps: {
       steps: [
         { tex: 'v(4) = 3(4)^{2} - 12(4) + 9 = 48 - 48 + 9 = 9', text: 'Evaluate the velocity at t = 4: 3(16) − 48 + 9 = 9. It is positive, so the particle is moving to the right at that moment.' },
-        { tex: 'a(t) = v\\,\\!\\prime(t) = 6t - 12', text: 'Differentiate the velocity to get the acceleration, since a = v′. The power rule gives a(t) = 6t − 12.' },
+        { tex: 'a(t) = v^{\\prime}(t) = 6t - 12', text: 'Differentiate the velocity to get the acceleration, since a = v′. The power rule gives a(t) = 6t − 12.' },
         { tex: 'a(4) = 24 - 12 = 12', text: 'Evaluate a(4) = 24 − 12 = 12. The acceleration is positive, so the velocity is increasing at that moment.' },
-        { tex: '(+)(+) \;\\Rightarrow\; \\text{speeding up}', text: 'Compare the signs: v and a are both positive. When velocity and acceleration have the same sign, the push is along the motion, so the particle is speeding up.' },
+        { tex: '(+)(+) \\;\\Rightarrow\\; \\text{speeding up}', text: 'Compare the signs: v and a are both positive. When velocity and acceleration have the same sign, the push is along the motion, so the particle is speeding up.' },
       ],
       answer: '\\text{speeding up: } v = 9 \\text{ and } a = 12 \\text{ share a sign}',
     },
@@ -1265,7 +1265,7 @@ const U10: LessonSlide[] = [
     steps: {
       steps: [
         { tex: 'v(t) = (t - 1)(t - 3)', text: 'Factor v to find where it changes sign. It is a parabola opening up with zeros at 1 and 3, so v is positive outside [1, 3] and negative between.' },
-        { tex: 'a(t) = v\\,\\!\\prime(t) = 2t - 4', text: 'Acceleration is the slope of the v graph: negative before t = 2, positive after.' },
+        { tex: 'a(t) = v^{\\prime}(t) = 2t - 4', text: 'Acceleration is the slope of the v graph: negative before t = 2, positive after.' },
         { tex: '0 \\le t < 1:\\ v > 0,\\ a < 0', text: 'On 0 ≤ t < 1, v is positive but a is negative. Opposite signs mean the acceleration pushes against the motion, so the particle is slowing down.' },
         { tex: '1 < t < 2:\\ v < 0,\\ a < 0', text: 'On 1 < t < 2, v is negative and a is negative. Same signs mean the push is along the motion, so the particle is speeding up while moving left.' },
         { tex: '2 < t < 3:\\ v < 0,\\ a > 0', text: 'On 2 < t < 3, v is still negative but a is now positive. Opposite signs again, so the particle slows down as it approaches its turn-around at t = 3.' },
@@ -1405,7 +1405,7 @@ const U11: LessonSlide[] = [
     head: 'Left, right or midpoint',
     body: 'A LEFT sum reads each height at the left edge of its strip, a RIGHT sum at the right edge, a MIDPOINT sum at the middle. For a rising curve, left underestimates and right overestimates, and the truth sits between them. Midpoint is usually closest.',
     why: 'For a rising curve a left rectangle uses the smallest height on its strip, so it sits under the curve, and a right rectangle uses the largest, so it pokes above. The true area is trapped between them. A midpoint rectangle overshoots on one half of its strip and undershoots on the other, so the errors nearly cancel.',
-    art: sqFig(4, 'mid', 'Midpoint sum, n = 4: heights at the strip centres', 'M₄ = 2.625', 'Each rectangle overshoots on one side and falls short on the other, and the errors nearly cancel.', 'Four rectangles under the parabola from 0 to 2, each with its height taken at the middle of its strip, crossing the curve'),
+    art: sqFig(4, 'mid', 'Midpoint sum, n = 4: heights at the strip centers', 'M₄ = 2.625', 'Each rectangle overshoots on one side and falls short on the other, and the errors nearly cancel.', 'Four rectangles under the parabola from 0 to 2, each with its height taken at the middle of its strip, crossing the curve'),
     compare: {
       cols: [
         { title: 'Left', tex: 'f(x_{i-1})\\,\\Delta x', lines: ['Heights 0, 0.25, 1, 2.25', 'L₄ = 1.75, too low'], tone: 'accent' },
@@ -1420,7 +1420,7 @@ const U11: LessonSlide[] = [
     head: 'Let the strips shrink: the definite integral',
     body: 'As n grows, the rectangles get skinny and the gaps between left, right and the curve close up. With n = 16 the left sum is already 2.42 and the right sum 2.92, squeezing toward 8/3 ≈ 2.67. The limit as n → ∞ is the DEFINITE INTEGRAL, written ∫₀² x² dx.',
     why: 'With strips of width Δx, the gap between the right sum and the left sum is exactly (f(b) − f(a))·Δx, because every rectangle except one end cancels in the difference. Halving the width halves the gap. So the gap shrinks to zero as n grows, trapping a single number between the two sums.',
-    art: sqFig(16, 'left', 'Left sum with n = 16: the gaps are closing', 'L₁₆ ≈ 2.42', 'Sixteen thin rectangles. Compare with the four fat ones two slides ago: much less is missing.', 'Sixteen thin rectangles under the parabola from 0 to 2, following the curve closely with only slivers of white above them'),
+    art: sqFig(16, 'left', 'Left sum with n = 16: the gaps are closing', 'L₁₆ ≈ 2.42', 'Sixteen thin rectangles. Compare with the four fat ones on the first slide: much less is missing.', 'Sixteen thin rectangles under the parabola from 0 to 2, following the curve closely with only slivers of white above them'),
     formula: {
       tex: '\\int_{0}^{2} x^{2}\\,dx = \\lim_{n\\to\\infty} L_n = \\lim_{n\\to\\infty} R_n = \\frac{8}{3}',
       note: 'Left and right sums pinch together, and their common limit is the integral.',
@@ -1450,7 +1450,7 @@ const U11: LessonSlide[] = [
     kind: 'concept',
     head: 'Properties, and geometry shortcuts',
     body: 'Integrals obey simple rules: ∫ₐᵃ f = 0, swapping the limits flips the sign, constants pull out front, and ∫ₐᵇ + ∫ᵇᶜ = ∫ₐᶜ. And if f is a familiar shape, a line or a half circle, compute the integral with geometry: ∫₀⁴ 2x dx is a triangle with base 4 and height 8, so it is 16.',
-    why: 'Each rule comes straight from the sum of rectangles. A zero-width interval has no strips, so the sum is 0. Swapping the limits makes Δx = (a − b)/n negative, which flips the sign. Doubling every height doubles every rectangle, so constants pull out, and two neighbouring intervals just put their strips side by side.',
+    why: 'Each rule comes straight from the sum of rectangles. A zero-width interval has no strips, so the sum is 0. Swapping the limits makes Δx = (a − b)/n negative, which flips the sign. Doubling every height doubles every rectangle, so constants pull out, and two neighboring intervals just put their strips side by side.',
     art: triFig(),
     formula: {
       tex: '\\int_{0}^{4} 2x\\,dx = \\tfrac{1}{2}\\cdot 4 \\cdot 8 = 16',
@@ -1524,7 +1524,7 @@ const U11: LessonSlide[] = [
     art: trapFig(),
     steps: {
       steps: [
-        { tex: 'T_n = \\tfrac{\\Delta x}{2}\\big[f(x_0) + 2f(x_1) + \\cdots + 2f(x_{n-1}) + f(x_n)\\big]', text: 'Each trapezoid has area (Δx/2)(left height + right height). Adding them, every interior height is shared by two neighbours, so it appears twice and the end heights once.' },
+        { tex: 'T_n = \\tfrac{\\Delta x}{2}\\big[f(x_0) + 2f(x_1) + \\cdots + 2f(x_{n-1}) + f(x_n)\\big]', text: 'Each trapezoid has area (Δx/2)(left height + right height). Adding them, every interior height is shared by two neighbors, so it appears twice and the end heights once.' },
         { tex: '\\tfrac{0.5}{2} = 0.25', text: 'Compute half the strip width: 0.5/2 = 0.25. This is the common factor that sits outside the bracket.' },
         { tex: '0 + 2(0.25) + 2(1) + 2(2.25) + 4 = 0 + 0.5 + 2 + 4.5 + 4 = 11', text: 'Evaluate the bracket using f(x) = x²: f(0) = 0, f(0.5) = 0.25, f(1) = 1, f(1.5) = 2.25 and f(2) = 4, doubling the three interior ones to get a total of 11.' },
         { tex: 'T_4 = 0.25 \\times 11 = 2.75', text: 'Multiply the half-width 0.25 by the bracket 11 to get T₄ = 2.75. It sits between the left and right sums, and is closer to the true area 2.667.' },
@@ -1566,8 +1566,8 @@ const U11: LessonSlide[] = [
     body: 'Compute the integral of (x − 1) from 0 to 3 using geometry only. Sketch the line, split where it crosses the axis, and use triangle areas.',
     steps: {
       steps: [
-        { tex: 'x - 1 = 0 \;\\Rightarrow\; x = 1', text: 'The line y = x − 1 crosses the axis at x = 1, so the region switches from below the axis to above it. Split the integral there so each piece is one triangle.' },
-        { tex: '\\tfrac{1}{2}(1)(1) = 0.5 \;\\to\; -0.5', text: 'From 0 to 1 the line is below the axis, forming a triangle with base 1 and height 1, area 0.5. Below the axis counts negative, so it contributes −0.5.' },
+        { tex: 'x - 1 = 0 \\;\\Rightarrow\\; x = 1', text: 'The line y = x − 1 crosses the axis at x = 1, so the region switches from below the axis to above it. Split the integral there so each piece is one triangle.' },
+        { tex: '\\tfrac{1}{2}(1)(1) = 0.5 \\;\\to\\; -0.5', text: 'From 0 to 1 the line is below the axis, forming a triangle with base 1 and height 1, area 0.5. Below the axis counts negative, so it contributes −0.5.' },
         { tex: '\\tfrac{1}{2}(2)(2) = 2', text: 'From 1 to 3 the line is above the axis, forming a triangle with base 2 and height 2, area ½ · 2 · 2 = 2, which counts as positive.' },
         { tex: '-0.5 + 2 = 1.5', text: 'Add the signed pieces: −0.5 + 2 = 1.5. The integral is signed area, so the part below the axis cancels part of the part above.' },
       ],
@@ -1577,11 +1577,12 @@ const U11: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Rising curve: left is low, right is high',
-    body: 'When f is increasing, every left rectangle sits under the curve and every right rectangle pokes above it, so L < true < R. For a decreasing curve the roles swap. Knowing which way the error goes lets you sanity-check an estimate in one glance.',
+    body: 'When f is increasing, every left rectangle sits under the curve and every right rectangle pokes above it, so L < true < R. For a decreasing curve the roles swap. For trapezoids the BEND decides instead: under a frown the slanted tops cut below the curve, and over a cup they pass above it.',
     compare: {
       cols: [
         { title: 'f increasing', lines: ['Left sum: underestimate', 'Right sum: overestimate'], tone: 'ok' },
         { title: 'f decreasing', lines: ['Left sum: overestimate', 'Right sum: underestimate'], tone: 'accent' },
+        { title: 'Trapezoids', lines: ['Concave up: overestimate', 'Concave down: underestimate'], tone: 'warn' },
       ],
       note: 'The right sum minus the left sum is always [f(b) − f(a)]·Δx, which shrinks to zero as n grows.',
     },
@@ -1652,7 +1653,7 @@ const U11: LessonSlide[] = [
       head: ['Method on x², [0, 2], n = 4', 'Value'],
       rows: [['Left sum L₄', '1.75'], ['Right sum R₄', '3.75'], ['Midpoint sum M₄', '2.625'], ['Trapezoid T₄', '2.75'], ['Exact integral', '8/3 ≈ 2.667']],
       mark: 4,
-      note: 'Every estimate brackets the same exact value.',
+      note: 'Every estimate is aiming at the same exact value.',
     },
   },
 ];
@@ -1687,7 +1688,7 @@ const familyFig = (): SlideArt => {
 const cosFig = (): SlideArt => {
   const ax = grid({ x: [0, 3.4], y: [-1.5, 1.5] }, { x: [Math.PI / 2, Math.PI], y: [-1, 1] }, { tickText: (v, axis) => (axis === 'x' ? (v > 2 ? 'π' : 'π/2') : String(v)) });
   return art(
-    'The cosine curve from 0 to pi, with the region between 0 and pi over 2 shaded and labelled area 1',
+    'The cosine curve from 0 to pi, with the region between 0 and pi over 2 shaded and labeled area 1',
     cap('∫₀^(π/2) cos x dx = sin(π/2) − sin 0 = 1') + ax.body + shade(ax, Math.cos, () => 0, 0, Math.PI / 2, EMR, '44') + ax.curve(Math.cos, AMB, 2.8) + at(ax, 0.72, 0.42, 'area 1', { size: 14, color: EMR }) + at(ax, 2.5, 0.9, 'y = cos x', { color: AMB, size: 12 }),
     'The antiderivative of cos x is sin x, and sin rises from 0 to 1 across this interval.',
   );
@@ -1715,7 +1716,7 @@ const ftc1Fig = (): SlideArt => {
   const ax = grid({ x: [0, 4.6], y: [0, 7] }, { x: [1, 2, 3, 4], y: [2, 4, 6] });
   const f: Fn = (t) => (t * t) / 4 + 1;
   return art(
-    'A curve with the region under it shaded from 0 up to a movable right edge x, labelled g of x equals the area so far',
+    'A curve with the region under it shaded from 0 up to a movable right edge x, labeled g of x equals the area so far',
     cap('g(x) = ∫₀ˣ f(t) dt accumulates area as x moves right') +
       ax.body +
       shade(ax, f, () => 0, 0, 2.5, SKY, '44') +
@@ -1734,7 +1735,7 @@ const recipFig = (): SlideArt => {
   const f: Fn = (x) => 1 / x;
   const E = Math.E;
   return art(
-    'The curve y equals 1 over x with the region from 1 to e shaded and labelled area 1',
+    'The curve y equals 1 over x with the region from 1 to e shaded and labeled area 1',
     cap('∫₁ᵉ (1/x) dx = ln e − ln 1 = 1') +
       ax.body +
       shade(ax, f, () => 0, 1, E, AMB, '44') +
@@ -1750,7 +1751,7 @@ const recipFig = (): SlideArt => {
 const rateFig = (): SlideArt => {
   const ax = grid({ x: [0, 5.6], y: [0, 22] }, { x: [1, 2, 3, 4, 5], y: [10, 20] }, { xLabel: 't (min)', yLabel: 'L/min' });
   return art(
-    'The rate line r equals 4t from 0 to 5 minutes, with the triangle beneath it shaded and labelled 50 litres',
+    'The rate line r equals 4t from 0 to 5 minutes, with the triangle beneath it shaded and labeled 50 liters',
     cap('Rate r(t) = 4t: the area under it is the total') +
       ax.body +
       shade(ax, (t) => 4 * t, () => 0, 0, 5, SKY, '33') +
@@ -1766,7 +1767,7 @@ const rootFig = (): SlideArt => {
   const ax = grid({ x: [0, 4.6], y: [0, 7] }, { x: [1, 2, 3, 4], y: [2, 4, 6] });
   const f: Fn = (x) => 3 * Math.sqrt(x);
   return art(
-    'The curve y equals 3 root x with the region from 1 to 4 shaded and labelled area 14',
+    'The curve y equals 3 root x with the region from 1 to 4 shaded and labeled area 14',
     cap('∫₁⁴ 3√x dx = 2x^(3/2) from 1 to 4 = 16 − 2 = 14') +
       ax.body +
       shade(ax, f, () => 0, 1, 4, EMR, '44') +
@@ -1786,7 +1787,7 @@ const U12: LessonSlide[] = [
     body: 'An antiderivative of f is any function whose derivative is f. The Fundamental Theorem says that is all you need to find an area exactly: evaluate the antiderivative at the top limit, subtract its value at the bottom. Today you learn to find antiderivatives and use F(b) − F(a).',
     art: areaX2(),
     formula: {
-      tex: '\\int_{a}^{b} f(x)\\,dx = F(b) - F(a), \\qquad F\\,\\!\\prime = f',
+      tex: '\\int_{a}^{b} f(x)\\,dx = F(b) - F(a), \\qquad F^{\\prime} = f',
       note: 'The Fundamental Theorem of Calculus, part 2.',
       parts: [
         { sym: 'F', means: 'any antiderivative of f', tone: 'accent' },
@@ -1829,7 +1830,7 @@ const U12: LessonSlide[] = [
   },
   {
     kind: 'concept',
-    head: 'The special ones to memorise',
+    head: 'The special ones to memorize',
     body: 'A few antiderivatives do not come from the power rule. 1/x gives ln|x| + C. eˣ gives eˣ + C. cos x gives sin x + C. And sin x gives −cos x + C, with the minus sign, because the derivative of cos x is −sin x. Across [0, π/2] the area under cos x is sin(π/2) − sin 0 = 1.',
     why: 'Each entry is a derivative you already know, read backwards. eˣ is its own derivative, so it is its own antiderivative. The derivative of ln x is 1/x, so ln x undoes 1/x. The derivative of cos x is −sin x, so to get a plus sin x you need −cos x: that is where the minus in the sine row comes from.',
     art: cosFig(),
@@ -1873,9 +1874,9 @@ const U12: LessonSlide[] = [
     compare: {
       cols: [
         { title: 'Part 1', tex: '\\tfrac{d}{dx}\\int_{a}^{x} f(t)\\,dt = f(x)', lines: ['Differentiate the accumulated area', 'You get the integrand back'], tone: 'accent' },
-        { title: 'Part 2', tex: '\\int_{a}^{b} F\\,\\!\\prime(x)\\,dx = F(b) - F(a)', lines: ['Integrate a rate of change', 'You get the net change'], tone: 'ok' },
+        { title: 'Part 2', tex: '\\int_{a}^{b} F^{\\prime}(x)\\,dx = F(b) - F(a)', lines: ['Integrate a rate of change', 'You get the net change'], tone: 'ok' },
       ],
-      note: 'Two faces of one fact: derivative and integral are inverse operations.',
+      note: 'Both parts need f to be continuous. If the top limit is a function such as x³, the chain rule applies: put x³ into f, then multiply by its derivative 3x².',
     },
   },
   {
@@ -1943,7 +1944,7 @@ const U12: LessonSlide[] = [
       steps: [
         { tex: 'f(x) = \\int (2x + 1)\\,dx = x^{2} + x + C', text: 'Antidifferentiate each term with the reverse power rule: 2x gives x² and 1 gives x. Keep + C, because the derivative alone cannot tell which vertical shift is correct.' },
         { tex: 'f(1) = 1^{2} + 1 + C = 4', text: 'Use the given point f(1) = 4 by substituting x = 1 and setting the whole expression equal to 4. One known value is how a single fact picks one curve from the family.' },
-        { tex: '2 + C = 4 \;\\Rightarrow\; C = 2', text: 'Solve 2 + C = 4 to get C = 2, by subtracting 2 from both sides. Now the constant is known and no longer arbitrary.' },
+        { tex: '2 + C = 4 \\;\\Rightarrow\\; C = 2', text: 'Solve 2 + C = 4 to get C = 2, by subtracting 2 from both sides. Now the constant is known and no longer arbitrary.' },
         { tex: 'f(x) = x^{2} + x + 2', text: 'Check: f′(x) = 2x + 1 and f(1) = 1 + 1 + 2 = 4.' },
       ],
       answer: 'f(x) = x^{2} + x + 2',
@@ -1952,16 +1953,16 @@ const U12: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Picture it first: water flowing in',
-    body: 'Water flows into a tank at r(t) = 4t litres per minute. How much water enters during the first 5 minutes? Sketch the rate line, then find the area under it two ways.',
+    body: 'Water flows into a tank at r(t) = 4t liters per minute. How much water enters during the first 5 minutes? Sketch the rate line, then find the area under it two ways.',
     art: rateFig(),
     steps: {
       steps: [
         { tex: '\\text{total} = \\int_{0}^{5} 4t\\,dt', text: 'The flow rate says how fast the amount changes, so the total entering is the integral of the rate. Integrating r from 0 to 5 gives the net change in water.' },
         { tex: 'F(t) = 4 \\cdot \\tfrac{t^{2}}{2} = 2t^{2}', text: 'Find an antiderivative with the reverse power rule: 4t becomes 4 times t²/2, which is 2t². Differentiating 2t² gives 4t, so it checks.' },
-        { tex: 'F(5) - F(0) = 2(25) - 0 = 50', text: 'Compute top minus bottom: F(5) − F(0) = 2(25) − 0 = 50. The units are litres, since litres per minute times minutes leaves litres.' },
+        { tex: 'F(5) - F(0) = 2(25) - 0 = 50', text: 'Compute top minus bottom: F(5) − F(0) = 2(25) − 0 = 50. The units are liters, since liters per minute times minutes leaves liters.' },
         { tex: '\\tfrac{1}{2}(5)(20) = 50', text: 'Geometry check: a triangle with base 5 and height 20.' },
       ],
-      answer: '50\\ \\text{litres}',
+      answer: '50\\ \\text{liters}',
     },
   },
   {
@@ -2026,14 +2027,14 @@ const U12: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Antiderivatives and the FTC, wrapped up',
-    body: 'An antiderivative F has F′ = f, and there is a whole family F + C. Reverse the power rule (up one, divide by the new power), memorise the special ones, and check by differentiating. FTC part 2: ∫ₐᵇ f = F(b) − F(a). FTC part 1: the derivative of an accumulated area is the integrand. An initial condition pins down C, and the integral of a rate is the net change.',
+    body: 'An antiderivative F has F′ = f, and there is a whole family F + C. Reverse the power rule (up one, divide by the new power), memorize the special ones, and check by differentiating. FTC part 2: ∫ₐᵇ f = F(b) − F(a). FTC part 1: the derivative of an accumulated area is the integrand. An initial condition pins down C, and the integral of a rate is the net change.',
     formula: {
       tex: '\\int_{a}^{b} f(x)\\,dx = F(b) - F(a), \\qquad \\frac{d}{dx}\\int_{a}^{x} f(t)\\,dt = f(x)',
       note: 'Both parts of the Fundamental Theorem on one line.',
       parts: [
         { sym: 'F(b) - F(a)', means: 'top minus bottom: the exact area', tone: 'ok' },
         { sym: '+\\,C', means: 'on every indefinite integral', tone: 'warn' },
-        { sym: 'g\\,\\!\\prime(x) = f(x)', means: 'accumulate, then differentiate, and you are back', tone: 'accent' },
+        { sym: 'g^{\\prime}(x) = f(x)', means: 'accumulate, then differentiate, and you are back', tone: 'accent' },
       ],
     },
   },
@@ -2044,7 +2045,7 @@ const U12: LessonSlide[] = [
 const betweenFig = (): SlideArt => {
   const ax = grid({ x: [-0.2, 1.3], y: [-0.2, 1.3] }, { x: [0.5, 1], y: [0.5, 1] });
   return art(
-    'The line y equals x and the parabola y equals x squared between 0 and 1, with the thin region between them shaded and labelled area one sixth',
+    'The line y equals x and the parabola y equals x squared between 0 and 1, with the thin region between them shaded and labeled area one sixth',
     cap('Area between y = x and y = x² on [0, 1]') +
       ax.body +
       shade(ax, (x) => x, sq, 0, 1, EMR, '55') +
@@ -2069,7 +2070,7 @@ const braceFig = (): SlideArt => {
   b += brace(230, 300, 146, 'du = 2x dx', EMR, 13);
   b += text(200, 212, '= ∫ u³ du = u⁴/4 + C', { size: 15, fill: VIO });
   b += text(200, 240, 'the derivative of the inside is sitting right there', { size: 11, op: 0.7 });
-  return art('The integral of x squared plus 1 cubed times 2x dx, with a brace under the inside function labelled u and a brace under 2x dx labelled du', b, 'u is the inside function; du is its derivative times dx. Both must be present.');
+  return art('The integral of x squared plus 1 cubed times 2x dx, with a brace under the inside function labeled u and a brace under 2x dx labeled du', b, 'u is the inside function; du is its derivative times dx. Both must be present.');
 };
 
 const halfFig = (): SlideArt => {
@@ -2138,7 +2139,7 @@ const testPointFig = (): SlideArt => {
 const fourFig = (): SlideArt => {
   const ax = grid({ x: [-3, 3], y: [-1, 5] }, { x: [-2, -1, 1, 2], y: [1, 2, 3] });
   return art(
-    'The horizontal line y equals 4 and the parabola y equals x squared, with the bowl-shaped region between them from −2 to 2 shaded and labelled area 32 over 3',
+    'The horizontal line y equals 4 and the parabola y equals x squared, with the bowl-shaped region between them from −2 to 2 shaded and labeled area 32 over 3',
     cap('Between y = 4 and y = x²: crossings at x = ±2') +
       ax.body +
       shade(ax, () => 4, sq, -2, 2, SKY, '44') +
@@ -2174,11 +2175,11 @@ const U13: LessonSlide[] = [
     why: 'Differentiating (x² + 1)⁴/4 with the chain rule gives (x² + 1)³ times 2x: the outside derivative times the derivative of the inside. If an integrand has that look, an inside function times its own derivative, it must have come from a chain rule. Substitution names the inside u so the integral becomes the simple one in u.',
     art: flow([{ label: 'pick u = inside', color: AMB }, { label: 'du = u′(x) dx', color: EMR }, { label: 'rewrite all in u', color: SKY }, { label: 'integrate, back to x', color: VIO }], { horizontal: true, title: 'The four moves of u-substitution', caption: 'Nothing with an x may survive the rewrite: every piece becomes u or du.' }),
     formula: {
-      tex: '\\int f\\big(g(x)\\big)\\,g\\,\\!\\prime(x)\\,dx = \\int f(u)\\,du, \\qquad u = g(x)',
+      tex: '\\int f\\big(g(x)\\big)\\,g^{\\prime}(x)\\,dx = \\int f(u)\\,du, \\qquad u = g(x)',
       note: 'The chain rule, read right to left.',
       parts: [
         { sym: 'u = g(x)', means: 'the inside function', tone: 'accent' },
-        { sym: 'du = g\\,\\!\\prime(x)\\,dx', means: 'its derivative, with the dx attached', tone: 'ok' },
+        { sym: 'du = g^{\\prime}(x)\\,dx', means: 'its derivative, with the dx attached', tone: 'ok' },
         { sym: 'f(u)\\,du', means: 'a plain integral in u with no x left', tone: 'warn' },
       ],
     },
@@ -2186,7 +2187,7 @@ const U13: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The test: is du really there?',
-    body: 'After choosing u, the leftover factor must be du, or a constant times du. For ∫ 2x(x² + 1)³ dx, u = x² + 1 gives du = 2x dx, and 2x dx IS sitting in the integrand. The integral becomes ∫ u³ du. If the leftover is not a constant multiple of du, u-substitution is not the tool.',
+    body: 'After choosing u, the leftover factor must be du, or a constant times du. For ∫ 2x(x² + 1)³ dx, u = x² + 1 gives du = 2x dx, and 2x dx IS sitting in the integrand. The integral becomes ∫ u³ du. If the leftover is not a constant multiple of du, this choice of u usually fails.',
     why: 'The factor du = u′ dx is what turns the dx into du. Without it, you cannot write the integral purely in u, and a leftover x blocks you. A leftover constant is harmless, since you can divide by it, but a leftover x depends on the variable, so it cannot be pulled outside the integral.',
     art: braceFig(),
     compare: {
@@ -2194,7 +2195,7 @@ const U13: LessonSlide[] = [
         { title: 'Works', tex: '\\int 2x(x^{2}+1)^{3}\\,dx', lines: ['u = x² + 1, du = 2x dx', 'du is present'], tone: 'ok' },
         { title: 'Does not work', tex: '\\int (x^{2}+1)^{3}\\,dx', lines: ['u = x² + 1 needs 2x dx', 'No x factor to supply it'], tone: 'bad' },
       ],
-      note: 'Expand the second one instead, or use a different method. Substitution needs du.',
+      note: 'Expand the second one instead. One exception: when u is linear, such as u = x + 1, a leftover x can be rewritten as u − 1, and then no x remains.',
     },
   },
   {
@@ -2324,7 +2325,7 @@ const U13: LessonSlide[] = [
     art: testPointFig(),
     steps: {
       steps: [
-        { tex: 'x = x^{2} \;\\Rightarrow\; x = 0,\\ 1', text: 'Set the two curves equal to find where they cross, because the crossings are the limits: x = x² gives x(x − 1) = 0, so x = 0 and x = 1.' },
+        { tex: 'x = x^{2} \\;\\Rightarrow\\; x = 0,\\ 1', text: 'Set the two curves equal to find where they cross, because the crossings are the limits: x = x² gives x(x − 1) = 0, so x = 0 and x = 1.' },
         { tex: '0.5 > 0.25', text: 'Test a point between the crossings to see which curve is on top. At x = 0.5 the line gives 0.5 and the parabola gives 0.25, so the line is above.' },
         { tex: '\\int_{0}^{1} (x - x^{2})\\,dx = \\Big[\\tfrac{x^{2}}{2} - \\tfrac{x^{3}}{3}\\Big]_{0}^{1}', text: 'Integrate top minus bottom, x − x², from 0 to 1. Each thin strip has that height, and the integral adds the strips. The power rule gives x²/2 − x³/3.' },
         { tex: '\\tfrac{1}{2} - \\tfrac{1}{3} = \\tfrac{3}{6} - \\tfrac{2}{6} = \\tfrac{1}{6}', text: 'Evaluate at the top limit: 1/2 − 1/3, which over the common denominator 6 is 3/6 − 2/6 = 1/6. The bottom limit gives 0, so the area is 1/6.' },
@@ -2338,7 +2339,7 @@ const U13: LessonSlide[] = [
     body: 'Find the area enclosed by y = x + 2 and y = x². No limits are given, so find where the curves cross, then integrate top minus bottom.',
     steps: {
       steps: [
-        { tex: 'x^{2} - x - 2 = 0 \;\\Rightarrow\; (x - 2)(x + 1) = 0', text: 'Set the curves equal and move everything to one side: x² = x + 2 becomes x² − x − 2 = 0, which factors as (x − 2)(x + 1) = 0.' },
+        { tex: 'x^{2} - x - 2 = 0 \\;\\Rightarrow\\; (x - 2)(x + 1) = 0', text: 'Set the curves equal and move everything to one side: x² = x + 2 becomes x² − x − 2 = 0, which factors as (x − 2)(x + 1) = 0.' },
         { tex: 'x = -1,\\quad x = 2', text: 'Each factor gives a crossing, x = −1 and x = 2, and these crossings are the limits of integration. At x = 0 the line (2) is above the parabola (0).' },
         { tex: 'F(x) = \\tfrac{x^{2}}{2} + 2x - \\tfrac{x^{3}}{3}', text: 'Find an antiderivative of top minus bottom, (x + 2) − x², using the power rule term by term: x²/2 + 2x − x³/3.' },
         { tex: 'F(2) = 2 + 4 - \\tfrac{8}{3} = \\tfrac{10}{3}', text: 'Evaluate at the top limit x = 2: 2 + 4 − 8/3 = 6 − 8/3 = 10/3, computing each term with x = 2.' },
@@ -2402,7 +2403,7 @@ const U13: LessonSlide[] = [
     art: fourFig(),
     steps: {
       steps: [
-        { tex: 'x^{2} = 4 \;\\Rightarrow\; x = \\pm 2', text: 'Set the curves equal: x² = 4 gives x = ±2. These crossings are the limits of integration.' },
+        { tex: 'x^{2} = 4 \\;\\Rightarrow\\; x = \\pm 2', text: 'Set the curves equal: x² = 4 gives x = ±2. These crossings are the limits of integration.' },
         { tex: '4 - x^{2} \\ge 0 \\text{ on } [-2, 2]', text: 'At x = 0 the line y = 4 is above the parabola, which gives 0. So 4 − x² is top minus bottom, and it is non-negative everywhere between −2 and 2.' },
         { tex: 'F(x) = 4x - \\tfrac{x^{3}}{3}', text: 'Find an antiderivative of 4 − x² term by term with the power rule: 4x − x³/3.' },
         { tex: 'F(2) = 8 - \\tfrac{8}{3} = \\tfrac{16}{3}', text: 'Evaluate at the top limit x = 2: 8 − 8/3 = 24/3 − 8/3 = 16/3.' },
@@ -2436,7 +2437,7 @@ const rt: Fn = (x) => Math.sqrt(x);
 const sqrtSolid = (): SlideArt => {
   const ax = grid({ x: [0, 4.8], y: [-2.8, 2.8] }, { x: [1, 2, 3, 4], y: [] });
   return art(
-    'The region under y equals root x from 0 to 4 spun around the x-axis into a trumpet-shaped solid, with one disc at x = 2.5 highlighted',
+    'The region under y equals root x from 0 to 4 spun around the x-axis into a solid shaped like a bowl on its side, with one disc at x = 2.5 highlighted',
     cap('Spin y = √x about the x-axis: V = 8π') + ax.body + solid(ax, rt, 0, 4, { slice: 2.5 }) + at(ax, 0.9, 1.6, 'r = √x', { color: AMB, size: 12 }) + at(ax, 2.5, -2.3, 'one disc', { color: ROSE, size: 12 }),
     'Every cross-section is a circle, so stack the discs along the axis.',
   );
@@ -2486,9 +2487,9 @@ const crossFig = (): SlideArt => {
 const accumFig = (): SlideArt => {
   const ax = grid({ x: [0, 3.8], y: [0, 22] }, { x: [1, 2, 3], y: [6, 12, 18] }, { xLabel: 't (min)', yLabel: 'L/min' });
   return art(
-    'The rate line r equals 6t from 0 to 3 minutes with the triangle under it shaded as 27 litres of change, added on top of the 20 litres already in the tank',
+    'The rate line r equals 6t from 0 to 3 minutes with the triangle under it shaded as 27 liters of change, added on top of the 20 liters already in the tank',
     cap('Amount now = starting amount + area under the rate') + ax.body + shade(ax, (t) => 6 * t, () => 0, 0, 3, SKY, '44') + ax.curve((t) => (t <= 3 ? 6 * t : NaN), AMB, 2.8) + seg(ax, 3, 0, 3, 18, SKY, 1.6, '4 3') + at(ax, 2.2, 4, 'change 27 L', { color: VIO, size: 13 }) + at(ax, 1.4, 17.5, '20 + 27 = 47 L', { color: EMR, size: 13 }),
-    'The integral gives only the CHANGE. Add the 20 litres that were already there.',
+    'The integral gives only the CHANGE. Add the 20 liters that were already there.',
   );
 };
 
@@ -2536,7 +2537,7 @@ const U14: LessonSlide[] = [
     why: 'A thin slab of thickness dx has almost constant cross-section, so its volume is area times thickness, A(x)·dx, like a coin or a sheet of paper. Adding up the slabs from a to b is exactly what an integral does, so V = ∫A(x)dx for every solid. Only the formula for A changes.',
     art: sliceFlow(),
     formula: {
-      tex: 'dV = A(x)\\,dx \;\\Longrightarrow\; V = \\int_{a}^{b} A(x)\\,dx',
+      tex: 'dV = A(x)\\,dx \\;\\Longrightarrow\\; V = \\int_{a}^{b} A(x)\\,dx',
       note: 'A thin slab has volume area times thickness. The integral adds the slabs.',
       parts: [
         { sym: 'dV', means: 'the volume of one thin slab', tone: 'accent' },
@@ -2669,9 +2670,9 @@ const U14: LessonSlide[] = [
     steps: {
       steps: [
         { tex: 'Q(3) = 20 + \\int_{0}^{3} 6t\\,dt', text: 'The amount at time 3 equals the starting amount plus the net change. The net change is the integral of the rate, since integrating a rate gives the total that flowed in.' },
-        { tex: '\\int_{0}^{3} 6t\\,dt = \\Big[3t^{2}\\Big]_{0}^{3} = 27', text: 'Integrate 6t from 0 to 3 with the reverse power rule: the antiderivative is 3t². Then subtract: 3(9) − 0 = 27 litres arrived.' },
+        { tex: '\\int_{0}^{3} 6t\\,dt = \\Big[3t^{2}\\Big]_{0}^{3} = 27', text: 'Integrate 6t from 0 to 3 with the reverse power rule: the antiderivative is 3t². Then subtract: 3(9) − 0 = 27 liters arrived.' },
         { tex: '\\tfrac{1}{2}(3)(18) = 27', text: 'Check with geometry: the area under the rate line is a triangle with base 3 and height r(3) = 18, so ½ · 3 · 18 = 27.' },
-        { tex: '20 + 27 = 47', text: 'Add the 20 litres that were already in the tank, because the integral counts only the change: 20 + 27 = 47 litres.' },
+        { tex: '20 + 27 = 47', text: 'Add the 20 liters that were already in the tank, because the integral counts only the change: 20 + 27 = 47 liters.' },
       ],
       answer: '47\\ \\text{L}',
     },
@@ -2686,7 +2687,7 @@ const U14: LessonSlide[] = [
         { tex: '\\tfrac{1}{3 - 0}\\int_{0}^{3} x^{2}\\,dx', text: 'The average value of f on [a, b] is the integral divided by the length b − a. Here that is 1/(3 − 0) times the integral from 0 to 3.' },
         { tex: '\\int_{0}^{3} x^{2}\\,dx = \\tfrac{3^{3}}{3} = 9', text: 'Find the integral with the reverse power rule: the antiderivative of x² is x³/3, so the area under the curve is 27/3 = 9.' },
         { tex: '\\tfrac{9}{3} = 3', text: 'Divide the area 9 by the width 3 to get 3. This is the height of a rectangle with the same width and the same area as the region under the curve.' },
-        { tex: 'x^{2} = 3 \;\\Rightarrow\; x = \\sqrt{3} \\approx 1.73', text: 'Solve x² = 3 to see where f equals its average: x = √3 ≈ 1.73, which is inside [0, 3], as the Mean Value Theorem for integrals promises.' },
+        { tex: 'x^{2} = 3 \\;\\Rightarrow\\; x = \\sqrt{3} \\approx 1.73', text: 'Solve x² = 3 to see where f equals its average: x = √3 ≈ 1.73, which is inside [0, 3], as the Mean Value Theorem for integrals promises.' },
       ],
       answer: '\\text{average value} = 3',
     },
@@ -2694,23 +2695,23 @@ const U14: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Name R, r and A(x) before integrating',
-    body: 'Sketch the region, draw one strip, and label what you see: the radius of a disc, the two radii of a washer, or the side of a cross-section. Write the area A(x) on its own line, simplify it, and only then integrate. Most mistakes happen in A(x), not in the integral.',
+    body: 'Sketch the region, draw one strip at a right angle to the axis, and label the disc radius, the two washer radii, or the side of a cross-section. Write the area on its own line, simplify it, and only then integrate. If the region spins about the y-AXIS, the strip is horizontal: solve each curve for x and integrate with respect to y.',
     formula: {
-      tex: '\\text{average value} = \\frac{1}{b - a}\\int_{a}^{b} f(x)\\,dx',
-      note: 'The height of the rectangle that has the same area as the region under f.',
+      tex: 'V = \\pi\\int_{c}^{d} \\big(R(y)^{2} - r(y)^{2}\\big)\\,dy \\quad \\text{(about the } y\\text{-axis)}',
+      note: 'For the line y = 2x, solve for x: the radius at height y is x = y/2. The limits c and d are heights, not x-values.',
       parts: [
-        { sym: '\\tfrac{1}{b-a}', means: 'divide by the width of the interval', tone: 'accent' },
-        { sym: '\\int_{a}^{b} f\\,dx', means: 'the total area under f', tone: 'ok' },
+        { sym: 'R(y)', means: 'the x-distance from the y-axis to the far curve', tone: 'accent' },
+        { sym: 'r(y)', means: 'the x-distance to the near curve, or 0 when there is no gap', tone: 'ok' },
       ],
     },
   },
   {
     kind: 'protip',
     head: 'Check a volume against a solid you know',
-    body: 'A disc volume can often be checked with geometry. Spin y = 2 on [0, 5] and you get a cylinder: π(2²)(5) = 20π, and the integral π∫₀⁵ 4 dx also gives 20π. If your integral disagrees with a shape you recognise, hunt the slip.',
+    body: 'A disc volume can often be checked with geometry. Spin y = 2 on [0, 5] and you get a cylinder: π(2²)(5) = 20π, and the integral π∫₀⁵ 4 dx also gives 20π. If your integral disagrees with a shape you recognize, hunt the slip.',
     table: {
       head: ['Region spun', 'Integral', 'Solid', 'Volume'],
-      rows: [['y = 2, [0, 5]', 'π∫ 4 dx', 'cylinder', '20π'], ['y = x, [0, 3]', 'π∫ x² dx', 'cone', '9π'], ['y = √x, [0, 4]', 'π∫ x dx', 'trumpet', '8π']],
+      rows: [['y = 2, [0, 5]', 'π∫ 4 dx', 'cylinder', '20π'], ['y = x, [0, 3]', 'π∫ x² dx', 'cone', '9π'], ['y = √x, [0, 4]', 'π∫ x dx', 'bowl on its side', '8π']],
       mark: 0,
       note: 'The first two have a textbook formula to compare with.',
     },
