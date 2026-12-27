@@ -3,49 +3,50 @@
   "domain": "6.NS",
   "unit": 6,
   "orderInUnit": 5,
-  "standard": "6.NS.C.6",
+  "standard": "6.NS.A.1",
   "difficulty": 2,
-  "prompt": "Reflect $(5, -2)$ over the $x$-axis. New point?",
-  "answerType": "short-text",
-  "primaryAnswer": "(5, 2)",
+  "prompt": "$\\frac{5}{6}$ liter of juice is poured equally into $5$ glasses. What fraction of a liter is in each glass?",
+  "answerType": "fraction",
+  "primaryAnswer": "1/6",
   "alternativeAnswers": [
-    "(5,2)",
-    "5, 2"
+    "5/30",
+    "1/6 liter"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The $x$-axis is the mirror line, so the point moves straight up or down. Think about which coordinate that changes.",
+  "hint": "Sharing equally is a division. Which number is being shared, and how many shares are there?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The $x$-axis is the mirror line, so the point moves straight up or down. Think about which coordinate that changes."
+      "text": "Sharing equally is a division. Which number is being shared, and how many shares are there?"
     },
     {
       "level": "guide",
-      "text": "Keep the $x$-coordinate $5$ the same. The point is $2$ units below the $x$-axis, so its image is $2$ units above: change $y = -2$ to its opposite."
+      "text": "Set up $\\frac{5}{6} \\div 5$. Write $5$ as $\\frac{5}{1}$, flip it to $\\frac{1}{5}$, and multiply."
     },
     {
       "level": "reveal",
-      "text": "The opposite of $-2$ is $2$, so the new point is $(5, 2)$."
+      "text": "$\\frac{5}{6} \\times \\frac{1}{5} = \\frac{5}{30} = \\frac{1}{6}$, so each glass holds $\\frac{1}{6}$ liter."
     }
   ],
   "explanation": [
-    "Reflecting over the $x$-axis moves a point straight up or down, so the $x$-coordinate stays the same.",
-    "The $y$-coordinate changes to its opposite, because the image is the same distance from the axis on the other side.",
-    "For this point, $x$ stays $5$ and the value $y = -2$ becomes $2$.",
-    "So the reflected point has coordinates $(5, 2)$."
+    "Sharing $\\frac{5}{6}$ liter among $5$ glasses is the division $\\frac{5}{6} \\div 5$.",
+    "Write $5$ as $\\frac{5}{1}$. Dividing by it is the same as multiplying by its reciprocal, $\\frac{1}{5}$.",
+    "Multiply the tops and multiply the bottoms to get $\\frac{5 \\times 1}{6 \\times 5} = \\frac{5}{30}$.",
+    "Divide the top and bottom by $5$ to simplify. Each glass holds $\\frac{1}{6}$ of a liter."
   ],
   "alternativeExplanations": [
     {
-      "title": "Measure to the mirror",
+      "title": "Hand out the sixths",
       "steps": [
-        "The $x$-axis is the mirror line, and the point $(5, -2)$ sits $2$ units below it.",
-        "Its image must be the same distance from the mirror on the other side, so it sits $2$ units above the axis, at $y = 2$.",
-        "The point does not move left or right, so $x$ is still $5$ and the image is $(5, 2)$."
+        "Think of $\\frac{5}{6}$ liter as five separate pieces, and each piece is one sixth of a liter.",
+        "There are $5$ pieces and $5$ glasses, so every glass gets exactly one piece.",
+        "One piece is $\\frac{1}{6}$ liter, so that is the amount in each glass."
       ]
     }
   ],
   "tags": [
-    "coordinate"
+    "fraction-division",
+    "word"
   ],
-  "estimatedSeconds": 40
+  "estimatedSeconds": 55
 }

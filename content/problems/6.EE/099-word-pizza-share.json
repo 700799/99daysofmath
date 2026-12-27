@@ -3,55 +3,56 @@
   "domain": "6.EE",
   "unit": 10,
   "orderInUnit": 9,
-  "standard": "6.EE.B.6",
+  "standard": "6.EE.C.9",
   "difficulty": 3,
-  "prompt": "$p$ friends share a pizza equally. Each gets $\\dfrac{1}{8}$ of the pizza. How many friends?",
+  "prompt": "A table shows $x = 1, 2, 3$ with $y = 8, 16, 24$. If the pattern continues, what is $y$ when $x = 10$?",
   "answerType": "numeric",
-  "primaryAnswer": "8",
+  "primaryAnswer": "80",
   "alternativeAnswers": [
-    "8 friends"
+    "y=80"
   ],
   "acceptanceMode": "normalized",
-  "hint": "When a whole is shared equally, the size of each share tells you how many shares there are.",
+  "hint": "Find the rule that turns each x into its y. Then use the rule for an x that is not in the table.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🪜 Try a simpler one",
-      "text": "Suppose each friend got $\\dfrac{1}{4}$ of the pizza. Four quarters make a whole, so there would be $4$ friends. Use the same idea with eighths."
+      "title": "🔁 Another angle",
+      "text": "You could keep adding rows until you reach $x = 10$, but a rule gets you there in one step. What do you do to each $x$ to get its $y$?"
     },
     {
       "level": "nudge",
-      "text": "When a whole is shared equally, the size of each share tells you how many shares there are."
+      "text": "Find the rule that turns each x into its y. Then use the rule for an x that is not in the table."
     },
     {
       "level": "guide",
-      "text": "With $p$ friends each share is $\\dfrac{1}{p}$, so $\\dfrac{1}{p} = \\dfrac{1}{8}$. Find how many eighths make one whole pizza."
+      "text": "Divide $y$ by $x$ in each row: $8 \\div 1$, $16 \\div 2$ and $24 \\div 3$. Write the rule, then put $10$ in place of $x$."
     },
     {
       "level": "reveal",
-      "text": "Eight shares of $\\dfrac{1}{8}$ make one whole, so there are $8$ friends."
+      "text": "The rule is $y = 8x$, so when $x = 10$ the value is $y = 8 \\times 10 = 80$."
     }
   ],
   "explanation": [
-    "Sharing one pizza equally among $p$ friends gives each friend $\\dfrac{1}{p}$ of it.",
-    "Each share is $\\dfrac{1}{8}$, so the equation is $\\dfrac{1}{p} = \\dfrac{1}{8}$.",
-    "Two unit fractions are equal only when their denominators match, so $p = 8$.",
-    "There are $8$ friends, and $8 \\times \\dfrac{1}{8} = 1$ whole pizza confirms it."
+    "Compare $y$ with $x$ in each row: $8 \\div 1 = 8$, $16 \\div 2 = 8$ and $24 \\div 3 = 8$.",
+    "Every $y$ is $8$ times its $x$, so the rule for the table is $y = 8x$.",
+    "Use the rule for the new input. Put $10$ in place of $x$ to get $y = 8 \\times 10$.",
+    "The product is $80$, so the value of $y$ is $80$ when $x = 10$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Eighths fit into a whole",
+      "title": "Jump ahead in the table",
       "steps": [
-        "Cut one whole pizza into slices that are each $\\dfrac{1}{8}$ of the pizza.",
-        "It takes $8$ slices of that size to make up the whole pizza.",
-        "Each friend gets exactly one slice, so there are $p = 8$ friends."
+        "In this table $y$ goes up by $8$ each time $x$ goes up by $1$.",
+        "From $x = 3$ to $x = 10$ is $7$ more steps, and seven steps add $7 \\times 8 = 56$.",
+        "Start from the last known value and add the jump: $24 + 56 = 80$."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "fraction",
-    "word"
+    "two-vars",
+    "table",
+    "rule"
   ],
   "estimatedSeconds": 70
 }

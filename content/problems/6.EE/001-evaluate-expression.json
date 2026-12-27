@@ -3,55 +3,46 @@
   "domain": "6.EE",
   "unit": 1,
   "orderInUnit": 1,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.1",
   "difficulty": 1,
-  "prompt": "Evaluate the expression $3x + 5$ when $x = 4$.",
+  "prompt": "Evaluate $7^2$.",
   "answerType": "numeric",
-  "primaryAnswer": "17",
+  "primaryAnswer": "49",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The letter $x$ stands for a number. Once you know the number, what should you do with the letter?",
+  "hint": "The small raised number tells you how many copies of the big number to multiply.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The small raised number tells you how many copies of the big number to multiply."
+    },
+    {
+      "level": "guide",
+      "text": "The exponent is $2$, so write two copies of $7$ with a times sign between them. Then use your multiplication facts."
+    },
+    {
+      "level": "reveal",
+      "text": "Two copies of seven multiplied together give $7 \\times 7 = 49$, so $7^2 = 49$."
+    }
+  ],
   "explanation": [
-    "Replace $x$ with $4$, because the problem tells us that is its value: $3(4) + 5$.",
-    "Multiply before adding, as the order of operations says: $3 \\times 4 = 12$.",
-    "Now add the $5$ that was waiting: $12 + 5 = 17$.",
-    "The value of the expression is $17$."
+    "The base is $7$ and the exponent is $2$, so use two copies of $7$.",
+    "Write the power out as a plain multiplication: $7^2 = 7 \\times 7$.",
+    "Seven groups of seven make $49$, so the value of $7^2$ is $49$ and not $7 \\times 2 = 14$."
   ],
   "alternativeExplanations": [
     {
-      "title": "As a real-world story",
+      "title": "Picture a square",
       "steps": [
-        "Picture candy bars that cost $3$ dollars each, with a fixed shipping fee of $5$ dollars on every order.",
-        "Buying $x = 4$ candy bars costs $3 \\times 4 = 12$ dollars for the candy alone.",
-        "Add the shipping fee once: $12 + 5 = 17$ dollars, so the expression is worth $17$."
-      ]
-    },
-    {
-      "title": "Build a function table",
-      "steps": [
-        "Start the table at $x = 0$, where only the $5$ is left: $3(0) + 5 = 5$.",
-        "Each time $x$ goes up by $1$, one more $3$ is added, so the values run $5, 8, 11, 14, 17$.",
-        "The fifth entry belongs to $x = 4$, so the value of the expression there is $17$."
+        "Read $7^2$ as \"seven squared\" and draw a square with $7$ rows of $7$ dots.",
+        "Five of the rows hold $35$ dots, and the other two rows hold $14$ dots.",
+        "Altogether the square holds $35 + 14 = 49$ dots, so $7^2 = 49$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "expressions"
+    "exponent"
   ],
-  "estimatedSeconds": 30,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "The letter $x$ stands for a number. Once you know the number, what should you do with the letter?"
-    },
-    {
-      "level": "guide",
-      "text": "Put $4$ where $x$ is to get $3(4) + 5$. Multiply first, then add the $5$."
-    },
-    {
-      "level": "reveal",
-      "text": "$3 \\times 4 = 12$ and $12 + 5 = 17$, so the expression equals $17$."
-    }
-  ]
+  "estimatedSeconds": 25
 }

@@ -3,58 +3,55 @@
   "domain": "6.NS",
   "unit": 8,
   "orderInUnit": 9,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.7.a",
   "difficulty": 3,
-  "prompt": "The temperature was $-8\\degree$F. It dropped another $5$ degrees. What is the new temperature?",
+  "prompt": "How many integers are **greater than** $-5$ and **less than** $2$?",
   "answerType": "numeric",
-  "primaryAnswer": "-13",
+  "primaryAnswer": "6",
   "alternativeAnswers": [
-    "−13",
-    "-13 F",
-    "-13°F"
+    "six"
   ],
   "acceptanceMode": "normalized",
-  "hint": "A drop in temperature makes the number smaller. The temperature is already below zero, so it moves even farther from zero.",
+  "hint": "Picture the part of the number line between the two numbers. Do the end numbers themselves belong?",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Picture a thermometer as a vertical number line. Start at $-8$ and move down $5$ more marks."
+      "title": "🪜 Try a simpler one",
+      "text": "Try \"greater than $-2$ and less than $1$\" first. Only $-1$ and $0$ fit, so there are $2$. The two end numbers do not count."
     },
     {
       "level": "nudge",
-      "text": "A drop in temperature makes the number smaller. The temperature is already below zero, so it moves even farther from zero."
+      "text": "Picture the part of the number line between the two numbers. Do the end numbers themselves belong?"
     },
     {
       "level": "guide",
-      "text": "Subtract the drop from the starting temperature: $-8 - 5$. On a number line this is $5$ steps left from $-8$."
+      "text": "Start just to the right of $-5$, which is $-4$, and list every integer until you are just to the left of $2$. Remember to include zero."
     },
     {
       "level": "reveal",
-      "text": "$-8 - 5 = -13$, so the new temperature is $-13\\degree$F."
+      "text": "The integers are $-4, -3, -2, -1, 0, 1$, so there are $6$ of them."
     }
   ],
   "explanation": [
-    "A drop of $5$ degrees means subtracting $5$ from the starting temperature: $-8 - 5$.",
-    "On a number line, start at $-8$ and move $5$ units to the left, away from $0$.",
-    "This lands $8 + 5 = 13$ units below zero, so $-8 - 5 = -13$.",
-    "The new temperature is $-13\\degree$F, colder than before."
+    "Greater than $-5$ means to the right of $-5$, so the first integer that works is $-4$.",
+    "Less than $2$ means to the left of $2$, so the last integer that works is $1$.",
+    "List every integer from the first to the last in order: $-4, -3, -2, -1, 0, 1$.",
+    "Counting the list gives $6$ integers. The numbers $-5$ and $2$ are not in it."
   ],
   "alternativeExplanations": [
     {
-      "title": "Number-line walk",
+      "title": "Count by sign",
       "steps": [
-        "Picture a thermometer lying on its side as a number line, and put your finger on $-8$.",
-        "A drop in temperature moves the finger left, one degree for each step, and there are $5$ steps to take.",
-        "The steps land on $-9,\\ -10,\\ -11,\\ -12,\\ -13$ in turn.",
-        "The finger stops at $-13$, so the new temperature is $-13\\degree$F."
+        "Negative integers greater than $-5$ are $-4, -3, -2$ and $-1$, which makes four of them.",
+        "Zero is greater than $-5$ and less than $2$, so it is one more.",
+        "The only positive integer less than $2$ is $1$. Altogether that is $4 + 1 + 1 = 6$."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
     "integer",
-    "word"
+    "order"
   ],
   "estimatedSeconds": 65
 }

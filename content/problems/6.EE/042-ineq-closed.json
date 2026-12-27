@@ -5,12 +5,15 @@
   "orderInUnit": 2,
   "standard": "6.EE.B.8",
   "difficulty": 1,
-  "prompt": "For $x \\geq 5$, is the circle at $5$ open or closed?",
+  "prompt": "When you graph $x \\geq 5$ on a number line, is the circle at $5$ open or closed? Type open or closed.",
   "answerType": "short-text",
   "primaryAnswer": "closed",
   "alternativeAnswers": [
     "closed circle",
-    "solid"
+    "solid",
+    "solid circle",
+    "filled",
+    "filled circle"
   ],
   "acceptanceMode": "normalized",
   "hint": "Check the endpoint first. Does the number $5$ itself make $x \\geq 5$ true?",

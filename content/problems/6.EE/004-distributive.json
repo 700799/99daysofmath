@@ -3,49 +3,47 @@
   "domain": "6.EE",
   "unit": 1,
   "orderInUnit": 4,
-  "standard": "6.EE.A.3",
+  "standard": "6.EE.A.1",
   "difficulty": 2,
-  "prompt": "Use the distributive property to expand $4(x + 3)$.",
-  "answerType": "expression",
-  "primaryAnswer": "4x+12",
-  "alternativeAnswers": [
-    "12+4x"
+  "prompt": "Evaluate $3^4$.",
+  "answerType": "numeric",
+  "primaryAnswer": "81",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Count the copies first, then multiply two numbers at a time so the work stays small.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Count the copies first, then multiply two numbers at a time so the work stays small."
+    },
+    {
+      "level": "guide",
+      "text": "Write $3^4$ as $3 \\times 3 \\times 3 \\times 3$. Group it into two pairs and multiply each pair before you combine them."
+    },
+    {
+      "level": "reveal",
+      "text": "Each pair gives $3 \\times 3 = 9$, and $9 \\times 9 = 81$, so $3^4 = 81$."
+    }
   ],
-  "acceptanceMode": "exact",
-  "hint": "The number outside the parentheses multiplies everything inside, not just the first term.",
   "explanation": [
-    "The distributive property says the $4$ multiplies each term inside the parentheses.",
-    "First multiply $4$ by the variable term: $4 \\cdot x = 4x$.",
-    "Then multiply $4$ by the number term: $4 \\cdot 3 = 12$.",
-    "Join the two products with the same plus sign to get $4x + 12$."
+    "The exponent $4$ means four copies of $3$ multiplied together: $3 \\times 3 \\times 3 \\times 3$.",
+    "Multiply the first two copies to get $3 \\times 3 = 9$.",
+    "Multiply by the third copy to get $9 \\times 3 = 27$, and then by the fourth copy to get $27 \\times 3 = 81$.",
+    "So the value of $3^4$ is $81$, which is much more than $3 \\times 4 = 12$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Area model",
+      "title": "Keep tripling",
       "steps": [
-        "Draw a rectangle that is $4$ tall, with its width split into a piece of length $x$ and a piece of length $3$.",
-        "The left piece has area $4 \\cdot x = 4x$ and the right piece has area $4 \\cdot 3 = 12$.",
-        "The whole rectangle is $4(x + 3)$, and it is also the two pieces added, so the answer is $4x + 12$."
+        "Every copy of $3$ makes the number three times as big, so start with $3$ and keep tripling.",
+        "The values run $3, 9, 27, 81$, with one more copy of $3$ used each time.",
+        "The fourth value uses four copies of $3$, so $3^4 = 81$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "distributive-property"
+    "exponent"
   ],
-  "estimatedSeconds": 55,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "The number outside the parentheses multiplies everything inside, not just the first term."
-    },
-    {
-      "level": "guide",
-      "text": "Multiply $4$ by $x$ and then $4$ by $3$, and keep the plus sign between the two results."
-    },
-    {
-      "level": "reveal",
-      "text": "$4 \\cdot x = 4x$ and $4 \\cdot 3 = 12$, so the expanded form is $4x + 12$."
-    }
-  ]
+  "estimatedSeconds": 40
 }

@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "6.NS.C.8",
   "difficulty": 3,
-  "prompt": "Three vertices of a rectangle are $(-1, 2)$, $(5, 2)$, and $(5, 6)$. What is the fourth vertex?",
+  "prompt": "Three vertices of a rectangle are $(-1, 2)$, $(5, 2)$, and $(5, 6)$. What is the fourth vertex? Use the form $(x, y)$.",
   "answerType": "short-text",
   "primaryAnswer": "(-1, 6)",
   "alternativeAnswers": [

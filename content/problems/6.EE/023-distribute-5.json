@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.EE.A.3",
   "difficulty": 2,
-  "prompt": "Expand $5(2x + 3)$.",
+  "prompt": "Expand $5(2x + 3)$. Write your answer like $3x + 7$.",
   "answerType": "short-text",
   "primaryAnswer": "10x+15",
   "alternativeAnswers": [

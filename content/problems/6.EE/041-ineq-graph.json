@@ -5,7 +5,7 @@
   "orderInUnit": 1,
   "standard": "6.EE.B.8",
   "difficulty": 1,
-  "prompt": "On a number line, $x > 3$ has an open or closed circle at $3$?",
+  "prompt": "When you graph $x > 3$ on a number line, is the circle at $3$ open or closed? Type open or closed.",
   "answerType": "short-text",
   "primaryAnswer": "open",
   "alternativeAnswers": [

@@ -3,49 +3,49 @@
   "domain": "6.EE",
   "unit": 2,
   "orderInUnit": 1,
-  "standard": "6.EE.B.7",
+  "standard": "6.EE.A.2.a",
   "difficulty": 2,
-  "prompt": "Solve for $x$: $x + 7 = 15$.",
-  "answerType": "numeric",
-  "primaryAnswer": "8",
+  "prompt": "Write an expression for \"$9$ less than a number $k$\". Write your answer like $m + 4$.",
+  "answerType": "short-text",
+  "primaryAnswer": "k-9",
   "alternativeAnswers": [
-    "x=8"
+    "k - 9"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Something was added to $x$ to make $15$. Which operation undoes adding?",
+  "hint": "The phrase \"less than\" is the sneaky one. Which amount do you start with, and which amount do you take away?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The phrase \"less than\" is the sneaky one. Which amount do you start with, and which amount do you take away?"
+    },
+    {
+      "level": "guide",
+      "text": "Try a real number: $9$ less than $20$ is $11$, because $20 - 9 = 11$. Now put $k$ where the $20$ was."
+    },
+    {
+      "level": "reveal",
+      "text": "You start with $k$ and take $9$ away, so the expression is $k - 9$."
+    }
+  ],
   "explanation": [
-    "The equation $x + 7 = 15$ says that adding $7$ to $x$ gives $15$.",
-    "Subtraction undoes addition, so subtract $7$ from both sides to keep the equation balanced: $x + 7 - 7 = 15 - 7$.",
-    "The left side is now just $x$ and the right side is $8$, so $x = 8$.",
-    "Check by putting it back: $8 + 7 = 15$, which is true. The solution is $x = 8$."
+    "\"Less than\" tells you to subtract, and it flips the order of the words.",
+    "You begin with the number $k$, because that is what the $9$ is taken away from.",
+    "Take $9$ away from $k$ to get the expression $k - 9$.",
+    "Check with $k = 20$: nine less than twenty is $11$, and $20 - 9 = 11$ agrees. Writing $9 - k$ would not work."
   ],
   "alternativeExplanations": [
     {
-      "title": "Think: \"what plus 7 is 15?\"",
+      "title": "Walk along a number line",
       "steps": [
-        "Read the equation as a question: what number plus $7$ makes $15$?",
-        "Count up from $7$ to $15$ in two hops: $3$ takes you to $10$, and $5$ more takes you to $15$.",
-        "The hops total $3 + 5 = 8$, so $x = 8$, and $8 + 7 = 15$ confirms it."
+        "Stand on the number $k$ on a number line. A number that is less than $k$ is to its left.",
+        "Take $9$ steps to the left, and each step takes away $1$ from where you started.",
+        "You land on $k - 9$, so that is the expression."
       ]
     }
   ],
   "tags": [
     "CA",
-    "equations"
+    "translate"
   ],
-  "estimatedSeconds": 35,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Something was added to $x$ to make $15$. Which operation undoes adding?"
-    },
-    {
-      "level": "guide",
-      "text": "Subtract $7$ from both sides so that $x$ is alone. On the right you need to work out $15 - 7$."
-    },
-    {
-      "level": "reveal",
-      "text": "$15 - 7 = 8$, so the solution of the equation is $x = 8$."
-    }
-  ]
+  "estimatedSeconds": 40
 }

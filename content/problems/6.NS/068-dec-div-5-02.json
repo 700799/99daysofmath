@@ -3,53 +3,64 @@
   "domain": "6.NS",
   "unit": 7,
   "orderInUnit": 8,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.B.2",
   "difficulty": 3,
-  "prompt": "Compute $5 \\div 0.2$.",
+  "prompt": "Compute $8{,}649 \\div 31$ using long division.",
   "answerType": "numeric",
-  "primaryAnswer": "25",
-  "alternativeAnswers": [],
+  "primaryAnswer": "279",
+  "alternativeAnswers": [
+    "279.0",
+    "279.00"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Dividing by a decimal is awkward. Both numbers can be scaled by the same power of ten without changing the quotient.",
+  "hint": "Long division works one digit at a time from the left. After each subtraction the remainder must be **less than** $31$ before you bring down the next digit.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "The decimal $0.2$ is one fifth. Think about how many fifths are in one whole, and then in five wholes."
+      "title": "🪜 Try a simpler one",
+      "text": "Warm-up: try $93 \\div 31$ first. $31 \\times 3 = 93$, so $93 \\div 31 = 3$. Carry that intuition forward."
     },
     {
       "level": "nudge",
-      "text": "Dividing by a decimal is awkward. Both numbers can be scaled by the same power of ten without changing the quotient."
+      "text": "Long division works one digit at a time from the left. After each subtraction the remainder must be **less than** $31$ before you bring down the next digit."
     },
     {
       "level": "guide",
-      "text": "Multiply both $5$ and $0.2$ by $10$, which moves each decimal point one place. The problem becomes $50 \\div 2$."
+      "text": "Start with $86$: $31$ goes in $2$ times, leaving $24$. Bring down the $4$ to make $244$, find how many times $31$ fits, subtract, then bring down the $9$ and repeat once more."
     },
     {
       "level": "reveal",
-      "text": "$50 \\div 2 = 25$, so the answer to $5 \\div 0.2$ is $25$."
+      "text": "The quotient digits are $2$, $7$ and $9$ with no remainder, so $8{,}649 \\div 31 = 279$."
     }
   ],
   "explanation": [
-    "Make the divisor a whole number by multiplying both numbers by $10$. This keeps the quotient the same.",
-    "After both decimal points move one place, $5 \\div 0.2$ becomes $50 \\div 2$.",
-    "Dividing the whole numbers now gives $50 \\div 2 = 25$.",
-    "So $5 \\div 0.2 = 25$. You can check by multiplying back: $0.2 \\times 25 = 5$."
+    "Estimate first so you can check the result: $8649 \\div 30$ is close to $288$, so expect a three-digit answer near $280$.",
+    "Divide $31$ into $86$. Since $31 \\times 2 = 62$ fits and $31 \\times 3 = 93$ is too big, the first digit is $2$. Subtract to get $86 - 62 = 24$ and bring down the $4$ to make $244$.",
+    "Divide $31$ into $244$. Since $31 \\times 7 = 217$ fits and $31 \\times 8 = 248$ is too big, the next digit is $7$. Subtract to get $27$ and bring down the $9$ to make $279$.",
+    "Divide $31$ into $279$. Here $31 \\times 9 = 279$ exactly, so the last digit is $9$ and the remainder is $0$.",
+    "Reading the digits in order gives $8649 \\div 31 = 279$, which matches the estimate."
   ],
   "alternativeExplanations": [
     {
-      "title": "How many 0.2s fit?",
+      "title": "Check by multiplying back",
       "steps": [
-        "Count how many pieces of $0.2$ fit in a single $1$: $0.2 + 0.2 + 0.2 + 0.2 + 0.2 = 1$, so five pieces fit.",
-        "The number $5$ is made of five ones, and each of those ones holds $5$ pieces of $0.2$.",
-        "That makes $5 \\times 5 = 25$ pieces altogether, so the quotient is $5 \\div 0.2 = 25$."
+        "Division and multiplication undo each other, so the quotient times $31$ must give back $8649$.",
+        "Split $31$ into $30 + 1$ and multiply each part by the quotient: $279 \\times 30 = 8370$ and $279 \\times 1 = 279$.",
+        "Add the two parts: $8370 + 279 = 8649$, which is the dividend, so the quotient $279$ is confirmed."
+      ]
+    },
+    {
+      "title": "Estimate to spot mistakes",
+      "steps": [
+        "Round both numbers to easy ones before dividing: $8649$ is close to $9000$ and $31$ is close to $30$.",
+        "The estimate is $9000 \\div 30 = 300$, and since $9000$ was rounded up, the true answer should be a little less than $300$.",
+        "A result like $28$ or $2790$ would be far from $300$, which shows a digit in the wrong place, but $279$ fits the estimate well."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "decimal",
-    "divide"
+    "long-division"
   ],
-  "estimatedSeconds": 75
+  "estimatedSeconds": 120
 }

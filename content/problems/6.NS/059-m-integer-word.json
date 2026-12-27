@@ -3,49 +3,68 @@
   "domain": "6.NS",
   "unit": 6,
   "orderInUnit": 9,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.A.1",
   "difficulty": 2,
-  "prompt": "An elevator goes from floor $5$ to floor $-2$. How many floors did it descend?",
-  "answerType": "numeric",
-  "primaryAnswer": "7",
-  "alternativeAnswers": [
-    "7 floors"
+  "prompt": "Which multiplication has the same value as $\\frac{5}{6} \\div \\frac{2}{9}$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\frac{6}{5} \\times \\frac{2}{9}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\frac{5}{6} \\times \\frac{9}{2}$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$\\frac{6}{5} \\times \\frac{9}{2}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{5}{6} \\times \\frac{2}{9}$",
+      "correct": false
+    }
   ],
-  "acceptanceMode": "normalized",
-  "hint": "The number of floors travelled is a distance between two positions. One floor number is above zero and the other is below.",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "Say the three moves in order: keep, change, flip. Which fraction does each word belong to?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The number of floors travelled is a distance between two positions. One floor number is above zero and the other is below."
+      "text": "Say the three moves in order: keep, change, flip. Which fraction does each word belong to?"
     },
     {
       "level": "guide",
-      "text": "Find the distance between $5$ and $-2$ by setting up $|5 - (-2)|$. Subtracting a negative turns into adding."
+      "text": "The first fraction, $\\frac{5}{6}$, must stay as it is. The second fraction must turn upside down. Look for the choice that does both."
     },
     {
       "level": "reveal",
-      "text": "$5 - (-2) = 5 + 2 = 7$, so the elevator went down $7$ floors."
+      "text": "Keep $\\frac{5}{6}$ and flip $\\frac{2}{9}$ to $\\frac{9}{2}$, which gives $\\frac{5}{6} \\times \\frac{9}{2}$, choice B."
     }
   ],
   "explanation": [
-    "The number of floors descended is the distance between floor $5$ and floor $-2$ on a vertical number line.",
-    "Distance is the absolute value of the difference: $|5 - (-2)|$.",
-    "Subtracting $-2$ is the same as adding $2$, so $|5 + 2| = 7$.",
-    "The elevator descended $7$ floors: $5$ down to floor $0$ and $2$ more below it."
+    "To divide by a fraction, you multiply by its reciprocal. The fraction you divide by here is $\\frac{2}{9}$.",
+    "The reciprocal of $\\frac{2}{9}$ is $\\frac{9}{2}$, and the first fraction $\\frac{5}{6}$ does not change.",
+    "Choice A flips the wrong fraction, choice C flips both, and choice D flips neither one.",
+    "Only $\\frac{5}{6} \\times \\frac{9}{2}$ keeps the first and flips the second, so the answer is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "List the floors passed",
+      "title": "Check the size",
       "steps": [
-        "Write down each floor the elevator reaches on the way down from floor $5$: $4, 3, 2, 1, 0, -1, -2$.",
-        "Each number in the list is one floor lower than the one before it, so each stands for one floor of descent.",
-        "The list has $7$ numbers, so the elevator went down $7$ floors."
+        "The divisor $\\frac{2}{9}$ is less than one quarter, so more than $3$ of them fit into $\\frac{5}{6}$.",
+        "Choices A and D multiply by $\\frac{2}{9}$, which makes a number smaller than $1$, so they cannot be right.",
+        "Choice B gives $\\frac{45}{12} = 3\\frac{3}{4}$ and choice C gives $5\\frac{2}{5}$. Multiply back to test B: $\\frac{15}{4} \\times \\frac{2}{9} = \\frac{30}{36} = \\frac{5}{6}$, so it is choice B."
       ]
     }
   ],
   "tags": [
-    "integer",
-    "word"
+    "fraction-division"
   ],
   "estimatedSeconds": 50
 }

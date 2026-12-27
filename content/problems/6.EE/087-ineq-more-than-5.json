@@ -3,48 +3,50 @@
   "domain": "6.EE",
   "unit": 9,
   "orderInUnit": 7,
-  "standard": "6.EE.B.8",
+  "standard": "6.EE.B.7",
   "difficulty": 2,
-  "prompt": "Write an inequality for \"$x$ is more than $5$\".",
+  "prompt": "Write an equation for \"$5$ less than a number is $9$\" using $n$. Write your answer like $n + 3 = 8$.",
   "answerType": "short-text",
-  "primaryAnswer": "x>5",
+  "primaryAnswer": "n-5=9",
   "alternativeAnswers": [
-    "x > 5"
+    "n - 5 = 9",
+    "9=n-5"
   ],
   "acceptanceMode": "exact",
-  "hint": "\"More than\" compares two amounts. Decide which symbol opens toward the larger amount.",
+  "hint": "Watch the words \"less than\", because they flip the order. Which amount is being taken away?",
   "hints": [
     {
       "level": "nudge",
-      "text": "\"More than\" compares two amounts. Decide which symbol opens toward the larger amount."
+      "text": "Watch the words \"less than\", because they flip the order. Which amount is being taken away?"
     },
     {
       "level": "guide",
-      "text": "$x$ is the bigger quantity, so the open side of the symbol faces $x$. Write $x$, the symbol, then $5$."
+      "text": "\"$5$ less than a number\" means you start with $n$ and take $5$ away. The word \"is\" becomes the equals sign."
     },
     {
       "level": "reveal",
-      "text": "\"More than\" means greater than, so the inequality is $x>5$."
+      "text": "Start with $n$, take away five, and set that equal to nine. The equation is $n - 5 = 9$."
     }
   ],
   "explanation": [
-    "\"$x$ is more than $5$\" says that $x$ is the larger of the two amounts.",
-    "\"More than\" matches the greater-than symbol $>$, and $5$ itself is not included.",
-    "Writing it in the same order as the sentence gives $x > 5$."
+    "Let $n$ stand for the number that you do not know yet.",
+    "\"$5$ less than a number\" starts at $n$ and takes $5$ away, so it is $n - 5$, not $5 - n$.",
+    "The word \"is\" becomes the equals sign, and $9$ goes on the other side.",
+    "The equation is $n - 5 = 9$. The number $14$ makes it true, because five less than fourteen is nine."
   ],
   "alternativeExplanations": [
     {
-      "title": "Test some numbers",
+      "title": "Tell it as a story",
       "steps": [
-        "Six is more than $5$, so the inequality should accept $6$, and $6 > 5$ is true.",
-        "Five is not more than itself, so it should be rejected, and $5 > 5$ is false.",
-        "The symbol $>$ gives the right result on both tests, so the inequality is $x > 5$."
+        "Imagine you had $n$ stickers and gave $5$ of them away.",
+        "What you have left is $5$ less than you started with, and the sentence says it is $9$.",
+        "The starting amount, with five taken away, leaves nine: $n - 5 = 9$."
       ]
     }
   ],
   "tags": [
-    "inequality",
+    "equation",
     "word"
   ],
-  "estimatedSeconds": 35
+  "estimatedSeconds": 45
 }

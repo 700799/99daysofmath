@@ -3,50 +3,45 @@
   "domain": "6.NS",
   "unit": 9,
   "orderInUnit": 6,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.7.c",
   "difficulty": 2,
-  "prompt": "Starting balance \\$$100$. Withdraw \\$$40$, deposit \\$$25$. What is the final balance?",
+  "prompt": "Evaluate $|-14| + |6|$.",
   "answerType": "numeric",
-  "primaryAnswer": "85",
-  "alternativeAnswers": [
-    "$85"
-  ],
+  "primaryAnswer": "20",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Each transaction changes the balance. Decide which one takes money out of the account and which one puts money in.",
+  "hint": "Find what each pair of bars is worth before you add. The bars measure how far a number is from zero.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Each transaction changes the balance. Decide which one takes money out of the account and which one puts money in."
+      "text": "Find what each pair of bars is worth before you add. The bars measure how far a number is from zero."
     },
     {
       "level": "guide",
-      "text": "A withdrawal is subtracted and a deposit is added, so the expression is $100 - 40 + 25$. Work from left to right."
+      "text": "$-14$ is $14$ units from zero, so $|-14| = 14$. Find $|6|$ in the same way, then add the two distances."
     },
     {
       "level": "reveal",
-      "text": "$100 - 40 = 60$ and $60 + 25 = 85$, so the final balance is $85$ dollars."
+      "text": "$|-14| = 14$ and $|6| = 6$, so the sum is $14 + 6 = 20$."
     }
   ],
   "explanation": [
-    "A withdrawal lowers the balance and a deposit raises it, so the balance is $100 - 40 + 25$.",
-    "Subtract the withdrawal from the starting balance first: $100 - 40 = 60$.",
-    "Then add the deposit to that amount: $60 + 25 = 85$.",
-    "So the final balance in the account is $85$ dollars."
+    "The bars in $|-14|$ ask for the distance from $-14$ to zero, which is $14$ units.",
+    "The bars in $|6|$ ask for the distance from $6$ to zero, which is $6$ units. A positive number does not change.",
+    "Now add the two distances: $14 + 6 = 20$. The value is $20$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Find the net change first",
+      "title": "Walk both distances",
       "steps": [
-        "Combine the two transactions before touching the balance: taking out $40$ and putting in $25$.",
-        "More money went out than came in, by $40 - 25 = 15$ dollars, so the net change is $-15$.",
-        "Apply that one change to the starting balance: $100 - 15 = 85$, so the final balance is $85$ dollars."
+        "Imagine one friend standing at $-14$ and another standing at $6$ on a number line.",
+        "To meet at zero, the first friend walks $14$ steps and the second walks $6$ steps.",
+        "Together they walk $14 + 6 = 20$ steps, which is the value of the expression."
       ]
     }
   ],
   "tags": [
-    "integer",
-    "word",
-    "money"
+    "absolute-value"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 45
 }

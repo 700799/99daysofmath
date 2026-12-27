@@ -3,46 +3,49 @@
   "domain": "6.EE",
   "unit": 6,
   "orderInUnit": 8,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.C.9",
   "difficulty": 2,
-  "prompt": "Evaluate $a^2 + b$ when $a = 4, b = 5$.",
+  "prompt": "A train travels $d = 55t$ miles in $t$ hours. How many miles does it travel in $4$ hours?",
   "answerType": "numeric",
-  "primaryAnswer": "21",
-  "alternativeAnswers": [],
+  "primaryAnswer": "220",
+  "alternativeAnswers": [
+    "220 miles",
+    "220 mi"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Only $a$ is squared here. The exponent does not apply to $b$.",
+  "hint": "The rule turns hours into miles. You were given one of these two amounts, so decide which letter it replaces.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Only $a$ is squared here. The exponent does not apply to $b$."
+      "text": "The rule turns hours into miles. You were given one of these two amounts, so decide which letter it replaces."
     },
     {
       "level": "guide",
-      "text": "With $a = 4$ and $b = 5$ you get $4^2 + 5$. Work out the power first, then add."
+      "text": "Put $4$ in place of $t$ to get $d = 55 \\times 4$. You can split $55$ into $50 + 5$ and multiply each part."
     },
     {
       "level": "reveal",
-      "text": "$4^2 = 16$ and $16 + 5 = 21$, so the value is $21$."
+      "text": "$50 \\times 4 = 200$ and $5 \\times 4 = 20$, so the train travels $200 + 20 = 220$ miles."
     }
   ],
   "explanation": [
-    "Substitute the two given values to get $4^2 + 5$.",
-    "Exponents come before addition, so find $4^2 = 4 \\times 4 = 16$.",
-    "Now add the value of $b$ to that square: $16 + 5 = 21$.",
-    "The value of the expression is $21$ when $a = 4$ and $b = 5$."
+    "In $d = 55t$, the letter $t$ is the number of hours and $d$ is the number of miles.",
+    "The trip lasts $4$ hours, so replace $t$ with $4$: $d = 55 \\times 4$.",
+    "Split the multiplication into easy parts: $50 \\times 4 = 200$ and $5 \\times 4 = 20$.",
+    "Add the parts to get $220$, so the train travels $220$ miles in $4$ hours."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count tiles",
+      "title": "Double twice",
       "steps": [
-        "Show $a^2$ as a square of tiles with $4$ rows and $4$ tiles in each row.",
-        "Counting row by row, the square holds $4 + 4 + 4 + 4 = 16$ tiles.",
-        "Add $b = 5$ loose tiles beside it to get $16 + 5 = 21$ tiles in all."
+        "In $2$ hours the train travels twice as far as in one hour: $55 + 55 = 110$ miles.",
+        "In $4$ hours it travels twice as far again: $110 + 110 = 220$ miles."
       ]
     }
   ],
   "tags": [
-    "evaluate"
+    "two-vars",
+    "word"
   ],
   "estimatedSeconds": 45
 }

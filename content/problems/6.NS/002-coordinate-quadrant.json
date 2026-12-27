@@ -3,83 +3,70 @@
   "domain": "6.NS",
   "unit": 1,
   "orderInUnit": 2,
-  "standard": "6.NS.C.6",
+  "standard": "6.NS.B.3",
   "difficulty": 1,
-  "prompt": "In which quadrant of the coordinate plane is the point $(-3, 2)$?",
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Coordinate plane with point at negative 3, positive 2",
-    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280' role='img' aria-label='Coordinate plane with point at negative 3 comma 2'><g stroke='#CBD5E1' stroke-width='1'><line x1='0' y1='35' x2='280' y2='35'/><line x1='0' y1='70' x2='280' y2='70'/><line x1='0' y1='105' x2='280' y2='105'/><line x1='0' y1='175' x2='280' y2='175'/><line x1='0' y1='210' x2='280' y2='210'/><line x1='0' y1='245' x2='280' y2='245'/><line x1='35' y1='0' x2='35' y2='280'/><line x1='70' y1='0' x2='70' y2='280'/><line x1='105' y1='0' x2='105' y2='280'/><line x1='175' y1='0' x2='175' y2='280'/><line x1='210' y1='0' x2='210' y2='280'/><line x1='245' y1='0' x2='245' y2='280'/></g><g stroke='#0f172a' stroke-width='2'><line x1='0' y1='140' x2='280' y2='140'/><line x1='140' y1='0' x2='140' y2='280'/></g><circle cx='35' cy='70' r='7' fill='#FF4B4B' stroke='#0f172a' stroke-width='2'/><text x='25' y='62' font-family='Nunito, sans-serif' font-size='12' font-weight='700' fill='#0f172a' text-anchor='end'>(-3, 2)</text><g font-family='Nunito, sans-serif' font-size='12' font-weight='700' fill='#94A3B8'><text x='70' y='75'>II</text><text x='200' y='75'>I</text><text x='70' y='215'>III</text><text x='200' y='215'>IV</text></g></svg>"
-  },
+  "prompt": "Before you add $0.7$ and $1.25$, you want both numbers to have two decimal places. Which number is equal to $0.7$?",
   "answerType": "multiple-choice",
   "choices": [
     {
       "id": "A",
-      "label": "Quadrant I",
+      "label": "$0.07$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "Quadrant II",
+      "label": "$0.70$",
       "correct": true
     },
     {
       "id": "C",
-      "label": "Quadrant III",
+      "label": "$7.00$",
       "correct": false
     },
     {
       "id": "D",
-      "label": "Quadrant IV",
+      "label": "$0.007$",
       "correct": false
     }
   ],
   "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Quadrants are numbered counter-clockwise starting from the top-right. The signs are I: (+,+), II: (−,+), III: (−,−), IV: (+,−).",
+  "hint": "A zero can be free or it can change everything. Think about whether each zero moves the 7 into a different place.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A zero can be free or it can change everything. Think about whether each zero moves the 7 into a different place."
+    },
+    {
+      "level": "guide",
+      "text": "In $0.7$ the $7$ is in the tenths place. Look for the choice where the $7$ is still in the tenths place."
+    },
+    {
+      "level": "reveal",
+      "text": "In $0.70$ the $7$ still means seven tenths, so $0.70$ equals $0.7$ (choice B)."
+    }
+  ],
   "explanation": [
-    "The signs of the two coordinates tell you which quadrant a point is in, so look at each sign.",
-    "The point $(-3, 2)$ has a **negative** $x$-coordinate, so it is left of the $y$-axis.",
-    "Its $y$-coordinate is **positive**, so it is above the $x$-axis.",
-    "Left and above is the upper-left region, so the point is in **Quadrant II** (choice B)."
+    "In $0.7$ the digit $7$ is in the tenths place, so the number is seven tenths.",
+    "A zero written after the last decimal digit adds no hundredths, so $0.70$ is still seven tenths.",
+    "In $0.07$ and $0.007$ the zeros come before the $7$ and push it into a smaller place. In $7.00$ the $7$ means seven wholes.",
+    "Only $0.70$ has the same value as $0.7$, so the answer is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Walk it out",
+      "title": "Think of money",
       "steps": [
-        "Start at the origin $(0, 0)$, where the two axes cross, and follow the coordinates like directions.",
-        "The $x$-coordinate is $-3$, so walk **3 steps left**, which puts you on the left side of the $y$-axis.",
-        "The $y$-coordinate is $2$, so walk **2 steps up**, which puts you above the $x$-axis.",
-        "You finish in the upper-left region of the plane, and that region is **Quadrant II** (choice B)."
-      ]
-    },
-    {
-      "title": "The sign pattern trick",
-      "steps": [
-        "Each quadrant has its own pair of signs: I is $(+,+)$, II is $(-,+)$, III is $(-,-)$ and IV is $(+,-)$.",
-        "Read only the signs of $(-3, 2)$: the first number is negative and the second is positive, so the pattern is $(-,+)$.",
-        "The pattern $(-,+)$ belongs to Quadrant II only, so the answer is choice B."
+        "Read $0.7$ as part of a dollar. Seven tenths of a dollar is seven dimes, which is $70$ cents.",
+        "Seventy cents is written $0.70$, while $0.07$ is only $7$ cents and $7.00$ is seven whole dollars.",
+        "The amounts match only for $0.70$, so the answer is choice B."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "coordinate-plane"
+    "decimal",
+    "place-value"
   ],
-  "estimatedSeconds": 35,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Quadrants are numbered counter-clockwise starting from the top-right. The signs are I: (+,+), II: (−,+), III: (−,−), IV: (+,−)."
-    },
-    {
-      "level": "guide",
-      "text": "The point $(-3, 2)$ has a **negative** $x$-coordinate and a **positive** $y$-coordinate."
-    },
-    {
-      "level": "reveal",
-      "text": "That sign pattern (−, +) puts it in the **upper-left**, which is **Quadrant II**."
-    }
-  ]
+  "estimatedSeconds": 35
 }

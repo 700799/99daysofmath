@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "6.NS.B.4",
   "difficulty": 1,
-  "prompt": "How many factors does $20$ have?",
+  "prompt": "How many factors does $20$ have? Count $1$ and $20$ too.",
   "answerType": "numeric",
   "primaryAnswer": "6",
   "alternativeAnswers": [],

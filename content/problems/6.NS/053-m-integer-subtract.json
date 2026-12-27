@@ -3,45 +3,51 @@
   "domain": "6.NS",
   "unit": 6,
   "orderInUnit": 3,
-  "standard": "6.NS.C.7",
+  "standard": "6.NS.A.1",
   "difficulty": 2,
-  "prompt": "Compute $4 - (-2)$.",
-  "answerType": "numeric",
-  "primaryAnswer": "6",
-  "alternativeAnswers": [],
+  "prompt": "Compute $\\frac{3}{8} \\div \\frac{3}{4}$. Give your answer as a fraction or decimal.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/2",
+  "alternativeAnswers": [
+    "0.5",
+    "12/24",
+    "4/8",
+    "3/6"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "There are two negative signs next to each other. Think about what taking away a negative amount does to a number.",
+  "hint": "The piece you are fitting in is bigger than the amount you have. Will the answer be more than 1 or less than 1?",
   "hints": [
     {
       "level": "nudge",
-      "text": "There are two negative signs next to each other. Think about what taking away a negative amount does to a number."
+      "text": "The piece you are fitting in is bigger than the amount you have. Will the answer be more than 1 or less than 1?"
     },
     {
       "level": "guide",
-      "text": "Subtracting a number is the same as adding its opposite. The opposite of $-2$ is $2$, so rewrite the problem as $4 + 2$."
+      "text": "Multiply $\\frac{3}{8}$ by the reciprocal of $\\frac{3}{4}$, which is $\\frac{4}{3}$. Then simplify the result."
     },
     {
       "level": "reveal",
-      "text": "$4 + 2 = 6$, so the value of $4 - (-2)$ is $6$."
+      "text": "$\\frac{3}{8} \\times \\frac{4}{3} = \\frac{12}{24}$, which simplifies to the answer $\\frac{1}{2}$."
     }
   ],
   "explanation": [
-    "Subtracting a number gives the same result as adding its opposite.",
-    "The opposite of $-2$ is $2$, so $4 - (-2)$ becomes $4 + 2$.",
-    "Adding gives $4 + 2 = 6$, so the answer is $6$."
+    "Keep the first fraction $\\frac{3}{8}$, change the sign to $\\times$, and flip $\\frac{3}{4}$ to $\\frac{4}{3}$.",
+    "Multiply the tops and multiply the bottoms: $\\frac{3 \\times 4}{8 \\times 3} = \\frac{12}{24}$.",
+    "Both numbers divide by $12$, so the fraction simplifies to $\\frac{1}{2}$.",
+    "The answer means only half of a $\\frac{3}{4}$ piece fits into $\\frac{3}{8}$. That makes sense, because $\\frac{3}{4}$ is the bigger fraction."
   ],
   "alternativeExplanations": [
     {
-      "title": "Measure the gap",
+      "title": "Measure in eighths",
       "steps": [
-        "A subtraction such as $4 - (-2)$ tells how far apart the two numbers are, measured from $-2$ up to $4$.",
-        "On a number line it takes $2$ steps to go from $-2$ to $0$, and then $4$ more steps to reach $4$.",
-        "The whole gap is $2 + 4 = 6$ steps, so $4 - (-2) = 6$."
+        "Rename $\\frac{3}{4}$ in eighths so both fractions use the same size of piece: $\\frac{3}{4} = \\frac{6}{8}$.",
+        "Now compare $3$ eighths with a group of $6$ eighths. You have half of the group.",
+        "So the quotient of the two fractions is $\\frac{3}{6} = \\frac{1}{2}$."
       ]
     }
   ],
   "tags": [
-    "integer"
+    "fraction-division"
   ],
-  "estimatedSeconds": 35
+  "estimatedSeconds": 55
 }

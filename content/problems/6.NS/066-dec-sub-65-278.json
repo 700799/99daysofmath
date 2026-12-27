@@ -3,50 +3,48 @@
   "domain": "6.NS",
   "unit": 7,
   "orderInUnit": 6,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.B.2",
   "difficulty": 2,
-  "prompt": "Compute $6.5 - 2.78$.",
+  "prompt": "Compute $1{,}554 \\div 37$ using long division.",
   "answerType": "numeric",
-  "primaryAnswer": "3.72",
-  "alternativeAnswers": [
-    "3.72"
-  ],
+  "primaryAnswer": "42",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The two numbers have a different number of decimal places. Make the places match before you subtract so each column lines up.",
+  "hint": "Look at the first digits of the big number until they are large enough to hold at least one 37.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The two numbers have a different number of decimal places. Make the places match before you subtract so each column lines up."
+      "text": "Look at the first digits of the big number until they are large enough to hold at least one 37."
     },
     {
       "level": "guide",
-      "text": "Write $6.5$ as $6.50$ and stack it over $2.78$. Subtract from the right. The hundredths and tenths columns both need regrouping because the top digit is smaller."
+      "text": "Start with $155$. Round $37$ to $40$ to guess how many fit. Multiply, subtract, and bring down the $4$ to finish."
     },
     {
       "level": "reveal",
-      "text": "After regrouping twice, $6.50 - 2.78 = 3.72$, so the difference is $3.72$."
+      "text": "$37$ goes into $155$ four times with $7$ left, and into $74$ twice, so the quotient is $42$."
     }
   ],
   "explanation": [
-    "Rewrite $6.5$ as $6.50$. The extra zero does not change the value and gives both numbers two decimal places.",
-    "Hundredths: $0 - 8$ is not possible, so regroup one tenth and compute $10 - 8 = 2$.",
-    "Tenths: $4$ tenths remain, and $4 - 7$ needs regrouping, so take one whole and compute $14 - 7 = 7$.",
-    "Ones: $5$ ones remain, and $5 - 2 = 3$. The difference is $3.72$."
+    "$37$ does not fit into $1$ or $15$, so begin with the first three digits, $155$.",
+    "About four $40$s fit into $155$, so try $4$: $37 \\times 4 = 148$. Subtract to get $155 - 148 = 7$.",
+    "Bring down the $4$ to make $74$. Since $37 \\times 2 = 74$ exactly, the next digit is $2$ and nothing is left.",
+    "The quotient is $42$. Check by multiplying back: $42 \\times 37 = 1554$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count up from 2.78",
+      "title": "Take away big chunks",
       "steps": [
-        "Find the gap between the numbers by counting up from $2.78$ until you reach $6.5$.",
-        "A jump of $0.22$ takes you from $2.78$ to the whole number $3$.",
-        "A second jump of $3.5$ takes you from $3$ to $6.5$.",
-        "The gap is the sum of the two jumps, $0.22 + 3.5 = 3.72$, so $6.5 - 2.78 = 3.72$."
+        "Remove an easy chunk first. Forty groups of $37$ use up $37 \\times 40 = 1480$.",
+        "Subtract to see what is left to share: $1554 - 1480 = 74$.",
+        "Two more groups of $37$ use up the $74$, so there are $40 + 2 = 42$ groups in all."
       ]
     }
   ],
   "tags": [
-    "decimal",
-    "subtract"
+    "divide",
+    "long-division",
+    "multi-digit"
   ],
-  "estimatedSeconds": 55
+  "estimatedSeconds": 90
 }

@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.EE.B.8",
   "difficulty": 3,
-  "prompt": "A bus seats **at most** $40$ people. Already $13$ riders are on board, and $x$ more want to board. Write an inequality in $x$ (use $≤$ or $≥$). Use no spaces; example form: $x≤27$.",
+  "prompt": "A bus seats **at most** $40$ people. Already $13$ riders are on board, and $x$ more want to board. Write an inequality for $x$, with $x$ alone on the left. You can type <= for $≤$ and >= for $≥$. Example form: $x≥12$.",
   "answerType": "short-text",
   "primaryAnswer": "x≤27",
   "alternativeAnswers": [

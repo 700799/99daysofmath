@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "6.EE.B.8",
   "difficulty": 2,
-  "prompt": "A bus can hold less than $30$ riders. Write an inequality for the number $n$ of riders.",
+  "prompt": "There are less than $30$ riders on a bus. Write an inequality for the number $n$ of riders. Example form: $n>12$.",
   "answerType": "short-text",
   "primaryAnswer": "n<30",
   "alternativeAnswers": [

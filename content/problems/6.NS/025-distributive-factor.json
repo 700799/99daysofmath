@@ -5,13 +5,16 @@
   "orderInUnit": 5,
   "standard": "6.NS.B.4",
   "difficulty": 2,
-  "prompt": "Use the distributive property to rewrite $24 + 32$ as a multiplication.",
+  "prompt": "Use the GCF and the distributive property to rewrite $24 + 32$ as a multiplication. Write your answer like $5(2+3)$.",
   "answerType": "short-text",
   "primaryAnswer": "8(3+4)",
   "alternativeAnswers": [
     "8 (3+4)",
     "8 × (3 + 4)",
-    "8*(3+4)"
+    "8*(3+4)",
+    "8(3 + 4)",
+    "8(4+3)",
+    "8x(3+4)"
   ],
   "acceptanceMode": "normalized",
   "hint": "To write a sum as a multiplication, pull out a factor that both numbers share. The greatest common factor is the best one to use.",

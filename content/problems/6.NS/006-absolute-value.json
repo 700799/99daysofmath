@@ -3,45 +3,49 @@
   "domain": "6.NS",
   "unit": 2,
   "orderInUnit": 1,
-  "standard": "6.NS.C.7.c",
+  "standard": "6.NS.B.3",
   "difficulty": 1,
-  "prompt": "What is $|-7|$?",
+  "prompt": "Multiply: $0.9 \\times 0.6$.",
   "answerType": "numeric",
-  "primaryAnswer": "7",
-  "alternativeAnswers": [],
+  "primaryAnswer": "0.54",
+  "alternativeAnswers": [
+    ".54"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Absolute value measures **distance** from $0$ on the number line. Can a distance ever be a negative number?",
+  "hint": "Both factors are less than 1, so expect an answer smaller than either one. Start with the digits and leave the points for later.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Both factors are less than 1, so expect an answer smaller than either one. Start with the digits and leave the points for later."
+    },
+    {
+      "level": "guide",
+      "text": "Multiply $9 \\times 6$ as whole numbers. Then count the decimal places in both factors and give the answer that many places."
+    },
+    {
+      "level": "reveal",
+      "text": "$9 \\times 6 = 54$, and one place in each factor makes two places, so the product is $0.54$."
+    }
+  ],
   "explanation": [
-    "The bars in $|-7|$ ask for the distance between $-7$ and $0$ on the number line.",
-    "$-7$ sits $7$ units to the **left** of $0$, so the distance is $7$ units.",
-    "A distance is never negative, so the sign is dropped and $|-7| = 7$."
+    "Leave out the decimal points and multiply the whole numbers: $9 \\times 6 = 54$.",
+    "Each factor has one decimal place, so the answer needs $1 + 1 = 2$ decimal places.",
+    "Move the point two places in from the right end of $54$ to get $0.54$.",
+    "The answer $0.54$ is smaller than both factors, which makes sense when you take part of a part."
   ],
   "alternativeExplanations": [
     {
-      "title": "Drop the sign",
+      "title": "Start from 1 whole",
       "steps": [
-        "Absolute value keeps the size of a number and ignores its sign, so look at $-7$ without the minus sign.",
-        "Removing the minus sign from $-7$ leaves $7$, which is how far $-7$ is from zero.",
-        "The same rule gives $|3| = 3$ and $|-12| = 12$, so here the answer is $|-7| = 7$."
+        "Taking $0.9$ of a number is the same as taking all of it and removing one tenth of it.",
+        "One tenth of $0.6$ is $0.06$, because each digit moves one place smaller.",
+        "Remove that tenth from the whole amount: $0.60 - 0.06 = 0.54$."
       ]
     }
   ],
   "tags": [
-    "absolute-value"
+    "decimal",
+    "multiply"
   ],
-  "estimatedSeconds": 25,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Absolute value measures **distance** from $0$ on the number line. Can a distance ever be a negative number?"
-    },
-    {
-      "level": "guide",
-      "text": "Find $-7$ on a number line and count the units between it and $0$. The direction (left) does not matter, only the number of units."
-    },
-    {
-      "level": "reveal",
-      "text": "$-7$ is $7$ units away from $0$, so $|-7| = 7$."
-    }
-  ]
+  "estimatedSeconds": 35
 }

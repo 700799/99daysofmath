@@ -5,47 +5,46 @@
   "orderInUnit": 7,
   "standard": "6.NS.C.8",
   "difficulty": 3,
-  "prompt": "A right triangle has vertices $(0, 0)$, $(6, 0)$, $(6, 4)$. Find its **area**.",
+  "prompt": "A rectangle has its bottom side from $(-2, -1)$ to $(4, -1)$. Its area is $30$ square units. What is the $y$-coordinate of its **top** side?",
   "answerType": "numeric",
-  "primaryAnswer": "12",
+  "primaryAnswer": "4",
   "alternativeAnswers": [
-    "12 sq units"
+    "y=4"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The area of a right triangle uses its two legs, the sides that meet at the right angle. Use the coordinates to find how long they are.",
+  "hint": "Two of the numbers you need are hidden: the width and the height. Which one can you read from the corners?",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "This triangle is exactly half of the rectangle with corners $(0, 0)$, $(6, 0)$, $(6, 4)$ and $(0, 4)$. What is the area of that rectangle?"
+      "title": "🪜 Try a simpler one",
+      "text": "Try a bottom side from $(0, 0)$ to $(3, 0)$ and an area of $6$. The width is $3$, so the height is $6 \\div 3 = 2$ and the top is at $y = 2$."
     },
     {
       "level": "nudge",
-      "text": "The area of a right triangle uses its two legs, the sides that meet at the right angle. Use the coordinates to find how long they are."
+      "text": "Two of the numbers you need are hidden: the width and the height. Which one can you read from the corners?"
     },
     {
       "level": "guide",
-      "text": "The horizontal leg from $(0, 0)$ to $(6, 0)$ is $6$ units and the vertical leg from $(6, 0)$ to $(6, 4)$ is $4$ units. Use area $= \\tfrac{1}{2} \\cdot 6 \\cdot 4$."
+      "text": "The width is $|4 - (-2)| = 6$. Divide the area by the width to get the height, then climb that far up from $y = -1$."
     },
     {
       "level": "reveal",
-      "text": "$\\tfrac{1}{2} \\cdot 24 = 12$, so the area is $12$ square units."
+      "text": "The height is $30 \\div 6 = 5$, and $5$ units above $y = -1$ is $y = 4$."
     }
   ],
   "explanation": [
-    "The side from $(0, 0)$ to $(6, 0)$ is horizontal with length $6$, and the side from $(6, 0)$ to $(6, 4)$ is vertical with length $4$.",
-    "These two sides meet at a right angle at $(6, 0)$, so they are the base and the height.",
-    "The area of a triangle is half of base times height: $\\tfrac{1}{2} \\cdot 6 \\cdot 4$.",
-    "$\\tfrac{1}{2} \\cdot 24 = 12$, so the area is $12$ square units."
+    "The bottom side is horizontal, so its length is the gap between the $x$-values: $|4 - (-2)| = 4 + 2 = 6$ units.",
+    "Area is width times height, so the height is the area divided by the width: $30 \\div 6 = 5$ units.",
+    "The top side is $5$ units above the bottom side at $y = -1$. One unit reaches the $x$-axis, and $4$ more units go above it.",
+    "The top side is at $y = 4$. Check: $6 \\times 5 = 30$ square units."
   ],
   "alternativeExplanations": [
     {
-      "title": "Half of a rectangle",
+      "title": "Fill it with rows of squares",
       "steps": [
-        "Add a fourth point at $(0, 4)$ to make a rectangle with corners $(0, 0)$, $(6, 0)$, $(6, 4)$ and $(0, 4)$.",
-        "That rectangle is $6$ units wide and $4$ units tall, so its area is $6 \\times 4 = 24$ square units.",
-        "The line from $(0, 0)$ to $(6, 4)$ is a diagonal, and it cuts the rectangle into two equal triangles.",
-        "The triangle is one of those halves, so its area is $24 \\div 2 = 12$ square units."
+        "One row of unit squares along the bottom side holds $6$ squares, because the side runs from $x = -2$ to $x = 4$.",
+        "An area of $30$ squares needs five of these rows, since $6 \\times 5 = 30$.",
+        "Stack the rows up from $y = -1$. Their tops are at $0, 1, 2, 3, 4$, so the top side is at $y = 4$."
       ]
     }
   ],
@@ -54,5 +53,5 @@
     "coordinate-plane",
     "area"
   ],
-  "estimatedSeconds": 80
+  "estimatedSeconds": 95
 }

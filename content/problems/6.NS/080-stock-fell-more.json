@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "6.NS.C.7.c",
   "difficulty": 3,
-  "prompt": "Stock A changed by $-3.5$ points; Stock B changed by $-1.25$ points. **Which stock fell more**?",
+  "prompt": "Stock A changed by $-3.5$ points; Stock B changed by $-1.25$ points. **Which stock fell more**? Type A or B.",
   "answerType": "short-text",
   "primaryAnswer": "A",
   "alternativeAnswers": [

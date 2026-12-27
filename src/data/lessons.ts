@@ -18,6 +18,8 @@ import { PC_LESSONS_U09_11 } from './pc/lessons_u09_11';
 import { PC_LESSONS_U12_14 } from './pc/lessons_u12_14';
 import { CALC_LESSONS_U01_07 } from './calc/lessons_u01_07';
 import { CALC_LESSONS_U08_14 } from './calc/lessons_u08_14';
+import { CALC_LESSONS_U15_16 } from './calc/lessons_u15_16';
+import { CALC_LESSONS_U17 } from './calc/lessons_u17';
 import { STAT_LESSONS_U01_07 } from './stat/lessons_u01_07';
 import { STAT_LESSONS_U08_14 } from './stat/lessons_u08_14';
 import { A2_LESSONS_U01_02 } from './a2/lessons_u01_02';
@@ -141,8 +143,9 @@ export const LESSONS: Lesson[] = [
     videos: [{ title: 'Watch the lesson', src: '6.RP-3-lesson.mp4' }],
     concept: [
       'Equivalent ratios make the same comparison: 1:3, 2:6, 3:9.',
-      'In a ratio table, multiply both columns by the same number to move across.',
-      'Find a missing value by spotting the pattern between the rows.',
+      'To move from one row to another, multiply both columns by the same number.',
+      'Every row has the same multiplier (output ÷ input), so use it to find a missing value.',
+      'Plot the rows as points and they make a straight line through (0, 0).',
     ],
     examples: [
       { q: 'If 2 → 6 and 3 → 9, what does 5 map to?', steps: ['Each input is ×3.', '5 × 3.', '= 15.'], answer: '15' },
@@ -170,7 +173,7 @@ export const LESSONS: Lesson[] = [
       { q: 'In a 2:3 paint mix (red:blue), what fraction is red?', steps: ['Whole = 2 + 3 = 5 parts.', 'Red = 2 of 5.', '= 2/5.'], answer: '2/5' },
     ],
     practice: [
-      { q: 'A team has 7 forwards and 3 defenders. Ratio of defenders to the whole team?', answers: ['3:10', '3 to 10'], steps: ['Whole = 7 + 3 = 10.', 'Defenders to whole = 3:10.'] },
+      { q: 'A team has 7 forwards and 3 defenders. Ratio of defenders to the whole team?', answers: ['3:10', '3 to 10', '3/10'], steps: ['Whole = 7 + 3 = 10.', 'Defenders to whole = 3:10.'] },
       { q: 'A bag is 5 red and 5 blue chips. What fraction are red?', answers: ['1/2', '0.5', '50%'], steps: ['Whole = 5 + 5 = 10.', 'Red = 5/10 = 1/2.'] },
     ],
     watchOut: 'For part-to-whole, add the parts first to get the total.',
@@ -345,7 +348,7 @@ export const LESSONS: Lesson[] = [
     videos: [{ title: 'Watch the lesson', src: '6.EE-1-lesson.mp4' }],
     concept: [
       'An exponent counts repeated multiplication: 2³ = 2 × 2 × 2.',
-      'The base is multiplied, not added to the exponent.',
+      'The base is the number you multiply by itself. The exponent only counts how many copies to use.',
       "Any number to the 1st power is itself; 'squared' means the power 2.",
     ],
     examples: [
@@ -463,17 +466,21 @@ export const LESSONS: Lesson[] = [
   // ---------------- 6.G — Geometry ----------------
   {
     domain: '6.G', unit: 1, title: 'Area of triangles & rectangles',
-    objective: 'Find area with the right formula.',
+    objective: 'Find the area of rectangles, parallelograms, triangles, and trapezoids with the right formula.',
     videos: [{ title: 'Watch the lesson', src: '6.G-1-lesson.mp4' }],
     concept: [
       'Rectangle area = length × width.',
+      'Parallelogram area = base × height, because it can be cut and slid into a rectangle.',
       'Triangle area = ½ × base × height.',
+      'Trapezoid area = ½ × (the two parallel sides added together) × height.',
       'The height must be perpendicular (straight) to the base.',
     ],
     examples: [
       { q: 'Triangle with base 8 and height 5.', steps: ['Area = ½ · base · height.', '½ · 8 · 5.', '= 20 square units.'], answer: '20' },
       { q: 'Rectangle 7 by 3.', steps: ['Area = length × width.', '7 × 3.', '= 21 square units.'], answer: '21' },
       { q: 'Triangle base 10, height 4.', steps: ['½ · 10 · 4.', '= 20 square units.'], answer: '20' },
+      { q: 'Parallelogram with base 8 and height 5.', steps: ['Area = base × height.', '8 × 5.', '= 40 square units.'], answer: '40' },
+      { q: 'Trapezoid with parallel sides 4 and 8, height 5.', steps: ['Add the parallel sides: 4 + 8 = 12.', 'Take half: 6.', '6 × 5 = 30 square units.'], answer: '30' },
     ],
     practice: [
       { q: 'Area of a rectangle 6 by 9? (square units)', answers: ['54'], steps: ['6 × 9 = 54.'] },
@@ -508,6 +515,7 @@ export const LESSONS: Lesson[] = [
     concept: [
       'Volume = length × width × height.',
       'It works even with fraction edge lengths.',
+      'If one edge is missing, divide the volume by the product of the other two.',
       'Volume is measured in cubic units.',
     ],
     examples: [
@@ -549,6 +557,7 @@ export const LESSONS: Lesson[] = [
       'Split the figure into rectangles and triangles.',
       'Find each piece’s area.',
       'Add the pieces (or subtract a cut-out hole).',
+      'For perimeter, add only the outside edges, never the cut lines.',
     ],
     examples: [
       { q: 'An L-shape = a 4×2 rectangle plus a 3×2 rectangle. Total area?', steps: ['4×2 = 8.', '3×2 = 6.', '8 + 6 = 14.'], answer: '14' },
@@ -568,6 +577,7 @@ export const LESSONS: Lesson[] = [
     concept: [
       'Flat shape → area (square units). Solid → volume (cubic units).',
       'Triangle: ½·b·h. Rectangle: l·w. Prism: l·w·h.',
+      'Distance around the edge → perimeter: add all the sides. Covering every face of a solid → surface area: add all the faces.',
       'Underline what is asked and the units before you start.',
     ],
     examples: [
@@ -707,17 +717,21 @@ export const LESSONS: Lesson[] = [
   // ---------------- 5.F — Gr-5 Foundations ----------------
   {
     domain: '5.F', unit: 1, title: 'Place value & big operations',
-    objective: 'Read place value and multiply/divide big numbers with confidence.',
+    objective: 'Read place value, multiply and divide big numbers, and do the steps in the right order.',
     videos: [{ title: 'Watch the lesson', src: '5.F-1-lesson.mp4' }],
     concept: [
       'Each place is 10 times the place to its right — the 7 in 47,283 is worth 7,000.',
       'To multiply big numbers, break them apart: 38 × 27 = 38 × 20 + 38 × 7.',
       'To divide, peel off easy chunks: 504 ÷ 8 → 480 ÷ 8 = 60, then 24 ÷ 8 = 3.',
+      'A small raised number counts how many times to multiply: 10² = 10 × 10 = 100.',
+      'With several operations, do parentheses first, then × and ÷, then + and −.',
     ],
     examples: [
       { q: 'What is the value of the 5 in 4,562?', steps: ['The 5 sits in the hundreds place.', '5 × 100 = 500.'], answer: '500' },
       { q: 'Multiply 24 × 13.', steps: ['24 × 10 = 240.', '24 × 3 = 72.', '240 + 72 = 312.'], answer: '312' },
       { q: 'Divide 432 ÷ 6.', steps: ['6 × 70 = 420.', '432 − 420 = 12, and 12 ÷ 6 = 2.', '70 + 2 = 72.'], answer: '72' },
+      { q: 'Evaluate 2 × (5 + 4) − 3.', steps: ['Parentheses first: 5 + 4 = 9.', 'Then multiply: 2 × 9 = 18.', 'Subtract last: 18 − 3 = 15.'], answer: '15' },
+      { q: 'You pay $20 for a $6.45 toy. How much change?', steps: ['Count up to the next dollar: $6.45 + $0.55 = $7.', 'From $7 to $20 is $13.', '$13 + $0.55 = $13.55.'], answer: '$13.55' },
     ],
     practice: [
       { q: 'What is the value of the 8 in 28,514?', answers: ['8000', '8,000'], steps: ['The 8 is in the thousands place.', '8 × 1000 = 8000.'] },
@@ -753,6 +767,8 @@ export const LESSONS: Lesson[] = [
       'To multiply fractions: tops together, bottoms together — then simplify.',
       '"Of" means multiply: 3/5 of 40 is 3/5 × 40.',
       'Dividing asks "how many fit?": 4 ÷ 1/3 = 12 because each whole holds 3 thirds.',
+      'To divide, flip the second number and multiply: 6 ÷ 3/4 = 6 × 4/3 = 8, and 1/2 ÷ 4 = 1/2 × 1/4 = 1/8.',
+      'Multiplying by a number less than 1 shrinks; multiplying by a number more than 1 grows.',
     ],
     examples: [
       { q: 'Multiply 1/2 × 1/4.', steps: ['1 × 1 = 1 and 2 × 4 = 8.', 'Product: 1/8.'], answer: '1/8' },
@@ -763,7 +779,7 @@ export const LESSONS: Lesson[] = [
       { q: 'Multiply 1/3 × 1/2.', answers: ['1/6'], steps: ['Tops: 1. Bottoms: 6.', '= 1/6.'] },
       { q: 'Divide 3 ÷ 1/4.', answers: ['12'], steps: ['Each whole holds 4 quarters.', '3 × 4 = 12.'] },
     ],
-    watchOut: 'Dividing by a fraction makes the answer BIGGER, not smaller — 4 ÷ 1/3 = 12.',
+    watchOut: 'Dividing by a fraction less than 1 gives an answer BIGGER than the number you started with — 4 ÷ 1/3 = 12.',
   },
   {
     domain: '5.F', unit: 4, title: 'Decimals: place value & operations',
@@ -773,6 +789,9 @@ export const LESSONS: Lesson[] = [
       'Line up the decimal points to add or subtract — 2.5 is 2.50.',
       'To compare decimals, give them the same number of places: 0.5 = 0.50 > 0.45.',
       'When multiplying, count decimal places: tenths × tenths = hundredths.',
+      'To ROUND to the nearest tenth, look at the hundredths digit: 5 or more rounds up. 4.37 rounds to 4.4.',
+      'To divide by a decimal, multiply both numbers by 10 first: 1.5 ÷ 0.3 = 15 ÷ 3 = 5.',
+      'Read a decimal by its place to write a fraction: 0.8 is eight tenths, 8/10 = 4/5.',
     ],
     examples: [
       { q: 'Add 0.3 + 0.45.', steps: ['Write 0.3 as 0.30.', '0.30 + 0.45 = 0.75.'], answer: '0.75' },
@@ -793,6 +812,7 @@ export const LESSONS: Lesson[] = [
       'Bigger unit → smaller unit: multiply (3 m = 300 cm). Smaller → bigger: divide.',
       'Memorize the anchors: 100 cm = 1 m, 1000 g = 1 kg, 12 in = 1 ft, 4 qt = 1 gal, 60 min = 1 hr.',
       'Volume of a box = length × width × height, measured in cubic units.',
+      'Two boxes joined together: find each volume, then add.',
     ],
     examples: [
       { q: 'Convert 2 meters to centimeters.', steps: ['1 m = 100 cm.', '2 × 100 = 200 cm.'], answer: '200' },
@@ -813,6 +833,7 @@ export const LESSONS: Lesson[] = [
       'A point is (x, y): go ACROSS x first, then UP y. "Run before you jump."',
       'A pattern with a constant jump: term n = start + jump × (n − 1).',
       'On a line plot, every X is one data value — count Xs to answer questions.',
+      'If two points have the same y, subtract the x-values to see how far apart they are: (2, 3) to (6, 3) is 6 − 2 = 4.',
     ],
     examples: [
       { q: 'Plot: right 3, up 2 from the origin. Coordinates?', steps: ['Across 3 → x = 3.', 'Up 2 → y = 2.', 'Point: (3, 2).'], answer: '(3,2)' },
@@ -830,21 +851,25 @@ export const LESSONS: Lesson[] = [
   // 6.RP
   {
     domain: '6.RP', unit: 7, title: 'Percent applications',
-    objective: 'Find a percent of a number; use percent for tips, tax, and discounts.',
+    objective: 'Find the part, the percent, or the whole; use percent for tips, tax, and discounts.',
     videos: [{ title: 'Watch the lesson', src: '6.RP-7-lesson.mp4' }],
     concept: [
       'A percent is a fraction out of 100. So 25% = 25/100 = 1/4.',
       'To find X% of Y: convert the percent to a decimal (move dot LEFT two places), then multiply.',
       'Discount: subtract from the original. Tax/tip: add on top.',
+      'Percent missing? Write part ÷ whole as a percent. For a price change, use change ÷ ORIGINAL price.',
+      'Whole missing? Find 10% (or 1%) from the part you know, then build up to 100%.',
     ],
     examples: [
       { q: 'What is 25% of 80?', steps: ['25% = 0.25.', '0.25 × 80 = 20.'], answer: '20' },
       { q: '15% of 60?', steps: ['10% of 60 = 6. 5% of 60 = 3.', '10% + 5% = 6 + 3 = 9.'], answer: '9' },
       { q: 'A $40 shirt is 30% off. Sale price?', steps: ['30% of $40 = $12 off.', '$40 − $12 = $28.'], answer: '$28' },
+      { q: 'A game drops from $60 to $48. What percent off?', steps: ['The change is $60 − $48 = $12.', 'Compare it with the original price: 12/60 = 1/5.', '1/5 = 20/100 = 20%.'], answer: '20%' },
+      { q: '12 is 30% of what number?', steps: ['30% is 12, so 10% is 12 ÷ 3 = 4.', '100% is ten of those: 4 × 10 = 40.'], answer: '40' },
     ],
     practice: [
-      { q: '10% of 250?', answers: ['25'], steps: ['Move the dot one place left.', '250 → 25.'] },
-      { q: '50% of 86?', answers: ['43'], steps: ['50% is half.', '86 ÷ 2 = 43.'] },
+      { q: '8 is what percent of 40?', answers: ['20%', '20', '20 percent'], steps: ['Part over whole: 8/40 = 1/5.', '1/5 = 20/100 = 20%.'] },
+      { q: '6 is 10% of what number?', answers: ['60'], steps: ['10% is one tenth, so the whole is ten 6s.', '6 × 10 = 60.'] },
     ],
     watchOut: '"% off" means subtract; "% increase" means add. Read the question carefully.',
   },
@@ -870,7 +895,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     domain: '6.RP', unit: 9, title: 'Measurement conversions',
-    objective: 'Convert between standard and metric units using ratio reasoning.',
+    objective: 'Convert customary units and metric units using ratio reasoning.',
     videos: [{ title: 'Watch the lesson', src: '6.RP-9-lesson.mp4' }],
     concept: [
       'Use the anchor: 12 in = 1 ft, 3 ft = 1 yd, 100 cm = 1 m, 1000 m = 1 km, 16 oz = 1 lb.',
@@ -886,7 +911,7 @@ export const LESSONS: Lesson[] = [
       { q: 'How many feet in 36 inches?', answers: ['3'], steps: ['12 in = 1 ft.', '36 ÷ 12 = 3 ft.'] },
       { q: 'Convert 5 km to meters.', answers: ['5000'], steps: ['1 km = 1000 m.', '5 × 1000 = 5000 m.'] },
     ],
-    watchOut: 'Inches → feet uses DIVISION (smaller-of-bigger fits FEWER times).',
+    watchOut: 'Inches → feet uses DIVISION. A foot is bigger than an inch, so it takes FEWER feet to cover the same length.',
   },
   {
     domain: '6.RP', unit: 10, title: 'Ratio & proportion problem-solving',
@@ -894,7 +919,7 @@ export const LESSONS: Lesson[] = [
     videos: [{ title: 'Watch the lesson', src: '6.RP-10-lesson.mp4' }],
     concept: [
       'An equivalent ratio multiplies BOTH parts by the same number.',
-      'A ratio table is one fast way: write the rate as a row, then scale columns.',
+      'A ratio table is one fast way: write the known pair as a row, then multiply the whole row by one number.',
       'For a recipe scaled by factor k: multiply EVERY ingredient by k.',
     ],
     examples: [
@@ -915,13 +940,15 @@ export const LESSONS: Lesson[] = [
     concept: [
       'Speed is a rate: distance per unit of time (miles per hour, meters per second).',
       'The three are linked by d = r × t (distance = rate × time). Picture the triangle d on top of r · t: cover the one you want — d = r × t, r = d ÷ t, t = d ÷ r.',
-      'Match the units first! "Miles per HOUR" needs the time in HOURS and the distance in MILES. Convert minutes → hours (÷ 60) or km ↔ m before you calculate.',
+      'Match the units first! "Miles per HOUR" needs the time in HOURS and the distance in MILES. Convert minutes → hours (÷ 60) or km ↔ m before you calculate. If the answer should be in minutes, change hours → minutes at the end (× 60).',
+      'If the speed changes partway, find the distance of each part on its own, then add.',
     ],
     examples: [
       { q: 'A cyclist rides at 12 mph for 3 hours. How far do they go?', steps: ['Find DISTANCE, so d = r × t.', 'd = 12 × 3.', '= 36 miles.'], answer: '36' },
       { q: 'A train covers 240 km in 4 hours. What is its speed?', steps: ['Find RATE, so r = d ÷ t.', 'r = 240 ÷ 4.', '= 60 km/h.'], answer: '60' },
       { q: 'How long to travel 150 miles at 50 mph?', steps: ['Find TIME, so t = d ÷ r.', 't = 150 ÷ 50.', '= 3 hours.'], answer: '3' },
       { q: 'A car drives 60 mph. How far does it go in 30 minutes?', steps: ['Units must match: change 30 minutes to hours.', '30 ÷ 60 = 0.5 hour.', 'd = r × t = 60 × 0.5 = 30 miles.'], answer: '30' },
+      { q: 'A cyclist rides 10 mph for 2 hours, then 14 mph for 1 hour. How far in all?', steps: ['First part: 10 × 2 = 20 miles.', 'Second part: 14 × 1 = 14 miles.', '20 + 14 = 34 miles.'], answer: '34' },
     ],
     practice: [
       { q: 'A boat sails at 20 km/h for 2 hours. How far does it travel?', answers: ['40', '40 km'], steps: ['Find distance: d = r × t.', 'd = 20 × 2 = 40 km.'] },
@@ -933,24 +960,25 @@ export const LESSONS: Lesson[] = [
 
   // 6.NS
   {
-    domain: '6.NS', unit: 7, title: 'Whole-number addition & subtraction',
-    objective: 'Add and subtract multi-digit whole numbers fluently.',
+    domain: '6.NS', unit: 7, title: 'Whole-number operations & long division',
+    objective: 'Multiply and divide multi-digit whole numbers, and add and subtract them fluently.',
     videos: [{ title: 'Watch the lesson', src: '6.NS-7-lesson.mp4' }],
     concept: [
-      'Stack place values: ones under ones, tens under tens.',
-      'When digits add to 10 or more, carry the 1 to the next column.',
-      'When a digit is too small to subtract, borrow from the next column.',
+      'Add and subtract in columns, ones under ones. Carry when a column reaches 10, and borrow when the top digit is too small.',
+      'Multiply by the ones digit, then by the tens digit with a 0 in the ones place, and add the two rows.',
+      'Long division repeats four moves: divide, multiply, subtract, bring down.',
+      'Check a division by multiplying back: divisor × quotient + remainder = dividend.',
     ],
     examples: [
-      { q: '425 + 376?', steps: ['5+6 = 11. Write 1, carry 1.', '2+7+1 = 10. Write 0, carry 1.', '4+3+1 = 8. Answer: 801.'], answer: '801' },
-      { q: '952 − 387?', steps: ['Borrow: 2→12, ten becomes 4. 12−7 = 5.', '4→14 (borrowed), hundred becomes 8. 14−8 = 6.', '8−3 = 5. Answer: 565.'], answer: '565' },
-      { q: '1003 − 247?', steps: ['Borrow across zeros carefully.', '1003 − 247 = 756.'], answer: '756' },
+      { q: '500 − 173?', steps: ['Borrow across the zeros: 500 is 4 hundreds, 9 tens and 10 ones.', '10 − 3 = 7, 9 − 7 = 2, 4 − 1 = 3.', '= 327.'], answer: '327' },
+      { q: '36 × 27?', steps: ['Ones row: 36 × 7 = 252.', 'Tens row: 36 × 20 = 720.', '252 + 720 = 972.'], answer: '972' },
+      { q: '4725 ÷ 35?', steps: ['35 goes into 47 once, leaving 12.', 'Bring down 2: 35 goes into 122 three times, leaving 17.', 'Bring down 5: 35 goes into 175 five times.', '= 135.'], answer: '135' },
     ],
     practice: [
-      { q: '618 + 274?', answers: ['892'], steps: ['8+4=12 (write 2 carry 1).', '1+7+1=9, 6+2=8 → 892.'] },
-      { q: '500 − 173?', answers: ['327'], steps: ['Borrow across the zeros.', '500 − 173 = 327.'] },
+      { q: 'Multiply 46 × 23.', answers: ['1058', '1,058'], steps: ['46 × 3 = 138 and 46 × 20 = 920.', '138 + 920 = 1058.'] },
+      { q: 'Divide 864 ÷ 24.', answers: ['36'], steps: ['24 goes into 86 three times, leaving 14.', 'Bring down 4: 24 goes into 144 six times.', '= 36.'] },
     ],
-    watchOut: 'Carrying and borrowing pass to the NEXT-LARGER column. Don\'t skip a place.',
+    watchOut: 'Zeros hold places. The tens row of a multiplication ends in 0, and a quotient needs a 0 when the divisor does not fit.',
   },
   {
     domain: '6.NS', unit: 8, title: 'Comparing & ordering signed numbers',
@@ -990,7 +1018,7 @@ export const LESSONS: Lesson[] = [
       { q: 'Opposite of −15?', answers: ['15'], steps: ['Mirror across 0.', '15.'] },
       { q: '|9|?', answers: ['9'], steps: ['Distance from 0 is 9.', '|9| = 9.'] },
     ],
-    watchOut: 'Absolute value bars are NOT parentheses — |−5| = 5, not −5.',
+    watchOut: 'Absolute value bars do more than parentheses: they report a distance, so |−5| = 5, not −5.',
   },
   {
     domain: '6.NS', unit: 10, title: 'Coordinate plane: distance & polygons',
@@ -1020,19 +1048,19 @@ export const LESSONS: Lesson[] = [
     videos: [{ title: 'Watch the lesson', src: '6.EE-7-lesson.mp4' }],
     concept: [
       'A TERM is one piece separated by + or −. In 4x + 7, the terms are 4x and 7.',
-      'A COEFFICIENT is the number multiplied by a variable. In 4x, the coefficient is 4.',
+      'A COEFFICIENT is the number multiplied by a variable. In 4x, the coefficient is 4. Numbers or letters that are multiplied are FACTORS, so 4 and x are factors of 4x.',
       'A CONSTANT term has no variable. In 7 + 3x, the constant is 7.',
     ],
     examples: [
       { q: 'Coefficient of y in 4y?', steps: ['Number stuck to y.', '4.'], answer: '4' },
       { q: 'Constant term in 7 + 3x?', steps: ['No variable attached.', '7.'], answer: '7' },
-      { q: 'How many terms in 5x − 2 + 3?', steps: ['Combine constants first: 5x − 2 + 3 = 5x + 1.', '2 terms.'], answer: '2' },
+      { q: 'Simplify 5x − 2 + 3. How many terms are left?', steps: ['As written there are 3 terms, but −2 and 3 are like terms.', 'Combine them: 5x − 2 + 3 = 5x + 1.', '2 terms are left.'], answer: '2' },
     ],
     practice: [
       { q: 'Coefficient of x in 9x?', answers: ['9'], steps: ['Number in front of x.', '9.'] },
       { q: 'Constant term in 3x + 8?', answers: ['8'], steps: ['The number with no variable.', '8.'] },
     ],
-    watchOut: 'Always SIMPLIFY first before counting parts — hidden like-terms can fool you.',
+    watchOut: 'If a question says to SIMPLIFY, combine like terms before you count. The number of terms can change.',
   },
   {
     domain: '6.EE', unit: 8, title: 'Equivalent expressions & checking solutions',
@@ -1112,7 +1140,7 @@ export const LESSONS: Lesson[] = [
     ],
     practice: [
       { q: 'Two rectangles: 5 × 4 and 5 × 3 side-by-side. Total area?', answers: ['35'], steps: ['20 + 15 = 35.'] },
-      { q: 'A 10 × 6 rectangle with a 3 × 2 square cut out. Area?', answers: ['54'], steps: ['60 − 6 = 54.'] },
+      { q: 'A 10 × 6 rectangle with a 3 × 2 rectangle cut out. Area?', answers: ['54'], steps: ['60 − 6 = 54.'] },
     ],
     watchOut: 'For cutouts, SUBTRACT — for additions (like a triangular roof), ADD.',
   },
@@ -1200,17 +1228,21 @@ export const LESSONS: Lesson[] = [
   },
   {
     domain: '6.SP', unit: 8, title: 'Center: mean & median in depth',
-    objective: 'Compute mean and median; pick the right center for the situation.',
+    objective: 'Compute mean and median, pick the right center, and use them to find quartiles and MAD.',
     videos: [{ title: 'Watch the lesson', src: '6.SP-8-lesson.mp4' }],
     concept: [
       'MEAN = sum ÷ count. Best when data is symmetric (no outliers).',
       'MEDIAN = middle value of the SORTED data. Best when there are outliers.',
       'For an even count, the median is the average of the two middle values.',
+      'QUARTILES are medians of the halves: Q1 of the lower half, Q3 of the upper half. IQR = Q3 − Q1.',
+      'MAD = the mean of the distances from the mean.',
     ],
     examples: [
       { q: 'Median of {3, 5, 7, 9, 11}?', steps: ['Sorted; 5 items.', 'Middle is the 3rd value: 7.'], answer: '7' },
       { q: 'Median of {2, 4, 6, 8}?', steps: ['4 items.', 'Middle two: 4 and 6.', 'Average: 5.'], answer: '5' },
       { q: 'Mean of {5, 5, 5, 100}?', steps: ['Sum: 115. Count: 4.', '115 ÷ 4 = 28.75.'], answer: '28.75' },
+      { q: 'IQR of {1, 2, 4, 6, 7, 10, 12, 15}?', steps: ['Lower half 1, 2, 4, 6: Q1 = (2 + 4) ÷ 2 = 3.', 'Upper half 7, 10, 12, 15: Q3 = (10 + 12) ÷ 2 = 11.', 'IQR = 11 − 3 = 8.'], answer: '8' },
+      { q: 'MAD of {1, 3, 7, 9}?', steps: ['Mean = 20 ÷ 4 = 5.', 'Distances from 5: 4, 2, 2, 4. They add to 12.', '12 ÷ 4 = 3.'], answer: '3' },
     ],
     practice: [
       { q: 'Median of {1, 3, 7, 9}?', answers: ['5'], steps: ['4 items; middle two are 3 and 7.', '(3+7)÷2 = 5.'] },
@@ -1245,7 +1277,7 @@ export const LESSONS: Lesson[] = [
     concept: [
       'A summary describes the shape, center, and spread.',
       'Center: mean or median. Spread: range = max − min.',
-      'Pair the right center with the right context — outliers pull the MEAN, not the median.',
+      'Pair the right center with the right context — outliers pull the MEAN much more than the median.',
     ],
     examples: [
       { q: 'Mean of {10, 20, 30, 40, 50}?', steps: ['Sum: 150. Count: 5.', '150 ÷ 5 = 30.'], answer: '30' },
@@ -1256,7 +1288,7 @@ export const LESSONS: Lesson[] = [
       { q: 'Mean of {2, 4, 6, 8}?', answers: ['5'], steps: ['Sum 20, count 4.', '20 ÷ 4 = 5.'] },
       { q: 'Range of {7, 2, 11, 4}?', answers: ['9'], steps: ['Max 11, min 2.', '11 − 2 = 9.'] },
     ],
-    watchOut: 'SORT data before finding median or range — unsorted data hides the extremes.',
+    watchOut: 'You must SORT before finding the median. Sorting helps with the range too, because the min and max land at the two ends.',
   },
   // ---------------- A1 — Algebra 1 (middle-school course) ----------------
   ...A1_LESSONS_U01_04,
@@ -1273,6 +1305,8 @@ export const LESSONS: Lesson[] = [
   // ---------------- CALC — AP Calculus AB ----------------
   ...CALC_LESSONS_U01_07,
   ...CALC_LESSONS_U08_14,
+  ...CALC_LESSONS_U15_16,
+  ...CALC_LESSONS_U17,
   // ---------------- STAT — AP Statistics ----------------
   ...STAT_LESSONS_U01_07,
   ...STAT_LESSONS_U08_14,

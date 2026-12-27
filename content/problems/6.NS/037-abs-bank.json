@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "6.NS.C.7.c",
   "difficulty": 2,
-  "prompt": "A bank statement shows $-\\$45$ (overdraft). What is the size of the debt?",
+  "prompt": "A bank statement shows $-\\$45$ (overdraft). What is the size of the debt, in dollars?",
   "answerType": "numeric",
   "primaryAnswer": "45",
   "alternativeAnswers": [

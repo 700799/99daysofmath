@@ -3,62 +3,56 @@
   "domain": "6.NS",
   "unit": 9,
   "orderInUnit": 9,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.6.a",
   "difficulty": 3,
-  "prompt": "A football team gains $5$ yards, loses $8$ yards, then gains $3$ yards. What is the **net yardage**?",
+  "prompt": "Two numbers are opposites. On a number line they are $18$ units apart. What is the **greater** number?",
   "answerType": "numeric",
-  "primaryAnswer": "0",
-  "alternativeAnswers": [],
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "+9"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Net yardage combines every play into one number. Decide what sign a gain should have and what sign a loss should have.",
+  "hint": "Zero sits exactly in the middle of a number and its opposite. What does that say about the two halves of the gap?",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try only the first two plays: gaining $5$ and then losing $8$ leaves the team $3$ yards behind. Now include the last play."
+      "text": "The opposites $3$ and $-3$ are $6$ units apart, because each one is $3$ units from zero. Compare the $6$ with the $3$."
     },
     {
       "level": "nudge",
-      "text": "Net yardage combines every play into one number. Decide what sign a gain should have and what sign a loss should have."
+      "text": "Zero sits exactly in the middle of a number and its opposite. What does that say about the two halves of the gap?"
     },
     {
       "level": "guide",
-      "text": "Write the gains as positive and the loss as negative: $5 - 8 + 3$. Work from left to right, or add the two gains first."
+      "text": "Split the $18$ units into two equal parts, one on each side of zero. The greater number is at the right end of the gap."
     },
     {
       "level": "reveal",
-      "text": "$5 - 8 = -3$ and $-3 + 3 = 0$, so the net yardage is $0$ yards."
+      "text": "Half of $18$ is $9$, so the numbers are $-9$ and $9$, and the greater one is $9$."
     }
   ],
   "explanation": [
-    "Write each play as an integer: gains are positive and the loss is negative, giving $5 - 8 + 3$.",
-    "Combine the first two plays: $5 - 8 = -3$, so the team is $3$ yards behind where it started.",
-    "Add the last gain: $-3 + 3 = 0$, because a number plus its opposite is zero.",
-    "The net yardage is $0$, so the team ends where it started."
+    "Opposites are the same distance from zero on different sides, so zero is halfway between them.",
+    "The gap of $18$ units is therefore made of two equal parts: $18 \\div 2 = 9$ units on each side.",
+    "The two numbers are $-9$ and $9$. The one to the right of zero is the greater one.",
+    "The greater number is $9$. Check: from $-9$ to $9$ is $9 + 9 = 18$ units."
   ],
   "alternativeExplanations": [
     {
-      "title": "Group gains and losses",
+      "title": "Try some pairs",
       "steps": [
-        "Addition can be done in any order, so collect the two gains together before dealing with the loss.",
-        "The gains are $5$ yards and $3$ yards, which make $5 + 3 = 8$ yards gained in all.",
-        "The loss is also $8$ yards, and a gain of $8$ with a loss of $8$ cancel exactly: $8 - 8 = 0$.",
-        "The net yardage for the three plays is $0$ yards."
-      ]
-    },
-    {
-      "title": "Track the ball on a number line",
-      "steps": [
-        "Call the starting spot $0$ and follow the ball. A gain of $5$ yards moves it to $5$.",
-        "A loss of $8$ yards moves it back past the start to $5 - 8 = -3$.",
-        "A gain of $3$ yards moves it forward from $-3$ to $0$, the starting spot, so the net yardage is $0$."
+        "Test pairs of opposites and find how far apart they are. The pair $5$ and $-5$ is $10$ units apart, which is too close.",
+        "The pair $10$ and $-10$ is $20$ units apart, which is a little too far.",
+        "The pair $9$ and $-9$ is exactly $18$ units apart, so the greater number is $9$."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
     "integer",
-    "word"
+    "opposite",
+    "distance"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 75
 }

@@ -741,7 +741,7 @@
  },
  "6.EE-5#1": {
   "title": "Four signs you might see",
-  "text": "Each symbol matches a rule from daily life.\nA bridge sign says trucks must weigh less than 5 tons: w < 5. A free shipping offer needs more than 20 dollars: m > 20.\nA lift holds at most 8 people, and 8 is allowed: p ≤ 8. A film is for ages 13 and up, and 13 is allowed: a ≥ 13.\nAsk whether the limit itself is allowed. If it is, use the symbol with the line under it."
+  "text": "Each symbol matches a rule from daily life.\nA bridge sign says trucks must weigh less than 5 tons: w < 5. A free shipping offer needs more than 20 dollars: m > 20.\nAn elevator holds at most 8 people, and 8 is allowed: p ≤ 8. A movie is for ages 13 and up, and 13 is allowed: a ≥ 13.\nAsk whether the limit itself is allowed. If it is, use the symbol with the line under it."
  },
  "6.EE-5#2": {
   "title": "Compare with an equation",
@@ -761,7 +761,7 @@
  },
  "6.EE-5#6": {
   "title": "List what is allowed",
-  "text": "Think of a lift with a sign: at most 10 people.\nTry some numbers of people. 8 is fine. 9 is fine. 10 is fine, because the lift is full but not over. 11 is not allowed.\nThe symbol has to accept 10 and reject 11. A plain < would reject 10, so the right one is ≤, and the inequality is n ≤ 10."
+  "text": "Think of an elevator with a sign: at most 10 people.\nTry some numbers of people. 8 is fine. 9 is fine. 10 is fine, because the elevator is full but not over. 11 is not allowed.\nThe symbol has to accept 10 and reject 11. A plain < would reject 10, so the right one is ≤, and the inequality is n ≤ 10."
  },
  "6.EE-5#7": {
   "title": "Test a row of numbers",
@@ -817,7 +817,7 @@
  },
  "6.EE-7#1": {
   "title": "Cars on a train",
-  "text": "Picture an expression as a train. Each term is a car, and the + and − signs are the couplings between cars.\nIn 3x + 7y − 5 there are two couplings, so there are three cars: 3x, 7y and 5.\nThe 3 and the x ride in the same car, because nothing separates them. To count terms, count the cars."
+  "text": "Picture an expression as a train. Each term is a car, and the + and − signs are the couplings between cars.\nIn 3x + 7y − 5 there are two couplings, so there are three cars: 3x, 7y and −5. The minus sign travels with the 5.\nThe 3 and the x ride in the same car, because nothing separates them. To count terms, count the cars."
  },
  "6.EE-7#2": {
   "title": "Cups in a recipe",
@@ -897,7 +897,7 @@
  },
  "6.EE-9#1": {
   "title": "Like the key on a map",
-  "text": "A map uses small symbols, and the key in the corner says what each one means. Without the key, a blue dot could be a lake or a car park.\nA \"let\" statement is the key for your equation. Say Mia read some pages on Monday and 6 on Tuesday, 14 in all. Write \"let x = pages read on Monday\" and then x = 8 clearly means 8 pages on Monday."
+  "text": "A map uses small symbols, and the key in the corner says what each one means. Without the key, a blue dot could be a lake or a parking lot.\nA \"let\" statement is the key for your equation. Say Mia read some pages on Monday and 6 on Tuesday, 14 in all. Write \"let x = pages read on Monday\" and then x = 8 clearly means 8 pages on Monday."
  },
  "6.EE-9#2": {
   "title": "A worked sentence",
@@ -1636,44 +1636,44 @@
   "text": "Both fractions are easy to write as decimals: 3/4 = 0.75 and 1/2 = 0.5.\nDivide 0.75 ÷ 0.5. Slide both points one place to get 7.5 ÷ 5, which is 1.5.\nThe decimal 1.5 is one and a half, and that is 3/2. A third method gives the same answer."
  },
  "6.NS-7#1": {
-  "title": "What a crooked stack does",
-  "text": "Try 482 + 37 with the 37 pushed one column too far left, so the 3 sits under the 4 and the 7 under the 8.\nThe columns now add 482 + 370, which gives 852.\nAn estimate shows the mistake: 480 + 40 is about 520.\nStacked correctly, with the 7 under the 2, the sum is 519."
+  "title": "Rename the top number",
+  "text": "Take 52 − 27. As 50 + 2 the top number does not have enough ones, so write it as 40 + 12. It is still 52.\nNow subtract each part: 40 − 20 = 20 and 12 − 7 = 5, so the answer is 25.\nCarrying is the same renaming in the other direction. In 25 + 27 the ones make 12, and 12 is one ten and 2 ones, so the sum is 52."
  },
  "6.NS-7#2": {
-  "title": "Split into tens and ones",
-  "text": "Add 48 + 27 by breaking each number apart.\nThe tens are 40 + 20 = 60. The ones are 8 + 7 = 15.\nBut 15 is really 10 + 5, so it holds one more ten. Move that ten over: 60 + 10 = 70, and 5 ones are left.\nThe sum is 75. Carrying the 1 is this same move, written in a shorter way."
+  "title": "Seats in a hall",
+  "text": "A hall has 14 rows with 23 seats in each row. How many seats is that?\nCount the first 10 rows: 10 × 23 = 230 seats.\nCount the last 4 rows: 4 × 23 = 92 seats.\nTogether there are 230 + 92 = 322 seats. Splitting the 14 rows into 10 and 4 is exactly what the two rows of the multiplication do."
  },
  "6.NS-7#3": {
-  "title": "Rename the top number",
-  "text": "Take 52 − 27. As 50 + 2 the top number does not have enough ones, so write it as 40 + 12. It is still 52.\nNow subtract each part: 40 − 20 = 20 and 12 − 7 = 5.\nThe answer is 20 + 5 = 25.\nBorrowing is exactly this renaming: one ten is moved over and counted as ten ones."
+  "title": "Share out some money",
+  "text": "Share 96 dollars among 4 friends, using nine 10-dollar bills and six 1-dollar bills.\nHand out the tens first. Each friend gets 2 of them, and 1 ten is left over.\nTrade that ten for ten 1-dollar bills. Now there are 16 ones, so each friend gets 4 of them.\nEveryone has 2 tens and 4 ones, which is 24 dollars. Long division follows the same steps."
  },
  "6.NS-7#4": {
-  "title": "Add the tens, then the ones",
-  "text": "Start at 34 and add 25 in two jumps.\nFirst add the 2 tens: 34 + 20 = 54.\nThen add the 5 ones: 54 + 5 = 59.\nWorking from the big part to the small part is easy to do in your head, and it gives the same 59."
- },
- "6.NS-7#5": {
   "title": "Add from the left",
   "text": "Add each place value on its own, starting with the biggest.\nHundreds: 600 + 200 = 800.\nTens: 10 + 70 = 80.\nOnes: 8 + 4 = 12.\nNow add the three results: 800 + 80 + 12 = 892. The 12 ones are what caused the carry in the column method."
  },
- "6.NS-7#6": {
-  "title": "Use the friendly neighbor 375",
-  "text": "375 would be a friendlier number than 376, because 425 + 375 is exactly 800: the 25 and the 75 make another hundred.\nBut 376 is 1 more than 375, so the real sum is 1 more than 800.\n425 + 376 = 801, with no carrying to keep track of."
- },
- "6.NS-7#7": {
-  "title": "Subtract in three bites",
-  "text": "Take 387 away one place value at a time: 300, then 80, then 7.\n952 − 300 = 652.\n652 − 80 = 572.\n572 − 7 = 565.\nEach bite is easy enough to do in your head, and the result matches the column method."
- },
- "6.NS-7#8": {
+ "6.NS-7#5": {
   "title": "Subtract from 499 first",
   "text": "All the borrowing comes from the zeros in 500. So use 499 instead, which is 1 less.\n499 − 173 needs no borrowing at all: 9 − 3 = 6, 9 − 7 = 2, 4 − 1 = 3, giving 326.\nThe real top number was 1 bigger, so the answer is 1 bigger too: 326 + 1 = 327."
  },
+ "6.NS-7#6": {
+  "title": "Use a friendly 50",
+  "text": "47 is only 3 less than 50, and 50 is easy to multiply: 50 × 6 = 300.\nThat counted 3 extra in each of the 6 groups, so it is 3 × 6 = 18 too many.\nTake the extra away: 300 − 18 = 282.\nThe answer matches the column method, and there was nothing to carry."
+ },
+ "6.NS-7#7": {
+  "title": "Four small rectangles",
+  "text": "Draw a rectangle 36 wide and 27 tall. Split the width into 30 and 6, and the height into 20 and 7.\nThe four parts have areas 30 × 20 = 600, 6 × 20 = 120, 30 × 7 = 210 and 6 × 7 = 42.\nAdd them all: 600 + 120 + 210 + 42 = 972.\nThe first two parts make the 720 row, and the last two make the 252 row."
+ },
+ "6.NS-7#8": {
+  "title": "Split 952 into easy parts",
+  "text": "Break 952 into parts that 7 divides easily. A good start is 700, because 700 ÷ 7 = 100.\nThat leaves 252. Take 210 next, because 210 ÷ 7 = 30.\nThat leaves 42, and 42 ÷ 7 = 6.\nAdd the three answers: 100 + 30 + 6 = 136. These are the hundreds, tens and ones that long division found."
+ },
  "6.NS-7#9": {
-  "title": "Count up from 247",
-  "text": "Find the gap between 247 and 1003 by counting up.\nFrom 247 to 250 is 3.\nFrom 250 to 1000 is 750.\nFrom 1000 to 1003 is 3 more.\nAdd the jumps: 3 + 750 + 3 = 756. No borrowing across zeros is needed."
+  "title": "Divide by 5, then by 7",
+  "text": "35 is 5 × 7, so dividing by 35 is the same as dividing by 5 and then by 7.\nFirst, 4725 ÷ 5 = 945, because 5 × 900 = 4500 and 5 × 45 = 225.\nThen 945 ÷ 7 = 135, because 7 × 100 = 700 and 7 × 35 = 245.\nTwo one-digit divisions gave 135, the same answer as the long way."
  },
  "6.NS-7#10": {
-  "title": "Take away 200, then give back",
-  "text": "187 is close to 200, and 200 is easy to subtract: 1250 − 200 = 1050.\nThat took away too much. 200 is 13 more than 187, so put 13 back.\n1050 + 13 = 1063.\nThis agrees with the total of the jumps from counting up."
+  "title": "Make both numbers smaller",
+  "text": "Dividing both numbers by the same amount does not change the answer. Both 1232 and 28 can be divided by 4.\n1232 ÷ 4 = 308 and 28 ÷ 4 = 7.\nNow the problem is 308 ÷ 7. Since 7 × 40 = 280 and 7 × 4 = 28, the answer is 40 + 4 = 44.\nIt matches the chunk method, with a one-digit divisor."
  },
  "6.NS-8#1": {
   "title": "Think of heights",
@@ -1740,7 +1740,7 @@
   "text": "Imagine a deep garage where level −12 is twelve floors under the ground floor.\nTo get back to the ground floor, level 0, the elevator has to go up 12 floors.\nThe length of that ride is the absolute value. It is 12 floors, so |−12| = 12."
  },
  "6.NS-9#7": {
-  "title": "Compare with",
+  "title": "Compare it with −9",
   "text": "The bars give the distance from zero, and two numbers are 9 steps from zero: 9 and −9.\nFor −9 the bars change what you see, because |−9| = 9.\nFor 9 nothing changes, because 9 is already the distance: |9| = 9.\nSo the bars only ever change a negative number. A positive number passes through as it is."
  },
  "6.NS-9#8": {

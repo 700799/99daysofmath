@@ -3,53 +3,54 @@
   "domain": "6.EE",
   "unit": 7,
   "orderInUnit": 9,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.2.b",
   "difficulty": 3,
-  "prompt": "Evaluate $2x + y$ when $x = 3$ and $y = 7$.",
+  "prompt": "Simplify $9 + 5y - 4 + y$. What is the **constant term** in the simplified expression?",
   "answerType": "numeric",
-  "primaryAnswer": "13",
+  "primaryAnswer": "5",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Match each letter to its own value, then think about which operation comes first.",
+  "hint": "Two of the four terms have no letter. They need to be combined into a single number.",
   "hints": [
     {
       "level": "nudge",
       "title": "🔁 Another angle",
-      "text": "Read $2x + y$ as \"two copies of $x$ and one copy of $y$\". With $x = 3$ and $y = 7$, that is $3 + 3 + 7$."
+      "text": "Imagine $y$ is $0$, so both $y$-terms disappear. What is left of the expression is only the plain numbers."
     },
     {
       "level": "nudge",
-      "text": "Match each letter to its own value, then think about which operation comes first."
+      "text": "Two of the four terms have no letter. They need to be combined into a single number."
     },
     {
       "level": "guide",
-      "text": "Substituting gives $2(3) + 7$. Multiply $2$ by $3$ before you add the $7$."
+      "text": "The plain numbers are $9$ and $-4$, and the terms with a letter are $5y$ and $y$. Combine the plain numbers, keeping the minus sign with the $4$."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 3 = 6$ and $6 + 7 = 13$, so the value is $13$."
+      "text": "$9 - 4 = 5$, so the simplified expression is $6y + 5$ and the constant term is $5$."
     }
   ],
   "explanation": [
-    "Replace $x$ with $3$ and $y$ with $7$ to get $2(3) + 7$.",
-    "Multiply first, because $2x$ means $2$ times $x$, which gives $2 \\times 3 = 6$.",
-    "Then add the value of $y$ to that product: $6 + 7 = 13$.",
-    "The value of the expression is $13$."
+    "Sort the four terms into two kinds: the constants $9$ and $-4$, and the $y$-terms $5y$ and $y$.",
+    "Combine the constants, keeping the sign that belongs to each one: $9 - 4 = 5$.",
+    "Combine the $y$-terms, remembering that $y$ means $1y$: $5y + 1y = 6y$.",
+    "The simplified expression is $6y + 5$, and the part with no letter is $5$. The constant term is $5$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Tell a money story",
+      "title": "Bags and loose marbles",
       "steps": [
-        "Let $x$ be the price of a ticket, $3$ dollars, and $y$ the price of a snack, $7$ dollars.",
-        "Then $2x + y$ is the cost of two tickets and one snack.",
-        "Two tickets cost $3 + 3 = 6$ dollars and the snack adds $7$, for a total of $13$."
+        "Let $y$ be a bag of marbles. You have $9$ loose marbles and $5$ bags.",
+        "Then you give away $4$ loose marbles and get $1$ more bag.",
+        "Only the loose marbles are the constant, and there are $9 - 4 = 5$ of them."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "evaluate",
-    "two-vars"
+    "expression",
+    "parts",
+    "combine-like"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 65
 }

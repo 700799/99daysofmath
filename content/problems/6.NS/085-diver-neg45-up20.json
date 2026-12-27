@@ -3,50 +3,52 @@
   "domain": "6.NS",
   "unit": 9,
   "orderInUnit": 5,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.6.a",
   "difficulty": 2,
-  "prompt": "A diver is at $-45$ ft (below sea level) and rises $20$ ft. What is the diver's new position?",
+  "prompt": "A submarine is at $-140$ feet, where sea level is $0$. A drone hovers at the **opposite** height. What number gives the drone's height in feet?",
   "answerType": "numeric",
-  "primaryAnswer": "-25",
+  "primaryAnswer": "140",
   "alternativeAnswers": [
-    "−25",
-    "-25 ft"
+    "+140",
+    "140 ft",
+    "140 feet"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Rising means moving up toward the surface. Decide whether that makes the position number larger or smaller.",
+  "hint": "The opposite of a position is the same distance from sea level. On which side of sea level is the drone?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Rising means moving up toward the surface. Decide whether that makes the position number larger or smaller."
+      "text": "The opposite of a position is the same distance from sea level. On which side of sea level is the drone?"
     },
     {
       "level": "guide",
-      "text": "Start at $-45$ and add the rise of $20$: the expression is $-45 + 20$. The diver does not reach $0$, so the result is still negative."
+      "text": "The submarine is $140$ feet below sea level. Go the same distance above sea level, and think about the sign of heights up there."
     },
     {
       "level": "reveal",
-      "text": "$-45 + 20 = -25$, so the diver is now at $-25$ ft."
+      "text": "The opposite of $-140$ is $140$, so the drone is at $140$ feet."
     }
   ],
   "explanation": [
-    "The diver starts at $-45$ ft, and rising is a move in the positive direction, so add: $-45 + 20$.",
-    "On a number line, moving $20$ units right from $-45$ does not reach $0$, because $20$ is less than $45$.",
-    "The diver is still $45 - 20 = 25$ ft below the surface, so $-45 + 20 = -25$.",
-    "The new position is $-25$ ft, which is $25$ ft below sea level."
+    "The position $-140$ means the submarine is $140$ feet below sea level, which is $0$.",
+    "Opposites are the same distance from zero but on different sides, so the drone is above sea level.",
+    "A height of $140$ feet above sea level is written as the positive number $140$.",
+    "The drone is at $140$ feet, and the two positions add to zero, as opposites always do."
   ],
   "alternativeExplanations": [
     {
-      "title": "Work with the depth",
+      "title": "Use the mirror",
       "steps": [
-        "Use the diver's depth as a positive amount: a position of $-45$ ft means a depth of $45$ ft.",
-        "Rising $20$ ft makes the depth smaller, so the new depth is $45 - 20 = 25$ ft.",
-        "A depth of $25$ ft is below sea level, so the position is written with a minus sign as $-25$ ft."
+        "Think of the surface of the sea as a mirror lying flat at height $0$.",
+        "The mirror image of something $140$ feet under the surface is $140$ feet over it.",
+        "Heights over the surface are positive, so the drone is at $140$ feet."
       ]
     }
   ],
   "tags": [
     "integer",
-    "word"
+    "opposite",
+    "context"
   ],
-  "estimatedSeconds": 55
+  "estimatedSeconds": 45
 }

@@ -5,14 +5,15 @@
   "orderInUnit": 1,
   "standard": "6.NS.C.6.b",
   "difficulty": 1,
-  "prompt": "In which quadrant is the point $(3, -5)$?",
+  "prompt": "In which quadrant is the point $(3, -5)$? Type the quadrant number: $1$, $2$, $3$, or $4$.",
   "answerType": "numeric",
   "primaryAnswer": "4",
   "alternativeAnswers": [
     "IV",
     "iv",
     "four",
-    "quadrant 4"
+    "quadrant 4",
+    "quadrant iv"
   ],
   "acceptanceMode": "normalized",
   "hint": "The signs of the coordinates decide the quadrant. Look at whether each coordinate of this point is positive or negative.",

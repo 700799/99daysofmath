@@ -3,46 +3,49 @@
   "domain": "6.EE",
   "unit": 7,
   "orderInUnit": 5,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.2.b",
   "difficulty": 2,
-  "prompt": "Evaluate $3a + 2$ when $a = 4$.",
+  "prompt": "What is the **coefficient** of $b$ in $6 - 8b$?",
   "answerType": "numeric",
-  "primaryAnswer": "14",
-  "alternativeAnswers": [],
+  "primaryAnswer": "-8",
+  "alternativeAnswers": [
+    "−8"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Swap the letter $a$ for its number, and remember that $3a$ means $3$ times $a$.",
+  "hint": "A coefficient is the number multiplied by the letter, and a term takes its sign along with it.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Swap the letter $a$ for its number, and remember that $3a$ means $3$ times $a$."
+      "text": "A coefficient is the number multiplied by the letter, and a term takes its sign along with it."
     },
     {
       "level": "guide",
-      "text": "With $a = 4$ the expression is $3(4) + 2$. Find the product first, then add $2$."
+      "text": "Split the expression into its two terms. The second term is the one with $b$ in it. Look at the sign in front of that term too."
     },
     {
       "level": "reveal",
-      "text": "$3 \\times 4 = 12$ and $12 + 2 = 14$, so the value is $14$."
+      "text": "The term with $b$ is $-8b$, so the coefficient of $b$ is $-8$."
     }
   ],
   "explanation": [
-    "Replace the letter $a$ with its value $4$ to get $3(4) + 2$.",
-    "Multiply first, as the order of operations requires: $3 \\times 4 = 12$.",
-    "Then add the $2$ that was waiting: $12 + 2 = 14$.",
-    "The value of the expression is $14$."
+    "Find the terms first. The expression $6 - 8b$ has the terms $6$ and $-8b$.",
+    "The minus sign belongs to the term that comes right after it, so the term with $b$ is $-8b$.",
+    "The number multiplied by $b$ in $-8b$ is $-8$, so the coefficient is $-8$.",
+    "The answer is not $8$, because each time $b$ grows by $1$ the value goes down by $8$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Add three fours",
+      "title": "Rewrite with a plus sign",
       "steps": [
-        "Write $3a$ as three copies of $a$, so the expression is $a + a + a + 2$.",
-        "With $a = 4$ in place of each letter, this becomes $4 + 4 + 4 + 2$.",
-        "Three fours make $12$, and $2$ more makes $14$."
+        "Subtracting $8b$ is the same as adding its opposite, so $6 - 8b = 6 + (-8b)$.",
+        "Now the two terms are joined by a plus sign, and the second one is plainly $-8b$.",
+        "The number in front of the letter is $-8$, so that is the coefficient."
       ]
     }
   ],
   "tags": [
-    "evaluate"
+    "expression",
+    "parts"
   ],
   "estimatedSeconds": 40
 }

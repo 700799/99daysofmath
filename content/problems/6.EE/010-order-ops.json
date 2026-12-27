@@ -5,44 +5,44 @@
   "orderInUnit": 7,
   "standard": "6.EE.A.1",
   "difficulty": 2,
-  "prompt": "Evaluate: $3 + 2 \\times 4$.",
+  "prompt": "Evaluate $2^5$.",
   "answerType": "numeric",
-  "primaryAnswer": "11",
+  "primaryAnswer": "32",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "There are two operations here and no parentheses. Which one does the order of operations say comes first?",
+  "hint": "Each copy of 2 doubles the number you have. How many copies does the exponent ask for?",
   "hints": [
     {
       "level": "nudge",
-      "text": "There are two operations here and no parentheses. Which one does the order of operations say comes first?"
+      "text": "Each copy of 2 doubles the number you have. How many copies does the exponent ask for?"
     },
     {
       "level": "guide",
-      "text": "Multiplication comes before addition, so work out $2 \\times 4$ first. Then add $3$ to that product."
+      "text": "Write five copies: $2 \\times 2 \\times 2 \\times 2 \\times 2$. Start with $2$ and double it, keeping count of the copies you have used."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 4 = 8$ and $3 + 8 = 11$, so the value is $11$."
+      "text": "Doubling gives $2, 4, 8, 16, 32$, and the fifth number is $32$, so $2^5 = 32$."
     }
   ],
   "explanation": [
-    "With no parentheses, the order of operations says to multiply before you add.",
-    "Do the multiplication part of the expression first: $2 \\times 4 = 8$.",
-    "Now the expression is $3 + 8$, and adding gives $11$.",
-    "The value is $11$. Going left to right would give $20$, which is wrong."
+    "The exponent $5$ means five copies of the base $2$: $2 \\times 2 \\times 2 \\times 2 \\times 2$.",
+    "Multiply the first three copies, two numbers at a time: $2 \\times 2 = 4$ and $4 \\times 2 = 8$.",
+    "Use the last two copies in the same way: $8 \\times 2 = 16$ and $16 \\times 2 = 32$.",
+    "All five copies are used, so the value of $2^5$ is $32$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Write the multiplication as addition",
+      "title": "Split the copies into groups",
       "steps": [
-        "The part $2 \\times 4$ means two fours, so it can be written as $4 + 4$.",
-        "The whole expression is then $3 + 4 + 4$, which has only addition in it.",
-        "Adding in any order gives $3 + 4 + 4 = 11$, so the value is $11$."
+        "Put the five copies of $2$ into a group of three and a group of two.",
+        "The first group makes $2 \\times 2 \\times 2 = 8$ and the second makes $2 \\times 2 = 4$.",
+        "Multiply the two groups together: $8 \\times 4 = 32$, so $2^5 = 32$."
       ]
     }
   ],
   "tags": [
-    "order-of-ops"
+    "exponent"
   ],
   "estimatedSeconds": 35
 }

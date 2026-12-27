@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "6.EE.B.7",
   "difficulty": 3,
-  "prompt": "A school has $245$ cans and needs $500$. They will collect $c$ more cans to reach the goal. Write the equation and solve for $c$.",
+  "prompt": "A school has $245$ cans and needs $500$. They will collect $c$ more cans to reach the goal. Write an equation on paper, solve it, and type the value of $c$.",
   "answerType": "numeric",
   "primaryAnswer": "255",
   "alternativeAnswers": [

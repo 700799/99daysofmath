@@ -3,61 +3,54 @@
   "domain": "6.NS",
   "unit": 4,
   "orderInUnit": 9,
-  "standard": "6.NS.C.7",
+  "standard": "6.NS.C.7.c",
   "difficulty": 3,
-  "prompt": "Compute $-5 + 8$.",
+  "prompt": "An integer has absolute value $9$, and it is **less than** $-4$. What is the integer?",
   "answerType": "numeric",
-  "primaryAnswer": "3",
-  "alternativeAnswers": [],
+  "primaryAnswer": "-9",
+  "alternativeAnswers": [
+    "−9"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Adding a positive number means moving right on the number line. Think about where you start and which direction you travel.",
+  "hint": "Two different integers are the same distance from zero. Use the second clue to choose between them.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Think of money: you owe $5$ dollars and then earn $8$ dollars. After paying what you owe, how much is left?"
+      "title": "🪜 Try a simpler one",
+      "text": "Try this one first: a number has absolute value $2$ and it is less than $0$. Both $2$ and $-2$ are $2$ steps from zero, but only $-2$ is below $0$."
     },
     {
       "level": "nudge",
-      "text": "Adding a positive number means moving right on the number line. Think about where you start and which direction you travel."
+      "text": "Two different integers are the same distance from zero. Use the second clue to choose between them."
     },
     {
       "level": "guide",
-      "text": "Start at $-5$ and move $8$ steps right. The first $5$ steps bring you to $0$, so work out how many steps are left to take past $0$."
+      "text": "The integers that are $9$ steps from zero are $9$ and $-9$. Check which of them sits to the left of $-4$ on a number line."
     },
     {
       "level": "reveal",
-      "text": "There are $8 - 5 = 3$ steps left after reaching $0$, so $-5 + 8 = 3$."
+      "text": "$-9$ is to the left of $-4$ and $9$ is to the right, so the integer is $-9$."
     }
   ],
   "explanation": [
-    "Adding $8$ means moving $8$ units to the right on the number line, starting from $-5$.",
-    "It takes $5$ of those units to get from $-5$ up to $0$.",
-    "The remaining $8 - 5 = 3$ units carry you to the right of $0$, landing on $3$.",
-    "So the sum $-5 + 8$ is equal to $3$."
+    "Absolute value $9$ means the integer is $9$ steps from zero, so it is either $9$ or $-9$.",
+    "Less than $-4$ means the integer must be to the left of $-4$ on the number line.",
+    "The number $9$ is on the right side of zero, so it is greater than $-4$ and does not fit.",
+    "The number $-9$ is farther left than $-4$, so $-9 < -4$ is true. The integer is $-9$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Cancel with counters",
+      "title": "Start with the second clue",
       "steps": [
-        "Model $-5$ with $5$ red counters, each worth $-1$, and model $8$ with $8$ yellow counters, each worth $+1$.",
-        "One red and one yellow counter cancel to zero, so pair them up. All $5$ red counters get a partner.",
-        "That leaves $8 - 5 = 3$ yellow counters with no partner, and they are worth $+3$.",
-        "Three positive counters remain, so the value of $-5 + 8$ is $3$."
-      ]
-    },
-    {
-      "title": "Swap the order",
-      "steps": [
-        "Adding works in either order, so $-5 + 8$ is the same as $8 + (-5)$.",
-        "Adding $-5$ is the same as taking away $5$, so the problem becomes $8 - 5$.",
-        "Since $8 - 5 = 3$, the original sum $-5 + 8$ is also equal to $3$."
+        "Every number less than $-4$ is below zero, so the integer has to be negative.",
+        "A negative integer that is $9$ steps from zero can only be $-9$, so that is the answer."
       ]
     }
   ],
   "tags": [
     "integer",
-    "add"
+    "absolute-value",
+    "compare"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 60
 }

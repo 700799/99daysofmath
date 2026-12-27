@@ -5,53 +5,55 @@
   "orderInUnit": 7,
   "standard": "6.EE.C.9",
   "difficulty": 3,
-  "prompt": "A pattern: $1 \\to 5$, $2 \\to 9$, $3 \\to 13$. What is the rule (as $y = $ expression)?",
-  "answerType": "short-text",
-  "primaryAnswer": "y=4x+1",
+  "prompt": "Ana earns $a = 12h$ dollars for $h$ hours of work. Ben earns $b = 15h$ dollars for $h$ hours. After $6$ hours each, how many dollars **more** has Ben earned than Ana?",
+  "answerType": "numeric",
+  "primaryAnswer": "18",
   "alternativeAnswers": [
-    "y = 4x + 1"
+    "$18",
+    "18 dollars"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Look at how much the output grows each time the input goes up by $1$.",
+  "hint": "There are two rules here, and both use the same number of hours. Use each rule once, then compare the results.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try the pattern $1 \\to 4$, $2 \\to 8$, $3 \\to 12$ first. Its rule is $y = 4x$. How are the outputs in this problem different from those?"
+      "text": "Find what happens after just $1$ hour. Ana has $12$ dollars and Ben has $15$ dollars, so Ben is $3$ dollars ahead. Now think about $6$ hours."
     },
     {
       "level": "nudge",
-      "text": "Look at how much the output grows each time the input goes up by $1$."
+      "text": "There are two rules here, and both use the same number of hours. Use each rule once, then compare the results."
     },
     {
       "level": "guide",
-      "text": "The outputs $5, 9, 13$ go up by $4$ each time, so the rule starts with $4x$. Compare $4 \\times 1$ with the real output $5$ to find what must be added."
+      "text": "Put $h = 6$ into both rules: $a = 12(6)$ and $b = 15(6)$. Then subtract the smaller amount from the larger one."
     },
     {
       "level": "reveal",
-      "text": "$4(1) = 4$ is one short of $5$, so the rule is $y=4x+1$."
+      "text": "Ana earns $72$ dollars and Ben earns $90$ dollars, so Ben has earned $90 - 72 = 18$ dollars more."
     }
   ],
   "explanation": [
-    "Each time $x$ goes up by $1$, the output goes up by $4$ (from $5$ to $9$ to $13$), so $x$ is multiplied by $4$.",
-    "Test $4x$ alone on the first pair: $4(1) = 4$, but the output is $5$, so $1$ more is needed.",
-    "That suggests the rule is $y = 4x + 1$, but it should be tested.",
-    "Check the other pairs: $4(2) + 1 = 9$ and $4(3) + 1 = 13$. The rule is $y = 4x + 1$."
+    "The hours $h$ are the independent variable, and both people work $h = 6$ hours.",
+    "Use Ana's rule to find her pay: $a = 12 \\times 6 = 72$ dollars.",
+    "Use Ben's rule to find his pay: $b = 15 \\times 6 = 90$ dollars.",
+    "Subtract to compare the two amounts: $90 - 72 = 18$. Ben has earned $18$ dollars more."
   ],
   "alternativeExplanations": [
     {
-      "title": "Step back to zero",
+      "title": "Follow the gap hour by hour",
       "steps": [
-        "The outputs $5, 9, 13$ climb by $4$ each time $x$ climbs by $1$, so the rule multiplies $x$ by $4$.",
-        "Step the pattern back one place to $x = 0$: the output would be $5 - 4 = 1$.",
-        "A table that starts at $1$ and climbs by $4$ has the rule $y = 4x + 1$, and $4(3) + 1 = 13$ confirms it."
+        "Every hour Ben earns $15 - 12 = 3$ dollars more than Ana, so the gap grows by $3$ each hour.",
+        "After $6$ hours the gap has grown six times, and $6 \\times 3 = 18$.",
+        "Ben has earned $18$ dollars more than Ana after $6$ hours."
       ]
     }
   ],
   "tags": [
     "CA",
     "two-vars",
-    "pattern"
+    "word",
+    "compare"
   ],
-  "estimatedSeconds": 90
+  "estimatedSeconds": 80
 }

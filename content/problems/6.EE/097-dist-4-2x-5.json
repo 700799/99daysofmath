@@ -3,54 +3,55 @@
   "domain": "6.EE",
   "unit": 10,
   "orderInUnit": 7,
-  "standard": "6.EE.A.3",
+  "standard": "6.EE.C.9",
   "difficulty": 3,
-  "prompt": "Distribute: $4(2x + 5)$.",
+  "prompt": "A pattern: $1 \\to 5$, $2 \\to 9$, $3 \\to 13$. The first number in each pair is $x$ and the second is $y$. What is the rule? Write your answer like $y = 2x + 7$.",
   "answerType": "short-text",
-  "primaryAnswer": "8x+20",
+  "primaryAnswer": "y=4x+1",
   "alternativeAnswers": [
-    "8x + 20"
+    "y = 4x + 1"
   ],
-  "acceptanceMode": "exact",
-  "hint": "To distribute, the outside number multiplies every term in the parentheses.",
+  "acceptanceMode": "normalized",
+  "hint": "Look at how much the output grows each time the input goes up by $1$.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try $4(x + 5)$ first: it becomes $4x + 20$. In this problem the first term inside is $2x$ instead of $x$."
+      "text": "Try the pattern $1 \\to 4$, $2 \\to 8$, $3 \\to 12$ first. Its rule is $y = 4x$. How are the outputs in this problem different from those?"
     },
     {
       "level": "nudge",
-      "text": "To distribute, the outside number multiplies every term in the parentheses."
+      "text": "Look at how much the output grows each time the input goes up by $1$."
     },
     {
       "level": "guide",
-      "text": "Work out $4 \\cdot 2x$ by multiplying $4$ and $2$ and keeping $x$. Then work out $4 \\cdot 5$."
+      "text": "The outputs $5, 9, 13$ go up by $4$ each time, so the rule starts with $4x$. Compare $4 \\times 1$ with the real output $5$ to find what must be added."
     },
     {
       "level": "reveal",
-      "text": "$4 \\cdot 2x = 8x$ and $4 \\cdot 5 = 20$, so the result is $8x + 20$."
+      "text": "$4(1) = 4$ is one short of $5$, so the rule is $y=4x+1$."
     }
   ],
   "explanation": [
-    "Distribute the $4$ to each term inside the parentheses.",
-    "The first product is $4 \\cdot 2x = 8x$, which comes from $4 \\times 2 = 8$.",
-    "The second product is $4 \\cdot 5 = 20$, a plain number.",
-    "Adding the two products gives the answer $8x + 20$."
+    "Each time $x$ goes up by $1$, the output goes up by $4$ (from $5$ to $9$ to $13$), so $x$ is multiplied by $4$.",
+    "Test $4x$ alone on the first pair: $4(1) = 4$, but the output is $5$, so $1$ more is needed.",
+    "That suggests the rule is $y = 4x + 1$, but it should be tested.",
+    "Check the other pairs: $4(2) + 1 = 9$ and $4(3) + 1 = 13$. The rule is $y = 4x + 1$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Double twice",
+      "title": "Step back to zero",
       "steps": [
-        "Multiplying by $4$ is the same as doubling two times.",
-        "Double each term of $2x + 5$ once to get $4x + 10$.",
-        "Double that result to get $8x + 20$, which is the answer."
+        "The outputs $5, 9, 13$ climb by $4$ each time $x$ climbs by $1$, so the rule multiplies $x$ by $4$.",
+        "Step the pattern back one place to $x = 0$: the output would be $5 - 4 = 1$.",
+        "A table that starts at $1$ and climbs by $4$ has the rule $y = 4x + 1$, and $4(3) + 1 = 13$ confirms it."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "distribute"
+    "two-vars",
+    "pattern"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 90
 }

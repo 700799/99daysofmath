@@ -3,55 +3,74 @@
   "domain": "6.EE",
   "unit": 8,
   "orderInUnit": 9,
-  "standard": "6.EE.A.4",
+  "standard": "6.EE.B.5",
   "difficulty": 3,
-  "prompt": "Combine like terms: $7y - 2 + 3y + 5$.",
-  "answerType": "short-text",
-  "primaryAnswer": "10y+3",
-  "alternativeAnswers": [
-    "10y + 3",
-    "3 + 10y"
+  "prompt": "Which equation has $x = 7$ as a solution?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$x + 5 = 13$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3x = 24$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$x - 4 = 2$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$2x - 3 = 11$",
+      "correct": true
+    }
   ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "There are two kinds of terms here. Keep each minus sign with the number right after it.",
+  "hint": "Test the same number in every equation. Only one of them will have two sides that agree.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🪜 Try a simpler one",
-      "text": "Try $7y + 3y$ by itself first. Both terms count $y$, so they make $10y$. Then deal with the plain numbers the same way."
+      "title": "🔁 Another angle",
+      "text": "Turn the question around. Put $7$ into the left side of each equation and write down what you get. Then compare with the right side."
     },
     {
       "level": "nudge",
-      "text": "There are two kinds of terms here. Keep each minus sign with the number right after it."
+      "text": "Test the same number in every equation. Only one of them will have two sides that agree."
     },
     {
       "level": "guide",
-      "text": "Group the $y$ terms as $7y + 3y$ and the numbers as $-2 + 5$. Work out each group."
+      "text": "For choice A, $7 + 5 = 12$, which is not $13$, so it fails. Check the other three choices the same way."
     },
     {
       "level": "reveal",
-      "text": "$7y + 3y = 10y$ and $-2 + 5 = 3$, so the simplified expression is $10y + 3$."
+      "text": "$2(7) - 3 = 14 - 3 = 11$ is true, so $x = 7$ is a solution of choice D."
     }
   ],
   "explanation": [
-    "Sort the terms into $y$ terms ($7y$ and $3y$) and constants ($-2$ and $5$).",
-    "Combine the $y$ terms by adding coefficients: $7y + 3y = 10y$.",
-    "Combine the constants, keeping the sign of each: $-2 + 5 = 3$.",
-    "The simplified expression is $10y + 3$, with one $y$ term and one number."
+    "A solution makes an equation true, so substitute $7$ for $x$ in each choice.",
+    "Choice A gives $7 + 5 = 12$, not $13$. Choice B gives $3 \\times 7 = 21$, not $24$.",
+    "Choice C gives $7 - 4 = 3$, not $2$. All three of these equations are false when $x = 7$.",
+    "Choice D gives $2 \\times 7 - 3 = 11$, which matches the right side. The answer is choice D."
   ],
   "alternativeExplanations": [
     {
-      "title": "Rearrange first",
+      "title": "Solve each one",
       "steps": [
-        "Move the terms so that like terms sit next to each other, keeping each sign with its term: $7y + 3y - 2 + 5$.",
-        "The first pair is now easy to add: $7y + 3y = 10y$.",
-        "The second pair is $-2 + 5 = 3$, so the answer is $10y + 3$."
+        "Find the number that works in each equation. In choice A it is $8$, because $8 + 5 = 13$.",
+        "In choice B it is $8$ again, because $3 \\times 8 = 24$, and in choice C it is $6$.",
+        "In choice D, adding $3$ back gives $2x = 14$, so the number is $7$. The answer is choice D."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "combine-like-terms"
+    "check-solution"
   ],
-  "estimatedSeconds": 65
+  "estimatedSeconds": 75
 }

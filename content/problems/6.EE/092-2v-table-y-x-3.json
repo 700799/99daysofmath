@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "6.EE.C.9",
   "difficulty": 2,
-  "prompt": "Fill in the table for $y = x + 3$ when $x = 1, 2, 3, 4$. List the $y$-values (comma-separated).",
+  "prompt": "Fill in the table for $y = x + 3$ when $x = 1, 2, 3, 4$. List the four $y$-values in order, separated by commas.",
   "answerType": "short-text",
   "primaryAnswer": "4, 5, 6, 7",
   "alternativeAnswers": [

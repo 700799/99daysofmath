@@ -3,56 +3,58 @@
   "domain": "6.NS",
   "unit": 6,
   "orderInUnit": 8,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.A.1",
   "difficulty": 3,
-  "prompt": "You buy $3$ items costing \\$$2.49$ each. How much total?",
-  "answerType": "numeric",
-  "primaryAnswer": "7.47",
+  "prompt": "A rectangular sign has an area of $\\frac{5}{8}$ square meter. Its width is $\\frac{3}{4}$ meter. What is its length in meters? Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "5/6",
   "alternativeAnswers": [
-    "$7.47"
+    "20/24",
+    "10/12",
+    "5/6 meter",
+    "5/6 m"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Three items at the same price is a repeated addition. Which single operation gives the total for equal amounts?",
+  "hint": "Area is length times width. If you know the area and the width, which operation gives the length?",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try a friendlier price first: three items at $2.50$ dollars each. The real price is one cent less per item."
+      "text": "Try a sign with area $6$ square meters and width $2$ meters. The length is $6 \\div 2 = 3$ meters. Use the same operation with the fractions."
     },
     {
       "level": "nudge",
-      "text": "Three items at the same price is a repeated addition. Which single operation gives the total for equal amounts?"
+      "text": "Area is length times width. If you know the area and the width, which operation gives the length?"
     },
     {
       "level": "guide",
-      "text": "Multiply $2.49 \\times 3$ by splitting the price: $2 \\times 3$ for the dollars and $0.49 \\times 3$ for the cents. Then add the two results."
+      "text": "Set up $\\frac{5}{8} \\div \\frac{3}{4}$. Keep the first fraction and multiply by the reciprocal of the second, which is $\\frac{4}{3}$."
     },
     {
       "level": "reveal",
-      "text": "$6 + 1.47 = 7.47$, so the three items cost $7.47$ dollars in total."
+      "text": "$\\frac{5}{8} \\times \\frac{4}{3} = \\frac{20}{24} = \\frac{5}{6}$, so the sign is $\\frac{5}{6}$ meter long."
     }
   ],
   "explanation": [
-    "Three items at the same price means multiplying the price by $3$: $2.49 \\times 3$.",
-    "Split the price into dollars and cents so each part is easy: $2 \\times 3 = 6$ and $0.49 \\times 3 = 1.47$.",
-    "The distributive property lets you add the two partial products: $6 + 1.47 = 7.47$.",
-    "The total cost of the three items is $7.47$ dollars."
+    "Length times width equals area, so the length is the area divided by the width: $\\frac{5}{8} \\div \\frac{3}{4}$.",
+    "Keep $\\frac{5}{8}$ and multiply by the reciprocal of the width: $\\frac{5}{8} \\times \\frac{4}{3} = \\frac{20}{24}$.",
+    "Both $20$ and $24$ divide by $4$, so the fraction simplifies to $\\frac{5}{6}$.",
+    "The length is $\\frac{5}{6}$ meter. Check: $\\frac{5}{6} \\times \\frac{3}{4} = \\frac{15}{24} = \\frac{5}{8}$, which is the area."
   ],
   "alternativeExplanations": [
     {
-      "title": "Round up, then fix",
+      "title": "Use eighths for both",
       "steps": [
-        "Each price is only one cent under $2.50$ dollars, so first pretend each item costs $2.50$.",
-        "Three items at $2.50$ each would cost $3 \\times 2.50 = 7.50$ dollars.",
-        "That counted $1$ extra cent for each of the $3$ items, so take away $3$ cents: $7.50 - 0.03 = 7.47$.",
-        "The total for the three items is $7.47$ dollars."
+        "Rename the width in eighths to match the area: $\\frac{3}{4} = \\frac{6}{8}$.",
+        "Dividing $5$ eighths by $6$ eighths is the same as dividing $5$ by $6$, because the pieces are the same size.",
+        "So the length of the sign is $5 \\div 6 = \\frac{5}{6}$ meter."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "decimal",
-    "money"
+    "fraction-division",
+    "word"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 90
 }

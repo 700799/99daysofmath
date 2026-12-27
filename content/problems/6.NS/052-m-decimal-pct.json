@@ -3,47 +3,50 @@
   "domain": "6.NS",
   "unit": 6,
   "orderInUnit": 2,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.A.1",
   "difficulty": 2,
-  "prompt": "What is $0.15 \\times 80$?",
-  "answerType": "numeric",
-  "primaryAnswer": "12",
-  "alternativeAnswers": [],
+  "prompt": "Compute $\\frac{4}{5} \\div \\frac{2}{3}$. Give your answer as a fraction, mixed number, or decimal.",
+  "answerType": "fraction",
+  "primaryAnswer": "6/5",
+  "alternativeAnswers": [
+    "1 1/5",
+    "1.2",
+    "12/10"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "The decimal $0.15$ can be split into a tenth and half of a tenth. Each part of $80$ is then easy to find.",
+  "hint": "Only one of the two fractions gets flipped. Is it the one you start with or the one you divide by?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The decimal $0.15$ can be split into a tenth and half of a tenth. Each part of $80$ is then easy to find."
+      "text": "Only one of the two fractions gets flipped. Is it the one you start with or the one you divide by?"
     },
     {
       "level": "guide",
-      "text": "Write $0.15$ as $0.10 + 0.05$. One tenth of $80$ is $8$, and $0.05$ of $80$ is half of that. Add the two parts."
+      "text": "Keep $\\frac{4}{5}$, change $\\div$ to $\\times$, and flip $\\frac{2}{3}$ to $\\frac{3}{2}$. Then multiply across and simplify."
     },
     {
       "level": "reveal",
-      "text": "The two parts add to $8 + 4 = 12$, so the product $0.15 \\times 80$ is $12$."
+      "text": "$\\frac{4}{5} \\times \\frac{3}{2} = \\frac{12}{10}$, which simplifies to the answer $\\frac{6}{5}$."
     }
   ],
   "explanation": [
-    "Split $0.15$ into $0.10 + 0.05$ so each part can be multiplied by $80$ mentally.",
-    "One tenth of $80$ is found by moving the decimal point one place: $0.10 \\times 80 = 8$.",
-    "$0.05$ is half of $0.10$, so $0.05 \\times 80$ is half of $8$, which is $4$.",
-    "Add the parts: $8 + 4 = 12$. So the product $0.15 \\times 80$ is $12$."
+    "Dividing by $\\frac{2}{3}$ is the same as multiplying by its reciprocal, which is $\\frac{3}{2}$.",
+    "Keep the first fraction and multiply across: $\\frac{4 \\times 3}{5 \\times 2} = \\frac{12}{10}$.",
+    "Divide the top and the bottom by $2$ to simplify: $\\frac{12}{10} = \\frac{6}{5}$, which is also $1\\frac{1}{5}$.",
+    "The divisor is less than $1$, so the answer should be bigger than $\\frac{4}{5}$, and $\\frac{6}{5}$ is."
   ],
   "alternativeExplanations": [
     {
-      "title": "Trade a factor of ten",
+      "title": "Use fifteenths for both",
       "steps": [
-        "Move a factor of $10$ from one number to the other, which keeps the product the same: $0.15 \\times 80 = 1.5 \\times 8$.",
-        "Now multiply in two easy parts: $1 \\times 8 = 8$ and $0.5 \\times 8 = 4$, since half of $8$ is $4$.",
-        "The two parts add to $8 + 4 = 12$, so the product $0.15 \\times 80$ is $12$."
+        "Rename both fractions with the same bottom number: $\\frac{4}{5} = \\frac{12}{15}$ and $\\frac{2}{3} = \\frac{10}{15}$.",
+        "Now ask how many groups of $10$ fifteenths fit into $12$ fifteenths, which is $12 \\div 10$.",
+        "That quotient is $\\frac{12}{10} = \\frac{6}{5}$, the same answer that flipping gives."
       ]
     }
   ],
   "tags": [
-    "decimal",
-    "percent"
+    "fraction-division"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 60
 }
