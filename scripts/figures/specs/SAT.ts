@@ -5,8 +5,8 @@ import type { Figure } from '../index.js';
 // triangles, circles — and every one of those forty questions describes a
 // picture the student is expected to draw for themselves. Here it is drawn.
 //
-// HAND EDITS. The generator cannot express these, so after re-running it,
-// restore the `diagram` of these problem files from git:
+// HAND EDITS. The generator cannot express these, so their specs carry
+// `keep: true` and the writer leaves the `diagram` in the problem file alone:
 //   SAT.148            the transversal is shortened so it stops above the caption
 //   SAT.149            neutral caption and side labels moved off the arcs; the
 //                      generator's fixed caption and alt give the answer away
@@ -24,11 +24,11 @@ const SPECS: Record<string, Figure> = {
   'SAT.146': { kind: 'polygon', n: 5, fan: true, caption: 'the interior angles add to ?' },
   'SAT.147': { kind: 'triangle', shape: { A: 30, B: 60, c: 10 }, labels: { A: 'x°', B: '2x°', C: '3x°' } },
   // hand-edited in the JSON, see the note at the top
-  'SAT.148': { kind: 'transversal', angles: [{ at: 'U', q: 'NE', label: '(3x + 10)°' }, { at: 'L', q: 'NE', label: '(5x − 30)°' }] },
+  'SAT.148': { keep: true, kind: 'transversal', angles: [{ at: 'U', q: 'NE', label: '(3x + 10)°' }, { at: 'L', q: 'NE', label: '(5x − 30)°' }] },
   // hand-edited in the JSON, see the note at the top
-  'SAT.149': { kind: 'shape', variant: 'no-triangle', labels: { a: 'side', b: 'side', c: 'longest side' }, dims: { a: 3, b: 4, c: 8 } },
+  'SAT.149': { keep: true, kind: 'shape', variant: 'no-triangle', labels: { a: 'side', b: 'side', c: 'longest side' }, dims: { a: 3, b: 4, c: 8 } },
   // hand-edited in the JSON, see the note at the top; drawn on its longest side, so B is on top
-  'SAT.150': { kind: 'triangle', shape: { A: 60, B: 20, c: 10 }, names: ['A', 'C', 'B'], labels: { A: '(2x)°', B: '(x − 10)°', C: '(3x + 10)°' } },
+  'SAT.150': { keep: true, kind: 'triangle', shape: { A: 60, B: 20, c: 10 }, names: ['A', 'C', 'B'], labels: { A: '(2x)°', B: '(x − 10)°', C: '(3x + 10)°' } },
 
   // ── U16 · area, volume and similarity ──
   'SAT.151': { kind: 'shape', variant: 'triangle', labels: { b: '12', h: '5', area: 'area = ?' }, dims: { b: 12, h: 5 } },
@@ -56,13 +56,13 @@ const SPECS: Record<string, Figure> = {
 
   // ── U18 · circles ──
   // the alts of 171, 172 and 177 are hand-edited, see the note at the top
-  'SAT.171': { kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: '(x − 3)² + (y + 2)² = 25', r: 'r = ?' } },
-  'SAT.172': { kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: '(x − 3)² + (y + 2)² = 25', centre: 'center = ?' } },
+  'SAT.171': { keep: true, kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: '(x − 3)² + (y + 2)² = 25', r: 'r = ?' } },
+  'SAT.172': { keep: true, kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: '(x − 3)² + (y + 2)² = 25', centre: 'center = ?' } },
   'SAT.173': { kind: 'shape', variant: 'circle', labels: { r: '7', area: 'distance around = ?' } },
   'SAT.174': { kind: 'sector', deg: 90, r: '8', angle: '90°', arc: '?' },
   'SAT.175': { kind: 'sector', deg: 60, r: '6', angle: '60°', shade: true, area: '?' },
   'SAT.176': { kind: 'standard', deg: 135, label: '135° = ? rad' },
-  'SAT.177': { kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: 'x² + y² − 6x + 4y = 12', centre: 'center', r: 'r = ?' } },
+  'SAT.177': { keep: true, kind: 'circle-eq', h: 3, k: -2, r: 5, labels: { eq: 'x² + y² − 6x + 4y = 12', centre: 'center', r: 'r = ?' } },
   'SAT.178': { kind: 'sector', deg: 69, r: '5', angle: '1.2 rad', arc: '?' },
   'SAT.179': { kind: 'shape', variant: 'circle', labels: { r: 'r', area: 'circumference 20π · area = ?' } },
   'SAT.180': { kind: 'sector', deg: 120, r: '9', angle: '?', arc: '6π' },

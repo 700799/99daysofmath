@@ -12,7 +12,7 @@ const SPECS: Record<string, AngleFigure> = {
   'PC.074': { kind: 'right', opp: '6', adj: '8', hyp: '10', angle: 'θ' },
   'PC.075': { kind: 'right', opp: '5 m', adj: '5 m', angle: '?', shape: { opp: 1, adj: 1 }, ground: true },
   'PC.076': { kind: 'right', hyp: '12', opp: '?', angle: '30°', shape: { opp: 1, adj: 1.732 } },
-  'PC.077': { kind: 'right', angle: '55°', angleAt: 'A', names: { B: '?' }, shape: { opp: 1.43, adj: 1 }, ground: true },
+  'PC.077': { kind: 'right', angle: '55°', angleAt: 'A', names: { B: '?' }, shape: { opp: 1.43, adj: 1 }, ground: true, alt: 'A right triangle with a 55° angle at the ground, a right angle, and the top angle marked ?' },
   'PC.078': { kind: 'right', adj: '20 ft', opp: '?', angle: '45°', shape: { opp: 1, adj: 1 }, ground: true },
   'PC.079': { kind: 'right', hyp: '10 ft', opp: '?', angle: '30°', shape: { opp: 1, adj: 1.732 }, ground: true },
   'PC.080': { kind: 'right', hyp: '40 m', opp: '20 m', angle: '?', shape: { opp: 1, adj: 1.732 }, ground: true },
@@ -20,13 +20,13 @@ const SPECS: Record<string, AngleFigure> = {
   // ── U9 · the unit circle ──
   'PC.081': { kind: 'unit', angles: [{ deg: 0, label: '0°', point: '(1, 0)' }], legs: { x: 'cos 0° = ?' } },
   'PC.082': { kind: 'unit', angles: [{ deg: 90, label: '90°', point: '(0, 1)' }], legs: { y: 'sin 90° = ?' } },
-  'PC.083': { kind: 'clock', from: 12, to: 3 },
+  'PC.083': { kind: 'clock', from: 12, to: 3, labelAt: [188, 121] },
   'PC.084': { kind: 'sector', deg: 180, r: '1', angle: 'π rad = ?°' },
   'PC.085': { kind: 'sector', deg: 60, r: '1', angle: 'π/3 rad' },
   'PC.086': { kind: 'sector', deg: 359.9, r: '1', angle: '360° = nπ rad' },
   'PC.087': { kind: 'quadrants' },
   'PC.088': { kind: 'unit', angles: [{ deg: 30, label: '30°' }], legs: { y: 'sin 30° = ?', r: '1' } },
-  'PC.089': { kind: 'ferris', diameter: 'radius 15 m', clearance: '5 m', centre: 'centre 20 m', period: 'starts at the far right, turns 90°' },
+  'PC.089': { kind: 'ferris', diameter: 'radius 15 m', clearance: '5 m', centre: 'centre 20 m', period: 'starts at the far right, turns 90°', start: 'right', alt: 'A Ferris wheel, radius 15 m, centre 20 m above the ground, with the seat starting at the far right' },
   'PC.090': { kind: 'standard', deg: 300 },
 
   // ── U10 · graphs of sine and cosine ──
@@ -57,13 +57,13 @@ const SPECS: Record<string, AngleFigure> = {
   'PC.111': { kind: 'triangle', shape: { A: 40, B: 75, c: 10 }, labels: { A: '40°', B: '75°', C: '?' } },
   'PC.112': { kind: 'right', hyp: 'b = 10', opp: 'a = ?', angle: '30°', shape: { opp: 1, adj: 1.732 }, names: { A: 'A', B: 'C', C: 'B' } },
   'PC.113': { kind: 'triangle', shape: { a: 3, b: 8, C: 60 }, labels: { a: '3', b: '8', C: '60°', c: 'c = ?' } },
-  'PC.114': { kind: 'right', hyp: '100 m', opp: '?', angle: '30°', shape: { opp: 1, adj: 1.732 }, names: { A: 'A', C: 'B', B: 'drone' }, ground: true },
-  'PC.115': { kind: 'triangle', shape: { a: 5, b: 16, C: 120 }, labels: { a: '5 km', b: '16 km', C: '120°', c: '?' }, names: ['start', 'finish', 'turn'] },
+  'PC.114': { kind: 'right-apex', A: 30, labels: { A: '30°', B: '60°', base: '100 m', right: '?' }, names: { A: 'A', B: 'B', C: 'drone' }, ground: true, alt: 'Triangle with friends A and B 100 m apart on the ground and the drone above: 30° at A, 60° at B, 90° at the drone, side from B to the drone marked ?' },
+  'PC.115': { kind: 'triangle', shape: { a: 5, b: 16, C: 120 }, labels: { a: '5 km', b: '16 km', C: '120°', c: '?' }, names: ['finish', 'start', 'turn'] },
   'PC.116': { kind: 'triangle', shape: { a: 3, b: 5, c: 7 }, labels: { a: '3', b: '5', c: '7', C: '?' } },
-  'PC.117': { kind: 'triangle', shape: { a: 30, b: 80, C: 60 }, labels: { a: '30 m', b: '80 m', C: '60°', c: '?' }, names: ['P', 'Q', 'corner'] },
+  'PC.117': { kind: 'triangle', shape: { a: 30, b: 80, C: 60 }, labels: { a: '30 m', b: '80 m', C: '60°', c: '?' }, names: ['Q', 'P', 'corner'] },
   'PC.118': { kind: 'triangle', shape: { a: 90, b: 150, C: 120 }, labels: { a: '90 ft', b: '150 ft', C: '120°', c: '?' }, names: ['post', 'post', 'home'] },
   'PC.119': { kind: 'triangle', shape: { a: 5, b: 12, c: 13 }, labels: { a: '5', b: '12', c: '13', C: '?' } },
-  'PC.120': { kind: 'triangle', shape: { a: 5, b: 16, C: 120 }, labels: { a: '5 km', b: '16 km', C: '120°', c: 'straight route = ?' }, names: ['start', 'finish', 'turn'] },
+  'PC.120': { kind: 'triangle', shape: { a: 5, b: 16, C: 120 }, labels: { a: '5 km', b: '16 km', C: '120°', c: 'straight route = ?' }, names: ['finish', 'start', 'turn'] },
 };
 
 export default SPECS;

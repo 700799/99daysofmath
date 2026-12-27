@@ -15,7 +15,7 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.005': { kind: 'compass', deg: 18.25, label: '18.25°' },
   'TRIG.006': { kind: 'standard', deg: 50, label: 'θ', parts: true },
   'TRIG.007': { kind: 'standard', deg: 1260, label: '3.5 turns' },
-  'TRIG.008': { kind: 'clock', from: 12, to: 4 },
+  'TRIG.008': { kind: 'clock', from: 12, to: 4, hand: 'hour hand' },
   'TRIG.009': { kind: 'standard', deg: 1000, label: '1000°' },
   'TRIG.010': { kind: 'standard', deg: -400, label: '−400°' },
 
@@ -41,7 +41,7 @@ const SPECS: Record<string, AngleFigure> = {
   'TRIG.027': { kind: 'right', adj: '50 ft', opp: '?', angle: '38°', shape: { opp: 0.78, adj: 1 }, ground: true },
   'TRIG.028': { kind: 'right', opp: '120 ft', adj: 'd', depression: '25°', shape: { opp: 120, adj: 257 }, ground: true },
   'TRIG.029': { kind: 'right', hyp: '80 m', opp: '65 m', angle: '?', shape: { opp: 65, adj: 46.6 }, ground: true },
-  'TRIG.030': { kind: 'right', adj: '200 ft', opp: '?', angle: '55°', shape: { opp: 1.43, adj: 1 }, ground: true, eye: '5 ft' },
+  'TRIG.030': { kind: 'right', adj: '200 ft', angle: '55°', shape: { opp: 1.43, adj: 1 }, ground: true, eye: '5 ft', whole: '?' },
 
   // ── U4 · special right triangles ──
   'TRIG.031': { kind: 'right', opp: '1', adj: '√3', hyp: '2', angle: '30°', shape: { opp: 1, adj: 1.732 } },
