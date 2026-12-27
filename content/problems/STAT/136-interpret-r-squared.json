@@ -5,31 +5,31 @@
   "orderInUnit": 6,
   "standard": "STAT.INF.C.4",
   "difficulty": 2,
-  "prompt": "The study-hours regression output reports R-Sq $= 64.0\\%$. Which statement correctly interprets this value?",
+  "prompt": "The study-hours regression output reports R-Sq $= 47.1\\%$. Which statement correctly interprets this value?",
   "answerType": "multiple-choice",
   "choices": [
     {
       "id": "A",
-      "label": "About $64\\%$ of the variation in exam scores is explained by the linear relationship with hours studied.",
-      "correct": true
+      "label": "The correlation between hours and score is $0.471$.",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$64\\%$ of students' scores are predicted exactly by the line.",
+      "label": "$47.1\\%$ of students' scores are predicted exactly by the line.",
       "correct": false
     },
     {
       "id": "C",
-      "label": "The correlation between hours and score is $0.64$.",
-      "correct": false
+      "label": "About $47.1\\%$ of the variation in exam scores is explained by the linear relationship with hours studied.",
+      "correct": true
     },
     {
       "id": "D",
-      "label": "Studying causes $64\\%$ of a student's score.",
+      "label": "Studying causes $47.1\\%$ of a student's score.",
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "$r^2$ is about explained VARIATION, not about individual predictions or causation.",
@@ -40,25 +40,25 @@
     },
     {
       "level": "guide",
-      "text": "The correlation is $r = \\sqrt{0.64} = 0.8$, not $0.64$ — so C is a trap. The line never predicts \"exactly\"."
+      "text": "The correlation is $r = \\sqrt{0.471} \\approx 0.69$, not $0.471$ — so A is a trap. The line never predicts \"exactly\"."
     },
     {
       "level": "reveal",
-      "text": "A: $64\\%$ of the variation in scores is accounted for by the linear relationship with hours."
+      "text": "C: $47.1\\%$ of the variation in scores is accounted for by the linear relationship with hours."
     }
   ],
   "explanation": [
     "$r^2$ measures the fraction of the variation in the response ($y$) that the least-squares line accounts for.",
-    "B misreads it as a success rate for individuals, C confuses $r^2$ with $r$ (here $r = 0.8$), and D asserts causation, which a regression cannot establish.",
-    "A is the standard interpretation, so choice A is correct."
+    "B misreads it as a success rate for individuals, A confuses $r^2$ with $r$ (here $r \\approx 0.69$), and D asserts causation, which a regression cannot establish.",
+    "The question asks about variation explained by the line, and choice C says exactly that, in context."
   ],
   "alternativeExplanations": [
     {
       "title": "The template sentence",
       "steps": [
         "\"About ___% of the variation in [response] is explained by the linear relationship with [explanatory].\"",
-        "Fill in: 64, exam score, hours studied.",
-        "That is choice A, word for word."
+        "Fill in: 47.1, exam score, hours studied.",
+        "That is choice C, word for word."
       ]
     }
   ],

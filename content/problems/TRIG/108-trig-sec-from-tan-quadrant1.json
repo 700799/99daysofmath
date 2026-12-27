@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "TRIG.IDENT.1",
   "difficulty": 2,
-  "prompt": "If $\\tan\\theta = \\frac{4}{3}$ and $\\theta$ is in the first quadrant, find $\\sec\\theta$. Give a fraction or a decimal.",
+  "prompt": "If $\\tan\\theta = \\frac{4}{3}$ and $\\theta$ is in the first quadrant, find $\\sec\\theta$. Give a fraction, or a decimal rounded to two places.",
   "answerType": "numeric",
   "primaryAnswer": "5/3",
   "alternativeAnswers": [

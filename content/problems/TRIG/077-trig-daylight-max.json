@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 2,
-  "prompt": "The daylight in a northern town is modelled by $L(t) = 12 + 3\\sin\\left(\\frac{2\\pi (t - 80)}{365}\\right)$ hours, where $t$ is the day of the year. How many hours of daylight does the longest day of the year have?",
+  "prompt": "The daylight in a northern town is modeled by $L(t) = 12 + 3\\sin\\left(\\frac{2\\pi (t - 80)}{365}\\right)$ hours, where $t$ is the day of the year. How many hours of daylight does the longest day of the year have?",
   "answerType": "numeric",
   "primaryAnswer": "15",
   "alternativeAnswers": [],

@@ -13,6 +13,7 @@ export const A1_LESSONS_U09_11: Lesson[] = [
       'ELIMINATION means "stack and cancel." Stack the equations and add or subtract so one letter vanishes: +y on top and −y below cancel like a matched pair.',
       'Word problems hide two rules: a TOTAL rule (cats + dogs = 12) and a COMPARE rule (4 more cats than dogs). Write both, then solve.',
       'Your answer must work in BOTH equations — checking only one is how sneaky wrong answers survive to the next round.',
+      'Not every system has exactly one answer. PARALLEL lines never cross, so there is NO solution. Two equations for the SAME line match everywhere, so every point on the line is a solution.',
     ],
     examples: [
       {
@@ -86,9 +87,9 @@ export const A1_LESSONS_U09_11: Lesson[] = [
       'An exponent COUNTS THE COPIES you multiply: x³ means x × x × x. Think of powers as boxes of identical tiles.',
       'PRODUCT rule — multiplying powers ADDS exponents: x³ · x⁴ is 3 copies times 4 more copies, SEVEN copies total: x⁷.',
       'QUOTIENT rule — dividing CANCELS copies: x⁵ ÷ x² wipes out 2 copies, leaving x³. Subtract the exponents.',
-      'POWER rule — a power of a power MULTIPLIES exponents: (x²)³ is 3 groups of 2 copies = x⁶. And anything to the 0 power is 1 — zero copies of multiplying leaves the do-nothing number.',
+      'POWER rule — a power of a power MULTIPLIES exponents: (x²)³ is 3 groups of 2 copies = x⁶. And any nonzero number to the 0 power is 1 — zero copies of multiplying leaves the do-nothing number.',
       'A NEGATIVE exponent means "flip it under 1": 2⁻³ = 1 ÷ 2³ = 1/8. It is small, not negative.',
-      'Different bases NEVER merge: x³ · y² just stays x³y² — the exponent rules only fire when the bases match.',
+      'Different letters do not merge: x³ · y² just stays x³y². You may add or subtract exponents only when the bases match.',
     ],
     examples: [
       {
@@ -133,7 +134,7 @@ export const A1_LESSONS_U09_11: Lesson[] = [
     practice: [
       {
         q: 'Simplify x² · x⁵.',
-        answers: ['x^7', 'x⁷', 'x7'],
+        answers: ['x^7', 'x⁷'],
         steps: ['2 copies times 5 copies is 7 copies total.', 'x² · x⁵ = x⁷ — add the exponents.'],
       },
       {
@@ -146,8 +147,8 @@ export const A1_LESSONS_U09_11: Lesson[] = [
         answers: ['1/4', '0.25', '.25'],
         steps: ['A negative exponent flips the power under 1: 2⁻² = 1 ÷ 2².', '2² = 4, so 2⁻² = 1/4.'],
       },
-      { q: 'Simplify x⁶ · x³. Answer like “x^9”.', answers: ['x^9'], steps: ['Same base, multiplied → add exponents.', '6 + 3 = 9, so x^9.'] },
-      { q: 'Simplify x⁸ ÷ x². Answer like “x^6”.', answers: ['x^6'], steps: ['Division subtracts exponents.', '8 − 2 = 6, so x^6.'] },
+      { q: 'Simplify x⁶ · x³. Answer in a form like “x^4”.', answers: ['x^9', 'x⁹'], steps: ['Same base, multiplied → add exponents.', '6 + 3 = 9, so x^9.'] },
+      { q: 'Simplify x⁸ ÷ x². Answer in a form like “x^4”.', answers: ['x^6', 'x⁶'], steps: ['Division subtracts exponents.', '8 − 2 = 6, so x^6.'] },
     ],
     watchOut: 'x³ · x⁴ is x⁷, not x¹² — multiplying powers ADDS the exponents, it never multiplies them.',
   },

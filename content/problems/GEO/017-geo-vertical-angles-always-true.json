@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "They are congruent",
-      "correct": true
+      "label": "They are adjacent — they share a side",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "They are adjacent — they share a side",
-      "correct": false
+      "label": "They are congruent",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Vertical angles sit across the crossing from each other, not next to each other.",

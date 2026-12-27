@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "A1.QUAD.A.1",
   "difficulty": 3,
-  "prompt": "A trampoline bounce follows $h = 30t - 5t^2$, with $h$ in centimeters above the mat after $t$ seconds. Using the arc's symmetry, find the MAXIMUM height, in centimeters.",
+  "prompt": "A toy rocket is launched from the ground and follows $h = 30t - 5t^2$, with $h$ in meters after $t$ seconds. Using the arc's symmetry, find the MAXIMUM height, in meters.",
   "answerType": "numeric",
   "primaryAnswer": "45",
   "alternativeAnswers": [],
@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Test a time: at $t = 2$, $h = 60 - 20 = 40$ cm. To find when it lands, ask when $h$ returns to $0$ and factor out the $t$."
+      "text": "Test a time: at $t = 2$, $h = 60 - 20 = 40$ meters. To find when it lands, ask when $h$ returns to $0$ and factor out the $t$."
     },
     {
       "level": "guide",
@@ -27,30 +27,30 @@
     },
     {
       "level": "reveal",
-      "text": "$h = 30 \\times 3 - 5 \\times 9 = 90 - 45 = 45$, so the maximum height is $45$ centimeters."
+      "text": "$h = 30 \\times 3 - 5 \\times 9 = 90 - 45 = 45$, so the maximum height is $45$ meters."
     }
   ],
   "explanation": [
-    "Find when the jumper is on the mat by factoring: $30t - 5t^2 = 5t(6 - t) = 0$, so $t = 0$ or $t = 6$.",
+    "Find when the rocket is on the ground by factoring: $30t - 5t^2 = 5t(6 - t) = 0$, so $t = 0$ or $t = 6$.",
     "A parabola is symmetric, so the vertex lies halfway between those times, at $t = 3$.",
     "Substitute $t = 3$ to find the height there: $h = 30(3) - 5(3)^2 = 90 - 45 = 45$.",
-    "The maximum height of the bounce is $45$ centimeters."
+    "The maximum height of the rocket is $45$ meters."
   ],
   "alternativeExplanations": [
     {
-      "title": "Table of the bounce",
+      "title": "Table of the flight",
       "steps": [
-        "Make a table of the bounce: $t = 0, 1, 2$ gives the heights $0, 25, 40$.",
+        "Make a table of the flight: $t = 0, 1, 2$ gives the heights $0, 25, 40$.",
         "Continue the table: $t = 3$ gives $45$ and $t = 4$ gives $40$, so the heights have started to fall.",
-        "The largest height in the table is $45$, so the maximum is $45$ centimeters."
+        "The largest height in the table is $45$, so the maximum is $45$ meters."
       ]
     },
     {
       "title": "Rainbow symmetry",
       "steps": [
         "The arc is symmetric, so the time going up equals the time coming down.",
-        "The jumper leaves the mat at $t = 0$ and lands at $t = 6$, so the top of the arc is at $t = 3$.",
-        "Substituting $t = 3$ gives $90 - 45 = 45$, so the maximum height is $45$ centimeters."
+        "The rocket leaves the ground at $t = 0$ and lands at $t = 6$, so the top of the arc is at $t = 3$.",
+        "Substituting $t = 3$ gives $90 - 45 = 45$, so the maximum height is $45$ meters."
       ]
     }
   ],

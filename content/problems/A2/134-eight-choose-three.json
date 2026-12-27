@@ -29,7 +29,7 @@
   ],
   "explanation": [
     "The formula is $_{8}C_{3} = \\dfrac{8!}{3!\\,5!}$, and the $5!$ cancels the tail of $8!$.",
-    "After that cancelling, what is left is $\\dfrac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = \\dfrac{336}{6}$.",
+    "After that canceling, what is left is $\\dfrac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = \\dfrac{336}{6}$.",
     "Dividing $336$ by $6$ gives $56$, so the value is $_{8}C_{3} = 56$."
   ],
   "alternativeExplanations": [

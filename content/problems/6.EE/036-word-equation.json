@@ -8,7 +8,9 @@
   "prompt": "Mia has some marbles. Tom gives her $7$ more and now she has $20$. How many did she have before?",
   "answerType": "numeric",
   "primaryAnswer": "13",
-  "alternativeAnswers": [],
+  "alternativeAnswers": [
+    "13 marbles"
+  ],
   "acceptanceMode": "normalized",
   "hint": "The starting amount is unknown. Call it $x$ and describe the story with an equation.",
   "hints": [

@@ -47,7 +47,7 @@
   "estimatedSeconds": 35,
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Parallelogram base 9 height 4",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 296 173.77777777777777\" role=\"img\"><rect x=\"38\" y=\"38\" width=\"220\" height=\"97.77777777777777\" fill=\"#FFE8B5\" stroke=\"#F59E0B\" stroke-width=\"3\"/><g font-family=\"Nunito, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"148\" y=\"28\">9</text><text x=\"148\" y=\"157.77777777777777\">9</text><text x=\"24\" y=\"91.88888888888889\" transform=\"rotate(-90 24 91.88888888888889)\">4</text><text x=\"272\" y=\"91.88888888888889\" transform=\"rotate(90 272 91.88888888888889)\">4</text></g></svg>"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"40,120 238,120 282,32 84,32\" fill=\"#F59E0B1e\" stroke=\"#F59E0B\" stroke-width=\"2.6\"/><line x1=\"84\" y1=\"32\" x2=\"84\" y2=\"120\" stroke=\"#10B981\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><path d=\"M 84 109 L 95 109 L 95 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"139\" y=\"144\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">base = 9</text><text x=\"94\" y=\"80\" font-size=\"13\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">height = 4</text></svg>",
+    "alt": "A parallelogram with base 9 and a dashed height of 4"
   }
 }

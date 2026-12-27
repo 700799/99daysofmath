@@ -3,64 +3,69 @@
   "domain": "6.RP",
   "unit": 6,
   "orderInUnit": 3,
-  "standard": "6.RP.A.2",
+  "standard": "6.RP.A.3.d",
   "difficulty": 2,
-  "prompt": "$6$ pencils for \\$$1.20$ or $10$ pencils for \\$$1.80$. Which has the **lower** price per pencil?",
+  "prompt": "You want to change $96$ inches to feet. ($12$ in $= 1$ ft) Which calculation is correct?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "$6$ for \\$$1.20$",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "$10$ for \\$$1.80$",
-      "correct": true
-    },
-    {
-      "id": "C",
-      "label": "Same",
-      "correct": false
-    }
-  ],
   "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "The packs hold different numbers of pencils, so compare what you pay for **one** pencil in each pack.",
+  "hint": "Before you calculate, picture it: will the number of feet be bigger or smaller than $96$?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The packs hold different numbers of pencils, so compare what you pay for **one** pencil in each pack."
+      "text": "Before you calculate, picture it: will the number of feet be bigger or smaller than $96$?"
     },
     {
       "level": "guide",
-      "text": "Divide cost by pencils for each deal: $1.20 \\div 6$ for the small pack and $1.80 \\div 10$ for the large pack. Then see which is smaller."
+      "text": "Feet are bigger than inches, so there are fewer of them. You are asking how many groups of $12$ inches fit into $96$ inches."
     },
     {
       "level": "reveal",
-      "text": "The prices are $0.20$ and $0.18$ dollars per pencil, so $10$ pencils for $1.80$ dollars (choice B) has the lower price."
+      "text": "Counting groups of $12$ in $96$ is the division $96 \\div 12$, choice B."
     }
   ],
   "explanation": [
-    "A fair comparison uses the unit price, the cost of a single pencil.",
-    "For the first deal, $1.20 \\div 6 = 0.20$ dollars, or $20$ cents per pencil.",
-    "For the second deal, $1.80 \\div 10 = 0.18$ dollars, or $18$ cents per pencil.",
-    "Since $18$ cents is less than $20$ cents, the $10$-pencil deal (choice B) has the lower price per pencil."
+    "Every foot uses up $12$ inches, so the question is how many groups of $12$ fit in $96$.",
+    "Counting equal groups is division, so the calculation is $96 \\div 12$.",
+    "It gives $8$ feet, which is less than $96$, as it should be when the new unit is bigger.",
+    "Multiplying would give more than a thousand feet, so the correct calculation is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Compare thirty pencils",
+      "title": "Test with a length you know",
       "steps": [
-        "Choose a number of pencils both packs can make, such as $30$, since $6 \\times 5 = 30$ and $10 \\times 3 = 30$.",
-        "Five of the $6$-packs cost $5 \\times 1.20 = 6.00$ dollars, and three of the $10$-packs cost $3 \\times 1.80 = 5.40$ dollars.",
-        "The same $30$ pencils cost less with the $10$-packs, so choice B has the lower price per pencil."
+        "Try an easy case: $24$ inches is two rulers, or $2$ feet.",
+        "Check which operation turns $24$ into $2$: dividing by $12$ does, and the other three do not.",
+        "The same operation works for $96$ inches, so the answer is $96 \\div 12$, choice B."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "unit-price"
+    "conversion",
+    "reasoning"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 60,
+  "choices": [
+    {
+      "id": "A",
+      "label": "$96 \\times 12$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$96 \\div 12$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$96 - 12$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$12 \\div 96$",
+      "correct": false
+    }
+  ]
 }

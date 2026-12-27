@@ -1,0 +1,64 @@
+{
+  "id": "CALC.150",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 10,
+  "standard": "CALC.LIM.C.1",
+  "difficulty": 3,
+  "prompt": "Two new apps are gaining downloads. After $t$ days, app A has $A(t) = 500\\ln(t^2 + 1)$ thousand downloads and app B has $B(t) = 250\\ln(t + 1)$ thousand downloads. In the long run, app A has how many times as many downloads as app B? In other words, find $\\displaystyle\\lim_{t \\to \\infty} \\frac{A(t)}{B(t)}$.",
+  "answerType": "numeric",
+  "primaryAnswer": "4",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "Both download counts grow without bound. Which indeterminate form is the ratio, and what does that allow you to do?",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $\\lim_{t \\to \\infty} \\frac{\\ln t}{\\ln(5t)}$. Both parts go to $\\infty$, and the derivatives are $\\frac{1}{t}$ and $\\frac{1}{t}$, so the ratio goes to $1$. The $5$ makes no difference in the long run."
+    },
+    {
+      "level": "nudge",
+      "text": "Both download counts grow without bound. Which indeterminate form is the ratio, and what does that allow you to do?"
+    },
+    {
+      "level": "guide",
+      "text": "Pull out $\\frac{500}{250} = 2$. The derivatives are $\\frac{2t}{t^2 + 1}$ on top and $\\frac{1}{t + 1}$ on the bottom, so find $2 \\lim_{t \\to \\infty} \\frac{2t(t + 1)}{t^2 + 1}$."
+    },
+    {
+      "level": "reveal",
+      "text": "The remaining fraction goes to $2$, so the ratio goes to $2 \\cdot 2 = 4$."
+    }
+  ],
+  "explanation": [
+    "As $t \\to \\infty$ both logarithms go to $\\infty$, so the ratio has the form $\\frac{\\infty}{\\infty}$ and L'Hospital's rule applies.",
+    "Differentiate the top and bottom separately: $A'(t) = 500 \\cdot \\frac{2t}{t^2 + 1}$ and $B'(t) = \\frac{250}{t + 1}$.",
+    "Divide and simplify the ratio of derivatives: $\\frac{A'(t)}{B'(t)} = 2 \\cdot \\frac{2t(t + 1)}{t^2 + 1} = \\frac{4t^2 + 4t}{t^2 + 1}$.",
+    "The top and bottom have equal degree, so the limit is the ratio of leading coefficients, which is $4$. In the long run app A has $4$ times as many downloads."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use log rules instead",
+      "steps": [
+        "For large $t$ the $1$ hardly matters inside the logs, so $\\ln(t^2 + 1)$ is close to $\\ln(t^2) = 2\\ln t$, and $\\ln(t + 1)$ is close to $\\ln t$.",
+        "The small errors stay bounded while $\\ln t$ grows without bound, so they do not affect the limit.",
+        "The ratio behaves like $\\frac{500 \\cdot 2\\ln t}{250 \\ln t} = 4$, so the limit is $4$."
+      ]
+    },
+    {
+      "title": "Try a huge value of t",
+      "steps": [
+        "Take $t = 10^{12}$, a trillion days, and use a calculator. Then $\\ln(t^2 + 1) \\approx 55.26$ and $\\ln(t + 1) \\approx 27.63$.",
+        "The counts are $500 \\cdot 55.26$ and $250 \\cdot 27.63$, and their ratio is $2 \\cdot \\frac{55.26}{27.63} \\approx 4$.",
+        "The numbers have settled at the same value the rule gives, so the limit is $4$."
+      ]
+    }
+  ],
+  "tags": [
+    "lhospital",
+    "logarithm",
+    "limits",
+    "word-problem"
+  ],
+  "estimatedSeconds": 120
+}

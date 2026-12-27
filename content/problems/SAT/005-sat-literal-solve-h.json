@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$h = \\dfrac{A}{2b}$",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "$h = \\dfrac{2A}{b}$",
-      "correct": true
-    },
-    {
-      "id": "C",
       "label": "$h = 2Ab$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "B",
       "label": "$h = \\dfrac{b}{2A}$",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$h = \\dfrac{A}{2b}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$h = \\dfrac{2A}{b}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Solving a formula for one letter uses the same moves as solving an equation with numbers. Which operations are attached to $h$?",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Dividing both sides by $b$ gives $h = \\dfrac{2A}{b}$, which is choice B."
+      "text": "Dividing both sides by $b$ gives $h = \\dfrac{2A}{b}$, which is choice D."
     }
   ],
   "learningObjective": "Rearrange a literal equation to isolate a chosen variable.",
@@ -53,7 +53,7 @@
     "Multiply both sides by $2$ to clear the fraction $\\tfrac{1}{2}$, which gives $2A = bh$.",
     "Divide both sides by $b$, because $b$ is multiplied by $h$ and division undoes that: $h = \\dfrac{2A}{b}$.",
     "These are the same steps used with numbers, and the other letters are simply carried along.",
-    "The correct equation is $h = \\dfrac{2A}{b}$, which is choice B."
+    "The correct equation is $h = \\dfrac{2A}{b}$, which is choice D."
   ],
   "alternativeExplanations": [
     {
@@ -61,7 +61,7 @@
       "steps": [
         "Invent a triangle with base $b = 4$ and height $h = 5$, so its area is $A = \\tfrac{1}{2}(4)(5) = 10$.",
         "Put $A = 10$ and $b = 4$ into each choice and keep the one that returns the height $5$.",
-        "Choice B gives $\\dfrac{2(10)}{4} = 5$, while A gives $1.25$, C gives $80$ and D gives $0.2$, so the answer is B."
+        "Choice D gives $\\dfrac{2(10)}{4} = 5$, while A gives $80$, B gives $0.2$ and C gives $1.25$, so the answer is D."
       ]
     }
   ],

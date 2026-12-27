@@ -3,48 +3,51 @@
   "domain": "6.EE",
   "unit": 6,
   "orderInUnit": 9,
-  "standard": "6.EE.B.6",
+  "standard": "6.EE.C.9",
   "difficulty": 2,
-  "prompt": "Write an equation: \"A number $n$ plus $13$ equals $20$\".",
+  "prompt": "You earn \\$$9$ for each hour you babysit. Write an equation for your total pay $p$ after $h$ hours. Write your answer like $y = 4x$.",
   "answerType": "short-text",
-  "primaryAnswer": "n+13=20",
+  "primaryAnswer": "p=9h",
   "alternativeAnswers": [
-    "n + 13 = 20",
-    "13+n=20"
+    "p = 9h",
+    "9h=p"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Translate the sentence word by word. Which word tells you where the equals sign goes?",
+  "hint": "Ask which amount you choose and which amount is decided by it. The one that is decided stands alone.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Translate the sentence word by word. Which word tells you where the equals sign goes?"
+      "text": "Ask which amount you choose and which amount is decided by it. The one that is decided stands alone."
     },
     {
       "level": "guide",
-      "text": "\"Plus\" means add and \"equals\" becomes $=$. Write $n$, then the addition of $13$, then the equals sign and $20$."
+      "text": "The pay is $9$ dollars for one hour, $2 \\times 9$ for two hours, and so on. Write that same pattern with $h$ in place of the number of hours, after $p =$."
     },
     {
       "level": "reveal",
-      "text": "Following the sentence in order gives the equation $n+13=20$."
+      "text": "The pay is nine times the number of hours, so the equation is $p = 9h$."
     }
   ],
   "explanation": [
-    "\"A number $n$ plus $13$\" means $13$ is added to $n$, which is $n + 13$.",
-    "The word \"equals\" becomes the $=$ sign, and $20$ goes on the other side.",
-    "Reading the sentence left to right gives the equation $n + 13 = 20$."
+    "You choose the hours, so $h$ is the independent variable. The pay depends on it, so $p$ is the dependent variable.",
+    "Every hour adds the same $9$ dollars, so the pay is $9$ multiplied by the number of hours, or $9h$.",
+    "Write the dependent variable alone on one side to get $p = 9h$.",
+    "Check with $3$ hours: $p = 9 \\times 3 = 27$ dollars, which matches $9 + 9 + 9$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Draw a tape diagram",
+      "title": "Make a small table",
       "steps": [
-        "Draw one long bar labelled $20$ for the total.",
-        "Split it into two pieces, one labelled $n$ for the number and one labelled $13$.",
-        "The two pieces together are the same length as the whole bar, which reads $n + 13 = 20$."
+        "List the pay for a few numbers of hours: $1$ hour pays $9$ dollars, $2$ hours pay $18$ and $3$ hours pay $27$.",
+        "In every row, the pay is $9$ times the number of hours.",
+        "With letters in place of the numbers, that pattern is $p = 9h$."
       ]
     }
   ],
   "tags": [
-    "translate"
+    "two-vars",
+    "word",
+    "equation"
   ],
-  "estimatedSeconds": 40
+  "estimatedSeconds": 50
 }

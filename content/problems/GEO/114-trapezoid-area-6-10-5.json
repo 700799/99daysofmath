@@ -34,8 +34,8 @@
     {
       "title": "A rectangle in disguise",
       "steps": [
-        "A trapezoid is a rectangle whose top has been widened at one end and narrowed at the other.",
-        "On average it is $8$ ft wide and it is $5$ ft deep, so it holds the same area as an $8$-by-$5$ rectangle: $40$ sq ft."
+        "The bed's width changes steadily from $6$ ft at one parallel side to $10$ ft at the other, so its average width is halfway between: $8$ ft.",
+        "It is $5$ ft deep, so it covers the same area as an $8$-by-$5$ rectangle: $40$ sq ft."
       ]
     }
   ],

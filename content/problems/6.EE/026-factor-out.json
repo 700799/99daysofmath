@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "6.EE.A.3",
   "difficulty": 3,
-  "prompt": "Factor $6x + 9$ using the GCF.",
+  "prompt": "Factor $6x + 9$ using the GCF. Write your answer like $5(x + 2)$.",
   "answerType": "short-text",
   "primaryAnswer": "3(2x+3)",
   "alternativeAnswers": [

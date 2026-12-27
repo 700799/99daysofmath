@@ -3,58 +3,50 @@
   "domain": "6.RP",
   "unit": 1,
   "orderInUnit": 1,
-  "standard": "6.RP.A.2",
+  "standard": "6.RP.A.1",
   "difficulty": 1,
-  "prompt": "Sam drives $180$ miles in $3$ hours. What is his rate in **miles per hour**?",
-  "answerType": "numeric",
-  "primaryAnswer": "60",
+  "prompt": "A shelf holds $7$ novels and $4$ comics. What is the ratio of **comics to novels**?",
+  "answerType": "short-text",
+  "primaryAnswer": "4:7",
   "alternativeAnswers": [
-    "60 mph",
-    "60mph"
+    "4 to 7",
+    "4/7",
+    "4 : 7"
   ],
   "acceptanceMode": "normalized",
-  "hint": "A rate in miles per hour tells how far Sam goes in **one** hour. Which operation shares the miles equally among the hours?",
+  "hint": "A ratio follows the order of the words. Which kind of book does the question name first?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A ratio follows the order of the words. Which kind of book does the question name first?"
+    },
+    {
+      "level": "guide",
+      "text": "Comics are named first, so the number of comics goes first. Write that count, a colon, and then the number of novels."
+    },
+    {
+      "level": "reveal",
+      "text": "There are $4$ comics and $7$ novels, so the ratio of comics to novels is $4 : 7$."
+    }
+  ],
   "explanation": [
-    "A unit rate compares a quantity to **one** of something, here miles for each $1$ hour.",
-    "Write the rate as $\\frac{180 \\text{ miles}}{3 \\text{ hours}}$, because \"per\" means the miles are divided by the hours.",
-    "Divide both parts by $3$ so the bottom becomes $1$ hour: $180 \\div 3 = 60$.",
-    "Sam's rate is $60$ miles per hour."
+    "A ratio compares two amounts in the same order as the words in the question.",
+    "The story lists novels first, but the question asks for \"comics to novels\", so comics must go first.",
+    "There are $4$ comics and $7$ novels, so write $4$ first and $7$ second.",
+    "The ratio of comics to novels is $4 : 7$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Using a ratio table",
+      "title": "Label, then fill the blanks",
       "steps": [
-        "Start with what you know: $180$ miles in $3$ hours.",
-        "Divide both sides by $3$ to find the **per-1** value: $\\frac{180}{3} = 60$ miles in $\\frac{3}{3} = 1$ hour.",
-        "So in $1$ hour Sam drives $60$ miles. That's $60$ mph."
-      ]
-    },
-    {
-      "title": "Think of it like a pizza",
-      "steps": [
-        "Imagine $180$ slices of pizza shared equally over $3$ hours.",
-        "How many slices per hour? Split $180$ into $3$ equal groups.",
-        "Each group has $60$ slices — so $60$ miles per hour."
+        "Copy the words of the question as blanks: comics ___ to novels ___.",
+        "Fill each blank from the story: comics $4$ to novels $7$.",
+        "Swap the word \"to\" for a colon, and the ratio is $4 : 7$."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "unit-rate"
+    "ratio"
   ],
-  "estimatedSeconds": 45,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "A rate in miles per hour tells how far Sam goes in **one** hour. Which operation shares the miles equally among the hours?"
-    },
-    {
-      "level": "guide",
-      "text": "Sam's $180$ miles are spread over $3$ hours, so divide the miles by the hours: work out $180 \\div 3$."
-    },
-    {
-      "level": "reveal",
-      "text": "$180 \\div 3 = 60$, so Sam drives at $60$ miles per hour."
-    }
-  ]
+  "estimatedSeconds": 45
 }

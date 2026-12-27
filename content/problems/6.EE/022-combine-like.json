@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "6.EE.A.3",
   "difficulty": 1,
-  "prompt": "Simplify: $4x + 3x$.",
+  "prompt": "Simplify: $4x + 3x$. Write your answer like $5x$.",
   "answerType": "short-text",
   "primaryAnswer": "7x",
   "alternativeAnswers": [],

@@ -3,48 +3,69 @@
   "domain": "6.EE",
   "unit": 6,
   "orderInUnit": 5,
-  "standard": "6.EE.A.3",
+  "standard": "6.EE.C.9",
   "difficulty": 2,
-  "prompt": "Expand $2(3x - 4)$.",
-  "answerType": "short-text",
-  "primaryAnswer": "6x-8",
-  "alternativeAnswers": [
-    "6x - 8"
+  "prompt": "A plant grows $3$ cm every week, so its growth is $h = 3w$, where $h$ is centimeters and $w$ is weeks. Which is the **dependent** variable?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The weeks, $w$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The growth, $h$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The number $3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "There is no dependent variable",
+      "correct": false
+    }
   ],
-  "acceptanceMode": "normalized",
-  "hint": "The $2$ multiplies both terms inside, and the minus sign between them stays a minus sign.",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "Put the two quantities into the sentence \"this one depends on that one\" and see which order makes sense.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The $2$ multiplies both terms inside, and the minus sign between them stays a minus sign."
+      "text": "Put the two quantities into the sentence \"this one depends on that one\" and see which order makes sense."
     },
     {
       "level": "guide",
-      "text": "Find $2 \\cdot 3x$ and $2 \\cdot 4$, then write the second product subtracted from the first."
+      "text": "The weeks pass on their own, whatever the plant does. The equation then tells you how much the plant has grown. Which quantity is the result?"
     },
     {
       "level": "reveal",
-      "text": "$2 \\cdot 3x = 6x$ and $2 \\cdot 4 = 8$, so the expanded form is $6x - 8$."
+      "text": "The growth is decided by the number of weeks, so the dependent variable is $h$ (choice B)."
     }
   ],
   "explanation": [
-    "Distribute the $2$ to each term inside the parentheses.",
-    "For the first term, multiply the numbers and keep $x$: $2 \\cdot 3x = 6x$.",
-    "For the second term, $2 \\cdot 4 = 8$, and it is still being subtracted.",
-    "Keeping the minus sign gives the answer $6x - 8$."
+    "The independent variable is the one that changes on its own. Here that is the time, $w$ weeks.",
+    "The dependent variable responds to the other one. The growth $h$ is found by multiplying the weeks by $3$.",
+    "The number $3$ is the rate of growth. It never changes, so it is not a variable at all.",
+    "The growth depends on the weeks, so the dependent variable is $h$, choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Add two copies",
+      "title": "Look at the equation",
       "steps": [
-        "Multiplying by $2$ means adding two copies: $(3x - 4) + (3x - 4)$.",
-        "The two $3x$ terms add up to $6x$.",
-        "Taking away $4$ twice takes away $8$ in all, so the answer is $6x - 8$."
+        "In a rule such as $h = 3w$, the variable standing alone on one side is the one being worked out.",
+        "The letter alone here is $h$, and its value is built from the value of $w$.",
+        "That makes $h$, the growth, the dependent variable, so the answer is choice B."
       ]
     }
   ],
   "tags": [
-    "distributive"
+    "two-vars",
+    "dependent"
   ],
-  "estimatedSeconds": 40
+  "estimatedSeconds": 50
 }

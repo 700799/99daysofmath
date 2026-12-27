@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "SAT.PSDA.4",
   "difficulty": 3,
-  "prompt": "Using the commuting table, how many more Grade $9$ students than Grade $10$ students do NOT take the bus?",
+  "prompt": "The table shows how $200$ students commute to school. How many more Grade $9$ students than Grade $10$ students do NOT take the bus?",
   "diagram": {
     "kind": "ascii",
     "art": "           | Grade 9 | Grade 10 | Total\n-----------+---------+----------+------\n  Bus      |    45   |    35    |   80\n  Walk     |    30   |    20    |   50\n  Car      |    35   |    35    |   70\n-----------+---------+----------+------\n  Total    |   110   |    90    |  200"

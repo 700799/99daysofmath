@@ -15,21 +15,21 @@
     },
     {
       "id": "B",
-      "label": "The number of items that must be sold to break even",
-      "correct": true
-    },
-    {
-      "id": "C",
       "label": "The profit earned on each item sold",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "The maximum number of items that can be sold",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The number of items that must be sold to break even",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The $x$-intercept is where the output is zero. What does zero profit mean here?",
@@ -57,7 +57,7 @@
   "explanation": [
     "The $x$-intercept is the value of $x$ making $P(x) = 0$.",
     "Zero profit means the business has covered its costs exactly and made nothing beyond them — the break-even point.",
-    "Choice A describes the $y$-intercept ($-\\$240$, a loss) and choice C describes the slope ($\\$8.50$ per item). Every one of the wrong answers is a correct statement about a *different* feature of the model."
+    "Choice A describes the $y$-intercept ($-\\$240$, a loss) and choice B describes the slope ($\\$8.50$ per item). Choice C describes a maximum, and nothing in the model sets one."
   ],
   "alternativeExplanations": [
     {
@@ -65,7 +65,7 @@
       "steps": [
         "Set the profit equal to zero and solve: $8.5x - 240 = 0$ gives $x = \\dfrac{240}{8.5} \\approx 28.2$.",
         "Selling $28$ items gives $8.5(28) - 240 = -2$ dollars, a small loss, and $29$ items gives $6.50$ dollars, the first profit.",
-        "The intercept is the number of items at which profit passes through zero, so it is the break-even count, choice B."
+        "The intercept is the number of items at which profit passes through zero, so it is the break-even count, choice D."
       ]
     },
     {
@@ -73,7 +73,7 @@
       "steps": [
         "Choice A is a true statement about the $y$-intercept, since selling no items gives $P(0) = -240$, but the question asks about the $x$-intercept.",
         "An $x$-intercept is where the output is zero, and here the output is profit, so it marks the point of zero profit.",
-        "Zero profit is breaking even, and the input there is a number of items, so the answer is B."
+        "Zero profit is breaking even, and the input there is a number of items, so the answer is D."
       ]
     }
   ],

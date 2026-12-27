@@ -13,11 +13,8 @@
   },
   "answerType": "fraction",
   "primaryAnswer": "3/5",
-  "alternativeAnswers": [
-    "6/10",
-    "0.6"
-  ],
-  "acceptanceMode": "normalized",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
   "hint": "Read the decimal out loud using its place value name. The name tells you the numerator and the denominator.",
   "hints": [
     {

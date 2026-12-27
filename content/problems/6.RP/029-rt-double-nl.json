@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "6.RP.A.3",
   "difficulty": 3,
-  "prompt": "On a double number line, $4$ matches $24$. What value on the bottom line matches $7$ on the top?",
+  "prompt": "On a double number line, $4$ on the top line matches $24$ on the bottom line. What value on the bottom line matches $7$ on the top?",
   "answerType": "numeric",
   "primaryAnswer": "42",
   "alternativeAnswers": [],

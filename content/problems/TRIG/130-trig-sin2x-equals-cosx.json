@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up by counting solutions of $\\sin\\theta\\cos\\theta = 0$: the $\\cos\\theta = 0$ branch gives $90^\\circ$ and $270^\\circ$, the $\\sin\\theta = 0$ branch gives $0^\\circ$ and $180^\\circ$, so four in all. Factor, then count every branch."
+      "text": "Warm up by counting solutions of $\\sin\\theta(\\sin\\theta - 1) = 0$: the $\\sin\\theta = 0$ branch gives $0^\\circ$ and $180^\\circ$, and the $\\sin\\theta = 1$ branch gives only $90^\\circ$, so three in all. Factor, then count every branch."
     },
     {
       "level": "guide",

@@ -12,7 +12,7 @@ import {
 /** A 10 × 10 hundredths grid with a cols × rows block shaded: tenths × tenths. */
 function hundredthsGrid(cols: number, rows: number, label: string): SlideArt {
   const s = 17, x0 = (W - 10 * s) / 2, y0 = 40;
-  let b = text(W / 2, 24, `${cols} tenths × ${rows} tenths`, { size: 12, fill: VIO });
+  let b = text(W / 2, 15, `${cols} tenths × ${rows} tenths`, { size: 12, fill: VIO });
   b += fades(rect(x0, y0, cols * s, rows * s, AMB, `${AMB}55`, 0, 0), 0.2);
   for (let i = 0; i <= 10; i++) {
     b += line(x0 + i * s, y0, x0 + i * s, y0 + 10 * s, INK, i % 10 === 0 ? 2 : 1, undefined, i % 10 === 0 ? 0.9 : 0.35);
@@ -43,7 +43,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Dividing means "how many groups?"',
-      body: '960 ÷ 40 asks how many 40s fit inside 960. Dividing both numbers by 10 does not change the answer. So it becomes 96 ÷ 4, which is 24.',
+      body: '960 ÷ 40 asks how many 40s fit inside 960. Dividing both numbers by 10 does not change the answer. So it becomes 96 ÷ 4, which is 24. If some are left over, that is the remainder: 50 ÷ 12 is 4 with 2 left over.',
       why: 'Picture 960 pennies in piles of 40 pennies. Trade every 10 pennies for 1 dime. Now you have 96 dimes in piles of 4 dimes. The piles did not change, so the number of piles stays the same: 24.',
       formula: { tex: '960 \\div 40 = 96 \\div 4 = 24', note: 'Take a zero off both numbers first.', parts: [{ sym: '960 \\div 40', means: 'how many 40s fit in 960', tone: 'accent' }, { sym: '96 \\div 4', means: 'the same question, smaller numbers', tone: 'ok' }] },
     },
@@ -128,7 +128,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'protip',
       head: 'Check with the other operation',
-      body: 'Division and multiplication undo each other. If 960 ÷ 40 = 24, then 24 × 40 must be 960. A quick multiply catches mistakes before they cost you points.',
+      body: 'Division and multiplication undo each other. If 960 ÷ 40 = 24, then 24 × 40 must be 960. A quick multiply catches mistakes before they cost you points. With a remainder, multiply and then add it: 50 ÷ 12 is 4 remainder 2, because 4 × 12 + 2 = 50. In a story, ask what the leftovers mean. 50 kids in vans of 12 need 5 vans, not 4.',
       formula: { tex: '960 \\div 40 = 24 \\iff 24 \\times 40 = 960', note: 'Multiply back to check a division.', parts: [{ sym: '\\div', means: 'splits a total into equal groups', tone: 'accent' }, { sym: '\\times', means: 'puts the groups back together', tone: 'ok' }] },
     },
     {
@@ -237,10 +237,10 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'Decimals: 0.7 × 100',
       body: 'Is the answer bigger or smaller than 0.7? Slide the digits to find out.',
       steps: { steps: [
-        { tex: '100 = 10 \\times 10', text: 'Times 100 is two tens, so the digits slide left two places. Multiplying always makes 0.7 bigger.' },
+        { tex: '100 = 10 \\times 10', text: 'Times 100 is two tens, so the digits slide left two places. Multiplying by a number bigger than 1 makes 0.7 bigger.' },
         { tex: '0.7 \\times 10 = 7', text: 'First hop left. Seven tenths becomes 7 ones, because each digit moves to a place worth ten times more.' },
         { tex: '7 \\times 10 = 70', text: 'Second hop left. The 7 moves from the ones place to the tens place, and a zero fills the ones place.' },
-        { tex: '0.7 \\times 10 = 7,\\ 7 \\times 10 = 70', text: 'Check another way. Ten groups of 0.7 make 7, so 100 groups, which is ten times as many, make 70.' },
+        { tex: '1 \\times 100 = 100', text: 'Check the size. 0.7 is a little less than 1, and 1 times 100 is 100, so an answer a little less than 100, like 70, makes sense.' },
       ], answer: '70' },
       formula: { tex: '0.7 \\times 100 = 70', note: 'Two places left.', parts: [{ sym: '0.7', means: 'seven tenths', tone: 'accent' }, { sym: '70', means: 'seven tens: 100 times bigger', tone: 'ok' }] },
     },
@@ -259,13 +259,13 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'protip',
       head: 'Bigger or smaller? Ask first',
-      body: 'Multiplying by 10, 100, or 1,000 always makes a number BIGGER. Dividing always makes it SMALLER. Decide which way first, then slide.',
+      body: 'Multiplying by 10, 100, or 1,000 always makes a number BIGGER. Dividing by 10, 100, or 1,000 always makes it SMALLER. Decide which way first, then slide.',
       art: flow([{ label: 'Times? It gets bigger', color: EMR }, { label: 'Divide? It gets smaller', color: ROSE }, { label: 'Count the zeros to slide', color: SKY }], { title: 'Before you slide', horizontal: false, caption: 'Knowing the direction stops most mistakes.' }),
     },
     {
       kind: 'trap',
-      head: 'Dividing makes it smaller',
-      body: '250 ÷ 10 is 25, not 2,500. If your answer got bigger when you divided, you slid the wrong way.',
+      head: 'Dividing by 10 makes it smaller',
+      body: '250 ÷ 10 is 25, not 2,500. If your answer got bigger when you divided by 10, you slid the wrong way.',
       compare: { cols: [{ title: 'Wrong way', tex: '250 \\div 10 = 2{,}500', lines: ['Slid left instead of right'], tone: 'bad' }, { title: 'Right way', tex: '250 \\div 10 = 25', lines: ['Divide: digits slide right'], tone: 'ok' }] },
     },
     {
@@ -446,8 +446,8 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Dividing a decimal: share it out',
-      body: 'To share 4.8 among 6, think of 4.8 as 48 tenths. 48 tenths shared by 6 is 8 tenths each. So 4.8 ÷ 6 = 0.8.',
-      why: 'Tenths are things you can count, just like apples. If 48 apples are shared by 6 children, each gets 8 apples. If 48 tenths are shared by 6, each gets 8 tenths. Only the size of the pieces changed, so 4.8 ÷ 6 is 0.8.',
+      body: 'To share 4.8 among 6, think of 4.8 as 48 tenths. 48 tenths shared by 6 is 8 tenths each, so 4.8 ÷ 6 = 0.8. To divide BY a decimal, multiply both numbers by 10 first: 1.5 ÷ 0.3 is the same as 15 ÷ 3, which is 5.',
+      why: 'Tenths are things you can count, just like apples. If 48 apples are shared by 6 children, each gets 8 apples. If 48 tenths are shared by 6, each gets 8 tenths. Only the size of the pieces changed, so 4.8 ÷ 6 is 0.8. When you divide by tenths, count both numbers in tenths: 15 tenths in groups of 3 tenths makes 5 groups.',
       art: tape([{ label: '4.8 shared by 6', boxes: 6, each: '0.8', color: EMR }], { title: '6 equal shares of 4.8', total: '6 × 0.8 = 4.8', caption: 'Each share gets 8 tenths.' }),
     },
     {
@@ -510,14 +510,14 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: ribbon pieces',
-      body: 'Each ribbon is 0.6 meters long and you need 5 of them. How much ribbon is that in all?',
+      body: 'A ribbon is 3 meters long. You cut it into pieces that are each 0.6 meter long. How many pieces do you get?',
       steps: { steps: [
-        { tex: '0.6 = 6 \\text{ tenths}', text: 'Each piece is 6 tenths of a meter. Five pieces is 5 groups of 6 tenths, so we multiply.' },
-        { tex: '6 \\times 5 = 30 \\text{ tenths}', text: 'Multiply the digits. Five sixes make 30, so there are 30 tenths of a meter.' },
-        { tex: '30 \\text{ tenths} = 3.0', text: '10 tenths make one whole meter, so 30 tenths make 3 meters.' },
-        { tex: '0.5 \\times 5 = 2.5', text: 'Check the size. 0.6 is a little more than 0.5 and five halves make 2.5, so 3 is sensible.' },
-      ], answer: '3 \\text{ meters}' },
-      art: tape([{ label: '5 ribbons', boxes: 5, each: '0.6 m', color: ROSE }], { title: '5 pieces of 0.6 m', total: '5 × 0.6 = 3.0 m', caption: 'Repeated decimals are just multiplication.' }),
+        { tex: '3 \\div 0.6', text: 'We want to know how many 0.6-meter pieces fit in 3 meters. A "how many fit" question is a division.' },
+        { tex: '3 \\times 10 = 30,\\ 0.6 \\times 10 = 6', text: 'Multiply both numbers by 10 so the divisor is a whole number. It is like counting both lengths in tenths of a meter: 30 tenths and 6 tenths.' },
+        { tex: '30 \\div 6 = 5', text: 'Now divide the whole numbers. Five sixes make 30, so 5 pieces fit.' },
+        { tex: '5 \\times 0.6 = 3.0', text: 'Check by multiplying back. Five pieces of 6 tenths make 30 tenths, which is 3 meters, so nothing is left over.' },
+      ], answer: '5 \\text{ pieces}' },
+      art: tape([{ label: '3 meters', boxes: 5, each: '0.6 m', color: ROSE }], { title: '3 meters cut into 0.6 m pieces', total: '3 ÷ 0.6 = 5 pieces', caption: 'Count how many pieces of 0.6 m fit along the ribbon.' }),
     },
     {
       kind: 'protip',
@@ -546,7 +546,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'summary',
       head: 'Decimal multiplying and dividing, wrapped up',
-      body: 'Multiply the digits, then put in as many decimal places as the problem had in all. Tenths times tenths make hundredths. Divide by thinking in tenths, and estimate to check the point.',
+      body: 'Multiply the digits, then put in as many decimal places as the problem had in all. Tenths times tenths make hundredths. Divide by thinking in tenths. To divide by a decimal, multiply both numbers by 10 first. Estimate to check the point.',
       table: { head: ['Problem', 'Answer'], rows: [['0.6 × 7', '4.2'], ['0.3 × 0.4', '0.12'], ['4.8 ÷ 6', '0.8'], ['2.3 × 1.5', '3.45']] },
     },
   ],
@@ -568,15 +568,15 @@ export const F5_SLIDES_U07_16: SlideBank = {
     },
     {
       kind: 'concept',
-      head: 'Improper fractions are more than 1',
-      body: 'When the top is bigger than the bottom, like 17/5, the fraction is more than one whole. Each 5 fifths make a whole, so 17 fifths is more than 3 wholes.',
+      head: 'Improper fractions are 1 or more',
+      body: 'When the top is bigger than the bottom, like 17/5, the fraction is more than one whole. Each 5 fifths make a whole, so 17 fifths is more than 3 wholes. A fraction like 5/5, equal to exactly 1, counts as improper too.',
       why: 'Five fifths make one whole, like a pizza cut into 5 slices. With 17 slices, you can group them in fives: 5, 10, 15. That is 3 whole pizzas, and 2 slices are left over. So 17 fifths is more than 3 wholes.',
       art: tape([{ label: 'wholes', boxes: 3, each: '5/5', color: SKY }, { label: 'left over', boxes: 1, each: '2/5', color: AMB }], { title: '17 fifths = 3 wholes and 2 fifths', total: '17/5 = 3 2/5', caption: 'Three full wholes, plus 2 extra fifths.' }),
     },
     {
       kind: 'concept',
       head: 'Mixed numbers come from dividing',
-      body: 'To turn 17/5 into a mixed number, divide 17 by 5. The answer, 3, is the wholes. The remainder, 2, stays over the 5.',
+      body: 'To turn 17/5 into a mixed number, divide 17 by 5. The answer, 3, is the wholes. The remainder, 2, stays over the 5. To go back, multiply and add: 3 × 5 + 2 = 17, so 3 2/5 = 17/5.',
       why: 'Dividing 17 by 5 asks how many groups of 5 fifths, which are whole pizzas, fit in 17 fifths. Three groups fit and use 15 fifths. The 2 fifths left are not enough for another whole, so they stay as a fraction.',
       formula: { tex: '\\frac{17}{5} = 3\\tfrac{2}{5}', note: '17 ÷ 5 = 3 remainder 2.', parts: [{ sym: '3', means: 'how many whole 5s fit in 17', tone: 'accent' }, { sym: '\\tfrac{2}{5}', means: 'the remainder, still in fifths', tone: 'ok' }] },
     },
@@ -686,7 +686,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       kind: 'objective',
       head: '"Of" means multiply',
       body: 'Jordan saves 2/5 of a $15 allowance. Draw $15 as 5 equal boxes of $3, and 2 boxes is $6. Today you will solve real problems with fractions and check them with estimates.',
-      art: tape([{ label: '$15', boxes: 5, each: '$3', color: SKY }], { title: '$15 in 5 equal parts', total: '2 parts = $6 saved', caption: 'Divide by the bottom, multiply by the top.' }),
+      art: tape([{ label: '$15', boxes: 5, each: '$3', color: SKY }], { title: '$15 in 5 equal parts', total: '5 × $3 = $15, so 2 parts are $6', caption: 'Divide by the bottom, multiply by the top.' }),
     },
     {
       kind: 'concept',
@@ -698,9 +698,9 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Repeated fractions multiply',
-      body: 'Three batches of 2/3 cup is 2/3 + 2/3 + 2/3. That is the same as 3 × 2/3 = 6/3, which is 2 whole cups.',
+      body: 'Three batches of 2/3 cup is 2/3 + 2/3 + 2/3. That is the same as 3 × 2/3 = 6/3, which is 2 whole cups. If the amount is a mixed number, make it one fraction first: 1 1/4 is 5/4.',
       why: '2/3 means 2 pieces, and each piece is a third. Three batches give 3 groups of 2 pieces, which is 6 pieces, still thirds. It is like counting apples: 3 groups of 2 apples is 6 apples. Three thirds make a whole, so 6 thirds make 2 wholes.',
-      art: fractionBar(3, 2, { label: '2/3 cup per batch', second: { parts: 3, shaded: 3, label: '3 batches: 6/3 = 2 cups' }, title: 'Three batches of 2/3', caption: 'Six thirds make two whole cups.' }),
+      art: tape([{ label: '3 batches', boxes: 6, each: '1/3', color: AMB }], { title: 'Three batches of 2/3 cup', total: '3 × 2/3 = 6/3 = 2 cups', caption: 'Each batch is 2 of these thirds. Every 3 thirds fill one whole cup, so 6 thirds make 2 cups.' }),
     },
     {
       kind: 'concept',
@@ -822,9 +822,9 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'The order of operations',
-      body: 'First do what is inside parentheses. Next multiply and divide, left to right. Last, add and subtract, left to right.',
+      body: 'First do what is inside parentheses. Next multiply and divide, left to right. Last, add and subtract, left to right. If you see brackets [ ] around parentheses ( ), do the inside pair first and work outward.',
       why: 'Multiplication is a fast way to add the same number over and over, so 20 − 3 × 4 means 20 take away three fours. Parentheses are like a bag that says finish me first. We all use the same order so that everyone gets the same answer to the same problem.',
-      table: { head: ['Order', 'Do this'], rows: [['1st', 'Parentheses ( )'], ['2nd', 'Multiply × and divide ÷, left to right'], ['3rd', 'Add + and subtract −, left to right']] },
+      table: { head: ['Order', 'Do this'], rows: [['1st', 'Parentheses ( ), then brackets [ ]'], ['2nd', 'Multiply × and divide ÷, left to right'], ['3rd', 'Add + and subtract −, left to right']] },
     },
     {
       kind: 'concept',
@@ -924,13 +924,13 @@ export const F5_SLIDES_U07_16: SlideBank = {
     },
     {
       kind: 'challenge',
-      head: 'Extra credit: 2 × (9 − 4) + 6 ÷ 3',
-      body: 'Use the order: parentheses, then multiply and divide, then add.',
+      head: 'Extra credit: [2 × (9 − 4)] + 6 ÷ 3',
+      body: 'Start with the innermost pair, the parentheses. Then finish the brackets, and then divide and add.',
       steps: { steps: [
-        { tex: '9 - 4 = 5', text: 'Parentheses go first, so work out 9 − 4. The expression is now 2 × 5 + 6 ÷ 3.' },
-        { tex: '2 \\times 5 = 10', text: 'Next, multiply and divide from left to right. Two groups of 5 make 10.' },
-        { tex: '6 \\div 3 = 2', text: 'Divide at the same level as multiplying. Six split into 3 equal parts is 2.' },
-        { tex: '10 + 2 = 12', text: 'Add last. Addition and subtraction come after multiplying and dividing, so 10 plus 2 gives 12.' },
+        { tex: '9 - 4 = 5', text: 'The parentheses are the innermost pair, so work out 9 − 4 first. The expression is now [2 × 5] + 6 ÷ 3.' },
+        { tex: '2 \\times 5 = 10', text: 'Next, finish what is inside the brackets. Two groups of 5 make 10, and the expression is now 10 + 6 ÷ 3.' },
+        { tex: '6 \\div 3 = 2', text: 'Division comes before addition, so do it next. Six split into 3 equal parts is 2.' },
+        { tex: '10 + 2 = 12', text: 'Add last. Addition comes after brackets, multiplying and dividing, so 10 plus 2 gives 12.' },
       ], answer: '12' },
     },
     {
@@ -946,7 +946,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'objective',
       head: 'Two rules, side by side',
-      body: 'Pattern A adds 2 and pattern B adds 4. Line them up and every B number is twice its A partner. Today you will build patterns from rules and compare them.',
+      body: 'Pattern A adds 2 and pattern B adds 4, and both start at 0. Line them up and every B number is twice its A partner. Today you will build patterns from rules and compare them.',
       art: doubleLine({ label: 'A (+2)', vals: [0, 2, 4, 6, 8] }, { label: 'B (+4)', vals: [0, 4, 8, 12, 16] }, { title: 'B is always double A', mark: 3, caption: 'Read each column as a pair: 6 and 12.' }),
     },
     {
@@ -1045,7 +1045,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'protip',
       head: 'Jumps = position − 1',
-      body: 'When a pattern starts at 0, the number in position n is the rule times (n − 1). The 10th number of "add 4" is 9 × 4 = 36.',
+      body: 'When a pattern starts at 0, the number in position n is the rule times (n − 1). The 10th number of "add 4" is 9 × 4 = 36. If the pattern starts at another number, add that on: for 2, 6, 10, … the 10th number is 2 + 36 = 38.',
       formula: { tex: '\\text{nth number} = \\text{rule} \\times (n - 1)', note: 'For patterns that start at 0.', parts: [{ sym: 'n - 1', means: 'jumps from the start', tone: 'accent' }, { sym: '\\text{rule}', means: 'how much you add each jump', tone: 'ok' }] },
     },
     {
@@ -1068,7 +1068,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'summary',
       head: 'Patterns, wrapped up',
-      body: 'A rule builds a pattern one jump at a time. The nth number is n − 1 jumps from the start. Pair two patterns to make ordered pairs, and divide the rules to compare them.',
+      body: 'A rule builds a pattern one jump at a time. The nth number is n − 1 jumps from the start. Pair two patterns to make ordered pairs, and divide the rules to compare them when both start at 0.',
       table: { head: ['Rule', 'Pattern'], rows: [['add 2', '0, 2, 4, 6, 8'], ['add 4', '0, 4, 8, 12, 16'], ['add 6', '0, 6, 12, 18, 24']] },
     },
   ],
@@ -1084,7 +1084,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Volume = length × width × height',
-      body: 'Length times width counts the cubes in one layer. Height tells you how many layers to stack. Volume is measured in cubic units.',
+      body: 'Length times width counts the cubes in one layer. Height tells you how many layers to stack. Volume is measured in cubic units. If you know the volume and two of the sides, divide to find the third.',
       why: 'A layer of cubes that is 6 long and 3 wide is 6 rows of 3, so 18 cubes. Every layer is the same, so two layers hold 18 + 18. Multiplying by the height is just adding the same layer again and again. We say cubic because we count cubes.',
       formula: { tex: 'V = l \\times w \\times h', note: 'Answer in cubic units.', parts: [{ sym: 'l \\times w', means: 'cubes in one layer', tone: 'accent' }, { sym: 'h', means: 'how many layers', tone: 'ok' }] },
     },
@@ -1221,14 +1221,14 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Naming triangles',
-      body: 'Name a triangle by its angles: right (one 90° angle), acute (all small), or obtuse (one big angle). Name it by its sides: equilateral (3 equal), isosceles (2 equal), or scalene (none equal).',
+      body: 'Name a triangle by its angles: right (one 90° angle), acute (all less than 90°), or obtuse (one bigger than 90°). Name it by its sides: equilateral (3 equal), isosceles (2 equal), or scalene (none equal).',
       why: 'The three angles of any triangle always add up to 180 degrees. If one angle is 90 degrees, the other two share the last 90 degrees, so they must be small. That is why a triangle has at most one right or obtuse angle. Equal angles also sit across from equal sides.',
       art: triangle({ A: '45°', B: '45°', C: '90°', shape: [[100, 210], [300, 210], [200, 110]], a: 'equal', b: 'equal', title: 'Right and isosceles', caption: 'One right angle, and two equal sides.' }),
     },
     {
       kind: 'concept',
       head: 'Shape families',
-      body: 'A square has 4 equal sides AND 4 right angles. So it is a rectangle and a rhombus too. But a rectangle does not have to be a square.',
+      body: 'A square has 4 equal sides AND 4 right angles. So it is a rectangle and a rhombus too. But a rectangle does not have to be a square. A trapezoid is different: it has one pair of parallel sides, while a parallelogram has two pairs.',
       why: 'Think of shape families as clubs with rules. A shape joins a club if it follows every rule. A square follows the rectangle rule of 4 right angles and the rhombus rule of 4 equal sides, so it is in both clubs. A long, thin rectangle fails the equal-sides rule, so it is not a square.',
       art: flow([{ label: 'quadrilateral: 4 sides', color: SKY }, { label: 'parallelogram: 2 pairs parallel', color: AMB }, { label: 'rectangle or rhombus', color: EMR }, { label: 'square: both at once', color: ROSE }], { title: 'Each shape is a kind of the one above', horizontal: false, caption: 'A square belongs to every family above it.' }),
     },
@@ -1330,7 +1330,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       kind: 'summary',
       head: 'Coordinates and shapes, wrapped up',
       body: 'A point (x, y) is x across, then y up from the origin. Name triangles by angles and sides. Shapes belong to families: every square is also a rectangle and a rhombus.',
-      table: { head: ['Name', 'Means'], rows: [['right triangle', 'one 90° angle'], ['isosceles', 'two equal sides'], ['equilateral', 'three equal sides'], ['square', '4 equal sides, 4 right angles']] },
+      table: { head: ['Name', 'Means'], rows: [['right triangle', 'one 90° angle'], ['isosceles', 'two equal sides'], ['equilateral', 'three equal sides'], ['trapezoid', 'one pair of parallel sides'], ['parallelogram', 'two pairs of parallel sides'], ['rhombus', '4 equal sides'], ['square', '4 equal sides, 4 right angles']] },
     },
   ],
 };

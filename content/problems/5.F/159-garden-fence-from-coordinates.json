@@ -36,7 +36,7 @@
     "The bottom edge runs from $(2,1)$ to $(8,1)$, so the width is $8 - 2 = 6$ meters.",
     "The right edge runs from $(8,1)$ to $(8,5)$, so the height is $5 - 1 = 4$ meters.",
     "A rectangle has two widths and two heights, so the fence is $6 + 6 + 4 + 4 = 20$ meters.",
-    "Dani would need $20$ meters of fencing."
+    "The garden needs $20$ meters of fence to go all the way around."
   ],
   "alternativeExplanations": [
     {

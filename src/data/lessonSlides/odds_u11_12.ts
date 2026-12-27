@@ -238,12 +238,12 @@ const sixFig = (() => {
 const recordFig = (() => {
   const base = 196, k = 3;
   const bar = (x: number, v: number, c: string) => rect(x, base - v * k, 36, v * k, c, soft(c), 2.2, 3) + text(x + 18, base - v * k - 6, String(v), { size: 11, fill: c });
-  let b = title('Super Bowl favorites, 58 games');
+  let b = title('Super Bowls I to LIX');
   b += line(36, base, 364, base, INK, 1.8, undefined, 0.6);
   b += bar(50, 37, EMR) + bar(92, 21, ROSE) + bar(160, 28, EMR) + bar(202, 28, ROSE) + bar(270, 29, SKY) + bar(312, 28, AMB);
   b += text(89, 214, 'won / lost', { size: 11 }) + text(199, 214, 'spread W / L', { size: 11 }) + text(309, 214, 'over / under', { size: 11 });
-  b += text(200, 240, 'plus 2 spread pushes and 1 total push', { size: 11, op: 0.75 });
-  return art('Three pairs of bars for Super Bowl favorites through 58 games: 37 wins and 21 losses outright, 28 wins and 28 losses against the spread, and 29 overs against 28 unders on totals', b, 'Outright the bars are lopsided. Against the lines they are level.');
+  b += text(200, 240, '58 with a favorite, 58 with a listed total; pushes: 2 and 1', { size: 11, op: 0.75 });
+  return art('Three pairs of bars for Super Bowls I to LIX: in the 58 games with a favorite, 37 wins and 21 losses outright and 28 wins and 28 losses against the spread; in the 58 games with a listed total, 29 overs against 28 unders', b, 'Outright the bars are lopsided. Against the lines they are level.');
 })();
 
 /** Stake and profit for each side of the 2016 market. */
@@ -614,7 +614,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Spreads and totals in three reads',
-    body: 'Margin minus spread tells you cover, push or not, and a team can win without covering. Both scores added, against the total, give over, under or push. Half of total plus or minus spread gives the two implied scores. Through Super Bowl LIX, favorites went 28–28–2 against the spread and totals went 29 over, 28 under and 1 push: each line splits results almost in half, which is what it is set to do.',
+    body: 'Margin minus spread tells you cover, push or not, and a team can win without covering. Both scores added, against the total, give over, under or push. Half of total plus or minus spread gives the two implied scores. Through Super Bowl LIX, favorites went 28–28–2 against the spread, and the 58 games with a listed total went 29 over, 28 under and 1 push: each line splits results almost in half, which is what it is set to do.',
     art: threeReadsFig,
   },
 ];
@@ -680,11 +680,11 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'How favorites really did',
-    body: 'Through Super Bowl LIX, favorites won 37 of 58 games outright, about 64%. Against the spread they were 28 wins, 28 losses and 2 pushes. Totals went 29 over, 28 under and 1 push. The handicap turns a lopsided game into a coin flip.',
+    body: 'Through Super Bowl LIX, 58 games had a favorite, and the favorite won 37 of them outright, about 64%. Against the spread they were 28 wins, 28 losses and 2 pushes. In the 58 games with a listed total, 29 went over, 28 under and 1 was a push. The handicap turns a lopsided game into something close to a coin flip.',
     why: 'Favorites are the stronger teams, so they should win more than half of their games, and 64% fits that. The spread subtracts the expected winning margin, which removes exactly the advantage that made them favorites. What is left is the unpredictable part of a game, and that part falls either way about equally often.',
     formula: {
       tex: '\\frac{37}{58} \\approx 0.64 \\qquad \\frac{28}{28 + 28} = 0.5',
-      note: 'Outright wins as a share of all 58 games, and spread wins as a share of the 56 decided games.',
+      note: 'Outright wins as a share of the 58 games with a favorite, and spread wins as a share of the 56 decided games.',
       parts: [
         { sym: '37', means: 'games the favorite won outright, out of 58', tone: 'ok' },
         { sym: '28', means: 'games the favorite covered, and also games it did not', tone: 'warn' },
@@ -794,7 +794,7 @@ const ODDS_12: LessonSlide[] = [
       answer: '\\approx 1.8 \\text{ expected wins}',
     },
     art: underdogsFig,
-    alt: { title: 'Use one average chance', text: 'The five listed chances are all close to 36 percent, which is their average. Five series at about 36 percent each give 5 times 0.36, which is 1.8 expected wins. So even before looking at results, nobody should expect zero upsets from this group. Fewer than one upset would be the real surprise.' },
+    alt: { title: 'Use one average chance', text: 'The five listed chances are all close to 36 percent, which is their average. Five series at about 36 percent each give 5 times 0.36, which is 1.8 expected wins. So even before looking at results, nobody should expect zero upsets from this group. If the listed chances were right, no upsets at all would happen only about 1 time in 9.' },
   },
   {
     kind: 'example',

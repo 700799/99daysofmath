@@ -68,7 +68,7 @@ export const A1_SLIDES_U01_04: SlideBank = {
       kind: 'concept',
       head: 'Evaluate = open the box',
       body: 'To EVALUATE an expression, replace the letter with its number and compute. If n = 7, then n + 5 becomes 7 + 5 = 12. Substitute first, then follow order of operations like always.',
-      formula: { tex: 'f(4) : 3n + 2 \\to 3(4) + 2 = 14', note: 'Substitute the value, then do the arithmetic in the usual order.', parts: [{ sym: '\\text{substitute}', means: 'put the number wherever the letter stood', tone: 'accent' }, { sym: '\\text{then compute}', means: 'multiply before you add, as always', tone: 'ok' }] },
+      formula: { tex: 'n = 4 : \\quad 3n + 2 \\to 3(4) + 2 = 14', note: 'Substitute the value, then do the arithmetic in the usual order.', parts: [{ sym: '\\text{substitute}', means: 'put the number wherever the letter stood', tone: 'accent' }, { sym: '\\text{then compute}', means: 'multiply before you add, as always', tone: 'ok' }] },
       art: machine('n = 4', '3n + 2', '14', { title: 'Evaluating is just substituting', caption: 'Put 4 where n stands, then do the arithmetic: 3 × 4 + 2 = 14.' }),
       why: 'An expression is a recipe with a blank in it, and the letter marks the blank. Fill it with 4 and you have 3(4) + 2. The order of operations then gives everyone the same result: multiply first to get 12, then add 2 to get 14.',
     },
@@ -264,8 +264,8 @@ export const A1_SLIDES_U01_04: SlideBank = {
       kind: 'trap',
       head: 'Trap: undoing in the wrong order',
       body: 'In 3x + 5 = 20, dividing by 3 first forces you to divide the 5 too — messy fractions. Undo the +5 first: 3x = 15, then x = 5. Peel the OUTSIDE wrapper first, always.',
-      compare: { cols: [{ title: 'Subtract first', tex: '3x + 2 = 14', lines: ['3x = 12, then x = 4', 'Correct'], tone: 'ok' }, { title: 'Divide first', tex: '3x + 2 = 14', lines: ['x + 2 is not 14/3', 'Breaks the equation'], tone: 'bad' }], note: 'Undo the outermost operation first, working inwards.' },
-      art: flow([{ label: 'From 3x + 2 = 14', color: SKY }, { label: 'Divide by 3 first → wrong', color: ROSE }, { label: 'Subtract 2 first → right', color: EMR }], { title: 'Order matters when undoing' }),
+      compare: { cols: [{ title: 'Subtract first', tex: '3x + 2 = 14', lines: ['3x = 12, then x = 4', 'Correct'], tone: 'ok' }, { title: 'Divide only the 3x', tex: 'x + 2 = \\tfrac{14}{3}', lines: ['The 2 was not divided', 'Breaks the equation'], tone: 'bad' }], note: 'Undo the outermost operation first, working inwards.' },
+      art: flow([{ label: 'From 3x + 2 = 14', color: SKY }, { label: 'Divide by 3 first → messy', color: ROSE }, { label: 'Subtract 2 first → clean', color: EMR }], { title: 'Order matters when undoing' }),
       why: 'Dividing the whole left side by 3 means dividing every term, so 3x + 2 becomes x + 2/3, not x + 2. Subtracting first removes the loose 2, so the division only has to touch the 3x. Both roads reach the same answer, but only one stays clean.',
     },
     {
@@ -320,7 +320,7 @@ export const A1_SLIDES_U01_04: SlideBank = {
       head: 'Then finish like before',
       body: 'After distributing, tidying, and teaming up the x-terms, you are left with a plain two-step equation. Undo the plus or minus, then the times or divide. Same balance scale, same moves.',
       art: flow([{ label: 'Distribute the brackets' }, { label: 'Combine on each side' }, { label: 'Gather the x terms' }, { label: 'Undo with opposites' }], { title: 'The full routine' }),
-      why: 'Each tidying step turns the equation into a simpler one with exactly the same solution. Once the x-terms are together you hold something like 2x − 8 = 6, which is the two-step form you already solved by undoing the last operation first. Nothing new is needed, only the routine in the right order.',
+      why: 'Each tidying step turns the equation into a simpler one with exactly the same solution. Once the x-terms are together you hold something like 2x − 8 = 6, which is the two-step form you already solved by undoing the last operation first. Once in a while every x cancels: 2x + 1 = 2x + 5 leaves 1 = 5, which is false, so there is no solution, and 2x + 6 = 2(x + 3) leaves 6 = 6, which is always true, so every number works.',
     },
     {
       kind: 'concept',
@@ -486,7 +486,7 @@ export const A1_SLIDES_U01_04: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Negative on both sides: −2x + 3 ≥ 11',
+      head: 'Two moves, one flip: −2x + 3 ≥ 11',
       body: 'Solve −2x + 3 ≥ 11. There are two moves to make, so which one flips the sign and which does not?',
       art: numberLine(-10, 4, [{ at: -4, label: 'x ≤ −4', color: ROSE }], { span: { from: -10, to: -4, label: 'shade everything below −4' }, title: 'Divide by −2 and flip to ≤', caption: 'Only the division by a negative flipped it. The subtraction left it alone.' }),
       steps: { steps: [{ tex: '-2x + 3 - 3 \\ge 11 - 3 \\;\\Rightarrow\\; -2x \\ge 8', text: 'Subtract 3 from both sides to undo the +3. Subtracting only slides both sides along the number line, so the sign stays ≥.' }, { tex: '\\tfrac{-2x}{-2} \\le \\tfrac{8}{-2} \\;\\Rightarrow\\; x \\le -4', text: 'Divide both sides by −2 and FLIP ≥ to ≤. Dividing by a negative mirrors the number line, so the order reverses. 8 divided by −2 is −4.' }, { tex: '-2(-5) + 3 = 13 \\ge 11 \\checkmark', text: 'Test −5, which is in the answer: −2 times −5 is 10, plus 3 is 13, and 13 is at least 11. Test 0, outside the answer: 3 ≥ 11 is false.' }], answer: 'x \\le -4' },

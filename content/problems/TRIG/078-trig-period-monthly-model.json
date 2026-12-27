@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 2,
-  "prompt": "Average monthly temperature in a city is modelled by $T(x) = 4\\cos\\left(\\frac{\\pi x}{6}\\right) + 7$, where $x$ is the number of months since January. What is the period of this model, in months?",
+  "prompt": "Average monthly temperature in a city is modeled by $T(x) = 4\\cos\\left(\\frac{\\pi x}{6}\\right) + 7$, where $x$ is the number of months since January. What is the period of this model, in months?",
   "answerType": "numeric",
   "primaryAnswer": "12",
   "alternativeAnswers": [],

@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$x < -5$",
+      "label": "$x > 5$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$x > -5$",
-      "correct": true
-    },
-    {
-      "id": "C",
       "label": "$x < 5$",
       "correct": false
     },
     {
-      "id": "D",
-      "label": "$x > 5$",
+      "id": "C",
+      "label": "$x < -5$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$x > -5$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Two steps isolate $x$ here. One of them involves a negative number, so think about what that does to the sign.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Dividing gives $x > -5$ once the sign is reversed, which is choice B."
+      "text": "Dividing gives $x > -5$ once the sign is reversed, which is choice D."
     }
   ],
   "learningObjective": "Solve a multi-step inequality requiring a sign flip.",
@@ -52,15 +52,15 @@
   "explanation": [
     "Subtract $4$ from both sides to isolate the $x$ term: $-3x < 15$.",
     "Divide both sides by $-3$. Dividing by a negative number reverses the inequality, so $x > -5$.",
-    "Test $x = 0$, which is greater than $-5$: $4 - 3(0) = 4$, and that is less than $19$. The solution is $x > -5$, choice B."
+    "Test $x = 0$, which is greater than $-5$: $4 - 3(0) = 4$, and that is less than $19$. The solution is $x > -5$, choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "Use x = 0 as a free test",
       "steps": [
         "Whenever $0$ is not a boundary value, it is the cheapest possible test point.",
-        "Here $x = 0$ satisfies the original inequality, so the correct answer must include $0$.",
-        "That immediately kills A ($x < -5$) and C ($x < 5$ includes 0 — keep), then the boundary $-5$ vs $5$ separates B from C."
+        "Here $x = 0$ gives $4 - 3(0) = 4$, and $4 < 19$ is true, so the correct answer must include $0$. That rules out A and C.",
+        "To separate B from D, test $x = 6$, which is in D but not in B: $4 - 3(6) = -14$, and $-14 < 19$ is true, so the answer is D."
       ]
     }
   ],

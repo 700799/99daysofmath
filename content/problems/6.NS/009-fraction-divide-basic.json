@@ -3,48 +3,47 @@
   "domain": "6.NS",
   "unit": 1,
   "orderInUnit": 6,
-  "standard": "6.NS.A.1",
+  "standard": "6.NS.B.3",
   "difficulty": 1,
-  "prompt": "Compute $\\frac{1}{2} \\div \\frac{1}{4}$.",
-  "answerType": "fraction",
-  "primaryAnswer": "2",
-  "alternativeAnswers": [
-    "2/1"
-  ],
+  "prompt": "Add: $3.25 + 4.5$.",
+  "answerType": "numeric",
+  "primaryAnswer": "7.75",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Think of this as asking how many quarters fit inside one half. Dividing by a fraction means multiplying by its **reciprocal**.",
+  "hint": "The two numbers have different numbers of decimal places. What can you do so every column has a digit?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Think of this as asking how many quarters fit inside one half. Dividing by a fraction means multiplying by its **reciprocal**."
+      "text": "The two numbers have different numbers of decimal places. What can you do so every column has a digit?"
     },
     {
       "level": "guide",
-      "text": "Flip the divisor $\\frac{1}{4}$ to get $\\frac{4}{1}$ and rewrite the problem as $\\frac{1}{2} \\times \\frac{4}{1}$. Multiply across to finish."
+      "text": "Write $4.5$ as $4.50$ and stack the numbers with the points in one column. Then add hundredths, tenths and ones."
     },
     {
       "level": "reveal",
-      "text": "$\\frac{1}{2} \\times \\frac{4}{1} = \\frac{4}{2} = 2$, so two quarters fit in one half and the answer is $2$."
+      "text": "The columns give $5$ hundredths, $7$ tenths and $7$ ones, so $3.25 + 4.50 = 7.75$."
     }
   ],
   "explanation": [
-    "Dividing by $\\frac{1}{4}$ asks how many quarters fit into $\\frac{1}{2}$, and it equals multiplying by the reciprocal of $\\frac{1}{4}$.",
-    "The reciprocal of $\\frac{1}{4}$ is $\\frac{4}{1}$, so rewrite the problem as $\\frac{1}{2} \\times \\frac{4}{1}$.",
-    "Multiply the numerators and the denominators to get $\\frac{1 \\times 4}{2 \\times 1} = \\frac{4}{2}$.",
-    "Since $4 \\div 2 = 2$, the answer is $2$. This makes sense because two quarters make one half."
+    "Line up the decimal points and write $4.5$ as $4.50$ so both numbers have two decimal places.",
+    "Hundredths: $5 + 0 = 5$. Tenths: $2 + 5 = 7$. Neither column reaches $10$, so nothing carries.",
+    "Ones: $3 + 4 = 7$. Bring the decimal point straight down into the answer.",
+    "The sum is $7.75$, which fits the estimate $3 + 5 = 8$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count the quarters",
+      "title": "Wholes first, then parts",
       "steps": [
-        "Picture half of a pizza and ask how many quarter slices can be cut from it.",
-        "A whole pizza has $4$ quarter slices, so half of the pizza has half as many, which is $2$ slices.",
-        "Two quarters fill the half exactly, since $\\frac{1}{4} + \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$, so $\\frac{1}{2} \\div \\frac{1}{4} = 2$."
+        "Add the whole parts of the two numbers first: $3 + 4 = 7$.",
+        "Add the decimal parts as cents: $25$ cents and $50$ cents make $75$ cents, or $0.75$.",
+        "Put the two results together to get $7 + 0.75 = 7.75$."
       ]
     }
   ],
   "tags": [
-    "fraction-division"
+    "decimal",
+    "add"
   ],
-  "estimatedSeconds": 45
+  "estimatedSeconds": 35
 }

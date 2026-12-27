@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "6.RP.A.3.a",
   "difficulty": 2,
-  "prompt": "$3$ pencils cost \\$$1.50$. How much do $7$ pencils cost?",
+  "prompt": "$3$ pencils cost \\$$1.50$. How many dollars do $7$ pencils cost at the same price per pencil?",
   "answerType": "numeric",
   "primaryAnswer": "3.50",
   "alternativeAnswers": [

@@ -5,11 +5,12 @@
   "orderInUnit": 3,
   "standard": "6.SP.B.5.d",
   "difficulty": 2,
-  "prompt": "In a histogram, a region where bins are very tall is called a:",
+  "prompt": "In a histogram, several tall bins side by side show that many values bunch together in one region. That bunch of values is called a:",
   "answerType": "short-text",
   "primaryAnswer": "cluster",
   "alternativeAnswers": [
-    "Cluster"
+    "a cluster",
+    "clusters"
   ],
   "acceptanceMode": "normalized",
   "hint": "Tall bins mean that many data values fall close together in that part of the number line.",

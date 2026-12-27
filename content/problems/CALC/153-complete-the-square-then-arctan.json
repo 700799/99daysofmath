@@ -1,0 +1,71 @@
+{
+  "id": "CALC.153",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 3,
+  "standard": "CALC.INT.C.1",
+  "difficulty": 2,
+  "prompt": "Which expression equals $\\displaystyle\\int \\frac{1}{x^2 + 6x + 10}\\,dx$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\ln(x^2 + 6x + 10) + C$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{1}{3}\\arctan\\dfrac{x + 3}{3} + C$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\arcsin(x + 3) + C$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\arctan(x + 3) + C$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The denominator does not factor over the real numbers. Which algebra step turns it into a square plus a constant?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The denominator does not factor over the real numbers. Which algebra step turns it into a square plus a constant?"
+    },
+    {
+      "level": "guide",
+      "text": "Half of $6$ is $3$, and $3^2 = 9$, so $x^2 + 6x + 10 = (x + 3)^2 + 1$. Let $u = x + 3$ and look for a form you know."
+    },
+    {
+      "level": "reveal",
+      "text": "With that substitution the integral becomes $\\int \\frac{du}{u^2 + 1} = \\arctan(x + 3) + C$, choice D."
+    }
+  ],
+  "explanation": [
+    "Complete the square in the denominator: $x^2 + 6x + 10 = (x^2 + 6x + 9) + 1 = (x + 3)^2 + 1$.",
+    "Substitute $u = x + 3$, so $du = dx$ and the integral becomes $\\int \\frac{du}{u^2 + 1}$, the arctangent form with $a = 1$.",
+    "Integrate and return to $x$ to get $\\arctan(x + 3) + C$, which is choice D."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Differentiate the choices",
+      "steps": [
+        "The derivative of $\\arctan(x + 3)$ is $\\frac{1}{1 + (x + 3)^2}$, and expanding the bottom gives $x^2 + 6x + 10$.",
+        "Choice A differentiates to $\\frac{2x + 6}{x^2 + 6x + 10}$, which has an extra factor on top. Choice B gives $\\frac{1}{(x + 3)^2 + 9}$, with the wrong constant, and choice C gives a square root.",
+        "Only choice D gives back the integrand, so choice D is the antiderivative."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-trig",
+    "completing-the-square",
+    "antiderivative"
+  ],
+  "estimatedSeconds": 75
+}

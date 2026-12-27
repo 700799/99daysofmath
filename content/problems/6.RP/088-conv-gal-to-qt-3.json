@@ -5,11 +5,12 @@
   "orderInUnit": 8,
   "standard": "6.RP.A.3.d",
   "difficulty": 2,
-  "prompt": "Convert $3$ gallons to quarts. ($1$ gal $= 4$ qt)",
+  "prompt": "Convert $5$ gallons to quarts. ($1$ gal $= 4$ qt)",
   "answerType": "numeric",
-  "primaryAnswer": "12",
+  "primaryAnswer": "20",
   "alternativeAnswers": [
-    "12 qt"
+    "20 qt",
+    "20 quarts"
   ],
   "acceptanceMode": "normalized",
   "hint": "Each gallon can be poured into a fixed number of quart containers. How many quarts come from one gallon?",
@@ -20,26 +21,26 @@
     },
     {
       "level": "guide",
-      "text": "One gallon fills $4$ quarts, so $3$ gallons fill $3$ times as many: multiply $3 \\times 4$."
+      "text": "One gallon fills $4$ quarts, so $5$ gallons fill $5$ times as many: multiply $5 \\times 4$."
     },
     {
       "level": "reveal",
-      "text": "$3 \\times 4 = 12$, so an amount of $3$ gallons is $12$ quarts."
+      "text": "$5 \\times 4 = 20$, so an amount of $5$ gallons is $20$ quarts."
     }
   ],
   "explanation": [
     "Start from the given fact that $1$ gallon equals $4$ quarts.",
     "Quarts are the smaller unit, so the count goes up and you multiply the gallons by $4$.",
-    "Three groups of four quarts make $3 \\times 4 = 12$ quarts.",
-    "Three gallons are the same amount as $12$ quarts."
+    "Five groups of four quarts make $5 \\times 4 = 20$ quarts.",
+    "Five gallons are the same amount as $20$ quarts."
   ],
   "alternativeExplanations": [
     {
       "title": "Count gallon by gallon",
       "steps": [
         "Pour one gallon at a time into quart jars, filling $4$ jars for each gallon.",
-        "After the first gallon there are $4$ jars, after the second $8$, and after the third $12$.",
-        "Three gallons fill $12$ quart jars, so the answer is $12$ quarts."
+        "The number of full jars goes $4$, $8$, $12$, $16$, $20$ as each gallon is poured.",
+        "After the fifth gallon there are $20$ full jars, so the answer is $20$ quarts."
       ]
     }
   ],

@@ -17,7 +17,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Point, line, plane',
-      body: 'A point is a location with no size. A line runs forever both ways. A plane is a flat surface with no edges. Ray AB starts at A and runs through B forever; segment AB stops at both ends.',
+      body: 'A point is a location with no size. A line runs forever both ways. A plane is a flat surface with no edges. Points on the same line are collinear. Ray AB starts at A and runs through B forever; segment AB stops at both ends.',
       compare: {
         cols: [
           { title: 'Line AB', tex: '\\overleftrightarrow{AB}', lines: ['Endless both ways'], tone: 'accent' },
@@ -25,7 +25,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
           { title: 'Segment AB', tex: '\\overline{AB}', lines: ['Just the piece from A to B'], tone: 'warn' },
         ],
       },
-      why: 'The difference is how many ends each shape has. A line has no ends, so you can never reach a stopping point. A ray has one end, so you can only walk off forever in one direction. A segment has two ends, and that is why only a segment has a length you can measure.',
+      why: 'The difference is how many ends each shape has. A line has no ends, so you can never reach a stopping point. A ray has one end, so you can only walk off forever in one direction. A segment has two ends, and that is why only a segment has a length you can measure. Two rays that share an endpoint and point opposite ways, like BA and BC when B is between A and C, are opposite rays: together they make a whole line.',
     },
     {
       kind: 'concept',
@@ -149,8 +149,8 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'One angle tells you four',
-      body: 'Two streets cross and one angle is 65°. Then the opposite angle is 65° and the neighbours are 115°. Today you will name angles and find missing ones with angle pairs.',
-      art: crossingFig(65, { title: 'Opposite angles match', caption: 'Vertical angles are equal; neighbours add to 180°.' }),
+      body: 'Two streets cross and one angle is 65°. Then the opposite angle is 65° and the neighbors are 115°. Today you will name angles and find missing ones with angle pairs.',
+      art: crossingFig(65, { title: 'Opposite angles match', caption: 'Vertical angles are equal; neighbors add to 180°.' }),
     },
     {
       kind: 'concept',
@@ -162,7 +162,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Angle addition',
-      body: 'If ray BD lies inside angle ABC, the two smaller angles add up to the big one. Angles at a shared vertex stack like slices of pizza.',
+      body: 'If ray BD lies inside angle ABC, the two smaller angles add up to the big one. Angles at a shared vertex stack like slices of pizza. A ray that makes the two smaller angles equal is an angle bisector.',
       formula: { tex: '\\angle ABD + \\angle DBC = \\angle ABC', note: 'The parts add to the whole.', parts: [{ sym: '\\angle ABD', means: 'the first slice', tone: 'accent' }, { sym: '\\angle ABC', means: 'the whole angle', tone: 'ok' }] },
       art: angleFig(73, { label: '25° + 48° = 73°', split: { at: 25, a: '25°', b: '48°' }, title: 'Two slices make the whole', caption: 'Ray BD splits angle ABC into two parts.' }),
       why: 'Angle size is the amount of turning from one ray to the other. Ray BD is partway through that turn, so turning from BA to BD and then from BD to BC is the same total turning as going straight from BA to BC. The pieces cannot overlap or leave a gap, so they add exactly, just like 25° + 48° = 73°.',
@@ -198,7 +198,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Vertical angles at a 65° crossing',
       body: 'Two lines cross and one angle is 65°. Find the other three angles by naming how each one relates to the 65° angle.',
-      table: { head: ['Angle', 'Relationship', 'Measure'], rows: [['opposite', 'vertical: equal', '65°'], ['neighbour', 'linear pair: adds to 180°', '115°']], note: 'One measure gives all four.' },
+      table: { head: ['Angle', 'Relationship', 'Measure'], rows: [['opposite', 'vertical: equal', '65°'], ['neighbor', 'linear pair: adds to 180°', '115°']], note: 'One measure gives all four.' },
       steps: { steps: [
         { tex: '\\text{opposite} = 65^\\circ', text: 'The angle directly across the crossing is a vertical angle. By the Vertical Angles Theorem, vertical angles are equal, so it is 65° too.' },
         { tex: 'x + 65 = 180', text: 'An angle beside the 65° angle shares a straight line with it, so they form a linear pair. By the Linear Pair Postulate they add to 180°.' },
@@ -234,12 +234,12 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a pizza slice',
       body: 'A pizza is cut through the middle by one straight cut, and a second cut makes a 40° slice on one side. Sketch the straight cut, then find the angle next to the slice.',
-      art: crossingFig(40, { title: 'A straight cut is 180°', labels: ['40°', '140°'], caption: 'The slice and its neighbour sit on one straight line.' }),
+      art: crossingFig(40, { title: 'A straight cut is 180°', labels: ['40°', '140°'], caption: 'The slice and its neighbor sit on one straight line.' }),
       steps: { steps: [
         { tex: '\\text{straight cut} = 180^\\circ', text: 'A cut straight through the middle is a straight line, which is a half turn, 180°. Everything on one side of it fits inside that 180°.' },
         { tex: '40 + x = 180', text: 'The 40° slice and the angle beside it sit together on the straight line. They are a linear pair, so by the Linear Pair Postulate they add to 180°.' },
-        { tex: 'x = 180 - 40', text: 'Subtract 40 from both sides to find the neighbour. This undoes the addition and leaves the unknown alone.' },
-        { tex: 'x = 140', text: 'Compute 180 − 40 = 140. It is obtuse, which matches the picture, where the neighbour is the big wedge.' },
+        { tex: 'x = 180 - 40', text: 'Subtract 40 from both sides to find the neighbor. This undoes the addition and leaves the unknown alone.' },
+        { tex: 'x = 140', text: 'Compute 180 − 40 = 140. It is obtuse, which matches the picture, where the neighbor is the big wedge.' },
       ], answer: '140^\\circ' },
     },
     {
@@ -251,9 +251,9 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'Vertical angles are equal, not supplementary',
-      body: 'When lines cross, the OPPOSITE angles are equal. It is the NEIGHBOURS that add to 180°. Mixing them up gives 115° when the answer is 65°.',
+      body: 'When lines cross, the OPPOSITE angles are equal. It is the NEIGHBORS that add to 180°. Mixing them up gives 115° when the answer is 65°.',
       compare: { cols: [{ title: 'Opposite', lines: ['Equal: 65° and 65°'], tone: 'ok' }, { title: 'Side by side', lines: ['Add to 180°: 65° and 115°'], tone: 'accent' }] },
-      why: 'Two opposite angles are each the supplement of the same neighbour, 180° − 65° = 115° on both sides, so they have to match. Neighbours share a straight line, so they add to 180°. Ask which angles touch along a line before choosing a rule.',
+      why: 'Two opposite angles share the same neighbor. If that neighbor is 115°, each of them is 180° − 115° = 65°, so they have to match. Neighbors share a straight line, so they add to 180°. Ask which angles touch along a line before choosing a rule.',
     },
     {
       kind: 'challenge',
@@ -270,7 +270,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'summary',
       head: 'Angles, wrapped up',
-      body: 'Name an angle with the vertex in the middle. Parts of an angle add to the whole. Complementary is 90°, supplementary is 180°. Vertical angles are equal; neighbours add to 180°.',
+      body: 'Name an angle with the vertex in the middle. Parts of an angle add to the whole. Complementary is 90°, supplementary is 180°. Vertical angles are equal; neighbors add to 180°.',
       table: { head: ['Pair', 'Rule'], rows: [['complementary', 'add to 90°'], ['supplementary', 'add to 180°'], ['linear pair', 'add to 180°'], ['vertical', 'equal']] },
     },
   ],
@@ -293,7 +293,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Alternate interior angles: the Z',
-      body: 'Alternate interior angles sit between the parallel lines, on opposite sides of the transversal. Trace a Z through them. They are equal.',
+      body: 'Alternate interior angles sit between the parallel lines, on opposite sides of the transversal. Trace a Z through them. They are equal. Alternate exterior angles, outside the lines on opposite sides, are equal too.',
       art: parallelFig(55, { mode: 'alt', title: 'The Z shape: equal angles', caption: 'Between the lines, on opposite sides: 55° and 55°.' }),
       why: 'This follows from the rule you already know. One alternate interior angle is vertical to a corresponding angle of the other one, and vertical angles are equal. Corresponding angles are equal too, so the chain gives alternate interior = vertical partner = corresponding partner. Two equalities in a row mean the Z angles match.',
     },
@@ -303,7 +303,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       body: 'Co-interior angles sit between the parallels on the SAME side of the transversal. Trace a C through them. They add to 180°.',
       formula: { tex: 'a + b = 180^\\circ', note: 'Same side, between the lines.', parts: [{ sym: 'a', means: 'the acute co-interior angle', tone: 'accent' }, { sym: 'b', means: 'its partner: 180° minus a', tone: 'ok' }] },
       art: parallelFig(75, { mode: 'co', title: 'The C shape: 75° + 105° = 180°', caption: 'Between the lines, on the same side.' }),
-      why: 'Take one co-interior angle and the angle next to it on the transversal. They form a linear pair, so they add to 180°. That neighbour equals the other co-interior angle, because they are alternate interior angles on parallel lines. Swap it in and the two C angles add to 180°, as in 75° + 105°.',
+      why: 'Take one co-interior angle and the angle next to it on the transversal. They form a linear pair, so they add to 180°. That neighbor equals the other co-interior angle, because they are alternate interior angles on parallel lines. Swap it in and the two C angles add to 180°, as in 75° + 105°.',
     },
     {
       kind: 'example',
@@ -313,7 +313,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
         { tex: 'l \\parallel m', text: 'First check that the two lines are marked parallel. Every angle rule in this unit depends on it, so it is the first thing to confirm.' },
         { tex: '\\text{same seat at each crossing}', text: 'The angle you want sits in the same position at the other crossing, for example upper right at both. That makes the two angles a corresponding pair.' },
         { tex: '68^\\circ = 68^\\circ', text: 'By the Corresponding Angles Postulate, corresponding angles on parallel lines are equal. So the partner is 68°, with no calculation needed.' },
-        { tex: '180 - 68 = 112', text: 'The other angle sizes at the crossing are the supplement, 112°, because neighbours on the transversal form a linear pair. This shows why only two sizes appear.' },
+        { tex: '180 - 68 = 112', text: 'The other angle sizes at the crossing are the supplement, 112°, because neighbors on the transversal form a linear pair. This shows why only two sizes appear.' },
       ], answer: '68^\\circ' },
     },
     {
@@ -378,15 +378,15 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'protip',
       head: 'Only two sizes',
-      body: 'With parallel lines, every angle in the picture is one of two sizes, and they add to 180°. Decide whether the angle you want looks acute or obtuse, and you are done.',
+      body: 'With parallel lines, every angle in the picture is one of two sizes, and they add to 180°. Decide whether the angle you want is acute or obtuse, and you are done. (If the transversal is perpendicular, all eight are 90°.)',
       art: flow([{ label: 'Is it acute or obtuse?', color: SKY }, { label: 'Acute: same as the known acute', color: AMB }, { label: 'Obtuse: 180° minus it', color: EMR }], { title: 'The two-size shortcut', horizontal: false, caption: 'Works for every angle pair at once.' }),
     },
     {
       kind: 'trap',
       head: 'The rules need parallel lines',
       body: 'Every rule in this unit fails if the lines are not parallel. If there are no arrow marks and the problem does not say parallel, equal angles are something to prove, not assume.',
-      compare: { cols: [{ title: 'Marked parallel', lines: ['Corresponding angles equal'], tone: 'ok' }, { title: 'Not marked', lines: ['No angle rule applies'], tone: 'bad' }] },
-      why: 'The equal-angle rules come from both lines having the same direction. If the lines lean toward each other, the angle at one crossing is different from the angle at the other, so the pairs are not equal and the rules give wrong answers.',
+      compare: { cols: [{ title: 'Marked parallel', lines: ['Corresponding angles equal'], tone: 'ok' }, { title: 'Not marked', lines: ['Only vertical angles and linear pairs still work'], tone: 'bad' }] },
+      why: 'The equal-angle rules come from both lines having the same direction. If the lines lean toward each other, the angle at one crossing is different from the angle at the other, so the pairs are not equal and the rules give wrong answers. This also gives a test: if corresponding or alternate angles do turn out equal, or co-interior angles add to 180°, the lines must be parallel. That is how a carpenter proves two rafters are parallel.',
     },
     {
       kind: 'challenge',
@@ -511,7 +511,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'protip',
       head: 'Work from both ends',
-      body: 'Write the Given at the top and the Prove at the bottom. Then work toward the middle from both ends. The last reason is often the definition of what you are proving.',
+      body: 'Write the Given at the top and the Prove at the bottom. Then work toward the middle from both ends. The last statement is exactly what you were asked to prove.',
       art: flow([{ label: 'Given at the top', color: SKY }, { label: 'Prove at the bottom', color: AMB }, { label: 'Fill the middle from both ends', color: EMR }], { title: 'Planning a proof', horizontal: false, caption: 'Knowing the destination shows the route.' }),
     },
     {
@@ -610,7 +610,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: count what you have',
-      body: 'Instead of memorising names, list the marks in order around the triangle and read what they spell. Try side, angle, side.',
+      body: 'Instead of memorizing names, list the marks in order around the triangle and read what they spell. Try side, angle, side.',
       table: { head: ['Marks in order', 'Proves congruence?'], rows: [['S A S', 'yes: SAS'], ['A S A', 'yes: ASA'], ['S S A', 'no'], ['A A A', 'no: only similar']], note: 'Spell the order around the triangle.' },
       steps: { steps: [
         { tex: '\\text{list the marks}', text: 'Walk around the triangle and write down each marked part in order. The order matters because it shows what sits between what.' },
@@ -687,8 +687,8 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'concept',
       head: 'Angle sum and exterior angle',
       body: 'The three interior angles add to 180°. An exterior angle equals the sum of the two interior angles that are not next to it.',
-      formula: { tex: 'A + B + C = 180^\\circ, \\quad \\text{ext} = A + C', note: 'The exterior skips its neighbour.', parts: [{ sym: 'A + B + C', means: 'the three interior angles', tone: 'accent' }, { sym: '\\text{ext}', means: 'the outside angle at B', tone: 'ok' }] },
-      why: 'Draw a line through one corner parallel to the opposite side. The alternate interior angles are equal, so the two bottom angles reappear next to the top angle, and together the three fill a straight line, 180°. For the exterior angle, it and its neighbour make 180° too, so the exterior equals 180° minus the neighbour, which is the other two angles.',
+      formula: { tex: 'A + B + C = 180^\\circ, \\quad \\text{ext} = A + C', note: 'The exterior skips its neighbor.', parts: [{ sym: 'A + B + C', means: 'the three interior angles', tone: 'accent' }, { sym: '\\text{ext}', means: 'the outside angle at B', tone: 'ok' }] },
+      why: 'Draw a line through one corner parallel to the opposite side. The alternate interior angles are equal, so the two bottom angles reappear next to the top angle, and together the three fill a straight line, 180°. For the exterior angle, it and its neighbor make 180° too, so the exterior equals 180° minus the neighbor, which is the other two angles.',
     },
     {
       kind: 'concept',
@@ -743,10 +743,10 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Another way: the exterior angle by the straight line',
       body: 'Skip the Exterior Angle Theorem. Find the same missing angle using only the straight line and the angle sum.',
-      table: { head: ['Step', 'Value'], rows: [['inside neighbour', '180 − 130 = 50°'], ['third angle', '180 − 55 − 50 = 75°']], mark: 1, note: 'The theorem is a shortcut for these two steps.' },
+      table: { head: ['Step', 'Value'], rows: [['inside neighbor', '180 − 130 = 50°'], ['third angle', '180 − 55 − 50 = 75°']], mark: 1, note: 'The theorem is a shortcut for these two steps.' },
       steps: { steps: [
-        { tex: '180 - 130 = 50', text: 'The exterior angle and the interior angle beside it lie on a straight line, so they are a linear pair and add to 180°. The neighbour is 50°.' },
-        { tex: '55 + 50 + x = 180', text: 'Now use the Triangle Angle Sum Theorem. The three interior angles are 55°, the 50° neighbour, and the unknown x.' },
+        { tex: '180 - 130 = 50', text: 'The exterior angle and the interior angle beside it lie on a straight line, so they are a linear pair and add to 180°. The neighbor is 50°.' },
+        { tex: '55 + 50 + x = 180', text: 'Now use the Triangle Angle Sum Theorem. The three interior angles are 55°, the 50° neighbor, and the unknown x.' },
         { tex: 'x = 180 - 55 - 50', text: 'Subtract both known angles from 180 to leave x alone.' },
         { tex: 'x = 75', text: 'Compute 180 − 105 = 75. This matches the Exterior Angle Theorem answer, so the theorem is just a shortcut for these two steps.' },
       ], answer: '75^\\circ' },
@@ -779,14 +779,14 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       head: 'Check the two smallest sides',
       body: 'For the triangle inequality, you only need one check: do the two shortest sides add to more than the longest? If yes, all the other checks pass automatically.',
       art: flow([{ label: 'Find the longest side', color: SKY }, { label: 'Add the other two', color: AMB }, { label: 'Bigger than the longest? Triangle!', color: EMR }], { title: 'One check is enough', caption: 'The other two comparisons always pass.' }),
-      why: 'The longest side is already at least as long as each of the others, so adding any positive length to one side keeps it larger than the longest. That is why the other two checks always pass, and only the check against the longest side can fail.',
+      why: 'The longest side is already at least as long as each of the others, so adding any positive length to it gives a sum bigger than either of the others. That is why the other two checks always pass, and only the check against the longest side can fail.',
     },
     {
       kind: 'trap',
-      head: 'The exterior angle skips its neighbour',
+      head: 'The exterior angle skips its neighbor',
       body: 'An exterior angle equals the two FAR interior angles. The interior angle right beside it is its supplement. Adding the wrong pair gives the wrong answer.',
-      compare: { cols: [{ title: 'Wrong pair', lines: ['Uses the neighbouring angle'], tone: 'bad' }, { title: 'Right pair', lines: ['Uses the two far angles'], tone: 'ok' }] },
-      why: 'The neighbour lies on a straight line with the exterior angle, so the two add to 180° rather than being equal. The exterior angle is only equal to the sum of the other two angles, the ones it does not touch.',
+      compare: { cols: [{ title: 'Wrong pair', lines: ['Uses the neighboring angle'], tone: 'bad' }, { title: 'Right pair', lines: ['Uses the two far angles'], tone: 'ok' }] },
+      why: 'The neighbor lies on a straight line with the exterior angle, so the two add to 180° rather than being equal. The exterior angle is only equal to the sum of the other two angles, the ones it does not touch.',
     },
     {
       kind: 'challenge',
@@ -822,7 +822,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       body: 'AA: two pairs of equal angles. SSS similarity: all three side ratios equal. SAS similarity: two side ratios equal and the angle between them equal.',
       compare: {
         cols: [
-          { title: 'AA test', lines: ['Two equal angles'], tone: 'accent' },
+          { title: 'AA test', lines: ['Two pairs of equal angles'], tone: 'accent' },
           { title: 'SSS ~', lines: ['All side ratios equal'], tone: 'ok' },
           { title: 'SAS ~', lines: ['Two ratios, included angle'], tone: 'warn' },
         ],
@@ -834,7 +834,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       head: 'The scale factor',
       body: 'The scale factor is a new side divided by its matching old side. Every pair of matching sides has the same ratio.',
       formula: { tex: 'k = \\frac{\\text{new side}}{\\text{matching old side}}', note: 'Big over small enlarges; small over big shrinks.', parts: [{ sym: 'k', means: 'the scale factor', tone: 'accent' }, { sym: '\\text{matching}', means: 'sides in the same position', tone: 'ok' }] },
-      why: 'Think of a photocopier set to 150%. Every length on the page is multiplied by the same number, 1.5, so the new length divided by the old length is always 1.5. Dividing undoes the multiplication, which is why the scale factor is new over old.',
+      why: 'Think of a photocopier set to 150%. Every length on the page is multiplied by the same number, 1.5, so the new length divided by the old length is always 1.5. Dividing undoes the multiplication, which is why the scale factor is new over old. Area has two dimensions and both are stretched, so areas are multiplied by k²: sides in the ratio 2 to 3 give areas in the ratio 4 to 9.',
     },
     {
       kind: 'concept',
@@ -881,15 +881,16 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Another way: use the scale factor directly',
-      body: 'Instead of a proportion each time, find the scale factor once, then multiply every small side by it.',
-      table: { head: ['Small side', '× 1.5', 'Big side'], rows: [['4', '× 1.5', '6'], ['8', '× 1.5', '12'], ['10', '× 1.5', '15']], note: 'One scale factor works for every pair.' },
+      head: 'Another way to use k: areas grow by k²',
+      body: 'Two similar triangles have matching sides 4 and 6. The small one has an area of 12 square units. Find the area of the big one without measuring any heights.',
+      table: { head: ['Measure', 'Small', 'Factor', 'Big'], rows: [['base', '4', '× 1.5', '6'], ['height', '6', '× 1.5', '9'], ['area', '12', '× 2.25', '27']], mark: 2, note: 'Two lengths are stretched, so area gets k twice.' },
       steps: { steps: [
-        { tex: 'k = \\frac{6}{4} = 1.5', text: 'Find k from the one pair of matching sides you know, 4 and 6. Divide new over old.' },
-        { tex: '8 \\times 1.5 = 12', text: 'Every side of the big triangle is k times its matching small side, because corresponding sides are proportional. So the side matching 8 is 12.' },
-        { tex: '10 \\times 1.5 = 15', text: 'Do the same for the side of 10. Multiplying by one number is quicker than setting up a new proportion each time.' },
-        { tex: '12 \\div 1.5 = 8', text: 'Check by dividing back. Each big side divided by 1.5 returns its small partner, so the factor is consistent.' },
-      ], answer: '10 \\to 15,\\ 8 \\to 12' },
+        { tex: 'k = \\frac{6}{4} = 1.5', text: 'Find the scale factor for lengths first, new side over matching old side. Every length in the big triangle is 1.5 times its partner.' },
+        { tex: 'k^2 = 1.5 \\times 1.5 = 2.25', text: 'Square it to get the factor for areas. The area ½bh multiplies two lengths, the base and the height, and each one was multiplied by 1.5.' },
+        { tex: '12 \\times 2.25 = 27', text: 'Multiply the small area by 2.25, not by 1.5. The big triangle has an area of 27 square units.' },
+        { tex: '\\tfrac{1}{2}(4)(6) = 12, \\quad \\tfrac{1}{2}(6)(9) = 27', text: 'Check with a real height. If the small triangle has base 4 and height 6, the big one has base 6 and height 9, and the areas are 12 and 27.' },
+        { tex: '\\frac{12}{27} = \\frac{4}{9} = \\frac{2^2}{3^2}', text: 'In ratio form, sides in the ratio 2 : 3 give areas in the ratio 4 : 9. Square both numbers of the side ratio.' },
+      ], answer: '27 \\text{ square units}' },
     },
     {
       kind: 'example',
@@ -938,14 +939,14 @@ export const GEO_SLIDES_U01_07: SlideBank = {
         { tex: 'k = \\frac{12}{3}', text: 'Find the scale factor from the pair of sides you know: the big side 12 over its small partner 3.' },
         { tex: 'k = 4', text: 'Compute 12 ÷ 3 = 4. Every side of the big triangle is 4 times the matching side of the small one.' },
         { tex: '5 \\times 4 = 20', text: 'Multiply the small side 5 by k = 4, since corresponding sides are proportional.' },
-        { tex: '\\tfrac{5}{x} = \\tfrac{3}{12} \\Rightarrow x = 20', text: 'Check with a proportion: 3x = 60, so x = 20. Both methods agree.' },
+        { tex: '\\tfrac{5}{x} = \\tfrac{3}{12} \\Rightarrow x = 20', text: 'Check with a proportion: 3x = 60, so x = 20. Both methods agree. Because the ratio is the same all the way up, a line parallel to one side also splits the other two sides into pieces in the same ratio.' },
       ], answer: '20' },
     },
     {
       kind: 'summary',
       head: 'Similarity, wrapped up',
-      body: 'Similar triangles have equal angles and proportional sides. Prove it with AA, SSS similarity or SAS similarity. Find k as new over old, and solve one consistent proportion.',
-      table: { head: ['Test', 'Needs'], rows: [['AA', 'two equal angles'], ['SSS ~', 'all side ratios equal'], ['SAS ~', 'two ratios and the included angle']] },
+      body: 'Similar triangles have equal angles and proportional sides. Prove it with AA, SSS similarity or SAS similarity. Find k as new over old, and solve one consistent proportion. Areas scale by k².',
+      table: { head: ['Test', 'Needs'], rows: [['AA', 'two pairs of equal angles'], ['SSS ~', 'all side ratios equal'], ['SAS ~', 'two ratios and the included angle']] },
     },
   ],
 };

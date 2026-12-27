@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "GEO.VOL.1",
   "difficulty": 2,
-  "prompt": "A cylindrical water tank has radius $4$ ft and height $10$ ft. What is its volume in cubic feet, rounded to the nearest whole number?",
+  "prompt": "A cylindrical water tank has radius $4$ ft and height $10$ ft. What is its volume in cubic feet? Use the $\\pi$ key on your calculator and round to the nearest whole number.",
   "answerType": "numeric",
   "primaryAnswer": "503",
   "alternativeAnswers": [],

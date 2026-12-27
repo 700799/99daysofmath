@@ -43,13 +43,13 @@
       "steps": [
         "Scaling lengths by $k$ multiplies lengths by $k$, areas by $k^2$, and volumes by $k^3$.",
         "The exponent is just the number of dimensions being measured.",
-        "Doubling gives $\\times 2$, $\\times 4$, $\\times 8$ — and the trap answer is always the one that scaled linearly."
+        "Doubling gives $\\times 2$, $\\times 4$, $\\times 8$ — and the usual mistake is to scale the volume by only $2$."
       ]
     },
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "2 and 4 — the length and area answers — flank the correct 8 in the choices.",
+        "2 and 4 are the factors for length and area, and they are the common wrong answers here.",
         "Volume is three-dimensional, so the factor applies three times: 2³. Match the exponent to the dimension being measured, always."
       ]
     }

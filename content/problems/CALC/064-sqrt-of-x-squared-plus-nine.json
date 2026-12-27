@@ -38,7 +38,7 @@
       "title": "A right-triangle check",
       "steps": [
         "$\\sqrt{x^2 + 9}$ is the hypotenuse of a right triangle with legs $x$ and $3$.",
-        "When $x = 4$ the hypotenuse is $5$. Stretch the leg $x$ by a tiny amount and the hypotenuse grows by about $\\frac{x}{\\text{hyp}} = \\frac{4}{5}$ of that amount — the cosine of the angle at the $3$-leg.",
+        "When $x = 4$ the hypotenuse is $5$. Stretch the leg $x$ by a tiny amount and the hypotenuse grows by about $\\frac{x}{\\text{hyp}} = \\frac{4}{5}$ of that amount — the cosine of the angle between the leg $x$ and the hypotenuse.",
         "Numerically: $\\sqrt{4.01^2 + 9} \\approx 5.0080$, a rise of $0.0080$ for a step of $0.01$: slope $0.80 = \\frac{4}{5}$."
       ]
     }

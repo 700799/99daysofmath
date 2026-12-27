@@ -3,68 +3,67 @@
   "domain": "6.SP",
   "unit": 2,
   "orderInUnit": 4,
-  "standard": "6.SP.A.1",
+  "standard": "6.SP.B.5.c",
   "difficulty": 1,
-  "prompt": "Which is a **statistical** question?",
+  "prompt": "Which value in this data set is an **outlier**: $21, 22, 20, 23, 75$?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "How old is my teacher?",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "How tall are students in our class?",
-      "correct": true
-    },
-    {
-      "id": "C",
-      "label": "What time is it now?",
-      "correct": false
-    },
-    {
-      "id": "D",
-      "label": "How many days in a week?",
-      "correct": false
-    }
-  ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "A statistical question is one where you would need to collect data because the answers vary.",
+  "hint": "An outlier is a value that sits far away from all the others. Picture the values on a number line.",
   "hints": [
     {
       "level": "nudge",
-      "text": "A statistical question is one where you would need to collect data because the answers vary."
+      "text": "An outlier is a value that sits far away from all the others. Picture the values on a number line."
     },
     {
       "level": "guide",
-      "text": "Test each choice by asking whether everyone would give the same answer. Three choices have one fixed answer; look for the one about a whole group of people."
+      "text": "Most of these values are packed together in the low twenties. Look for the one that is not near them."
     },
     {
       "level": "reveal",
-      "text": "The answer is B, \"How tall are students in our class?\", because heights differ from student to student."
+      "text": "The value $75$ is more than $50$ away from every other value, so it is the outlier, choice D."
     }
   ],
   "explanation": [
-    "A statistical question anticipates variability, meaning the data collected will not all be the same.",
-    "The teacher's age, the time right now, and the days in a week each have one fixed answer, so A, C and D are not statistical.",
-    "Heights differ across the students in a class, so choice B is the statistical question."
+    "Put the values in order to see them more clearly: $20, 21, 22, 23, 75$.",
+    "The first four are only $1$ apart from each other.",
+    "Then there is a jump of $75 - 23 = 52$ to the last value, so $75$ is the outlier, choice D."
   ],
   "alternativeExplanations": [
     {
-      "title": "Imagine collecting the answers",
+      "title": "See what each value does to the group",
       "steps": [
-        "Picture asking each question and writing down every answer you would collect.",
-        "For A, C and D the list is a single number: one age, one clock time, and $7$ days.",
-        "For B you would write a different height for almost every student, giving a whole list of numbers to plot.",
-        "Only the heights make a data set that varies, so the statistical question is choice B."
+        "Take away $75$ and the rest fit between $20$ and $23$, a tight group.",
+        "Take away any other value instead and the data still stretches past $70$.",
+        "The value that stretches the data is $75$, so it is the outlier, choice D."
       ]
     }
   ],
   "tags": [
-    "statistical-question"
+    "outlier"
   ],
-  "estimatedSeconds": 45
+  "estimatedSeconds": 45,
+  "choices": [
+    {
+      "id": "A",
+      "label": "$20$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$21$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$23$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$75$",
+      "correct": true
+    }
+  ]
 }

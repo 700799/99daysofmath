@@ -10,17 +10,17 @@
   "choices": [
     {
       "id": "A",
-      "label": "Exactly one",
+      "label": "No solutions",
       "correct": false
     },
     {
       "id": "B",
-      "label": "Exactly two",
+      "label": "Exactly one",
       "correct": false
     },
     {
       "id": "C",
-      "label": "No solutions",
+      "label": "Exactly two",
       "correct": false
     },
     {

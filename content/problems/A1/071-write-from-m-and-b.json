@@ -11,7 +11,9 @@
   "alternativeAnswers": [
     "y=5x+1",
     "5x + 1",
-    "5x+1"
+    "5x+1",
+    "y = 1 + 5x",
+    "1 + 5x"
   ],
   "acceptanceMode": "normalized",
   "hint": "The form $y = mx + b$ has one place for the slope and one place for the $y$-intercept.",

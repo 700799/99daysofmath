@@ -1,0 +1,65 @@
+{
+  "id": "CALC.160",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 10,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 3,
+  "prompt": "A drone flies along a straight line with velocity $v(t) = 2^t - 4$ meters per second for $0 \\le t \\le 3$ seconds. What total distance does it fly, in meters? Round your answer to three decimal places.",
+  "answerType": "numeric",
+  "primaryAnswer": "5.443",
+  "alternativeAnswers": [],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.001,
+  "hint": "Find the moment when the velocity is zero. Then integrate on each side of it and add the sizes.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $v(t) = t - 1$ on $[0, 3]$. It turns at $t = 1$. It moves back $\\frac{1}{2}$ meter, then forward $2$ meters, so the distance is $2.5$ meters, although the displacement is only $1.5$ meters."
+    },
+    {
+      "level": "nudge",
+      "text": "Find the moment when the velocity is zero. Then integrate on each side of it and add the sizes."
+    },
+    {
+      "level": "guide",
+      "text": "The velocity is zero when $2^t = 4$, so split at $t = 2$. An antiderivative is $F(t) = \\frac{2^t}{\\ln 2} - 4t$. The distance is $\\left(F(0) - F(2)\\right) + \\left(F(3) - F(2)\\right)$."
+    },
+    {
+      "level": "reveal",
+      "text": "The total distance the drone flies is $4 + \\frac{1}{\\ln 2} \\approx 5.443$ meters."
+    }
+  ],
+  "explanation": [
+    "Total distance is $\\int_0^3 |v(t)|\\,dt$. Since $2^t = 4$ at $t = 2$, the drone moves backward before $t = 2$ and forward after it.",
+    "Integrating $2^t$ means dividing by $\\ln 2$, so an antiderivative of the velocity is $F(t) = \\frac{2^t}{\\ln 2} - 4t$.",
+    "On $[0, 2]$ the change is $\\frac{4 - 1}{\\ln 2} - 8 = \\frac{3}{\\ln 2} - 8 \\approx -3.672$. On $[2, 3]$ the change is $\\frac{8 - 4}{\\ln 2} - 4 = \\frac{4}{\\ln 2} - 4 \\approx 1.771$.",
+    "Add the sizes: $\\left(8 - \\frac{3}{\\ln 2}\\right) + \\left(\\frac{4}{\\ln 2} - 4\\right) = 4 + \\frac{1}{\\ln 2} \\approx 5.443$. The drone flies about $5.443$ meters."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Displacement plus the correction",
+      "steps": [
+        "The displacement is $\\int_0^3 (2^t - 4)\\,dt = \\frac{7}{\\ln 2} - 12 \\approx -1.901$ meters, so the drone ends behind its start.",
+        "The backward stretch from $0$ to $2$ covers $8 - \\frac{3}{\\ln 2} \\approx 3.672$ meters, and displacement counted it as negative.",
+        "Add that length back twice: $-1.901 + 2(3.672) \\approx 5.443$ meters of total distance."
+      ]
+    },
+    {
+      "title": "Areas between a curve and a line",
+      "steps": [
+        "The speed is the vertical gap between the curve $y = 2^t$ and the line $y = 4$, so the distance is the area between them from $0$ to $3$.",
+        "Before $t = 2$ the line is on top, and the area is $8 - \\frac{3}{\\ln 2} \\approx 3.672$. After $t = 2$ the curve is on top, and the area is $\\frac{4}{\\ln 2} - 4 \\approx 1.771$.",
+        "The two areas add up to $4 + \\frac{1}{\\ln 2}$, which is about $5.443$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "total-distance",
+    "exponential",
+    "motion",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150
+}

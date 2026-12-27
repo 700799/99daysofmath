@@ -5,11 +5,12 @@
   "orderInUnit": 1,
   "standard": "6.RP.A.2",
   "difficulty": 1,
-  "prompt": "A car travels $180$ miles in $3$ hours. What is the speed in **miles per hour**?",
+  "prompt": "A bus travels $220$ miles in $4$ hours. What is the speed in **miles per hour**?",
   "answerType": "numeric",
-  "primaryAnswer": "60",
+  "primaryAnswer": "55",
   "alternativeAnswers": [
-    "60 mph"
+    "55 mph",
+    "55 miles per hour"
   ],
   "acceptanceMode": "normalized",
   "hint": "Speed tells how far something moves in one unit of time. Here the unit of time is one hour.",
@@ -20,26 +21,26 @@
     },
     {
       "level": "guide",
-      "text": "Divide the distance by the time to get the miles for each hour: work out $180 \\div 3$."
+      "text": "Divide the distance by the time to get the miles for each hour: work out $220 \\div 4$."
     },
     {
       "level": "reveal",
-      "text": "$180 \\div 3 = 60$, so the speed is $60$ miles per hour."
+      "text": "$220 \\div 4 = 55$, so the speed of the bus is $55$ miles per hour."
     }
   ],
   "explanation": [
     "Speed is distance divided by time, because it measures the distance covered in each hour.",
-    "Put in the numbers from the problem: $180 \\text{ miles} \\div 3 \\text{ hours}$.",
-    "Use the easier fact $18 \\div 3 = 6$ to see that $180 \\div 3$ is $60$.",
-    "The car's speed is $60$ miles per hour."
+    "Put in the numbers from the problem: $220 \\text{ miles} \\div 4 \\text{ hours}$.",
+    "Split $220$ into $200 + 20$, because both pieces are easy to divide by $4$. They give $50$ and $5$, so $220 \\div 4 = 55$.",
+    "The speed of the bus is $55$ miles per hour."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Halve the trip twice",
       "steps": [
-        "Guess a speed and test it by multiplying by the $3$ hours, since speed times time gives distance.",
-        "A guess of $50$ gives $50 \\times 3 = 150$ miles, which is too short, so try $60$.",
-        "The check $60 \\times 3 = 180$ matches the trip, so the speed is $60$ miles per hour."
+        "Half of the $4$ hours is $2$ hours, and at a steady speed half the time covers half the miles, $110$.",
+        "Halve again: in $1$ hour the bus covers half of $110$ miles, which is $55$ miles.",
+        "The distance for one hour is the speed, so the bus goes $55$ miles per hour."
       ]
     }
   ],

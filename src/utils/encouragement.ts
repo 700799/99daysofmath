@@ -156,7 +156,7 @@ const CHALLENGE_STICKERS: StickerDef[] = [
 
 export const UNIT_COUNT_BY_DOMAIN: Record<Domain, number> = {
   '5.F': 16,
-  '6.RP': 10,
+  '6.RP': 11,
   '6.NS': 10,
   '6.EE': 10,
   '6.G': 10,
@@ -167,7 +167,7 @@ export const UNIT_COUNT_BY_DOMAIN: Record<Domain, number> = {
   TRIG: 14,
   PC: 14,
   SAT: 18,
-  CALC: 14,
+  CALC: 17,
   STAT: 14,
   ODDS: 12,
 };

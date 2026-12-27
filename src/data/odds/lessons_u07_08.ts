@@ -22,7 +22,7 @@ export const ODDS_LESSONS_U07_08: Lesson[] = [
     ],
     practice: [
       { q: 'The Owls scored 300 points and allowed 100. Using win% ≈ S² ÷ (S² + A²), what win% does the formula predict? Give a decimal.', answers: ['0.9', '0.90', '90%', '9/10'], steps: ['Only the ratio matters, and 300 to 100 is the same as 3 to 1.', 'Square each number in the ratio to get 9 and 1.', 'The total of the two squares is 9 + 1 = 10.', 'The scored share of that total is 9 ÷ 10 = 0.9.'] },
-      { q: 'A team has a Pythagorean win% of 0.64 and has played 25 games. How many wins does the formula expect?', answers: ['16'], steps: ['Expected wins come from multiplying the win% by the games played.', 'Set up the product for this team as 0.64 × 25.', 'A quarter of 64 is 16, and 25 is a quarter of 100.', 'So the formula expects this team to have 16 wins.'] },
+      { q: 'A team has a Pythagorean win% of 0.64 and has played 25 games. How many wins does the formula expect?', answers: ['16'], steps: ['Expected wins come from multiplying the win% by the games played.', 'Set up the product for this team as 0.64 × 25.', 'Since 25 is a quarter of 100, the product is a quarter of 64, which is 16.', 'So the formula expects this team to have 16 wins.'] },
     ],
     watchOut: 'Square BEFORE you divide. 400 ÷ (400 + 300) ≈ 0.57 is only the share of points; the Pythagorean win% is 400² ÷ (400² + 300²) = 0.64. And the bottom is a SUM of squares, never S² ÷ A².',
   },

@@ -5,48 +5,50 @@
   "orderInUnit": 6,
   "standard": "6.NS.C.7.a",
   "difficulty": 2,
-  "prompt": "Order from **least to greatest**: $0.3,\\ \\frac{1}{2},\\ 0.25$ (separate with commas).",
+  "prompt": "Order from **least to greatest**: $-0.3,\\ -\\frac{1}{2},\\ 0.25$ (separate with commas).",
   "answerType": "short-text",
-  "primaryAnswer": "0.25, 0.3, 1/2",
+  "primaryAnswer": "-1/2, -0.3, 0.25",
   "alternativeAnswers": [
-    "0.25,0.3,1/2",
-    "0.25, 0.3, 0.5"
+    "-1/2,-0.3,0.25",
+    "-0.5,-0.3,0.25",
+    "-.5,-.3,.25",
+    "-1/2,-.3,.25"
   ],
   "acceptanceMode": "exact",
-  "hint": "The list mixes decimals and a fraction. Put every number in the same form before you try to order them.",
+  "hint": "Sort the numbers by sign first. Then put the ones with the same sign into the same form.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The list mixes decimals and a fraction. Put every number in the same form before you try to order them."
+      "text": "Sort the numbers by sign first. Then put the ones with the same sign into the same form."
     },
     {
       "level": "guide",
-      "text": "Change $\\tfrac{1}{2}$ to $0.5$. Then give each decimal two places, $0.30$, $0.50$ and $0.25$, and compare them like whole numbers of hundredths."
+      "text": "$0.25$ is the only positive number, so it is the greatest. Write $-\\frac{1}{2}$ as $-0.5$ and decide whether $-0.5$ or $-0.3$ is farther left."
     },
     {
       "level": "reveal",
-      "text": "$0.25 < 0.3 < 0.5$, so the order from least to greatest is $0.25,\\ 0.3,\\ \\tfrac{1}{2}$."
+      "text": "$-0.5 < -0.3 < 0.25$, so the order from least to greatest is $-\\frac{1}{2},\\ -0.3,\\ 0.25$."
     }
   ],
   "explanation": [
-    "Convert the fraction to a decimal so all three numbers match: $\\tfrac{1}{2} = 0.5$.",
-    "Write each number with two decimal places: $0.30$, $0.50$ and $0.25$.",
-    "Compare the hundredths: $25$ is less than $30$, and $30$ is less than $50$.",
-    "From least to greatest the order is $0.25,\\ 0.3,\\ \\tfrac{1}{2}$."
+    "Every negative number is less than every positive number, so $0.25$ is the greatest and goes last.",
+    "Change the fraction to a decimal to compare the two negatives: $-\\frac{1}{2} = -0.5$.",
+    "$-0.5$ is farther from zero than $-0.3$, so it is farther left on the number line and is the least.",
+    "From least to greatest the order is $-\\frac{1}{2},\\ -0.3,\\ 0.25$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Think in cents",
+      "title": "Think of temperatures",
       "steps": [
-        "Read each number as part of a dollar: $0.3$ is $30$ cents, $\\frac{1}{2}$ is $50$ cents and $0.25$ is $25$ cents.",
-        "Put the amounts of cents in order from smallest to largest: $25$, then $30$, then $50$.",
-        "Change them back to the way they were written to get $0.25,\\ 0.3,\\ \\frac{1}{2}$."
+        "Read the numbers as temperatures. Half a degree below zero is colder than three tenths of a degree below zero.",
+        "The only temperature above zero is $0.25$, so it is the warmest of the three.",
+        "From coldest to warmest the list is $-\\frac{1}{2},\\ -0.3,\\ 0.25$."
       ]
     }
   ],
   "tags": [
     "order",
-    "fraction-decimal"
+    "negative-rational"
   ],
   "estimatedSeconds": 65
 }

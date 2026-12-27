@@ -36,10 +36,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Estimate to check",
+      "title": "Make a whole mile first",
       "steps": [
-        "$\\frac{3}{4}$ is a bit less than $1$ and $\\frac{5}{8}$ is a bit more than $\\frac{1}{2}$.",
-        "The sum should land between $1$ and $1\\frac{1}{2}$ — and $1\\frac{3}{8}$ does ✓"
+        "Ana needs $\\frac{1}{4}$ mile more to turn $\\frac{3}{4}$ mile into $1$ whole mile, and $\\frac{1}{4} = \\frac{2}{8}$.",
+        "Take that $\\frac{2}{8}$ out of the $\\frac{5}{8}$ mile, which leaves $\\frac{5}{8} - \\frac{2}{8} = \\frac{3}{8}$ mile.",
+        "One whole mile and $\\frac{3}{8}$ more is $1\\frac{3}{8}$ miles, which is the same as $\\frac{11}{8}$ miles."
       ]
     }
   ],

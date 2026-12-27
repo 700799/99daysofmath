@@ -42,7 +42,7 @@
       "title": "Predict the direction first",
       "steps": [
         "Removing a value *above* the mean pulls the mean down; removing one below pushes it up.",
-        "Here $22 > 15$, so the new mean must be below $15$ — which rules out any choice at or above it.",
+        "Here $22 > 15$, so the new mean must be below $15$ — so any answer at or above $15$ must be a mistake.",
         "Predicting the direction before computing turns a calculation into a check."
       ]
     },

@@ -19,7 +19,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
       kind: 'concept',
       head: 'Law of Sines: partners across the room',
       body: 'Every side has a partner — the angle sitting ACROSS from it. The law says a ÷ sin A = b ÷ sin B = c ÷ sin C. Reach for it when you already have one complete PAIR: a side and the angle facing it.',
-      why: 'Draw a straight line from corner C down to side c, meeting it at a right angle, with height h. In the two right triangles h = b sin A and also h = a sin B. Setting these equal gives b sin A = a sin B, which rearranges to a ÷ sin A = b ÷ sin B. Bigger angles face bigger sides, and the sine ratio is the exact scale linking them.',
+      why: 'Draw a straight line from corner C down to side c, meeting it at a right angle, with height h. In the two right triangles h = b sin A and also h = a sin B. Setting these equal gives b sin A = a sin B, which rearranges to a ÷ sin A = b ÷ sin B. Bigger angles face bigger sides, and the sine ratio is the exact scale linking them. One warning when you use it to find an ANGLE: 30° and 150° have the same sine, so there can be two possible angles to check.',
       formula: {
         tex: '\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C}',
         note: 'Each side is paired with the angle OPPOSITE it — never the one next to it.',
@@ -35,7 +35,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
       head: 'Law of Cosines: Pythagoras plus a fix',
       body: 'The rule is c² = a² + b² − 2ab × cos C. The first part is plain old Pythagoras. The last part is a CORRECTION, and it fixes the answer when the corner is not square.',
       why: 'Test the correction on sides 3 and 8. With a right angle the far side is the square root of 73, about 8.5. With 60° the correction subtracts 24 and the side shrinks to 7. With 120° the cosine is negative, so subtracting adds 24 and the side grows to the square root of 97, about 9.8. The cosine term measures how far the corner is open.',
-      art: triangle({ A: 'θ', B: 'B', C: 'C', a: 'a', b: 'b', c: 'c', shape: [[70, 200], [330, 200], [210, 80]], title: 'Two sides and the angle BETWEEN them', caption: 'It is a² + b² with a correction term for the angle. When that angle is 90° the correction vanishes.' }),
+      art: triangle({ A: 'A', B: 'B', C: 'C', a: 'a', b: 'b', c: 'c = ?', shape: [[70, 200], [330, 200], [210, 80]], title: 'Angle C sits BETWEEN sides a and b', caption: 'It is a² + b² with a correction term for the angle C. When that angle is 90° the correction vanishes.' }),
       formula: {
         tex: 'c^{2} = a^{2} + b^{2} - 2ab\\cos C',
         note: 'Pythagoras with a correction term. If C is 90°, cos C is 0 and the fix vanishes.',
@@ -56,7 +56,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
           { title: 'Law of Sines', tex: 'ASA \\cdot AAS \\cdot SSA', lines: ['You have a side AND', 'the angle facing it'], tone: 'ok' },
           { title: 'Law of Cosines', tex: 'SAS \\cdot SSS', lines: ['No matching pair', 'Two sides and the corner'], tone: 'accent' },
         ],
-        note: 'One question decides it: do you already have a side paired with its opposite angle?',
+        note: 'Do you already have a side paired with its opposite angle? With SSA (two sides and an angle not between them) there can be two different triangles, so check both.',
       },
     },
     {
@@ -91,7 +91,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'example',
       head: 'Two friends spot a drone',
-      body: 'Two friends stand 100 m apart. Friend A sights a drone at 30° and friend B sights it at 60°, so the angle at the drone is 90°. How far is the drone from friend B?',
+      body: 'Two friends stand 100 m apart, and a drone hovers above the line between them. Friend A sights it at an elevation of 30° and friend B at 60°, so the angle at the drone is 90°. How far is the drone from friend B?',
       steps: {
         steps: [
           { tex: '180^{\\circ} - 30^{\\circ} - 60^{\\circ} = 90^{\\circ}', text: 'First find the angle at the drone. The three angles of any triangle add to 180°, so the drone corner is 180 − 30 − 60 = 90°.' },
@@ -191,13 +191,13 @@ export const PC_SLIDES_U12_14: SlideBank = {
       kind: 'protip',
       head: 'Label the picture before you compute',
       body: 'Sketch the triangle and write each side right across from its own angle. If two angles are known, fill in the third first — the three must total 180°, and that free angle often completes the pair you need. Then check what you have: a matching pair, SAS, or SSS. The label step tells you which tool to grab, and it takes ten seconds.',
-      art: triangle({ A: '40°', B: '75°', a: '?', c: '10', caption: 'Mark every known value ON the sketch — the matching pair then jumps out.' }),
+      art: triangle({ A: '40°', B: '75°', a: '?', c: '10', shape: [[90, 215], [290, 215], [253, 78]], caption: 'Mark every known value ON the sketch — the matching pair then jumps out.' }),
     },
     {
       kind: 'trap',
       head: 'Trap: the angle must be BETWEEN',
       body: 'In c² = a² + b² − 2ab cos C, the angle C has to sit between the two sides you squared. Grab a different corner and every number after that is wrong. Check the picture: does that angle really touch both a and b?',
-      art: triangle({ A: 'θ', B: 'B', C: 'C', a: 'side 2', c: 'side 1', title: 'The angle sits where the two sides meet', caption: 'Law of Cosines only works when the known angle is the corner the two known sides form.' }),
+      art: triangle({ C: 'θ', a: 'side 1', b: 'side 2', c: 'side you want', title: 'The angle sits where the two sides meet', caption: 'Law of Cosines only works when the known angle is the corner the two known sides form.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\cos(\\text{any angle})', lines: ['Grabs a corner at random', 'Answer is nonsense'], tone: 'bad' },
@@ -208,7 +208,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: how much does the shortcut save?',
-      body: 'The boat sails 5 km, turns 120°, then sails 16 km. How much shorter is the straight route home than the trip it actually sailed?',
+      body: 'The boat sails 5 km, turns so the inside angle is 120°, then sails 16 km. How much shorter is the straight route home than the trip it actually sailed?',
       steps: {
         steps: [
           { tex: '5 + 16 = 21', text: 'Add the two legs to find the distance the boat actually sailed. Both legs count, since it travelled along each one.' },
@@ -236,7 +236,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Sequences & series',
-      body: 'Today you will find any term of a pattern without listing them all. Then you will ADD a whole list in one line. One trick from a nine-year-old does most of the work.',
+      body: 'Today you will find any term of a pattern without listing them all. Then you will ADD a whole list in one line. One trick from a famous story about a schoolboy does most of the work.',
       art: flow([{ label: 'Same jump: arithmetic', color: SKY }, { label: 'Same multiplier: geometric', color: AMB }, { label: 'A series adds them up', color: EMR }], { title: 'Two patterns, one sum' }),
     },
     { kind: 'concept', head: 'A list with a rule', body: 'A SEQUENCE is an ordered list where a rule makes the next item. 3, 7, 11, 15 is a sequence. Order matters — the third term is the third one, always.',
@@ -281,8 +281,17 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'concept',
       head: 'A series is the SUM',
-      body: 'A sequence is the list; a SERIES is the total when you add the list up. Adding one at a time works but is slow. For arithmetic lists you can PAIR THE ENDS and finish in one line.',
-      why: 'In an arithmetic list, the first and last terms, the second and second-last, and so on all have the same total, because one end goes up by d exactly as the other goes down by d. Equal pair totals mean a long addition collapses into one multiplication: the number of pairs times the pair total.',
+      body: 'A sequence is the list; a SERIES is the total when you add the list up. Adding one at a time works but is slow. For arithmetic lists you can PAIR THE ENDS and finish in one line. Geometric lists have a one-line rule of their own.',
+      formula: {
+        tex: 'S_n = a_1 \\cdot \\dfrac{r^{n} - 1}{r - 1}',
+        note: 'The geometric rule, for r not equal to 1. Try 2 + 4 + 8: it gives 2 × (8 − 1) ÷ (2 − 1) = 14.',
+        parts: [
+          { sym: 'a_1', means: 'the first term of the geometric list', tone: 'accent' },
+          { sym: 'r', means: 'the number you multiply by each step', tone: 'ok' },
+          { sym: 'n', means: 'how many terms you are adding', tone: 'warn' },
+        ],
+      },
+      why: 'In an arithmetic list, the first and last terms, the second and second-last, and so on all have the same total, because one end goes up by d exactly as the other goes down by d. Equal pair totals mean a long addition collapses into one multiplication: the number of pairs times the pair total. For a geometric list, multiply the sum by r and subtract: doubling 2 + 4 + 8 gives 4 + 8 + 16, and taking away the original leaves only 16 − 2 = 14.',
       art: tape([{ label: 'terms', boxes: 5, each: '+', color: SKY }, { label: 'the sum', boxes: 1, each: 'S', color: EMR }], { total: 'a series is one number, not a list', title: 'Sequence lists, series totals', caption: 'The sequence is the row of terms. The series is what you get when you add them all up.' }),
       compare: {
         cols: [
@@ -337,18 +346,19 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'example',
       head: 'Gauss and the numbers 1 to 100',
-      body: 'His teacher wanted quiet, so she told the class to add 1 + 2 + 3 + … + 100. Nine-year-old Carl Gauss answered in seconds. What did he notice?',
+      body: 'The story goes that a teacher told the class to add 1 + 2 + 3 + … + 100 to keep them busy. Young Carl Gauss answered in seconds. What did he notice?',
       formula: {
         tex: 'S_n = \\dfrac{n(a_1 + a_n)}{2}',
         note: 'Pair the first with the last, the second with the second-last — every pair has the same total.',
       },
-      art: numberLine(1, 9, [
+      art: numberLine(1, 10, [
           { at: 1, label: '1', color: SKY },
-          { at: 9, label: '9', color: SKY },
+          { at: 10, label: '10', color: SKY },
           { at: 2, label: '2', color: AMB },
-          { at: 8, label: '8', color: AMB },
+          { at: 9, label: '9', color: AMB },
           { at: 5, label: '5', color: EMR },
-        ], { step: 1, title: 'pair the ends: every pair makes 10', caption: 'Gauss was only nine years old — fold the list in half and add.' }),
+          { at: 6, label: '6', color: EMR },
+        ], { step: 1, title: 'a short list, 1 to 10: every pair makes 11', caption: 'Fold the list in half: 1 meets 10, 2 meets 9, and 5 meets 6. Five pairs of 11 make 55.' }),
       steps: {
         steps: [
           { tex: '1 + 100 = 2 + 99 = 3 + 98 = 101', text: 'Pair the first number with the last, the second with the second-last, and so on. Every pair totals 101, because one number goes up by 1 exactly as the other goes down by 1.' },
@@ -438,7 +448,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: the (n − 1), not n',
-      body: 'Term 10 of "start at 5, add 4" is NOT 5 + 10(4) = 45. The first term has taken zero jumps, so term 10 has taken only nine: 5 + 9(4) = 41. Every off-by-one error in this unit comes from this one spot.',
+      body: 'Term 10 of "start at 5, add 4" is NOT 5 + 10(4) = 45. The first term has taken zero jumps, so term 10 has taken only nine: 5 + 9(4) = 41. Most off-by-one errors in this unit come from this one spot.',
       compare: {
         cols: [
           { title: 'Wrong', tex: 'a_n = a_1 + nd', lines: ['Overshoots by one jump', 'a₁ comes out wrong'], tone: 'bad' },
@@ -465,7 +475,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'summary',
       head: 'List it, jump to it, add it',
-      body: 'Arithmetic adds d: term n = first + (n − 1)d. Geometric multiplies by r: term n = first × r^(n−1). To add an arithmetic list, pair the ends: n × (first + last) ÷ 2. And a shrinking list can add up to a finite number — which is a limit in disguise.',
+      body: 'Arithmetic adds d: term n = first + (n − 1)d. Geometric multiplies by r: term n = first × r^(n−1). To add an arithmetic list, pair the ends: n × (first + last) ÷ 2. And a shrinking geometric list can add up to a finite number — which is a limit in disguise.',
       formula: {
         tex: '\\begin{gathered} a_n = a_1 + (n-1)d \\\\ a_n = a_1 r^{\\,n-1} \\\\ S_n = \\tfrac{n(a_1 + a_n)}{2} \\end{gathered}',
         parts: [
@@ -524,7 +534,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'concept',
       head: '0 ÷ 0 is a signal, not an answer',
-      body: 'When substituting gives 0 ÷ 0, the problem is not broken — it is telling you a factor cancels. Factor the top, cancel the shared piece, and substitute again. What you found is a HOLE in the graph.',
+      body: 'When substituting gives 0 ÷ 0, the problem is not broken. In a fraction of polynomials, it is telling you a factor cancels. Factor the top, cancel the shared piece, and substitute again. What you found is a HOLE in the graph.',
       why: 'The fraction 0 ÷ 0 could mean anything, because 0 = 0 × any number. Both parts vanish at x = 3 only because both contain the factor (x − 3). For every x near 3 but not equal to 3, that factor divides to 1, so the fraction equals the simpler x + 3, which you can evaluate at 3.',
       art: funcGraph([{ f: (x) => x + 3, label: '(x² − 9) ÷ (x − 3)' }], { range: { x: [-1, 6], y: [0, 10] }, points: [{ x: 3, y: 6, label: 'limit is 6', hollow: true, color: ROSE }], title: 'Cancel the factor and the answer appears', caption: 'The point at x = 3 is missing, but the curve either side heads straight for 6.' }),
       steps: {
@@ -691,13 +701,13 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: average is not the same as instant',
-      body: 'A 60 km/h trip average tells you nothing about any single second — you stopped at lights and sped up on the highway. Only shrinking the time window to almost nothing pins down the speedometer. Never report the trip average as the instant speed.',
+      body: 'A 60 km/h trip average does not tell you the speed at any single second — you may have stopped at lights and sped up on the highway. Only shrinking the time window to almost nothing pins down the speedometer. Never report the trip average as the instant speed.',
       compare: {
         cols: [
           { title: 'Average', tex: '\\tfrac{\\Delta y}{\\Delta x}', lines: ['Over a whole trip', 'A line through 2 points'], tone: 'accent' },
           { title: 'Instant', tex: 'h \\to 0', lines: ['At one moment', 'The speedometer reading'], tone: 'ok' },
         ],
-        note: 'A 60 mph average can hide a stop and a sprint. Only shrinking the gap gives the instant.',
+        note: 'A 60 km/h average can hide a stop and a sprint. Only shrinking the gap gives the instant.',
       },
     },
     {

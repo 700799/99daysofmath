@@ -35,10 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Watch the zero",
+      "title": "Split the big number",
       "steps": [
-        "The $0$ in the tens place of $203$ is not a mistake — it means zero tens.",
-        "In the standard algorithm you still write a $0$ in that column so the other digits stay lined up."
+        "Break $203$ into $200 + 3$, because each piece is easy to multiply by $12$.",
+        "Multiply each piece by $12$ on its own: $200 \\times 12 = 2400$ and $3 \\times 12 = 36$.",
+        "Add the two pieces to get $2400 + 36 = 2436$. The $0$ in $203$ means zero tens, so there is no tens piece to add."
       ]
     }
   ],

@@ -31,7 +31,7 @@ export const HS_STORIES: Story[] = [
     beats: [
       {
         head: 'Too fast to time',
-        body: 'Around 1600, in Pisa, Galileo wanted to know how things fall. Aristotle had said heavy things fall faster, and everyone believed him. But a falling stone is over in a blink, and there were no stopwatches. So Galileo slowed gravity down: he rolled a bronze ball along a smooth, gently sloped wooden ramp.',
+        body: 'In the early 1600s, in Padua, Galileo wanted to know how things fall. Aristotle had said heavy things fall faster, and most people believed him. But a falling stone is over in a blink, and there were no stopwatches. So Galileo slowed gravity down: he rolled a bronze ball along a smooth, gently sloped wooden ramp.',
         figure: draw(
           'A gently sloped ramp with a ball at the top and distance marks along it',
           line(40, 250, 360, 250, DIM, 3) +
@@ -44,7 +44,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'A clock made of water',
-        body: 'To time the ball he let water run from a big jar through a thin pipe into a cup while the ball rolled. When the ball reached a mark, he pinched the pipe. Then he weighed the water. More water meant more time. He repeated each roll a hundred times to be sure of the numbers.',
+        body: 'To time the ball he let water run from a big jar through a thin pipe into a cup while the ball rolled. When the ball reached a mark, he pinched the pipe. Then he weighed the water. More water meant more time. He wrote that he repeated the rolls a full hundred times to be sure of the numbers.',
         figure: draw(
           'A tall jar draining through a pipe into a cup on a balance scale',
           `<rect x="60" y="60" width="90" height="150" rx="8" fill="none" stroke="${INK}" stroke-width="3"/>` +
@@ -96,8 +96,8 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'The formula',
-        body: 'Distance equals a constant times the time squared. That constant depends on how steep the ramp is; on a vertical drop it is about 4.9 metres per second squared. Because the time is squared, this is a quadratic. It was the first law of motion ever written as an equation.',
-        figure: tex(['d = k\\,t^2', 'd(1) = k,\\; d(2) = 4k,\\; d(3) = 9k', 'd = 4.9\\,t^2 \\text{ (straight down, metres)}'], 'Square the time, and the distance follows'),
+        body: 'Distance equals a constant times the time squared. That constant depends on how steep the ramp is; on a vertical drop it is about 4.9 meters per second squared. Because the time is squared, this is a quadratic. Galileo wrote it in words and ratios; we write it as an equation. It was one of the first laws of motion.',
+        figure: tex(['d = k\\,t^2', 'd(1) = k,\\; d(2) = 4k,\\; d(3) = 9k', 'd = 4.9\\,t^2 \\text{ (straight down, meters)}'], 'Square the time, and the distance follows'),
       },
       {
         head: 'The shape of a throw',
@@ -160,7 +160,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'A pole with a shadow',
-        body: 'In Alexandria, on the same day at the same hour, a vertical pole did cast a shadow. Eratosthenes measured the angle between the pole and the sunbeam: about 7.2 degrees. Same Sun, same moment, different angle. The only explanation was that the ground itself was curved.',
+        body: 'In Alexandria, on the same day at the same hour, a vertical pole did cast a shadow. Eratosthenes measured the angle between the pole and the sunbeam: about 7.2 degrees. Same Sun, same moment, different angle. The Greeks already believed the Earth was round, and a curved Earth explained it.',
         figure: draw(
           'A vertical pole in Alexandria casting a short shadow, with the 7.2 degree angle between pole and sunbeam marked',
           line(40, 250, 360, 250, DIM, 4) +
@@ -176,7 +176,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Sunbeams are parallel',
-        body: 'The Sun is so far away that its rays reach the Earth side by side, parallel. So the beam that went down the well in Syene and the beam that made the shadow in Alexandria were parallel lines, meeting a curved surface at two different places 800 kilometres apart.',
+        body: 'The Sun is so far away that its rays reach the Earth side by side, parallel. So the beam that went down the well in Syene and the beam that made the shadow in Alexandria were parallel lines, meeting a curved surface at two different places 800 kilometers apart.',
         figure: draw(
           'Parallel sun rays arriving at a curved Earth, one straight down a well, one at an angle to a pole',
           `<path d="M 40 300 Q 200 60 360 300" fill="none" stroke="${SKY}" stroke-width="4"/>` +
@@ -190,9 +190,9 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'The transversal',
-        body: 'Extend the pole in Alexandria down through the Earth to its centre; do the same for the well. Those two lines meet at the centre. The pole’s line crosses both parallel sunbeams, so it is a transversal, and alternate interior angles are equal. The angle at the centre of the Earth is 7.2 degrees too.',
+        body: 'Extend the pole in Alexandria down through the Earth to its center; do the same for the well. Those two lines meet at the center. The pole’s line crosses both parallel sunbeams, so it is a transversal, and alternate interior angles are equal. The angle at the center of the Earth is 7.2 degrees too.',
         figure: draw(
-          'A cross-section of the Earth with two parallel rays, two radii meeting at the centre, and the equal 7.2 degree angles marked at the pole and at the centre',
+          'A cross-section of the Earth with two parallel rays, two radii meeting at the center, and the equal 7.2 degree angles marked at the pole and at the center',
           `<circle cx="200" cy="200" r="130" fill="none" stroke="${SKY}" stroke-width="3"/>` +
             `<circle cx="200" cy="200" r="5" fill="${INK}"/>` +
             line(200, 200, 200, 30, INK, 3) +
@@ -204,13 +204,13 @@ export const HS_STORIES: Story[] = [
             label(255, 60, '7.2°', { size: 14, fill: OK }) +
             label(228, 150, '7.2°', { size: 14, fill: OK }) +
             label(200, 300, 'alternate interior angles are equal', { size: 13, fill: OK }) +
-            label(200, 226, 'centre', { size: 12, fill: DIM }),
+            label(200, 226, 'center', { size: 12, fill: DIM }),
         ),
       },
       {
         head: 'One fiftieth of a circle',
         body: 'A full circle is 360 degrees. Divide 360 by 7.2 and you get exactly 50. So the distance from Alexandria to Syene is one fiftieth of the way around the Earth. Multiply that distance by 50 and you have the circumference of the whole planet.',
-        figure: tex(['\\frac{360^\\circ}{7.2^\\circ} = 50', '\\text{so the two cities are } \\tfrac{1}{50} \\text{ of the way round}'], 'Angles at the centre share out the circle'),
+        figure: tex(['\\frac{360^\\circ}{7.2^\\circ} = 50', '\\text{so the two cities are } \\tfrac{1}{50} \\text{ of the way round}'], 'Angles at the center share out the circle'),
       },
       {
         head: 'Pacing out 5,000 stadia',
@@ -219,7 +219,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'How close was he?',
-        body: 'Nobody is sure exactly how long his stadion was, somewhere between 157 and 185 metres. That puts his answer between 39,000 and 46,000 kilometres. The true circumference is 40,075 kilometres. Two thousand years before satellites, he was within a few percent.',
+        body: 'Nobody is sure exactly how long his stadion was, somewhere between 157 and 185 meters. That puts his answer between 39,000 and 46,000 kilometers. The true circumference is 40,075 kilometers. Two thousand years before satellites, he was at most about 15 percent off, and maybe only 2 percent.',
         figure: draw(
           'Two bars comparing Eratosthenes’ estimate range with the true circumference of 40,075 km',
           line(60, 250, 360, 250, DIM, 3) +
@@ -230,12 +230,12 @@ export const HS_STORIES: Story[] = [
             `<rect x="230" y="116" width="80" height="134" rx="4" fill="${OK}" opacity="0.85"/>` +
             label(270, 104, '40,075 km', { size: 13, fill: OK }) +
             label(270, 276, 'true', { size: 13 }) +
-            label(200, 40, 'within a few percent, in 240 BC', { size: 15, fill: HI }),
+            label(200, 40, '2 to 15 percent off, in 240 BC', { size: 15, fill: HI }),
         ),
       },
       {
         head: 'The same angles, today',
-        body: 'Surveyors laying out roads, engineers checking that beams are parallel, and satellites fixing their position all rely on this: when a line crosses two parallel lines, the alternate interior angles match. Unit 3 of Geometry is that rule. Eratosthenes used it to weigh a world.',
+        body: 'Surveyors laying out roads, engineers checking that beams are parallel, and satellites fixing their position all rely on this: when a line crosses two parallel lines, the alternate interior angles match. Unit 3 of Geometry is that rule. Eratosthenes used it to measure a world.',
         figure: draw(
           'Two parallel lines crossed by a transversal with a pair of equal alternate interior angles shaded',
           line(40, 110, 360, 110, INK, 3) + line(40, 210, 360, 210, INK, 3) +
@@ -295,7 +295,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'The Law of Sines',
-        body: 'In any triangle, each side divided by the sine of the opposite angle gives the same number. Know one side and two angles, and the other sides follow. A 10-kilometre baseline with angles of 60 and 50 degrees at its ends gives the far side without anyone crossing the river.',
+        body: 'In any triangle, each side divided by the sine of the opposite angle gives the same number. Know one side and two angles, and the other sides follow. A 10-kilometer baseline with angles of 60 and 50 degrees at its ends gives the far side without anyone crossing the river.',
         figure: tex(['\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}', 'C = 180^\\circ - 60^\\circ - 50^\\circ = 70^\\circ', 'a = \\frac{10\\,\\sin 60^\\circ}{\\sin 70^\\circ} \\approx 9.2\\text{ km}'], 'One side, two angles, every side'),
       },
       {
@@ -313,12 +313,12 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Angle up, height out',
-        body: 'Once triangulation gave the distance to the peak, its height was one right triangle away. From a station at distance d, the peak rises d times the tangent of the angle of elevation above the station, and the station’s own height above the sea is added on.',
-        figure: tex(['h = d \\tan\\theta + h_{\\text{station}}', 'd \\approx 108 \\text{ miles},\\; \\theta \\approx 2.9^\\circ'], 'A tiny angle on a huge distance'),
+        body: 'Once triangulation gave the distance to the peak, its height was one right triangle away. Pretend for a moment that the Earth is flat. From a station at distance d, the peak rises d times the tangent of the angle of elevation above the station, and the station’s own height above the sea is added on.',
+        figure: tex(['h = d \\tan\\theta + h_{\\text{station}}', 'd \\approx 108 \\text{ miles},\\; \\theta \\approx 2.9^\\circ'], 'Flat-Earth version: a tiny angle, a huge distance'),
       },
       {
         head: 'The Earth is round and the air bends light',
-        body: 'Over 100 miles the curve of the Earth hides thousands of feet of mountain, and the atmosphere bends the light ray downward, making the peak look higher than it is. Both effects had to be calculated and subtracted. Tiny angle errors, over that distance, meant hundreds of feet.',
+        body: 'Over 100 miles the curve of the Earth hides thousands of feet of mountain, and the atmosphere bends the light ray downward, making the peak look higher than it is. So one correction had to be added and the other subtracted. Tiny angle errors, over that distance, meant hundreds of feet.',
         figure: draw(
           'A curved Earth between a station and a peak, with a sight line bending through the atmosphere',
           `<path d="M 30 270 Q 200 190 370 270" fill="none" stroke="${SKY}" stroke-width="4"/>` +
@@ -366,9 +366,9 @@ export const HS_STORIES: Story[] = [
     beats: [
       {
         head: 'A head start for the tortoise',
-        body: 'Around 450 BC the philosopher Zeno of Elea set a puzzle. Achilles, the fastest runner in Greece, races a tortoise and, being sporting, gives it a 100-metre head start. Achilles runs ten times as fast as the tortoise. Surely he catches it in seconds. Zeno said: think again.',
+        body: 'Around 450 BC the philosopher Zeno of Elea set a puzzle. Achilles, the fastest runner in Greece, races a tortoise and, being sporting, gives it a 100-meter head start. Achilles runs ten times as fast as the tortoise. Surely he catches it in seconds. Zeno said: think again.',
         figure: draw(
-          'A race track with Achilles at the start and a tortoise 100 metres ahead',
+          'A race track with Achilles at the start and a tortoise 100 meters ahead',
           line(30, 200, 370, 200, DIM, 4) +
             `<circle cx="60" cy="170" r="14" fill="${HI}"/><line x1="60" y1="184" x2="60" y2="200" stroke="${HI}" stroke-width="4"/>` +
             `<ellipse cx="300" cy="188" rx="22" ry="12" fill="${OK}"/><circle cx="326" cy="184" r="6" fill="${OK}"/>` +
@@ -380,9 +380,9 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Always a little behind',
-        body: 'By the time Achilles runs the 100 metres, the tortoise has crawled 10 metres more. Achilles covers those 10; the tortoise has gone 1 more. He covers the 1; it has gone a tenth. Every time Achilles reaches where the tortoise was, it has moved on. So, said Zeno, he can never catch it.',
+        body: 'By the time Achilles runs the 100 meters, the tortoise has crawled 10 meters more. Achilles covers those 10; the tortoise has gone 1 more. He covers the 1; it has gone a tenth. Every time Achilles reaches where the tortoise was, it has moved on. So, said Zeno, he can never catch it.',
         figure: draw(
-          'Shrinking gaps of 100, 10, 1 and 0.1 metres between Achilles and the tortoise',
+          'Shrinking gaps of 100, 10, 1 and 0.1 meters between Achilles and the tortoise',
           line(30, 200, 370, 200, DIM, 4) +
             [[40, 100, '100'], [140, 10, '10'], [250, 1, '1'], [300, 0.1, '0.1']].map(([x, , t], i) => {
               const w = [100, 60, 30, 14][i];
@@ -409,7 +409,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Add up the halves',
-        body: 'Draw a square and colour half of it. Then half of what is left, then half of that, forever. The coloured parts never spill outside the square, and every empty corner eventually gets filled. So one half plus one quarter plus one eighth and so on, forever, adds up to exactly one.',
+        body: 'Draw a square and color half of it. Then half of what is left, then half of that, forever. The colored parts never spill outside the square, and every empty corner eventually gets filled. So one half plus one quarter plus one eighth and so on, forever, adds up to exactly one.',
         figure: draw(
           'A unit square filled by a half, a quarter, an eighth and so on',
           `<rect x="60" y="40" width="240" height="240" fill="none" stroke="${INK}" stroke-width="3"/>` +
@@ -428,7 +428,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Where Achilles wins',
-        body: 'Add up Achilles’ stretches the same way: 100 plus 10 plus 1 plus a tenth and so on. The sum is 111.111…, which is exactly one thousand ninths. That is where he passes the tortoise, about 111 metres down the track. Infinitely many stretches, one finite place.',
+        body: 'Add up Achilles’ stretches the same way: 100 plus 10 plus 1 plus a tenth and so on. The sum is 111.111…, which is exactly one thousand ninths. That is where he passes the tortoise, about 111 meters down the track. Infinitely many stretches, one finite place.',
         figure: tex(['100 + 10 + 1 + 0.1 + 0.01 + \\cdots', '= 111.111\\ldots = \\frac{1000}{9}\\text{ m}'], 'Infinitely many pieces, one finite sum'),
       },
       {
@@ -438,7 +438,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Two thousand years to settle it',
-        body: 'Zeno’s puzzles bothered the Greeks, and Archimedes tiptoed around them with clever sums. Newton and Leibniz built calculus on limits in the 1660s without quite defining them. Only in the 1800s did Cauchy and Weierstrass write down what a limit precisely is, and the puzzle finally dissolved.',
+        body: 'Zeno’s puzzles bothered the Greeks, and Archimedes tiptoed around them with clever sums. Newton and Leibniz built calculus on limits in the 1660s and 1670s without quite defining them. Only in the 1800s did Cauchy and Weierstrass write down what a limit precisely is, and the puzzle finally dissolved.',
         figure: draw(
           'A timeline from 500 BC to 1900 marking Zeno, Archimedes, Newton and Leibniz, and Weierstrass',
           timeline(-500, 1900, [{ at: -450, text: 'Zeno', hi: true }, { at: -250, text: 'Archimedes' }, { at: 1670, text: 'Newton, Leibniz' }, { at: 1860, text: 'Weierstrass' }], (n) => (n < 0 ? `${-n} BC` : `${n}`)) +
@@ -452,12 +452,12 @@ export const HS_STORIES: Story[] = [
           'A curve with secant lines through two points that close in on the tangent line at one point',
           line(40, 260, 370, 260, DIM, 2) + line(40, 260, 40, 40, DIM, 2) +
             `<path d="${Array.from({ length: 41 }, (_, i) => { const t = i / 40; const x = 40 + t * 320; const y = 250 - 200 * t * t; return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`; }).join(' ')}" fill="none" stroke="${INK}" stroke-width="3.5"/>` +
-            line(150, 237.8, 340, 132.9, NO, 2, '5 4') +
-            line(150, 237.8, 260, 197.5, SKY, 2, '5 4') +
-            line(90, 250, 250, 170, HI, 3) +
-            `<circle cx="150" cy="237.8" r="7" fill="${HI}"/>` +
-            label(300, 235, 'secants', { size: 13, fill: NO, anchor: 'start' }) +
-            label(200, 110, 'tangent', { size: 13, fill: HI, anchor: 'end' }) +
+            line(150, 226.4, 340, 74.2, NO, 2, '5 4') +
+            line(150, 226.4, 260, 155.5, SKY, 2, '5 4') +
+            line(90, 252.2, 250, 183.4, HI, 3) +
+            `<circle cx="150" cy="226.4" r="7" fill="${HI}"/>` +
+            label(300, 235, 'tangent', { size: 13, fill: HI, anchor: 'start' }) +
+            label(200, 110, 'secants', { size: 13, fill: NO, anchor: 'end' }) +
             label(200, 300, 'shrink the interval, find the speed', { size: 13, fill: DIM }),
         ),
       },
@@ -475,7 +475,7 @@ export const HS_STORIES: Story[] = [
     beats: [
       {
         head: 'Ten miles from the tower',
-        body: 'On 16 July 1945, before dawn in the New Mexico desert, the first atomic bomb sat on a steel tower. Enrico Fermi, one of the physicists who built it, stood about ten miles away with a handful of torn-up paper. The instruments would take days to analyse. He wanted a number that morning.',
+        body: 'On 16 July 1945, before dawn in the New Mexico desert, the first atomic bomb sat on a steel tower. Enrico Fermi, one of the physicists who built it, stood about ten miles away with a handful of torn-up paper. The instruments would take days to analyze. He wanted a number that morning.',
         figure: draw(
           'A steel tower and an observer ten miles away along a line of desert',
           line(30, 240, 370, 240, DIM, 4) +
@@ -490,9 +490,9 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Drop the paper',
-        body: 'The flash came first. About forty seconds later the blast wave arrived. As it passed, Fermi let the scraps fall from shoulder height and watched them drift. They landed about two and a half metres away instead of straight down. That was his whole measurement.',
+        body: 'The flash came first. About forty seconds later the blast wave arrived. As it passed, Fermi let the scraps fall from shoulder height and watched them drift. They landed about two and a half meters away instead of straight down. That was his whole measurement.',
         figure: draw(
-          'Scraps of paper released from shoulder height drifting sideways two and a half metres in the blast wave',
+          'Scraps of paper released from shoulder height drifting sideways two and a half meters in the blast wave',
           line(40, 250, 360, 250, DIM, 4) +
             `<circle cx="100" cy="90" r="12" fill="${HI}"/><line x1="100" y1="102" x2="100" y2="250" stroke="${HI}" stroke-width="4"/>` +
             [[0, 0], [1, 0.5], [2, 1.2], [3, 2.1], [4, 3.2]].map(([i, s]) => `<rect x="${112 + Number(i) * 40}" y="${110 + Number(s) * 40}" width="12" height="9" fill="${INK}" transform="rotate(${Number(i) * 12} ${118 + Number(i) * 40} ${114 + Number(s) * 40})"/>`).join('') +
@@ -504,7 +504,7 @@ export const HS_STORIES: Story[] = [
       },
       {
         head: 'Confetti to kilotons',
-        body: 'Fermi reasoned in proportions. The drift of the paper told him the push of the air; the push at ten miles told him the energy of the blast. Each step was rough, but each was a ratio he could trust. He announced about ten kilotons. Instruments later said twenty-one. From confetti, within a factor of two.',
+        body: 'Fermi reasoned in proportions. The drift of the paper told him the push of the air; the push at ten miles told him the energy of the blast. Each step was rough, but each was a ratio he could trust. He announced about ten kilotons. Later measurements said about twenty-one. From confetti, within a factor of two.',
         figure: draw(
           'Two bars comparing Fermi’s estimate of 10 kilotons with the measured 21 kilotons',
           line(60, 250, 360, 250, DIM, 3) +

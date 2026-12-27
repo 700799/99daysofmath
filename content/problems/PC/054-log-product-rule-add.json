@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "PC.LOG.A.1",
   "difficulty": 2,
-  "prompt": "You are told $\\log(2) = 0.301$ and $\\log(5) = 0.699$. Use the rule $\\log(AB) = \\log A + \\log B$ to find $\\log(10)$.",
+  "prompt": "These logs have base $10$. To three decimal places, $\\log(2) = 0.301$ and $\\log(5) = 0.699$. Use the rule $\\log(AB) = \\log A + \\log B$ to find $\\log(10)$.",
   "answerType": "numeric",
   "primaryAnswer": "1",
   "alternativeAnswers": [],

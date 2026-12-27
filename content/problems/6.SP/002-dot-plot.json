@@ -3,62 +3,54 @@
   "domain": "6.SP",
   "unit": 1,
   "orderInUnit": 2,
-  "standard": "6.SP.B.4",
+  "standard": "6.SP.B.5.c",
   "difficulty": 1,
-  "prompt": "The dot plot shows the number of pets each family in a class has. How many families have **exactly $2$ pets**?",
-  "diagram": {
-    "kind": "svg-asset",
-    "src": "diagrams/_primitives/dot-plot.svg",
-    "alt": "Dot plot of pets per family: 1 pet has 2 dots, 2 pets has 4 dots, 3 pets has 3 dots, 4 pets has 1 dot"
-  },
+  "prompt": "The dot plot shows the number of pets each family has. What is the **mode** of the data?",
   "answerType": "numeric",
-  "primaryAnswer": "4",
-  "alternativeAnswers": [],
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "2 pets"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Count the number of dots stacked above the value $2$ on the number line.",
+  "hint": "The mode is the value that appears most often. On a dot plot, what does that look like?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The mode is the value that appears most often. On a dot plot, what does that look like?"
+    },
+    {
+      "level": "guide",
+      "text": "Compare the heights of the stacks and find the tallest one. Then read the number **under** that stack, not the number of dots in it."
+    },
+    {
+      "level": "reveal",
+      "text": "The tallest stack sits above $2$, so the mode is $2$ pets."
+    }
+  ],
   "explanation": [
-    "In a dot plot each dot stands for one family, and the dot sits above that family's number of pets.",
-    "Find $2$ on the number line and look only at the column of dots directly above it.",
-    "Count the dots in that column one at a time: there are $4$ dots.",
-    "Each dot is one family, so $4$ families have exactly $2$ pets."
+    "Each dot is one family, so a taller stack means that number of pets is more common.",
+    "The stacks have $2$, $4$, $3$ and $1$ dots above the values $1$, $2$, $3$ and $4$.",
+    "The tallest stack has $4$ dots and sits above the value $2$.",
+    "The mode is the value, not the count, so the mode is $2$ pets."
   ],
   "alternativeExplanations": [
     {
-      "title": "Reading a dot plot",
+      "title": "Write out the list",
       "steps": [
-        "A dot plot is a tally drawn on a number line, where each **dot** is one family.",
-        "The number under a column tells how many pets every family in that column has.",
-        "Put a finger on the $2$ and move straight up, touching each dot once: you touch $4$ dots.",
-        "Four dots sit above $2$, so $4$ families have exactly $2$ pets."
-      ]
-    },
-    {
-      "title": "Sanity-check with the total",
-      "steps": [
-        "Count the dots in every column and add them to get the whole class: $2 + 4 + 3 + 1 = 10$ families.",
-        "The column above $2$ supplied the $4$ in that sum, and the other columns supply the remaining $6$ families.",
-        "Since $4 + 6 = 10$ uses every dot exactly once, the count of $4$ families with $2$ pets is consistent."
+        "Turn the dots back into numbers: $1, 1, 2, 2, 2, 2, 3, 3, 3, 4$.",
+        "Look for the longest run of the same number, which is the four $2$s.",
+        "The value that appears most often is $2$, so the mode is $2$."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "statistics",
-    "data-displays"
+    "mode",
+    "dot-plot"
   ],
   "estimatedSeconds": 30,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Count the number of dots stacked above the value $2$ on the number line."
-    },
-    {
-      "level": "guide",
-      "text": "Look at the column **above 2** on the dot plot."
-    },
-    {
-      "level": "reveal",
-      "text": "So $4$ families have exactly $2$ pets."
-    }
-  ]
+  "diagram": {
+    "kind": "svg-asset",
+    "src": "diagrams/_primitives/dot-plot.svg",
+    "alt": "Dot plot of pets per family: 1 pet has 2 dots, 2 pets has 4 dots, 3 pets has 3 dots, 4 pets has 1 dot"
+  }
 }

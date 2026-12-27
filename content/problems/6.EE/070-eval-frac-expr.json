@@ -3,53 +3,57 @@
   "domain": "6.EE",
   "unit": 7,
   "orderInUnit": 10,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.2.b",
   "difficulty": 3,
-  "prompt": "Evaluate $\\dfrac{x + 5}{2}$ when $x = 7$.",
+  "prompt": "Simplify $8a + 3b - 2a + 6 - b$. How many **terms** does the simplified expression have?",
   "answerType": "numeric",
-  "primaryAnswer": "6",
-  "alternativeAnswers": [],
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "three",
+    "3 terms"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "A fraction bar groups the top like parentheses. The whole top is found before dividing.",
+  "hint": "As it is written there are five terms. Decide which of them are the same kind of thing.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "This expression asks for half of the total $x + 5$. Think of finding the middle between two numbers: add them up, then split the sum in two."
+      "title": "🪜 Try a simpler one",
+      "text": "Try $2a + b + a$ first. The two $a$-terms combine to $3a$, but the $b$ stays separate. That leaves $3a + b$, which has $2$ terms."
     },
     {
       "level": "nudge",
-      "text": "A fraction bar groups the top like parentheses. The whole top is found before dividing."
+      "text": "As it is written there are five terms. Decide which of them are the same kind of thing."
     },
     {
       "level": "guide",
-      "text": "With $x = 7$ the top is $7 + 5$. Add those, then divide the sum by $2$."
+      "text": "There are three kinds here: terms with $a$, terms with $b$, and a plain number. Combine each kind, and remember that $-b$ means $-1b$."
     },
     {
       "level": "reveal",
-      "text": "$7 + 5 = 12$ and $12 \\div 2 = 6$, so the value is $6$."
+      "text": "The expression simplifies to $6a + 2b + 6$, which has $3$ terms."
     }
   ],
   "explanation": [
-    "Replace $x$ with its value $7$ in the top of the fraction: $\\dfrac{7 + 5}{2}$.",
-    "The fraction bar acts like parentheses, so add the top first: $7 + 5 = 12$.",
-    "Now divide that sum by the bottom number: $12 \\div 2 = 6$.",
-    "The value of the expression is $6$."
+    "Combine the terms with $a$, keeping the sign of each one: $8a - 2a = 6a$.",
+    "Combine the terms with $b$ in the same way: $3b - b = 2b$.",
+    "The number $6$ has no partner, so it stays. The simplified expression is $6a + 2b + 6$.",
+    "The letters $a$ and $b$ can stand for different numbers, so nothing else combines. There are $3$ terms."
   ],
   "alternativeExplanations": [
     {
-      "title": "Find the halfway point",
+      "title": "Sort by kind",
       "steps": [
-        "Adding two numbers and halving the sum finds the number halfway between them.",
-        "With $x = 7$ the two numbers are $7$ and $5$, which sit two apart on a number line.",
-        "The number halfway between $5$ and $7$ is $6$, so the value is $6$."
+        "Think of $a$ as apples and $b$ as bananas, with $6$ coins on the side.",
+        "After all the adding and taking away you have $6$ apples, $2$ bananas and $6$ coins.",
+        "Those are three different kinds of thing, so the simplified expression has $3$ terms."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "evaluate",
-    "fraction"
+    "expression",
+    "parts",
+    "combine-like"
   ],
-  "estimatedSeconds": 65
+  "estimatedSeconds": 80
 }

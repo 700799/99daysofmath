@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "$60^\\circ$ and $300^\\circ$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$60^\\circ$ and $120^\\circ$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$60^\\circ$ only",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$60^\\circ$ and $300^\\circ$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Start with the reference angle: which special angle has a cosine of $\\frac{1}{2}$? Then ask in which quadrants cosine is positive.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Quadrant I gives $60^\\circ$ and quadrant IV gives $360^\\circ - 60^\\circ = 300^\\circ$, which is choice A."
+      "text": "Quadrant I gives $60^\\circ$ and quadrant IV gives $360^\\circ - 60^\\circ = 300^\\circ$, which is choice C."
     }
   ],
   "explanation": [
@@ -56,9 +56,9 @@
     {
       "title": "Why the other sets fail",
       "steps": [
-        "Choice B puts the second answer in quadrant II, where cosine is negative — that is the pattern for SINE, not cosine.",
+        "Choice A puts the second answer in quadrant II, where cosine is negative — that is the pattern for SINE, not cosine.",
         "Choice D uses a reference angle of $30^\\circ$, but $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, not $\\frac{1}{2}$.",
-        "Choice C forgets that a horizontal line crosses one full cosine cycle twice."
+        "Choice B forgets that a horizontal line crosses one full cosine cycle twice."
       ]
     }
   ],

@@ -1,0 +1,52 @@
+{
+  "id": "CALC.146",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 6,
+  "standard": "CALC.LIM.C.1",
+  "difficulty": 2,
+  "prompt": "Find $\\displaystyle\\lim_{x \\to 0} \\frac{e^{3x} - 1}{\\sin 2x}$. Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "3/2",
+  "alternativeAnswers": [
+    "1.5",
+    "1 1/2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "First find what the top and the bottom each approach. Does this form allow L'Hospital's rule?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "First find what the top and the bottom each approach. Does this form allow L'Hospital's rule?"
+    },
+    {
+      "level": "guide",
+      "text": "Both parts go to $0$, so differentiate them separately: the top gives $3e^{3x}$ and the bottom gives $2\\cos 2x$. Now let $x \\to 0$."
+    },
+    {
+      "level": "reveal",
+      "text": "The new ratio goes to $\\frac{3 \\cdot 1}{2 \\cdot 1}$, so the limit is $\\frac{3}{2}$."
+    }
+  ],
+  "explanation": [
+    "Check the form: $e^{0} - 1 = 0$ and $\\sin 0 = 0$, so the limit is $\\frac{0}{0}$ and L'Hospital's rule applies.",
+    "Differentiate the top and bottom separately, using the chain rule in each: $\\lim_{x \\to 0} \\frac{3e^{3x}}{2\\cos 2x}$.",
+    "The bottom is no longer zero at $x = 0$, so plug in to get $\\frac{3 \\cdot 1}{2 \\cdot 1} = \\frac{3}{2}$. The limit is $\\frac{3}{2}$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use two known limits",
+      "steps": [
+        "Rewrite the ratio as $\\frac{e^{3x} - 1}{3x} \\cdot \\frac{2x}{\\sin 2x} \\cdot \\frac{3}{2}$, which only multiplies and divides by the same amounts.",
+        "As $x \\to 0$ the first factor goes to $1$, and so does the second factor, by the standard limits for $e^u$ and $\\sin u$.",
+        "Only the constant is left, so the limit of the whole product is $\\frac{3}{2}$."
+      ]
+    }
+  ],
+  "tags": [
+    "lhospital",
+    "indeterminate-form",
+    "limits"
+  ],
+  "estimatedSeconds": 70
+}

@@ -73,9 +73,9 @@ export const F5_SLIDES: SlideBank = {
       },
       table: {
         head: ['digit', 'place', 'value'],
-        rows: [['3', 'thousands', '3,000'], ['4', 'hundreds', '400'], ['7', 'tens', '70'], ['2', 'ones', '2'],],
+        rows: [['4', 'thousands', '4,000'], ['5', 'hundreds', '500'], ['6', 'tens', '60'], ['2', 'ones', '2'],],
         mark: 1,
-        note: 'Read the seat, not just the digit — a 4 in the hundreds seat is worth 400.',
+        note: 'Read the seat, not just the digit — the 5 in the hundreds seat is worth 500.',
       },
     },
     {
@@ -165,8 +165,8 @@ export const F5_SLIDES: SlideBank = {
       body: 'The 5 in 4,562 is NOT worth 5. A digit\'s value depends on its PLACE — that 5 is worth 500. Always ask "what place is it in?" before you answer.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '4 \\text{ means } 4', lines: ['Ignores the seat', 'Off by a hundred'], tone: 'bad' },
-          { title: 'Right', tex: '4 \\text{ in hundreds} = 400', lines: ['Seat decides the worth', 'Read the column'], tone: 'ok' },
+          { title: 'Wrong', tex: '5 \\text{ means } 5', lines: ['Ignores the seat', '100 times too small'], tone: 'bad' },
+          { title: 'Right', tex: '5 \\text{ in hundreds} = 500', lines: ['Seat decides the worth', 'Read the column'], tone: 'ok' },
         ],
       },
     },
@@ -392,7 +392,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiply straight across',
-      body: 'To multiply two fractions, multiply the tops together and the bottoms together. 1/2 × 1/4: tops 1 × 1 = 1, bottoms 2 × 4 = 8. Then simplify if you can.',
+      body: 'To multiply two fractions, multiply the tops together and the bottoms together. 1/2 × 1/4: tops 1 × 1 = 1, bottoms 2 × 4 = 8. Then simplify if you can. Multiplying by a fraction less than 1 makes a number smaller, and multiplying by one more than 1, like 9/8, makes it bigger.',
       formula: {
         tex: '\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}',
         note: 'Tops with tops, bottoms with bottoms. No common denominator needed.',
@@ -401,7 +401,7 @@ export const F5_SLIDES: SlideBank = {
         [{ label: '1/2 across', w: 1 }, { label: '', w: 1 }],
         [{ label: '1/4 down', h: 1 }, { label: '', h: 3 }],
         [['1/8', ''], ['', '']],
-        { title: 'half of a quarter', total: '\\u00bd \\u00d7 \\u00bc = 1/8', caption: 'The shaded overlap is one piece out of eight.' },
+        { title: 'half of a quarter', total: '½ × ¼ = 1/8', caption: 'The shaded overlap is one piece out of eight.' },
       ),
       why: "Picture a square cut into 2 columns and 4 rows. That makes 2 × 4 = 8 equal boxes, so the bottoms multiply to tell you the size of each box. Taking half of one quarter keeps just 1 box, which is 1 × 1 on top. So the answer is one eighth.",
     },
@@ -511,7 +511,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'protip',
       head: 'Flip and multiply',
-      body: 'Dividing by a fraction = multiplying by its reciprocal (the flip). 6 ÷ 1/2 = 6 × 2/1 = 12. Flip the SECOND fraction only, then multiply straight across.',
+      body: 'Dividing by a fraction = multiplying by its reciprocal (the flip). 6 ÷ 1/2 = 6 × 2/1 = 12. Flip the SECOND number only, then multiply straight across. It works for dividing by a whole number too: 1/2 ÷ 4 = 1/2 × 1/4 = 1/8.',
       formula: {
         tex: 'a \\div \\frac{c}{d} = a \\times \\frac{d}{c}',
         note: 'Turn the second fraction upside down and the division becomes a multiplication.',
@@ -521,7 +521,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: expecting division to shrink',
-      body: 'With whole numbers, dividing makes things smaller — but dividing BY a fraction makes them bigger! 6 ÷ 1/2 = 12, not 3. If you\'re splitting into pieces smaller than 1, MORE pieces fit.',
+      body: 'With whole numbers, dividing makes things smaller — but dividing BY a fraction less than 1 makes them bigger! 6 ÷ 1/2 = 12, not 3. If you\'re splitting into pieces smaller than 1, MORE pieces fit.',
       compare: {
         cols: [
           { title: 'Divide by 2', tex: '6 \\div 2 = 3', lines: ['Smaller — as expected'], tone: 'accent' },
@@ -559,7 +559,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Decimals, decoded',
-      body: 'Today you will compare, add, subtract, and multiply decimals. The secret weapon: line up the decimal points and give numbers the same number of places.',
+      body: 'Today you will compare, round, add, subtract, multiply, and divide decimals. The secret weapon: line up the decimal points and give numbers the same number of places.',
       art: flow([{ label: 'Line up the points', color: SKY }, { label: 'Pad with zeros', color: AMB }, { label: 'Count places when multiplying', color: EMR }], { title: 'Decimals without the guesswork' }),
     },
     {
@@ -597,7 +597,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiplying: count the places',
-      body: 'Multiply decimals as if they were whole numbers, then place the point. Count the decimal places in both factors and give the answer that many. Tenths × tenths = hundredths.',
+      body: 'Multiply decimals as if they were whole numbers, then place the point. Count the decimal places in both factors and give the answer that many. Tenths × tenths = hundredths. You can also turn a decimal into a fraction: 0.6 is six tenths, 6/10, which simplifies to 3/5.',
       formula: {
         tex: '0.5 \\times 0.8 = 0.40',
         note: 'Multiply as whole numbers (5 × 8 = 40), then put back as many places as went in.',
@@ -624,16 +624,16 @@ export const F5_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Add: 0.3 + 0.45',
-      body: 'What is 0.3 + 0.45? Give both numbers two places, then add one column at a time.',
+      head: 'Round: 4.37 to the nearest tenth',
+      body: 'What is 4.37 rounded to the nearest tenth? Find the two tenths it sits between, then decide which one is closer.',
       steps: {
         steps: [
-          { tex: '0.3 = 0.30', text: 'Write 0.3 as 0.30 so both have two places. Three tenths and thirty hundredths are the same amount.' },
-          { tex: '\\begin{array}{r} 0.30 \\\\ +\\ 0.45 \\end{array}', text: 'Line up the decimal points. Now tenths sit over tenths and hundredths over hundredths, so each column adds the same kind of piece.' },
-          { tex: '30 + 45 = 75', text: 'Add the hundredths as whole numbers. Zero plus five is 5 and three plus four is 7, so you get 75 hundredths.' },
-          { tex: '0.75', text: 'Write the answer with the decimal point lined up. Check with money: 30 cents plus 45 cents is 75 cents.' },
+          { tex: '4.3 < 4.37 < 4.4', text: 'Find the tenths on each side. 4.37 is past 4.3 but has not reached 4.4, so it must round to one of those two.' },
+          { tex: '4.3\\underline{7}', text: 'Look at the digit just to the right of the tenths place. That is the 7 in the hundredths place, and it decides which way to go.' },
+          { tex: '7 \\ge 5', text: 'If that digit is 5 or more, round up. If it is 4 or less, the tenths digit stays the same. Seven is more than 5, so round up.' },
+          { tex: '4.37 \\approx 4.4', text: 'The 3 tenths go up to 4 tenths, and the hundredths drop off. Check: 4.37 is only 0.03 away from 4.4 but 0.07 away from 4.3.' },
         ],
-        answer: '0.75',
+        answer: '4.4',
       },
     },
     {
@@ -666,16 +666,16 @@ export const F5_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Multiply: 1.5 × 4',
-      body: 'What is 1.5 × 4? Multiply as whole numbers, then decide where the decimal point goes.',
+      head: 'Divide by a decimal: 1.5 ÷ 0.3',
+      body: 'How many groups of 0.3 fit inside 1.5? Dividing by a whole number is easier, so change both numbers first.',
       steps: {
         steps: [
-          { tex: '15 \\times 4 = 60', text: 'Ignore the point at first. 1.5 is 15 tenths, so multiply the whole numbers 15 and 4 to get 60 tenths.' },
-          { tex: '1 + 0 = 1 \\text{ place}', text: 'Count the decimal places in the factors. 1.5 has one and 4 has none, so the answer gets one decimal place.' },
-          { tex: '60 \\text{ tenths} = 6.0', text: 'Put the point one place from the right. 60 tenths is 6.0, and 6.0 is the same as 6.' },
-          { tex: '1.5 \\times 4 = 4 + 2', text: 'Check by splitting 1.5 into 1 and 0.5. One four is 4 and half of 4 is 2, which makes 6, so the answer fits.' },
+          { tex: '1.5 \\div 0.3', text: 'Dividing asks how many fit. Here we want to know how many pieces of size 0.3 fit inside 1.5.' },
+          { tex: '1.5 \\times 10 = 15,\\quad 0.3 \\times 10 = 3', text: 'Multiply both numbers by 10. When both grow by the same amount, the number of groups does not change, just like 15 dimes in piles of 3 dimes.' },
+          { tex: '15 \\div 3 = 5', text: 'Now divide the whole numbers. Five threes make 15, so 5 groups fit.' },
+          { tex: '5 \\times 0.3 = 1.5', text: 'Check by multiplying back. Five groups of 3 tenths is 15 tenths, which is 1.5, so the answer 5 is right.' },
         ],
-        answer: '6',
+        answer: '5',
       },
     },
     {
@@ -710,7 +710,7 @@ export const F5_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: "longer means bigger"',
       body: '0.45 has more digits than 0.5, but it is SMALLER. Length tells you nothing — place value does. Pad to equal places (0.50 vs 0.45) and then compare.',
-      art: fractionBar(10, 5, { label: '0.5', second: { parts: 100, shaded: 45, label: '0.45 is smaller' }, title: 'More digits does not mean more', caption: '0.45 has more digits than 0.5, but shade them both and 0.5 clearly wins.' }),
+      art: numberLine(0.4, 0.6, [{ at: 0.4, label: '0.4', color: INK }, { at: 0.45, label: '0.45', color: SKY }, { at: 0.5, label: '0.5', color: ROSE }, { at: 0.6, label: '0.6', color: INK }], { step: 0.1, title: 'More digits does not mean more', caption: '0.45 has more digits than 0.5, but it comes first on the number line, so 0.5 is bigger.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '0.65 > 0.7', lines: ['More digits, so bigger?', 'No'], tone: 'bad' },
@@ -736,7 +736,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Points lined up, places counted',
-      body: 'Add and subtract with decimal points aligned (pad with zeros). Compare by giving equal places. Multiply as whole numbers, then count decimal places to set the point. Money sense is your friend!',
+      body: 'Add and subtract with decimal points aligned (pad with zeros). Compare by giving equal places. To round, look one place to the right. Multiply as whole numbers, then count decimal places. To divide by a decimal, multiply both numbers by 10 first.',
       compare: {
         cols: [
           { title: 'Adding', tex: '+ \\ \\text{or} \\ -', lines: ['LINE UP the points', 'Pad with zeros'], tone: 'accent' },
@@ -787,7 +787,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Volume = length × width × height',
-      body: 'Volume measures how much SPACE fills a box, counted in little cubes. Multiply the three edge lengths: a 3 × 2 × 4 box holds 24 unit cubes. Volume answers are in CUBIC units.',
+      body: 'Volume measures how much SPACE fills a box, counted in little cubes. Multiply the three edge lengths: a 3 × 2 × 4 box holds 24 unit cubes. Volume answers are in CUBIC units. If a solid is made of two boxes, find each volume and add them.',
       formula: {
         tex: 'V = l \\times w \\times h',
         note: 'Three dimensions multiplied — which is why the answer is in CUBIC units.',
@@ -909,7 +909,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: pack the crate',
-      body: 'A crate holds 96 cubic feet. Each small box takes up 12 cubic feet. How many boxes fit in the crate?',
+      body: 'A crate holds 96 cubic feet. Each small box takes up 12 cubic feet, and the boxes pack together with no gaps. How many boxes fit in the crate?',
       steps: {
         steps: [
           { tex: '96 \\text{ ft}^3 \\text{ and } 12 \\text{ ft}^3', text: 'Both numbers are volumes measured in the same cubic unit, so we can compare them directly with no conversion.' },
@@ -955,20 +955,20 @@ export const F5_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Patterns have a jump rule',
       body: 'In a pattern like 0, 4, 8, 12 … each term jumps by the same amount (+4). The n-th term = start + jump × (n − 1). You can leap straight to term 100 without listing them all!',
-      formula: { tex: '\\text{term}_n = \\text{start} + (n - 1) \\times \\text{jump}', note: 'Find the jump between neighbours, then leap ahead without listing.', parts: [{ sym: '\\text{jump}', means: 'the constant step between terms', tone: 'accent' }, { sym: 'n - 1', means: 'how many jumps you take from the first term', tone: 'warn' }] },
+      formula: { tex: '\\text{term}_n = \\text{start} + (n - 1) \\times \\text{jump}', note: 'Find the jump between neighbors, then leap ahead without listing.', parts: [{ sym: '\\text{jump}', means: 'the constant step between terms', tone: 'accent' }, { sym: 'n - 1', means: 'how many jumps you take from the first term', tone: 'warn' }] },
       art: numberLine(5, 25, [
           { at: 5, label: '5', color: SKY },
           { at: 10, label: '10', color: AMB },
           { at: 15, label: '15', color: AMB },
           { at: 20, label: '20', color: AMB },
           { at: 25, label: '25', color: EMR },
-        ], { step: 5, title: 'the same jump, every time', caption: 'Find the jump once and you can keep going for ever.' }),
+        ], { step: 5, title: 'the same jump, every time', caption: 'Find the jump once and you can keep going forever.' }),
       why: "The first term is where you start, so it has taken zero jumps. The second term has taken one jump, the third has taken two, and the n-th term has taken n − 1 jumps. Check with 0, 4, 8, 12, 16: the 5th term took 4 jumps of 4, so 0 + 16 = 16.",
     },
     {
       kind: 'concept',
       head: 'Line plots: every X counts',
-      body: 'A line plot stacks an X for each data value above a number line. Two Xs above 1/2 means two things measured 1/2. To answer questions, just count Xs.',
+      body: 'A line plot stacks an X for each data value above a number line. Two Xs above 1/2 means two things measured 1/2. To answer "how many?", just count Xs. To find a total length or amount, add up the value of every X.',
       formula: { tex: '\\text{total} = \\text{how many X marks}', note: 'Each X stands for one data point, so counting them gives the total.', parts: [{ sym: '\\text{one X}', means: 'one value in the data set', tone: 'accent' }, { sym: '\\text{stack}', means: 'how many times that value came up', tone: 'ok' }] },
       art: dotPlot(['1/4', '1/2', '3/4', '1'], [3, 4, 2, 1], {
         title: 'cups of water left', unit: 'cups', mark: 1,
@@ -1024,7 +1024,7 @@ export const F5_SLIDES: SlideBank = {
       body: 'What is the 5th term of 0, 4, 8, …? Use the jump rule instead of listing every term.',
       steps: {
         steps: [
-          { tex: 'start = 0,\\quad jump = 4 - 0 = 4', text: 'Find the starting number and the jump. The first term is 0 and each term is 4 more than the one before it.' },
+          { tex: '\\text{start} = 0,\\quad \\text{jump} = 4 - 0 = 4', text: 'Find the starting number and the jump. The first term is 0 and each term is 4 more than the one before it.' },
           { tex: '5 - 1 = 4 \\text{ jumps}', text: 'Count the jumps. The first term needs no jump to get to, so term 5 takes only 4 jumps, not 5.' },
           { tex: '4 \\times 4 = 16', text: 'Multiply the number of jumps by the size of the jump. Four jumps of 4 add up to 16.' },
           { tex: '0 + 16 = 16', text: 'Add this to the starting number. Zero plus 16 is 16, which matches the table below, so term 5 is 16.' },

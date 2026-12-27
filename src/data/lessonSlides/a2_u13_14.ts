@@ -291,13 +291,13 @@ function slots(head: string, items: { top: string; n: string; col: string }[], t
 }
 
 const lunchFig = art(
-  'Three boxes in a row holding 4, 3 and 2, labelled mains, sides and drinks, with multiplication signs between them and the product 24 underneath',
+  'Three boxes in a row holding 4, 3 and 2, labeled mains, sides and drinks, with multiplication signs between them and the product 24 underneath',
   slots('One box for each decision', [{ top: 'mains', n: '4', col: SKY }, { top: 'sides', n: '3', col: AMB }, { top: 'drinks', n: '2', col: VIO }], '4 × 3 × 2 = 24 lunches', 'each main pairs with every side and every drink'),
   'Write the number of choices in each box, then multiply.',
 );
 
 const codeFig = art(
-  'Four boxes in a row holding 5, 5, 10 and 10, labelled letter, letter, digit and digit, with the product 2500 underneath',
+  'Four boxes in a row holding 5, 5, 10 and 10, labeled letter, letter, digit and digit, with the product 2500 underneath',
   slots('A code: 2 letters, then 2 digits', [{ top: 'letter', n: '5', col: SKY }, { top: 'letter', n: '5', col: SKY }, { top: 'digit', n: '10', col: AMB }, { top: 'digit', n: '10', col: AMB }], '5 × 5 × 10 × 10 = 2500', 'repeats are allowed, so no box shrinks'),
   'Four decisions, four boxes.',
 );
@@ -310,7 +310,7 @@ const podiumFig = (() => {
   b += text(222, 136, '1st', { size: 14, fill: AMB }) + text(158, 164, '2nd', { size: 14, fill: SKY }) + text(286, 176, '3rd', { size: 14, fill: EMR });
   b += text(222, 86, '5 choices', { size: 11, fill: AMB }) + text(152, 116, '4 left', { size: 11, fill: SKY }) + text(290, 136, '3 left', { size: 11, fill: EMR });
   b += text(222, 226, '5 × 4 × 3 = 60 ways', { size: 15, fill: VIO });
-  return art('Five runners labelled A to E beside a podium. First place has 5 choices, second place has 4 left and third place has 3 left, giving 5 times 4 times 3 equals 60 ways', b, 'Each place filled leaves one fewer runner for the next.');
+  return art('Five runners labeled A to E beside a podium. First place has 5 choices, second place has 4 left and third place has 3 left, giving 5 times 4 times 3 equals 60 ways', b, 'Each place filled leaves one fewer runner for the next.');
 })();
 
 /** The 12 ordered pairs from A, B, C, D grouped into 6 unordered pairs. */
@@ -453,9 +453,9 @@ const A2_13: LessonSlide[] = [
     why: 'A point (x, y) is y + p above the directrix. Its distance to the focus (0, p) is the square root of x² + (y − p)². Set the two equal and square both sides: x² + (y − p)² = (y + p)². Expanding gives x² − 2py = 2py, so x² = 4py. The y² and p² terms cancel.',
     formula: {
       tex: 'x^{2} = 4py',
-      note: 'A parabola with vertex (0, 0) that opens up when p is positive and down when p is negative.',
+      note: 'A parabola with vertex (0, 0) that opens up when p is positive and down when p is negative. Trade the letters for a sideways one: y² = 4px, with focus (p, 0). To move the vertex to (h, k), use x − h and y − k.',
       parts: [
-        { sym: 'p', means: 'the distance from the vertex to the focus', tone: 'accent' },
+        { sym: 'p', means: 'the distance from the vertex to the focus, counted as negative when the focus is below', tone: 'accent' },
         { sym: '(0,\\,p)', means: 'the focus, a point inside the curve', tone: 'ok' },
         { sym: 'y = -p', means: 'the directrix, a line outside the curve', tone: 'bad' },
       ],
@@ -617,7 +617,7 @@ const A2_13: LessonSlide[] = [
       rows: [
         ['x² + y² = 49', 'same sign, same coefficient', 'circle'],
         ['4x² + 9y² = 36', 'same sign, different coefficients', 'ellipse'],
-        ['4x² − 9y² = 36', 'opposite signs', 'hyperbola'],
+        ['9x² − 4y² = 36', 'opposite signs', 'hyperbola'],
         ['x² = 8y', 'only one squared term', 'parabola'],
       ],
       note: 'Linear terms such as −6x only move the curve. They do not change its type.',

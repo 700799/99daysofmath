@@ -5,12 +5,13 @@
   "orderInUnit": 6,
   "standard": "6.EE.B.8",
   "difficulty": 2,
-  "prompt": "A roller coaster has a height requirement of $48$ inches. Write an inequality showing acceptable heights $h$.",
+  "prompt": "A roller coaster says riders must be at least $48$ inches tall. Write an inequality for the heights $h$ that are allowed. You can type <= for $≤$ and >= for $≥$. Example form: $h≤70$.",
   "answerType": "short-text",
   "primaryAnswer": "h≥48",
   "alternativeAnswers": [
     "h >= 48",
-    "h ≥ 48"
+    "h ≥ 48",
+    "h>=48"
   ],
   "acceptanceMode": "normalized",
   "hint": "A height requirement is a minimum. Is someone exactly $48$ inches tall allowed to ride?",

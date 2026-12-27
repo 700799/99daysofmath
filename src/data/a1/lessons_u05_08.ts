@@ -13,7 +13,7 @@ export const A1_LESSONS_U05_08: Lesson[] = [
       'f(x) is just the machine\'s NAME and its input slot: f(3) means "feed the machine a 3".',
       'To evaluate, REPLACE every x with the input number, then do the arithmetic.',
       'The DOMAIN is the set of allowed inputs; the RANGE is the set of possible outputs.',
-      'If one input could give two different outputs, it is NOT a function — a vertical line through a graph must hit it only once.',
+      'If one input could give two different outputs, it is NOT a function — any vertical line may hit the graph at most once.',
       'f(3) is NOT “f times 3” — the parentheses are the machine’s mouth, and f(3) is what comes out when you feed it a 3.',
     ],
     examples: [
@@ -28,8 +28,8 @@ export const A1_LESSONS_U05_08: Lesson[] = [
         answer: '14',
       },
       {
-        q: 'Each quiz question is worth 4 points, so f(q) = 4q. Find f(5).',
-        steps: ['The machine turns questions into points: multiply by 4.', 'f(5) = 4 × 5 = 20 points.'],
+        q: 'Each correct quiz answer is worth 4 points, so f(q) = 4q. Find f(5).',
+        steps: ['The machine turns correct answers into points: multiply by 4.', 'f(5) = 4 × 5 = 20 points.'],
         answer: '20',
       },
       {
@@ -69,14 +69,14 @@ export const A1_LESSONS_U05_08: Lesson[] = [
     concept: [
       'SLOPE is a STAIRCASE number: RISE over RUN — how much you go UP for each step ACROSS.',
       'From two points, slope = (y2 − y1) ÷ (x2 − x1) — change in y over change in x.',
-      'Uphill lines have POSITIVE slope, downhill lines have NEGATIVE slope, and flat lines have slope 0.',
+      'Uphill lines have POSITIVE slope, downhill lines have NEGATIVE slope, and flat lines have slope 0. A VERTICAL line has a run of 0, and you cannot divide by 0, so its slope is undefined.',
       'Slope is a real-life RATE: dollars per hour, percent per hour, centimeters per week.',
       'Order matters exactly ONCE: subtract the two points in the same order on top and bottom, and the slope’s sign takes care of itself.',
     ],
     examples: [
       {
-        q: 'A ramp rises 2 ft over a run of 8 ft. Find the slope.',
-        steps: ['Slope = rise over run = 2/8.', 'Simplify: divide top and bottom by 2.', 'Slope = 1/4 — a gentle ramp.'],
+        q: 'A skateboard ramp rises 2 ft over a run of 8 ft. Find the slope.',
+        steps: ['Slope = rise over run = 2/8.', 'Simplify: divide top and bottom by 2.', 'Slope = 1/4: up 1 ft for every 4 ft across.'],
         answer: '1/4',
       },
       {
@@ -229,7 +229,7 @@ export const A1_LESSONS_U05_08: Lesson[] = [
         steps: ['Jump: 10 − 7 = 3, so m = 3.', 'Start at x = 0: b = 7.', 'y = 3x + 7.'],
       },
       { q: 'A line has slope 3 and passes through (2, 11). What is b?', answers: ['5', 'b = 5', 'b=5'], steps: ['11 = 3 × 2 + b.', '11 = 6 + b, so b = 5.'] },
-      { q: 'Write the equation of the line with slope 5 and y-intercept −2. Answer like “y = 5x - 2”.', answers: ['y = 5x - 2', 'y=5x-2', '5x - 2', '5x-2'], steps: ['m = 5, b = −2.', 'y = 5x − 2.'] },
+      { q: 'Write the equation of the line with slope 5 and y-intercept −2. Answer in a form like “y = 3x + 7”.', answers: ['y = 5x - 2', 'y=5x-2', '5x - 2', '5x-2'], steps: ['m = 5, b = −2.', 'y = 5x − 2.'] },
     ],
     watchOut: 'In a story, do not swap the roles — the one-time fee is b (the start), and the per-month or per-hour amount is m (the move), not the other way around.',
   },

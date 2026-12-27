@@ -18,7 +18,7 @@
     },
     {
       "level": "guide",
-      "text": "Subtract neighbouring $y$-values: find $13 - 9$ and $17 - 13$ and check that they agree."
+      "text": "Subtract neighboring $y$-values: find $13 - 9$ and $17 - 13$ and check that they agree."
     },
     {
       "level": "reveal",
@@ -36,7 +36,7 @@
       "steps": [
         "Use the slope formula on two rows of the table, written as the points $(1, 9)$ and $(3, 17)$.",
         "The change in $y$ is $17 - 9 = 8$ and the change in $x$ is $3 - 1 = 2$.",
-        "Dividing gives $m = \\frac{8}{2} = 4$, the same as the jump between neighbouring rows."
+        "Dividing gives $m = \\frac{8}{2} = 4$, the same as the jump between neighboring rows."
       ]
     },
     {

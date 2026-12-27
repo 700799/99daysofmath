@@ -55,10 +55,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Why not 8?",
+      "title": "How far below 9?",
       "steps": [
-        "Chopping the decimals off instead of rounding gives $4 + 3 = 7$ — too small.",
-        "Both numbers are nearly whole, so rounding up on both is the honest estimate: $9$."
+        "$4.87$ is $0.13$ less than $5$, and $3.95$ is $0.05$ less than $4$.",
+        "Together the sum is $0.13 + 0.05 = 0.18$ less than $5 + 4 = 9$.",
+        "Being only $0.18$ below $9$ is much closer than being $0.82$ above $8$, so the closest whole number is $9$, choice C."
       ]
     }
   ],

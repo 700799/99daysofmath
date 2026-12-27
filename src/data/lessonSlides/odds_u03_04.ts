@@ -779,7 +779,7 @@ const ODDS_4: LessonSlide[] = [
         { title: 'Wrong: subtract', tex: R`80 - 10 = 70,\ \ 40 - 10 = 30`, lines: ['Ratio becomes 7 to 3', 'A long shot could even go below 0%'], tone: 'bad' },
         { title: 'Right: divide', tex: R`\frac{80}{120} \approx 66.7,\ \ \frac{40}{120} \approx 33.3`, lines: ['Ratio stays 2 to 1', 'Always totals 100%'], tone: 'ok' },
       ],
-      note: 'Dividing by the sum is called normalising.',
+      note: 'Dividing by the sum is called normalizing.',
     },
   },
   {

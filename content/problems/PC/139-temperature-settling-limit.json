@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "PC.LIM.A.1",
   "difficulty": 3,
-  "prompt": "Overnight, a room's temperature after $t$ hours is $T = 18 + \\frac{6}{t}$ degrees. As $t$ gets larger and larger, what temperature is the room settling toward, in degrees?",
+  "prompt": "Overnight, a room's temperature after $t$ hours is $T = 18 + \\frac{6}{t}$ degrees, for $t \\ge 1$. As $t$ gets larger and larger, what temperature is the room settling toward, in degrees?",
   "answerType": "numeric",
   "primaryAnswer": "18",
   "alternativeAnswers": [],

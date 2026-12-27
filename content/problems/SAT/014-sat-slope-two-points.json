@@ -37,7 +37,7 @@
       "title": "Where the sign errors come from",
       "steps": [
         "The one dangerous mistake is subtracting the $y$ values in one order and the $x$ values in the other.",
-        "$\\dfrac{19 - 7}{2 - 6} = \\dfrac{12}{-4} = -3$ — right magnitude, wrong sign, and it will be one of the answer choices.",
+        "$\\dfrac{19 - 7}{2 - 6} = \\dfrac{12}{-4} = -3$ — the right size with the wrong sign. The line rises from left to right, so its slope cannot be negative.",
         "Write both differences top-to-bottom in the same order every time and this error disappears."
       ]
     }

@@ -9,8 +9,7 @@
   "answerType": "numeric",
   "primaryAnswer": "-10",
   "alternativeAnswers": [
-    "−10",
-    "-10x"
+    "−10"
   ],
   "acceptanceMode": "normalized",
   "hint": "Every term of the first bracket multiplies every term of the second, but only some of those products are plain $x$ terms.",

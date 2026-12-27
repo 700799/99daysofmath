@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "6.EE.A.3",
   "difficulty": 2,
-  "prompt": "Expand $4(x + 7)$.",
+  "prompt": "Expand $4(x + 7)$. Write your answer like $3x + 7$.",
   "answerType": "short-text",
   "primaryAnswer": "4x+28",
   "alternativeAnswers": [

@@ -35,11 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Count on by rows",
       "steps": [
-        "Test the total by taking one piece away again to see if the other piece is left.",
-        "Removing the piece with area $4 \\times 2 = 8$ from the total of $23$ leaves $23 - 8 = 15$.",
-        "The other piece is $5 \\times 3 = 15$, which matches, so the total area is $23$ square units."
+        "Picture the first rectangle as $3$ rows of $5$ unit squares and count by fives: $5$, $10$, $15$.",
+        "The second rectangle is $2$ rows of $4$ squares, so keep counting by fours from $15$: $19$, $23$.",
+        "Every square has been counted once, so the total area is $23$ square units."
       ]
     }
   ],

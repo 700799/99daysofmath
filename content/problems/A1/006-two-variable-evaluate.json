@@ -34,7 +34,7 @@
     {
       "title": "As a shopping story",
       "steps": [
-        "Buy 2 pencils at $\\$3$ each and 1 eraser at $\\$4$.",
+        "Let $x$ be the price of a pencil, $3$ dollars, and $y$ the price of an eraser, $4$ dollars. Then $2x + y$ is the cost of 2 pencils and 1 eraser.",
         "Pencils cost $2 \\times 3 = 6$ dollars, and the eraser adds 4 more: $\\$10$ total."
       ]
     }

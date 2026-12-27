@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Start at the y-intercept $(0, 2)$. Moving right $1$ climbs by the slope $3$: $2 + 3 = 5$. The slope IS the step size."
+      "text": "Try $y = 2x + 1$. It starts at $(0, 1)$, and moving right $1$ climbs by the slope $2$, so you land at height $1 + 2 = 3$. The slope IS the step size."
     },
     {
       "level": "guide",

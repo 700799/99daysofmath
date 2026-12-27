@@ -12,7 +12,11 @@ import { renderAngleFigure, type AngleFigure } from './angleFigures.js';
 import { renderMeasureFigure, type MeasureFigure } from './measureFigures.js';
 
 export type { AngleFigure, MeasureFigure };
-export type Figure = AngleFigure | MeasureFigure;
+/**
+ * `keep`: the drawing in the problem file was corrected by hand, so the writer leaves it alone.
+ * `alt`: the description to use when the drawn default would mislead or give the answer away.
+ */
+export type Figure = (AngleFigure | MeasureFigure) & { keep?: true; alt?: string };
 
 const MEASURE_KINDS = new Set([
   'segment', 'congruence', 'solid', 'net', 'logic',
@@ -20,7 +24,8 @@ const MEASURE_KINDS = new Set([
 ]);
 
 export function renderFigure(fig: Figure): { svg: string; alt: string } {
-  return MEASURE_KINDS.has(fig.kind)
+  const drawn = MEASURE_KINDS.has(fig.kind)
     ? renderMeasureFigure(fig as MeasureFigure)
     : renderAngleFigure(fig as AngleFigure);
+  return fig.alt ? { ...drawn, alt: fig.alt } : drawn;
 }

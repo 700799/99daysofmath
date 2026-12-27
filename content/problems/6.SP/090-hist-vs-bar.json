@@ -13,16 +13,16 @@
     "a histogram"
   ],
   "acceptanceMode": "exact",
-  "hint": "One of these displays compares separate categories such as favourite colours. The other groups numbers into ranges.",
+  "hint": "One of these displays compares separate categories such as favorite colors. The other groups numbers into ranges.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Think about what goes under the bars. Would the labels be categories such as colours, or number ranges such as $0$ to $10$?"
+      "text": "Think about what goes under the bars. Would the labels be categories such as colors, or number ranges such as $0$ to $10$?"
     },
     {
       "level": "nudge",
-      "text": "One of these displays compares separate categories such as favourite colours. The other groups numbers into ranges."
+      "text": "One of these displays compares separate categories such as favorite colors. The other groups numbers into ranges."
     },
     {
       "level": "guide",

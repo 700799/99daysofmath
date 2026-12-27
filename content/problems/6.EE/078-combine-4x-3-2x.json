@@ -3,55 +3,54 @@
   "domain": "6.EE",
   "unit": 8,
   "orderInUnit": 8,
-  "standard": "6.EE.A.4",
+  "standard": "6.EE.B.5",
   "difficulty": 3,
-  "prompt": "Combine like terms: $4x + 3 + 2x$.",
-  "answerType": "short-text",
-  "primaryAnswer": "6x+3",
+  "prompt": "Which of the numbers $2$, $4$, $6$ and $8$ is a solution to $3x - 5 = 13$?",
+  "answerType": "numeric",
+  "primaryAnswer": "6",
   "alternativeAnswers": [
-    "6x + 3",
-    "3 + 6x"
+    "x=6"
   ],
-  "acceptanceMode": "exact",
-  "hint": "Find the terms that share the same variable. The term without a variable stays separate.",
+  "acceptanceMode": "normalized",
+  "hint": "You do not have to solve the equation. Put each number in for x and see which one makes both sides equal.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Imagine $x$ is the price of a pencil. You buy $4$ pencils, pay a $3$ dollar fee, then buy $2$ more pencils. How many pencils is that, and does the fee change?"
+      "title": "🪜 Try a simpler one",
+      "text": "Try $2x + 1 = 7$ with the numbers $2$ and $3$. For $2$ the left side is $5$, which fails. For $3$ it is $7$, which works. Test the numbers here in the same way."
     },
     {
       "level": "nudge",
-      "text": "Find the terms that share the same variable. The term without a variable stays separate."
+      "text": "You do not have to solve the equation. Put each number in for x and see which one makes both sides equal."
     },
     {
       "level": "guide",
-      "text": "$4x$ and $2x$ are like terms, so add $4 + 2$ for the new coefficient. The $3$ is carried along unchanged."
+      "text": "Work out $3x - 5$ for each number. Multiply by $3$ first, then subtract $5$, and compare the result with $13$."
     },
     {
       "level": "reveal",
-      "text": "$4x + 2x = 6x$, so the simplified expression is $6x + 3$."
+      "text": "$3(6) - 5 = 18 - 5 = 13$ matches the right side, so the solution is $6$."
     }
   ],
   "explanation": [
-    "The terms $4x$ and $2x$ are alike because both contain $x$.",
-    "Add their coefficients to combine them: $4x + 2x = 6x$.",
-    "The constant $3$ has no variable, so it cannot join the $x$ terms.",
-    "The simplified expression is $6x + 3$, with one $x$ term and one number."
+    "A solution makes the left side equal to the right side, so test each number in $3x - 5$.",
+    "For $x = 2$ the left side is $6 - 5 = 1$, and for $x = 4$ it is $12 - 5 = 7$. Both are too small.",
+    "For $x = 6$ the left side is $18 - 5 = 13$, which matches the right side exactly.",
+    "For $x = 8$ the left side is $24 - 5 = 19$, which is too big. The solution is $6$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check with a number",
+      "title": "Undo the steps",
       "steps": [
-        "Let $x = 2$ in the original expression and work it out: $4(2) + 3 + 2(2) = 8 + 3 + 4 = 15$.",
-        "Six twos make $12$, and $12 + 3 = 15$, so $6x + 3$ gives the same value.",
-        "The wrong answer $9x$ would give $18$, so the simplified expression is $6x + 3$."
+        "The equation says that a number was multiplied by $3$ and then $5$ was taken away, leaving $13$.",
+        "Put the $5$ back to get $13 + 5 = 18$, which is three times the number.",
+        "Divide by three to find the number: $18 \\div 3 = 6$, and $6$ is one of the choices."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "combine-like-terms"
+    "check-solution"
   ],
-  "estimatedSeconds": 55
+  "estimatedSeconds": 70
 }

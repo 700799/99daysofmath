@@ -5,13 +5,11 @@
   "orderInUnit": 10,
   "standard": "A2.PROB.G.2",
   "difficulty": 3,
-  "prompt": "A club has $5$ girls and $3$ boys. A committee of $3$ members is chosen at random. What is the probability that the committee has exactly $2$ girls? Give your answer as a fraction in lowest terms.",
+  "prompt": "A club has $5$ girls and $3$ boys. A committee of $3$ members is chosen at random. What is the probability that the committee has exactly $2$ girls? Give your answer as a fraction.",
   "answerType": "fraction",
   "primaryAnswer": "15/28",
   "alternativeAnswers": [
-    "30/56",
-    "0.536",
-    "0.5357"
+    "30/56"
   ],
   "acceptanceMode": "normalized",
   "hint": "A committee with exactly two girls must also contain one boy, and each part is chosen separately.",

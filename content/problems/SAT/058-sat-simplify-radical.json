@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$25\\sqrt{2}$",
-      "correct": false
+      "label": "$5\\sqrt{2}$",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "$5\\sqrt{2}$",
-      "correct": true
+      "label": "$25\\sqrt{2}$",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A square root simplifies when the number inside has a perfect square as a factor. Which perfect squares divide $50$?",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "Since $\\sqrt{25} = 5$, the result is $\\sqrt{50} = 5\\sqrt{2}$, which is choice B."
+      "text": "Since $\\sqrt{25} = 5$, the result is $\\sqrt{50} = 5\\sqrt{2}$, which is choice A."
     }
   ],
   "learningObjective": "Simplify a radical by extracting a perfect-square factor.",
@@ -57,7 +57,7 @@
   "explanation": [
     "Write $50$ as a perfect square times another number: $50 = 25 \\times 2$.",
     "The square root of a product is the product of the square roots, so $\\sqrt{50} = \\sqrt{25} \\cdot \\sqrt{2}$.",
-    "Since $\\sqrt{25} = 5$, this simplifies to $5\\sqrt{2}$, which is choice B."
+    "Since $\\sqrt{25} = 5$, this simplifies to $5\\sqrt{2}$, which is choice A."
   ],
   "alternativeExplanations": [
     {
@@ -65,15 +65,15 @@
       "steps": [
         "Estimate the target first: $7^2 = 49$, so $\\sqrt{50}$ is just above $7$, about $7.07$.",
         "Using $\\sqrt{2} \\approx 1.41$ and $\\sqrt{5} \\approx 2.24$, the choices are about $35.4$, $7.07$, $4.47$ and $22.4$.",
-        "Only choice B matches the estimate of $7.07$, which means that $\\sqrt{50} = 5\\sqrt{2}$."
+        "Only choice A matches the estimate of $7.07$, which means that $\\sqrt{50} = 5\\sqrt{2}$."
       ]
     },
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice A, $25\\sqrt{2}$, moves the $25$ outside the radical without taking its square root.",
+        "Choice B, $25\\sqrt{2}$, moves the $25$ outside the radical without taking its square root.",
         "A factor leaves the radical as its square root, so $\\sqrt{25 \\cdot 2}$ becomes $5\\sqrt{2}$.",
-        "Squaring back confirms it: $(5\\sqrt{2})^2 = 25 \\cdot 2 = 50$, so the answer is B."
+        "Squaring back confirms it: $(5\\sqrt{2})^2 = 25 \\cdot 2 = 50$, so the answer is A."
       ]
     }
   ],

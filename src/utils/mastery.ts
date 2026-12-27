@@ -12,6 +12,7 @@ export const CLUSTER_LABELS: Record<string, string> = {
   '5.MD.B': 'Line plots & data (Gr 5)',
   '5.MD.C': 'Volume (Gr 5)',
   '5.G.A': 'Coordinate plane (Gr 5)',
+  '5.G.B': 'Classifying shapes (Gr 5)',
   '5.OA.A': 'Expressions & grouping (Gr 5)',
   '5.OA.B': 'Patterns & relationships (Gr 5)',
   '6.RP.A': 'Ratios & unit rates',
@@ -58,11 +59,66 @@ export interface SkillStat {
   level: MasteryLevel;
 }
 
+// The high-school courses number their standards finely (A2.LOG.B.2), so their
+// skills are reported one level up, by strand.
+export const STRAND_LABELS: Record<string, string> = {
+  'GEO.BASIC': 'Points, lines & planes (Geometry)',
+  'GEO.ANG': 'Angle relationships (Geometry)',
+  'GEO.PAR': 'Parallel lines (Geometry)',
+  'GEO.PROOF': 'Proof & logic (Geometry)',
+  'GEO.CONG': 'Congruent triangles (Geometry)',
+  'GEO.SIM': 'Similarity (Geometry)',
+  'GEO.RT': 'Right triangles (Geometry)',
+  'GEO.QUAD': 'Quadrilaterals & polygons (Geometry)',
+  'GEO.CIRC': 'Circles (Geometry)',
+  'GEO.AREA': 'Perimeter & area (Geometry)',
+  'GEO.VOL': 'Surface area & volume (Geometry)',
+  'GEO.TRANS': 'Transformations & coordinates (Geometry)',
+  'A2.FUN': 'Functions & transformations (Algebra 2)',
+  'A2.QUAD': 'Quadratics (Algebra 2)',
+  'A2.CPLX': 'Complex numbers (Algebra 2)',
+  'A2.POLY': 'Polynomials (Algebra 2)',
+  'A2.RAD': 'Radicals & rational exponents (Algebra 2)',
+  'A2.RAT': 'Rational expressions (Algebra 2)',
+  'A2.EXP': 'Exponential functions (Algebra 2)',
+  'A2.LOG': 'Logarithms (Algebra 2)',
+  'A2.SYS': 'Systems & matrices (Algebra 2)',
+  'A2.SEQ': 'Sequences & series (Algebra 2)',
+  'A2.CONIC': 'Conic sections (Algebra 2)',
+  'A2.PROB': 'Counting & probability (Algebra 2)',
+  'TRIG.ANG': 'Angles & radians (Trig)',
+  'TRIG.RT': 'Right-triangle trig (Trig)',
+  'TRIG.CIRC': 'The unit circle (Trig)',
+  'TRIG.GRAPH': 'Graphs of trig functions (Trig)',
+  'TRIG.INV': 'Inverse trig functions (Trig)',
+  'TRIG.IDENT': 'Identities (Trig)',
+  'TRIG.EQ': 'Trig equations (Trig)',
+  'TRIG.LAW': 'Laws of Sines & Cosines (Trig)',
+  'SAT.ALG': 'Algebra (SAT)',
+  'SAT.ADV': 'Advanced Math (SAT)',
+  'SAT.PSDA': 'Problem-Solving & Data Analysis (SAT)',
+  'SAT.GEO': 'Geometry & Trigonometry (SAT)',
+  'CALC.LIM': 'Limits & continuity (Calculus)',
+  'CALC.DER': 'Derivatives (Calculus)',
+  'CALC.APP': 'Applications of derivatives (Calculus)',
+  'CALC.INT': 'Integrals & differential equations (Calculus)',
+  'STAT.DATA': 'Exploring data (Statistics)',
+  'STAT.COLL': 'Collecting data (Statistics)',
+  'STAT.PROB': 'Probability & sampling (Statistics)',
+  'STAT.INF': 'Inference (Statistics)',
+  'ODDS.PROB': 'Probability (Sports Odds)',
+  'ODDS.ODDS': 'Reading odds & margins (Sports Odds)',
+  'ODDS.EV': 'Expected value (Sports Odds)',
+  'ODDS.MODEL': 'Prediction models (Sports Odds)',
+};
+
 const MIN_ATTEMPTS = 3;
 
 // A standard like "6.RP.A.3.c" → cluster "6.RP.A" (domain + cluster letter).
 export function clusterOf(standard: string): string {
   const parts = standard.split('.');
+  const strand = `${parts[0]}.${parts[1]}`;
+  if (strand in STRAND_LABELS) return strand;
   if (parts.length >= 3) return `${parts[0]}.${parts[1]}.${parts[2]}`;
   return standard;
 }
@@ -112,7 +168,10 @@ export function skillBreakdown(
   }
 
   // Build a stable cluster list from the known label set, ordered by domain.
-  const byCluster: SkillStat[] = Object.keys(CLUSTER_LABELS)
+  // High-school strands join it once practised, so the list stays readable.
+  const labels: Record<string, string> = { ...CLUSTER_LABELS };
+  for (const [k, label] of Object.entries(STRAND_LABELS)) if (clusters.has(k)) labels[k] = label;
+  const byCluster: SkillStat[] = Object.keys(labels)
     .sort(
       (a, b) =>
         DOMAINS.indexOf(domainOfCluster(a)) - DOMAINS.indexOf(domainOfCluster(b)) ||
@@ -123,7 +182,7 @@ export function skillBreakdown(
       const accuracy = t.attempts > 0 ? t.correct / t.attempts : 0;
       return {
         key,
-        label: CLUSTER_LABELS[key],
+        label: labels[key],
         domain: domainOfCluster(key),
         attempts: t.attempts,
         correct: t.correct,
@@ -162,6 +221,8 @@ function domainOfCluster(cluster: string): Domain {
   if (cluster.startsWith('STAT.')) return 'STAT';
   if (cluster.startsWith('ODDS.')) return 'ODDS';
   const parts = cluster.split('.');
+  // GEO.CIRC, TRIG.LAW, SAT.ALG: the course name alone is the domain.
+  if ((DOMAINS as string[]).includes(parts[0])) return parts[0] as Domain;
   return `${parts[0]}.${parts[1]}` as Domain;
 }
 

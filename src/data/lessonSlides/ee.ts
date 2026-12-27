@@ -1,5 +1,12 @@
-import type { SlideBank } from './types';
+import type { SlideArt, SlideBank } from './types';
 import { AMB, EMR, ROSE, SKY, VIO, areaModel, balance, bars, flow, machine, numberLine, plotGrid, tape } from '../slideArt';
+
+/** numberLine() draws filled dots. A strict inequality needs a hollow one, so
+ * turn the first dot of the given color into a ring. */
+const openCircle = (a: SlideArt, color: string): SlideArt => ({
+  ...a,
+  svg: a.svg.replace(new RegExp(`(<circle [^>]*)fill="${color}"/>`), `$1fill="none" stroke="${color}" stroke-width="3"/>`),
+});
 
 // 6.EE — Expressions & Equations. 12–14 slides per lesson, ~3 short sentences
 // each, written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -30,8 +37,8 @@ export const EE_SLIDES: SlideBank = {
     },
     {
       kind: 'concept',
-      head: 'Multiply the base — never add',
-      body: 'The base gets MULTIPLIED by itself, not added to the exponent. 2³ means 2 × 2 × 2 = 8, not 2 × 3 = 6. Write out the copies if you\'re ever unsure.',
+      head: 'Copies of the base, not base × exponent',
+      body: 'The base gets multiplied by ITSELF, not by the exponent. 2³ means 2 × 2 × 2 = 8, not 2 × 3 = 6. Write out the copies if you\'re ever unsure.',
       formula: { tex: 'b^n = \\underbrace{b \\times b \\times \\cdots \\times b}_{n \\text{ copies}}', note: 'The little number counts copies. It is never a factor itself.', parts: [{ sym: 'b', means: 'the base: the number being multiplied', tone: 'accent' }, { sym: 'n', means: 'the exponent: how many copies to use', tone: 'ok' }] },
       art: bars([{ name: '2ˣ doubles', vals: [2, 4, 8, 16, 32], color: AMB }, { name: '2 × x adds', vals: [2, 4, 6, 8, 10], color: SKY }], { labels: ['1', '2', '3', '4', '5'], title: 'Powers climb, multiples crawl', caption: 'At x = 5, doubling has reached 32 while adding twos has only reached 10.' }),
       compare: {
@@ -121,7 +128,7 @@ export const EE_SLIDES: SlideBank = {
         { tex: '4 \\times 4 = 16', text: 'Multiply the fours to finish. We get 16 again, matching the left-to-right method, which shows both routes are valid.' },
       ], answer: '16' },
     },
-    { kind: 'protip', head: 'Unroll it, then multiply in steps', body: 'When a power looks scary, unroll it into a multiplication chain first: 2⁴ → 2 × 2 × 2 × 2. Then multiply two numbers at a time, left to right. Small steps beat one big leap every time.' },
+    { kind: 'protip', head: 'Unroll it, then multiply in steps', body: 'When a power looks scary, unroll it into a multiplication chain first: 2⁴ → 2 × 2 × 2 × 2. Then multiply two numbers at a time, left to right. If a power sits inside a longer problem, work it out before you multiply, divide, add or subtract: 5 + 2³ = 5 + 8 = 13.' },
     {
       kind: 'trap',
       head: 'Trap: 2³ is NOT 6',
@@ -148,7 +155,7 @@ export const EE_SLIDES: SlideBank = {
         { tex: '3^3 = 3 \\times 3 \\times 3 = 9 \\times 3 = 27', text: 'Evaluate the first power. Three copies of 3 multiply to 27, found by 3 × 3 = 9 and then 9 × 3.' },
         { tex: '5^2 = 5 \\times 5 = 25', text: 'Evaluate the second power separately. It has only two copies of 5, and the base is bigger, so it is worth checking and not guessing.' },
         { tex: '27 > 25', text: 'Compare the two values only after both are plain numbers. Twenty-seven is greater than twenty-five, so 3³ wins even though its base is smaller.' },
-        { tex: '27 - 25 = 2', text: 'Subtract to see how much bigger it is. The gap is 2, which is small, so the extra copy of the smaller base nearly catches up.' },
+        { tex: '27 - 25 = 2', text: 'Subtract to see how much bigger it is. The gap is only 2, so the extra copy of the smaller base just barely wins.' },
       ], answer: '3^3 \\text{ is bigger, by } 2' },
     },
     {
@@ -176,7 +183,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Learn the translation dictionary',
-      body: 'Certain words always mean the same operation. "More than" or "sum" means +. "Product" or "times" means ×, and "less than" means subtract — but it flips the order! "6 less than n" is n − 6.',
+      body: 'Certain words usually mean the same operation. "More than" or "sum" means +. "Product" or "times" means ×, and "less than" means subtract — but it flips the order! "6 less than n" is n − 6.',
       art: flow([{ label: '"more than" → +', color: SKY }, { label: '"product of" → ×', color: AMB }, { label: '"quotient of" → ÷', color: EMR }, { label: '"less than" → − (flipped)', color: ROSE }], { title: 'Four phrases you will meet daily' }),
       table: {
         head: ['words', 'symbol', 'example'],
@@ -199,7 +206,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Evaluate = substitute, then compute',
-      body: 'To evaluate an expression, swap the variable for its value. Then follow the order of operations: parentheses first, then multiply and divide, then add and subtract. Multiplication ALWAYS beats addition.',
+      body: 'To evaluate an expression, swap the variable for its value. Then follow the order of operations: parentheses first, then exponents, then multiply and divide, then add and subtract.',
       formula: { tex: '2x + 5 \\ \\text{at } x = 4 \\ \\to\\ 2(4) + 5', note: 'Wrap the value in parentheses so the operations stay in order.', parts: [{ sym: '(4)', means: 'parentheses keep the substitution unambiguous', tone: 'accent' }, { sym: '\\times \\text{ before } +', means: 'order of operations still applies', tone: 'ok' }] },
       steps: {
         steps: [
@@ -330,7 +337,7 @@ export const EE_SLIDES: SlideBank = {
         { title: '3(x + 4) drawn as a rectangle', total: '3x + 12', caption: 'The 3 multiplies the whole width, so it reaches both pieces.' },
       ),
       formula: { tex: 'a(b + c) = ab + ac', note: 'The number outside touches every term inside — no exceptions.' },
-      why: 'Picture a rectangle that is 3 tall and (x + 4) wide. Its total area is height times full width. You can also cut it into two pieces, one 3 by x and one 3 by 4, and add them. Both ways measure the same rectangle, so the answers must match.',
+      why: 'Picture a rectangle that is 3 tall and (x + 4) wide. Its total area is height times full width. You can also cut it into two pieces, one 3 by x and one 3 by 4, and add them. Both ways measure the same rectangle, so the answers must match. Run it backward and you are factoring: 4x + 10 = 2(2x + 5), because 2 is the GCF of 4 and 10.',
     },
     {
       kind: 'concept',
@@ -442,7 +449,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: distributing to only one term',
       body: 'Kids often write 3(x + 2) = 3x + 2, multiplying only the x. The 3 must hit EVERY term: 3x + 6. Check yourself: did the outside number visit everyone inside?',
-      art: areaModel([{ label: 'x', w: 2 }, { label: '4', w: 1 }], [{ label: '2', h: 1 }], [['2x', '8']], { title: '2(x + 4) = 2x + 8', total: 'The 8 is the piece people forget', caption: 'The box has two pieces. If your answer has only one term with a 2 in it, you skipped one.' }),
+      art: areaModel([{ label: 'x', w: 2 }, { label: '4', w: 1 }], [{ label: '2', h: 1 }], [['2x', '8']], { title: '2(x + 4) = 2x + 8', total: 'The 8 is the piece people forget', caption: 'The box has two pieces, so the 2 has to multiply both the x and the 4.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '3(x + 4) = 3x + 4', lines: ['The 4 was missed', 'Only half shared'], tone: 'bad' },
@@ -493,7 +500,7 @@ export const EE_SLIDES: SlideBank = {
       art: flow([{ label: 'Added? Subtract', color: SKY }, { label: 'Subtracted? Add', color: AMB }, { label: 'Multiplied? Divide', color: EMR }, { label: 'Divided? Multiply', color: VIO }], { title: 'Every move has an undo' }),
       table: {
         head: ['the equation does', 'you undo with'],
-        rows: [['+ 3', '− 3'], ['− 5', '+ 5'], ['× 4', '÷ 4'], ['÷ 2', '× 2']],
+        rows: [['+ 3', '− 3'], ['− 5', '+ 5'], ['× 4', '÷ 4'], ['÷ 2', '× 2'], ['× 2/3', '× 3/2 (the flip)']],
         note: 'Every operation has a partner that cancels it. Pick the partner, apply to both sides.',
       },
       why: 'Think of putting on a sock and then taking it off: the second action cancels the first. Adding 7 and then subtracting 7 returns you to where you began, because +7 − 7 is 0. Doing this undo to x strips away what was attached to it.',
@@ -503,7 +510,7 @@ export const EE_SLIDES: SlideBank = {
       head: 'The goal: x alone on one side',
       body: 'You win when the equation reads x = some number. Everything you do is aimed at getting x by itself. Once x is alone, the other side IS your answer.',
       formula: { tex: 'x = \\text{a number}', note: 'You are finished the moment x stands alone.', parts: [{ sym: 'x', means: 'by itself, with nothing attached', tone: 'accent' }, { sym: '\\text{a number}', means: 'staring back at it from the other side', tone: 'ok' }] },
-      art: balance('x', '8', { title: 'This is what winning looks like', note: 'x by itself, its value opposite', caption: 'You are finished the moment x stands alone with a number staring back at it.' }),
+      art: balance('x', '5', { title: 'This is what winning looks like', note: 'x by itself, its value opposite', caption: 'You are finished the moment x stands alone with a number staring back at it.' }),
       steps: {
         steps: [
           { tex: 'x + 3 = 8', text: 'Look at the equation and notice that a 3 is stuck to the x. That 3 is what is keeping x from standing alone.' },
@@ -655,11 +662,11 @@ export const EE_SLIDES: SlideBank = {
       head: 'One inequality, infinitely many answers',
       body: 'x > 3 doesn\'t have one answer — it means EVERY number bigger than 3. So 4, 5, 3.1, and 100 all work. But 3 itself does not, because 3 is not bigger than 3.',
       formula: { tex: 'x > 7 \\implies 8,\\ 9,\\ 10,\\ \\ldots', note: 'An equation points at one number; an inequality claims a whole stretch.', parts: [{ sym: 'x > 7', means: 'everything to the right of seven', tone: 'accent' }, { sym: '\\ldots', means: 'the list never ends, so you shade instead', tone: 'ok' }] },
-      art: numberLine(-2, 8, [
+      art: openCircle(numberLine(-2, 8, [
           { at: 3, label: 'x > 3', color: ROSE },
           { at: 5, label: '', color: EMR },
           { at: 7, label: '', color: EMR },
-        ], { step: 1, title: 'everything to the right of 3 works', caption: 'An equation has one answer. An inequality has a whole stretch of them.' }),
+        ], { step: 1, span: { from: 3, to: 8, label: 'every number here works' }, title: 'everything to the right of 3 works', caption: 'An equation like x = 3 has one answer. This inequality has a whole stretch, but not 3 itself.' }), ROSE),
       why: 'Between any two numbers there are even more numbers, like 3.1, 3.01 and 3.001, all bigger than 3. Since you could never finish a list, we describe the whole set with the inequality and draw it as a shaded ray that includes every point.',
     },
     {
@@ -758,7 +765,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: forgetting who\'s included',
       body: '< and > do NOT include the boundary number, but ≤ and ≥ DO. So x = 4 fails x < 4 but passes x ≤ 4. Look for the little line under the symbol — it means "or equal to."',
-      art: numberLine(-1, 9, [{ at: 5, label: 'x < 5 stops short', color: ROSE }], { span: { from: -1, to: 5, label: 'everything below, but not 5' }, title: 'Strict means the boundary is out', caption: 'With < or > the boundary is the one number that does NOT work.' }),
+      art: openCircle(numberLine(-1, 9, [{ at: 5, label: 'x < 5 stops short', color: ROSE }], { span: { from: -1, to: 5, label: 'everything below, but not 5' }, title: 'Strict means the boundary is out', caption: 'With < or > the boundary number itself does NOT work, so the circle is open.' }), ROSE),
     },
     {
       kind: 'challenge',
@@ -813,7 +820,7 @@ export const EE_SLIDES: SlideBank = {
         rows: [['1', '$12'], ['2', '$24'], ['3', '$36'], ['5', '$60']],
         note: 'Read across: pick an x, the rule hands you the y.',
       },
-      why: 'The 12 is the rate: the pay for one hour. Two hours earn two lots of 12, three hours earn three lots of 12, and so on, which is just multiplying. Writing y = 12x packs every row of the table into one short sentence that works for any number of hours.',
+      why: 'The 12 is the rate: the pay for one hour. Two hours earn two lots of 12, three hours earn three lots of 12, and so on, which is just multiplying. Writing y = 12x packs every row of the table into one short sentence that works for any number of hours. If there were also a one-time bonus of $4, you would add it once: y = 12x + 4.',
     },
     {
       kind: 'example',
@@ -892,7 +899,7 @@ export const EE_SLIDES: SlideBank = {
           { title: 'Ask', tex: '\\text{which do I choose?}', lines: ['That one is independent'], tone: 'accent' },
           { title: 'Ask', tex: '\\text{which is decided?}', lines: ['That one is dependent'], tone: 'ok' },
         ],
-        note: 'Time is almost always the driver — you never get to choose how much you are paid first.',
+        note: 'When time is one of the two, it is usually the driver. You choose the hours, and the pay follows.',
       },
     },
     {
@@ -934,16 +941,16 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'The coefficient rides in front',
-      body: 'A COEFFICIENT is the number multiplied by a variable — the number stuck to its front. In 4x, the coefficient is 4. If a variable stands alone, like x, its coefficient is a hidden 1.',
+      body: 'A COEFFICIENT is the number multiplied by a variable — the number stuck to its front. In 4x, the coefficient is 4. If a variable stands alone, like x, its coefficient is a hidden 1. Things that are multiplied are called FACTORS, so 4 and x are the factors of 4x.',
       formula: { tex: '4y \\implies \\text{coefficient } 4', note: 'A coefficient is a count: 4y means four copies of y.', parts: [{ sym: '4', means: 'how many copies of the letter you have', tone: 'accent' }, { sym: 'y', means: 'the letter being counted', tone: 'ok' }] },
       art: tape([{ label: '4y', boxes: 4, each: 'y', color: AMB }], { total: 'the coefficient is 4', title: 'The number says how many', caption: 'A coefficient is a count: 4y means four copies of y.' }),
       table: {
         head: ['term', 'coefficient', 'variable'],
-        rows: [['3x', '3', 'x'], ['7y', '7', 'y'], ['x', '1 (hidden)', 'x'], ['−5', '−5', 'none']],
+        rows: [['3x', '3', 'x'], ['7y', '7', 'y'], ['x', '1 (hidden)', 'x'], ['−5y', '−5', 'y']],
         mark: 2,
         note: 'A lone x has an invisible 1 in front of it. Remembering that saves a lot of mistakes.',
       },
-      why: 'The coefficient answers the question "how many of this letter?". One x is the same as 1 times x, because multiplying anything by 1 changes nothing, so we normally leave the 1 unwritten. A negative term takes its sign with it, which is why the coefficient of −5 is −5.',
+      why: 'The coefficient answers the question "how many of this letter?". One x is the same as 1 times x, because multiplying anything by 1 changes nothing, so we normally leave the 1 unwritten. A negative term takes its sign with it, which is why the coefficient of −5y is −5.',
     },
     {
       kind: 'concept',
@@ -954,17 +961,17 @@ export const EE_SLIDES: SlideBank = {
     },
     {
       kind: 'concept',
-      head: 'Simplify BEFORE you count',
-      body: 'Expressions can hide parts in plain sight. 5x − 2 + 3 looks like three terms, but −2 and 3 combine into +1. Always merge like terms first — THEN name and count the parts.',
+      head: 'Told to simplify? Combine first',
+      body: 'As it is written, 5x − 2 + 3 has three terms. But −2 and 3 are like terms that combine into +1, so its simplified form, 5x + 1, has two. When a question says to simplify, merge like terms first, THEN count.',
       steps: {
         steps: [
-          { tex: '3x + 2x + 4', text: 'As written, the expression has three chunks separated by plus signs, so it looks like it has three terms.' },
+          { tex: '3x + 2x + 4', text: 'As written, the expression has three chunks separated by plus signs, so right now it has three terms.' },
           { tex: '3x + 2x = 5x', text: 'But 3x and 2x are like terms, since both count the same letter x. Adding their coefficients, 3 + 2, gives 5x.' },
           { tex: '5x + 4', text: 'After combining, only two chunks remain, 5x and the constant 4. So the simplified form has exactly two terms.' },
         ],
         answer: '2 \\text{ terms}',
       },
-      why: 'The number of terms describes the simplest form of an expression, not how it happens to be written. Terms that are alike are really the same kind of thing counted twice, so they fuse into one. Only after merging do the leftover chunks each stand for a genuinely different part.',
+      why: 'You count the terms of the expression in front of you, so the count can change when you rewrite it. Terms that are alike are the same kind of thing counted twice, so they fuse into one. After merging, each leftover chunk is a different kind of thing, and that is what "fully simplified" means.',
     },
     {
       kind: 'example',
@@ -1013,10 +1020,10 @@ export const EE_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Count the terms in 5x − 2 + 3',
-      body: 'How many terms does 5x − 2 + 3 really have? Look for like terms hiding among the chunks.',
+      head: 'Simplify, then count: 5x − 2 + 3',
+      body: 'Simplify 5x − 2 + 3. How many terms are left? Look for like terms hiding among the chunks.',
       steps: { steps: [
-        { tex: '5x,\\ -2,\\ +3', text: 'Cut at each sign. This gives three written chunks, but we should not count them yet, because some may be alike.' },
+        { tex: '5x,\\ -2,\\ +3', text: 'Cut at each sign. As written there are three terms. The question asks about the simplified form, so check whether any of them are alike.' },
         { tex: '-2 \\ \\text{and} \\ +3', text: 'Find the like terms. Both are plain numbers with no variable, so they are the same kind of term and can be merged.' },
         { tex: '-2 + 3 = 1', text: 'Add them, keeping each sign. Owing 2 and then gaining 3 leaves 1 more than before, so the two constants fuse into +1.' },
         { tex: '5x + 1', text: 'Write the simplified expression. Now there are only two chunks left, 5x and the constant 1.' },
@@ -1037,11 +1044,11 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: counting before simplifying',
-      body: 'In 5x − 2 + 3, kids count three terms and move on. But −2 + 3 = 1, so it\'s really 5x + 1 — just two terms. Hidden like-terms can fool you: ALWAYS simplify before counting parts.',
+      body: 'A question says: simplify 5x − 2 + 3 and count the terms. Kids count three and move on. But −2 + 3 = 1, so it simplifies to 5x + 1, which has two terms. Read the question: if it says simplify, combine first.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '3x + 2x + 4 \\to 3 \\text{ terms}', lines: ['Counted the written chunks'], tone: 'bad' },
-          { title: 'Right', tex: '5x + 4 \\to 2 \\text{ terms}', lines: ['Combined first, then counted'], tone: 'ok' },
+          { title: 'As written', tex: '3x + 2x + 4 \\to 3 \\text{ terms}', lines: ['Not simplified yet'], tone: 'warn' },
+          { title: 'Simplified', tex: '5x + 4 \\to 2 \\text{ terms}', lines: ['Combined first, then counted'], tone: 'ok' },
         ],
       },
     },
@@ -1059,7 +1066,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Terms, coefficients, constants',
-      body: 'Terms are the chunks split by + and −. The coefficient is the number in front of a variable (a lone x means 1x). The constant is the plain number with no variable. Simplify first, then name the parts!',
+      body: 'Terms are the chunks split by + and −. The coefficient is the number in front of a variable (a lone x means 1x). The constant is the plain number with no variable. If the question says to simplify, do that before you count!',
       table: { head: ['expression', 'terms', 'coefficient', 'constant'], rows: [['5x + 8', '2', '5', '8'], ['x + 9', '2', '1', '9'], ['3x', '1', '3', 'none']], mark: 1, note: 'Every expression can be read the same three ways.' },
     },
   ],

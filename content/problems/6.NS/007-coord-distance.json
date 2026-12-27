@@ -3,59 +3,52 @@
   "domain": "6.NS",
   "unit": 2,
   "orderInUnit": 2,
-  "standard": "6.NS.C.8",
+  "standard": "6.NS.B.3",
   "difficulty": 2,
-  "prompt": "Two points are at $(3, 2)$ and $(3, -4)$. What is the **distance** between them?",
+  "prompt": "Compute $0.4 \\times 0.05$.",
   "answerType": "numeric",
-  "primaryAnswer": "6",
+  "primaryAnswer": "0.02",
   "alternativeAnswers": [
-    "6 units"
+    ".02",
+    "0.020"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Compare the two points before doing anything. One coordinate is the same in both, so the points lie on a straight vertical or horizontal line.",
+  "hint": "Multiply the digits as if there were no decimal points. The total number of decimal places in the two factors goes into the product.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiply the digits as if there were no decimal points. The total number of decimal places in the two factors goes into the product."
+    },
+    {
+      "level": "guide",
+      "text": "Work out $4 \\times 5$. Then count places: $0.4$ has one and $0.05$ has two, so the product needs three decimal places. You may need a zero in front as a placeholder."
+    },
+    {
+      "level": "reveal",
+      "text": "$4 \\times 5 = 20$, and with three decimal places this is $0.020$, which equals $0.02$."
+    }
+  ],
   "explanation": [
-    "Both points have $x = 3$, so they lie on the same vertical line and the distance is just the gap between their $y$-values.",
-    "Subtract the $y$-values: $2 - (-4)$. Subtracting a negative is the same as adding, so this is $2 + 4 = 6$.",
-    "You can check by counting: $2$ units from $y = 2$ down to the $x$-axis, then $4$ more down to $y = -4$.",
-    "The distance between the points is $6$ units."
+    "Ignore the decimal points first and multiply the digits: $4 \\times 5 = 20$.",
+    "Count the decimal places in the factors: $0.4$ has $1$ and $0.05$ has $2$, for a total of $3$.",
+    "Write $20$ with three decimal places. A zero is needed in front as a placeholder, giving $0.020$.",
+    "The final zero can be dropped, so the product is $0.02$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count along the y-axis",
+      "title": "Write them as fractions",
       "steps": [
-        "Both points sit on the line $x = 3$, so start at $(3, 2)$ and move straight **down** to $(3, -4)$.",
-        "Going from $y = 2$ down to the $x$-axis at $y = 0$ takes $2$ units.",
-        "Going from $y = 0$ down to $y = -4$ takes $4$ more units on the other side of the axis.",
-        "The whole trip is $2 + 4 = 6$ units, so the distance between the points is $6$."
-      ]
-    },
-    {
-      "title": "Use absolute values",
-      "steps": [
-        "The $x$-coordinates match, so the distance is the absolute value of the difference of the $y$-coordinates: $|y_1 - y_2|$.",
-        "Put in the two heights: $|2 - (-4)| = |2 + 4| = |6|$, because subtracting $-4$ adds $4$.",
-        "The absolute value of $6$ is $6$, so the points are $6$ units apart."
+        "Change each decimal into a fraction: $0.4 = \\frac{4}{10}$ and $0.05 = \\frac{5}{100}$.",
+        "Multiply the tops and multiply the bottoms: $\\frac{4}{10} \\times \\frac{5}{100} = \\frac{20}{1000}$.",
+        "Dividing the top and bottom by $10$ gives $\\frac{2}{100}$, and two hundredths is written $0.02$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "coordinate-plane",
-    "MAP-practice"
+    "MAP-practice",
+    "decimal",
+    "multiply"
   ],
-  "estimatedSeconds": 60,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Compare the two points before doing anything. One coordinate is the same in both, so the points lie on a straight vertical or horizontal line."
-    },
-    {
-      "level": "guide",
-      "text": "Both points have $x = 3$, so the segment is vertical and only the $y$-values matter. Find how far apart $2$ and $-4$ are by working out $2 - (-4)$."
-    },
-    {
-      "level": "reveal",
-      "text": "$2 - (-4) = 2 + 4 = 6$, so the points are $6$ units apart."
-    }
-  ]
+  "estimatedSeconds": 60
 }

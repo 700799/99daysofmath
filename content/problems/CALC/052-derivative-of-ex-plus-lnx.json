@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$e^x + \\frac{1}{x}$",
-      "correct": true
+      "label": "$x e^{x - 1} + \\frac{1}{x}$",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$x e^{x - 1} + \\frac{1}{x}$",
-      "correct": false
+      "label": "$e^x + \\frac{1}{x}$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Two standard facts are needed: the derivative of $e^x$ and the derivative of $\\ln x$. Recall each one.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "The sum rule gives $f'(x) = e^x + \\frac{1}{x}$, which is choice A."
+      "text": "The sum rule gives $f'(x) = e^x + \\frac{1}{x}$, which is choice B."
     }
   ],
   "explanation": [
     "The exponential is its own derivative, so $\\frac{d}{dx} e^x = e^x$.",
     "The natural log has derivative $\\frac{d}{dx} \\ln x = \\frac{1}{x}$ for $x > 0$.",
-    "Sum rule: $f'(x) = e^x + \\frac{1}{x}$. Choice B wrongly treats $e^x$ like a power $x^n$, C forgets to differentiate $\\ln x$, and D has the wrong sign."
+    "Sum rule: $f'(x) = e^x + \\frac{1}{x}$. Choice A wrongly treats $e^x$ like a power $x^n$, C forgets to differentiate $\\ln x$, and D has the wrong sign."
   ],
   "alternativeExplanations": [
     {
@@ -58,7 +58,7 @@
       "steps": [
         "The power rule is for a VARIABLE base with a fixed exponent, like $x^3$.",
         "$e^x$ is the reverse: a fixed base with a variable exponent. Its growth rate is proportional to its size, and for base $e$ the constant is exactly $1$.",
-        "That is what makes $e$ special, and why choice B is a trap."
+        "That is what makes $e$ special, and why choice A is a trap."
       ]
     }
   ],

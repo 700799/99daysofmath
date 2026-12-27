@@ -14,7 +14,13 @@
     "3(8+5)",
     "(8+5)*3",
     "(8 + 5) × 3",
-    "3 x (8 + 5)"
+    "3 x (8 + 5)",
+    "(8+5)x3",
+    "3*(5+8)",
+    "3 × (5 + 8)",
+    "3x(5+8)",
+    "3(5+8)",
+    "(5 + 8) × 3"
   ],
   "acceptanceMode": "normalized",
   "hint": "Look for the word \"sum\" in the phrase. It tells you which two numbers are joined and with which operation.",

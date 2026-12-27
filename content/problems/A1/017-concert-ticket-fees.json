@@ -10,11 +10,11 @@
   "primaryAnswer": "45",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The fee was added after the two tickets were counted. Remove the last thing that was done first.",
+  "hint": "The fee was added after the two tickets were counted. Undo the most recent step before you undo the earlier one.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The fee was added after the two tickets were counted. Remove the last thing that was done first."
+      "text": "The fee was added after the two tickets were counted. Undo the most recent step before you undo the earlier one."
     },
     {
       "level": "guide",
@@ -34,9 +34,9 @@
     {
       "title": "As a balance scale",
       "steps": [
-        "Left pan: two ticket-boxes and a $\\$6$ weight. Right pan: $\\$96$.",
-        "Lift the $\\$6$ off each pan: two boxes balance $\\$90$.",
-        "Split each pan in half: one box balances $\\$45$."
+        "The two sides of the equation are equal, so picture a level scale. The left pan holds two ticket boxes and a weight of $6$, and the right pan holds $96$.",
+        "Taking the same weight off both pans keeps the scale level. Lift $6$ off each side, and the two boxes balance $90$.",
+        "The two boxes weigh the same, so split each pan in half. One box balances $45$, so one ticket costs $45$ dollars."
       ]
     }
   ],

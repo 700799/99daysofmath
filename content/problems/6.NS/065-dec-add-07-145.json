@@ -3,49 +3,49 @@
   "domain": "6.NS",
   "unit": 7,
   "orderInUnit": 5,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.B.2",
   "difficulty": 2,
-  "prompt": "Compute $0.7 + 1.45$.",
+  "prompt": "Compute $304 \\times 26$.",
   "answerType": "numeric",
-  "primaryAnswer": "2.15",
+  "primaryAnswer": "7904",
   "alternativeAnswers": [
-    "2.15"
+    "7,904"
   ],
   "acceptanceMode": "normalized",
-  "hint": "When adding decimals, digits with the same place value must be in the same column. The decimal points show you how to line them up.",
+  "hint": "Break the two-digit number into tens and ones, and multiply by each part. Take care with the zero in the middle of 304.",
   "hints": [
     {
       "level": "nudge",
-      "text": "When adding decimals, digits with the same place value must be in the same column. The decimal points show you how to line them up."
+      "text": "Break the two-digit number into tens and ones, and multiply by each part. Take care with the zero in the middle of 304."
     },
     {
       "level": "guide",
-      "text": "Write $0.7$ as $0.70$ so both numbers have two decimal places. Stack $0.70$ and $1.45$ with the points lined up and add from the right, carrying if needed."
+      "text": "Work out $304 \\times 6$ and $304 \\times 20$ separately. For the second one, multiply by $2$ and attach a zero. Then add the two rows."
     },
     {
       "level": "reveal",
-      "text": "Adding the columns gives $0.70 + 1.45 = 2.15$, so the sum is $2.15$."
+      "text": "The two rows are $1824$ and $6080$, and they add up to $7904$, so $304 \\times 26 = 7904$."
     }
   ],
   "explanation": [
-    "Line up the decimal points and write $0.7$ as $0.70$ so both numbers have a hundredths digit.",
-    "Hundredths: $0 + 5 = 5$. Tenths: $7 + 4 = 11$, so write $1$ and carry $1$ to the ones.",
-    "Ones: $0 + 1 + 1 = 2$, where the extra $1$ is the carry.",
-    "Placing the point between the ones and tenths, the sum is $2.15$."
+    "Split $26$ into $20 + 6$ so that each multiplication uses only one nonzero digit.",
+    "Multiply by the ones digit: $4 \\times 6 = 24$, so write $4$ and carry $2$. Then $0 \\times 6 + 2 = 2$ and $3 \\times 6 = 18$, which gives $1824$.",
+    "Multiply by the $2$ tens and attach a zero: $304 \\times 2 = 608$, so $304 \\times 20 = 6080$.",
+    "Add the two partial products: $1824 + 6080 = 7904$. The estimate $300 \\times 26 = 7800$ is close."
   ],
   "alternativeExplanations": [
     {
-      "title": "Make a whole first",
+      "title": "Split the 304",
       "steps": [
-        "The number $0.7$ needs $0.3$ more to become $1$, so borrow $0.3$ from the other number.",
-        "Taking $0.3$ away from $1.45$ leaves $1.15$, so the sum turns into $1 + 1.15$.",
-        "Adding a whole number is easy, and $1 + 1.15 = 2.15$, so $0.7 + 1.45 = 2.15$."
+        "Break $304$ into $300 + 4$, because both parts are easy to multiply by $26$.",
+        "Multiply each part by $26$ to get two products: $300 \\times 26 = 7800$ and $4 \\times 26 = 104$.",
+        "Add them to get the whole product: $7800 + 104 = 7904$."
       ]
     }
   ],
   "tags": [
-    "decimal",
-    "add"
+    "multiply",
+    "multi-digit"
   ],
-  "estimatedSeconds": 45
+  "estimatedSeconds": 80
 }

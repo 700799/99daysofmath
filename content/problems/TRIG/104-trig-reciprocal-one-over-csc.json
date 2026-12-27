@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "TRIG.IDENT.1",
   "difficulty": 1,
-  "prompt": "Simplify $\\frac{1}{\\csc\\theta}$ to a single trig function. Write it like \"sin(theta)\".",
+  "prompt": "Simplify $\\frac{1}{\\csc\\theta}$ to a single trig function. Write it in a form like \"cot(theta)\".",
   "answerType": "expression",
   "primaryAnswer": "sin(theta)",
   "alternativeAnswers": [

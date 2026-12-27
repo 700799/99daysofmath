@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.RP.A.2",
   "difficulty": 1,
-  "prompt": "$8$ apples cost \\$$4$. What is the price **per apple**?",
+  "prompt": "$8$ apples cost \\$$4$. What is the price **per apple**, in dollars?",
   "answerType": "numeric",
   "primaryAnswer": "0.5",
   "alternativeAnswers": [

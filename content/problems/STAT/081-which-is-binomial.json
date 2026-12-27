@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "The number of 6s in 10 rolls of a fair die.",
-      "correct": true
+      "label": "The number of hearts in 5 cards dealt without replacement from one deck.",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "The number of hearts in 5 cards dealt without replacement from one deck.",
-      "correct": false
+      "label": "The number of 6s in 10 rolls of a fair die.",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Binomial needs BINS: Binary outcomes, Independent trials, a fixed Number of trials, and the Same probability each trial.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "Only B has a fixed number of trials ($n = 10$), each independent with the same $p = \\frac{1}{6}$, and counts successes."
+      "text": "Only C has a fixed number of trials ($n = 10$), each independent with the same $p = \\frac{1}{6}$, and counts successes."
     }
   ],
   "explanation": [
     "A binomial variable counts successes in a FIXED number of independent trials with the same success probability.",
-    "A has no fixed $n$ (you roll until a 6) — that is geometric. C changes the probability after each card, so trials are not independent. D is a measurement, not a count.",
-    "B: 10 trials, each a 6 or not, independent, $p = \\frac{1}{6}$ every time. That is binomial."
+    "A has no fixed $n$ (you roll until a 6) — that is geometric. B changes the probability after each card, so trials are not independent. D is a measurement, not a count.",
+    "C: 10 trials, each a 6 or not, independent, $p = \\frac{1}{6}$ every time. That is binomial."
   ],
   "alternativeExplanations": [
     {
       "title": "Ask \"what am I counting?\"",
       "steps": [
         "Binomial counts HOW MANY successes in $n$ tries. Geometric counts HOW LONG until the first success.",
-        "B counts how many 6s in 10 tries — binomial. A counts how long until a 6 — geometric.",
-        "C and D fail for other reasons (no independence; not a count)."
+        "C counts how many 6s in 10 tries — binomial. A counts how long until a 6 — geometric.",
+        "B and D fail for other reasons (no independence; not a count)."
       ]
     }
   ],

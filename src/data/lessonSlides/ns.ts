@@ -159,7 +159,7 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: forgetting the hidden point',
-      body: 'In 5 − 2.3, the 5 is really 5.0 — the point hides after the ones digit. If you skip that, you might write 5 − 2.3 = 2.3 or worse. Give whole numbers their decimal point and a zero before you subtract.',
+      body: 'In 5 − 2.3, the 5 is really 5.0 — the point hides after the ones digit. If you skip that, you might take 2 from 5 and just bring down the 3, which gives 3.3. That is wrong. Give whole numbers their decimal point and a zero before you subtract.',
       compare: { cols: [{ title: 'Written 5', tex: '5.0', lines: ['Point after the 5', 'Columns line up'], tone: 'ok' }, { title: 'Treated as 5', tex: '5\\ \\ \\ ', lines: ['No point to anchor', 'Columns drift'], tone: 'bad' }], note: 'Every whole number has a decimal point; it is just not written.' },
     },
     {
@@ -230,7 +230,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Estimate to place the point',
       body: 'Before computing, round and guess: 1.2 × 3 is about 1 × 3 = 3, so expect an answer near 3. Estimates tell you whether the answer should be 0.36, 3.6, or 36. The digits come from multiplying; the point comes from thinking.',
-      formula: { tex: '0.6 \\times 0.4 \\approx \\text{less than } 0.6', note: 'Multiplying by less than one always makes the answer smaller.', parts: [{ sym: '< 1', means: 'a factor below one shrinks the other number', tone: 'accent' }, { sym: '\\text{estimate}', means: 'tells you roughly where the point belongs', tone: 'ok' }] },
+      formula: { tex: '0.6 \\times 0.4 \\approx \\text{less than } 0.6', note: 'Multiplying a positive number by a number between 0 and 1 makes it smaller.', parts: [{ sym: '< 1', means: 'a factor below one shrinks the other number', tone: 'accent' }, { sym: '\\text{estimate}', means: 'tells you roughly where the point belongs', tone: 'ok' }] },
       why: 'Rounding gives you a rough size to check against. The digits from multiplying can be perfect while the point is in the wrong spot. For 1.2 × 3, the digits are 36, and the estimate 1 × 3 = 3 tells you the answer is near 3, so it must be 3.6 and not 0.36 or 36.',
     },
     {
@@ -366,14 +366,14 @@ export const NS_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'GCF, LCM & distributing',
       body: 'Today you will find the greatest common factor and least common multiple of two numbers. Then you\'ll use the GCF to rewrite sums in a slick factored form. These tools make big numbers break apart nicely.',
-      art: flow([{ label: 'GCF: the biggest shared splitter', color: SKY }, { label: 'LCM: the first shared landing', color: AMB }, { label: 'Use the GCF to factor', color: EMR }], { title: 'Two factors, opposite jobs' }),
+      art: flow([{ label: 'GCF: the biggest shared splitter', color: SKY }, { label: 'LCM: the first shared landing', color: AMB }, { label: 'Use the GCF to factor', color: EMR }], { title: 'Two tools, opposite jobs' }),
     },
     {
       kind: 'concept',
       head: 'GCF: the biggest shared divider',
       body: 'The Greatest Common Factor is the LARGEST number that divides evenly into both numbers. Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18 — the biggest one on both lists is 6.',
       formula: { tex: '\\gcd(a, b) = \\text{largest number dividing both}', note: 'The biggest block size that fits into both numbers exactly.', parts: [{ sym: '\\text{largest}', means: 'not just any common factor, the biggest one', tone: 'accent' }, { sym: '\\text{both}', means: 'it has to divide each number with no remainder', tone: 'ok' }] },
-      art: tape([{ label: '12', boxes: 3, each: '4', color: SKY }, { label: '18', boxes: 3, each: '6', color: EMR }], { total: 'both split into 6s: GCF is 6', title: 'The largest piece that fits both', caption: 'A GCF is the biggest block size that divides both numbers with nothing left over.' }),
+      art: tape([{ label: '12', boxes: 2, each: '6', color: SKY }, { label: '18', boxes: 3, each: '6', color: EMR }], { total: 'both split into 6s: GCF is 6', title: 'The largest piece that fits both', caption: 'A GCF is the biggest block size that divides both numbers with nothing left over.' }),
       table: {
         head: ['', 'factors', 'shared'],
         rows: [['12', '1, 2, 3, 4, 6, 12', ''], ['18', '1, 2, 3, 6, 9, 18', ''], ['GCF', '', '6']],
@@ -514,7 +514,7 @@ export const NS_SLIDES: SlideBank = {
       ], answer: '12',
     },
     },
-    { kind: 'protip', head: 'Primes make it automatic', body: 'Break both numbers into prime factors. GCF = multiply the primes they SHARE. LCM = multiply the shared primes once, plus every leftover prime. One factor tree answers both questions.' },
+    { kind: 'protip', head: 'Primes make it automatic', body: 'Break both numbers into prime factors. GCF = multiply the primes they SHARE. LCM = count the shared primes once, then multiply by every leftover prime too. One factor tree answers both questions.' },
     {
       kind: 'trap',
       head: 'Trap: swapping GCF and LCM',
@@ -681,7 +681,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: bars that flip signs',
       body: 'Absolute value bars are not sign-flippers or parentheses. |−7| = 7 because distance is positive — but |7| is still 7, not −7. The bars never make a number negative.',
-      compare: { cols: [{ title: '|-8|', tex: '= 8', lines: ['A distance', 'Always positive'], tone: 'ok' }, { title: '-|8|', tex: '= -8', lines: ['Minus outside the bars', 'Stays negative'], tone: 'bad' }], note: 'The bars measure; a minus outside them still applies afterwards.' },
+      compare: { cols: [{ title: '|-8|', tex: '= 8', lines: ['A distance', 'Never negative'], tone: 'ok' }, { title: '-|8|', tex: '= -8', lines: ['Minus outside the bars', 'Stays negative'], tone: 'bad' }], note: 'The bars measure; a minus outside them still applies afterwards.' },
     },
     {
       kind: 'challenge',
@@ -699,7 +699,7 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Position and distance',
-      body: 'Negatives sit below zero and describe debt, depth, and cold. Bigger always means further RIGHT on the number line, so −2 > −5. Absolute value is distance from zero — always positive. Two ideas, whole new number world!',
+      body: 'Negatives sit below zero and describe debt, depth, and cold. Bigger always means further RIGHT on the number line, so −2 > −5. Absolute value is distance from zero, so it is never negative. Two ideas, whole new number world!',
       compare: {
         cols: [
           { title: 'The number', tex: '-7', lines: ['WHERE it sits', 'Can be negative'], tone: 'accent' },
@@ -726,7 +726,7 @@ export const NS_SLIDES: SlideBank = {
           { x: -3, y: -2, label: '(−3, −2)', color: ROSE },
           { x: 3, y: -2, label: '(3, −2)', color: AMB },
         ], { range: { x: [-4, 4], y: [-3, 3] }, title: 'one point in each quadrant', caption: 'The signs alone tell you which quarter of the plane you are in.' }),
-      why: 'Think of a street map: first you walk along the street, then you go up or down the stairs. Everyone agrees to do the across trip first, so each pair names exactly one spot. (3, 2) and (2, 3) are different spots, because the two trips happen in a different order.',
+      why: 'Think of a street map: first you walk along the street, then you go up or down the stairs. Everyone agrees to do the across trip first, so each pair names exactly one spot. (3, 2) and (2, 3) are different spots, because the 3 and the 2 swap jobs.',
     },
     {
       kind: 'concept',
@@ -736,7 +736,7 @@ export const NS_SLIDES: SlideBank = {
       table: {
         head: ['quadrant', 'x', 'y'],
         rows: [['I (top right)', '+', '+'], ['II (top left)', '−', '+'], ['III (bottom left)', '−', '−'], ['IV (bottom right)', '+', '−']],
-        note: 'Number them anticlockwise starting top right — that order never changes.',
+        note: 'Number them counterclockwise starting top right. A point on an axis is not in any quadrant.',
       },
       why: 'Right of the y-axis, x is positive, and left of it x is negative. Above the x-axis, y is positive, and below it y is negative. Each quadrant is one choice of left or right plus one choice of up or down, so two signs name the quadrant without any plotting.',
     },
@@ -858,8 +858,8 @@ export const NS_SLIDES: SlideBank = {
     { kind: 'protip', head: 'Signs are a GPS', body: 'Before plotting, read the signs like directions: (+, +) means right-up, (−, +) left-up, (−, −) left-down, (+, −) right-down. You\'ll know the quadrant before your pencil moves. It also catches plotting mistakes instantly.' },
     {
       kind: 'trap',
-      head: 'Trap: going up before across',
-      body: 'The order in (x, y) is not optional: across FIRST, then up or down. Plotting (−3, 5) by going up 5 then left 3 might feel the same, but swapping the numbers gives (5, −3) — a completely different point. Run before you jump, even with negatives.',
+      head: 'Trap: swapping x and y',
+      body: 'The order in (x, y) is not optional: the FIRST number is always across and the second is always up or down. Reading (−3, 5) backwards takes you to (5, −3), a completely different point. Run before you jump, even with negatives.',
       art: plotGrid([{ x: 3, y: 5, label: '(3, 5) correct', color: EMR }, { x: 5, y: 3, label: '(5, 3) swapped', color: ROSE }], { range: { x: [0, 7], y: [0, 7] }, title: 'Order matters in a pair', caption: 'Swap the two numbers and you land somewhere else entirely. x always goes first.' }),
       compare: {
         cols: [
@@ -967,7 +967,7 @@ export const NS_SLIDES: SlideBank = {
         { tex: '\\tfrac{3}{4} \\times \\tfrac{2}{1}', text: 'Keep 3/4, change ÷ to ×, and flip the second fraction 1/2 into 2/1. Only the fraction you divide BY gets flipped.' },
         { tex: '\\tfrac{3 \\times 2}{4 \\times 1} = \\tfrac{6}{4}', text: 'Multiply the tops, 3 × 2 = 6, and the bottoms, 4 × 1 = 4. The result is six quarters.' },
         { tex: '\\tfrac{6}{4} = \\tfrac{3}{2}', text: 'Simplify by dividing the top and bottom by their GCF, 2. The answer is 3/2, which is 1 and a half.' },
-        { tex: '\\tfrac{3}{2} > \\tfrac{3}{4}', text: 'Sense check: halves are bigger than quarters, so we expect to fit a bit more than one half into three quarters. 3/2 is bigger than 1, so it makes sense.' },
+        { tex: '\\tfrac{3}{4} = \\tfrac{1}{2} + \\tfrac{1}{4}', text: 'Sense check: one half fits into three quarters, and one quarter is left over. A quarter is half of a half, so 1 and a half halves fit, which is 3/2.' },
       ], answer: '\\tfrac{3}{2}',
     },
     },
@@ -1062,69 +1062,57 @@ export const NS_SLIDES: SlideBank = {
   '6.NS-7': [
     {
       kind: 'objective',
-      head: 'Big adds & subtracts, nailed',
-      body: 'Today you will add and subtract multi-digit numbers quickly and correctly. Carrying and borrowing become automatic when you treat each column like its own mini-problem. Stack, solve, done.',
-      art: flow([{ label: 'Line up by place value', color: SKY }, { label: 'Carry when ten spills over', color: AMB }, { label: 'Borrow when you run short', color: EMR }], { title: 'Column arithmetic, mastered' }),
+      head: 'Big numbers, four operations',
+      body: 'Today you will add, subtract, multiply and divide multi-digit whole numbers. Every method uses the same idea: break a big job into small ones, place by place. The new stars are two-digit multiplication and long division.',
+      art: flow([{ label: 'Add and subtract by columns', color: SKY }, { label: 'Multiply in parts, then add', color: AMB }, { label: 'Divide one digit at a time', color: EMR }], { title: 'Small jobs, big answers' }),
     },
     {
       kind: 'concept',
-      head: 'Stack by place value',
-      body: 'Write the numbers on top of each other with ones under ones, tens under tens, hundreds under hundreds. Straight columns are half the battle. Then work column by column, starting from the ones on the right.',
-      formula: { tex: '\\text{ones under ones, tens under tens}', note: 'Line up by place value, then work right to left.', parts: [{ sym: '\\text{place value}', means: 'what makes the columns line up correctly', tone: 'accent' }, { sym: '\\text{right to left}', means: 'so carries and borrows flow the right way', tone: 'ok' }] },
-      art: flow([{ label: 'Line up ones under ones' }, { label: 'Tens under tens' }, { label: 'Then work right to left' }], { title: 'Columns before arithmetic', caption: 'Almost every stacking mistake is really a lining-up mistake.' }),
+      head: 'Add and subtract: trade tens',
+      body: 'Stack the numbers with ones under ones and work from right to left. When a column adds to 10 or more, carry 1 to the next column. When a top digit is too small, borrow 1 from the next column, which is worth 10 here.',
+      formula: { tex: '10 \\text{ ones} = 1 \\text{ ten}', note: 'Carrying trades up. Borrowing trades down. The value never changes.', parts: [{ sym: '10 \\text{ ones}', means: 'what you gain when you borrow a ten', tone: 'accent' }, { sym: '1 \\text{ ten}', means: 'what you carry when a column fills up', tone: 'ok' }] },
+      art: tape([{ label: 'ones', boxes: 10, each: '1', color: SKY }, { label: 'becomes', boxes: 1, each: '10', color: EMR }], { total: 'ten ones trade for one ten', title: 'The trade behind every column', caption: 'A column can only hold nine. Ten of them trade for a single carry in the next column.' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '\\begin{matrix} 482 \\\\ 37 \\end{matrix}', lines: ['Left-aligned', 'Tens under hundreds'], tone: 'bad' },
-          { title: 'Right', tex: '\\begin{matrix} 482 \\\\ \\ 37 \\end{matrix}', lines: ['Right-aligned', 'Ones under ones'], tone: 'ok' },
+          { title: 'Wrong', tex: '\\begin{array}{l} 482 \\\\ 37 \\end{array}', lines: ['Left-aligned', 'Tens under hundreds'], tone: 'bad' },
+          { title: 'Right', tex: '\\begin{array}{r} 482 \\\\ 37 \\end{array}', lines: ['Right-aligned', 'Ones under ones'], tone: 'ok' },
         ],
       },
-      why: 'A digit is worth different amounts in different columns: the 8 in 482 is 8 tens, and the 3 in 37 is 3 tens. We can only add or subtract amounts of the same size, ones with ones and tens with tens. Straight columns make that happen. Start on the right, because carries and borrows move left.',
+      why: 'We can only add or subtract amounts of the same size, ones with ones and tens with tens, and straight columns make that happen. Ten of one place is the same as one of the next place up, like ten pennies trading for a dime. Carrying and borrowing are that trade, done in opposite directions.',
     },
     {
       kind: 'concept',
-      head: 'Carrying: ten spills over',
-      body: 'When a column adds to 10 or more, it overflows. Write the ones digit of the sum and carry the 1 into the NEXT column to the left. That carry is a real ten (or hundred) changing places — don\'t drop it.',
-      formula: { tex: '10 \\text{ ones} = 1 \\text{ ten}', note: 'A column can only hold nine. The tenth moves next door.', parts: [{ sym: '10', means: 'the moment a column overflows', tone: 'accent' }, { sym: '1 \\text{ ten}', means: 'what carries into the next column left', tone: 'ok' }] },
-      art: tape([{ label: 'ones', boxes: 10, each: '1', color: SKY }, { label: 'becomes', boxes: 1, each: '10', color: EMR }], { total: 'ten ones trade for one ten', title: 'Ten of anything trades up', caption: 'A column can only hold nine. The tenth one moves next door as a single carry.' }),
+      head: 'Multiply in parts, then add',
+      body: 'To multiply by a two-digit number, split it into tens and ones. Multiply by the ones, multiply by the tens, then add the two rows. For 23 × 14, that is 23 × 4 plus 23 × 10.',
+      formula: { tex: '23 \\times 14 = 23 \\times 4 + 23 \\times 10', note: 'Each row is called a partial product. The answer is their sum.', parts: [{ sym: '23 \\times 4', means: 'the first row, from the ones digit', tone: 'accent' }, { sym: '23 \\times 10', means: 'the second row, from the tens digit', tone: 'ok' }] },
+      art: areaModel([{ label: '20', w: 3 }, { label: '3', w: 1 }], [{ label: '10', h: 2 }, { label: '4', h: 1 }], [['200', '30'], ['80', '12']], { title: '23 × 14 as four small rectangles', total: '200 + 30 + 80 + 12 = 322', caption: 'The top row is 23 × 10 and the bottom row is 23 × 4.' }),
       steps: {
       steps: [
-        { tex: '8 + 7 = 15', text: 'Add the ones column. Fifteen is too big for one column, because a column only holds the digits 0 to 9.' },
-        { tex: '\\text{write } 5', text: 'Fifteen ones is 1 ten and 5 ones. Write the 5 ones in the ones column, where they belong.' },
-        { tex: '\\text{carry } 1', text: 'Pass the ten to the tens column as a small 1. That ten is a real amount, so if you drop it your answer will be 10 too small.' },
-      ],
+        { tex: '23 \\times 4 = 92', text: 'Multiply by the ones digit first. 3 × 4 = 12, so write 2 and carry 1. Then 2 × 4 + 1 = 9.' },
+        { tex: '23 \\times 10 = 230', text: 'Multiply by the tens digit. The 1 in 14 means one ten, so this row ends in a zero.' },
+        { tex: '92 + 230 = 322', text: 'Add the two partial products. Fourteen groups of 23 are 4 groups and 10 groups put together.' },
+      ], answer: '322',
     },
-      why: 'Each column can only hold the digits 0 to 9, because ten of one place is the same as one of the next place up, like ten pennies trading for a dime. If a column adds up to 15, that is 1 ten and 5 ones. Write the 5 and pass the ten to the next column.',
+      why: 'Fourteen groups of 23 can be counted as 10 groups and then 4 more groups. That is the distributive property. Splitting a hard multiplication this way means you only ever multiply by one digit at a time, and place value takes care of the zeros.',
     },
     {
       kind: 'concept',
-      head: 'Borrowing: trade from a neighbor',
-      body: 'When the top digit is too small to subtract from, borrow from the column to its left. The neighbor gives up 1 (worth ten of yours), so 2 − 7 becomes 12 − 7. The neighbor\'s digit drops by 1 — write it down so you don\'t forget.',
-      formula: { tex: '1 \\text{ ten} = 10 \\text{ ones}', note: 'Break a ten into ten ones so the column has enough to subtract from.', parts: [{ sym: '1 \\text{ ten}', means: 'taken from the neighbour on the left', tone: 'accent' }, { sym: '10 \\text{ ones}', means: 'added to the column that ran short', tone: 'ok' }] },
-      art: tape([{ label: 'one ten', boxes: 1, each: '10', color: EMR }, { label: 'becomes', boxes: 10, each: '1', color: SKY }], { total: 'borrow once, gain ten ones', title: 'Borrowing is trading down', caption: 'You break a ten into ten ones so the column above has enough to subtract from.' }),
+      head: 'Long division: four moves on repeat',
+      body: 'Work from the left. Divide to get one digit, multiply it by the divisor, subtract, then bring down the next digit. Repeat until no digits are left. What remains after the last subtraction is the remainder.',
+      formula: { tex: '\\text{dividend} = \\text{divisor} \\times \\text{quotient} + \\text{remainder}', note: 'This is also how you check a division.', parts: [{ sym: '\\text{quotient}', means: 'the answer, built one digit at a time', tone: 'accent' }, { sym: '\\text{remainder}', means: 'what is left over, always less than the divisor', tone: 'ok' }] },
+      art: flow([{ label: 'Divide', color: SKY }, { label: 'Multiply', color: AMB }, { label: 'Subtract', color: ROSE }, { label: 'Bring down, then repeat', color: EMR }], { title: 'The long division loop', caption: 'After each subtraction, the amount left must be less than the divisor.' }),
       steps: {
       steps: [
-        { tex: '4 - 7', text: 'The top digit 4 is smaller than 7, so we cannot take 7 away from it. We need more ones to work with.' },
-        { tex: '\\text{take } 1 \\text{ ten} = 10 \\text{ ones}', text: 'Borrow 1 ten from the tens column and trade it for 10 ones. The value is the same, and the tens digit goes down by 1.' },
-        { tex: '14 - 7 = 7', text: 'Now the ones column has 4 + 10 = 14, which is plenty. Subtract: 14 − 7 = 7.' },
-      ],
+        { tex: '96 \\div 4', text: 'Start with the 9 tens. Two 4s fit into 9, so the first digit of the answer is 2. It goes in the tens place.' },
+        { tex: '9 - 8 = 1', text: 'Multiply 2 × 4 = 8 and subtract. One ten is left over, which is less than 4, so the digit 2 was right.' },
+        { tex: '16 \\div 4 = 4', text: 'Bring down the 6 to make 16. Four 4s fit exactly, so the next digit is 4 and nothing is left.' },
+      ], answer: '24',
     },
-      why: 'Borrowing is making change. If you owe 7 pennies but only have 4, you trade one dime for 10 pennies and now have 14. Your money is the same, just in smaller coins. That is why the tens digit drops by 1 while the ones digit gains 10.',
+      why: 'Division is sharing, and it is easiest to share the biggest pieces first. Share 9 tens among 4 groups and each group gets 2 tens, with 1 ten left. Trade that ten for 10 ones, add the 6 ones you already have, and share the 16 ones. Bringing down is that trade.',
     },
     {
       kind: 'example',
-      head: 'Warm-up: 34 + 25',
-      body: 'Stack 34 and 25 by place value and add column by column, starting on the right.',
-      steps: {
-      steps: [
-        { tex: '\\begin{matrix} 34 \\\\ +25 \\end{matrix}', text: 'Stack the numbers with ones under ones and tens under tens. Then we add from the right, in case something has to carry.' },
-        { tex: '4 + 5 = 9', text: 'Add the ones: 4 + 5 = 9. That is a single digit, so nothing carries into the tens.' },
-        { tex: '3 + 2 = 5', text: 'Add the tens: 3 + 2 = 5. Put the 5 in the tens place to make the answer 59.' },
-      ], answer: '59',
-    },
-    },
-    {
-      kind: 'example',
-      head: 'One carry: 618 + 274',
+      head: 'Add with a carry: 618 + 274',
       body: 'Add 618 and 274 column by column. One column goes over 9, so a carry is needed.',
       steps: {
       steps: [
@@ -1137,32 +1125,7 @@ export const NS_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Carry twice: 425 + 376',
-      body: 'Add 425 and 376. Watch for carries in two columns, and do not drop either one.',
-      steps: {
-      steps: [
-        { tex: '5 + 6 = 11', text: 'Add the ones: 5 + 6 = 11. That is 1 ten and 1 one, so write 1 and carry the 1 ten.' },
-        { tex: '2 + 7 + 1 = 10', text: 'Add the tens: 2 + 7 plus the carried 1 makes 10. Ten tens is a hundred, so write 0 and carry 1 to the hundreds.' },
-        { tex: '4 + 3 + 1 = 8', text: 'Add the hundreds: 4 + 3 plus the carried 1 makes 8, with nothing left to carry. The answer is 801.' },
-      ], answer: '801',
-    },
-    },
-    {
-      kind: 'example',
-      head: 'Borrow twice: 952 − 387',
-      body: 'Subtract 387 from 952. The top digit is too small in two different columns, so you must borrow twice.',
-      steps: {
-      steps: [
-        { tex: '12 - 7 = 5', text: 'Ones: 2 is smaller than 7, so borrow 1 ten, which is worth 10 ones. Now we have 12 − 7 = 5, and the 5 tens become 4.' },
-        { tex: '14 - 8 = 6', text: 'Tens: the 4 tens are smaller than 8, so borrow 1 hundred, which is worth 10 tens. Now we have 14 − 8 = 6, and the 9 hundreds become 8.' },
-        { tex: '8 - 3 = 5', text: 'Hundreds: after lending, 8 − 3 = 5. Reading the columns gives 565.' },
-        { tex: '565 + 387 = 952', text: 'Check by adding back: subtraction and addition undo each other, so 565 + 387 should return 952, and it does.' },
-      ], answer: '565',
-    },
-    },
-    {
-      kind: 'example',
-      head: 'Across the zeros: 500 − 173',
+      head: 'Borrow across zeros: 500 − 173',
       body: 'The top number has zeros in the ones and tens, so there is nothing to borrow from nearby. Where does the borrow come from?',
       steps: {
       steps: [
@@ -1175,62 +1138,123 @@ export const NS_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Boss level: 1003 − 247',
-      body: 'Borrow has to travel across two zeros to reach the thousands. Take it one column at a time.',
+      head: 'One-digit multiplier: 47 × 6',
+      body: 'Multiply each digit of 47 by 6, starting with the ones. Something will carry, so where does it go?',
       steps: {
       steps: [
-        { tex: '1003 = 9 \\text{ hundreds},\\ 9 \\text{ tens},\\ 13 \\text{ ones}', text: 'The ones and tens cannot lend, so borrow from the thousand. One thousand is 10 hundreds, and passing the borrow along gives 9 hundreds, 9 tens and 13 ones.' },
-        { tex: '13 - 7 = 6', text: 'Ones: 13 − 7 = 6. The 13 came from keeping 3 ones and getting 10 more from a ten.' },
-        { tex: '9 - 4 = 5,\\ 9 - 2 = 7', text: 'Tens: 9 − 4 = 5. Hundreds: 9 − 2 = 7. The thousands column has nothing left, so the answer is three digits.' },
-        { tex: '756 + 247 = 1003', text: 'Check by adding back: 756 + 247 = 1003. It works, so 756 is right.' },
-      ], answer: '756',
+        { tex: '7 \\times 6 = 42', text: 'Multiply the ones digit first. 42 ones are 4 tens and 2 ones, so write 2 and carry the 4 tens.' },
+        { tex: '4 \\times 6 = 24', text: 'Multiply the tens digit next. This 4 means 4 tens, so the result is 24 tens. The carry is still waiting.' },
+        { tex: '24 + 4 = 28', text: 'Add the 4 tens you carried, after multiplying and not before. That makes 28 tens, so write 28 in front of the 2.' },
+        { tex: '50 \\times 6 = 300', text: 'Check with an estimate. 47 is a little less than 50, so an answer a little less than 300 makes sense, and 282 is.' },
+      ], answer: '282',
     },
     },
     {
       kind: 'example',
-      head: 'Another way: count up to subtract',
-      body: 'Find 1250 − 187 without borrowing. Count up from 187 to 1250 in friendly jumps, and add up the jumps.',
-      art: numberLine(150, 1300, [{ at: 187, label: '187', color: SKY }, { at: 1250, label: '1250', color: EMR }], { span: { from: 187, to: 1250, label: 'the gap is 1063' }, title: 'Subtraction is the gap', caption: 'Instead of borrowing, count up from the smaller number. The distance you travel is the answer.' }),
+      head: 'Two-digit multiplier: 36 × 27',
+      body: 'Split 27 into 7 ones and 2 tens. Each one gives a row, and the two rows add up to the answer.',
       steps: {
       steps: [
-        { tex: '187 + 13 = 200', text: 'Jump from 187 up to the next hundred, 200. That jump is 13, and landing on a round number makes the next jumps easy.' },
-        { tex: '200 + 1000 = 1200', text: 'Jump from 200 up by 1000 to land on 1200. Big round jumps are easy to do in your head.' },
-        { tex: '1200 + 50 = 1250', text: 'Finish with a jump of 50 to reach 1250, the number we are counting up to.' },
-        { tex: '13 + 1000 + 50 = 1063', text: 'The answer to the subtraction is the total distance travelled, the sum of the jumps. Check: 187 + 1063 = 1250.' },
-      ], answer: '1063',
+        { tex: '36 \\times 7 = 252', text: 'First row: multiply by the 7 ones. 6 × 7 = 42, so write 2 and carry 4. Then 3 × 7 + 4 = 25.' },
+        { tex: '36 \\times 20 = 720', text: 'Second row: multiply by the 2 tens. Write a 0 in the ones place first, because tens times anything is tens. Then 36 × 2 = 72.' },
+        { tex: '\\begin{array}{r} 252 \\\\ +\\,720 \\\\ \\hline 972 \\end{array}', text: 'Add the two rows with the columns lined up. Ones 2 + 0 = 2, tens 5 + 2 = 7, and hundreds 2 + 7 = 9.' },
+        { tex: '40 \\times 25 = 1000', text: 'Check with an estimate. 36 is near 40 and 27 is near 25, so an answer near 1000 is right, and 972 is close.' },
+      ], answer: '972',
     },
+    },
+    {
+      kind: 'example',
+      head: 'Long division: 952 ÷ 7',
+      body: 'Divide 952 by 7 one digit at a time, starting from the left. Remember the loop: divide, multiply, subtract, bring down.',
+      steps: {
+      steps: [
+        { tex: '9 \\div 7 \\to 1,\\ \\ 9 - 7 = 2', text: 'Hundreds: one 7 fits into 9, so write 1. Multiply 1 × 7 = 7 and subtract, which leaves 2 hundreds.' },
+        { tex: '25 \\div 7 \\to 3,\\ \\ 25 - 21 = 4', text: 'Tens: bring down the 5 to make 25. Three 7s fit, because 3 × 7 = 21 and 4 × 7 = 28 is too big. Subtract to leave 4.' },
+        { tex: '42 \\div 7 = 6', text: 'Ones: bring down the 2 to make 42. Six 7s fit exactly, so the last digit is 6 and the remainder is 0.' },
+        { tex: '136 \\times 7 = 952', text: 'Read the digits in order to get 136. Check by multiplying back: 136 × 7 = 952, which is the number we started with.' },
+      ], answer: '136',
+    },
+    },
+    {
+      kind: 'example',
+      head: 'Two-digit divisor: 4725 ÷ 35',
+      body: 'The divisor has two digits, so a times table will not hand you the answer. Round 35 to 40 to guess each digit, then test the guess.',
+      steps: {
+      steps: [
+        { tex: '47 \\div 35 \\to 1,\\ \\ 47 - 35 = 12', text: '35 does not fit into 4, so start with 47. One 35 fits, and subtracting it leaves 12, which is less than 35.' },
+        { tex: '122 \\div 35 \\to 3,\\ \\ 122 - 105 = 17', text: 'Bring down the 2 to make 122. About three 40s fit into 122, so try 3. Since 35 × 3 = 105, subtract to leave 17.' },
+        { tex: '175 \\div 35 = 5', text: 'Bring down the 5 to make 175. The guess of 4 leaves 175 − 140 = 35, which is one more 35, so the digit is 5.' },
+        { tex: '135 \\times 35 = 4725', text: 'The digits 1, 3 and 5 make 135. Check by multiplying back: 135 × 5 = 675 and 135 × 30 = 4050, which add to 4725.' },
+      ], answer: '135',
+    },
+    },
+    {
+      kind: 'example',
+      head: 'Another way: divide in chunks',
+      body: 'Find 1232 ÷ 28 without the digit-by-digit loop. Take away big, easy groups of 28 and count how many groups you removed.',
+      steps: {
+      steps: [
+        { tex: '28 \\times 40 = 1120', text: 'Look for a big group that is easy to find. 28 × 4 = 112, so forty 28s make 1120, and that fits into 1232.' },
+        { tex: '1232 - 1120 = 112', text: 'Take those forty groups away. There are 112 left to divide, which is a much smaller number to deal with.' },
+        { tex: '28 \\times 4 = 112', text: 'Four more groups of 28 use up exactly what is left, so there is no remainder.' },
+        { tex: '40 + 4 = 44', text: 'Add up the groups you removed. Forty and four make 44, so 1232 ÷ 28 = 44. Long division gives the same digits, 4 and 4.' },
+      ], answer: '44',
+    },
+      art: numberLine(0, 1300, [{ at: 1120, label: '40 groups', color: SKY }, { at: 1232, color: EMR }], { step: 200, span: { from: 1120, to: 1232, label: '4 more groups' }, title: 'Count up to 1232 in groups of 28', caption: 'One big jump of forty groups, then a small jump of four.' }),
     },
     {
       kind: 'protip',
-      head: 'Check subtraction by adding back',
-      body: 'Subtraction and addition undo each other. After computing 952 − 387 = 565, add back: 565 + 387 should return 952 — and it does. This check catches borrowing slips in seconds.',
+      head: 'Check with the opposite operation',
+      body: 'Multiplying undoes dividing, and adding undoes subtracting. After you find 952 ÷ 7 = 136, multiply back: 136 × 7 should return 952, and it does. If there is a remainder, add it on at the end.',
       steps: {
       steps: [
-        { tex: '952 - 387 = 565', text: 'Do the subtraction first and get your answer, which is the amount left after taking 387 away.' },
-        { tex: '565 + 387 = 952', text: 'Now add the answer to the amount you took away. If you did it right, you must land back on the number you started with.' },
+        { tex: '952 \\div 7 = 136', text: 'Do the division first and get your answer, which tells you how many 7s fit into 952.' },
+        { tex: '136 \\times 7 = 952', text: 'Now multiply the answer by the number you divided by. If you did it right, you must land back on the number you started with.' },
       ],
     },
       formula: {
-        tex: 'a - b = c \\ \\Longrightarrow\\ c + b = a',
-        note: 'Add your answer to what you took away. If you do not land back on the start, try again.',
+        tex: 'a \\div b = c \\ \\Longrightarrow\\ c \\times b = a',
+        note: 'Multiply your answer by the divisor. If you do not land back on the start, try again.',
       },
     },
-    { kind: 'trap', head: 'Trap: the vanishing carry', body: 'The most common error: computing 2 + 7 = 9 in the tens of 425 + 376 and FORGETTING the carried 1 from the ones. Write every carry as a small 1 above the next column. Carries and borrows always move to the next-larger place — never skip one.' },
-    { kind: 'trap', head: 'Trap: subtracting upside-down', body: 'In 952 − 387, the ones column shows 2 − 7. You cannot sneakily flip it to 7 − 2 = 5 — that changes the problem! When the top digit is smaller, you must BORROW, not swap.' },
+    {
+      kind: 'trap',
+      head: 'Trap: the missing zero in row two',
+      body: 'In 36 × 27, the 2 is worth 20, not 2. Kids write 72 for the second row and add 252 + 72 = 324, which is far too small. Put a 0 in the ones place before you start the tens row.',
+      compare: {
+        cols: [
+          { title: 'Wrong', tex: '252 + 72 = 324', lines: ['Multiplied by 2', 'Row two is too small'], tone: 'bad' },
+          { title: 'Right', tex: '252 + 720 = 972', lines: ['Multiplied by 20', 'Zero holds the place'], tone: 'ok' },
+        ],
+        note: 'An estimate catches it: 40 × 25 is 1000, so 324 cannot be right.',
+      },
+    },
+    {
+      kind: 'trap',
+      head: 'Trap: skipping a zero in the answer',
+      body: 'In 1872 ÷ 18, the first digit is 1. Bring down the 7 and no 18s fit into 7. You must WRITE a 0 before you bring down the 2. Skip it and you get 14 when the answer is 104.',
+      compare: {
+        cols: [
+          { title: 'Wrong', tex: '1872 \\div 18 = 14', lines: ['Skipped the empty place', '14 × 18 is only 252'], tone: 'bad' },
+          { title: 'Right', tex: '1872 \\div 18 = 104', lines: ['Zero holds the tens place', '104 × 18 = 1872'], tone: 'ok' },
+        ],
+        note: 'Every time you bring down a digit, you write a digit in the answer, even if it is 0.',
+      },
+    },
     {
       kind: 'challenge',
-      head: 'Extra credit: library count',
-      body: 'A library has 1250 books, loans out 187, then buys 340 more. How many books does it have now?',
+      head: 'Extra credit: pencils for everyone',
+      body: 'A school buys 12 boxes with 144 pencils in each. The pencils are shared equally among 36 classes. How many pencils does each class get?',
       steps: {
       steps: [
-        { tex: '1250 - 187', text: 'Loaning books out takes books away, so subtract. Borrow across the zero in the tens by taking from the hundreds first.' },
-        { tex: '1250 - 187 = 1063', text: 'The subtraction gives 1063. Check by adding back: 1063 + 187 = 1250.' },
-        { tex: '1063 + 340', text: 'Buying books adds to what the library has, so now we add. Stack by place value: ones under ones.' },
-        { tex: '1063 + 340 = 1403', text: 'Ones: 3 + 0 = 3. Tens: 6 + 4 = 10, so write 0 and carry 1. Hundreds: 0 + 3 + 1 = 4. Thousands: 1. The answer is 1403 books.' },
-      ], answer: '1403 \\text{ books}',
+        { tex: '144 \\times 12', text: 'First find how many pencils there are. Twelve equal boxes means multiplying, so split 12 into 2 and 10.' },
+        { tex: '288 + 1440 = 1728', text: 'The two rows are 144 × 2 = 288 and 144 × 10 = 1440. Add them to get 1728 pencils in all.' },
+        { tex: '172 \\div 36 \\to 4,\\ \\ 172 - 144 = 28', text: 'Now share 1728 among 36 classes. 36 does not fit into 17, so start with 172. Four 36s make 144, and 28 is left.' },
+        { tex: '288 \\div 36 = 8', text: 'Bring down the 8 to make 288. Eight 36s make exactly 288, so each class gets 48 pencils. Check: 48 × 36 = 1728.' },
+      ], answer: '48 \\text{ pencils}',
     },
     },
-    { kind: 'summary', head: 'Column by column wins', body: 'Stack numbers by place value and work right to left. Sums of 10+ carry a 1 to the next column; too-small digits borrow 10 from the left neighbor. Zeros pass the borrow along. Add back to check every subtraction!' },
+    { kind: 'summary', head: 'Break it up, place by place', body: 'Add and subtract by columns, trading tens when you need to. Multiply by the ones, then by the tens with a zero in place, and add the rows. Divide with the loop: divide, multiply, subtract, bring down. Check every answer with the opposite operation!' },
   ],
   '6.NS-8': [
     {
@@ -1273,7 +1297,7 @@ export const NS_SLIDES: SlideBank = {
         ],
         note: 'With negatives the bigger digit means the SMALLER number. That flip is the whole lesson.',
       },
-      why: 'Owing less is better. −4 means owing 4 dollars and −9 means owing 9 dollars, so −4 leaves you with more. On a thermometer, −4° is only 4 below freezing, which is warmer than −9°. A bigger digit after the minus sign means a bigger debt, so a smaller number.',
+      why: 'Owing less is better. −4 means owing 4 dollars and −9 means owing 9 dollars, so −4 leaves you with more. On a thermometer, −4° is only 4 below zero, which is warmer than −9°. A bigger digit after the minus sign means a bigger debt, so a smaller number.',
     },
     {
       kind: 'example',
@@ -1360,7 +1384,7 @@ export const NS_SLIDES: SlideBank = {
       ], answer: '-8 < -5 < -2',
     },
     },
-    { kind: 'protip', head: 'Sketch a mini number line', body: 'For any ordering question, draw a quick line, mark 0 in the middle, and drop a dot for each number. Then just read the dots left to right — the ordering does itself. Ten seconds of sketching beats a minute of second-guessing.' },
+    { kind: 'protip', head: 'Sketch a mini number line', body: 'For any ordering question, draw a quick line, mark 0 in the middle, and drop a dot for each number. Then just read the dots left to right — the ordering does itself. If the list mixes fractions and decimals, change them to one form first, like 1/2 = 0.5.' },
     {
       kind: 'trap',
       head: 'Trap: big digit, small number',
@@ -1491,7 +1515,7 @@ export const NS_SLIDES: SlideBank = {
         { tex: '-(-3) = 3', text: 'The opposite of −3 is 3, three steps to the right. Two minus signs in a row cancel, like turning around twice.' },
       ], answer: '3',
     },
-      art: numberLine(-6, 6, [{ at: -3, label: 'start at −3', color: SKY }, { at: 3, label: 'flip to 3', color: EMR }], { title: 'Flip twice and you are home', caption: 'Take the opposite of −3 and you land on 3 — one mirror across zero.' }),
+      art: numberLine(-6, 6, [{ at: -3, label: 'start at −3', color: SKY }, { at: 3, label: 'flip to 3', color: EMR }], { title: 'The outer minus is one flip', caption: 'Take the opposite of −3 and you land on 3, its mirror image across zero.' }),
     },
     {
       kind: 'example',
@@ -1531,8 +1555,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: treating bars like parentheses',
-      body: 'Absolute value bars are NOT parentheses: |−5| = 5, not −5. The bars erase direction and keep only distance. If your absolute value ever comes out negative, the ruler is broken — recheck.',
-      art: numberLine(-10, 10, [{ at: -8, label: '−8 goes in', color: SKY }, { at: 8, label: '8 comes out', color: EMR }], { title: 'Bars measure, they do not group', caption: 'The bars are a ruler, not brackets. Whatever goes in, a distance comes out.' }),
+      body: 'Absolute value bars do MORE than parentheses: |−5| = 5, not −5. Work out what is inside first, then keep only its distance from zero. If your absolute value ever comes out negative, the ruler is broken — recheck.',
+      art: numberLine(-10, 10, [{ at: -8, label: '−8 goes in', color: SKY }, { at: 8, label: '8 comes out', color: EMR }], { title: 'Bars measure the distance', caption: 'The bars are a ruler. Whatever number is inside, a distance comes out.' }),
     },
     { kind: 'trap', head: 'Trap: "opposite" means make it negative', body: 'The opposite isn\'t always negative — it\'s the OTHER side of zero. The opposite of −15 is positive 15. Flip the sign the number already has; don\'t just slap on a minus.' },
     {

@@ -20,7 +20,7 @@ export type AngleFigure =
   | GeoFigure
   | StandardAngle
   | UnitCircle
-  | RightTriangle
+  | RightTriangle | RightApex
   | Sector
   | Wave
   | Triangle
@@ -55,7 +55,9 @@ export interface UnitCircle {
   kind: 'unit';
   angles: UnitAngle[];
   /** Drop a dashed leg to the x-axis from the first angle's point and label the legs. */
-  legs?: { x?: string; y?: string; r?: string };
+  legs?: { x?: string; y?: string; r?: string; /** Put the radius label on the upper side of a left-leaning radius. */ rAbove?: boolean };
+  /** Number to print where the circle meets the axes, when the radius is not 1. */
+  axis?: { value: string; units?: string };
   /** A horizontal line y = c, with its label. */
   hline?: { y: number; label: string };
   vline?: { x: number; label: string };
@@ -82,10 +84,25 @@ export interface RightTriangle {
   shape?: { opp: number; adj: number };
   /** Draw a ground line (ramps, ladders, trees). */
   ground?: boolean;
+  /** With `eye`: a bracket for the full height, from the ground to B. */
+  whole?: string;
   /** Observer's instrument height: a short offset under A. */
   eye?: string;
   /** Vertex names. */
   names?: { A?: string; B?: string; C?: string };
+  /** Description for a screen reader, when the side names alone would miss the point. */
+  alt?: string;
+}
+
+/** A right triangle lying on its hypotenuse: A left, B right, the right angle at C on top. */
+export interface RightApex {
+  kind: 'right-apex';
+  /** The angle at A in degrees; the one at B is the rest of the right angle. */
+  A: number;
+  labels: { A?: string; B?: string; base?: string; /** Side from A to C. */ left?: string; /** Side from B to C. */ right?: string };
+  names?: { A?: string; B?: string; C?: string };
+  ground?: boolean;
+  alt: string;
 }
 
 /** A sector or arc of a circle with a central angle. */
@@ -126,6 +143,8 @@ export interface Wave {
   max?: string;
   min?: string;
   zeros?: boolean;
+  /** Draw a zero that lands on xMax as an open dot: the interval leaves that end out. */
+  openEnd?: boolean;
   asymptotes?: boolean;
   hline?: { y: number; label: string };
   points?: { x: number; y: number; label: string }[];
@@ -160,6 +179,8 @@ export interface SSA {
   a: number;
   b: number;
   labels?: { A?: string; a?: string; b?: string };
+  /** Leave side a hanging from C, off the base line, for a question that asks how many triangles there are. */
+  hinge?: boolean;
 }
 
 export interface Clock {
@@ -167,6 +188,10 @@ export interface Clock {
   from: number;
   to: number;
   label?: string;
+  /** Where to put the label, when half way round is not the clearest spot. */
+  labelAt?: [number, number];
+  /** Which hand moves, for the description: 'hour hand'. */
+  hand?: string;
 }
 
 export interface Compass {
@@ -186,6 +211,10 @@ export interface Ferris {
   clearance: string;
   centre?: string;
   period?: string;
+  /** Where the ride starts: the lowest seat unless it says otherwise. */
+  start?: 'bottom' | 'right';
+  /** Description for a screen reader, when the default would miss the point. */
+  alt?: string;
 }
 
 // ── drawing helpers ────────────────────────────────────────────────────────
@@ -276,9 +305,10 @@ function drawStandard(s: StandardAngle): { svg: string; alt: string } {
 
 function drawUnit(s: UnitCircle): { svg: string; alt: string } {
   const W = 300, H = 300, cx = 150, cy = 150, R = 100;
+  const ax1 = s.axis?.value ?? '1';
   let b = axes(cx, cy, R) + circle(cx, cy, R, INK, 'none', 2);
   for (const [x, y, l, ax, ay] of [
-    [cx + R, cy, '1', 0, 16], [cx - R, cy, '−1', 0, 16], [cx, cy - R, '1', -12, 4], [cx, cy + R, '−1', -14, 4],
+    [cx + R, cy, ax1, 0, 16], [cx - R, cy, `−${ax1}`, 0, 16], [cx, cy - R, ax1, -12, 4], [cx, cy + R, `−${ax1}`, -14, 4],
   ] as [number, number, string, number, number][]) {
     b += line(x - (ax ? 0 : 0), y - (ax ? 5 : 0), x, y + (ax ? 5 : 0), INK, 1.5, undefined, 0.5);
     b += text(x + ax, y + ay, l, { size: 11, op: 0.6 });
@@ -357,7 +387,8 @@ function drawUnit(s: UnitCircle): { svg: string; alt: string } {
       if (s.legs.r) {
         // far enough off the radius to clear the leg label beside it
         const [mx, my] = pt(cx, cy, R / 2, a.deg);
-        const nx = -Math.sin(rad(a.deg)) * 22, ny = -Math.cos(rad(a.deg)) * 22;
+        const side = s.legs.rAbove && Math.cos(rad(a.deg)) < 0 ? -1 : 1;
+        const nx = -Math.sin(rad(a.deg)) * 22 * side, ny = -Math.cos(rad(a.deg)) * 22 * side;
         b += text(mx + nx, my + ny + 4, s.legs.r, { size: 13, fill: col });
       }
     }
@@ -369,7 +400,8 @@ function drawUnit(s: UnitCircle): { svg: string; alt: string } {
     b += text(mx + nx, my + ny + 4, s.radius, { size: 13, fill: AMB });
   }
   const names = s.angles.map((a) => a.label || `${a.deg}°`).filter((n) => n.trim()).join(', ');
-  return svg(W, H, `The unit circle with the angle${s.angles.length > 1 ? 's' : ''} ${names} marked`, b);
+  const which = s.axis ? `A circle of radius ${s.axis.value}${s.axis.units ? ` ${s.axis.units}` : ''} centered at the origin` : 'The unit circle';
+  return svg(W, H, `${which} with the angle${s.angles.length > 1 ? 's' : ''} ${names} marked`, b);
 }
 
 function drawRight(s: RightTriangle): { svg: string; alt: string } {
@@ -422,6 +454,11 @@ function drawRight(s: RightTriangle): { svg: string; alt: string } {
   }
   if (s.adj) b += text((Ax + Cx) / 2, Cy + (s.ground || s.eye ? 22 : 20) + (s.eye ? 18 : 0), s.adj, { size: 14 });
   if (s.opp) b += text(Cx + 10, (By + Cy) / 2 + 5, s.opp, { size: 14, anchor: 'start' });
+  if (s.whole && s.eye) {
+    const x = Cx + 14;
+    b += line(x, By, x, Cy + 26, ROSE, 1.8) + line(x - 5, By, x + 5, By, ROSE, 1.8) + line(x - 5, Cy + 26, x + 5, Cy + 26, ROSE, 1.8);
+    b += text(x + 8, (By + Cy + 26) / 2 + 5, s.whole, { size: 14, fill: ROSE, anchor: 'start' });
+  }
   if (s.hyp) {
     const mx = (Ax + Bx) / 2, my = (Ay + By) / 2;
     const nx = -opp / Math.hypot(opp, adj), ny = -adj / Math.hypot(opp, adj);
@@ -431,8 +468,36 @@ function drawRight(s: RightTriangle): { svg: string; alt: string } {
   if (n.A) b += text(Ax - 12, Ay + 5, n.A, { size: 13, op: 0.8 });
   if (n.B) b += text(Bx + 2, By - 10, n.B, { size: 13, op: 0.8 });
   if (n.C) b += text(Cx + 12, Cy + 16, n.C, { size: 13, op: 0.8 });
-  const parts = [s.opp && `opposite ${s.opp}`, s.adj && `adjacent ${s.adj}`, s.hyp && `hypotenuse ${s.hyp}`].filter(Boolean).join(', ');
-  return svg(W, H, `A right triangle with ${parts || 'its sides labelled'}`, b);
+  const parts = [s.opp && `opposite ${s.opp}`, s.adj && `adjacent ${s.adj}`, s.hyp && `hypotenuse ${s.hyp}`, s.eye && `eye level ${s.eye} above the ground`, s.whole && `full height ${s.whole}`].filter(Boolean).join(', ');
+  return svg(W, H, s.alt ?? `A right triangle with ${parts || 'its sides labeled'}`, b);
+}
+
+function drawRightApex(s: RightApex): { svg: string; alt: string } {
+  const W = 360, H = 250, Ax = 60, Bx = 300, y = 195, base = Bx - Ax;
+  const leg = base * Math.cos(rad(s.A));
+  const [Cx, Cy] = pt(Ax, y, leg, s.A);
+  let b = '';
+  if (s.ground) b += line(30, y + 6, W - 30, y + 6, INK, 2.5, undefined, 0.5);
+  b += polygon([[Ax, y], [Bx, y], [Cx, Cy]], AMB, `${AMB}22`, 3);
+  // the square corner at C, turned to sit between the two legs
+  const [ux, uy] = pt(0, 0, 14, s.A + 180), [vx, vy] = pt(0, 0, 14, s.A - 90);
+  b += path(`M ${f(Cx + ux)} ${f(Cy + uy)} L ${f(Cx + ux + vx)} ${f(Cy + uy + vy)} L ${f(Cx + vx)} ${f(Cy + vy)}`, INK, 1.8);
+  if (s.labels.A) b += path(arcPath(Ax, y, 30, 0, s.A), SKY, 2.5);
+  if (s.labels.B) b += path(arcPath(Bx, y, 26, 180, 90 + s.A), SKY, 2.5);
+  if (s.labels.A) {
+    const [lx, ly] = pt(Ax, y, 36, s.A / 2);
+    b += text(Math.round(lx + 2), ly + 5, s.labels.A, { size: 14, fill: SKY, anchor: 'start' });
+  }
+  if (s.labels.B) b += text(Bx - 32, y - 12, s.labels.B, { size: 14, fill: SKY, anchor: 'end' });
+  const unknown = (t: string) => (t.includes('?') ? ROSE : INK);
+  if (s.labels.left) b += text((Ax + Cx) / 2 - 12, (y + Cy) / 2 - 4, s.labels.left, { size: 14, fill: unknown(s.labels.left), anchor: 'end' });
+  if (s.labels.right) b += text((Bx + Cx) / 2 + 16, Math.round((y + Cy) / 2 - 1), s.labels.right, { size: 14, fill: unknown(s.labels.right), anchor: 'start' });
+  if (s.labels.base) b += text((Ax + Bx) / 2, y + 26, s.labels.base, { size: 14 });
+  const n = s.names ?? {};
+  if (n.A) b += text(Ax - 13, y + 5, n.A, { size: 13, op: 0.8 });
+  if (n.B) b += text(Bx + 13, y + 5, n.B, { size: 13, op: 0.8 });
+  if (n.C) b += text(Cx, Math.round(Cy - 11), n.C, { size: 13, op: 0.8 });
+  return svg(W, H, s.alt, b);
 }
 
 function drawSector(s: Sector): { svg: string; alt: string } {
@@ -503,7 +568,9 @@ function drawWave(s: Wave): { svg: string; alt: string } {
     if (s.unit === 'deg') lab = `${Math.round(x)}°`;
     else if (s.unit === 'rad') {
       const q = Math.round(x / (Math.PI / 2));
-      lab = q === 2 ? 'π' : q === 4 ? '2π' : q % 2 === 0 ? `${q / 2}π` : q === 1 ? 'π/2' : `${q}π/2`;
+      const m = Math.abs(q), sign = q < 0 ? '−' : '';
+      const num = m % 2 === 0 ? m / 2 : m;
+      lab = m === 0 ? '0' : `${sign}${num === 1 ? '' : num}π${m % 2 === 0 ? '' : '/2'}`;
     } else lab = f(x);
     b += text(px, H - B + 18, lab, { size: 11, op: 0.75 });
   }
@@ -571,7 +638,9 @@ function drawWave(s: Wave): { svg: string; alt: string } {
     b += text(X(xa) + 9, (Y(k0) + Y(top)) / 2 + 4, s.amplitude, { size: 12, fill: SKY, anchor: 'start' });
   }
   if (s.period !== undefined) {
-    const per = s.unit === 'deg' ? 360 / (c0.b ?? 1) : (2 * Math.PI) / (c0.b ?? 1);
+    // tangent repeats every half turn, the others every full turn
+    const turn = c0.fn === 'tan' ? 0.5 : 1;
+    const per = (turn * (s.unit === 'deg' ? 360 : 2 * Math.PI)) / (c0.b ?? 1);
     const x1 = c0.h ?? 0, x2 = x1 + per;
     const yy = T + 6;
     b += line(X(x1), yy, X(x2), yy, VIO, 2.2);
@@ -596,7 +665,11 @@ function drawWave(s: Wave): { svg: string; alt: string } {
   if (s.zeros) {
     const per = s.unit === 'deg' ? 360 / (c0.b ?? 1) : (2 * Math.PI) / (c0.b ?? 1);
     const start = (c0.h ?? 0) + (c0.fn === 'cos' ? per / 4 : 0);
-    for (let x = start; x <= xMax + 1e-9; x += per / 2) if (x >= xMin) b += dot(X(x), Y(k0), 5, ROSE);
+    for (let x = start; x <= xMax + 1e-9; x += per / 2) {
+      if (x < xMin) continue;
+      const open = s.openEnd && Math.abs(x - xMax) < 1e-9;
+      b += open ? circle(X(x), Y(k0), 5, ROSE, 'none', 2) : dot(X(x), Y(k0), 5, ROSE);
+    }
   }
   if (s.hline) {
     b += line(L, Y(s.hline.y), W - Rm, Y(s.hline.y), ROSE, 1.8, '6 4');
@@ -741,6 +814,20 @@ function drawSSA(s: SSA): { svg: string; alt: string } {
   const B2: [number, number] = [C[0] + dx, A[1]];
   let b = line(A[0], A[1], W - 30, A[1], INK, 2, undefined, 0.6);
   b += line(A[0], A[1], C[0], C[1], AMB, 3);
+  if (s.hinge) {
+    const B = pt(C[0], C[1], r, 7);
+    b += line(C[0], C[1], B[0], B[1], SKY, 2.5);
+    b += dot(B[0], B[1], 5, ROSE) + dot(C[0], C[1], 4.5) + dot(A[0], A[1], 4.5);
+    b += path(arcPath(A[0], A[1], 24, 0, s.A), SKY, 2.2);
+    const [tx, ty] = pt(A[0], A[1], 44, s.A / 2);
+    b += text(tx, ty + 5, s.labels?.A ?? `${s.A}°`, { size: 13, fill: SKY });
+    b += text((A[0] + C[0]) / 2 - 12, (A[1] + C[1]) / 2 - 6, s.labels?.b ?? `b = ${s.b}`, { size: 13, fill: AMB, anchor: 'end' });
+    b += text((C[0] + B[0]) / 2, (C[1] + B[1]) / 2 - 12, s.labels?.a ?? `a = ${s.a}`, { size: 13, fill: SKY });
+    b += text(B[0] + 10, B[1] - 10, 'B', { size: 13, fill: ROSE });
+    b += text(C[0], C[1] - 10, 'C', { size: 13, op: 0.85 }) + text(A[0] - 12, A[1] + 16, 'A', { size: 13, op: 0.85 });
+    b += text(195, A[1] + 26, 'swing a about C: where can B land?', { size: 12 });
+    return svg(W, H, `Angle A of ${s.A}° with side b = ${s.b} along one arm and side a = ${s.a} hinged at C, not yet touching the base line`, b);
+  }
   b += path(arcPath(C[0], C[1], r, 200, 340), SKY, 1.8, 'none', '5 4');
   b += line(C[0], C[1], B1[0], B1[1], SKY, 2.5) + line(C[0], C[1], B2[0], B2[1], SKY, 2.5);
   b += dot(B1[0], B1[1], 5, ROSE) + dot(B2[0], B2[1], 5, ROSE) + dot(C[0], C[1], 4.5) + dot(A[0], A[1], 4.5);
@@ -758,6 +845,11 @@ function drawClock(s: Clock): { svg: string; alt: string } {
   const W = 300, H = 300, cx = 150, cy = 150, R = 105;
   let b = circle(cx, cy, R, INK, 'none', 2.5);
   const hourAngle = (h: number) => 90 - h * 30;
+  // hands run clockwise, which is a falling angle: 12 to 3 is a quarter turn
+  const a1 = hourAngle(s.from);
+  let a2 = hourAngle(s.to);
+  while (a2 > a1) a2 -= 360;
+  while (a2 <= a1 - 360) a2 += 360;
   for (let h = 1; h <= 12; h++) {
     const [x1, y1] = pt(cx, cy, R - 10, hourAngle(h));
     const [x2, y2] = pt(cx, cy, R, hourAngle(h));
@@ -765,15 +857,16 @@ function drawClock(s: Clock): { svg: string; alt: string } {
     const [tx, ty] = pt(cx, cy, R - 24, hourAngle(h));
     b += text(tx, ty + 5, String(h), { size: 13, op: 0.8 });
   }
-  b += path(`M ${cx} ${cy} L ${f(pt(cx, cy, R - 34, hourAngle(s.from))[0])} ${f(pt(cx, cy, R - 34, hourAngle(s.from))[1])} ${arcPath(cx, cy, R - 34, hourAngle(s.from), hourAngle(s.to)).replace(/^M[^A]*/, '')} Z`, 'none', 0, `${AMB}33`);
+  b += path(`M ${cx} ${cy} L ${f(pt(cx, cy, R - 34, hourAngle(s.from))[0])} ${f(pt(cx, cy, R - 34, hourAngle(s.from))[1])} ${arcPath(cx, cy, R - 34, a1, a2).replace(/^M[^A]*/, '')} Z`, 'none', 0, `${AMB}33`);
   const [fx, fy] = pt(cx, cy, R - 40, hourAngle(s.from));
   b += line(cx, cy, fx, fy, INK, 3, '5 4', 0.5);
   const [hx, hy] = pt(cx, cy, R - 40, hourAngle(s.to));
   b += line(cx, cy, hx, hy, AMB, 5) + dot(cx, cy, 5);
-  b += path(arcPath(cx, cy, 40, hourAngle(s.from), hourAngle(s.to)), AMB, 2.5);
-  const [lx, ly] = pt(cx, cy, 58, (hourAngle(s.from) + hourAngle(s.to)) / 2);
-  b += text(lx, ly + 5, s.label ?? '?', { size: 15, fill: AMB });
-  return svg(W, H, `A clock face with the hour hand swept from ${s.from} to ${s.to}`, b);
+  b += path(arcPath(cx, cy, 40, a1, a2), AMB, 2.5);
+  const mid = pt(cx, cy, 58, (a1 + a2) / 2);
+  const [lx, ly] = s.labelAt ?? [mid[0], mid[1] + 5];
+  b += text(lx, ly, s.label ?? '?', { size: 15, fill: AMB });
+  return svg(W, H, `A clock face with the ${s.hand ?? 'hand'} swept clockwise from ${s.from} to ${s.to}`, b);
 }
 
 function drawCompass(s: Compass): { svg: string; alt: string } {
@@ -829,13 +922,14 @@ function drawFerris(s: Ferris): { svg: string; alt: string } {
   // clearance
   b += line(cx + R + 22, cy + R, cx + R + 22, groundY, EMR, 2);
   b += text(cx + R + 28, (cy + R + groundY) / 2 + 4, s.clearance, { size: 12, fill: EMR, anchor: 'start' });
-  b += dot(cx, cy + R, 5, ROSE) + text(cx, cy + R + 18, 'you board here', { size: 11, fill: ROSE });
+  if (s.start === 'right') b += dot(cx + R, cy, 5, ROSE) + text(cx + R + 8, cy - 8, 'start', { size: 12, fill: ROSE, anchor: 'start' });
+  else b += dot(cx, cy + R, 5, ROSE) + text(cx, cy + R + 18, 'you board here', { size: 11, fill: ROSE });
   if (s.centre) {
     b += line(cx + R + 60, cy, cx + R + 60, groundY, VIO, 2);
     b += text(cx + R + 66, (cy + groundY) / 2 + 4, s.centre, { size: 12, fill: VIO, anchor: 'start' });
   }
   if (s.period) b += text(W / 2, groundY + 22, s.period, { size: 12, op: 0.8 });
-  return svg(W, H, `A Ferris wheel, ${s.diameter}, with its lowest seat ${s.clearance} above the ground`, b);
+  return svg(W, H, s.alt ?? `A Ferris wheel, ${s.diameter}, with its lowest seat ${s.clearance} above the ground`, b);
 }
 
 export function renderAngleFigure(fig: AngleFigure): { svg: string; alt: string } {
@@ -845,6 +939,7 @@ export function renderAngleFigure(fig: AngleFigure): { svg: string; alt: string 
     case 'standard': return drawStandard(fig);
     case 'unit': return drawUnit(fig);
     case 'right': return drawRight(fig);
+    case 'right-apex': return drawRightApex(fig);
     case 'sector': return drawSector(fig);
     case 'wave': return drawWave(fig);
     case 'triangle': return drawTriangle(fig);
@@ -1151,8 +1246,8 @@ function drawQuad(s: Quad): { svg: string; alt: string } {
       b += head(130, 190, 150, 190, INK, 2) + head(200, 70, 220, 70, INK, 2);
     }
     const what = s.variant === 'parallelogram' ? 'Parallelogram' : 'Rhombus';
-    const how = s.variant === 'rhombus-diagonals' ? 'with both diagonals drawn' : 'with its parts labelled';
-    return svg(W, H, `${what} ${names.join('')}, ${how}`, b);
+    const how = s.variant === 'rhombus-diagonals' ? 'with both diagonals drawn' : 'with its parts labeled';
+    return svg(W, H, s.variant === 'rhombus-diagonals' ? `Quadrilateral ${names.join('')}, ${how}` : `${what} ${names.join('')}, ${how}`, b);
   }
   if (s.variant === 'trapezoid') {
     const A: [number, number] = [50, 190], B: [number, number] = [310, 190], C: [number, number] = [250, 70], D: [number, number] = [110, 70];
@@ -1187,7 +1282,7 @@ function drawCircleFig(s: CircleFig): { svg: string; alt: string } {
       for (let k = 0; k < n; k++) { const [x, y] = pt(cx, cy, R, (k * 360) / n); b += line(cx, cy, x, y, INK, 2, undefined, 0.7); }
       b += path(`M ${cx} ${cy} L ${cx + R} ${cy} ${arcPath(cx, cy, R, 0, 360 / n).replace(/^M[^A]*/, '')} Z`, 'none', 0, `${AMB}55`);
       b += angleArc(cx, cy, 0, 360 / n, L.angle ?? '?', 34, AMB);
-      return svg(W, H, `A circle cut into ${n} equal slices from the centre, one slice shaded`, b);
+      return svg(W, H, `A circle cut into ${n} equal slices from the center, one slice shaded`, b);
     }
     case 'central-inscribed': {
       const a1 = 20, a2 = 100, inscribed = 235;
@@ -1208,7 +1303,7 @@ function drawCircleFig(s: CircleFig): { svg: string; alt: string } {
       b += dot(A[0], A[1], 5) + dot(B[0], B[1], 5) + dot(C[0], C[1], 5, SKY);
       b += text(A[0] - 14, A[1] + 5, 'A', { size: 14 }) + text(B[0] + 14, B[1] + 5, 'B', { size: 14 }) + text(C[0] - 4, C[1] - 12, 'C', { size: 14, fill: SKY });
       const d1 = Math.atan2(-(A[1] - C[1]), A[0] - C[0]) * (180 / Math.PI), d2 = Math.atan2(-(B[1] - C[1]), B[0] - C[0]) * (180 / Math.PI);
-      b += angleArc(C[0], C[1], d2, d1 + 360, L.angle ?? '?', 26, SKY);
+      b += angleArc(C[0], C[1], d1 + 360, d2 + 360, L.angle ?? '?', 26, SKY);
       b += text(cx, cy + 20, 'diameter', { size: 12, op: 0.75 });
       return svg(W, H, 'A triangle inscribed in a circle with one side a diameter', b);
     }
@@ -1222,7 +1317,7 @@ function drawCircleFig(s: CircleFig): { svg: string; alt: string } {
       if (L.chord) b += text(cx, y - 10, L.chord, { size: 13, fill: AMB });
       if (L.dist) b += text(cx - 10, (cy + y) / 2 + 5, L.dist, { size: 13, fill: ROSE, anchor: 'end' });
       b += text(cx, cy + 18, 'O', { size: 12, op: 0.8 });
-      return svg(W, H, `A chord of ${L.chord} in a circle of radius ${L.r}, with its distance from the centre marked`, b);
+      return svg(W, H, `A chord of ${L.chord} in a circle of radius ${L.r}, with its distance from the center marked`, b);
     }
     case 'tangent': {
       // the circle sits left so the external point fits on the canvas
@@ -1242,7 +1337,7 @@ function drawCircleFig(s: CircleFig): { svg: string; alt: string } {
       return svg(W, H, `A tangent from point P touching the circle at T, with OP ${L.op} and radius ${L.r}`, b);
     }
     case 'cyclic': {
-      const angs = [160, 60, 340, 250];
+      const angs = [160, 60, 330, 230]; // W = 95°, Y = 85°
       const Ps = angs.map((a) => pt(cx, cy, R, a));
       b += polygon(Ps, AMB, `${AMB}15`, 2.5);
       const nm = ['W', 'X', 'Y', 'Z'];
@@ -1316,7 +1411,7 @@ function drawGrid(s: Grid): { svg: string; alt: string } {
       b += text(fits ? x + 8 : x - 8, y - 8, p.label, { size: 12, fill: col, anchor: fits ? 'start' : 'end' });
     }
   });
-  const named = s.points.filter((p) => p.label).map((p) => p.label).join(', ');
+  const named = [...s.points, ...(s.lines ?? [])].filter((p) => p.label).map((p) => p.label).join(', ');
   return svg(W, H, `A coordinate grid showing ${named}`, b);
 }
 
@@ -1431,7 +1526,7 @@ function drawSimilar(s: Similar): { svg: string; alt: string } {
   let b = '';
   const lab = (x: number, y: number, t: string | undefined, col = INK, anchor: 'start' | 'middle' | 'end' = 'middle') =>
     t ? text(x, y, t, { size: 12, fill: t.includes('?') ? ROSE : col, anchor }) : '';
-  const tri = (A: [number, number], B: [number, number], C: [number, number], col: string, marks: boolean) => {
+  const tri = (A: [number, number], B: [number, number], C: [number, number], col: string, marks: boolean, double = true) => {
     let o = polygon([A, B, C], col, `${col}18`, 2.5);
     if (marks) {
       const arcAt = (P: [number, number], Q: [number, number], Rr: [number, number], r: number, double: boolean) => {
@@ -1441,7 +1536,7 @@ function drawSimilar(s: Similar): { svg: string; alt: string } {
         if (double) oo += path(arcPath(P[0], P[1], r + 5, lo, hi), SKY, 2);
         return oo;
       };
-      o += arcAt(A, B, C, 14, false) + arcAt(B, A, C, 14, true);
+      o += arcAt(A, B, C, 14, false) + (double ? arcAt(B, A, C, 14, true) : '');
     }
     return o;
   };
@@ -1473,7 +1568,7 @@ function drawSimilar(s: Similar): { svg: string; alt: string } {
   const sm: [[number, number], [number, number], [number, number]] = [[30, 190], [130, 190], [95, 120]];
   const k = 1.6;
   const bg: [[number, number], [number, number], [number, number]] = [[170, 190], [170 + 100 * k, 190], [170 + 65 * k, 190 - 70 * k]];
-  b += tri(sm[0], sm[1], sm[2], AMB, s.variant === 'angles' || s.variant === 'sas') + tri(bg[0], bg[1], bg[2], SKY, s.variant === 'angles' || s.variant === 'sas');
+  b += tri(sm[0], sm[1], sm[2], AMB, s.variant === 'angles' || s.variant === 'sas', s.variant === 'angles') + tri(bg[0], bg[1], bg[2], SKY, s.variant === 'angles' || s.variant === 'sas', s.variant === 'angles');
   const sideLab = (T: typeof sm, key: string, i: number, j: number, dx: number, dy: number) => {
     const t = L[key];
     const k2 = t && t.length > 3 ? 1.9 : 1;

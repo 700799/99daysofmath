@@ -5,54 +5,64 @@
   "orderInUnit": 10,
   "standard": "STAT.INF.C.1",
   "difficulty": 3,
-  "prompt": "A city tests two voter-outreach methods. Of $120$ residents who got a door knock, $48$ voted; of $80$ who got a mailer, $28$ voted. Test $H_0: p_1 = p_2$ with the pooled two-proportion $z$-test. What is $z$? Round to two decimal places.",
+  "prompt": "A city randomly assigns residents to one of two voter-outreach methods. Of $150$ residents who got a door knock, $90$ voted. Of $150$ who got a mailer, $60$ voted. Construct a $95\\%$ confidence interval for $p_1 - p_2$, the true difference in voting rates (door knock minus mailer), using $z^* = 1.96$. What is the LOWER endpoint? Round to three decimal places.",
   "answerType": "numeric",
-  "primaryAnswer": "0.71",
-  "alternativeAnswers": [],
+  "primaryAnswer": "0.089",
+  "alternativeAnswers": [
+    "8.9%"
+  ],
   "acceptanceMode": "numeric-tolerance",
-  "numericTolerance": 0.02,
-  "hint": "A pooled two-proportion test needs three ingredients: each group's sample proportion and the pooled proportion from both groups combined.",
+  "numericTolerance": 0.001,
+  "hint": "An interval is always estimate plus or minus margin of error. What is the estimate when the parameter is a difference of two proportions?",
   "hints": [
     {
       "level": "nudge",
-      "text": "A pooled two-proportion test needs three ingredients: each group's sample proportion and the pooled proportion from both groups combined."
+      "text": "An interval is always estimate plus or minus margin of error. What is the estimate when the parameter is a difference of two proportions?"
     },
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up: samples of 50 and 50 with 20 and 15 successes: $\\hat{p}_c = 35/100 = 0.35$, SE $= \\sqrt{0.35 \\times 0.65 \\times (1/50 + 1/50)} \\approx 0.0954$, $z = 0.10/0.0954 \\approx 1.05$. Same recipe with unequal sizes."
+      "text": "Warm up with samples of $100$ and $100$ with $\\hat{p}_1 = 0.5$ and $\\hat{p}_2 = 0.5$. The standard error is $\\sqrt{\\frac{0.25}{100} + \\frac{0.25}{100}} \\approx 0.071$. Notice that each group gets its own term. Do the same here."
     },
     {
       "level": "guide",
-      "text": "$\\hat{p}_1 = 0.40$, $\\hat{p}_2 = 0.35$ and $\\hat{p}_c = 76/200 = 0.38$. The standard error is $\\sqrt{0.38 \\times 0.62 \\times (1/120 + 1/80)}$. Divide the difference $0.05$ by it."
+      "text": "$\\hat{p}_1 = 0.60$ and $\\hat{p}_2 = 0.40$. Do not pool for an interval. The standard error is $\\sqrt{\\frac{0.6(0.4)}{150} + \\frac{0.4(0.6)}{150}} = \\sqrt{0.0032}$. Multiply it by $1.96$ and subtract from the difference."
     },
     {
       "level": "reveal",
-      "text": "The standard error is $\\sqrt{0.004908} \\approx 0.0701$, so the test statistic is $z = 0.05/0.0701 \\approx 0.71$."
+      "text": "The standard error is about $0.0566$ and the margin is about $0.111$, so the lower endpoint is $0.20 - 0.111 = 0.089$."
     }
   ],
   "explanation": [
-    "The sample proportions are $\\hat{p}_1 = 48/120 = 0.40$ and $\\hat{p}_2 = 28/80 = 0.35$, a difference of $0.05$.",
-    "Under $H_0$ both methods share one voting rate, so pool the data: $\\hat{p}_c = 76/200 = 0.38$.",
-    "The sample-size part is $\\frac{1}{120} + \\frac{1}{80} = 0.02083$, so the standard error is $\\sqrt{0.38 \\times 0.62 \\times 0.02083} = \\sqrt{0.004908} \\approx 0.0701$.",
-    "$z = 0.05/0.0701 \\approx 0.71$. The two-sided $p$-value is about $0.48$, so there is no evidence the methods differ."
+    "The sample proportions are $\\hat{p}_1 = \\frac{90}{150} = 0.60$ and $\\hat{p}_2 = \\frac{60}{150} = 0.40$, so the estimate of $p_1 - p_2$ is $0.60 - 0.40 = 0.20$.",
+    "The residents were randomly assigned, and the counts $90, 60, 60$ and $90$ are all at least $10$, so a $z$-interval is appropriate.",
+    "An interval does not assume the rates are equal, so do not pool. The standard error is $\\sqrt{\\frac{0.6(0.4)}{150} + \\frac{0.4(0.6)}{150}} = \\sqrt{0.0032} \\approx 0.0566$.",
+    "The margin of error is $1.96 \\times 0.0566 \\approx 0.111$, so the interval is $0.20 \\pm 0.111$, or about $(0.089, 0.311)$, and the lower endpoint is $0.089$. All the values are positive, so there is convincing evidence that the door-knock rate is higher."
   ],
   "alternativeExplanations": [
     {
-      "title": "Sanity-check the size of z",
+      "title": "Work in percentage points",
       "steps": [
-        "A 5-point gap between $40\\%$ and $35\\%$ sounds real, but each proportion comes from a smallish sample.",
-        "The SE of $0.07$ means gaps of 7 points happen routinely by chance; our gap is smaller than that.",
-        "So $z$ must be less than 1 — and $0.71$ fits. Always compare the gap to its typical chance size."
+        "The door-knock group voted at $60$ percent and the mailer group at $40$ percent, a gap of $20$ percentage points.",
+        "Each proportion has a standard error of $\\sqrt{\\frac{0.24}{150}} = 0.04$, or $4$ points. Two independent errors of $4$ points combine to $\\sqrt{4^2 + 4^2} \\approx 5.66$ points.",
+        "The margin is $1.96 \\times 5.66 \\approx 11.1$ points, so the interval starts at $20 - 11.1 = 8.9$ points, which is $0.089$."
+      ]
+    },
+    {
+      "title": "Why not pool this time?",
+      "steps": [
+        "A test of $H_0: p_1 = p_2$ pools because it assumes both groups share one rate.",
+        "A confidence interval makes no such assumption. It is trying to find out how different the rates are, so each group keeps its own sample proportion.",
+        "Pooling here would give a slightly different standard error, $0.0577$, and a lower endpoint near $0.087$. The correct unpooled value is $0.089$."
       ]
     }
   ],
   "tags": [
     "two-sample",
     "proportions",
-    "z-test",
+    "confidence-interval",
     "multi-step",
     "word-problem"
   ],
-  "estimatedSeconds": 100
+  "estimatedSeconds": 110
 }

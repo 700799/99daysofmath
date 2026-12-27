@@ -35,9 +35,9 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Backsolve from the choices",
+      "title": "Test a price instead of solving",
       "steps": [
-        "If the choices are prices, test one. Suppose $a = 8$: the first equation gives $24 + 2c = 34$, so $c = 5$.",
+        "When a question like this gives price choices, or the price looks like a small whole number, test one. Suppose $a = 8$: the first equation gives $24 + 2c = 34$, so $c = 5$.",
         "Check that pair in the second equation: $2(8) + 5(5) = 16 + 25 = 41$ ✓",
         "One substitution and one check — often faster than scaling two equations, and much harder to get wrong."
       ]

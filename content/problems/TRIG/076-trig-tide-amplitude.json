@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 2,
-  "prompt": "At a harbour the water is $12$ feet deep at high tide and $2$ feet deep at low tide. If the depth is modelled by a sine wave, what is the amplitude, in feet?",
+  "prompt": "At a harbor the water is $12$ feet deep at high tide and $2$ feet deep at low tide. If the depth is modeled by a sine wave, what is the amplitude, in feet?",
   "answerType": "numeric",
   "primaryAnswer": "5",
   "alternativeAnswers": [],

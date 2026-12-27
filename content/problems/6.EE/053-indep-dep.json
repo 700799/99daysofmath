@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.EE.C.9",
   "difficulty": 2,
-  "prompt": "A cab charges \\$$3$ plus \\$$2$ per mile. Write the cost $c$ as a function of miles $m$.",
+  "prompt": "A cab charges \\$$3$ plus \\$$2$ per mile. Write an equation for the total cost $c$ of a ride of $m$ miles. Write your answer like $c = 5m + 1$.",
   "answerType": "short-text",
   "primaryAnswer": "c=2m+3",
   "alternativeAnswers": [

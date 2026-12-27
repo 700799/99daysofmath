@@ -14,7 +14,7 @@
     "2.63 seconds"
   ],
   "acceptanceMode": "numeric-tolerance",
-  "numericTolerance": 0.01,
+  "numericTolerance": 0.005,
   "hint": "The ball is on the ground when its height is zero, and a time must be positive.",
   "hints": [
     {

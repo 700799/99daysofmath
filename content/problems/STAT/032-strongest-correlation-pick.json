@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "$r = -0.92$",
-      "correct": true
+      "label": "$r = -0.40$",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$r = -0.40$",
-      "correct": false
+      "label": "$r = -0.92$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Strength depends on how close $r$ is to $1$ or $-1$. The sign only tells you the direction of the trend.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$0.92$ is the largest size, so $r = -0.92$ shows the strongest linear relationship: choice B."
+      "text": "$0.92$ is the largest size, so $r = -0.92$ shows the strongest linear relationship: choice D."
     }
   ],
   "explanation": [
     "The correlation $r$ runs from $-1$ to $1$, and values near either end mean the points hug a line tightly.",
     "Because a negative sign only means a downhill trend, compare the sizes without signs: $0.85, 0.92, 0.15, 0.40$.",
-    "$0.92$ is the biggest, so $r = -0.92$ describes the strongest linear pattern. That is choice B."
+    "$0.92$ is the biggest, so $r = -0.92$ describes the strongest linear pattern. That is choice D."
   ],
   "alternativeExplanations": [
     {
@@ -58,7 +58,7 @@
       "steps": [
         "Imagine the four clouds of points. With $r = 0.15$ the plot is a shapeless blob, and with $r = -0.40$ it is a loose downhill cloud.",
         "With $r = 0.85$ the points form a fairly tight uphill band, and with $r = -0.92$ they form an even tighter downhill band.",
-        "Strength is about how tight the band is, not which way it tilts, so $r = -0.92$ is the strongest. That is choice B."
+        "Strength is about how tight the band is, not which way it tilts, so $r = -0.92$ is the strongest. That is choice D."
       ]
     }
   ],

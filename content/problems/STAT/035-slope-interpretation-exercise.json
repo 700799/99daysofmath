@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "For each additional minute of weekly exercise, the predicted resting heart rate DROPS by $0.05$ bpm",
-      "correct": true
+      "label": "For each additional beat per minute, weekly exercise drops by $0.05$ minutes",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "For each additional beat per minute, weekly exercise drops by $0.05$ minutes",
-      "correct": false
+      "label": "For each additional minute of weekly exercise, the predicted resting heart rate DROPS by $0.05$ bpm",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The slope is the number multiplying $x$: $-0.05$. It says how the PREDICTED $y$ changes per one-unit change in $x$.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Each extra minute of exercise per week lowers the predicted resting heart rate by $0.05$ bpm: choice B."
+      "text": "Each extra minute of exercise per week lowers the predicted resting heart rate by $0.05$ bpm: choice C."
     }
   ],
   "explanation": [
     "The slope $-0.05$ describes the change in predicted heart rate for each one-minute increase in weekly exercise.",
     "It is negative, so the prediction goes DOWN by $0.05$ bpm per minute.",
-    "Choice B states exactly that. Choice A describes the $y$-intercept, choice C swaps the variables, and choice D confuses the slope with $r^2$."
+    "Choice C states exactly that. Choice A describes the $y$-intercept, choice B swaps the variables, and choice D confuses the slope with $r^2$."
   ],
   "alternativeExplanations": [
     {
@@ -58,7 +58,7 @@
       "steps": [
         "Try two adults. One who exercises $100$ minutes a week is predicted at $78 - 0.05(100) = 73$ bpm.",
         "One who exercises $200$ minutes a week is predicted at $78 - 0.05(200) = 68$ bpm.",
-        "An extra $100$ minutes lowered the prediction by $5$ bpm, which is $0.05$ bpm for each extra minute. That is the statement in choice B."
+        "An extra $100$ minutes lowered the prediction by $5$ bpm, which is $0.05$ bpm for each extra minute. That is the statement in choice C."
       ]
     }
   ],

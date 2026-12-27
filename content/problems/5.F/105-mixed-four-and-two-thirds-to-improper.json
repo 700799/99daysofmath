@@ -9,7 +9,7 @@
   "answerType": "fraction",
   "primaryAnswer": "14/3",
   "alternativeAnswers": [],
-  "acceptanceMode": "normalized",
+  "acceptanceMode": "exact",
   "hint": "An improper fraction counts everything in pieces of one size. How many thirds are inside each whole?",
   "hints": [
     {

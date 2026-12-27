@@ -36,7 +36,7 @@
     {
       "title": "Why adding 25% back fails",
       "steps": [
-        "Adding $25\\%$ to $\\$60$ gives $\\$75$, which is one of the answer choices — and it is wrong.",
+        "Adding $25\\%$ to $\\$60$ gives $\\$75$, which is wrong, because $25\\%$ off $\\$75$ is not $\\$60$.",
         "The discount was $25\\%$ of the *original*, not of the sale price, so the two percentages are taken from different bases.",
         "Reverse percent questions are built entirely on this asymmetry. Always divide by the multiplier; never add the percent back."
       ]

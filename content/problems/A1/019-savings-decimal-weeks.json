@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try round numbers: if you added $\\$9$ a week you would need $27 \\div 9 = 3$ weeks. Same recipe here, just divide by $4.5$ instead."
+      "text": "Try round numbers: with $\\$10$ saved, adding $\\$5$ a week, $5w + 10 = 30$ gives $5w = 20$, so $w = 4$ weeks. Take off the starting money first, then divide by the weekly amount."
     },
     {
       "level": "guide",

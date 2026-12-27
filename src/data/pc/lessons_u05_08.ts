@@ -10,10 +10,10 @@ export const PC_LESSONS_U05_08: Lesson[] = [
     domain: 'PC', unit: 5, title: 'Exponential functions: the repeat-multiply machine',
     objective: 'Build and evaluate exponential functions.',
     concept: [
-      'An EXPONENTIAL function repeats a MULTIPLICATION, the way a line repeats an addition. Its shape is y = a · b^x.',
+      'An EXPONENTIAL function repeats a MULTIPLICATION, the way a line repeats an addition. Its shape is y = a · b^x, where b is positive and not 1.',
       'The number a is the START — what you have before any steps happen (that is x = 0).',
       'The base b is the GROWTH FACTOR: what you MULTIPLY by at each step.',
-      'If b is bigger than 1 the amount GROWS. If b is between 0 and 1 it DECAYS (shrinks).',
+      'For a positive start, if b is bigger than 1 the amount GROWS. If b is between 0 and 1 it DECAYS (shrinks).',
       'Turn a percent into a factor: up 8% → × 1.08, down 20% → × 0.80. Keep 100%, then add or subtract.',
       'DOUBLING TIME is how long one doubling takes. Total time ÷ doubling time = how many doublings.',
       'A decaying exponential dives toward zero forever but never reaches it — that invisible floor is the HORIZONTAL ASYMPTOTE at y = 0.',
@@ -77,11 +77,11 @@ export const PC_LESSONS_U05_08: Lesson[] = [
     concept: [
       'A LOGARITHM asks one question: what POWER do I raise the base to?',
       'log base 2 of 8 is 3, because 2³ = 8. The answer to a log is always an EXPONENT.',
-      'Logs and exponents are UNDO TWINS: one builds the power, the other digs the exponent back out.',
-      'Multiplying inside a log turns into ADDING outside: log(AB) = log A + log B.',
+      'Logs and exponents are UNDO TWINS: one builds the power, the other digs the exponent back out. The base is positive and not 1, and the number inside the log must be positive.',
+      'For positive A and B, multiplying inside a log turns into ADDING outside: log(AB) = log A + log B.',
       'Dividing inside turns into SUBTRACTING: log(A ÷ B) = log A − log B.',
       'An exponent inside a log SLIDES OUT front: log(Aⁿ) = n × log A.',
-      'Real scales are logs in disguise: Richter, decibels, and pH all mean "each step is ten times more".',
+      'Real scales are logs in disguise: on the Richter and pH scales each whole step is a factor of 10, and on the decibel scale each 10 decibels is a factor of 10.',
     ],
     examples: [
       {
@@ -95,7 +95,7 @@ export const PC_LESSONS_U05_08: Lesson[] = [
         answer: '3',
       },
       {
-        q: 'You know log 2 = 0.301 and log 5 = 0.699. Find log 10.',
+        q: 'You know log 2 = 0.301 and log 5 = 0.699 (base 10, rounded). Find log 10.',
         steps: ['10 = 2 × 5, and multiplying inside means adding outside.', 'log 10 = log 2 + log 5 = 0.301 + 0.699 = 1.'],
         answer: '1',
       },

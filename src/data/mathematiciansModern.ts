@@ -45,7 +45,7 @@ export const MODERN_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
             box(60, 70, 280, 50, 'How many ways are there?', INK) +
             box(60, 140, 280, 50, 'Does an arrangement exist?', OK) +
             box(60, 210, 280, 50, 'Which arrangement is best?', SKY) +
-            label(200, 296, 'count · exist · optimise', { size: 14, fill: DIM }),
+            label(200, 296, 'count · exist · optimize', { size: 14, fill: DIM }),
           'Counting, existence, and the best choice',
         ),
       },
@@ -160,7 +160,7 @@ export const MODERN_MATHEMATICIAN_DECKS: MathematicianDeck[] = [
       },
       {
         head: 'Why it matters: routes and deliveries',
-        body: 'A delivery van must visit 5 towns and come home. There are 12 different round trips, and with 10 towns there are 181,440. Combinatorics finds the shortest one, which is how parcels, airline crews and school buses are scheduled every day.',
+        body: 'A delivery van starts in one of 5 towns, visits the other 4 and comes home. There are 12 different round trips, and with 10 towns there are 181,440. Combinatorics finds the shortest one, which is how parcels, airline crews and school buses are scheduled every day.',
         figure: draw(
           'Five towns joined by every possible road, with one round trip highlighted',
           label(200, 36, '5 towns, 12 round trips', { size: 17, fill: HI }) +

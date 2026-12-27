@@ -1,0 +1,68 @@
+{
+  "id": "CALC.170",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 10,
+  "standard": "CALC.INT.D.1",
+  "difficulty": 3,
+  "prompt": "A savings account holds $12{,}000$ dollars. It earns interest continuously at $5\\%$ of the balance per year, and money is taken out continuously at $1000$ dollars per year. After how many years is the account empty? Round to the nearest tenth of a year.",
+  "answerType": "numeric",
+  "primaryAnswer": "18.3",
+  "alternativeAnswers": [
+    "18.33",
+    "18.326"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "The balance changes for two reasons at once. Write the rate of change as the rate in minus the rate out.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with a balance that satisfies $\\frac{dB}{dt} = B - 2$ and $B(0) = 1$. The gap $B - 2$ starts at $-1$ and grows like $e^t$, so $B = 2 - e^t$. It reaches zero when $e^t = 2$, at $t = \\ln 2$."
+    },
+    {
+      "level": "nudge",
+      "text": "The balance changes for two reasons at once. Write the rate of change as the rate in minus the rate out."
+    },
+    {
+      "level": "guide",
+      "text": "The equation is $\\frac{dB}{dt} = 0.05B - 1000 = 0.05(B - 20{,}000)$. Separate it, use $B(0) = 12{,}000$ to find the constant, and then set $B = 0$."
+    },
+    {
+      "level": "reveal",
+      "text": "The balance is $B = 20{,}000 - 8000e^{0.05t}$, which is zero at $t = 20\\ln 2.5 \\approx 18.3$ years."
+    }
+  ],
+  "explanation": [
+    "Interest adds $0.05B$ dollars per year and spending removes $1000$, so $\\frac{dB}{dt} = 0.05B - 1000 = 0.05(B - 20{,}000)$.",
+    "The constant balance $B = 20{,}000$ is also a solution, but this account starts at $12{,}000$. So we may divide: $\\frac{dB}{B - 20{,}000} = 0.05\\,dt$.",
+    "Integrate to get $\\ln|B - 20{,}000| = 0.05t + C$. The starting gap is $-8000$, so $B - 20{,}000 = -8000e^{0.05t}$.",
+    "Set $B = 0$: $e^{0.05t} = \\frac{20{,}000}{8000} = 2.5$, so $t = \\frac{\\ln 2.5}{0.05} \\approx 18.33$. The account is empty after about $18.3$ years."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Follow the shortfall",
+      "steps": [
+        "A balance of $20{,}000$ dollars would earn exactly $1000$ dollars per year and last forever. Let $S = 20{,}000 - B$ be the shortfall.",
+        "Then $\\frac{dS}{dt} = -\\frac{dB}{dt} = 0.05S$, so the shortfall grows exponentially from $8000$ dollars.",
+        "The account is empty when $S = 20{,}000$, so $8000e^{0.05t} = 20{,}000$ and $t = 20\\ln 2.5 \\approx 18.3$ years."
+      ]
+    },
+    {
+      "title": "Integrate time over the balance",
+      "steps": [
+        "Write time as an integral over the balance: $t = \\int_{12{,}000}^{0} \\frac{dB}{0.05(B - 20{,}000)}$.",
+        "An antiderivative is $20\\ln|B - 20{,}000|$. Evaluate it at the two balances and subtract: $t = 20(\\ln 20{,}000 - \\ln 8000)$.",
+        "The logs combine to give $t = 20\\ln 2.5 \\approx 18.3$ years."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "modeling",
+    "separable",
+    "word-problem"
+  ],
+  "estimatedSeconds": 150
+}

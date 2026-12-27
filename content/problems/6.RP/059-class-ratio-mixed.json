@@ -3,53 +3,69 @@
   "domain": "6.RP",
   "unit": 5,
   "orderInUnit": 9,
-  "standard": "6.RP.A.1",
+  "standard": "6.RP.A.3.c",
   "difficulty": 2,
-  "prompt": "A class has $24$ students. The ratio of boys to girls is $2 : 1$. How many **boys** are there?",
-  "answerType": "numeric",
-  "primaryAnswer": "16",
-  "alternativeAnswers": [
-    "16 boys"
-  ],
-  "acceptanceMode": "normalized",
-  "hint": "The ratio $2 : 1$ splits the class into equal parts, some for boys and some for girls. How many parts are there in all?",
+  "prompt": "Which of these is the **greatest** amount of the same whole?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "The four choices are written in different ways. They are easier to compare when all of them are \"out of $100$\".",
   "hints": [
     {
       "level": "nudge",
-      "text": "The ratio $2 : 1$ splits the class into equal parts, some for boys and some for girls. How many parts are there in all?"
+      "text": "The four choices are written in different ways. They are easier to compare when all of them are \"out of $100$\"."
     },
     {
       "level": "guide",
-      "text": "There are $2 + 1 = 3$ parts, so each part is $24 \\div 3 = 8$ students. Boys make up $2$ of those parts."
+      "text": "Change each one to a percent: $\\frac{2}{5}$ is $40$ out of $100$, and a decimal becomes a percent when you multiply it by $100$."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 8 = 16$, so there are $16$ boys in the class."
+      "text": "As percents the choices are $40\\%$, $45\\%$, $39\\%$ and $25\\%$, so $45\\%$ is the greatest, choice B."
     }
   ],
   "explanation": [
-    "Add the ratio numbers to find the total number of equal parts: $2 + 1 = 3$.",
-    "Share the $24$ students equally among the parts: $24 \\div 3 = 8$ students in each part.",
-    "Boys are $2$ of the parts, so multiply the part size by $2$: $2 \\times 8 = 16$.",
-    "There are $16$ boys and $8$ girls, which is a ratio of $2 : 1$."
+    "A percent is a number out of $100$, so write every choice that way before comparing.",
+    "Choice A is $\\frac{2}{5} = \\frac{40}{100}$, which is $40\\%$. Choice B is already $45\\%$.",
+    "Choice C is $0.39$, which is $39$ hundredths or $39\\%$, and choice D is one quarter, which is $25\\%$.",
+    "The greatest of $40\\%$, $45\\%$, $39\\%$ and $25\\%$ is $45\\%$, choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Build a ratio table",
+      "title": "Compare as decimals",
       "steps": [
-        "List boys and girls in the ratio $2 : 1$ and write the class size beside each row: $2$ and $1$ make $3$.",
-        "Double the row each time: $4$ and $2$ make $6$, $8$ and $4$ make $12$, $16$ and $8$ make $24$.",
-        "The row with $24$ students has $16$ boys, so there are $16$ boys."
+        "Turn each choice into a decimal: $\\frac{2}{5} = 0.40$, $45\\% = 0.45$ and $\\frac{1}{4} = 0.25$.",
+        "The last choice is already a decimal, $0.39$.",
+        "The largest decimal is $0.45$, so the greatest amount is $45\\%$, choice B."
       ]
     }
   ],
   "tags": [
-    "ratio"
+    "percent",
+    "compare"
   ],
   "estimatedSeconds": 60,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 2 : 1",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"226.66666666666666\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"133.33333333333331\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">2</text><rect x=\"246.66666666666666\" y=\"30\" width=\"113.33333333333333\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"303.3333333333333\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">1</text></svg>"
-  }
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\frac{2}{5}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$45\\%$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$0.39$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\frac{1}{4}$",
+      "correct": false
+    }
+  ]
 }

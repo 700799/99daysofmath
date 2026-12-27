@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.RP.A.3",
   "difficulty": 2,
-  "prompt": "A map uses scale $1$ cm $: 50$ km. Two cities are $7$ cm apart on the map. What is the real distance?",
+  "prompt": "A map uses scale $1$ cm $: 50$ km. Two cities are $7$ cm apart on the map. What is the real distance in kilometers?",
   "answerType": "numeric",
   "primaryAnswer": "350",
   "alternativeAnswers": [

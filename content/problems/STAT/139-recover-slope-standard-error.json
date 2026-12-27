@@ -5,53 +5,62 @@
   "orderInUnit": 9,
   "standard": "STAT.INF.C.3",
   "difficulty": 3,
-  "prompt": "A free-response question shows partial regression output for predicting a car's fuel economy (mpg) from its weight (hundreds of kg): the slope is $b = -0.45$ and its $t$ statistic for testing $H_0: \\beta = 0$ is $t = -2.5$. The standard error of the slope is missing from the output. What is $SE_b$?",
+  "prompt": "A scatterplot of bacteria count $y$ against time $x$ (hours) is curved, but a plot of $\\log_{10} y$ against $x$ is linear. The least-squares line for the transformed data is $\\widehat{\\log_{10} y} = 1.2 + 0.3x$. What bacteria count does this model predict at $x = 6$ hours?",
   "answerType": "numeric",
-  "primaryAnswer": "0.18",
-  "alternativeAnswers": [],
-  "acceptanceMode": "numeric-tolerance",
-  "numericTolerance": 0.01,
-  "hint": "The $t$ statistic in the output was built from the slope and its standard error. You know two of those three numbers, so work backward.",
+  "primaryAnswer": "1000",
+  "alternativeAnswers": [
+    "1,000"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The line does not predict the count itself. What quantity does it predict, and how do you undo that to get back to a count?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The $t$ statistic in the output was built from the slope and its standard error. You know two of those three numbers, so work backward."
+      "text": "The line does not predict the count itself. What quantity does it predict, and how do you undo that to get back to a count?"
     },
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up: if $b = 6$ and $t = 3$, then $6 / SE_b = 3$, so $SE_b = 2$. The algebra is the same here, but watch the negatives."
+      "text": "Warm up: at $x = 0$ hours, suppose a line gave $\\widehat{\\log_{10} y} = 2$. Then the predicted count would be $10^2 = 100$, because $2$ is the power of $10$ that gives the count."
     },
     {
       "level": "guide",
-      "text": "The statistic was computed as $t = \\frac{b}{SE_b}$, so write $-2.5 = \\frac{-0.45}{SE_b}$ and rearrange it to $SE_b = \\frac{-0.45}{-2.5}$."
+      "text": "First substitute $x = 6$ to get $1.2 + 0.3(6)$. That number is the predicted logarithm. Then raise $10$ to that power."
     },
     {
       "level": "reveal",
-      "text": "$0.45 / 2.5 = 0.18$, so the standard error of the slope is $0.18$ mpg per hundred kg."
+      "text": "$1.2 + 0.3(6) = 3$, so the predicted count is $10^3 = 1000$ bacteria."
     }
   ],
   "explanation": [
-    "The $t$ statistic for a slope is $t = b / SE_b$ when the null value is 0.",
-    "Rearranging to isolate the unknown gives $SE_b = b / t = (-0.45)/(-2.5)$.",
-    "$SE_b = 0.18$. Standard errors are always positive, which the two negatives confirm. (A $95\\%$ interval would be roughly $-0.45 \\pm t^*(0.18)$.)"
+    "The scatterplot of $y$ was curved, so the count was replaced by its logarithm, which made the pattern linear. The line therefore predicts $\\log_{10} y$.",
+    "The question asks about $6$ hours, so substitute $x = 6$ into the line to get the predicted logarithm: $\\widehat{\\log_{10} y} = 1.2 + 0.3(6) = 1.2 + 1.8 = 3$.",
+    "A logarithm of $3$ means the count is $10$ raised to the power $3$, so $\\hat{y} = 10^3 = 1000$ bacteria."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check it forwards",
+      "title": "Turn the line into a growth formula",
       "steps": [
-        "Test a candidate value in the forward direction, where $t = \\frac{b}{SE_b}$. A standard error must be positive, and $\\frac{0.45}{2.5} = 0.18$ is the natural candidate.",
-        "With $SE_b = 0.18$ the statistic would be $\\frac{-0.45}{0.18} = -2.5$, which matches the output exactly.",
-        "Since the three numbers $b$, $SE_b$ and $t$ fit together, the missing standard error is $0.18$."
+        "Raise $10$ to both sides of the equation: $\\hat{y} = 10^{1.2 + 0.3x} = 10^{1.2} \\cdot (10^{0.3})^x$.",
+        "Here $10^{1.2} \\approx 15.85$ is the predicted count at the start and $10^{0.3} \\approx 2$ says the count about doubles every hour.",
+        "After $6$ hours the exact power is $\\hat{y} = 10^{1.2} \\cdot 10^{1.8} = 10^3 = 1000$, which agrees with doubling about $16$ six times: $16 \\times 64 = 1024$."
+      ]
+    },
+    {
+      "title": "The trap: stopping at 3",
+      "steps": [
+        "The line gives $3$, but $3$ is the predicted logarithm, not the predicted number of bacteria.",
+        "A model fitted to transformed data gives transformed predictions, so the last step is always to undo the transformation.",
+        "Undoing a base-$10$ logarithm means raising $10$ to that power: $10^3 = 1000$."
       ]
     }
   ],
   "tags": [
     "regression",
-    "slope",
-    "standard-error",
-    "computer-output",
+    "transformation",
+    "logarithm",
+    "linearity",
     "word-problem"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 75
 }

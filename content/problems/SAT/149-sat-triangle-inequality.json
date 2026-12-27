@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$5$, $7$, $10$",
-      "correct": false
+      "label": "$3$, $4$, $8$",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "$3$, $4$, $8$",
-      "correct": true
+      "label": "$5$, $7$, $10$",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Three lengths form a triangle only if the two shorter sides can reach past the ends of the longest side. Test that idea on each set.",
@@ -45,20 +45,20 @@
     },
     {
       "level": "guide",
-      "text": "In each choice, add the two shorter lengths and compare the sum with the longest. For choice B, compare $3 + 4$ with $8$."
+      "text": "In each choice, add the two shorter lengths and compare the sum with the longest. For choice A, compare $3 + 4$ with $8$."
     },
     {
       "level": "reveal",
-      "text": "Since $3 + 4 = 7$ is less than $8$, the lengths $3$, $4$, $8$ cannot form a triangle, which is choice B."
+      "text": "Since $3 + 4 = 7$ is less than $8$, the lengths $3$, $4$, $8$ cannot form a triangle, which is choice A."
     }
   ],
   "learningObjective": "Apply the triangle inequality.",
   "topic": "Triangle inequality",
   "explanation": [
     "The Triangle Inequality says the sum of any two sides must be greater than the third side. Checking the two shortest against the longest is enough.",
-    "Choice A works because $5 + 7 = 12 > 10$, choice C works because $6 + 6 = 12 > 6$, and choice D works because $8 + 15 = 23 > 17$.",
-    "Choice B fails, because $3 + 4 = 7$ is less than $8$ and the two short sides cannot meet.",
-    "The set that could not form a triangle is $3$, $4$, $8$, which is choice B."
+    "Choice B works because $5 + 7 = 12 > 10$, choice C works because $6 + 6 = 12 > 6$, and choice D works because $8 + 15 = 23 > 17$.",
+    "Choice A fails, because $3 + 4 = 7$ is less than $8$ and the two short sides cannot meet.",
+    "The set that could not form a triangle is $3$, $4$, $8$, which is choice A."
   ],
   "alternativeExplanations": [
     {
@@ -84,7 +84,7 @@
   "estimatedSeconds": 70,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#F59E0B\" stroke-width=\"3\"/><text x=\"180\" y=\"212\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">8</text><path d=\"M 148.6 174.4 A 90 90 0 0 0 15 112.1\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M 360 86.1 A 120 120 0 0 0 181.8 169.2\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"60\" y1=\"190\" x2=\"90.8\" y2=\"105.4\" stroke=\"#0EA5E9\" stroke-width=\"3\"/><line x1=\"300\" y1=\"190\" x2=\"259\" y2=\"77.2\" stroke=\"#10B981\" stroke-width=\"3\"/><text x=\"80.8\" y=\"99.4\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"end\">3</text><text x=\"269\" y=\"71.2\" font-size=\"13\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">4</text><text x=\"180\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">the two short sides cannot reach each other</text></svg>",
-    "alt": "Sides 3 and 4 swung from the ends of a side 8, failing to meet"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#F59E0B\" stroke-width=\"3\"/><text x=\"180\" y=\"212\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">longest side</text><path d=\"M 148.6 174.4 A 90 90 0 0 0 15 112.1\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M 360 86.1 A 120 120 0 0 0 181.8 169.2\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"60\" y1=\"190\" x2=\"90.8\" y2=\"105.4\" stroke=\"#0EA5E9\" stroke-width=\"3\"/><line x1=\"300\" y1=\"190\" x2=\"259\" y2=\"77.2\" stroke=\"#10B981\" stroke-width=\"3\"/><text x=\"66\" y=\"150\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"end\">side</text><text x=\"290\" y=\"130\" font-size=\"13\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">side</text><text x=\"180\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">can the two shorter sides meet?</text></svg>",
+    "alt": "A long side with two shorter sides swung in from its ends, not reaching each other"
   }
 }

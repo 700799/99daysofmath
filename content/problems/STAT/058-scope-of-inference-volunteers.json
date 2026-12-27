@@ -69,7 +69,7 @@
     {
       "title": "The trap in choice A",
       "steps": [
-        "\"Significant\" means the difference is unlikely to be due to chance in the random assignment.",
+        "\"Significant\" means a difference this large would rarely happen if the app did nothing and only the random assignment were at work.",
         "It says nothing about who the subjects represent.",
         "Statistical significance never substitutes for random selection."
       ]

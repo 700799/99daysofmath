@@ -66,19 +66,19 @@
   "estimatedSeconds": 80,
   "alternativeExplanations": [
     {
-      "title": "Spot the keyword",
+      "title": "Spot the group word",
       "steps": [
-        "Statistical questions often refer to **many subjects** at once: \"$7$th graders\", \"the team\", \"students\", \"people\".",
-        "Non-statistical questions usually ask for a **single fact** about **one** specific thing or person.",
-        "Phrase like \"**how many hours per day**\" almost always means asking each person and collecting answers."
+        "Statistical questions often ask about **many subjects** at once: \"$7$th graders\", \"the team\", \"students\", \"people\".",
+        "Choices A, C and D each ask for a **single fact** about one thing: one price, one date, one screen size.",
+        "Choice B asks about \"$7$th graders\", a whole group whose answers will differ, so B is the statistical question."
       ]
     },
     {
       "title": "Visualize the data",
       "steps": [
-        "A statistical question can be answered with a **dot plot** or **histogram** — the spread *is* the answer.",
-        "Plotting $30$ students' daily phone hours would show a range from maybe $0$ to $8+$ hours.",
-        "For A, C, D you couldn't make a data plot — there's nothing to spread out."
+        "Imagine collecting the answers to each question and drawing them as a **dot plot**.",
+        "For A, C and D every correct answer is the same, so the plot would be one stack with no spread.",
+        "For B, thirty students might report anything from $0$ to $8$ hours, so the dots spread out and B is the statistical question."
       ]
     }
   ]

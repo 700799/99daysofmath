@@ -5,46 +5,75 @@
   "orderInUnit": 6,
   "standard": "STAT.DATA.C.4",
   "difficulty": 2,
-  "prompt": "For a set of houses, square footage (in hundreds of square feet) has standard deviation $s_x = 4$ and price (in thousands of dollars) has $s_y = 10$. The correlation is $r = 0.8$. What is the slope of the least-squares regression line for predicting price from size?",
-  "answerType": "numeric",
-  "primaryAnswer": "2",
+  "prompt": "Heights and ages of five plants follow a tight line: $\\hat{y} = 10 + 2.2x$ with $r = 0.99$, where $x$ is age in weeks and $\\hat{y}$ is predicted height in cm. A sixth plant, $12$ weeks old but only $10$ cm tall, is added (see the graph) and the line is recalculated. What happens?",
+  "diagram": {
+    "kind": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\" font-family=\"'Space Grotesk', Inter, system-ui, sans-serif\" font-variant-numeric=\"tabular-nums\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"87.5\" y1=\"226\" x2=\"87.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"141.1\" y1=\"226\" x2=\"141.1\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"194.6\" y1=\"226\" x2=\"194.6\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"248.2\" y1=\"226\" x2=\"248.2\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"301.7\" y1=\"226\" x2=\"301.7\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"355.2\" y1=\"226\" x2=\"355.2\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"188\" x2=\"382\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"150\" x2=\"382\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"112\" x2=\"382\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"74\" x2=\"382\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"36\" x2=\"382\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"226\" x2=\"390\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"383\" y1=\"229.8\" x2=\"390\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"383\" y1=\"222.2\" x2=\"390\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"226\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"37.8\" y1=\"35\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"30.2\" y1=\"35\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"87.5\" y1=\"222\" x2=\"87.5\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"87.5\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">2</text><line x1=\"141.1\" y1=\"222\" x2=\"141.1\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"141.1\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">4</text><line x1=\"194.6\" y1=\"222\" x2=\"194.6\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"194.6\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">6</text><line x1=\"248.2\" y1=\"222\" x2=\"248.2\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"248.2\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">8</text><line x1=\"301.7\" y1=\"222\" x2=\"301.7\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"301.7\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">10</text><line x1=\"355.2\" y1=\"222\" x2=\"355.2\" y2=\"230\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"355.2\" y=\"244\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">12</text><line x1=\"30\" y1=\"188\" x2=\"38\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"192\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">5</text><line x1=\"30\" y1=\"150\" x2=\"38\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"154\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">10</text><line x1=\"30\" y1=\"112\" x2=\"38\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"116\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">15</text><line x1=\"30\" y1=\"74\" x2=\"38\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"78\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">20</text><line x1=\"30\" y1=\"36\" x2=\"38\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"40\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">25</text><text x=\"388\" y=\"218\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.75\">weeks</text><text x=\"48\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"start\" opacity=\"0.75\">height (cm)</text><circle cx=\"60.8\" cy=\"134.8\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"87.5\" cy=\"112\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"114.3\" cy=\"104.4\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"141.1\" cy=\"81.6\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"167.8\" cy=\"66.4\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"355.2\" cy=\"150\" r=\"6\" fill=\"#F43F5E\"/><text x=\"345.2\" y=\"154\" font-size=\"11\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"end\">sixth plant</text></svg>",
+    "alt": "A scatterplot of plant height against weeks. Five points rise in a tight line from (1, 12) to (5, 21). A sixth point sits far to the right and low, at (12, 10)."
+  },
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "The slope drops sharply, and the correlation becomes much weaker.",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "The slope gets steeper, because the new plant has a large $x$-value.",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Neither changes much, because one point out of six has little effect.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The slope changes, but the correlation stays close to $0.99$.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
-  "acceptanceMode": "normalized",
-  "hint": "The slope of a least-squares line can be built from three summary numbers: the correlation and the two standard deviations.",
+  "acceptanceMode": "exact",
+  "hint": "Look at where the sixth plant sits compared with the other five. How far is it from them in the $x$ direction, and how far is it from their line?",
   "hints": [
     {
       "level": "nudge",
-      "text": "The slope of a least-squares line can be built from three summary numbers: the correlation and the two standard deviations."
+      "text": "Look at where the sixth plant sits compared with the other five. How far is it from them in the $x$ direction, and how far is it from their line?"
     },
     {
       "level": "guide",
-      "text": "The formula is $b = r \\cdot \\frac{s_y}{s_x}$, with the standard deviation of the response on top. Substitute to get $b = 0.8 \\times \\frac{10}{4}$."
+      "text": "At $x = 12$ the old line predicts $10 + 2.2(12) = 36.4$ cm, but this plant is $10$ cm. A least-squares line makes squared misses small, so it cannot ignore a miss that big."
     },
     {
       "level": "reveal",
-      "text": "$0.8 \\times 2.5 = 2$, so the slope is $2$: each extra $100$ square feet adds about $\\$2{,}000$ to the predicted price."
+      "text": "The point pulls the right end of the line down and breaks the tight pattern. The slope drops sharply and the correlation gets much weaker: choice A."
     }
   ],
   "explanation": [
-    "The least-squares slope is $b = r \\dfrac{s_y}{s_x}$, with the standard deviation of the response (price) on top.",
-    "The ratio is $\\dfrac{s_y}{s_x} = \\dfrac{10}{4} = 2.5$, and multiplying by the correlation gives $0.8 \\times 2.5 = 2$.",
-    "The slope is $2$, so each additional hundred square feet raises the predicted price by $2$ thousand dollars."
+    "The sixth plant is far from the others in $x$: they are $1$ to $5$ weeks old and it is $12$. A point far out in $x$ has high leverage, like a hand pushing on the end of a long lever.",
+    "It is also far from the old line, which predicts $36.4$ cm at $12$ weeks when the plant is only $10$ cm tall. To shrink that huge squared miss, the new line tilts down.",
+    "With all six points the slope falls from $2.2$ to about $-0.35$, and $r$ goes from $0.99$ to about $-0.34$. The slope drops and the correlation is much weaker, which is choice A.",
+    "A point that changes the line this much is called influential. It should be checked and reported, not quietly deleted."
   ],
   "alternativeExplanations": [
     {
-      "title": "Why $r$ shrinks the slope",
+      "title": "Compute the new slope",
       "steps": [
-        "If the points lay perfectly on a line ($r = 1$), moving one SD in $x$ would move a full SD in $y$: slope $\\frac{10}{4} = 2.5$.",
-        "With $r = 0.8$, moving one SD in $x$ only moves $0.8$ SD in $y$ on average.",
-        "So the slope is $0.8 \\times 2.5 = 2$. This \"regression toward the mean\" is where the name comes from."
+        "The six points are $(1, 12), (2, 15), (3, 16), (4, 19), (5, 21)$ and $(12, 10)$, with means $\\bar{x} = 4.5$ and $\\bar{y} = 15.5$.",
+        "The products of deviations add to $-27.5$ and the squared $x$-deviations add to $77.5$, so the new slope is $\\frac{-27.5}{77.5} \\approx -0.35$.",
+        "Five plants alone gave a slope of $2.2$. One added point turned a clear rise into a slight fall, so choice A is right."
       ]
     }
   ],
   "tags": [
     "regression",
-    "slope",
+    "influential-point",
+    "leverage",
     "correlation",
     "word-problem"
   ],
-  "estimatedSeconds": 45
+  "estimatedSeconds": 60
 }

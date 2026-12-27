@@ -26,7 +26,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'concept',
       head: 'Standard position',
       body: 'An angle in standard position starts on the positive x-axis (the initial side) and turns to the terminal side. Counterclockwise is positive; clockwise is negative.',
-      why: 'Everyone has to start measuring from the same place and agree on a turning direction, or "135°" could mean different things to different people. The positive x-axis is the natural start, and counterclockwise is positive because it is the way the quadrants are already numbered. A negative angle simply turns the other way, like the hands of a clock.',
+      why: 'Everyone has to start measuring from the same place and agree on a turning direction, or "135°" could mean different things to different people. The positive x-axis is the natural start, and counterclockwise is positive because it is the way the quadrants are already numbered. A negative angle simply turns the other way, like the hands of a clock. Sizes between whole degrees can be written as decimals or in minutes, where 60 minutes make 1 degree: 42° 30′ is 42.5°.',
       art: unitCircle(-60, { label: '−60°', caption: 'A negative angle turns clockwise.' }),
     },
     {
@@ -634,7 +634,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'protip',
       head: 'Only three numbers to remember',
-      body: 'Every coordinate on the standard unit circle is 0, ±1/2, ±√2/2, ±√3/2 or ±1. Know which goes where in Quadrant I, then fix the signs.',
+      body: 'At the standard angles, every coordinate on the unit circle is 0, ±1/2, ±√2/2, ±√3/2 or ±1. Know which goes where in Quadrant I, then fix the signs.',
       formula: { tex: '\\tfrac12,\\quad \\tfrac{\\sqrt2}{2},\\quad \\tfrac{\\sqrt3}{2}', note: 'Plus 0 and 1 at the axes.', parts: [{ sym: '\\tfrac12', means: 'the short leg of the 30-60-90', tone: 'accent' }, { sym: '\\tfrac{\\sqrt3}{2}', means: 'the long leg of the 30-60-90', tone: 'ok' }] },
     },
     {

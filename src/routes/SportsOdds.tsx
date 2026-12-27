@@ -224,7 +224,7 @@ function RealFinals() {
       </div>
       <p className="mt-3 text-sm text-ink-muted">
         {sport === 'nfl'
-          ? 'The spread is how many points the favorite is expected to win by; the over/under is a line for the two scores added together. Through 59 Super Bowls, favorites went 28–28–2 against the spread and totals split 29 over, 28 under, 1 push: a well-set line cuts the results in half. A prediction market quotes the same idea as a price in cents: on the day of Super Bowl LX a Kalshi contract on the Seahawks cost 67 cents and one on the Patriots 33 cents, which reads directly as 67% and 33%.'
+          ? 'The spread is how many points the favorite is expected to win by; the over/under is a line for the two scores added together. Through 59 Super Bowls, favorites went 28–28–2 against the spread, and the 58 games with a listed total split 29 over, 28 under, 1 push: a well-set line cuts the results in half. A prediction market quotes the same idea as a price in cents: on the day of Super Bowl LX a Kalshi contract on the Seahawks cost 67 cents and one on the Patriots 33 cents, which reads directly as 67% and 33%.'
           : 'A series price turns into an implied chance. The two chances add to more than 100%; the extra is the margin. An underdog at 36% winning is not a broken price: it should happen about one time in three.'}{' '}
         <Link to="/unit/ODDS/11" className="underline">Units 11 and 12</Link> work through these games.
       </p>
@@ -288,7 +288,7 @@ function LongRun() {
           {ev < -0.0005
             ? 'The offered odds are below fair, so the line drifts down. One run can end up, but the average of many runs is a loss.'
             : ev > 0.0005
-              ? 'These odds are above fair, which real prices are not: the margin always sits on the other side.'
+              ? 'These odds are above fair, which listed prices are usually not: the margin normally sits on the other side.'
               : 'These are the fair odds: the line wanders but has no drift.'}
         </p>
       </div>
@@ -413,7 +413,7 @@ export function SportsOdds() {
         <div className="min-w-0 flex-1">
           <div className="font-display text-[15px] font-extrabold text-ink">The Sports Odds course</div>
           <div className="mt-0.5 text-sm text-ink-muted">
-            Ten illustrated units, from a win-loss record to Pythagorean expectation, ratings and luck versus skill.
+            Twelve illustrated units, from a win-loss record to ratings, luck versus skill, and real Super Bowls and NBA Finals.
           </div>
         </div>
         <div className="shrink-0 font-mono text-ink-dim">→</div>

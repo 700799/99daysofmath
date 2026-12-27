@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "Sampling variability: different random samples naturally give different statistics",
-      "correct": true
+      "label": "A sample of $100$ is too small to produce a meaningful percent",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "A sample of $100$ is too small to produce a meaningful percent",
-      "correct": false
+      "label": "Sampling variability: different random samples naturally give different statistics",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "A sample statistic is NOT the population parameter. Each new random sample gives a slightly different number.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "The difference is ordinary sampling variability: choice B."
+      "text": "The difference is ordinary sampling variability: choice D."
     }
   ],
   "explanation": [
     "Both are proper SRSs from the same population, so both are unbiased. Unbiased does not mean exact.",
     "Each sample of $100$ catches a different mix of students by chance, so the sample percent bounces around the true value. A gap of $6$ points between two samples of $100$ is very ordinary.",
-    "This chance-to-chance variation is sampling variability. Choice B."
+    "This chance-to-chance variation is sampling variability. Choice D."
   ],
   "alternativeExplanations": [
     {

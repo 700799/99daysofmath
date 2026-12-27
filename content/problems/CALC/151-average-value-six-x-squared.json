@@ -1,0 +1,48 @@
+{
+  "id": "CALC.151",
+  "domain": "CALC",
+  "unit": 16,
+  "orderInUnit": 1,
+  "standard": "CALC.INT.C.2",
+  "difficulty": 1,
+  "prompt": "Find the average value of $f(x) = 6x^2$ on the interval $[0, 2]$.",
+  "answerType": "numeric",
+  "primaryAnswer": "8",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The average value is the height of a rectangle with the same area and the same width as the region under the curve.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The average value is the height of a rectangle with the same area and the same width as the region under the curve."
+    },
+    {
+      "level": "guide",
+      "text": "Use $\\frac{1}{b - a}\\int_a^b f(x)\\,dx = \\frac{1}{2}\\int_0^2 6x^2\\,dx$. To finish, use the fact that an antiderivative of $6x^2$ is $2x^3$."
+    },
+    {
+      "level": "reveal",
+      "text": "The integral is $2(8) - 0 = 16$, so the average value is $\\frac{16}{2} = 8$."
+    }
+  ],
+  "explanation": [
+    "Set up the average value formula, the integral divided by the width: $\\frac{1}{2 - 0}\\int_0^2 6x^2\\,dx$.",
+    "Evaluate the integral with the reverse power rule: $\\left[2x^3\\right]_0^2 = 16 - 0 = 16$.",
+    "Divide by the width of the interval, which is $2$, to get the average value $8$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Compare with the parabola fact",
+      "steps": [
+        "The area under $x^2$ from $0$ to $b$ is one third of the box around it, so on $[0, b]$ its average height is one third of its final height.",
+        "The function $6x^2$ ends at height $6 \\cdot 4 = 24$ when $x = 2$.",
+        "One third of the final height is $\\frac{24}{3} = 8$, so the average value is $8$."
+      ]
+    }
+  ],
+  "tags": [
+    "average-value",
+    "definite-integral"
+  ],
+  "estimatedSeconds": 50
+}

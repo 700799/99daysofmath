@@ -5,48 +5,48 @@
   "orderInUnit": 9,
   "standard": "6.SP.B.5.c",
   "difficulty": 1,
-  "prompt": "Find the **range** of $12, 5, 18, 9, 14$.",
+  "prompt": "Find the **median** of $14, 6, 20, 9, 11$.",
   "answerType": "numeric",
-  "primaryAnswer": "13",
+  "primaryAnswer": "11",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Range is about the two ends of the data: the biggest value and the smallest value.",
+  "hint": "The median is the middle value, but the list is not ready yet. What must you do to it first?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Range is about the two ends of the data: the biggest value and the smallest value."
+      "text": "The median is the middle value, but the list is not ready yet. What must you do to it first?"
     },
     {
       "level": "guide",
-      "text": "The biggest number in the list is $18$ and the smallest is $5$. Find the difference between them."
+      "text": "In order the list is $6, 9, 11, 14, 20$. There are five values, so find the one with two values on each side."
     },
     {
       "level": "reveal",
-      "text": "$18 - 5 = 13$, so the range of this list is $13$."
+      "text": "The third value in order is $11$, so the median is $11$."
     }
   ],
   "explanation": [
-    "The range is the largest value minus the smallest value, so find those two first.",
-    "Looking across $12, 5, 18, 9, 14$, the maximum is $18$ and the minimum is $5$.",
-    "Subtract to find how far apart they are: $18 - 5 = 13$, so the range of this list is $13$."
+    "Sort the values from least to greatest: $6, 9, 11, 14, 20$.",
+    "There are $5$ values, so the middle one is the $3$rd.",
+    "The $3$rd value is $11$, with two values below it and two above it, so the median is $11$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Jump along a number line",
+      "title": "Cross off both ends",
       "steps": [
-        "Mark the smallest value, $5$, and the largest value, $18$, on a number line, since the range is the distance between them.",
-        "Jump from $5$ to $10$, which is $5$ units, and then from $10$ to $18$, which is $8$ more units.",
-        "The two jumps together cover $5 + 8 = 13$ units, so the range is $13$."
+        "Cross off the smallest value, $6$, and the largest value, $20$.",
+        "Of the three values left, cross off the smallest, $9$, and the largest, $14$.",
+        "Only $11$ is left, so the median is $11$."
       ]
     }
   ],
   "tags": [
-    "range"
+    "median"
   ],
   "estimatedSeconds": 35,
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Dot plot for 6.SP.012",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 130\" role=\"img\"><line x1=\"20\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"30\" y1=\"96\" x2=\"30\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"30\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><line x1=\"54\" y1=\"96\" x2=\"54\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"54\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><line x1=\"78\" y1=\"96\" x2=\"78\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"78\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><line x1=\"102\" y1=\"96\" x2=\"102\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"102\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><line x1=\"126\" y1=\"96\" x2=\"126\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"126\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">8</text><line x1=\"150\" y1=\"96\" x2=\"150\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"150\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">9</text><line x1=\"174\" y1=\"96\" x2=\"174\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"174\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">10</text><line x1=\"198\" y1=\"96\" x2=\"198\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"198\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">11</text><line x1=\"222\" y1=\"96\" x2=\"222\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"222\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">12</text><line x1=\"246\" y1=\"96\" x2=\"246\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"246\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">13</text><line x1=\"270\" y1=\"96\" x2=\"270\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"270\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">14</text><line x1=\"294\" y1=\"96\" x2=\"294\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"294\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">15</text><line x1=\"318\" y1=\"96\" x2=\"318\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"318\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">16</text><line x1=\"342\" y1=\"96\" x2=\"342\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"342\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">17</text><line x1=\"366\" y1=\"96\" x2=\"366\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"366\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">18</text><line x1=\"390\" y1=\"96\" x2=\"390\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"390\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">19</text><circle cx=\"54\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"150\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"222\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"270\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"366\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/></svg>"
+    "alt": "Dot plot with 1 dot at 6, 1 dot at 9, 1 dot at 11, 1 dot at 14 and 1 dot at 20",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 130\" role=\"img\"><line x1=\"20\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"96\" x2=\"30.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><line x1=\"52.5\" y1=\"96\" x2=\"52.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"52.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><line x1=\"75.0\" y1=\"96\" x2=\"75.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"75.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><line x1=\"97.5\" y1=\"96\" x2=\"97.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"97.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">8</text><line x1=\"120.0\" y1=\"96\" x2=\"120.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"120.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">9</text><line x1=\"142.5\" y1=\"96\" x2=\"142.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"142.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">10</text><line x1=\"165.0\" y1=\"96\" x2=\"165.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"165.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">11</text><line x1=\"187.5\" y1=\"96\" x2=\"187.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"187.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">12</text><line x1=\"210.0\" y1=\"96\" x2=\"210.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"210.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">13</text><line x1=\"232.5\" y1=\"96\" x2=\"232.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"232.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">14</text><line x1=\"255.0\" y1=\"96\" x2=\"255.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"255.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">15</text><line x1=\"277.5\" y1=\"96\" x2=\"277.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"277.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">16</text><line x1=\"300.0\" y1=\"96\" x2=\"300.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"300.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">17</text><line x1=\"322.5\" y1=\"96\" x2=\"322.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"322.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">18</text><line x1=\"345.0\" y1=\"96\" x2=\"345.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"345.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">19</text><line x1=\"367.5\" y1=\"96\" x2=\"367.5\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"367.5\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">20</text><line x1=\"390.0\" y1=\"96\" x2=\"390.0\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"390.0\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">21</text><circle cx=\"52.5\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"120.0\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"165.0\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"232.5\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"367.5\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/></svg>"
   }
 }

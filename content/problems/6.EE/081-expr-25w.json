@@ -5,7 +5,7 @@
   "orderInUnit": 1,
   "standard": "6.EE.B.6",
   "difficulty": 1,
-  "prompt": "Marcos saves \\$$25$ each week for $w$ weeks. Write an expression for his total savings (in dollars).",
+  "prompt": "Marcos saves \\$$25$ each week for $w$ weeks. Write an expression for his total savings (in dollars). Write your answer like $10w$.",
   "answerType": "short-text",
   "primaryAnswer": "25w",
   "alternativeAnswers": [

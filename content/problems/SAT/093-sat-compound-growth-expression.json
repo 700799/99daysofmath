@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$400 + 0.06t$",
-      "correct": false
-    },
-    {
-      "id": "B",
       "label": "$400(1.06)^t$",
       "correct": true
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$400(0.06)^t$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$400(6)^t$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$400 + 0.06t$",
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Growth by a fixed percent each year is different from growth by a fixed dollar amount. Does it call for repeated adding or repeated multiplying?",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Multiplying by $1.06$ a total of $t$ times gives $400(1.06)^t$, which is choice B."
+      "text": "Multiplying by $1.06$ a total of $t$ times gives $400(1.06)^t$, which is choice A."
     }
   ],
   "learningObjective": "Build an exponential growth model from a percent rate.",
@@ -52,15 +52,15 @@
   "explanation": [
     "A $6\\%$ increase keeps the original $100\\%$ and adds $6\\%$ more, so each year the value is multiplied by $1.06$.",
     "Repeating that multiplication for $t$ years gives the exponential expression $400(1.06)^t$.",
-    "Choice A adds only $6$ cents per year, choice C keeps only $6\\%$ each year, and choice D multiplies the value by $6$ each year.",
-    "The correct model is $400(1.06)^t$, which is choice B."
+    "Choice B keeps only $6\\%$ each year, choice C multiplies the value by $6$ each year, and choice D adds only $6$ cents per year.",
+    "The correct model is $400(1.06)^t$, which is choice A."
   ],
   "alternativeExplanations": [
     {
       "title": "Sanity-check with one year",
       "steps": [
-        "After one year, $\\$400$ growing $6\\%$ should be $\\$424$.",
-        "Test each choice at $t = 1$: A gives $400.06$, B gives $424$ ✓, C gives $24$, D gives $2400$.",
+        "Work out the first year by hand: $6\\%$ of $400$ dollars is $24$ dollars, so after one year the investment should be worth $424$ dollars.",
+        "Test each choice at $t = 1$: A gives $424$ ✓, B gives $24$, C gives $2400$, D gives $400.06$.",
         "A single well-chosen test value eliminates three choices instantly, and $t = 1$ is almost always the right one to pick."
       ]
     }

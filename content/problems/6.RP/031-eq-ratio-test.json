@@ -5,62 +5,56 @@
   "orderInUnit": 1,
   "standard": "6.RP.A.1",
   "difficulty": 1,
-  "prompt": "Is $3 : 4$ equivalent to $9 : 12$?",
+  "prompt": "A vase holds $5$ roses and $7$ daisies. What kind of ratio is \"**roses to all the flowers**\"?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "Yes",
-      "correct": true
-    },
-    {
-      "id": "B",
-      "label": "No",
-      "correct": false
-    }
-  ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Two ratios are equivalent when the same multiplier works on both parts. Compare the first numbers, then compare the second numbers.",
+  "hint": "Look at the second thing named in the ratio. Is it one of the two groups, or is it both groups put together?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Two ratios are equivalent when the same multiplier works on both parts. Compare the first numbers, then compare the second numbers."
+      "text": "Look at the second thing named in the ratio. Is it one of the two groups, or is it both groups put together?"
     },
     {
       "level": "guide",
-      "text": "From $3$ to $9$ is times $3$. Check whether $4$ times that same $3$ gives the second number, $12$."
+      "text": "\"All the flowers\" counts the roses and the daisies together. Decide whether that is a part or the whole."
     },
     {
       "level": "reveal",
-      "text": "$3 \\times 3 = 9$ and $4 \\times 3 = 12$, so yes, the ratios are equivalent (choice A)."
+      "text": "All the flowers is the whole, so roses to all the flowers is a part-to-whole ratio, choice B."
     }
   ],
   "explanation": [
-    "To test for equivalence, look for one number that multiplies both parts of the first ratio to give the second.",
-    "The first parts give $9 \\div 3 = 3$, and the second parts give $12 \\div 4 = 3$.",
-    "Both parts were multiplied by the same number, $3$, so the ratio did not change.",
-    "Yes, $3 : 4$ is equivalent to $9 : 12$, which is choice A."
+    "The vase has two parts, the $5$ roses and the $7$ daisies.",
+    "The words \"all the flowers\" mean both parts together, which is $5 + 7 = 12$ flowers.",
+    "The ratio $5 : 12$ compares one part with the whole, so it is part-to-whole, choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Simplify the bigger ratio",
+      "title": "Ask who is counted twice",
       "steps": [
-        "Try to shrink $9 : 12$ by dividing both parts by a common factor, and $3$ goes into both.",
-        "Dividing gives $9 \\div 3 = 3$ and $12 \\div 3 = 4$, so $9 : 12$ simplifies to $3 : 4$.",
-        "That is exactly the first ratio, so yes, they are equivalent (choice A)."
+        "In a part-to-whole ratio the first group is also counted inside the second number.",
+        "The roses are flowers too, so they are counted again in \"all the flowers\".",
+        "That makes the ratio part-to-whole, choice B. In roses to daisies nothing would be counted twice."
       ]
     }
   ],
   "tags": [
     "ratio",
-    "equivalent"
+    "part-whole"
   ],
   "estimatedSeconds": 30,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 3 : 4",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"145.7142857142857\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"92.85714285714285\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">3</text><rect x=\"165.7142857142857\" y=\"30\" width=\"194.28571428571428\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"262.85714285714283\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">4</text></svg>"
-  }
+  "choices": [
+    {
+      "id": "A",
+      "label": "Part-to-part",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Part-to-whole",
+      "correct": true
+    }
+  ]
 }

@@ -20,16 +20,16 @@
     },
     {
       "id": "C",
-      "label": "$24.3$ in",
-      "correct": true
+      "label": "$30.6$ in",
+      "correct": false
     },
     {
       "id": "D",
-      "label": "$30.6$ in",
-      "correct": false
+      "label": "$24.3$ in",
+      "correct": true
     }
   ],
-  "primaryAnswer": "C",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Walk around the slice: out along one cut, along the crust, back along the other cut. That is three pieces.",
@@ -55,7 +55,7 @@
   "explanation": [
     "The two straight cuts run from the center to the crust, so each is a radius and together they add $9 + 9 = 18$ inches.",
     "The crust is an arc with a central angle of $40^\\circ$, so its length is $\\frac{40}{360} \\times 2\\pi(9) = \\frac{1}{9}(18\\pi) = 2\\pi \\approx 6.28$ inches.",
-    "Adding the three pieces gives about $18 + 6.28 \\approx 24.3$ inches, which is choice C."
+    "Adding the three pieces gives about $18 + 6.28 \\approx 24.3$ inches, which is choice D."
   ],
   "alternativeExplanations": [
     {
@@ -81,7 +81,7 @@
   "estimatedSeconds": 85,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"170\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><path d=\"M 170 150 L 270 150 A 100 100 0 0 0 246.6 85.7 Z\" fill=\"#F59E0B33\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"170\" y1=\"150\" x2=\"270\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"150\" x2=\"246.6\" y2=\"85.7\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M 270 150 A 100 100 0 0 0 246.6 85.7\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5\"/><path d=\"M 200 150 A 30 30 0 0 0 193 130.7\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.2\"/><text x=\"207.7\" y=\"142\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">40°</text><text x=\"220\" y=\"168\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">9 in</text><text x=\"277.2\" y=\"116.7\" font-size=\"14\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"start\">?</text><circle cx=\"170\" cy=\"150\" r=\"4\" fill=\"currentColor\"/></svg>",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"170\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><path d=\"M 170 150 L 270 150 A 100 100 0 0 0 246.6 85.7 Z\" fill=\"#F59E0B33\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"170\" y1=\"150\" x2=\"270\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"150\" x2=\"246.6\" y2=\"85.7\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M 270 150 A 100 100 0 0 0 246.6 85.7\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5\"/><path d=\"M 200 150 A 30 30 0 0 0 193 130.7\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.2\"/><text x=\"207.7\" y=\"142\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">40°</text><text x=\"220\" y=\"168\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">9 in</text><text x=\"277.2\" y=\"116.7\" font-size=\"14\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"start\">crust</text><circle cx=\"170\" cy=\"150\" r=\"4\" fill=\"currentColor\"/></svg>",
     "alt": "A circle of radius 9 in with a central angle of 40°"
   }
 }

@@ -8,11 +8,8 @@
   "prompt": "Write $\\frac{17}{5}$ as a mixed number.",
   "answerType": "fraction",
   "primaryAnswer": "3 2/5",
-  "alternativeAnswers": [
-    "17/5",
-    "3.4"
-  ],
-  "acceptanceMode": "normalized",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
   "hint": "The fraction bar means divide. Ask how many whole groups of five can be made from seventeen fifths.",
   "hints": [
     {

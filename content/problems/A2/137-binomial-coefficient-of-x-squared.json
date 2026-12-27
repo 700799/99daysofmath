@@ -9,8 +9,7 @@
   "answerType": "numeric",
   "primaryAnswer": "54",
   "alternativeAnswers": [
-    "54.0",
-    "54x^2"
+    "54.0"
   ],
   "acceptanceMode": "normalized",
   "hint": "Each term is a coefficient from Pascal's triangle times a power of each part of the binomial.",

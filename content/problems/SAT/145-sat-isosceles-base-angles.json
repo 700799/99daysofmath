@@ -38,7 +38,7 @@
       "steps": [
         "The rule runs both ways: equal sides mean equal opposite angles, and equal angles mean equal opposite sides.",
         "Locate which sides are marked congruent, then look *across* from each to find the equal angles.",
-        "Getting the vertex and base angles backwards gives $(180 - 70)/2 = 55$, and that will be an answer choice."
+        "Here the $40°$ angle is between the equal sides, so it is the vertex angle, and the other two share $180 - 40 = 140$ degrees: $70$ each."
       ]
     }
   ],

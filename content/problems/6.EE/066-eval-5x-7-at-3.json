@@ -3,46 +3,49 @@
   "domain": "6.EE",
   "unit": 7,
   "orderInUnit": 6,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.2.b",
   "difficulty": 2,
-  "prompt": "Evaluate $5x - 7$ when $x = 3$.",
+  "prompt": "What is the **constant term** in $9a + 4b - 11$?",
   "answerType": "numeric",
-  "primaryAnswer": "8",
-  "alternativeAnswers": [],
+  "primaryAnswer": "-11",
+  "alternativeAnswers": [
+    "−11"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "After you substitute, there is a multiplication and a subtraction. Which one comes first?",
+  "hint": "Two of the three terms have a letter in them. The constant is the one that does not, together with its sign.",
   "hints": [
     {
       "level": "nudge",
-      "text": "After you substitute, there is a multiplication and a subtraction. Which one comes first?"
+      "text": "Two of the three terms have a letter in them. The constant is the one that does not, together with its sign."
     },
     {
       "level": "guide",
-      "text": "With $x = 3$ the expression is $5(3) - 7$. Multiply $5$ by $3$, then take away $7$."
+      "text": "The terms are $9a$, $4b$ and one more. Look at the last part of the expression and keep the sign that is in front of it."
     },
     {
       "level": "reveal",
-      "text": "$5 \\times 3 = 15$ and $15 - 7 = 8$, so the value is $8$."
+      "text": "The only term without a letter is $-11$, so the constant term is $-11$."
     }
   ],
   "explanation": [
-    "Replace the letter $x$ with its value $3$ to get $5(3) - 7$.",
-    "Multiplication comes before subtraction, so find $5 \\times 3 = 15$.",
-    "Then subtract the $7$ from that product: $15 - 7 = 8$.",
-    "The value of the expression is $8$."
+    "Cut the expression at its plus and minus signs to find the three terms: $9a$, $4b$ and $-11$.",
+    "The terms $9a$ and $4b$ both contain a letter, so their values can change.",
+    "The last term has no letter. It is being subtracted, so its sign goes with it.",
+    "The constant term is $-11$, whatever the values of $a$ and $b$ are."
   ],
   "alternativeExplanations": [
     {
-      "title": "Tell a sticker story",
+      "title": "Make the letters zero",
       "steps": [
-        "Picture $5$ sheets of stickers with $x = 3$ stickers on each sheet.",
-        "Counting sheet by sheet, that is $3 + 3 + 3 + 3 + 3 = 15$ stickers in all.",
-        "Give away $7$ of them and $15 - 7 = 8$ stickers are left, so the value is $8$."
+        "Set $a = 0$ and $b = 0$, which makes every term with a letter disappear.",
+        "The expression becomes $0 + 0 - 11$, and all that remains is $-11$.",
+        "What is left without the letters is the constant, so the constant term is $-11$."
       ]
     }
   ],
   "tags": [
-    "evaluate"
+    "expression",
+    "parts"
   ],
   "estimatedSeconds": 40
 }

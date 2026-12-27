@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$5\\cos(5x)$",
-      "correct": true
+      "label": "$-5\\cos(5x)$",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$-5\\cos(5x)$",
-      "correct": false
+      "label": "$5\\cos(5x)$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The sine has an inside function, $5x$, rather than a plain $x$. Think about which rule deals with an inside function.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "The derivative is $y' = \\cos(5x) \\cdot 5 = 5\\cos(5x)$, which is choice A."
+      "text": "The derivative is $y' = \\cos(5x) \\cdot 5 = 5\\cos(5x)$, which is choice C."
     }
   ],
   "explanation": [
     "Use the chain rule with outside $\\sin$ and inside $u = 5x$: $\\frac{dy}{dx} = \\cos(u) \\cdot \\frac{du}{dx}$.",
-    "The inside has derivative $\\frac{du}{dx} = 5$, so the answer is $y' = 5\\cos(5x)$, choice A.",
-    "Choice B forgets the inside derivative. C has the sign of the derivative of cosine, not sine. D changes the inside, which the chain rule never does."
+    "The inside has derivative $\\frac{du}{dx} = 5$, so the answer is $y' = 5\\cos(5x)$, choice C.",
+    "Choice B forgets the inside derivative. A has the sign of the derivative of cosine, not sine. D changes the inside, which the chain rule never does."
   ],
   "alternativeExplanations": [
     {

@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "PC.LOG.A.1",
   "difficulty": 3,
-  "prompt": "Loudness in decibels is $10 \\times \\log_{10}$ of the sound intensity. A concert is $1{,}000{,}000$ times as intense as a whisper. How many decibels louder is the concert?",
+  "prompt": "To find how many decibels louder one sound is than another, take $10 \\times \\log_{10}$ of how many times as intense it is. A concert is $1{,}000{,}000$ times as intense as a whisper. How many decibels louder is the concert?",
   "answerType": "numeric",
   "primaryAnswer": "60",
   "alternativeAnswers": [],

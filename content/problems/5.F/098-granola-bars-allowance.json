@@ -33,10 +33,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Estimate first",
+      "title": "Build up by doubling",
       "steps": [
-        "$\\$0.65$ is close to $\\$0.50$, and $\\$5.20 \\div \\$0.50$ would be about $10$.",
-        "Since the real bars cost a bit more, the real answer is a bit less than $10$ — and $8$ fits ✓"
+        "Start with two bars, which cost $0.65 + 0.65 = 1.30$ dollars together.",
+        "Double that again: $4$ bars cost $2.60$ dollars, and $8$ bars cost $5.20$ dollars.",
+        "Eight bars use up exactly $5.20$ dollars, so you can buy $8$ granola bars."
       ]
     }
   ],

@@ -5,11 +5,10 @@
   "orderInUnit": 7,
   "standard": "6.RP.A.3",
   "difficulty": 3,
-  "prompt": "Paint mix: $2$ red : $3$ blue makes purple. To make purple with $9$ blue, how much red?",
+  "prompt": "A purple paint mix uses $2$ parts red for every $3$ parts blue. To make the same purple with $9$ parts blue, how many parts **red** do you need?",
   "answerType": "numeric",
   "primaryAnswer": "6",
   "alternativeAnswers": [
-    "6 cups",
     "6 parts"
   ],
   "acceptanceMode": "normalized",
@@ -37,7 +36,7 @@
     "The mix ratio is red to blue $= 2 : 3$, and the same purple needs that same ratio.",
     "Find the scale factor from the blue paint: $9 \\div 3 = 3$.",
     "Scale the red by the same factor so the ratio is unchanged: $2 \\times 3 = 6$.",
-    "You need $6$ of red, because $6 : 9$ simplifies to $2 : 3$."
+    "You need $6$ parts of red, because $6 : 9$ simplifies to $2 : 3$."
   ],
   "alternativeExplanations": [
     {
@@ -45,7 +44,7 @@
       "steps": [
         "Write the mix as a row, $2$ red with $3$ blue, and keep adding the same row.",
         "The next rows are $4$ red with $6$ blue and then $6$ red with $9$ blue.",
-        "The row with $9$ blue shows $6$ red, so you need $6$ of red."
+        "The row with $9$ blue shows $6$ red, so you need $6$ parts of red."
       ]
     },
     {
@@ -53,7 +52,7 @@
       "steps": [
         "In every batch the red is $\\frac{2}{3}$ as much as the blue, because the ratio is $2 : 3$.",
         "One third of $9$ blue is $9 \\div 3 = 3$, so two thirds is $2 \\times 3 = 6$.",
-        "Taking two thirds of the blue gives $6$ of red."
+        "Taking two thirds of the blue gives $6$ parts of red."
       ]
     }
   ],

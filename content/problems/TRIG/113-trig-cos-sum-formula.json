@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\cos A\\cos B - \\sin A\\sin B$",
-      "correct": true
+      "label": "$\\cos A\\cos B + \\sin A\\sin B$",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$\\cos A\\cos B + \\sin A\\sin B$",
-      "correct": false
+      "label": "$\\cos A\\cos B - \\sin A\\sin B$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The cosine formula keeps the function names matched: cosine goes with cosine, and sine goes with sine. Rule out any choice that mixes them.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "For $\\cos(A + B)$ you use a minus, so the answer is $\\cos A\\cos B - \\sin A\\sin B$, choice A."
+      "text": "For $\\cos(A + B)$ you use a minus, so the answer is $\\cos A\\cos B - \\sin A\\sin B$, choice B."
     }
   ],
   "explanation": [
-    "The cosine sum formula is $\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B$, which matches choice A.",
+    "The cosine sum formula is $\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B$, which matches choice B.",
     "Notice two things: the names stay matched, and the sign flips from the plus in $(A + B)$ to a minus.",
-    "Choice D is the SINE sum formula, and choice C is the classic false move of distributing cosine over addition, so the answer is choice A."
+    "Choice D is the SINE sum formula, and choice C is the classic false move of distributing cosine over addition, so the answer is choice B."
   ],
   "alternativeExplanations": [
     {
       "title": "Test with numbers you already know",
       "steps": [
         "Take $A = B = 45^\\circ$, so the left side is $\\cos 90^\\circ = 0$.",
-        "Choice A gives $\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2} = \\frac{1}{2} - \\frac{1}{2} = 0$, which matches the left side.",
-        "Choices B and D both give $\\frac{1}{2} + \\frac{1}{2} = 1$ and choice C gives $\\sqrt{2}$, so only choice A works."
+        "Choice B gives $\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{2}}{2} = \\frac{1}{2} - \\frac{1}{2} = 0$, which matches the left side.",
+        "Choices A and D both give $\\frac{1}{2} + \\frac{1}{2} = 1$ and choice C gives $\\sqrt{2}$, so only choice B works."
       ]
     }
   ],

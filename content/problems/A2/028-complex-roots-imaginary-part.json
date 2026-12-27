@@ -10,7 +10,6 @@
   "primaryAnswer": "5",
   "alternativeAnswers": [
     "b = 5",
-    "5i",
     "5.0"
   ],
   "acceptanceMode": "normalized",

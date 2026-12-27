@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "STAT.DATA.B.2",
   "difficulty": 3,
-  "prompt": "The weights (pounds) of nine dogs at a shelter are $14, 16, 17, 18, 19, 21, 22, 24, 38$. Using the $1.5 \\times \\text{IQR}$ rule, what is the upper fence for outliers?",
+  "prompt": "The weights (pounds) of nine dogs at a shelter are $14, 16, 17, 18, 19, 21, 22, 24, 38$. Find each quartile as the median of one half of the data, leaving out the overall median. Using the $1.5 \\times \\text{IQR}$ rule, what is the upper fence for outliers?",
   "answerType": "numeric",
   "primaryAnswer": "32.75",
   "alternativeAnswers": [
@@ -52,7 +52,7 @@
       "title": "The trap: quartiles from the wrong halves",
       "steps": [
         "Including the median 19 in both halves is a different convention and gives $Q_1 = 17$, $Q_3 = 22$, IQR $5$, fence $29.5$.",
-        "The AP convention excludes the median when $n$ is odd, giving $Q_1 = 16.5$ and $Q_3 = 23$.",
+        "This problem says to leave the median out, which is also what most AP classes and graphing calculators do, giving $Q_1 = 16.5$ and $Q_3 = 23$.",
         "Either way 38 is an outlier, but the fence asked for here is $32.75$."
       ]
     }

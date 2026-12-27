@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$12x^{7}y^{4}$",
-      "correct": true
-    },
-    {
-      "id": "B",
-      "label": "$12x^{10}y^{3}$",
-      "correct": false
-    },
-    {
-      "id": "C",
       "label": "$7x^{7}y^{4}$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "B",
       "label": "$12x^{7}y^{3}$",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$12x^{10}y^{3}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$12x^{7}y^{4}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "This product has three kinds of pieces: plain numbers, powers of $x$ and powers of $y$. Treat each kind on its own.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "The pieces are $12$, $x^7$ and $y^4$, so the product is $12x^7y^4$, which is choice A."
+      "text": "The pieces are $12$, $x^7$ and $y^4$, so the product is $12x^7y^4$, which is choice D."
     }
   ],
   "learningObjective": "Multiply monomials with multiple variables.",
@@ -58,13 +58,13 @@
     "Multiply the coefficients first, since the order of multiplication does not matter: $3 \\times 4 = 12$.",
     "Powers of the same base multiply by adding exponents, so $x^2 \\cdot x^5 = x^7$.",
     "A plain $y$ has exponent $1$, so adding the exponents of $y$ gives $y^3 \\cdot y = y^4$.",
-    "Putting the three pieces together gives $12x^7y^4$, which is choice A."
+    "Putting the three pieces together gives $12x^7y^4$, which is choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "The invisible exponent",
       "steps": [
-        "Choice D is the trap: it forgets that the lone $y$ carries an exponent of $1$.",
+        "Choice B is the trap: it forgets that the lone $y$ carries an exponent of $1$.",
         "Any variable written without an exponent has an exponent of $1$, and any expression without a coefficient has a coefficient of $1$.",
         "Writing those in explicitly before you start costs a second and prevents the most common slip in this question type."
       ]
@@ -72,7 +72,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice D forgets that the bare y carries an invisible exponent 1, so y³·y should become y⁴.",
+        "Choice B forgets that the bare y carries an invisible exponent 1, so y³·y should become y⁴.",
         "Rewrite y as y¹ before adding exponents. Making the invisible exponent visible costs one second and removes the trap entirely."
       ]
     }

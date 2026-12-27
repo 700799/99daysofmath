@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$0^\\circ$ to $180^\\circ$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$-90^\\circ$ to $90^\\circ$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$0^\\circ$ to $360^\\circ$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$-180^\\circ$ to $180^\\circ$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$0^\\circ$ to $180^\\circ$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "For an inverse to exist, we chop the original graph down to a stretch that passes the horizontal line test.",
@@ -49,7 +49,7 @@
   ],
   "explanation": [
     "Cosine hits the same value many times, so we restrict it before inverting.",
-    "The agreed piece is $0^\\circ \\le x \\le 180^\\circ$: cosine slides steadily from $1$ down to $-1$ there, hitting each value exactly once.",
+    "The agreed piece is the angles from $0^\\circ$ to $180^\\circ$: cosine slides steadily from $1$ down to $-1$ there, hitting each value exactly once.",
     "So $\\arccos$ returns angles from $0^\\circ$ to $180^\\circ$ — its outputs cover quadrants I and II."
   ],
   "alternativeExplanations": [
@@ -59,7 +59,7 @@
         "The function $\\arcsin$ returns angles from $-90^\\circ$ to $90^\\circ$, which covers Quadrants IV and I.",
         "The function $\\arctan$ returns angles strictly between $-90^\\circ$ and $90^\\circ$, the same two quadrants.",
         "Cosine is positive all through those quadrants, so $\\arccos$ needs a different piece: $0^\\circ$ to $180^\\circ$, where cosine runs from $1$ down to $-1$.",
-        "Only $\\arccos$ can return an obtuse angle, and its range is $0^\\circ$ to $180^\\circ$, choice A."
+        "Only $\\arccos$ can return an obtuse angle, and its range is $0^\\circ$ to $180^\\circ$, choice D."
       ]
     }
   ],
@@ -71,7 +71,7 @@
   "estimatedSeconds": 55,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line opacity=\"0.45\" x1=\"36\" y1=\"150\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"154.3\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"145.7\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"150\" y1=\"264\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"154.3\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"145.7\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"250\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"50\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><line x1=\"150\" y1=\"45\" x2=\"150\" y2=\"55\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"138\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"150\" y1=\"245\" x2=\"150\" y2=\"255\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"136\" y=\"254\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><path d=\"M 250 150 A 100 100 0 0 0 50 150\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"7\" opacity=\"0.85\"/><text x=\"150\" y=\"294\" font-size=\"12\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"middle\">the angles arccos can return</text><line x1=\"150\" y1=\"150\" x2=\"250\" y2=\"150\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"150\" r=\"5.5\" fill=\"#F59E0B\"/><text x=\"190\" y=\"140\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">0°</text><line x1=\"150\" y1=\"150\" x2=\"50\" y2=\"150\" stroke=\"#0EA5E9\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"150\" r=\"5.5\" fill=\"#0EA5E9\"/><text x=\"30\" y=\"155\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"middle\">180°</text></svg>",
-    "alt": "The unit circle with the angles 0°, 180° marked"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line opacity=\"0.45\" x1=\"36\" y1=\"150\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"154.3\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"256.1\" y1=\"145.7\" x2=\"264\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"150\" y1=\"264\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"154.3\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line opacity=\"0.45\" x1=\"145.7\" y1=\"43.9\" x2=\"150\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"150\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"250\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"50\" y=\"166\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><line x1=\"150\" y1=\"45\" x2=\"150\" y2=\"55\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"138\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><line x1=\"150\" y1=\"245\" x2=\"150\" y2=\"255\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\"0.5\"/><text x=\"136\" y=\"254\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">−1</text><line x1=\"214.3\" y1=\"40\" x2=\"214.3\" y2=\"260\" stroke=\"#F43F5E\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"150\" y=\"16\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">cos θ = x</text><line x1=\"150\" y1=\"150\" x2=\"214.3\" y2=\"73.4\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"214.3\" cy=\"73.4\" r=\"5.5\" fill=\"#F59E0B\"/><path d=\"M 180 150 A 30 30 0 0 0 169.3 127\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"2\"/><text x=\"190.8\" y=\"136\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">θ</text></svg>",
+    "alt": "The unit circle with the angle θ marked"
   }
 }

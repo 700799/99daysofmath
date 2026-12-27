@@ -8,7 +8,7 @@ export const PC_LESSONS_U12_14: Lesson[] = [
     objective: 'Solve triangles that are not right triangles.',
     concept: [
       'Not every triangle has a square corner, but EVERY triangle still obeys rules. Think of these two laws as a TOOLBOX: you pick the tool that fits what you were handed.',
-      'The LAW OF SINES pairs each side with the angle ACROSS from it: a ÷ sin A = b ÷ sin B. Reach for it when you have a matching side-and-angle PAIR.',
+      'The LAW OF SINES pairs each side with the angle ACROSS from it: a ÷ sin A = b ÷ sin B. Reach for it when you have a matching side-and-angle PAIR. Take care when you use it to find an ANGLE: two angles can share a sine (30° and 150° both give 0.5), so check whether both fit.',
       'The LAW OF COSINES is the Pythagorean theorem with a CORRECTION TERM: c² = a² + b² − 2ab × cos C. Reach for it for SAS (two sides and the angle between) or SSS (all three sides).',
       'When C = 90°, cos C = 0 and the correction vanishes — Pythagoras is just the Law of Cosines on its best day. A corner narrower than 90° pulls the far side IN; a wider corner pushes it OUT.',
     ],
@@ -44,7 +44,7 @@ export const PC_LESSONS_U12_14: Lesson[] = [
         answer: 'C = 120°',
       },
       {
-        q: 'Two friends stand 100 m apart and both look at a drone. Friend A sights it at 30°, friend B at 60°, so the drone corner is 90°. How far is the drone from friend B?',
+        q: 'Two friends stand 100 m apart, with a drone hovering above the line between them. Friend A sights it at an elevation of 30°, friend B at 60°, so the drone corner is 90°. How far is the drone from friend B?',
         steps: [
           'The 100 m gap sits across the 90° drone angle — that is your matching pair.',
           'The B-to-drone side sits across from angle A = 30°.',
@@ -80,7 +80,9 @@ export const PC_LESSONS_U12_14: Lesson[] = [
       'A SEQUENCE is an ordered list with a rule; a SERIES is what you get when you ADD that list up.',
       'ARITHMETIC sequences ADD the same amount each step: term n = first + (n − 1) × d.',
       'GEOMETRIC sequences MULTIPLY by the same factor each step: term n = first × r^(n−1).',
-      'To add an arithmetic list fast, PAIR THE ENDS — the trick young Gauss used: sum = n × (first + last) ÷ 2. And a SHRINKING geometric series creeps toward a limit instead of running away.',
+      'To add an arithmetic list fast, PAIR THE ENDS — the trick from the famous story about young Gauss: sum = n × (first + last) ÷ 2.',
+      'A GEOMETRIC list has its own shortcut: sum of n terms = first × (rⁿ − 1) ÷ (r − 1). For 2 + 4 + 8 that is 2 × (8 − 1) ÷ 1 = 14.',
+      'If r is between −1 and 1, a geometric series that goes on forever creeps toward a limit: first ÷ (1 − r).',
     ],
     examples: [
       {
@@ -144,7 +146,7 @@ export const PC_LESSONS_U12_14: Lesson[] = [
     objective: 'Find limits and rates of change.',
     concept: [
       'A LIMIT asks one question: WHERE IS THIS HEADING? It is the value a function approaches, even if it never actually lands there.',
-      'If the rule is smooth and unbroken, just SUBSTITUTE. If you get 0 ÷ 0, that is a signal to keep working: FACTOR and cancel, which reveals a HOLE in the graph.',
+      'If the rule is smooth and unbroken, just SUBSTITUTE. If you get 0 ÷ 0, that is a signal to keep working. In a fraction of polynomials, FACTOR and cancel, which reveals a HOLE in the graph.',
       'AVERAGE RATE OF CHANGE is the slope between two points: rise ÷ run. It is the trip summary — like a car\'s average speed.',
       'SQUEEZE the two points together and the average points at the INSTANT rate — the speedometer reading right now. Zoom in far enough and any smooth curve looks like a straight line. That squeeze is the doorway to calculus.',
     ],

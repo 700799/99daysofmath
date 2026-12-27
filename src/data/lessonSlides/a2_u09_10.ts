@@ -35,7 +35,7 @@ const chainFig = (() => {
     if (i < 3) b += arrow(x + 60, 121, x + 90, 121, AMB, 2.2) + text(x + 75, 110, '×3', { size: 12, fill: AMB });
   });
   b += text(100, 214, 'starts at a = 2', { size: 12, fill: EMR }) + text(290, 214, 'factor b = 3', { size: 12, fill: AMB });
-  return art('Four boxes holding 2, 6, 18 and 54 for x = 0, 1, 2 and 3, with an arrow labelled times 3 between each pair. The start value a is 2 and the factor b is 3', b, 'The outputs of y = 2·3^x: start at 2, then multiply by 3 for each step of x.');
+  return art('Four boxes holding 2, 6, 18 and 54 for x = 0, 1, 2 and 3, with an arrow labeled times 3 between each pair. The start value a is 2 and the factor b is 3', b, 'The outputs of y = 2·3^x: start at 2, then multiply by 3 for each step of x.');
 })();
 
 /** y = 2^x and y = (1/2)^x through the same point (0, 1). */
@@ -59,7 +59,7 @@ const asymFig = (() => {
     b += dot(ax.X(i), ax.Y(8 * 0.5 ** i), 4.5, AMB) + text(ax.X(i) + 12, ax.Y(8 * 0.5 ** i) - 8, s, { size: 11, fill: AMB });
   });
   b += text(ax.X(5.3), 206, 'asymptote y = 0', { size: 11, fill: ROSE });
-  return art('The decay curve y = 8 times one half to the x, with points at heights 8, 4, 2, 1 and 0.5. It sinks toward a dashed line along y = 0 labelled asymptote', b, 'Each step halves the height, so the curve hugs y = 0 without touching it.');
+  return art('The decay curve y = 8 times one half to the x, with points at heights 8, 4, 2, 1 and 0.5. It sinks toward a dashed line along y = 0 labeled asymptote', b, 'Each step halves the height, so the curve hugs y = 0 without touching it.');
 })();
 
 /** 100% + 8% = 108% and 100% − 15% = 85% as bars. */
@@ -75,7 +75,7 @@ const multFig = (() => {
   b += line(256, 162, 286, 184, ROSE, 1.6) + line(286, 162, 256, 184, ROSE, 1.6);
   b += text(355, 178, '× 0.85', { size: 14, fill: ROSE });
   b += text(200, 232, 'keep the 1, then add or subtract r', { size: 11, op: 0.75 });
-  return art('Two bars. The first is a full 100 percent bar with an extra 8 percent piece, labelled times 1.08. The second is a 100 percent bar with 15 percent crossed off, leaving 85 percent, labelled times 0.85', b, 'Up 8% is 108% of the old amount. Down 15% is 85% of it.');
+  return art('Two bars. The first is a full 100 percent bar with an extra 8 percent piece, labeled times 1.08. The second is a 100 percent bar with 15 percent crossed off, leaving 85 percent, labeled times 0.85', b, 'Up 8% is 108% of the old amount. Down 15% is 85% of it.');
 })();
 
 /** y = 3·2^x with its key points and asymptote. */
@@ -108,7 +108,7 @@ const carBarsFig = (() => {
     b += text(x + 25, base + 20, when[i], { size: 11, op: 0.75 });
     if (i < 2) b += arrow(x + 58, 170, x + 108, 170, ROSE, 2.2) + text(x + 83, 160, '× 0.75', { size: 11, fill: ROSE });
   });
-  return art('Three bars for the value of a car: 24 000 dollars when new, 18 000 after 1 year and 13 500 after 2 years, with an arrow labelled times 0.75 between each pair', b, 'Each bar is three quarters as tall as the one before.');
+  return art('Three bars for the value of a car: 24 000 dollars when new, 18 000 after 1 year and 13 500 after 2 years, with an arrow labeled times 0.75 between each pair', b, 'Each bar is three quarters as tall as the one before.');
 })();
 
 /** The same loss as two steps down a staircase. */
@@ -259,7 +259,7 @@ const addLogsFig = (() => {
   b += line(75, 152, 325, 152, EMR, 1.8) + line(75, 146, 75, 158, EMR, 1.8) + line(325, 146, 325, 158, EMR, 1.8);
   b += text(200, 174, 'log₂ 32 = 5', { size: 13, fill: EMR });
   b += text(200, 220, '2³ × 2² = 2⁵, so 3 + 2 = 5', { size: 13 });
-  return art('A bar of length 3 labelled log base 2 of 8 joined to a bar of length 2 labelled log base 2 of 4. Together they span length 5, labelled log base 2 of 32. Above: 8 times 4 equals 32', b, 'The exponents 3 and 2 add to 5 when the powers 8 and 4 multiply to 32.');
+  return art('A bar of length 3 labeled log base 2 of 8 joined to a bar of length 2 labeled log base 2 of 4. Together they span length 5, labeled log base 2 of 32. Above: 8 times 4 equals 32', b, 'The exponents 3 and 2 add to 5 when the powers 8 and 4 multiply to 32.');
 })();
 
 /** Exponents 0..5 with powers of 2 above them, and 10 sitting at 3.32. */
@@ -288,7 +288,7 @@ const ladderFig = (() => {
     b += text(x + 40, 218, String(i), { size: 12, fill: AMB });
   }
   b += text(200, 242, 'exponent', { size: 11, fill: AMB });
-  return art('A staircase of four steps labelled 3 to the 1 equals 3, 3 squared equals 9, 3 cubed equals 27 and 3 to the 4 equals 81. The exponents 1 to 4 run along the bottom and the top step is highlighted', b, 'It takes 4 steps to reach 81, so log₃ 81 = 4.');
+  return art('A staircase of four steps labeled 3 to the 1 equals 3, 3 squared equals 9, 3 cubed equals 27 and 3 to the 4 equals 81. The exponents 1 to 4 run along the bottom and the top step is highlighted', b, 'It takes 4 steps to reach 81, so log₃ 81 = 4.');
 })();
 
 /** Exponents −3..3 under the powers of 2 from 1/8 to 8. */
@@ -533,7 +533,7 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'example', head: 'The number e and continuous growth',
-    body: 'Compound more and more often and the yearly factor (1 + 1/n)^n creeps up toward a fixed number, e ≈ 2.718. When interest is added every instant, the formula is A = Pe^(rt). Find the balance when 500 dollars grows at 4 percent, compounded continuously, for 25 years.',
+    body: 'At a rate of 100 percent, compound more and more often and the yearly factor (1 + 1/n)^n creeps up toward a fixed number, e ≈ 2.718. When interest is added every instant, the formula is A = Pe^(rt). Find the balance when 500 dollars grows at 4 percent, compounded continuously, for 25 years.',
     formula: {
       tex: R`A = Pe^{rt}`,
       note: 'Continuous growth: interest is added at every instant.',

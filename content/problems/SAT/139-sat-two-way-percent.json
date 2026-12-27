@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "SAT.PSDA.4",
   "difficulty": 3,
-  "prompt": "Using the commuting table, what percent of the students who take the bus are in Grade $9$? Round to the nearest whole percent.",
+  "prompt": "The table shows how $200$ students commute to school. What percent of the students who take the bus are in Grade $9$? Round to the nearest whole percent.",
   "diagram": {
     "kind": "ascii",
     "art": "           | Grade 9 | Grade 10 | Total\n-----------+---------+----------+------\n  Bus      |    45   |    35    |   80\n  Walk     |    30   |    20    |   50\n  Car      |    35   |    35    |   70\n-----------+---------+----------+------\n  Total    |   110   |    90    |  200"
@@ -47,8 +47,8 @@
       "title": "Row condition versus column condition",
       "steps": [
         "This question conditions on a *row* (bus riders), so the row total is the denominator.",
-        "The earlier question conditioned on a *column* (Grade 10), so the column total was the denominator.",
-        "Same table, same numerator style, entirely different answers. Reading which way the condition runs is the whole skill."
+        "A question about the Grade $9$ students would condition on a *column*, so the column total $110$ would be the denominator instead.",
+        "The same $45$ students give $\\dfrac{45}{80} \\approx 56\\%$ one way and $\\dfrac{45}{110} \\approx 41\\%$ the other, so read which group comes after the word of."
       ]
     },
     {

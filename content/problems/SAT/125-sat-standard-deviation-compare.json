@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "P has the greater standard deviation",
+      "label": "They have equal standard deviations",
       "correct": false
     },
     {
       "id": "B",
-      "label": "Q has the greater standard deviation",
-      "correct": true
+      "label": "P has the greater standard deviation",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "They have equal standard deviations",
-      "correct": false
+      "label": "Q has the greater standard deviation",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Standard deviation measures how far the values sit from their mean.",

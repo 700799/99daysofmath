@@ -1,0 +1,67 @@
+{
+  "id": "CALC.168",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 8,
+  "standard": "CALC.INT.D.1",
+  "difficulty": 3,
+  "prompt": "Let $y$ be the solution of $\\frac{dy}{dx} = 6x^2y^2$ with $y(0) = \\frac{1}{16}$. The largest interval containing $x = 0$ on which this solution is valid is $x < b$. Find $b$.",
+  "answerType": "numeric",
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "b = 2",
+    "x = 2"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Solve the equation first by separating. Then look for the input where your formula stops making sense.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with $y' = y^2$ and $y(0) = 1$. Separating gives $-\\frac{1}{y} = x - 1$, so $y = \\frac{1}{1 - x}$. It is valid up to $x = 1$, where the bottom becomes zero."
+    },
+    {
+      "level": "nudge",
+      "text": "Solve the equation first by separating. Then look for the input where your formula stops making sense."
+    },
+    {
+      "level": "guide",
+      "text": "Separate to get $y^{-2}\\,dy = 6x^2\\,dx$, so $-\\frac{1}{y} = 2x^3 + C$. The starting value gives $C = -16$. Solve for $y$ and find where the denominator is zero."
+    },
+    {
+      "level": "reveal",
+      "text": "The solution is $y = \\frac{1}{16 - 2x^3}$, and the bottom is zero at $x^3 = 8$, so $b = 2$."
+    }
+  ],
+  "explanation": [
+    "The constant $y = 0$ solves the equation but misses the starting point, so $y$ is not zero and we may divide: $y^{-2}\\,dy = 6x^2\\,dx$.",
+    "Integrate both sides to get $-\\frac{1}{y} = 2x^3 + C$. At $x = 0$ the left side is $-16$, so $C = -16$.",
+    "Multiply by $-1$ and take the reciprocal of both sides to solve for the function: $\\frac{1}{y} = 16 - 2x^3$, so $y = \\frac{1}{16 - 2x^3}$.",
+    "The denominator is zero when $x^3 = 8$, which is $x = 2$. The solution cannot cross that asymptote, and the start is on its left, so it is valid for $x < 2$ and $b = 2$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Follow the reciprocal",
+      "steps": [
+        "Let $u = \\frac{1}{y}$. Then $u' = -\\frac{y'}{y^2} = -6x^2$, which has no $y$ in it at all.",
+        "The reciprocal starts at $u(0) = 16$, and integrating its rate gives $u = 16 - 2x^3$.",
+        "The solution blows up when its reciprocal reaches zero, and $16 - 2x^3 = 0$ at $x = 2$. So $b = 2$."
+      ]
+    },
+    {
+      "title": "Use limits that run to infinity",
+      "steps": [
+        "As $x$ approaches $b$, the solution grows without bound, so $y$ runs from $\\frac{1}{16}$ up toward infinity.",
+        "The total of $y^{-2}\\,dy$ over that climb is the limit of $16 - \\frac{1}{y}$ as $y$ grows, which is $16$.",
+        "The other side is $\\int_0^b 6x^2\\,dx = 2b^3$. Setting $2b^3 = 16$ gives $b = 2$."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "separable",
+    "domain",
+    "initial-value"
+  ],
+  "estimatedSeconds": 120
+}

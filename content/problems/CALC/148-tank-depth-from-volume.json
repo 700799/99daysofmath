@@ -1,0 +1,66 @@
+{
+  "id": "CALC.148",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 8,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 3,
+  "prompt": "When the water in a tank is $h$ decimeters deep, the tank holds $V = f(h) = h^3 + 2h$ liters. Water is pumped in at a constant $7$ liters per minute. How fast is the depth rising, in decimeters per minute, at the moment when the tank holds $12$ liters? Give your answer as a fraction.",
+  "answerType": "fraction",
+  "primaryAnswer": "1/2",
+  "alternativeAnswers": [
+    "0.5"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Depth is the inverse function of volume. First find how deep the water is when the tank holds $12$ liters.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up: suppose the tank held $V = 5h$ liters instead. Each liter would add $\\frac{1}{5}$ decimeter of depth, so $7$ liters per minute would raise it by $\\frac{7}{5}$ decimeters per minute. The slope of the inverse does the converting."
+    },
+    {
+      "level": "nudge",
+      "text": "Depth is the inverse function of volume. First find how deep the water is when the tank holds $12$ liters."
+    },
+    {
+      "level": "guide",
+      "text": "Since $f(2) = 8 + 4 = 12$, the depth is $2$. The slope there is $f'(2) = 3(2)^2 + 2 = 14$ liters per decimeter, so $\\frac{dh}{dV} = \\frac{1}{14}$. Multiply by the pumping rate."
+    },
+    {
+      "level": "reveal",
+      "text": "The depth rises at $\\frac{1}{14} \\cdot 7 = \\frac{1}{2}$ decimeter per minute."
+    }
+  ],
+  "explanation": [
+    "Find the depth at this moment by solving $h^3 + 2h = 12$. The value $h = 2$ works, and it is the only one because $f$ is increasing.",
+    "The slope of volume with respect to depth is $f'(h) = 3h^2 + 2$, so $f'(2) = 14$ liters per decimeter.",
+    "Depth as a function of volume is the inverse, so its slope is the reciprocal: $\\frac{dh}{dV} = \\frac{1}{14}$ decimeter per liter.",
+    "The chain rule gives $\\frac{dh}{dt} = \\frac{dh}{dV} \\cdot \\frac{dV}{dt} = \\frac{1}{14} \\cdot 7 = \\frac{1}{2}$. The depth is rising at $\\frac{1}{2}$ decimeter per minute."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Treat it as related rates",
+      "steps": [
+        "Differentiate $V = h^3 + 2h$ with respect to time to get $\\frac{dV}{dt} = (3h^2 + 2)\\frac{dh}{dt}$.",
+        "At the moment in question, $\\frac{dV}{dt} = 7$ and the depth is $2$, so the equation becomes $7 = 14\\,\\frac{dh}{dt}$.",
+        "Divide both sides by $14$ to find that the depth rises at $\\frac{1}{2}$ decimeter per minute."
+      ]
+    },
+    {
+      "title": "Look a moment later",
+      "steps": [
+        "In $0.01$ minute the pump adds $0.07$ liters, so the volume grows from $12$ to $12.07$ liters.",
+        "At depth $2.005$ the volume is $2.005^3 + 4.01 \\approx 12.07$ liters, so the depth has grown by about $0.005$ decimeter.",
+        "The rate is about $\\frac{0.005}{0.01} = \\frac{1}{2}$ decimeter per minute, which agrees with the calculus."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-function",
+    "derivative-of-inverse",
+    "chain-rule",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130
+}

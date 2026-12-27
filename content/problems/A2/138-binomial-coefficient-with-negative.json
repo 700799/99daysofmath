@@ -9,8 +9,7 @@
   "answerType": "numeric",
   "primaryAnswer": "216",
   "alternativeAnswers": [
-    "216.0",
-    "216x^2"
+    "216.0"
   ],
   "acceptanceMode": "normalized",
   "hint": "Treat the two parts of the binomial as whole pieces, each raised to its own power.",

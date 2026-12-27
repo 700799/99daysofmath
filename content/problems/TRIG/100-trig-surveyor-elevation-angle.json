@@ -41,7 +41,7 @@
       "steps": [
         "If the tower were $15$ m tall, the rise would equal the run and the angle would be exactly $45^\\circ$.",
         "The tower is much taller than that, so the sightline is much steeper than $45^\\circ$.",
-        "$69.4^\\circ$ is comfortably steeper — the answer is in the right neighbourhood."
+        "$69.4^\\circ$ is comfortably steeper — the answer is in the right neighborhood."
       ]
     },
     {
@@ -49,7 +49,7 @@
       "steps": [
         "The classic wrong answer is $20.6^\\circ$, from computing $\\arctan\\left(\\frac{15}{40}\\right)$ with the ratio upside down.",
         "Notice that $20.6^\\circ$ and $69.4^\\circ$ add to $90^\\circ$ — flipping the ratio hands you the OTHER angle in the triangle, the one at the top of the tower.",
-        "Fix it by labelling the sketch before you touch the calculator: mark which leg is opposite the angle you actually want, and put that one on top."
+        "Fix it by labeling the sketch before you touch the calculator: mark which leg is opposite the angle you actually want, and put that one on top."
       ]
     }
   ],

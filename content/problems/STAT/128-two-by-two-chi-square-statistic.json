@@ -34,7 +34,7 @@
   "explanation": [
     "Observed: text group 40 show / 60 no-show; control 30 show / 70 no-show. Column totals: 70 show, 130 no-show; each row has 100.",
     "Expected in every cell: $\\frac{100 \\times 70}{200} = 35$ shows and $\\frac{100 \\times 130}{200} = 65$ no-shows. Every observed cell is 5 away from expected.",
-    "$\\chi^2 = 2 \\times \\frac{25}{35} + 2 \\times \\frac{25}{65} = 1.429 + 0.769 \\approx 2.20$, with df $= (2-1)(2-1) = 1$. That is below the critical value $3.841$, so at $\\alpha = 0.05$ the texts are not shown to help."
+    "$\\chi^2 = 2 \\times \\frac{25}{35} + 2 \\times \\frac{25}{65} = 1.429 + 0.769 \\approx 2.20$, with df $= (2-1)(2-1) = 1$. That is below the critical value $3.841$, so at $\\alpha = 0.05$ we fail to reject $H_0$: there is not convincing evidence that the texts change the show-up rate."
   ],
   "alternativeExplanations": [
     {

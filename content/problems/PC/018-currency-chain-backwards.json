@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "PC.FUN.A.2",
   "difficulty": 3,
-  "prompt": "A money app turns dollars into euros with $e(d) = 0.8d$, then euros into yen with $y(e) = 150e$. Your friend ended up with $12000$ yen. How many dollars did you start with?",
+  "prompt": "A money app turns dollars into euros with $e(d) = 0.8d$, then euros into yen with $y(e) = 150e$. You ended up with $12000$ yen. How many dollars did you start with?",
   "answerType": "numeric",
   "primaryAnswer": "100",
   "alternativeAnswers": [],
@@ -40,7 +40,7 @@
       "title": "Guess and check forward",
       "steps": [
         "Pick a round starting amount and run it forward: $100$ dollars becomes $0.8 \\times 100 = 80$ euros.",
-        "Send those euros through the second machine: $150 \\times 80 = 12000$ yen, which is exactly what the friend has.",
+        "Send those euros through the second machine: $150 \\times 80 = 12000$ yen, which is exactly the amount you ended up with.",
         "The guess landed on the target with nothing left to adjust, so the starting amount was $100$ dollars."
       ]
     }

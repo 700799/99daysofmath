@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$(-2, 5)$",
+      "label": "$(-2, -5)$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$(2, 5)$",
-      "correct": true
+      "label": "$(-2, 5)$",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$(-2, -5)$",
-      "correct": false
+      "label": "$(2, 5)$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "This equation is written in vertex form. Recall which two numbers in that form give the coordinates of the vertex.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Here $h = 2$ and $k = 5$, so the vertex is $(2, 5)$, which is choice B."
+      "text": "Here $h = 2$ and $k = 5$, so the vertex is $(2, 5)$, which is choice D."
     }
   ],
   "learningObjective": "Read the vertex directly from vertex form.",
@@ -52,7 +52,7 @@
   "explanation": [
     "Vertex form is $y = a(x - h)^2 + k$, and the vertex of such a graph is the point $(h, k)$.",
     "The bracket is $(x - 2)$, so $h = 2$. The sign inside the bracket is the opposite of the sign of the coordinate.",
-    "The number added outside the square is $k = 5$, so the vertex is $(2, 5)$, which is choice B."
+    "The number added outside the square is $k = 5$, so the vertex is $(2, 5)$, which is choice D."
   ],
   "alternativeExplanations": [
     {

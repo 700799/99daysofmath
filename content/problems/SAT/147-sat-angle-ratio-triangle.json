@@ -49,7 +49,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "x = 30 is the solved variable, offered as if it were an angle; the LARGEST angle is 3x.",
+        "x = 30 is the smallest angle, and it is easy to stop there. The LARGEST angle is 3x.",
         "Ratio problems end with a translation step: parts back into quantities. The answer is 3(30) = 90 degrees, and the check 30+60+90 = 180 seals it."
       ]
     }

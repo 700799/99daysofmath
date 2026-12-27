@@ -3,71 +3,69 @@
   "domain": "6.RP",
   "unit": 1,
   "orderInUnit": 2,
-  "standard": "6.RP.A.3",
+  "standard": "6.RP.A.1",
   "difficulty": 1,
-  "prompt": "A fraction bar is divided into $8$ equal parts. Three parts are shaded. What fraction of the bar is shaded? Write your answer as a fraction in the form $a/b$.",
-  "diagram": {
-    "kind": "svg-asset",
-    "src": "diagrams/_primitives/fraction-bar.svg",
-    "alt": "Fraction bar split into 8 equal parts with 3 shaded"
-  },
-  "answerType": "fraction",
-  "primaryAnswer": "3/8",
-  "alternativeAnswers": [
-    "0.375"
+  "prompt": "At a shelter there are $2$ dogs for every $3$ cats. What is the ratio of **cats to dogs**?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "Two of the choices use the right numbers. Think about which animal the question names first.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Two of the choices use the right numbers. Think about which animal the question names first."
+    },
+    {
+      "level": "guide",
+      "text": "The question says \"cats to dogs\", so the number that goes with cats is written first and the number for dogs is second."
+    },
+    {
+      "level": "reveal",
+      "text": "There are $3$ cats for every $2$ dogs, so cats to dogs is $3 : 2$, choice B."
+    }
   ],
-  "acceptanceMode": "normalized",
-  "hint": "A fraction has two jobs: the bottom number counts all the equal parts, and the top number counts the parts you care about.",
   "explanation": [
-    "The denominator names how many equal parts make the whole bar, and the bar has $8$ of them.",
-    "The numerator counts the parts being described, and $3$ parts are shaded.",
-    "Put shaded over total to get $\\frac{3}{8}$. It cannot be simplified because $3$ and $8$ share no factor except $1$.",
-    "The shaded fraction of the bar is $\\frac{3}{8}$."
+    "\"For every\" is ratio language, so $2$ dogs for every $3$ cats compares the two groups.",
+    "The question asks for cats to dogs, so the cats' number, $3$, has to come first.",
+    "The dogs' number, $2$, comes second, which gives $3 : 2$.",
+    "Choice A is dogs to cats, and choices C and D use $5$, which is a total. The answer is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "As a decimal",
+      "title": "Draw one group",
       "steps": [
-        "A fraction is also a division, so the shaded amount $\\frac{3}{8}$ means $3 \\div 8$.",
-        "One eighth of the bar is $1 \\div 8 = 0.125$, so three eighths is $3 \\times 0.125 = 0.375$.",
-        "The decimal $0.375$ names the same shaded amount as the fraction $\\frac{3}{8}$."
-      ]
-    },
-    {
-      "title": "As a percent",
-      "steps": [
-        "Each of the $8$ equal parts is $100\\% \\div 8 = 12.5\\%$ of the whole bar.",
-        "Three parts are shaded, so the shaded share is $3 \\times 12.5\\% = 37.5\\%$.",
-        "A share of $37.5\\%$ is less than half the bar, which fits the fraction $\\frac{3}{8}$."
-      ]
-    },
-    {
-      "title": "Ratio of shaded to unshaded",
-      "steps": [
-        "Count both kinds of parts: $3$ are shaded and $8 - 3 = 5$ are not shaded.",
-        "The ratio of shaded to unshaded is $3 : 5$, but that compares one part with the other part.",
-        "A fraction of the bar compares shaded with **all** the parts, and $3 + 5 = 8$, so the answer is $\\frac{3}{8}$."
+        "Draw the smallest group: C C C for the cats and D D for the dogs.",
+        "Count in the order the question asks: first the cats, $3$, and then the dogs, $2$.",
+        "The counts in that order are $3 : 2$, choice B."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "ratios",
-    "fractions"
+    "ratio",
+    "language"
   ],
   "estimatedSeconds": 40,
-  "hints": [
+  "choices": [
     {
-      "level": "nudge",
-      "text": "A fraction has two jobs: the bottom number counts all the equal parts, and the top number counts the parts you care about."
+      "id": "A",
+      "label": "$2 : 3$",
+      "correct": false
     },
     {
-      "level": "guide",
-      "text": "The bar has $8$ equal parts, so $8$ goes on the bottom. Put the number of shaded parts on top."
+      "id": "B",
+      "label": "$3 : 2$",
+      "correct": true
     },
     {
-      "level": "reveal",
-      "text": "Three of the eight parts are shaded, so the fraction is $\\frac{3}{8}$, written $3/8$."
+      "id": "C",
+      "label": "$3 : 5$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$2 : 5$",
+      "correct": false
     }
   ]
 }

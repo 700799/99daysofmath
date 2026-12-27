@@ -3,64 +3,54 @@
   "domain": "6.NS",
   "unit": 9,
   "orderInUnit": 10,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.7.c",
   "difficulty": 3,
-  "prompt": "A submarine dives to $-250$ ft, then rises $75$ ft. **How far from sea level** is the submarine now?",
+  "prompt": "Evaluate $-(-10) - |-4|$.",
   "answerType": "numeric",
-  "primaryAnswer": "175",
-  "alternativeAnswers": [
-    "175 ft"
-  ],
+  "primaryAnswer": "6",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "This takes two steps. Find where the submarine ends up, then ask how far that position is from sea level, which is $0$.",
+  "hint": "One piece needs the mirror and the other needs the ruler. Decide which is which before you combine them.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try smaller numbers: dive to $-5$ ft and rise $2$ ft. You end at $-3$ ft, which is $3$ ft from sea level. Use the same two steps here."
+      "text": "Try $-(-3) + |-2|$ first. The opposite of $-3$ is $3$ and $|-2|$ is $2$, so the total is $5$. Work out each piece the same way here."
     },
     {
       "level": "nudge",
-      "text": "This takes two steps. Find where the submarine ends up, then ask how far that position is from sea level, which is $0$."
+      "text": "One piece needs the mirror and the other needs the ruler. Decide which is which before you combine them."
     },
     {
       "level": "guide",
-      "text": "The new position is $-250 + 75$. Because $75$ is less than $250$, the submarine is still below sea level. The distance from sea level is the absolute value of the position."
+      "text": "$-(-10)$ is the opposite of $-10$. $|-4|$ is the distance from $-4$ to zero. Find both values, then subtract the second from the first."
     },
     {
       "level": "reveal",
-      "text": "$-250 + 75 = -175$ and $|-175| = 175$, so the submarine is $175$ ft from sea level."
+      "text": "$-(-10) = 10$ and $|-4| = 4$, so the value is $10 - 4 = 6$."
     }
   ],
   "explanation": [
-    "Rising $75$ ft means adding $75$ to the starting position: $-250 + 75$.",
-    "The rise is smaller than the depth, so the submarine stays below sea level at $-(250 - 75) = -175$ ft.",
-    "Sea level is $0$, so the distance from sea level is the absolute value of the position: $|-175|$.",
-    "$|-175| = 175$, so the submarine is $175$ ft from sea level."
+    "The first piece, $-(-10)$, asks for the opposite of $-10$, which is $10$.",
+    "The second piece, $|-4|$, asks how far $-4$ is from zero, which is $4$ units.",
+    "Put the two values back into the expression, keeping the minus sign between them: $10 - 4$.",
+    "Subtract to finish: $10 - 4 = 6$. The value of the expression is $6$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Use a story",
       "steps": [
-        "Test the answer by undoing the move: a submarine $175$ ft from sea level and still under water is at $-175$ ft.",
-        "Dive back down the $75$ ft that it rose: $-175 - 75 = -250$, which is the depth the problem started with.",
-        "The starting depth matches, so the submarine is $175$ ft from sea level."
-      ]
-    },
-    {
-      "title": "Work with depth only",
-      "steps": [
-        "Treat depth as a positive amount, so the submarine starts $250$ ft under the surface.",
-        "Rising $75$ ft brings it closer to the surface, leaving a depth of $250 - 75 = 175$ ft.",
-        "The submarine has not reached the surface, so its distance from sea level is that depth, $175$ ft."
+        "Being let off a $10$ dollar debt is the opposite of owing $10$ dollars, so it is worth $10$ dollars to you.",
+        "A debt of $4$ dollars has size $4$, and you use $4$ of your dollars to pay it.",
+        "You have $10 - 4 = 6$ dollars left, so the value is $6$."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
     "integer",
-    "absolute-value",
-    "word"
+    "opposite",
+    "absolute-value"
   ],
-  "estimatedSeconds": 90
+  "estimatedSeconds": 75
 }

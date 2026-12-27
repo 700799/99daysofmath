@@ -3,50 +3,49 @@
   "domain": "6.NS",
   "unit": 7,
   "orderInUnit": 7,
-  "standard": "6.NS.B.3",
+  "standard": "6.NS.B.2",
   "difficulty": 2,
-  "prompt": "Compute $0.4 \\times 0.05$.",
+  "prompt": "Compute $4{,}005 - 1{,}268$.",
   "answerType": "numeric",
-  "primaryAnswer": "0.02",
+  "primaryAnswer": "2737",
   "alternativeAnswers": [
-    ".02",
-    "0.020"
+    "2,737"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Multiply the digits as if there were no decimal points. The total number of decimal places in the two factors goes into the product.",
+  "hint": "The tens and hundreds digits on top are both zero, so they have nothing to lend at first. Where can the borrow start?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Multiply the digits as if there were no decimal points. The total number of decimal places in the two factors goes into the product."
+      "text": "The tens and hundreds digits on top are both zero, so they have nothing to lend at first. Where can the borrow start?"
     },
     {
       "level": "guide",
-      "text": "Work out $4 \\times 5$. Then count places: $0.4$ has one and $0.05$ has two, so the product needs three decimal places. You may need a zero in front as a placeholder."
+      "text": "Borrow from the $4$ thousands and pass it along. $4005$ becomes $3$ thousands, $9$ hundreds, $9$ tens and $15$ ones. Now subtract each column."
     },
     {
       "level": "reveal",
-      "text": "$4 \\times 5 = 20$, and with three decimal places this is $0.020$, which equals $0.02$."
+      "text": "The columns give $15 - 8 = 7$, $9 - 6 = 3$, $9 - 2 = 7$ and $3 - 1 = 2$, so the difference is $2737$."
     }
   ],
   "explanation": [
-    "Ignore the decimal points first and multiply the digits: $4 \\times 5 = 20$.",
-    "Count the decimal places in the factors: $0.4$ has $1$ and $0.05$ has $2$, for a total of $3$.",
-    "Write $20$ with three decimal places. A zero is needed in front as a placeholder, giving $0.020$.",
-    "The final zero can be dropped, so the product is $0.02$."
+    "Ones: $5 - 8$ is not possible, and the tens and hundreds are zeros, so the borrow must come from the thousands.",
+    "Rename $4005$ as $3$ thousands, $9$ hundreds, $9$ tens and $15$ ones. The value is still the same.",
+    "Subtract column by column: $15 - 8 = 7$, then $9 - 6 = 3$, then $9 - 2 = 7$, then $3 - 1 = 2$.",
+    "The difference is $2737$. Check by adding back: $2737 + 1268 = 4005$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Write them as fractions",
+      "title": "Shift both numbers down",
       "steps": [
-        "Change each decimal into a fraction: $0.4 = \\frac{4}{10}$ and $0.05 = \\frac{5}{100}$.",
-        "Multiply the tops and multiply the bottoms: $\\frac{4}{10} \\times \\frac{5}{100} = \\frac{20}{1000}$.",
-        "Dividing the top and bottom by $10$ gives $\\frac{2}{100}$, and two hundredths is written $0.02$."
+        "Taking the same amount from both numbers keeps their difference the same, so subtract $6$ from each.",
+        "The problem turns into $3999 - 1262$, which needs no borrowing in any column.",
+        "Subtract each column to get $3999 - 1262 = 2737$, the same difference."
       ]
     }
   ],
   "tags": [
-    "decimal",
-    "multiply"
+    "subtract",
+    "multi-digit"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 65
 }

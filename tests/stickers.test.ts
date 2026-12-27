@@ -119,9 +119,9 @@ describe('checkAllEarning — accuracy family', () => {
 });
 
 describe('checkAllEarning — mastery family', () => {
-  it('awards mastery-6.RP when all 10 units in 6.RP completed at ≥ 2 stars', () => {
+  it('awards mastery-6.RP when all 11 units in 6.RP completed at ≥ 2 stars', () => {
     const counts = blankDomainCounts();
-    counts['6.RP'] = 10;
+    counts['6.RP'] = 11;
     const earned = checkAllEarning({
       ...baseCtx(),
       byDomainUnitsCompleted: counts,

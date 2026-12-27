@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "TRIG.GRAPH.3",
   "difficulty": 3,
-  "prompt": "If $\\sec\\theta = -2$ and $\\theta$ is in the third quadrant, find the exact value of $\\tan\\theta$. Write it using \"sqrt\".",
+  "prompt": "If $\\sec\\theta = -2$ and $\\theta$ is in the third quadrant, find the exact value of $\\tan\\theta$. Write it using \"sqrt\", for example \"-sqrt(2)/2\".",
   "answerType": "expression",
   "primaryAnswer": "sqrt(3)",
   "alternativeAnswers": [
@@ -23,7 +23,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up in Quadrant I with $\\sec\\theta = 2$: flipping gives $\\cos\\theta = \\frac{1}{2}$, so $\\sin\\theta = \\frac{\\sqrt{3}}{2}$ and $\\tan\\theta = \\sqrt{3}$. Yours is the same triangle with both signs negative."
+      "text": "Warm up in Quadrant II with $\\sec\\theta = -\\sqrt{2}$: flipping gives $\\cos\\theta = -\\frac{\\sqrt{2}}{2}$, so $\\sin\\theta = +\\frac{\\sqrt{2}}{2}$ and $\\tan\\theta = -1$. Take the same three steps here, but check the signs for Quadrant III."
     },
     {
       "level": "guide",

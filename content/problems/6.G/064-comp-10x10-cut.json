@@ -35,11 +35,12 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Split what is left",
       "steps": [
-        "Put the removed rectangle back and see if the square is whole again.",
-        "The removed piece has area $4 \\times 3 = 12$, and adding it back gives $88 + 12 = 100$.",
-        "A $10$ by $10$ square has area $100$, which matches, so the area remaining is $88$ square units."
+        "Picture the $4 \\times 3$ rectangle cut from a corner, $4$ wide and $3$ tall. The area left is the same wherever it is removed.",
+        "Below the cut is a full strip $10$ wide and $10 - 3 = 7$ tall, with area $10 \\times 7 = 70$.",
+        "Beside the cut is a piece $10 - 4 = 6$ wide and $3$ tall, with area $6 \\times 3 = 18$.",
+        "Together the two pieces cover $70 + 18 = 88$ square units."
       ]
     }
   ],

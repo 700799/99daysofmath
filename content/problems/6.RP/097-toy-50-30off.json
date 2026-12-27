@@ -3,69 +3,57 @@
   "domain": "6.RP",
   "unit": 10,
   "orderInUnit": 7,
-  "standard": "6.RP.A.3.c",
+  "standard": "6.RP.A.3",
   "difficulty": 3,
-  "prompt": "A store discounts a \\$$50$ toy by $30\\%$. What is the **sale price**?",
+  "prompt": "A soup recipe for $6$ people uses $9$ cups of broth. How many cups of broth are needed for $15$ people?",
   "answerType": "numeric",
-  "primaryAnswer": "35",
+  "primaryAnswer": "22.5",
   "alternativeAnswers": [
-    "$35",
-    "$35.00"
+    "22 1/2",
+    "45/2",
+    "22.5 cups"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The discount is a percent of the toy's price. Find that amount in dollars, then take it off.",
+  "hint": "The recipe must keep the same ratio of broth to people. How many times bigger is the new group?",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try a friendlier discount first: what is $10\\%$ of the toy's price? A $30\\%$ discount is three of those."
+      "text": "Shrink the recipe first: how much broth would $3$ people need?"
     },
     {
       "level": "nudge",
-      "text": "The discount is a percent of the toy's price. Find that amount in dollars, then take it off."
+      "text": "The recipe must keep the same ratio of broth to people. How many times bigger is the new group?"
     },
     {
       "level": "guide",
-      "text": "$10\\%$ of $50$ is $5$ dollars, so $30\\%$ is $3 \\times 5 = 15$ dollars. Subtract that discount from $50$."
+      "text": "The scale factor is $15 \\div 6 = 2.5$. Multiply the $9$ cups of broth by the same factor."
     },
     {
       "level": "reveal",
-      "text": "$50 - 15 = 35$, so the sale price is $35$ dollars."
+      "text": "$9 \\times 2.5 = 22.5$, so $15$ people need $22.5$ cups of broth."
     }
   ],
   "explanation": [
-    "Find $10\\%$ of the price by dividing by $10$: $50 \\div 10 = 5$ dollars.",
-    "$30\\%$ is three times as much, so the discount is $3 \\times 5 = 15$ dollars.",
-    "A discount is subtracted from the price: $50 - 15 = 35$.",
-    "The sale price of the toy is $35$ dollars."
+    "Divide new by old to find the scale factor: $15 \\div 6 = 2.5$.",
+    "Every ingredient grows by the same factor, so the broth is $9 \\times 2.5$ cups.",
+    "Two times $9$ is $18$, and half of $9$ is $4.5$, so the product is $18 + 4.5 = 22.5$.",
+    "The soup for $15$ people needs $22.5$ cups of broth."
   ],
   "alternativeExplanations": [
     {
-      "title": "Pay 70% directly",
+      "title": "Go down to three people",
       "steps": [
-        "A discount of $30\\%$ from the full $100\\%$ leaves $70\\%$ to pay.",
-        "Ten percent of $50$ dollars is $5$ dollars, so $70\\%$ is $7 \\times 5$ dollars.",
-        "That is $35$, so the sale price is $35$ dollars."
-      ]
-    },
-    {
-      "title": "Discount per ten dollars",
-      "steps": [
-        "Thirty percent off means $3$ dollars come off every $10$ dollars of the price.",
-        "So you pay $7$ dollars for each $10$ dollars, and the toy's price holds five tens.",
-        "Five lots of $7$ dollars make $35$ dollars, the sale price."
+        "Halve the recipe: $3$ people need $9 \\div 2 = 4.5$ cups of broth.",
+        "Fifteen people is five groups of $3$ people.",
+        "Five groups need $5 \\times 4.5 = 22.5$ cups of broth."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "percent",
-    "discount"
+    "ratio",
+    "recipe",
+    "scaling"
   ],
-  "estimatedSeconds": 75,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "30 percent grid",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" role=\"img\"><rect x=\"20\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"74\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"92\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"110\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/></svg>"
-  }
+  "estimatedSeconds": 75
 }

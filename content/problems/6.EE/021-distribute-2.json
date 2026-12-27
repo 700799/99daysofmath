@@ -5,7 +5,7 @@
   "orderInUnit": 1,
   "standard": "6.EE.A.3",
   "difficulty": 1,
-  "prompt": "Use the distributive property: $3(x + 4)$.",
+  "prompt": "Use the distributive property to expand $3(x + 4)$. Write your answer like $2x + 9$.",
   "answerType": "short-text",
   "primaryAnswer": "3x+12",
   "alternativeAnswers": [

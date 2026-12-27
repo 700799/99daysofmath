@@ -3,66 +3,54 @@
   "domain": "6.RP",
   "unit": 8,
   "orderInUnit": 10,
-  "standard": "6.RP.A.3",
+  "standard": "6.RP.A.2",
   "difficulty": 3,
-  "prompt": "A trail-mix recipe uses peanuts and raisins in the ratio $3 : 2$. To make a batch with $12$ cups of peanuts, how many cups of raisins are needed?",
+  "prompt": "Brand A costs \\$$3$ for $10$ ounces of cereal. Brand B costs \\$$4$ for $16$ ounces. How many **cents per ounce** cheaper is Brand B?",
   "answerType": "numeric",
-  "primaryAnswer": "8",
-  "alternativeAnswers": [],
+  "primaryAnswer": "5",
+  "alternativeAnswers": [
+    "5 cents"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Peanuts and raisins must grow together to keep the mix the same. How many times larger is this batch's peanut amount than the ratio's peanut number?",
+  "hint": "The boxes are different sizes, so the totals of $3$ and $4$ dollars do not tell you which is cheaper. Compare the cost of one ounce.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Start with a double batch: $6$ cups of peanuts would need $4$ cups of raisins. How many more doublings get you to $12$ cups of peanuts?"
+      "text": "Work on one brand at a time: what does one ounce of Brand A cost, in cents?"
     },
     {
       "level": "nudge",
-      "text": "Peanuts and raisins must grow together to keep the mix the same. How many times larger is this batch's peanut amount than the ratio's peanut number?"
+      "text": "The boxes are different sizes, so the totals of $3$ and $4$ dollars do not tell you which is cheaper. Compare the cost of one ounce."
     },
     {
       "level": "guide",
-      "text": "Peanuts are $3$ in the ratio and $12$ in the batch, and $12 \\div 3 = 4$. Multiply the raisin number, $2$, by the same $4$."
+      "text": "In cents, Brand A is $300 \\div 10$ and Brand B is $400 \\div 16$. Find both unit prices, then find how far apart they are."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 4 = 8$, so the batch needs $8$ cups of raisins."
+      "text": "Brand A is $30$ cents and Brand B is $25$ cents per ounce, and $30 - 25 = 5$, so Brand B is $5$ cents per ounce cheaper."
     }
   ],
   "explanation": [
-    "The ratio peanuts to raisins is $3 : 2$, and the batch must be an equivalent ratio.",
-    "Find the scale factor from the peanuts: $12 \\div 3 = 4$.",
-    "Multiply the raisins by the same factor, since both parts scale together: $2 \\times 4 = 8$.",
-    "The batch needs $8$ cups of raisins, and $12 : 8$ simplifies to $3 : 2$."
+    "Change dollars to cents so the division is easier: $3$ dollars is $300$ cents and $4$ dollars is $400$ cents.",
+    "Brand A costs $300 \\div 10 = 30$ cents for each ounce.",
+    "Brand B costs $400 \\div 16 = 25$ cents for each ounce.",
+    "Subtract the unit prices: $30 - 25 = 5$, so Brand B is $5$ cents per ounce cheaper."
   ],
   "alternativeExplanations": [
     {
-      "title": "Use a proportion",
+      "title": "Buy eighty ounces of each",
       "steps": [
-        "Write peanuts over raisins both ways and set them equal: $\\frac{3}{2} = \\frac{12}{r}$.",
-        "Cross-multiply, because equal fractions have equal cross products: $3r = 2 \\times 12 = 24$.",
-        "Divide both sides by $3$ to find $r = 8$, so $8$ cups of raisins are needed."
-      ]
-    },
-    {
-      "title": "Build a ratio table",
-      "steps": [
-        "List batches by adding $3$ cups of peanuts and $2$ cups of raisins each time.",
-        "The rows are $3$ and $2$, then $6$ and $4$, then $9$ and $6$, then $12$ and $8$.",
-        "The row with $12$ cups of peanuts has $8$ cups of raisins."
+        "Both sizes go into $80$ ounces: $8$ boxes of Brand A or $5$ boxes of Brand B.",
+        "Brand A would cost $8 \\times 3 = 24$ dollars, and Brand B would cost $5 \\times 4 = 20$ dollars.",
+        "Brand B saves $4$ dollars on $80$ ounces, and $400 \\div 80 = 5$ cents for each ounce."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "ratio",
-    "recipe"
+    "unit-rate",
+    "unit-pricing"
   ],
-  "estimatedSeconds": 80,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 3 : 2",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"204\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"122\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">3</text><rect x=\"224\" y=\"30\" width=\"136\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"292\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">2</text></svg>"
-  }
+  "estimatedSeconds": 80
 }

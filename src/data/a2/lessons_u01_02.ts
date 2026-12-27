@@ -14,7 +14,7 @@ export const A2_LESSONS_U01_02: Lesson[] = [
       'The DOMAIN is the set of inputs the rule accepts and the RANGE is the set of outputs it produces. A square root needs its inside to be zero or more, so √(x + 4) has domain x ≥ −4.',
       'Four PARENT FUNCTIONS: the line y = x, the parabola y = x², the V shape y = |x| and the half curve y = √x. Each passes through (0, 0) and (1, 1).',
       'In g(x) = a·f(x − h) + k the graph of f shifts right h and up k, and is stretched vertically by |a|. A negative a also reflects it in the x-axis. Watch the sign: (x + 3) means h = −3, a shift LEFT 3.',
-      'The INVERSE f⁻¹ undoes f: if f(2) = 4 then f⁻¹(4) = 2. To find it, write y = f(x), swap x and y, and solve for y. Its graph is the graph of f reflected in the line y = x.',
+      'The INVERSE f⁻¹ undoes f: if f(2) = 4 then f⁻¹(4) = 2. It is a function only when f never gives the same output twice, so x² needs a limit such as x ≥ 0. To find it, write y = f(x), swap x and y, and solve for y. Its graph is the graph of f reflected in the line y = x.',
     ],
     examples: [
       { q: 'Let f(x) = x² − 3x. Find f(−2).', steps: ['Replace each x with (−2): f(−2) = (−2)² − 3(−2).', 'Square first: (−2)² = 4. Then multiply: −3(−2) = +6.', 'Add the parts: 4 + 6 = 10.'], answer: 'f(−2) = 10' },
@@ -37,7 +37,7 @@ export const A2_LESSONS_U01_02: Lesson[] = [
       'In vertex form the AXIS OF SYMMETRY is the line x = h. If a > 0 the parabola opens up and k is the minimum value. If a < 0 it opens down and k is the maximum value.',
       'COMPLETING THE SQUARE: x² + bx becomes a perfect square when you add (b ÷ 2)². In an area model, x² is a square, bx is two strips of width b ÷ 2, and (b ÷ 2)² is the missing corner. Example: x² + 6x + 9 = (x + 3)².',
       'To keep a function unchanged, add and subtract the same number: x² + 8x + 3 = (x² + 8x + 16) − 16 + 3 = (x + 4)² − 13. If a is not 1, factor it out of the x terms first, and remember that what you add inside is multiplied by a.',
-      'SOLVING BY SQUARE ROOTS: if (x − h)² = d then x = h ± √d. For a thrown ball with height h(t) = −5t² + 20t + 25, vertex form −5(t − 2)² + 45 gives the peak (45 m at 2 s), and setting the height to 0 gives the landing time (5 s).',
+      'SOLVING BY SQUARE ROOTS: if (x − h)² = d and d is not negative, then x = h ± √d. For a thrown ball with height h(t) = −5t² + 20t + 25, vertex form −5(t − 2)² + 45 gives the peak (45 m at 2 s), and setting the height to 0 gives the landing time (5 s).',
     ],
     examples: [
       { q: 'Write f(x) = x² + 8x + 3 in vertex form and name the vertex.', steps: ['Half of 8 is 4, and 4² = 16.', 'Add and subtract 16: (x² + 8x + 16) − 16 + 3.', 'Write the square and combine: (x + 4)² − 13.'], answer: '(x + 4)² − 13, vertex (−4, −13)' },

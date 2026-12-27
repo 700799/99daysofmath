@@ -7,16 +7,16 @@ import type { Figure } from '../index.js';
 
 const SPECS: Record<string, Figure> = {
   // ── U1 · points, lines and segments ──
-  'GEO.001': { kind: 'segment', variant: 'between', points: ['A', 'B', 'C'], parts: ['7 m', '5 m'], whole: '?' },
+  'GEO.001': { kind: 'segment', variant: 'between', points: ['A', 'B', 'C'], parts: ['7 m', '5 m'], whole: '?', split: [0, 0.583, 1] },
   'GEO.002': { kind: 'segment', variant: 'notation', caption: 'three ways to name a piece of a line' },
   'GEO.003': { kind: 'segment', variant: 'numberline', range: [0, 14], at: [{ x: 3, label: 'anchor' }, { x: 11, label: 'anchor' }], midLabel: '?' },
   'GEO.004': { kind: 'segment', variant: 'numberline', range: [-6, 8], at: [{ x: -4, label: 'marker' }, { x: 6, label: 'marker' }], span: '? units' },
   'GEO.005': { kind: 'segment', variant: 'between', points: ['A', 'B', 'C'], parts: ['2x', 'x + 5'], whole: '20' },
   'GEO.006': { kind: 'segment', variant: 'numberline', range: [0, 18], at: [{ x: 2, label: 'anchor' }, { x: 9, label: 'midpoint', color: '#10B981' }], caption: 'where is the other anchor?' },
   'GEO.007': { kind: 'segment', variant: 'between', points: ['P', 'Q', 'R'], caption: 'three stakes on one straight line' },
-  'GEO.008': { kind: 'segment', variant: 'rays', caption: 'same endpoint, opposite directions' },
+  'GEO.008': { kind: 'segment', variant: 'between', points: ['A', 'B', 'C'], caption: 'mile markers on one straight highway' },
   'GEO.009': { kind: 'segment', variant: 'between', points: ['A', 'M', 'B'], parts: ['3x − 1', 'x + 9'], mid: true, whole: '?' },
-  'GEO.010': { kind: 'segment', variant: 'between', points: ['P', 'Q', 'R'], parts: ['2x + 1', 'x − 3'], whole: '25 m' },
+  'GEO.010': { kind: 'segment', variant: 'between', points: ['P', 'Q', 'R'], parts: ['2x + 1', 'x − 3'], whole: '25 m', split: [0, 0.76, 1] },
 
 
   // ── U2 · angle pairs ──
@@ -33,26 +33,26 @@ const SPECS: Record<string, Figure> = {
 
   // ── U3 · parallel lines and transversals ──
   'GEO.021': { kind: 'transversal', angles: [{ at: 'U', q: 'NE', label: '72°' }, { at: 'L', q: 'NE', label: '?' }] },
-  'GEO.022': { kind: 'transversal', angles: [{ at: 'U', q: 'SW', label: '105°' }, { at: 'L', q: 'NW', label: '?' }] },
+  'GEO.022': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '105°' }, { at: 'L', q: 'NE', label: '?' }] },
   'GEO.023': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '1' }, { at: 'L', q: 'NW', label: '2' }], caption: 'between the lines, on opposite sides' },
   'GEO.024': { kind: 'transversal', angles: [{ at: 'U', q: 'NW', label: '118°' }, { at: 'L', q: 'SE', label: '?' }] },
   'GEO.025': { kind: 'transversal', angles: [{ at: 'U', q: 'NE', label: '(5x − 20)°' }, { at: 'L', q: 'NE', label: '(3x + 10)°' }] },
-  'GEO.026': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '(2x + 10)°' }, { at: 'L', q: 'NE', label: '(3x + 20)°' }] },
-  'GEO.027': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '63°' }, { at: 'L', q: 'NW', label: '63°' }], parallel: false },
+  'GEO.026': { kind: 'transversal', angles: [{ at: 'U', q: 'SW', label: '(2x + 10)°' }, { at: 'L', q: 'NW', label: '(3x + 20)°' }] },
+  'GEO.027': { kind: 'transversal', angles: [{ at: 'U', q: 'SW', label: '1' }, { at: 'U', q: 'SE', label: '2' }, { at: 'L', q: 'NW', label: '3' }, { at: 'L', q: 'NE', label: '4' }], parallel: false, caption: 'the four interior angles' },
   'GEO.028': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '1' }, { at: 'L', q: 'NE', label: '2' }], caption: 'between the lines, same side, adding to 180°' },
   'GEO.029': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '(3x + 15)°' }, { at: 'L', q: 'NE', label: '(2x + 25)°' }] },
-  'GEO.030': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '78°' }, { at: 'L', q: 'NE', label: '78°' }], parallel: false },
+  'GEO.030': { kind: 'transversal', angles: [{ at: 'U', q: 'SE', label: '78°' }, { at: 'L', q: 'NE', label: '78°' }], parallel: false, caption: 'not drawn to scale' },
 
   // ── U4 · reasoning and proof ──
-  'GEO.031': { kind: 'logic', variant: 'conditional', p: 'it rains on Saturday', q: 'the inspection is postponed', mark: 'p' },
-  'GEO.032': { kind: 'logic', variant: 'converse', p: 'a figure is a square', q: 'it is a rectangle' },
+  'GEO.031': { kind: 'logic', variant: 'conditional', p: 'it rains on Saturday', q: 'the bridge inspection is postponed', plain: true },
+  'GEO.032': { kind: 'logic', variant: 'converse', p: 'a figure is a square', q: 'it is a rectangle', plain: true },
   'GEO.033': { kind: 'shapes', items: [{ shape: 'square', name: 'square', mark: 'yes' }, { shape: 'rhombus', name: 'rhombus', mark: 'no' }], caption: 'both have four equal sides — only one is a square' },
   'GEO.034': { kind: 'logic', variant: 'counterexample', claim: 'if a number divides by 3, it divides by 6', items: ['?'] },
-  'GEO.035': { kind: 'logic', variant: 'contrapositive', p: 'a shape is a square', q: 'it has four sides' },
+  'GEO.035': { kind: 'logic', variant: 'conditional', p: 'a shape is a square', q: 'it has four sides', plain: true, caption: 'the original statement' },
   'GEO.036': { kind: 'congruence', variant: 'shared', caption: 'the two triangles share side BD' },
   'GEO.037': { kind: 'logic', variant: 'chain', items: ['AB', 'CD', 'EF'], caption: 'so the first equals the last' },
   'GEO.038': { kind: 'logic', variant: 'steps', items: ['given: 3x − 7 = 20', 'add 7 to both sides: 3x = 27', 'divide both sides by 3: x = ?'] },
-  'GEO.039': { kind: 'logic', variant: 'inverse', p: 'a road is icy', q: 'the bridge is closed' },
+  'GEO.039': { kind: 'logic', variant: 'conditional', p: 'a road is icy', q: 'the bridge is closed', plain: true, caption: 'the original statement' },
   'GEO.040': { kind: 'logic', variant: 'counterexample', claim: 'if x² = 36, then x = 6', items: ['x = ?'] },
 
   // ── U5 · triangle congruence ──
@@ -60,12 +60,12 @@ const SPECS: Record<string, Figure> = {
   'GEO.042': { kind: 'congruence', variant: 'sss', labels: { left: 'truss 1', right: 'truss 2' }, caption: 'all three sides match' },
   'GEO.043': { kind: 'congruence', variant: 'asa', labels: { left: 'plot 1', right: 'plot 2' }, caption: 'two angles and the side between them' },
   'GEO.044': { kind: 'congruence', variant: 'hl', labels: { left: 'ramp 1', right: 'ramp 2' }, caption: 'right angle, hypotenuse, one leg' },
-  'GEO.045': { kind: 'congruence', variant: 'aaa', ok: false, caption: 'same three angles, but any size at all' },
+  'GEO.045': { kind: 'congruence', variant: 'angles', caption: 'which matching parts are not enough?' },
   'GEO.046': { kind: 'congruence', variant: 'aas', labels: { left: 'panel 1', right: 'panel 2' }, caption: 'the side is not between the two angles' },
   'GEO.047': { kind: 'congruence', variant: 'cpctc', labels: { b: 'AC', e: 'DF' }, caption: 'congruent by SAS — so what about AC and DF?' },
   'GEO.048': { kind: 'congruence', variant: 'angles', labels: { A: '55°', B: '65°', F: '?', left: '△ABC', right: '△DEF' } },
   'GEO.049': { kind: 'congruence', variant: 'shared', caption: 'AB = CB, AD = CD, and BD is in both' },
-  'GEO.050': { kind: 'congruence', variant: 'ssa', ok: false, caption: 'the angle is not between the two sides' },
+  'GEO.050': { kind: 'congruence', variant: 'ssa', caption: 'the angle is not between the two sides' },
 
   // ── U6 · triangle angles ──
   'GEO.051': { kind: 'triangle', shape: { A: 40, B: 75, c: 10 }, labels: { A: '40°', B: '75°', C: '?' } },
@@ -74,10 +74,10 @@ const SPECS: Record<string, Figure> = {
   'GEO.054': { kind: 'triangle', shape: { A: 50, C: 60, b: 10 }, labels: { A: '50°', C: '60°' }, exterior: { at: 'B', label: '?' } },
   'GEO.055': { kind: 'triangle', shape: { A: 52, B: 52, c: 10 }, labels: { A: '52°', B: '52°', C: '?' }, equal: ['a', 'b'] },
   'GEO.056': { kind: 'triangle', shape: { a: 14, b: 12, c: 18 }, labels: { c: '?' }, midsegment: '9 in' },
-  'GEO.057': { kind: 'shape', variant: 'no-triangle', labels: { a: '4', b: '5', c: '9' }, dims: { a: 4, b: 5, c: 9 } },
+  'GEO.057': { kind: 'triangle', shape: { a: 9, b: 7, c: 11 }, labels: { a: 'board 2', b: 'board 1', c: 'board 3' } },
   'GEO.058': { kind: 'triangle', shape: { A: 50, C: 50, b: 10 }, labels: { A: '(2x + 10)°', C: '(x + 30)°' }, exterior: { at: 'B', label: '(5x)°' } },
   'GEO.059': { kind: 'triangle', shape: { a: 7, b: 12, C: 80 }, labels: { a: '7 ft', b: '12 ft', c: '?' } },
-  'GEO.060': { kind: 'triangle', shape: { a: 10, c: 10, B: 70 }, labels: { A: '?' }, equal: ['b', 'c'], exterior: { at: 'B', label: '125°' } },
+  'GEO.060': { kind: 'triangle', shape: { b: 10, c: 10, A: 70 }, labels: { A: '?' }, equal: ['b', 'c'], exterior: { at: 'B', label: '125°' } },
 
   // ── U7 · similarity ──
   'GEO.061': { kind: 'similar', variant: 'angles', labels: { caption: 'two pairs of matching angles' } },
@@ -112,7 +112,7 @@ const SPECS: Record<string, Figure> = {
   'GEO.086': { kind: 'right', opp: '120 ft', adj: '?', depression: '25°', shape: { opp: 120, adj: 257 }, ground: true },
   'GEO.087': { kind: 'right', hyp: '80 ft', opp: '?', angle: '40°', shape: { opp: 0.84, adj: 1 }, ground: true },
   'GEO.088': { kind: 'right', opp: '12 ft', hyp: '?', angle: '65°', shape: { opp: 2.14, adj: 1 }, ground: true },
-  'GEO.089': { kind: 'right', adj: '150 ft', opp: '?', angle: '32°', shape: { opp: 0.625, adj: 1 }, ground: true, eye: '5 ft' },
+  'GEO.089': { kind: 'right', adj: '150 ft', angle: '32°', shape: { opp: 0.625, adj: 1 }, ground: true, eye: '5 ft', whole: '?' },
   'GEO.090': { kind: 'right', opp: '2 ft', adj: '24 ft', angle: '?', shape: { opp: 2, adj: 24 }, ground: true },
 
   // ── U10 · polygons and quadrilaterals ──
@@ -137,7 +137,7 @@ const SPECS: Record<string, Figure> = {
   'GEO.107': { kind: 'circle', variant: 'tangent', labels: { r: '8', op: '17', pt: '?' } },
   'GEO.108': { kind: 'circle', variant: 'cyclic', labels: { W: '95°', Y: '?' } },
   'GEO.109': { kind: 'sector', deg: 140, r: '15 ft', angle: '140°', shade: true, area: '?' },
-  'GEO.110': { kind: 'sector', deg: 40, r: '9 in', angle: '40°', arc: '?', shade: true },
+  'GEO.110': { kind: 'sector', deg: 40, r: '9 in', angle: '40°', arc: 'crust', shade: true },
 
   // ── U12 · area ──
   'GEO.111': { kind: 'shape', variant: 'triangle', labels: { b: '14 in', h: '9 in', area: 'area = ?' }, dims: { b: 14, h: 9 } },
@@ -154,14 +154,14 @@ const SPECS: Record<string, Figure> = {
   // ── U13 · surface area and volume ──
   'GEO.121': { kind: 'solid', variant: 'prism', dims: { l: 5, w: 4, h: 3 }, labels: { l: '5 ft', w: '4 ft', h: '3 ft', v: 'V = ?' } },
   'GEO.122': { kind: 'solid', variant: 'cylinder', labels: { r: '3 in', h: '10 in', v: 'V = ?' } },
-  'GEO.123': { kind: 'net', variant: 'cube', labels: { title: 'the gift box, unfolded', count: '6 × (4 × 4)' }, caption: 'paper = the area of all six faces' },
+  'GEO.123': { kind: 'net', variant: 'cube', labels: { title: 'the gift box, unfolded', count: 'edge = 4 in' }, caption: 'the paper has to cover every face' },
   'GEO.124': { kind: 'solid', variant: 'cone', labels: { r: '3 in', h: '8 in', v: 'V = ?' } },
   'GEO.125': { kind: 'solid', variant: 'sphere', labels: { r: '6 in', v: 'V = ?' } },
   'GEO.126': { kind: 'solid', variant: 'cylinder', labels: { r: '4 ft', h: '10 ft', v: 'V = ?' } },
   'GEO.127': { kind: 'solid', variant: 'scale', dims: { k: 3 }, labels: { small: 'edge s', big: 'edge 3s', ask: 'every edge × 3' }, caption: 'surface area × ?' },
   'GEO.128': { kind: 'solid', variant: 'pyramid', labels: { s: '6 cm', h: '10 cm', v: 'V = ?' } },
   'GEO.129': { kind: 'solid', variant: 'cone-hemisphere', labels: { r: '3 in', h: '10 in', v: 'total volume = ?' } },
-  'GEO.130': { kind: 'solid', variant: 'two-cylinders', dims: { h1: 3, h2: 5 }, labels: { small: '3 in tall', big: '5 in tall', ask: 'small volume : large volume = ?' } },
+  'GEO.130': { kind: 'solid', variant: 'two-cylinders', dims: { h1: 3, h2: 5 }, labels: { small: '3 in tall', big: '5 in tall', ask: 'small volume : large volume = ?' }, caption: 'the same shape at two sizes' },
 
   // ── U14 · transformations on the coordinate plane ──
   'GEO.131': { kind: 'grid', points: [{ x: 2, y: 5, label: '(2, 5)' }, { x: 5, y: 1, label: '?' }], arrows: [{ from: 0, to: 1, label: 'right 3, down 4' }], range: { x: [-1, 7], y: [-1, 7] } },

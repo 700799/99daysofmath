@@ -59,7 +59,8 @@
       "steps": [
         "Multiplying by a fraction less than $1$ makes the answer smaller.",
         "Multiplying by exactly $1$ keeps it the same.",
-        "Multiplying by a number greater than $1$ makes it bigger."
+        "Multiplying by a number greater than $1$ makes it bigger.",
+        "Here the fraction is $\\frac{3}{4}$, which is less than $1$, so the paint is less than $6$ quarts. That is choice C."
       ]
     }
   ],

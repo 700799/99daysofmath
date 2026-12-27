@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "GEO.RT.1",
   "difficulty": 2,
-  "prompt": "A $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle has hypotenuse $12$. Write the exact length of the longer leg (the side opposite the $60^\\circ$ angle) in simplest radical form.",
+  "prompt": "A $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle has hypotenuse $12$. Write the exact length of the longer leg (the side opposite the $60^\\circ$ angle) in simplest radical form (for example, write $5\\sqrt{2}$ as 5sqrt(2)).",
   "answerType": "expression",
   "primaryAnswer": "6sqrt(3)",
   "alternativeAnswers": [

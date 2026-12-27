@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "6.EE.B.7",
   "difficulty": 3,
-  "prompt": "Tickets cost $4$ each. With \\$$24$, you bought some tickets. How many?",
+  "prompt": "Tickets cost \\$$4$ each. You spend exactly \\$$24$ on tickets. How many tickets do you buy?",
   "answerType": "numeric",
   "primaryAnswer": "6",
   "alternativeAnswers": [

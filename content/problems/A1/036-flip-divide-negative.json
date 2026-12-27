@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "A1.INEQ.A.1",
   "difficulty": 2,
-  "prompt": "Solve the inequality $-3x > 12$. Write your answer like \"x < -4\".",
+  "prompt": "Solve the inequality $-3x > 12$. Type it with $x$ first, in a form like \"x >= 7\" (that is only an example, not the answer).",
   "answerType": "short-text",
   "primaryAnswer": "x < -4",
   "alternativeAnswers": [

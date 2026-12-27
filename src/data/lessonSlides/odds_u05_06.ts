@@ -583,8 +583,8 @@ const ODDS_5: LessonSlide[] = [
     body: 'A game is a true 50-50, with no draw. Both teams are priced at decimal odds 1.90. Find the expected value of a 1-point stake on either team, and the average result over 200 such stakes.',
     steps: {
       steps: [
-        { tex: R`\frac{1}{1.90} \approx 0.526`, text: 'Find the break-even probability, which is the chance each price claims for its team.' },
-        { tex: R`0.526 + 0.526 = 1.053`, text: 'Add both sides: the total is over 1, and the extra 0.053 is the margin.' },
+        { tex: R`\frac{1}{1.90} \approx 0.5263`, text: 'Find the break-even probability, which is the chance each price claims for its team.' },
+        { tex: R`0.5263 + 0.5263 = 1.0526`, text: 'Add both sides: the total is over 1, and the extra, about 0.053, is the margin.' },
         { tex: R`0.5 \times 1.90 - 1 = -0.05`, text: 'Use the true chance of one half to find the expected value on either team.' },
         { tex: R`200 \times (-0.05) = -10`, text: 'Scale up to 200 stakes, where the law of large numbers makes the average show.' },
       ],

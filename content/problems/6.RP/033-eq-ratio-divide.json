@@ -5,42 +5,43 @@
   "orderInUnit": 3,
   "standard": "6.RP.A.1",
   "difficulty": 2,
-  "prompt": "Write $20 : 30$ as an equivalent ratio in **simplest form**.",
+  "prompt": "A class has $20$ boys and $30$ girls. What is the ratio of **boys to the whole class**, in simplest form?",
   "answerType": "short-text",
-  "primaryAnswer": "2:3",
+  "primaryAnswer": "2:5",
   "alternativeAnswers": [
-    "2 to 3",
-    "2 : 3"
+    "2 to 5",
+    "2 : 5",
+    "2/5"
   ],
-  "acceptanceMode": "normalized",
-  "hint": "Simplest form means the two parts share no factor bigger than $1$. What is the largest number that divides both parts?",
+  "acceptanceMode": "exact",
+  "hint": "Read what comes after the word \"to\". Is the class compared with another group, or with everyone together?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Simplest form means the two parts share no factor bigger than $1$. What is the largest number that divides both parts?"
+      "text": "Read what comes after the word \"to\". Is the class compared with another group, or with everyone together?"
     },
     {
       "level": "guide",
-      "text": "Both $20$ and $30$ can be divided by $10$, their greatest common factor. Divide each part by $10$."
+      "text": "The whole class is $20 + 30 = 50$ students, so boys to the whole class is $20 : 50$. Simplify by dividing both parts by $10$."
     },
     {
       "level": "reveal",
-      "text": "$20 \\div 10 = 2$ and $30 \\div 10 = 3$, so the simplest form is $2 : 3$."
+      "text": "Dividing gives $20 \\div 10 = 2$ and $50 \\div 10 = 5$, so the ratio of boys to the whole class is $2 : 5$."
     }
   ],
   "explanation": [
-    "A ratio is simplified by dividing both parts by their greatest common factor.",
-    "The greatest common factor of $20$ and $30$ is $10$, since both end in zero and $2$ and $3$ share nothing more.",
-    "Divide both parts by $10$ so the ratio stays equivalent: $20 \\div 10 = 2$ and $30 \\div 10 = 3$.",
-    "In simplest form the ratio is $2 : 3$."
+    "The question compares boys with the whole class, so this is a part-to-whole ratio.",
+    "The whole is not given, so add the two groups: $20 + 30 = 50$ students.",
+    "Write boys first and the whole second, in the order of the words: $20 : 50$.",
+    "Divide both parts by their greatest common factor, $10$, to get the simplest form $2 : 5$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Simplify in two steps",
+      "title": "Simplify the parts first",
       "steps": [
-        "Both numbers are even, so start by halving each part: $20 : 30$ becomes $10 : 15$.",
-        "Both $10$ and $15$ are multiples of $5$, so divide each part by $5$ to get $2 : 3$.",
-        "No number bigger than $1$ goes into both $2$ and $3$, so the simplest form is $2 : 3$."
+        "Shrink boys to girls before adding: $20 : 30$ becomes $2 : 3$ when both parts are divided by $10$.",
+        "In these smaller parts the whole class is $2 + 3 = 5$ parts.",
+        "Boys are $2$ of the $5$ parts, so boys to the whole class is $2 : 5$."
       ]
     }
   ],
@@ -51,7 +52,7 @@
   "estimatedSeconds": 40,
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 20 : 30",
+    "alt": "Tape diagram with one section for 20 boys and one section for 30 girls",
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"136\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"88\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">20</text><rect x=\"156\" y=\"30\" width=\"204\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"258\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">30</text></svg>"
   }
 }

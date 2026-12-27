@@ -15,21 +15,21 @@
     },
     {
       "id": "B",
+      "label": "$40\\pi$",
+      "correct": false
+    },
+    {
+      "id": "C",
       "label": "$100\\pi$",
       "correct": true
     },
     {
-      "id": "C",
-      "label": "$400\\pi$",
-      "correct": false
-    },
-    {
       "id": "D",
-      "label": "$40\\pi$",
+      "label": "$400\\pi$",
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Circumference and area both depend on the radius. Find the radius from the one you know, then use it in the other.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "The area is $\\pi(10)^2 = 100\\pi$, which is choice B."
+      "text": "The area is $\\pi(10)^2 = 100\\pi$, which is choice C."
     }
   ],
   "learningObjective": "Chain the circumference and area formulas through the radius.",
@@ -57,7 +57,7 @@
   "explanation": [
     "The circumference formula gives $2\\pi r = 20\\pi$, and dividing both sides by $2\\pi$ gives $r = 10$.",
     "Use that radius in the area formula: $\\pi r^2 = \\pi(10)^2 = 100\\pi$.",
-    "Choice C wrongly uses the diameter $20$ in place of the radius. The area is $100\\pi$, choice B."
+    "Choice D wrongly uses the diameter $20$ in place of the radius. The area is $100\\pi$, choice C."
   ],
   "alternativeExplanations": [
     {
@@ -71,7 +71,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice C, 400π, squares the diameter 20 — the number the problem dangles — instead of the radius.",
+        "Choice D, 400π, squares the diameter 20 — the number the problem dangles — instead of the radius.",
         "Route through the radius explicitly: 2πr = 20π forces r = 10 on paper. Once r is written down, the area formula cannot grab the wrong number."
       ]
     }

@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2x^{6}$",
+      "label": "$2x^{5}$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$4x^{5}$",
+      "label": "$2x^{6}$",
       "correct": false
     },
     {
       "id": "C",
-      "label": "$4x^{6}$",
-      "correct": true
+      "label": "$4x^{5}$",
+      "correct": false
     },
     {
       "id": "D",
-      "label": "$2x^{5}$",
-      "correct": false
+      "label": "$4x^{6}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "C",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The exponent outside the parentheses applies to every factor inside. Count the factors inside before you start.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Since $2^2 = 4$ and $(x^3)^2 = x^6$, the expression equals $4x^6$, which is choice C."
+      "text": "Since $2^2 = 4$ and $(x^3)^2 = x^6$, the expression equals $4x^6$, which is choice D."
     }
   ],
   "learningObjective": "Apply the power-of-a-product and power-of-a-power rules together.",
@@ -52,15 +52,15 @@
   "explanation": [
     "Distribute the outer exponent to each factor: $(2x^3)^2 = 2^2 \\cdot (x^3)^2$.",
     "$2^2 = 4$, and for a power raised to a power the exponents multiply: $(x^3)^2 = x^6$.",
-    "The result is $4x^6$. Choices A and D forget to square the coefficient; choice B adds the exponents instead of multiplying."
+    "The result is $4x^6$. Choices A and B forget to square the coefficient; choice C adds the exponents instead of multiplying."
   ],
   "alternativeExplanations": [
     {
       "title": "Test with a number",
       "steps": [
         "Choose $x = 2$ and evaluate the original expression: $(2 \\cdot 2^3)^2 = 16^2 = 256$.",
-        "Evaluate each choice at $x = 2$: A gives $128$, B gives $128$, C gives $4 \\cdot 64 = 256$ and D gives $64$.",
-        "Only choice C matches the value $256$, so $4x^6$ is the equivalent expression."
+        "Evaluate each choice at $x = 2$: A gives $64$, B gives $128$, C gives $128$ and D gives $4 \\cdot 64 = 256$.",
+        "Only choice D matches the value $256$, so $4x^6$ is the equivalent expression."
       ]
     }
   ],

@@ -94,7 +94,7 @@ function board(x: number, y: number, s: number, o: { fill?: Record<number, strin
 /** Centre of cell k on a board. */
 const cellAt = (x: number, y: number, s: number, k: number): [number, number] => [x + ((k % 3) + 0.5) * (s / 3), y + (Math.floor(k / 3) + 0.5) * (s / 3)];
 
-/** A winning line through cells a..b, stretched a little past their centres. */
+/** A winning line through cells a..b, stretched a little past their centers. */
 function winLine(x: number, y: number, s: number, a: number, b: number, stroke: string, w = 5, dash?: string): string {
   const [x1, y1] = cellAt(x, y, s, a);
   const [x2, y2] = cellAt(x, y, s, b);
@@ -269,7 +269,7 @@ const lightGrid = (x0: number, y0: number, x1: number, y1: number, step: number)
 
 const SHORTCUT: MathFigure[] = [
   draw(
-    'On a grid, the runner can go east 3 metres then north 4 metres, or cut straight across from A to B',
+    'On a grid, the runner can go east 3 meters then north 4 meters, or cut straight across from A to B',
     lightGrid(60, 60, 260, 260, 40) +
       line(100, 260, 220, 260, SKY, 5) + line(220, 260, 220, 100, SKY, 5) +
       line(100, 260, 220, 100, HI, 4, '9 6') +
@@ -281,7 +281,7 @@ const SHORTCUT: MathFigure[] = [
       label(280, 190, 'diagonal', { size: 14, fill: HI, anchor: 'start' }),
   ),
   draw(
-    'The L path unrolled is 3 plus 4 equals 7 metres; the diagonal is shorter by an unknown amount',
+    'The L path unrolled is 3 plus 4 equals 7 meters; the diagonal is shorter by an unknown amount',
     label(40, 80, 'L path: 3 + 4 = 7 m', { size: 15, fill: SKY, anchor: 'start' }) +
       rect(40, 95, 120, 30, SKY, 'rx="3"') + rect(160, 95, 160, 30, OK, 'rx="3" opacity="0.8"') +
       Array.from({ length: 8 }, (_, i) => line(40 + i * 40, 92, 40 + i * 40, 128, DARK, 2) + label(40 + i * 40, 148, String(i), { size: 12, fill: DIM })).join('') +
@@ -466,21 +466,6 @@ const BATTING: MathFigure[] = [
 
 // ── 6.RP-4 · Turing's secret codes ─────────────────────────────────────────
 
-const ENGLISH = [['E', 13], ['T', 9], ['A', 8], ['O', 7.5], ['I', 7], ['N', 6.7]] as const;
-
-function profile(x0: number, values: number[], fill: string): string {
-  const slot = 160 / 6;
-  const h = (v: number) => (v / 14) * 130;
-  let out = line(x0, 240, x0 + 160, 240, DIM, 2);
-  values.forEach((v, i) => {
-    const cx = x0 + slot * (i + 0.5);
-    out += rect(cx - 8, 240 - h(v), 16, h(v), fill, 'rx="2"');
-    out += line(cx - 12, 240 - h(ENGLISH[i][1]), cx + 12, 240 - h(ENGLISH[i][1]), HI, 2.5, '4 3');
-    out += label(cx, 258, ENGLISH[i][0], { size: 12, fill: DIM });
-  });
-  return out;
-}
-
 const TURING: MathFigure[] = [
   draw(
     'Three Enigma rotors with 26 positions each: 26 times 26 times 26 is 17,576 settings for the wheels alone',
@@ -511,14 +496,24 @@ const TURING: MathFigure[] = [
       label(200, 305, 'in English text', { size: 13, fill: DIM }),
   ),
   draw(
-    'Two letter-count charts against the dashed English pattern: a wrong setting gives a mismatched profile, the right setting matches',
-    label(100, 60, 'wrong setting', { size: 15, fill: NO }) + label(300, 60, 'right setting', { size: 15, fill: OK }) +
-      profile(20, [4, 10, 3, 6, 2, 8], NO) + profile(220, [12.5, 9.4, 7.8, 7.7, 6.8, 6.9], OK) +
-      label(100, 290, 'no match', { size: 14, fill: NO }) + label(300, 290, 'fingerprint!', { size: 14, fill: OK }) +
-      label(200, 34, 'dashes = English ratios', { size: 13, fill: HI }),
+    'Two pairs of lined-up messages. In random letters about 1 in 26 columns match; in real messages lined up correctly about 1 in 17 match',
+    label(200, 34, 'line up two messages, count matches', { size: 14, fill: HI }) +
+      Array.from({ length: 26 }, (_, i) => {
+        const x = 38 + i * 12.5;
+        const hit = i === 9;
+        return rect(x, 66, 10.5, 16, hit ? NO : DIM, `opacity="${hit ? 1 : 0.3}"`) + rect(x, 86, 10.5, 16, hit ? NO : DIM, `opacity="${hit ? 1 : 0.3}"`);
+      }).join('') +
+      label(200, 134, 'random letters: about 1 in 26 match', { size: 14, fill: NO }) +
+      Array.from({ length: 17 }, (_, i) => {
+        const x = 38 + i * 19.1;
+        const hit = i === 6;
+        return rect(x, 176, 17, 16, hit ? OK : DIM, `opacity="${hit ? 1 : 0.3}"`) + rect(x, 196, 17, 16, hit ? OK : DIM, `opacity="${hit ? 1 : 0.3}"`);
+      }).join('') +
+      label(200, 244, 'lined up right: about 1 in 17 match', { size: 14, fill: OK }) +
+      label(200, 290, 'more matches = a clue to the settings', { size: 13, fill: DIM }),
   ),
   draw(
-    'A timeline of the Second World War from 1939 to 1945, with an estimated two or more extra years without codebreaking',
+    'A timeline of the Second World War from 1939 to 1945, with an estimated two extra years without codebreaking',
     line(40, 170, 360, 170, DIM, 3) +
       rect(240, 158, 60, 24, NO, 'opacity="0.35"') + line(240, 170, 300, 170, NO, 3, '6 5') +
       [[1939, 'war begins', false], [1945, 'war ends', true], [1947, 'without? (est.)', false]].map(([yr, t, hi], i) => {
@@ -527,8 +522,8 @@ const TURING: MathFigure[] = [
         return dot(x, 170, hi ? 9 : 6, hi ? OK : INK) + line(x, 170, x, up ? 120 : 220, hi ? OK : DIM, 2) +
           label(x, up ? 108 : 244, String(t), { size: 13, fill: hi ? OK : i === 2 ? NO : INK }) + label(x, up ? 90 : 262, String(yr), { size: 13, fill: DIM });
       }).join('') +
-      label(270, 205, '2+ yrs', { size: 13, fill: HI }) +
-      label(200, 40, 'counting letters shortened the war', { size: 14, fill: HI }),
+      label(270, 205, '≈ 2 yrs', { size: 13, fill: HI }) +
+      label(200, 40, 'codebreaking helped shorten the war', { size: 14, fill: HI }),
   ),
   draw(
     'A grid of 100 letters with 13 marked as E and 2 marked as Z',
@@ -620,11 +615,11 @@ const PENALTY: MathFigure[] = [
       label(200, 285, '3/4 = 75/100 = 75%', { size: 18, fill: HI }),
   ),
   draw(
-    'A pie chart: 75 percent of penalties scored, 25 percent saved by the keeper',
+    'A pie chart: 75 percent of penalties scored, 25 percent not scored because they are saved or miss',
     wedge(150, 170, 100, 90, 360, OK, 'opacity="0.75"') + wedge(150, 170, 100, 0, 90, NO) +
       `<circle cx="150" cy="170" r="100" fill="none" stroke="${INK}" stroke-width="2"/>` +
       label(118, 210, '75% scored', { size: 14, fill: DARK }) + label(190, 140, '25%', { size: 16, fill: DARK }) +
-      label(325, 120, 'saves', { size: 14, fill: DIM }) + label(325, 160, '1 in 4', { size: 22, fill: NO }) + label(325, 195, '= 25%', { size: 16, fill: NO }),
+      label(325, 120, 'saved or missed', { size: 14, fill: DIM }) + label(325, 160, '1 in 4', { size: 22, fill: NO }) + label(325, 195, '= 25%', { size: 16, fill: NO }),
   ),
   draw(
     'Eight penalty kicks, six of them shaded as expected goals: 0.75 times 8 is 6',
@@ -677,7 +672,7 @@ const LINES: [number, number][] = [[0, 2], [3, 5], [6, 8], [0, 6], [1, 7], [2, 8
 
 const TICTAC: MathFigure[] = [
   draw(
-    'A tic-tac-toe board with X in the centre square as the first move',
+    'A tic-tac-toe board with X in the center square as the first move',
     label(200, 40, 'move 1: the center', { size: 16, fill: HI }) +
       board(110, 70, 180, { fill: { 4: '#fbbf2433' } }) + xMark(200, 160, 18) +
       label(200, 290, 'habit, or math?', { size: 14, fill: DIM }),
@@ -692,13 +687,13 @@ const TICTAC: MathFigure[] = [
       label(200, 292, '3 + 3 + 2 = 8 lines', { size: 18, fill: INK }),
   ),
   draw(
-    'Each square scored by how many winning lines pass through it: corners 3, edges 2, centre 4',
+    'Each square scored by how many winning lines pass through it: corners 3, edges 2, center 4',
     label(200, 36, 'winning lines through each square', { size: 14, fill: DIM }) +
       board(110, 55, 180, { text: { 0: ['3', OK], 1: ['2', SKY], 2: ['3', OK], 3: ['2', SKY], 4: ['4', HI], 5: ['2', SKY], 6: ['3', OK], 7: ['2', SKY], 8: ['3', OK] }, size: 30 }) +
       label(110, 275, 'corner 3', { size: 14, fill: OK }) + label(200, 275, 'center 4', { size: 14, fill: HI }) + label(290, 275, 'edge 2', { size: 14, fill: SKY }),
   ),
   draw(
-    'Bar chart of winning lines per square: centre 4, corner 3, edge 2',
+    'Bar chart of winning lines per square: center 4, corner 3, edge 2',
     label(200, 36, 'pick the highest count', { size: 15, fill: HI }) +
       bars(
         [
@@ -711,7 +706,7 @@ const TICTAC: MathFigure[] = [
       label(200, 305, 'winning lines', { size: 13, fill: DIM }),
   ),
   draw(
-    'Left: the centre square lies on its row, its column and both diagonals, 4 lines. Right: a corner lies on a row, a column and one diagonal, 3 lines',
+    'Left: the center square lies on its row, its column and both diagonals, 4 lines. Right: a corner lies on a row, a column and one diagonal, 3 lines',
     label(105, 50, 'center: 4', { size: 16, fill: HI }) + label(295, 50, 'corner: 3', { size: 16, fill: OK }) +
       board(30, 75, 150, { fill: { 4: '#fbbf2455' } }) +
       [[3, 5], [1, 7], [0, 8], [2, 6]].map(([a, b]) => winLine(30, 75, 150, a, b, HI, 4)).join('') +
@@ -721,7 +716,7 @@ const TICTAC: MathFigure[] = [
       label(200, 300, '4 > 3', { size: 16, fill: INK }),
   ),
   draw(
-    'After X takes the centre, O in a corner keeps 2 winning lines open, O on an edge keeps only 1',
+    'After X takes the center, O in a corner keeps 2 winning lines open, O on an edge keeps only 1',
     label(200, 34, 'X has the center. Where should O go?', { size: 13, fill: DIM }) +
       board(30, 70, 150) + xMark(105, 145, 12) + oMark(55, 95, 13) +
       winLine(30, 70, 150, 0, 2, OK, 4) + winLine(30, 70, 150, 0, 6, OK, 4) + winLine(30, 70, 150, 0, 8, NO, 3, '6 6') +
@@ -731,7 +726,7 @@ const TICTAC: MathFigure[] = [
       label(200, 296, 'dashed = blocked by X', { size: 13, fill: DIM }),
   ),
   draw(
-    'An edge square touches only 2 winning lines, fewer than a corner with 3 or the centre with 4',
+    'An edge square touches only 2 winning lines, fewer than a corner with 3 or the center with 4',
     label(130, 45, 'looks central...', { size: 15, fill: DIM }) +
       board(40, 70, 180, { fill: { 1: '#f472b655' } }) +
       winLine(40, 70, 180, 0, 2, NO, 4) + winLine(40, 70, 180, 1, 7, NO, 4) +
@@ -751,7 +746,7 @@ const TICTAC: MathFigure[] = [
       label(200, 292, 'perfect play every time: a draw', { size: 13, fill: OK }),
   ),
   draw(
-    'Three small boards ranking the squares: centre on 4 lines, corner on 3, edge on 2',
+    'Three small boards ranking the squares: center on 4 lines, corner on 3, edge on 2',
     label(200, 40, 'count the options, pick the most', { size: 15, fill: HI }) +
       board(30, 100, 100, { fill: { 4: HI } }) + board(150, 100, 100, { fill: { 0: OK } }) + board(270, 100, 100, { fill: { 1: SKY } }) +
       label(80, 85, '4 lines', { size: 14, fill: HI }) + label(200, 85, '3 lines', { size: 14, fill: OK }) + label(320, 85, '2 lines', { size: 14, fill: SKY }) +
@@ -914,11 +909,11 @@ const NIGHTINGALE: MathFigure[] = [
       ], String),
   ),
   draw(
-    'Her age on a number line: 0 in 1820, 16 in 1836 when she chose nursing, 34 in 1854 when the war began',
+    'Her age on a number line: 0 in 1820, about 16 when she felt called to serve, 34 in 1854 when the war began',
     label(200, 40, 'her age', { size: 16, fill: DIM }) +
       timeline(0, 40, [
         { at: 0, text: 'born' },
-        { at: 16, text: 'nurse! (16)', hi: true },
+        { at: 16, text: 'called (16)', hi: true },
         { at: 34, text: 'war (34)' },
       ], (a) => `age ${a}`, 160) +
       label(200, 290, '1820 + 16 = 1836', { size: 17, fill: HI }),
@@ -982,7 +977,7 @@ const NIGHTINGALE: MathFigure[] = [
       rect(230, 290, 14, 14, RED) + label(252, 302, 'wounds', { size: 14, fill: RED, anchor: 'start' }),
   ),
   draw(
-    'Bar chart of the hospital death rate: 42 percent before the reforms, 2 percent after',
+    'Bar chart of the hospital death rate: 42 percent before the 1855 clean-up, about 2 percent after',
     label(200, 36, 'hospital death rate', { size: 15, fill: HI }) +
       bars(
         [
@@ -991,7 +986,7 @@ const NIGHTINGALE: MathFigure[] = [
         ],
         { x0: 60, x1: 340, top: 80, base: 250, w: 90 },
       ) +
-      label(200, 300, 'clean water, bandages, food', { size: 13, fill: DIM }),
+      label(200, 300, '1855: clean drains, water and air', { size: 13, fill: DIM }),
   ),
   draw(
     'A timeline from 1830 to 1870: the statistical society founded 1834, the war 1854, Florence elected the first woman member in 1859',

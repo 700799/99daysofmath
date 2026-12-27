@@ -36,7 +36,7 @@
       "steps": [
         "Sketch $F = \\frac{5}{d^2}$: the curve drops quickly and then hugs the $d$-axis more and more tightly as $d$ grows.",
         "A few points confirm the sketch: $F(10) = 0.05$, $F(100) = 0.0005$ and $F(1000) = 0.000005$ newtons.",
-        "The line $F = 0$ is a horizontal asymptote, so the pull approaches $0$. Deep space feels weightless because the limit of gravity is zero, not because gravity switches off."
+        "The line $F = 0$ is a horizontal asymptote, so the pull approaches $0$. Far from the planet the pull is tiny, but at every finite distance it is still more than zero."
       ]
     }
   ],

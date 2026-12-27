@@ -11,7 +11,7 @@ export const ODDS_LESSONS_U09_10: Lesson[] = [
     concept: [
       'Every shot has a CHANCE of scoring between 0 and 1. EXPECTED GOALS (xG) is the sum of those chances: shots worth 0.5, 0.3 and 0.2 add to 1.0 expected goal. It is an average over many matches, not a promise for one match.',
       'Comparing goals with expected goals shows how the finishing went. A team with 1.8 expected goals that scored 3 scored 1.2 more than its shots predicted. Over a few matches that gap is mostly luck.',
-      'Goals are rare events that are counted, so the POISSON model fits them. If a team averages λ goals, the chance of exactly k goals is P(k) = λ^k × e^(−λ) ÷ k!. The chance of zero goals is just e^(−λ). Use the table: e^(−0.5) ≈ 0.607, e^(−1) ≈ 0.368, e^(−1.5) ≈ 0.223, e^(−2) ≈ 0.135, e^(−2.5) ≈ 0.082, e^(−3) ≈ 0.050. For any other λ a calculator is expected.',
+      'Goals are fairly rare events that are counted, so the POISSON model fits them well. If a team averages λ goals, the chance of exactly k goals is P(k) = λ^k × e^(−λ) ÷ k!. The chance of zero goals is just e^(−λ). Use the table: e^(−0.5) ≈ 0.607, e^(−1) ≈ 0.368, e^(−1.5) ≈ 0.223, e^(−2) ≈ 0.135, e^(−2.5) ≈ 0.082, e^(−3) ≈ 0.050. For any other λ a calculator is expected.',
       'If two teams score independently, multiply their chances. The chance of a 0–0 match is e^(−λ₁) × e^(−λ₂). With averages 1.5 and 1.0 that is 0.223 × 0.368 ≈ 0.082.',
       'A POINT SPREAD is an expected margin of victory. Real margins scatter around it in a NORMAL curve: about 68% of games fall within 1 standard deviation of the expected margin, 95% within 2, and 99.7% within 3. The z-score z = (x − μ) ÷ σ counts how many standard deviations a margin x is from the expected margin μ.',
     ],
@@ -32,9 +32,9 @@ export const ODDS_LESSONS_U09_10: Lesson[] = [
     domain: 'ODDS', unit: 10, title: 'Luck versus skill: sample size, regression and fair comparisons',
     objective: 'Judge how much of a record is skill and how much is chance.',
     concept: [
-      'SAMPLE SIZE matters. Over 10 games an even team can easily go 8–2 by luck. Over a full season the luck mostly cancels and the record moves toward the true level. Trust a big sample more than a small one.',
+      'SAMPLE SIZE matters. Over 10 games an even team wins 8 or more by luck about 1 time in 18. Over a full season the luck mostly cancels and the record moves toward the true level. Trust a big sample more than a small one.',
       'The STANDARD ERROR measures how much a winning percentage wobbles by chance: SE = √(p × (1 − p) ÷ n), where p is the true win chance and n is the number of games. About 95% of the time the record lands within 2 standard errors of p. For p = 0.5 and n = 100, SE = 0.05, so the rough range is 0.40 to 0.60.',
-      'REGRESSION TO THE MEAN: an extreme early result is usually followed by one closer to average. Nothing causes it. The early result was skill plus a lot of good luck, and the luck does not repeat.',
+      'REGRESSION TO THE MEAN: an extreme early result is usually followed by one closer to average. Nothing causes it. A very good start is skill plus a lot of good luck, and that much luck is unlikely to come again. A very bad start works the same way in reverse.',
       'Every result splits into a SKILL part and a LUCK part: result = skill + luck. Streaks appear by luck alone. An even team wins 4 in a row with chance ½ × ½ × ½ × ½ = 1/16, so among 32 even teams about 2 will do it.',
       'A FAIR COMPARISON uses the same conditions and enough attempts. SIMPSON\'S PARADOX: Maya can lead Jo in both halves of a season and still trail overall, because the two took very different numbers of shots in the easy half and the hard half.',
     ],

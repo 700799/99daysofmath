@@ -1,8 +1,8 @@
 import type { SatMockTest, SatTestQuestion } from './types';
 
 // ── Mock Test 4 ────────────────────────────────────────────────────────────
-// The hard form. Every question that could be a difficulty-2 is a
-// difficulty-3, and Advanced Math carries more of the weight in practice.
+// The hard form. Almost every question is a difficulty-3, on the same
+// blueprint as the other tests.
 // Take this one when you are already scoring above 600 and want to find the
 // ceiling.
 
@@ -102,7 +102,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$6000$' }, { id: 'B', label: '$28900$' }, { id: 'C', label: '$29000$' }, { id: 'D', label: '$34000$' }],
     answer: 'B',
     explanation: ['The annual multiplier is $1 - 0.15 = 0.85$.', 'Year 1: $40000 \\times 0.85 = \\$34{,}000$.', 'Year 2: $34000 \\times 0.85 = \\$28{,}900$.'],
-    proTip: 'Subtract the loss rate from 1 to get the base. Using 0.15 as the base would leave only $900 after two years.',
+    proTip: 'Subtract the loss rate from 1 to get the base. Using 0.15 as the base would leave only \\$900 after two years.',
   },
   {
     id: 'T4.M1.12', area: 'ADV', unit: 6, module: 1, n: 12, difficulty: 3,
@@ -138,7 +138,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$32.4$' }, { id: 'B', label: '$36$' }, { id: 'C', label: '$39.60$' }, { id: 'D', label: '$40$' }],
     answer: 'D',
     explanation: ['A $10\\%$ discount means paying $90\\%$: $0.9p = 36$.', '$p = \\dfrac{36}{0.9} = 40$.', 'Check: $10\\%$ of $40$ is $4$, and $40 - 4 = 36$ ✓'],
-    proTip: 'Divide by the multiplier. Adding 10% back to $36 gives $39.60, which is wrong and will be offered.',
+    proTip: 'Divide by the multiplier. Adding 10% back to \\$36 gives \\$39.60, which is choice C. It is wrong because the 10% was taken from the original price, not from \\$36.',
   },
   {
     id: 'T4.M1.16', area: 'PSDA', unit: 11, module: 1, n: 16, difficulty: 3,
@@ -148,11 +148,11 @@ const module1: SatTestQuestion[] = [
     proTip: 'Reduce to a per-machine-hour rate first. Scaling the two factors separately works too but is easier to get backwards.',
   },
   {
-    id: 'T4.M1.17', area: 'PSDA', unit: 13, module: 1, n: 17, difficulty: 3,
-    prompt: 'A set of $6$ numbers has a mean of $20$. If a seventh number is added and the new mean is $22$, what is the seventh number?',
-    answerType: 'numeric', answer: '34',
-    explanation: ['Current sum: $6 \\times 20 = 120$.', 'Required sum: $7 \\times 22 = 154$.', 'The new number is $154 - 120 = 34$.'],
-    proTip: 'Or: lifting six values by 2 each needs 12 extra, so the new value is 22 + 12 = 34. Both routes are fast.',
+    id: 'T4.M1.17', area: 'ALG', unit: 2, module: 1, n: 17, difficulty: 3,
+    prompt: 'The function $h$ is linear. For every value of $x$, $h(x + 3) = h(x) + 12$. If $h(2) = 5$, what is the value of $h(10)$?',
+    answerType: 'numeric', answer: '37',
+    explanation: ['The rule says that raising the input by $3$ raises the output by $12$, so the slope is $\\dfrac{12}{3} = 4$.', 'From $x = 2$ to $x = 10$ the input rises by $8$, so the output rises by $8 \\times 4 = 32$.', '$h(10) = 5 + 32 = 37$. Check with the formula $h(x) = 4x - 3$: $h(2) = 5$ and $h(10) = 37$ ✓'],
+    proTip: 'Turn the rule into a rate per 1 before using it. Treating 12 as the slope would give $5 + 8(12) = 101$, which is three times too much growth.',
   },
   {
     id: 'T4.M1.18', area: 'PSDA', unit: 14, module: 1, n: 18, difficulty: 3,
@@ -168,7 +168,7 @@ const module1: SatTestQuestion[] = [
         '  Total    |   80   |   70   |  150',
       ].join('\n'),
     },
-    answerType: 'numeric', answer: '40', tolerance: 0.6,
+    answerType: 'numeric', answer: '40',
     explanation: ['"Of the employees who drive" restricts you to that row, total $90$.', 'Of those, $36$ work at Site B.', '$\\dfrac{36}{90} = 0.4 = 40\\%$.'],
     proTip: 'This conditions on a ROW. "Of Site B employees" would condition on a column and give 36/70 ≈ 51% instead.',
   },
@@ -188,7 +188,7 @@ const module1: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$16$' }, { id: 'B', label: '$184$' }, { id: 'C', label: '$200$' }, { id: 'D', label: '$216$' }],
     answer: 'C',
     explanation: ['Total area: $18 \\times 12 = 216$ square feet.', 'Patio area: $4^2 = 16$ square feet.', 'Remaining: $216 - 16 = 200$ square feet.'],
-    proTip: 'Whole minus hole. Trying to carve the leftover L-shape into rectangles takes four times as long.',
+    proTip: 'Whole minus hole. Cutting the leftover shape into rectangles takes longer, and you would need to know exactly where the patio sits.',
   },
   {
     id: 'T4.M1.21', area: 'GEO', unit: 16, module: 1, n: 21, difficulty: 3,
@@ -218,7 +218,7 @@ const module2: SatTestQuestion[] = [
     choices: [{ id: 'A', label: '$-9$' }, { id: 'B', label: '$3$' }, { id: 'C', label: '$9$' }, { id: 'D', label: '$19$' }],
     answer: 'C',
     explanation: ['Cross-multiply: $2(3x + 1) = 4(x + 5)$.', '$6x + 2 = 4x + 20$, so $2x = 18$.', '$x = 9$. Check: $\\dfrac{28}{4} = 7$ and $\\dfrac{14}{2} = 7$ ✓'],
-    proTip: 'Cross-multiplication is just multiplying both sides by the common denominator, with the arithmetic already done.',
+    proTip: 'Cross-multiplying is just multiplying both sides by both denominators. Multiplying by the least common denominator 4 is even shorter: $3x + 1 = 2(x + 5)$.',
   },
   {
     id: 'T4.M2.02', area: 'ALG', unit: 3, module: 2, n: 2, difficulty: 3,
@@ -284,7 +284,7 @@ const module2: SatTestQuestion[] = [
     prompt: 'What is the product of the solutions to $3x^2 - 7x - 6 = 0$?',
     answerType: 'numeric', answer: '-2',
     explanation: ['The product of the roots of $ax^2 + bx + c = 0$ is $\\dfrac{c}{a}$.', '$\\dfrac{-6}{3} = -2$.', 'Check by factoring: $(3x + 2)(x - 3) = 0$ gives $-\\tfrac{2}{3}$ and $3$, whose product is $-2$ ✓'],
-    proTip: 'Do not forget to divide by a. Reading the product as just c gives −6, which is a choice.',
+    proTip: 'Do not forget to divide by a. Reading the product as just c gives −6, which is right only when a = 1.',
   },
   {
     id: 'T4.M2.09', area: 'ADV', unit: 8, module: 2, n: 9, difficulty: 3,
@@ -414,7 +414,7 @@ const module2: SatTestQuestion[] = [
   {
     id: 'T4.M2.22', area: 'GEO', unit: 17, module: 2, n: 22, difficulty: 3,
     prompt: 'In a right triangle, $\\sin\\theta = \\dfrac{8}{17}$ for an acute angle $\\theta$. What is the value of $\\cos\\theta$? Give your answer as a fraction or a decimal rounded to the nearest hundredth.',
-    answerType: 'numeric', answer: '0.88', alternativeAnswers: ['15/17'], tolerance: 0.006,
+    answerType: 'numeric', answer: '0.88', alternativeAnswers: ['15/17'], tolerance: 0.003,
     explanation: ['Sine gives opposite $= 8$ and hypotenuse $= 17$.', 'The adjacent side is $\\sqrt{289 - 64} = \\sqrt{225} = 15$ — an $8$-$15$-$17$ triple.', '$\\cos\\theta = \\dfrac{15}{17} \\approx 0.88$.'],
     proTip: 'Recognize 8-15-17 as a Pythagorean triple and the third side needs no computation at all.',
   },
@@ -424,7 +424,7 @@ export const TEST_4: SatMockTest = {
   n: 4,
   title: 'Mock Test 4 — The Hard Form',
   blurb:
-    'Every question that could be mid-difficulty is instead hard, and Advanced Math carries more of the weight. Take this one when you are already scoring above 600 and want to find your ceiling.',
+    'Same blueprint as the other tests, but almost every question is at the hard level, in both modules. Take this one when you are already scoring above 600 and want to find your ceiling.',
   module1,
   module2,
 };

@@ -3,58 +3,74 @@
   "domain": "6.SP",
   "unit": 7,
   "orderInUnit": 8,
-  "standard": "6.SP.A.3",
+  "standard": "6.SP.A.1",
   "difficulty": 3,
-  "prompt": "Name TWO measures of **center** for a data set (separate with a comma).",
-  "answerType": "short-text",
-  "primaryAnswer": "mean, median",
-  "alternativeAnswers": [
-    "median, mean",
-    "mean,median",
-    "mean and median",
-    "mode, mean",
-    "mean, mode"
-  ],
+  "prompt": "\"How many books did I read last month?\" is **not** a statistical question. Which change makes it one?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "A measure of center is a single number that answers \"what is a typical value in this data?\"",
+  "hint": "The question fails now because it asks about one person. A small change of words is not enough if there is still only one answer.",
   "hints": [
     {
       "level": "nudge",
       "title": "🔁 Another angle",
-      "text": "Think about a simple list such as $1, 2, 9$. Which two different numbers could you report to describe a typical value?"
+      "text": "Imagine asking the new question to a whole class. For which change would you write down many different numbers?"
     },
     {
       "level": "nudge",
-      "text": "A measure of center is a single number that answers \"what is a typical value in this data?\""
+      "text": "The question fails now because it asks about one person. A small change of words is not enough if there is still only one answer."
     },
     {
       "level": "guide",
-      "text": "There are three common ones: the fair-share average, the middle value of the sorted list, and the most frequent value. Name any two of them."
+      "text": "Look for the change that asks about a group of people, so that the answers can differ from one person to the next."
     },
     {
       "level": "reveal",
-      "text": "Two measures of center are the mean and the median (the mode would also count)."
+      "text": "Asking about each student in the class brings in a whole group with different answers, so the change is choice C."
     }
   ],
   "explanation": [
-    "A measure of center describes a typical value of a data set with one number.",
-    "The mean is the fair-share average, the median is the middle value in order, and the mode is the most common value.",
-    "Any two of these work, so one correct answer is mean, median."
+    "A statistical question must expect answers that vary, and \"I\" is one person with one answer.",
+    "Choices A and D change the time, but they still ask about one person, so there is still one answer.",
+    "Choice B asks about one book, and that has one page count.",
+    "Choice C asks about each student in a class. Different students read different numbers of books, so choice C is statistical."
   ],
   "alternativeExplanations": [
     {
-      "title": "Test on a data set",
+      "title": "Picture the dot plot",
       "steps": [
-        "Use the data $2, 4, 4, 10$ to see which measures land on a typical value.",
-        "The mean is $20 \\div 4 = 5$ and the median is $4$, and both sit in the middle of the data.",
-        "The range, $10 - 2 = 8$, is a width instead, so it does not describe the center.",
-        "Two measures that locate the center are therefore mean, median."
+        "For A, B and D the data would be a single number, so the plot would have just one dot.",
+        "For C every student adds a dot, and the dots spread out over different numbers of books.",
+        "A spread of answers is the sign of a statistical question, so the answer is choice C."
       ]
     }
   ],
   "tags": [
-    "vocabulary",
-    "center"
+    "statistical-question",
+    "MAP-practice"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 50,
+  "choices": [
+    {
+      "id": "A",
+      "label": "How many books did I read last year?",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "How many pages are in the book I am reading?",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "How many books did each student in my class read last month?",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "How many books did I read last week?",
+      "correct": false
+    }
+  ]
 }

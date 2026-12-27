@@ -3,52 +3,55 @@
   "domain": "6.EE",
   "unit": 6,
   "orderInUnit": 10,
-  "standard": "6.EE.B.7",
+  "standard": "6.EE.C.9",
   "difficulty": 3,
-  "prompt": "Solve: $2x + 3 = 11$.",
+  "prompt": "For the rule $y = 8x$, how much does $y$ increase when $x$ increases from $4$ to $7$?",
   "answerType": "numeric",
-  "primaryAnswer": "4",
-  "alternativeAnswers": [],
+  "primaryAnswer": "24",
+  "alternativeAnswers": [
+    "24 units"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Two things happen to $x$: it is multiplied by $2$, then $3$ is added. Undo them in reverse order.",
+  "hint": "The question asks for the change in y, not for y itself. You need to know y at the start and at the end.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Solve $2x = 8$ first. Then notice that this problem becomes that one after a single step."
+      "text": "See what happens for a single step first. Compare $y$ at $x = 4$ with $y$ at $x = 5$. How much does one more $x$ add?"
     },
     {
       "level": "nudge",
-      "text": "Two things happen to $x$: it is multiplied by $2$, then $3$ is added. Undo them in reverse order."
+      "text": "The question asks for the change in y, not for y itself. You need to know y at the start and at the end."
     },
     {
       "level": "guide",
-      "text": "Subtract $3$ from both sides to get $2x = 8$. Then divide both sides by $2$."
+      "text": "Find $y$ when $x = 4$ and again when $x = 7$. Then subtract the first value from the second."
     },
     {
       "level": "reveal",
-      "text": "$8 \\div 2 = 4$, so the solution of the equation is $x = 4$."
+      "text": "$y$ goes from $8 \\times 4 = 32$ to $8 \\times 7 = 56$, so it increases by $56 - 32 = 24$."
     }
   ],
   "explanation": [
-    "In $2x + 3 = 11$, $x$ is multiplied by $2$ and then $3$ is added.",
-    "Undo the addition first by subtracting $3$ from both sides: $2x = 8$.",
-    "Undo the multiplication by dividing both sides by $2$: $x = 4$.",
-    "Check: $2(4) + 3 = 11$ is true, so the solution is $x = 4$."
+    "Use the rule at the starting value of $x$: when $x = 4$, $y = 8 \\times 4 = 32$.",
+    "Use the rule again at the ending value of $x$: when $x = 7$, $y = 8 \\times 7 = 56$.",
+    "The increase is the difference between the two outputs: $56 - 32 = 24$.",
+    "So $y$ increases by $24$. This is $3$ steps in $x$, and each step adds $8$ to $y$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Search a table",
+      "title": "Count the steps",
       "steps": [
-        "Make a table of $2x + 3$ and look for the row that gives $11$.",
-        "The rows go $x = 1 \\to 5$, then $x = 2 \\to 7$, then $x = 3 \\to 9$, then $x = 4 \\to 11$.",
-        "The value $11$ appears beside $x = 4$, so the solution is $x = 4$."
+        "In the rule $y = 8x$, each time $x$ grows by $1$, one more $8$ is added to $y$.",
+        "Going from $4$ to $7$ takes $7 - 4 = 3$ of these steps.",
+        "Three steps add $3 \\times 8 = 24$, so $y$ increases by $24$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "solve"
+    "two-vars",
+    "change"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 75
 }

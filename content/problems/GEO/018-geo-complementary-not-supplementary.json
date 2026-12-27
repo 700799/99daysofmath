@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "It is $28^\\circ$ — the classmate subtracted from $180^\\circ$ instead of $90^\\circ$",
-      "correct": true
+      "label": "It is $118^\\circ$ — the classmate is right",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "It is $118^\\circ$ — the classmate is right",
-      "correct": false
+      "label": "It is $28^\\circ$ — the classmate subtracted from $180^\\circ$ instead of $90^\\circ$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Two different totals show up in angle pairs. Decide which total belongs to the word complementary.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$90 - 62 = 28$, so the angle is $28^\\circ$ and the classmate wrongly subtracted from $180^\\circ$. That is choice A."
+      "text": "$90 - 62 = 28$, so the angle is $28^\\circ$ and the classmate wrongly subtracted from $180^\\circ$. That is choice B."
     }
   ],
   "explanation": [
     "Complementary angles add to $90^\\circ$, while supplementary angles are the ones that add to $180^\\circ$.",
     "Using the correct total, the other angle is $90 - 62 = 28^\\circ$.",
-    "The classmate found $180 - 62 = 118$, which is the supplement, so the correct response is choice A with $28^\\circ$."
+    "The classmate found $180 - 62 = 118$, which is the supplement, so the correct response is choice B with $28^\\circ$."
   ],
   "alternativeExplanations": [
     {

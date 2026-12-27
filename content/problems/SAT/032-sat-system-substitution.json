@@ -36,7 +36,7 @@
     {
       "title": "Do not stop at x",
       "steps": [
-        "Solving gives $x = 4$ first, and $4$ will be one of the answer choices.",
+        "Solving gives $x = 4$ first, and it is tempting to stop there and enter $4$.",
         "The question asked for $y$, not $x$ — this is the single most common way to lose a system question.",
         "Circle the requested variable before you start solving."
       ]

@@ -3,47 +3,48 @@
   "domain": "6.NS",
   "unit": 2,
   "orderInUnit": 3,
-  "standard": "6.NS.B.4",
+  "standard": "6.NS.B.3",
   "difficulty": 2,
-  "prompt": "What is the **least common multiple (LCM)** of $4$ and $6$?",
+  "prompt": "What is $0.15 \\times 80$?",
   "answerType": "numeric",
   "primaryAnswer": "12",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "A common multiple is a number that both $4$ and $6$ divide evenly. Listing the multiples of each will show where they first meet.",
+  "hint": "The decimal $0.15$ can be split into a tenth and half of a tenth. Each part of $80$ is then easy to find.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The decimal $0.15$ can be split into a tenth and half of a tenth. Each part of $80$ is then easy to find."
+    },
+    {
+      "level": "guide",
+      "text": "Write $0.15$ as $0.10 + 0.05$. One tenth of $80$ is $8$, and $0.05$ of $80$ is half of that. Add the two parts."
+    },
+    {
+      "level": "reveal",
+      "text": "The two parts add to $8 + 4 = 12$, so the product $0.15 \\times 80$ is $12$."
+    }
+  ],
   "explanation": [
-    "List multiples of $4$ by counting in fours: $4, 8, 12, 16, 20, 24, \\ldots$",
-    "List multiples of $6$ by counting in sixes: $6, 12, 18, 24, \\ldots$",
-    "The numbers in **both** lists are $12, 24, \\ldots$ These are the common multiples.",
-    "The smallest common multiple is $12$, so the LCM of $4$ and $6$ is $12$."
+    "Split $0.15$ into $0.10 + 0.05$ so each part can be multiplied by $80$ mentally.",
+    "One tenth of $80$ is found by moving the decimal point one place: $0.10 \\times 80 = 8$.",
+    "$0.05$ is half of $0.10$, so $0.05 \\times 80$ is half of $8$, which is $4$.",
+    "Add the parts: $8 + 4 = 12$. So the product $0.15 \\times 80$ is $12$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Prime factors method",
+      "title": "Trade a factor of ten",
       "steps": [
-        "Break each number into primes: $4 = 2 \\times 2$ and $6 = 2 \\times 3$.",
-        "A common multiple must contain everything each number needs, so take two $2$s for the $4$ and one $3$ for the $6$.",
-        "Multiply those primes together: $2 \\times 2 \\times 3 = 12$, so the LCM of $4$ and $6$ is $12$."
+        "Move a factor of $10$ from one number to the other, which keeps the product the same: $0.15 \\times 80 = 1.5 \\times 8$.",
+        "Now multiply in two easy parts: $1 \\times 8 = 8$ and $0.5 \\times 8 = 4$, since half of $8$ is $4$.",
+        "The two parts add to $8 + 4 = 12$, so the product $0.15 \\times 80$ is $12$."
       ]
     }
   ],
   "tags": [
-    "lcm",
-    "MAP-practice"
+    "MAP-practice",
+    "decimal",
+    "percent"
   ],
-  "estimatedSeconds": 60,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "A common multiple is a number that both $4$ and $6$ divide evenly. Listing the multiples of each will show where they first meet."
-    },
-    {
-      "level": "guide",
-      "text": "The multiples of $4$ are $4, 8, 12, 16, 20, 24, \\ldots$ Now count by $6$ and stop at the first number that is also in the list for $4$."
-    },
-    {
-      "level": "reveal",
-      "text": "Counting by $6$ gives $6, 12, \\ldots$ and $12$ is in both lists, so the least common multiple is $12$."
-    }
-  ]
+  "estimatedSeconds": 50
 }

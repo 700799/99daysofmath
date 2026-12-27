@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "ODDS.PROB.E.3",
   "difficulty": 3,
-  "prompt": "The 2004 and 2025 NBA Finals both listed the underdog at $+500$ and the favorite at $-700$. With the margin removed, each underdog's fair chance is $0.16$. Treat the two series as independent. What is the probability that exactly one of the two underdogs wins? Give a decimal.",
+  "prompt": "The 2004 and 2025 NBA Finals both listed the underdog at $+500$ and the favorite at $-700$. With the margin removed, each underdog's fair chance is $0.16$. Treat the two series as independent. What is the probability that exactly one of the two underdogs wins? Give the exact decimal, or round to three places.",
   "answerType": "numeric",
   "primaryAnswer": "0.2688",
   "alternativeAnswers": [

@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "A1.POLY.A.1",
   "difficulty": 2,
-  "prompt": "Subtract: $(5x + 7) - (2x + 3)$.",
+  "prompt": "Subtract: $(5x + 7) - (2x + 3)$. Combine like terms in your answer.",
   "answerType": "expression",
   "primaryAnswer": "3x + 4",
   "alternativeAnswers": [

@@ -47,7 +47,7 @@
       "title": "The platform rises, then falls",
       "steps": [
         "Turning from 0°, the platform rises and hits the target height at 30°.",
-        "It keeps rising to the top at 90°, then comes back DOWN and passes the same height again — the same 30° of turn past the top, at 90 + 60 = 150°."
+        "It reaches the top at 90°, which is 60° of turn later. Coming back DOWN, it passes the same height 60° after the top, at 90 + 60 = 150°."
       ]
     }
   ],

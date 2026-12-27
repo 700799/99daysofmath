@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "The player loses $\\$0.50$ per play on average.",
-      "correct": true
+      "label": "The player loses $\\$2$ per play on average.",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "The player loses $\\$2$ per play on average.",
-      "correct": false
+      "label": "The player loses $\\$0.50$ per play on average.",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Work in two stages: find what the player wins on average, and then account for the price of playing.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "Expected winnings are $1.25 + 0.25 = 1.50$, and $1.50 - 2 = -0.50$, so the player loses $\\$0.50$ per play on average: choice B."
+      "text": "Expected winnings are $1.25 + 0.25 = 1.50$, and $1.50 - 2 = -0.50$, so the player loses $\\$0.50$ per play on average: choice D."
     }
   ],
   "explanation": [
     "The expected winnings weight each prize by its probability: $5(0.25) + 1(0.25) + 0(0.5) = \\$1.50$.",
     "Each play costs two dollars, so subtract the cost from the expected winnings: $1.50 - 2.00 = -0.50$ dollars.",
-    "A negative expected net means the player loses $\\$0.50$ per play on average, which is choice B. A fair game would have an expected net of $\\$0$."
+    "A negative expected net means the player loses $\\$0.50$ per play on average, which is choice D. A fair game would have an expected net of $\\$0$."
   ],
   "alternativeExplanations": [
     {
@@ -63,7 +63,7 @@
       "steps": [
         "Imagine $4$ plays that follow the probabilities exactly: you win $5$ dollars once, $1$ dollar once and nothing twice, for $6$ dollars in total.",
         "Those four plays cost $4 \\times 2 = 8$ dollars, so you finish $2$ dollars behind.",
-        "Losing $2$ dollars over $4$ plays is a loss of $0.50$ dollars per play on average, which is choice B."
+        "Losing $2$ dollars over $4$ plays is a loss of $0.50$ dollars per play on average, which is choice D."
       ]
     }
   ],

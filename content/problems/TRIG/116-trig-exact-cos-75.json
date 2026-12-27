@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "TRIG.IDENT.2",
   "difficulty": 2,
-  "prompt": "Find the exact value of $\\cos 75^\\circ$. Write it with \"sqrt\", for example \"(sqrt(6)-sqrt(2))/4\".",
+  "prompt": "Find the exact value of $\\cos 75^\\circ$. Write it with \"sqrt\", for example \"(sqrt(7)-sqrt(3))/2\".",
   "answerType": "expression",
   "primaryAnswer": "(sqrt(6)-sqrt(2))/4",
   "alternativeAnswers": [

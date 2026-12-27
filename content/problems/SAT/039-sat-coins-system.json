@@ -50,7 +50,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Answering 12 — the dimes — is the designed miss; both counts appear as choices.",
+        "Answering 12 gives the number of dimes, not the number of quarters.",
         "Re-read the final question after solving. The system gives you the pair; the question wants exactly one of them."
       ]
     }

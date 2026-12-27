@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\frac{9\\pi}{2}$",
-      "correct": true
+      "label": "$3\\pi$",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$3\\pi$",
-      "correct": false
+      "label": "$\\frac{9\\pi}{2}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Square both sides of $y = \\sqrt{9 - x^2}$ to get $x^2 + y^2 = 9$. What shape is that, and which part does the square root pick out?",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "The semicircle has area $\\frac{1}{2}\\pi(3)^2 = \\frac{9\\pi}{2}$, which is choice A."
+      "text": "The semicircle has area $\\frac{1}{2}\\pi(3)^2 = \\frac{9\\pi}{2}$, which is choice D."
     }
   ],
   "explanation": [
     "$y = \\sqrt{9 - x^2}$ means $y \\ge 0$ and $x^2 + y^2 = 9$: the top half of a circle with radius $3$ centered at the origin.",
     "From $x = -3$ to $x = 3$ that is the whole semicircle, with area $\\frac{1}{2}\\pi r^2 = \\frac{9\\pi}{2}$.",
-    "Choice A. Choice B is the full circle; D would be the semicircle's arc length, not its area."
+    "Choice D. Choice B is the full circle; A would be the semicircle's arc length, not its area."
   ],
   "alternativeExplanations": [
     {
@@ -58,7 +58,7 @@
       "steps": [
         "The region fits inside a $6 \\times 3$ rectangle of area $18$ and contains the triangle with vertices $(-3, 0)$, $(3, 0)$ and $(0, 3)$, which has area $9$.",
         "So the answer lies between $9$ and $18$. That rules out $9\\pi \\approx 28.3$ and $\\frac{9}{2}$, and $3\\pi \\approx 9.4$ is barely above the triangle, too small for a bulging semicircle.",
-        "Only $\\frac{9\\pi}{2} \\approx 14.1$ fits comfortably, so the answer is choice A."
+        "Only $\\frac{9\\pi}{2} \\approx 14.1$ fits comfortably, so the answer is choice D."
       ]
     }
   ],

@@ -20,12 +20,12 @@
     },
     {
       "id": "C",
-      "label": "$49\\pi$",
+      "label": "$28\\pi$",
       "correct": false
     },
     {
       "id": "D",
-      "label": "$28\\pi$",
+      "label": "$49\\pi$",
       "correct": false
     }
   ],
@@ -52,14 +52,14 @@
   "explanation": [
     "The circumference of a circle is $2\\pi r$, and the radius here is $7$.",
     "Substituting gives $2\\pi(7) = 14\\pi$, which also equals $\\pi$ times the diameter $14$.",
-    "Choice C is the area, which squares the radius. The circumference is $14\\pi$, choice B."
+    "Choice D is the area, which squares the radius. The circumference is $14\\pi$, choice B."
   ],
   "alternativeExplanations": [
     {
       "title": "Which formula, at a glance",
       "steps": [
         "Circumference is a length, so its formula has no square: $2\\pi r$, which is the same as $\\pi d$.",
-        "Area is the formula with the square, $\\pi r^2$, and here it gives $49\\pi$, which is choice C.",
+        "Area is the formula with the square, $\\pi r^2$, and here it gives $49\\pi$, which is choice D.",
         "The question asks for circumference, and the diameter is $14$, so the answer is $14\\pi$, choice B."
       ]
     }
@@ -71,7 +71,7 @@
   "estimatedSeconds": 40,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"180\" cy=\"118\" r=\"90\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"118\" r=\"4\" fill=\"currentColor\"/><line x1=\"180\" y1=\"118\" x2=\"270\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2.2\"/><text x=\"225\" y=\"110\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">7</text><text x=\"180\" y=\"228\" font-size=\"13\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">the way round = ?</text></svg>",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"180\" cy=\"118\" r=\"90\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"118\" r=\"4\" fill=\"currentColor\"/><line x1=\"180\" y1=\"118\" x2=\"270\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2.2\"/><text x=\"225\" y=\"110\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">7</text><text x=\"180\" y=\"228\" font-size=\"13\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">distance around = ?</text></svg>",
     "alt": "A circle with radius 7"
   }
 }

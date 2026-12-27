@@ -5,48 +5,48 @@
   "orderInUnit": 3,
   "standard": "6.NS.B.3",
   "difficulty": 1,
-  "prompt": "Multiply: $0.6 \\times 0.4$.",
+  "prompt": "Compute $0.7 + 1.45$.",
   "answerType": "numeric",
-  "primaryAnswer": "0.24",
+  "primaryAnswer": "2.15",
   "alternativeAnswers": [
-    "0.240",
-    ".24"
+    "2.15"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Decimals can be multiplied like whole numbers first. Afterwards the decimal places in both factors tell you where the point goes.",
+  "hint": "When adding decimals, digits with the same place value must be in the same column. The decimal points show you how to line them up.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "When adding decimals, digits with the same place value must be in the same column. The decimal points show you how to line them up."
+    },
+    {
+      "level": "guide",
+      "text": "Write $0.7$ as $0.70$ so both numbers have two decimal places. Stack $0.70$ and $1.45$ with the points lined up and add from the right, carrying if needed."
+    },
+    {
+      "level": "reveal",
+      "text": "Adding the columns gives $0.70 + 1.45 = 2.15$, so the sum is $2.15$."
+    }
+  ],
   "explanation": [
-    "Ignore the decimal points for a moment and multiply the digits: $6 \\times 4 = 24$.",
-    "Count the decimal places in the factors: $0.6$ has $1$ and $0.4$ has $1$, so the product must have $2$.",
-    "This works because tenths times tenths gives hundredths: $\\frac{6}{10} \\times \\frac{4}{10} = \\frac{24}{100}$.",
-    "Place the point two places from the right of $24$, so the answer is $0.24$."
+    "Line up the decimal points and write $0.7$ as $0.70$ so both numbers have a hundredths digit.",
+    "Hundredths: $0 + 5 = 5$. Tenths: $7 + 4 = 11$, so write $1$ and carry $1$ to the ones.",
+    "Ones: $0 + 1 + 1 = 2$, where the extra $1$ is the carry.",
+    "Placing the point between the ones and tenths, the sum is $2.15$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Convert to fractions",
+      "title": "Make a whole first",
       "steps": [
-        "Write each decimal as tenths, because one decimal place means tenths: $0.6 = \\frac{6}{10}$ and $0.4 = \\frac{4}{10}$.",
-        "Multiply the tops and the bottoms of the two fractions: $\\frac{6}{10} \\times \\frac{4}{10} = \\frac{24}{100}$.",
-        "Twenty-four hundredths is written with two decimal places, so the product is $0.24$."
+        "The number $0.7$ needs $0.3$ more to become $1$, so borrow $0.3$ from the other number.",
+        "Taking $0.3$ away from $1.45$ leaves $1.15$, so the sum turns into $1 + 1.15$.",
+        "Adding a whole number is easy, and $1 + 1.15 = 2.15$, so $0.7 + 1.45 = 2.15$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "decimal-multiplication"
+    "decimal",
+    "add"
   ],
-  "estimatedSeconds": 40,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "Decimals can be multiplied like whole numbers first. Afterwards the decimal places in both factors tell you where the point goes."
-    },
-    {
-      "level": "guide",
-      "text": "Multiply $6 \\times 4$ without the points. Then count the decimal places: $0.6$ has one and $0.4$ has one, so the product needs two."
-    },
-    {
-      "level": "reveal",
-      "text": "$6 \\times 4 = 24$, and with two decimal places the answer is $0.24$."
-    }
-  ]
+  "estimatedSeconds": 45
 }

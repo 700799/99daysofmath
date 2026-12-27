@@ -3,64 +3,58 @@
   "domain": "6.NS",
   "unit": 1,
   "orderInUnit": 9,
-  "standard": "6.NS.B.2",
+  "standard": "6.NS.B.3",
   "difficulty": 3,
-  "prompt": "Compute $8{,}649 \\div 31$ using long division.",
+  "prompt": "A trail is $10$ km long. Mia hikes $3.75$ km, then $2.6$ km, then $1.85$ km. How many kilometers are left?",
   "answerType": "numeric",
-  "primaryAnswer": "279",
+  "primaryAnswer": "1.8",
   "alternativeAnswers": [
-    "279.0",
-    "279.00"
+    "1.80",
+    "1.8 km"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Long division works one digit at a time from the left. After each subtraction the remainder must be **less than** $31$ before you bring down the next digit.",
+  "hint": "There are two jobs here. First find how far Mia has gone, then compare that with the whole trail.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm-up: try $93 \\div 31$ first. $31 \\times 3 = 93$, so $93 \\div 31 = 3$. Carry that intuition forward."
+      "text": "Suppose the trail is $10$ km and Mia hikes $3$ km, then $2$ km, then $1$ km. She has gone $6$ km, so $4$ km are left. Use the same two moves here."
     },
     {
       "level": "nudge",
-      "text": "Long division works one digit at a time from the left. After each subtraction the remainder must be **less than** $31$ before you bring down the next digit."
+      "text": "There are two jobs here. First find how far Mia has gone, then compare that with the whole trail."
     },
     {
       "level": "guide",
-      "text": "Start with $86$: $31$ goes in $2$ times, leaving $24$. Bring down the $4$ to make $244$, find how many times $31$ fits, subtract, then bring down the $9$ and repeat once more."
+      "text": "Pad $2.6$ to $2.60$ and add the three distances with the points lined up. Then subtract the total from $10.00$."
     },
     {
       "level": "reveal",
-      "text": "The quotient digits are $2$, $7$ and $9$ with no remainder, so $8{,}649 \\div 31 = 279$."
+      "text": "Mia has hiked $3.75 + 2.60 + 1.85 = 8.20$ km, and $10.00 - 8.20 = 1.80$, so $1.8$ km are left."
     }
   ],
   "explanation": [
-    "Estimate first so you can check the result: $8649 \\div 30$ is close to $288$, so expect a three-digit answer near $280$.",
-    "Divide $31$ into $86$. Since $31 \\times 2 = 62$ fits and $31 \\times 3 = 93$ is too big, the first digit is $2$. Subtract to get $86 - 62 = 24$ and bring down the $4$ to make $244$.",
-    "Divide $31$ into $244$. Since $31 \\times 7 = 217$ fits and $31 \\times 8 = 248$ is too big, the next digit is $7$. Subtract to get $27$ and bring down the $9$ to make $279$.",
-    "Divide $31$ into $279$. Here $31 \\times 9 = 279$ exactly, so the last digit is $9$ and the remainder is $0$.",
-    "Reading the digits in order gives $8649 \\div 31 = 279$, which matches the estimate."
+    "Add the first two parts of the hike with the points lined up: $3.75 + 2.60 = 6.35$ km.",
+    "Add the third part to that total: $6.35 + 1.85 = 8.20$ km hiked so far.",
+    "The distance left is the whole trail minus the part already hiked: $10.00 - 8.20 = 1.80$.",
+    "There are $1.8$ km left. Check by adding back: $8.2 + 1.8 = 10$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check by multiplying back",
+      "title": "Subtract each part in turn",
       "steps": [
-        "Division and multiplication undo each other, so the quotient times $31$ must give back $8649$.",
-        "Split $31$ into $30 + 1$ and multiply each part by the quotient: $279 \\times 30 = 8370$ and $279 \\times 1 = 279$.",
-        "Add the two parts: $8370 + 279 = 8649$, which is the dividend, so the quotient $279$ is confirmed."
-      ]
-    },
-    {
-      "title": "Estimate to spot mistakes",
-      "steps": [
-        "Round both numbers to easy ones before dividing: $8649$ is close to $9000$ and $31$ is close to $30$.",
-        "The estimate is $9000 \\div 30 = 300$, and since $9000$ was rounded up, the true answer should be a little less than $300$.",
-        "A result like $28$ or $2790$ would be far from $300$, which shows a digit in the wrong place, but $279$ fits the estimate well."
+        "Start with the whole trail and take away the first hike: $10.00 - 3.75 = 6.25$ km left.",
+        "Take away the second hike from what is left: $6.25 - 2.60 = 3.65$ km left.",
+        "Take away the third hike to finish: $3.65 - 1.85 = 1.80$, so $1.8$ km are left."
       ]
     }
   ],
   "tags": [
-    "long-division",
-    "MAP-practice"
+    "MAP-practice",
+    "decimal",
+    "add",
+    "subtract",
+    "word"
   ],
-  "estimatedSeconds": 120
+  "estimatedSeconds": 100
 }

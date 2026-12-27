@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "A1.INEQ.A.1",
   "difficulty": 1,
-  "prompt": "A school bus holds at most $40$ students. Write an inequality for the number of students $s$ that can ride. Write it like \"s <= 40\".",
+  "prompt": "A school bus holds at most $40$ students. Write an inequality for the number of students $s$ that can ride. Type it with $s$ first, in a form like \"s > 15\" (that is only an example, not the answer).",
   "answerType": "short-text",
   "primaryAnswer": "s <= 40",
   "alternativeAnswers": [

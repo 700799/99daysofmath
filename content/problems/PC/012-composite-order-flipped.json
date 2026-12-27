@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "PC.FUN.A.2",
   "difficulty": 1,
-  "prompt": "Using the same $f(x) = x + 4$ and $g(x) = 3x$, find $g(f(2))$.",
+  "prompt": "Let $f(x) = x + 4$ and $g(x) = 3x$. Find $g(f(2))$.",
   "answerType": "numeric",
   "primaryAnswer": "18",
   "alternativeAnswers": [],

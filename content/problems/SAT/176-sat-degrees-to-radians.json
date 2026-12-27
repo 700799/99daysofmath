@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\dfrac{3\\pi}{4}$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$\\dfrac{4\\pi}{3}$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\dfrac{2\\pi}{3}$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$\\dfrac{3\\pi}{2}$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{3\\pi}{4}$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Degrees and radians measure the same turn in different units. Recall how many radians equal $180°$.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "Dividing top and bottom by $45$ gives $\\dfrac{3\\pi}{4}$, which is choice A."
+      "text": "Dividing top and bottom by $45$ gives $\\dfrac{3\\pi}{4}$, which is choice D."
     }
   ],
   "learningObjective": "Convert between degrees and radians.",
@@ -52,7 +52,7 @@
   "explanation": [
     "A half turn is $180°$ or $\\pi$ radians, so degrees are changed to radians by multiplying by $\\dfrac{\\pi}{180}$.",
     "Applying that to the angle gives $135 \\times \\dfrac{\\pi}{180} = \\dfrac{135\\pi}{180}$.",
-    "Both $135$ and $180$ are divisible by $45$, so the fraction simplifies to $\\dfrac{3\\pi}{4}$, which is choice A."
+    "Both $135$ and $180$ are divisible by $45$, so the fraction simplifies to $\\dfrac{3\\pi}{4}$, which is choice D."
   ],
   "alternativeExplanations": [
     {
@@ -60,7 +60,7 @@
       "steps": [
         "A half turn of $180°$ is $\\pi$ radians, so $90°$ is $\\dfrac{\\pi}{2}$ and $45°$ is $\\dfrac{\\pi}{4}$.",
         "The angle $135°$ is three lots of $45°$, so it is $3 \\times \\dfrac{\\pi}{4} = \\dfrac{3\\pi}{4}$.",
-        "That is choice A, and it fits because $135°$ lies between $90°$ and $180°$, just as $\\dfrac{3\\pi}{4}$ lies between $\\dfrac{\\pi}{2}$ and $\\pi$."
+        "That is choice D, and it fits because $135°$ lies between $90°$ and $180°$, just as $\\dfrac{3\\pi}{4}$ lies between $\\dfrac{\\pi}{2}$ and $\\pi$."
       ]
     }
   ],

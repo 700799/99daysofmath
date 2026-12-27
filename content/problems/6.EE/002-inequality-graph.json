@@ -3,90 +3,54 @@
   "domain": "6.EE",
   "unit": 1,
   "orderInUnit": 2,
-  "standard": "6.EE.B.8",
+  "standard": "6.EE.A.1",
   "difficulty": 3,
-  "prompt": "Which inequality is shown on the number line below? (An **open** circle means the value itself is **not** included.)",
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Number line with open circle at 2 and arrow going right",
-    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 80' role='img' aria-label='Number line, open circle at 2, ray going right'><line x1='20' y1='40' x2='420' y2='40' stroke='#0f172a' stroke-width='2'/><polygon points='20,40 30,34 30,46' fill='#0f172a'/><polygon points='420,40 410,34 410,46' fill='#0f172a'/><g font-family='Nunito, sans-serif' font-size='14' font-weight='700' fill='#0f172a' text-anchor='middle'><g><line x1='60' y1='30' x2='60' y2='50' stroke='#0f172a' stroke-width='2'/><text x='60' y='70'>-4</text></g><g><line x1='105' y1='30' x2='105' y2='50' stroke='#0f172a' stroke-width='2'/><text x='105' y='70'>-3</text></g><g><line x1='150' y1='30' x2='150' y2='50' stroke='#0f172a' stroke-width='2'/><text x='150' y='70'>-2</text></g><g><line x1='195' y1='30' x2='195' y2='50' stroke='#0f172a' stroke-width='2'/><text x='195' y='70'>-1</text></g><g><line x1='240' y1='30' x2='240' y2='50' stroke='#0f172a' stroke-width='2'/><text x='240' y='70'>0</text></g><g><line x1='285' y1='30' x2='285' y2='50' stroke='#0f172a' stroke-width='2'/><text x='285' y='70'>1</text></g><g><line x1='330' y1='30' x2='330' y2='50' stroke='#0f172a' stroke-width='2'/><text x='330' y='70'>2</text></g><g><line x1='375' y1='30' x2='375' y2='50' stroke='#0f172a' stroke-width='2'/><text x='375' y='70'>3</text></g></g><line x1='330' y1='40' x2='420' y2='40' stroke='#FF9600' stroke-width='6'/><polygon points='420,40 408,32 408,48' fill='#FF9600'/><circle cx='330' cy='40' r='8' fill='white' stroke='#FF9600' stroke-width='4'/></svg>"
-  },
-  "answerType": "multiple-choice",
-  "choices": [
+  "prompt": "Evaluate $2 \\times 3^2 + 4^2$.",
+  "answerType": "numeric",
+  "primaryAnswer": "34",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "There are two powers hiding in this expression. What should be done with them before any other operation?",
+  "hints": [
     {
-      "id": "A",
-      "label": "$x \\le -1$ or $x > 2$",
-      "correct": false
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Try $5 \\times 2^2$ first. Work out the power before you multiply: $2^2 = 4$, and $5 \\times 4 = 20$. This problem starts the same way."
     },
     {
-      "id": "B",
-      "label": "$-1 \\le x < 2$",
-      "correct": true
+      "level": "nudge",
+      "text": "There are two powers hiding in this expression. What should be done with them before any other operation?"
     },
     {
-      "id": "C",
-      "label": "$-1 < x \\le 2$",
-      "correct": false
+      "level": "guide",
+      "text": "Replace each power with its value: $3^2 = 9$ and $4^2 = 16$. The expression becomes $2 \\times 9 + 16$. Multiply before you add."
     },
     {
-      "id": "D",
-      "label": "$-1 < x < 2$",
-      "correct": false
+      "level": "reveal",
+      "text": "$2 \\times 9 = 18$ and $18 + 16 = 34$, so the value of the expression is $34$."
     }
   ],
-  "primaryAnswer": "B",
-  "alternativeAnswers": [],
-  "acceptanceMode": "exact",
-  "hint": "Look at each end of the shaded part separately. Is the circle there filled in or left open?",
   "explanation": [
-    "The shading runs from $-1$ to $2$, so $x$ lies **between** those two numbers and the answer is one joined inequality.",
-    "The circle at $-1$ is filled, which means $-1$ itself is included, so that end uses $\\le$: $-1 \\le x$.",
-    "The circle at $2$ is open, which means $2$ itself is left out, so that end uses $<$: $x < 2$.",
-    "Putting both ends together gives $-1 \\le x < 2$, which is choice B."
+    "Powers are worked out first. Two copies of $3$ give $3^2 = 3 \\times 3 = 9$.",
+    "The second power uses two copies of $4$, so $4^2 = 4 \\times 4 = 16$.",
+    "Put the values back in to get $2 \\times 9 + 16$. Multiplication comes before addition, so $2 \\times 9 = 18$.",
+    "Add to finish: $18 + 16 = 34$. Multiplying $2 \\times 3$ before squaring would give a wrong answer, because only the $3$ is squared."
   ],
   "alternativeExplanations": [
     {
-      "title": "Test values",
+      "title": "Count dots in squares",
       "steps": [
-        "Try $x = -1$, which sits on the filled circle and so is included. Choices C and D say $-1 < x$, which rejects $-1$, so both are out.",
-        "Try $x = 2$, which sits on the open circle and so is left out. Choice C was already gone, and it would wrongly accept $2$.",
-        "Try $x = 5$, which is outside the shading. Choice A accepts it because $5 > 2$, so A is out as well.",
-        "Only $-1 \\le x < 2$ accepts $-1$, rejects $2$ and rejects $5$, so the answer is choice B."
-      ]
-    },
-    {
-      "title": "Compound-inequality shorthand",
-      "steps": [
-        "A joined inequality such as $a \\le x < b$ packs two facts into one line: $a \\le x$ **and** $x < b$.",
-        "The left end of the shading is a filled circle at $-1$, so the left fact is $-1 \\le x$.",
-        "The right end is an open circle at $2$, so the right fact is $x < 2$.",
-        "Writing both facts around one $x$ gives $-1 \\le x < 2$, which is choice B."
+        "Draw two squares with $3$ rows of $3$ dots, and one square with $4$ rows of $4$ dots.",
+        "The two small squares hold $9 + 9 = 18$ dots, and the bigger square holds $16$ dots.",
+        "All the dots together make $18 + 16 = 34$, which is the value of the expression."
       ]
     }
   ],
   "tags": [
     "CA",
-    "inequalities",
-    "MAP-practice"
+    "MAP-practice",
+    "exponent",
+    "order-of-ops"
   ],
-  "estimatedSeconds": 100,
-  "hints": [
-    {
-      "level": "nudge",
-      "title": "🪜 Try a simpler one",
-      "text": "For a single endpoint: filled $= \\le$ or $\\ge$; open $= <$ or $>$. Now apply that rule to **both** ends of this segment."
-    },
-    {
-      "level": "nudge",
-      "text": "Look at each end of the shaded part separately. Is the circle there filled in or left open?"
-    },
-    {
-      "level": "guide",
-      "text": "The left circle at $-1$ is filled, so $-1$ is included. The right circle at $2$ is open, so $2$ is not. Pick the symbol that matches each end."
-    },
-    {
-      "level": "reveal",
-      "text": "Filled at $-1$ and open at $2$ gives $-1 \\le x < 2$, which is choice B."
-    }
-  ]
+  "estimatedSeconds": 75
 }

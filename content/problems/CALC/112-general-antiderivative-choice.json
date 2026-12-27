@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$x^4 + 2x + C$",
-      "correct": true
+      "label": "$12x^2 + C$",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "$12x^2 + C$",
-      "correct": false
+      "label": "$x^4 + 2x + C$",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Antidifferentiation reverses the power rule: raise the exponent by one, then divide by the new exponent.",
@@ -44,21 +44,21 @@
     },
     {
       "level": "reveal",
-      "text": "The general antiderivative is $x^4 + 2x + C$, which is choice A. Differentiating it gives back $4x^3 + 2$."
+      "text": "The general antiderivative is $x^4 + 2x + C$, which is choice B. Differentiating it gives back $4x^3 + 2$."
     }
   ],
   "explanation": [
     "Reverse the power rule on each term: $\\int 4x^3 \\, dx = 4 \\cdot \\frac{x^4}{4} = x^4$ and $\\int 2 \\, dx = 2x$.",
-    "So the general antiderivative is $x^4 + 2x + C$, choice A.",
-    "Choice B is the derivative of $f$, not an antiderivative. C forgot the $2$, and D forgot to divide by the new exponent."
+    "So the general antiderivative is $x^4 + 2x + C$, choice B.",
+    "Choice A is the derivative of $f$, not an antiderivative. C forgot the $2$, and D forgot to divide by the new exponent."
   ],
   "alternativeExplanations": [
     {
       "title": "Differentiate each choice",
       "steps": [
         "A correct antiderivative must differentiate back to $4x^3 + 2$, so take the derivative of each choice.",
-        "Choice A gives $4x^3 + 2$, choice B gives $24x$, choice C gives $4x^3$ with the $2$ missing, and choice D gives $16x^3 + 2$.",
-        "Only choice A passes the test. Differentiating to check is always available and takes only a few seconds."
+        "Choice B gives $4x^3 + 2$, choice A gives $24x$, choice C gives $4x^3$ with the $2$ missing, and choice D gives $16x^3 + 2$.",
+        "Only choice B passes the test. Differentiating to check is always available and takes only a few seconds."
       ]
     }
   ],

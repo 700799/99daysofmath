@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "TRIG.GRAPH.2",
   "difficulty": 3,
-  "prompt": "A Ferris wheel has diameter $40$ m, its lowest seat is $2$ m above the ground, and it takes $60$ seconds per turn. You board at the lowest point at $t = 0$. Which equation gives your height $h$, in metres, after $t$ seconds?",
+  "prompt": "A Ferris wheel has diameter $40$ m, its lowest seat is $2$ m above the ground, and it takes $60$ seconds per turn. You board at the lowest point at $t = 0$. Which equation gives your height $h$, in meters, after $t$ seconds? (Angles are in radians.)",
   "answerType": "multiple-choice",
   "choices": [
     {
@@ -32,11 +32,11 @@
   "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Radius is half the diameter, and the centre sits one radius above the lowest seat. Those two facts give the amplitude and the midline.",
+  "hint": "Radius is half the diameter, and the center sits one radius above the lowest seat. Those two facts give the amplitude and the midline.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Radius is half the diameter, and the centre sits one radius above the lowest seat. Those two facts give the amplitude and the midline."
+      "text": "Radius is half the diameter, and the center sits one radius above the lowest seat. Those two facts give the amplitude and the midline."
     },
     {
       "level": "nudge",
@@ -54,7 +54,7 @@
   ],
   "explanation": [
     "The radius is $\\frac{40}{2} = 20$ m, so the amplitude is $20$.",
-    "The centre of the wheel is one radius above the lowest seat: $2 + 20 = 22$ m, which is the midline.",
+    "The center of the wheel is one radius above the lowest seat: $2 + 20 = 22$ m, which is the midline.",
     "One turn takes $60$ s, so the period formula gives $\\frac{2\\pi}{B} = 60$ and $B = \\frac{\\pi}{30}$.",
     "At $t = 0$ you are at the minimum, and a negative cosine starts at its minimum: $h = 22 - 20\\cos\\left(\\frac{\\pi t}{30}\\right)$."
   ],
@@ -70,7 +70,7 @@
       "title": "⚠️ The trap here",
       "steps": [
         "The tempting wrong answer is B, $h = 22 + 20\\cos\\left(\\frac{\\pi t}{30}\\right)$, because $+\\cos$ looks like the \"normal\" choice.",
-        "But test it: at $t = 0$ it gives $22 + 20 = 42$ m, which would mean you boarded at the top of the wheel, forty metres up.",
+        "But test it: at $t = 0$ it gives $22 + 20 = 42$ m, which would mean you boarded at the top of the wheel, forty meters up.",
         "Always plug in $t = 0$ and check it against where the story says you start. A plain cosine starts at the MAXIMUM; if the story starts you at the minimum, you need the minus sign."
       ]
     }
@@ -84,7 +84,7 @@
   "estimatedSeconds": 90,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"20\" y1=\"232\" x2=\"340\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"2.5\" opacity=\"0.6\"/><circle cx=\"122\" cy=\"118\" r=\"88\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"3\"/><line x1=\"122\" y1=\"118\" x2=\"210\" y2=\"118\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"184.2\" y2=\"55.8\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"122\" y2=\"30\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"59.8\" y2=\"55.8\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"34\" y2=\"118\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"59.8\" y2=\"180.2\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"122\" y2=\"206\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"184.2\" y2=\"180.2\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><circle cx=\"122\" cy=\"118\" r=\"5\" fill=\"#F59E0B\"/><line x1=\"82\" y1=\"232\" x2=\"122\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><line x1=\"162\" y1=\"232\" x2=\"122\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><line x1=\"34\" y1=\"118\" x2=\"210\" y2=\"118\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"122\" y=\"110\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"middle\">diameter 40 m</text><line x1=\"232\" y1=\"206\" x2=\"232\" y2=\"232\" stroke=\"#10B981\" stroke-width=\"2\"/><text x=\"238\" y=\"223\" font-size=\"12\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">2 m</text><circle cx=\"122\" cy=\"206\" r=\"5\" fill=\"#F43F5E\"/><text x=\"122\" y=\"224\" font-size=\"11\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">you board here</text><line x1=\"270\" y1=\"118\" x2=\"270\" y2=\"232\" stroke=\"#8B5CF6\" stroke-width=\"2\"/><text x=\"276\" y=\"179\" font-size=\"12\" font-weight=\"700\" fill=\"#8B5CF6\" text-anchor=\"start\">centre = ?</text><text x=\"180\" y=\"254\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">one turn every 60 s</text></svg>",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"20\" y1=\"232\" x2=\"340\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"2.5\" opacity=\"0.6\"/><circle cx=\"122\" cy=\"118\" r=\"88\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"3\"/><line x1=\"122\" y1=\"118\" x2=\"210\" y2=\"118\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"184.2\" y2=\"55.8\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"122\" y2=\"30\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"59.8\" y2=\"55.8\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"34\" y2=\"118\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"59.8\" y2=\"180.2\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"122\" y2=\"206\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"122\" y1=\"118\" x2=\"184.2\" y2=\"180.2\" stroke=\"#F59E0B\" stroke-width=\"1.2\" opacity=\"0.6\"/><circle cx=\"122\" cy=\"118\" r=\"5\" fill=\"#F59E0B\"/><line x1=\"82\" y1=\"232\" x2=\"122\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><line x1=\"162\" y1=\"232\" x2=\"122\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.5\"/><line x1=\"34\" y1=\"118\" x2=\"210\" y2=\"118\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"122\" y=\"110\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"middle\">diameter 40 m</text><line x1=\"232\" y1=\"206\" x2=\"232\" y2=\"232\" stroke=\"#10B981\" stroke-width=\"2\"/><text x=\"238\" y=\"223\" font-size=\"12\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">2 m</text><circle cx=\"122\" cy=\"206\" r=\"5\" fill=\"#F43F5E\"/><text x=\"122\" y=\"224\" font-size=\"11\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">you board here</text><line x1=\"270\" y1=\"118\" x2=\"270\" y2=\"232\" stroke=\"#8B5CF6\" stroke-width=\"2\"/><text x=\"276\" y=\"179\" font-size=\"12\" font-weight=\"700\" fill=\"#8B5CF6\" text-anchor=\"start\">center = ?</text><text x=\"180\" y=\"254\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">one turn every 60 s</text></svg>",
     "alt": "A Ferris wheel, diameter 40 m, with its lowest seat 2 m above the ground"
   }
 }

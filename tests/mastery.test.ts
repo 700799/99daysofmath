@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { clusterOf, skillBreakdown, recommendedFocus } from '../src/utils/mastery';
 import { estimateRit, RIT_MIN, RIT_MAX } from '../src/utils/mockTest';
@@ -74,8 +75,24 @@ describe('skillBreakdown', () => {
 
   it('includes every known cluster even with no data', () => {
     const { byCluster } = skillBreakdown({}, problems);
-    expect(byCluster.length).toBe(40);
+    expect(byCluster.length).toBe(41);
     expect(byCluster.every((c) => c.level === 'unassessed')).toBe(true);
+  });
+});
+
+describe('high-school skills', () => {
+  it('names a skill for every standard in the bank and puts it in its own course', () => {
+    const bank = JSON.parse(readFileSync('public/data/problems.json', 'utf8')) as { problems?: Problem[] } | Problem[];
+    const problems = Array.isArray(bank) ? bank : bank.problems!;
+    const stats = Object.fromEntries(problems.map((p) => [p.id, { attempts: 3, correct: 1 } as ProblemStat]));
+    const { byCluster } = skillBreakdown(stats, problems);
+    const shown = new Map(byCluster.map((c) => [c.key, c]));
+    const lost = problems.filter((p) => shown.get(clusterOf(p.standard))?.domain !== p.domain).map((p) => `${p.id} ${p.standard}`);
+    expect(lost).toEqual([]);
+  });
+
+  it('lists a high-school strand only once it has been practised', () => {
+    expect(skillBreakdown({}, []).byCluster.some((c) => c.key === 'A2.LOG')).toBe(false);
   });
 });
 

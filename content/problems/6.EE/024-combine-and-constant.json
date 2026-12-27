@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "6.EE.A.3",
   "difficulty": 2,
-  "prompt": "Simplify: $2x + 5 + 3x + 4$.",
+  "prompt": "Simplify: $2x + 5 + 3x + 4$. Write your answer like $3x + 7$.",
   "answerType": "short-text",
   "primaryAnswer": "5x+9",
   "alternativeAnswers": [

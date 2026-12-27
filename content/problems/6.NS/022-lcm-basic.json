@@ -5,39 +5,39 @@
   "orderInUnit": 2,
   "standard": "6.NS.B.4",
   "difficulty": 1,
-  "prompt": "Find the LCM (least common multiple) of $4$ and $6$.",
+  "prompt": "Find the LCM (least common multiple) of $6$ and $9$.",
   "answerType": "numeric",
-  "primaryAnswer": "12",
+  "primaryAnswer": "18",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "A multiple of a number comes from counting by that number. You want the first number that shows up when counting by fours and by sixes.",
+  "hint": "A multiple of a number comes from counting by that number. You want the first number that shows up when counting by sixes and by nines.",
   "hints": [
     {
       "level": "nudge",
-      "text": "A multiple of a number comes from counting by that number. You want the first number that shows up when counting by fours and by sixes."
+      "text": "A multiple of a number comes from counting by that number. You want the first number that shows up when counting by sixes and by nines."
     },
     {
       "level": "guide",
-      "text": "Count by fours: $4, 8, 12, 16, \\ldots$ Count by sixes: $6, 12, 18, \\ldots$ Look for the first number in both lists."
+      "text": "Count by sixes: $6, 12, 18, 24, \\ldots$ Count by nines: $9, 18, 27, \\ldots$ Look for the first number in both lists."
     },
     {
       "level": "reveal",
-      "text": "The first shared number is $12$, so the least common multiple is $12$."
+      "text": "The first shared number is $18$, so the least common multiple is $18$."
     }
   ],
   "explanation": [
-    "Write the first few multiples of $4$: $4, 8, \\mathbf{12}, 16$.",
-    "Write the first few multiples of $6$: $6, \\mathbf{12}, 18$.",
-    "$12$ is the first number that appears in both lists, and no smaller number does.",
-    "So the LCM of $4$ and $6$ is $12$."
+    "Write the first few multiples of $6$: $6, 12, \\mathbf{18}, 24$.",
+    "Write the first few multiples of $9$: $9, \\mathbf{18}, 27$.",
+    "$18$ is the first number that appears in both lists, and no smaller number does.",
+    "So the LCM of $6$ and $9$ is $18$. Multiplying $6 \\times 9$ gives $54$, which is a common multiple but not the least one."
   ],
   "alternativeExplanations": [
     {
       "title": "Test multiples of the larger number",
       "steps": [
-        "The LCM must be a multiple of $6$, so check the multiples of $6$ one at a time and ask if $4$ divides each.",
-        "The first multiple is $6$, but $6 \\div 4$ leaves a remainder of $2$, so it fails.",
-        "The next multiple is $12$, and $12 \\div 4 = 3$ exactly, so $12$ is the first one that works and the LCM is $12$."
+        "The LCM must be a multiple of $9$, so check the multiples of $9$ one at a time and ask if $6$ divides each.",
+        "The first multiple is $9$, but $9 \\div 6$ leaves a remainder of $3$, so it fails.",
+        "The next multiple is $18$, and $18 \\div 6 = 3$ exactly, so $18$ is the first one that works and the LCM is $18$."
       ]
     }
   ],

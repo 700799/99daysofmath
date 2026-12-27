@@ -43,7 +43,7 @@
       "title": "Estimate to check",
       "steps": [
         "Round the popcorn to $5$ dollars and the soda to $3$ dollars: about $5 + 3 + 6.50 = 14.50$ dollars spent, and about $5.50$ dollars change.",
-        "Fix the rounding: the popcorn is $21$ cents cheaper than $5$ and the soda is $25$ cents dearer than $3$, so the real total is $14.50 - 0.21 + 0.25 = 14.54$ dollars.",
+        "Fix the rounding: the popcorn is $21$ cents cheaper than $5$ and the soda is $25$ cents more than $3$, so the real total is $14.50 - 0.21 + 0.25 = 14.54$ dollars.",
         "The change is $20.00 - 14.54 = 5.46$ dollars, right next to the estimate."
       ]
     },

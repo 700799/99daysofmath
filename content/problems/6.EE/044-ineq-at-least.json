@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "6.EE.B.8",
   "difficulty": 3,
-  "prompt": "A movie theater needs **at least** $\\$500$ in ticket sales tonight. Each ticket sells for $\\$8$. Let $y$ = number of tickets sold. Write an inequality in $y$. Use no spaces; example form: $8y≥500$.",
+  "prompt": "A movie theater needs **at least** $\\$500$ in ticket sales tonight. Each ticket sells for $\\$8$. Let $y$ = number of tickets sold. Write an inequality that says this, using the total ticket sales. Do not solve it. You can type <= for $≤$ and >= for $≥$. Example form: $3y≤60$.",
   "answerType": "short-text",
   "primaryAnswer": "8y≥500",
   "alternativeAnswers": [

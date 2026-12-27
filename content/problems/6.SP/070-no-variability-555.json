@@ -3,51 +3,54 @@
   "domain": "6.SP",
   "unit": 7,
   "orderInUnit": 10,
-  "standard": "6.SP.A.2",
+  "standard": "6.SP.A.1",
   "difficulty": 3,
-  "prompt": "What is the variability of the data set $\\{5,\\ 5,\\ 5\\}$?",
+  "prompt": "How many of these are **statistical questions**? (1) How many minutes long is this movie? (2) How many minutes do students in my grade spend on chores each day? (3) How many players are on my team today? (4) How many goals did each player on my team score this season? (5) How much does each dog at the shelter weigh?",
   "answerType": "numeric",
-  "primaryAnswer": "0",
-  "alternativeAnswers": [],
+  "primaryAnswer": "3",
+  "alternativeAnswers": [
+    "3 questions"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "Variability is about how much the values differ from each other, so compare them.",
+  "hint": "Every question here has a number for an answer, so numbers are not the clue. Ask whether the answers would vary.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Compare with a set that does vary, such as $4, 5, 6$. How far apart are its smallest and largest values, and what about this set?"
+      "text": "Start with only question (1). Would different people find different correct answers for one movie?"
     },
     {
       "level": "nudge",
-      "text": "Variability is about how much the values differ from each other, so compare them."
+      "text": "Every question here has a number for an answer, so numbers are not the clue. Ask whether the answers would vary."
     },
     {
       "level": "guide",
-      "text": "All three values are $5$. Try a measure of spread such as the range: the largest value minus the smallest value is $5 - 5$."
+      "text": "Mark each question that asks about many people or animals, one by one: the students, the players and the dogs. Leave out the ones with a single fact."
     },
     {
       "level": "reveal",
-      "text": "The values do not differ at all, so the variability is $0$."
+      "text": "Questions (2), (4) and (5) expect answers that vary, so $3$ of them are statistical."
     }
   ],
   "explanation": [
-    "Variability measures how much the values in a data set differ from one another.",
-    "Every value here equals $5$, so no value is different from any other.",
-    "The range confirms it: $5 - 5 = 0$, so the variability is $0$."
+    "A statistical question expects different answers from the group it asks about.",
+    "Question (1) is about one movie and question (3) is one count of one team, so each has a single answer.",
+    "Question (2) covers many students, question (4) covers each player and question (5) covers each dog, so those answers vary.",
+    "Only the questions with varying answers count, and there are $3$ of them: (2), (4) and (5)."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Cross out the single facts",
       "steps": [
-        "Check with a second measure of variability, the mean absolute deviation.",
-        "The mean of $5, 5, 5$ is $5$, so every value is a distance of $0$ from the mean.",
-        "The average of those distances is $0$, which agrees that the variability is $0$."
+        "There are $5$ questions, so cross out each one that a single measurement or count would settle.",
+        "One movie has one length, and one team has one number of players today, so (1) and (3) go.",
+        "The questions left over all have answers that vary, so $5 - 2 = 3$ of them are statistical."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "variability"
+    "statistical-question",
+    "MAP-practice"
   ],
   "estimatedSeconds": 50
 }

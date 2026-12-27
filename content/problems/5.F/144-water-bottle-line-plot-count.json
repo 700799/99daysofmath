@@ -32,10 +32,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Why not add the fractions?",
+      "title": "Count the marks one stack at a time",
       "steps": [
-        "Adding the fractions would tell you the total amount of WATER.",
-        "Counting the marks tells you the number of BOTTLES, which is what the question asked for."
+        "Point to each mark and keep counting: the stack over $\\frac{1}{4}$ takes you to $3$, and the stack over $\\frac{1}{2}$ takes you to $7$.",
+        "The two marks over $\\frac{3}{4}$ take you to $9$, and the last mark over $1$ makes $10$.",
+        "Do not add the fractions themselves. That would give the total amount of **water**, and the question asks for the number of **bottles**, which is $10$."
       ]
     }
   ],

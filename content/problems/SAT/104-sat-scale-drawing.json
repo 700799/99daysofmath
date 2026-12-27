@@ -30,7 +30,7 @@
   "explanation": [
     "Each drawing centimeter represents $250$ actual centimeters, so $6$ cm represents $6 \\times 250 = 1500$ cm.",
     "The question asks for meters: $1500 \\text{ cm} \\div 100 = 15$ meters.",
-    "Skipping the conversion gives $1500$, which will be one of the answer choices."
+    "Stopping at $1500$ gives the length in centimeters, which is not the unit the question asks for."
   ],
   "alternativeExplanations": [
     {

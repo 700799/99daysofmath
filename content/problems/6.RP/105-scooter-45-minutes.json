@@ -1,0 +1,53 @@
+{
+  "id": "6.RP.105",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 5,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 2,
+  "prompt": "A scooter goes $16$ kilometers per hour. How many kilometers does it go in $45$ **minutes**?",
+  "answerType": "numeric",
+  "primaryAnswer": "12",
+  "alternativeAnswers": [
+    "12 km",
+    "12 kilometers"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The speed uses hours, but the time is given in minutes. What should you fix before you multiply?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The speed uses hours, but the time is given in minutes. What should you fix before you multiply?"
+    },
+    {
+      "level": "guide",
+      "text": "Change the time to hours: $45 \\div 60 = 0.75$ hour. Then use $d = r \\times t$ with that time."
+    },
+    {
+      "level": "reveal",
+      "text": "$16 \\times 0.75 = 12$, so the scooter goes $12$ kilometers."
+    }
+  ],
+  "explanation": [
+    "A speed in kilometers per **hour** needs a time in hours, so convert the minutes first.",
+    "There are $60$ minutes in an hour, so $45$ minutes is $45 \\div 60 = 0.75$ hour.",
+    "Now the units match, so use $d = r \\times t$: $16 \\times 0.75 = 12$.",
+    "The scooter goes $12$ kilometers, which is less than the $16$ it would go in a full hour."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use quarter hours",
+      "steps": [
+        "Forty-five minutes is three quarter hours, because each quarter hour is $15$ minutes.",
+        "In one quarter hour the scooter goes a quarter of $16$ kilometers, which is $4$ kilometers.",
+        "The ride lasts three of those quarter hours, so the scooter goes $3 \\times 4 = 12$ kilometers."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time",
+    "conversion"
+  ],
+  "estimatedSeconds": 45
+}

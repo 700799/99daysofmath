@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "PC.SEQ.A.1",
   "difficulty": 2,
-  "prompt": "Young Carl Gauss was told to add every whole number from $1$ to $100$. He finished in seconds by pairing the ends. What is the sum?",
+  "prompt": "A famous story says young Carl Gauss was told to add every whole number from $1$ to $100$, and finished in seconds by pairing the ends. What is the sum?",
   "answerType": "numeric",
   "primaryAnswer": "5050",
   "alternativeAnswers": [],

@@ -819,8 +819,9 @@ export function prism(
   b += fades(polygon([[x, y], [x + dx, y + dy], [x + dx + bw, y + dy], [x + bw, y]], SKY, `${SKY}1e`, 2.4), 0.3);
   b += fades(polygon([[x + bw, y], [x + dx + bw, y + dy], [x + dx + bw, y + dy + bh], [x + bw, y + bh]], EMR, `${EMR}1e`, 2.4), 0.45);
   if (o.layers) {
-    for (let i = 1; i <= o.layers; i++) {
-      const ly = y + bh - (i * bh) / (o.layers + 1);
+    // n layers have n - 1 seams between them
+    for (let i = 1; i < o.layers; i++) {
+      const ly = y + bh - (i * bh) / o.layers;
       b += line(x + 4, ly, x + bw - 4, ly, ROSE, 1.4, '3 4', 0.8);
     }
     b += text(x - 8, y + bh - 10, `${o.layers} layers`, { size: 11, fill: ROSE, anchor: 'end' });

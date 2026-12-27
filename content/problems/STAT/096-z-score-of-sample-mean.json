@@ -37,7 +37,7 @@
       "steps": [
         "For a single student scoring 530, $z = (530 - 500)/100 = 0.3$ — not unusual at all.",
         "But a sample MEAN of 530 from 25 students is harder to get by chance, since averages vary less.",
-        "Using the smaller SD of 20 gives $z = 1.5$ — the same 30-point gap is 5 times more surprising for an average."
+        "Using the smaller SD of 20 gives $z = 1.5$ — the same 30-point gap is 5 times as many standard deviations for an average of 25 scores."
       ]
     }
   ],

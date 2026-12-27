@@ -10,17 +10,17 @@
   "choices": [
     {
       "id": "A",
-      "label": "Both decrease substantially",
-      "correct": false
-    },
-    {
-      "id": "B",
       "label": "The mean decreases substantially; the median changes little",
       "correct": true
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "The median decreases substantially; the mean changes little",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Both decrease substantially",
       "correct": false
     },
     {
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Which measure uses every value, and which uses only position?",
@@ -40,7 +40,7 @@
     },
     {
       "level": "guide",
-      "text": "The mean sums all values, so an extreme value moves it. The median only shifts by one position."
+      "text": "The mean sums all values, so an extreme value moves it. The median only shifts by half a position in the sorted list."
     },
     {
       "level": "reveal",

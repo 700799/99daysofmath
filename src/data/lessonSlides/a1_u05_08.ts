@@ -89,8 +89,8 @@ export const A1_SLIDES_U05_08: SlideBank = {
     {
       kind: 'example',
       head: 'Quiz points: f(q) = 4q',
-      body: 'Each quiz question is worth 4 points, so the machine is f(q) = 4q. How many points do you earn for 8 correct questions?',
-      steps: { steps: [{ tex: 'f(q) = 4q', text: 'Write the rule. Each question is worth 4 points, so points equal 4 times the number of questions, and the letter q stands for questions.' }, { tex: 'f(8) = 4(8)', text: 'Eight correct questions means the input is q = 8. The letter can be anything, because it is only a placeholder for the number you feed in.' }, { tex: '4(8) = 32', text: 'Multiply. Eight questions at four points each is 32 points, the one output the machine gives for this input.' }], answer: '32\\text{ points}' },
+      body: 'Each correct quiz answer is worth 4 points, so the machine is f(q) = 4q. How many points do you earn for 8 correct questions?',
+      steps: { steps: [{ tex: 'f(q) = 4q', text: 'Write the rule. Each correct answer is worth 4 points, so points equal 4 times the number of correct answers, and the letter q stands for that number.' }, { tex: 'f(8) = 4(8)', text: 'Eight correct questions means the input is q = 8. The letter can be anything, because it is only a placeholder for the number you feed in.' }, { tex: '4(8) = 32', text: 'Multiply. Eight questions at four points each is 32 points, the one output the machine gives for this input.' }], answer: '32\\text{ points}' },
     },
     {
       kind: 'example',
@@ -128,9 +128,9 @@ export const A1_SLIDES_U05_08: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: biggest output',
-      body: 'Your score machine is f(q) = 4q and a quiz has at most 10 questions, so the domain is 0 to 10. What is the biggest output in the range?',
+      body: 'Your score machine is f(q) = 4q for q correct answers. A quiz has 10 questions, so the domain is the whole numbers 0 to 10. What is the biggest output in the range?',
       art: lineGraph([{ m: 4, b: 0, label: 'f(q) = 4q' }], { range: { x: [0, 11], y: [0, 44] }, showIntercept: false, points: [{ x: 10, y: 40, label: 'f(10) = 40' }], title: 'A climbing rule peaks at the largest input', caption: 'When the rule climbs, the biggest legal input gives the biggest output.' }),
-      steps: { steps: [{ tex: 'f(q) = 4q,\\ 0 \\le q \\le 10', text: 'The domain is the set of allowed inputs, here 0 through 10 questions. The biggest output must come from one of those inputs.' }, { tex: '\\text{bigger } q \\Rightarrow \\text{bigger } 4q', text: 'Check how the rule behaves. Multiplying by the positive number 4 keeps the order, so a larger input always gives a larger output. That means the biggest input wins.' }, { tex: 'f(10) = 4(10)', text: 'Use the largest allowed input, 10, and substitute it for q. No other input in the domain can beat it.' }, { tex: '4(10) = 40', text: 'Multiply to get 40. The smallest input gives f(0) = 0, so the range runs from 0 up to 40 points.' }], answer: '40\\text{ points}' },
+      steps: { steps: [{ tex: 'f(q) = 4q,\\ 0 \\le q \\le 10', text: 'The domain is the set of allowed inputs, here 0 through 10 correct answers. The biggest output must come from one of those inputs.' }, { tex: '\\text{bigger } q \\Rightarrow \\text{bigger } 4q', text: 'Check how the rule behaves. Multiplying by the positive number 4 keeps the order, so a larger input always gives a larger output. That means the biggest input wins.' }, { tex: 'f(10) = 4(10)', text: 'Use the largest allowed input, 10, and substitute it for q. No other input in the domain can beat it.' }, { tex: '4(10) = 40', text: 'Multiply to get 40. The smallest input gives f(0) = 0, so the range goes 0, 4, 8 and so on up to 40 points.' }], answer: '40\\text{ points}' },
     },
     {
       kind: 'summary',
@@ -152,14 +152,14 @@ export const A1_SLIDES_U05_08: SlideBank = {
       head: 'Slope is a staircase',
       body: 'Picture every line as a staircase. The RISE is how far you go up; the RUN is how far you go across. Slope = rise over run — how much UP you get for each step ACROSS.',
       why: 'A line climbs at the same steady rate everywhere, so every stair on it has the same tilt. A rise of 6 over a run of 2 is the same steepness as 3 over 1, because dividing both by 2 shrinks the stair without changing its tilt. Dividing rise by run gives the climb for one step across, so one number describes the whole line.',
-      formula: { tex: 'm = \\dfrac{\\text{rise}}{\\text{run}}', note: 'How much it climbs for every one step across.', parts: [{ sym: '\\text{rise}', means: 'how far up the line goes, vertically', tone: 'accent' }, { sym: '\\text{run}', means: 'how far across you travelled to get it', tone: 'ok' }] },
+      formula: { tex: 'm = \\dfrac{\\text{rise}}{\\text{run}}', note: 'How much it climbs for every one step across.', parts: [{ sym: '\\text{rise}', means: 'how far up the line goes, vertically', tone: 'accent' }, { sym: '\\text{run}', means: 'how far across you traveled to get it', tone: 'ok' }] },
       art: lineGraph([{ m: 3, b: 0, label: 'rise 6, run 2' }], { range: { x: [-1, 5], y: [-1, 12] }, showIntercept: false, slopeFrom: 0, slopeRun: 2, title: 'Count the stair, then divide', caption: 'A rise of 6 over a run of 2 is a slope of 3 — three up for every one across.' }),
     },
     {
       kind: 'concept',
       head: 'Uphill, downhill, or flat',
       body: 'Read a line left to right, like a sentence. Climbing? The slope is POSITIVE. Falling? NEGATIVE. Perfectly flat, like a hallway floor? The slope is exactly 0 — zero steepness, not "no slope".',
-      why: 'Reading left to right, you always move to the right, so the run is positive. That leaves the rise to decide the sign: climbing gives a positive rise and falling gives a negative rise. A flat line has a rise of 0, and 0 divided by any run is 0, which is why flat means slope zero.',
+      why: 'Reading left to right, you always move to the right, so the run is positive. That leaves the rise to decide the sign: climbing gives a positive rise and falling gives a negative rise. A flat line has a rise of 0, and 0 divided by any run is 0, which is why flat means slope zero. A vertical line is the odd one out: its run is 0, and nothing can be divided by 0, so its slope is undefined.',
       formula: { tex: '\\begin{gathered} m > 0 \\ \\text{up} \\\\ m < 0 \\ \\text{down} \\\\ m = 0 \\ \\text{flat} \\end{gathered}', note: 'The sign of m alone tells you which way the line leans.', parts: [{ sym: 'm > 0', means: 'climbs as you read left to right', tone: 'ok' }, { sym: 'm < 0', means: 'falls as you read left to right', tone: 'bad' }, { sym: 'm = 0', means: 'no climb at all, so the line runs level', tone: 'accent' }] },
       art: lineGraph([{ m: 2, b: 2, label: 'uphill: m > 0' }, { m: -2, b: 10, label: 'downhill: m < 0' }, { m: 0, b: 5, label: 'flat: m = 0' }], { range: { x: [0, 6], y: [-1, 13] }, showIntercept: false, title: 'The sign of m tells the direction', caption: 'Positive climbs left to right, negative falls, and zero just runs level.' }),
     },
@@ -209,9 +209,9 @@ export const A1_SLIDES_U05_08: SlideBank = {
     {
       kind: 'example',
       head: 'A ramp you have seen',
-      body: 'A wheelchair ramp rises 2 ft over a run of 8 ft. What is its slope?',
-      art: lineGraph([{ m: 0.25, b: 0, label: 'a 1-in-4 ramp' }], { range: { x: [0, 8], y: [0, 4] }, showIntercept: false, xLabel: 'run', yLabel: 'rise', title: 'Gentle slope, small number', caption: 'A shallow ramp has a slope well under 1 — one up for every four across.' }),
-      steps: { steps: [{ tex: 'm = \\tfrac{2}{8}', text: 'Put the rise 2 ft over the run 8 ft. Both are measured in feet, so the units cancel and the slope is a plain number.' }, { tex: '\\tfrac{2}{8} = \\tfrac{2 \\div 2}{8 \\div 2}', text: 'Simplify by dividing top and bottom by their common factor 2. Dividing both by the same number does not change the value of a fraction.' }, { tex: 'm = \\tfrac14', text: 'The result is one fourth: one foot up for every four feet across. A small slope like this is a gentle ramp, which is the whole point.' }], answer: 'm = \\tfrac14' },
+      body: 'A skateboard ramp rises 2 ft over a run of 8 ft. What is its slope?',
+      art: lineGraph([{ m: 0.25, b: 0, label: 'a 1-in-4 ramp' }], { range: { x: [0, 8], y: [0, 4] }, showIntercept: false, xLabel: 'run', yLabel: 'rise', title: 'A slope less than 1', caption: 'A shallow ramp has a slope well under 1 — one up for every four across.' }),
+      steps: { steps: [{ tex: 'm = \\tfrac{2}{8}', text: 'Put the rise 2 ft over the run 8 ft. Both are measured in feet, so the units cancel and the slope is a plain number.' }, { tex: '\\tfrac{2}{8} = \\tfrac{2 \\div 2}{8 \\div 2}', text: 'Simplify by dividing top and bottom by their common factor 2. Dividing both by the same number does not change the value of a fraction.' }, { tex: 'm = \\tfrac14', text: 'The result is one fourth: one foot up for every four feet across. A slope below 1 means the ramp rises less than it runs.' }], answer: 'm = \\tfrac14' },
     },
     {
       kind: 'example',
@@ -230,7 +230,7 @@ export const A1_SLIDES_U05_08: SlideBank = {
       kind: 'example',
       head: 'Your battery is a slope',
       body: 'A phone battery falls from 80% to 56% in 2 hours. What is the rate, written as a slope?',
-      art: lineGraph([{ m: -12, b: 100, label: 'battery %' }], { range: { x: [0, 8], y: [0, 104] }, showIntercept: false, xLabel: 'hours', yLabel: '%', title: 'Losing 12% an hour', caption: 'A real-world rate is a slope: the units are percent per hour, and the line falls because it is negative.' }),
+      art: lineGraph([{ m: -12, b: 80, label: 'battery %' }], { range: { x: [0, 6], y: [0, 90] }, showIntercept: false, points: [{ x: 2, y: 56, label: '56% at 2 h' }], xLabel: 'hours', yLabel: '%', title: 'Losing 12% an hour', caption: 'A real-world rate is a slope: the units are percent per hour, and the line falls because it is negative.' }),
       steps: { steps: [{ tex: '56 - 80 = -24', text: 'Find the change in battery, which is the rise. It went from 80 down to 56, so the change is negative: the battery lost 24 percentage points.' }, { tex: '\\text{run} = 2\\text{ hours}', text: 'The run is the time that passed, 2 hours. A rate always compares a change in the output with the change in the input, and here the input is time.' }, { tex: 'm = \\tfrac{-24}{2} = -12', text: 'Divide the change by the time. The slope is −12 percent per hour, and the minus sign is there because the battery is losing charge.' }], answer: '-12\\%\\ \\text{per hour}' },
     },
     {
@@ -359,7 +359,7 @@ export const A1_SLIDES_U05_08: SlideBank = {
       kind: 'example',
       head: 'The scooter ride: y = 2 + 0.15m',
       body: 'A scooter app charges $2 to unlock plus $0.15 per minute, so the cost is y = 2 + 0.15m. What does a 20-minute ride cost?',
-      steps: { steps: [{ tex: 'b = 2', text: 'The unlock fee is charged once, before you move, so it is the starting value b. It does not grow with the minutes.' }, { tex: 'm = 0.15', text: 'The per-minute price repeats for every minute, so it multiplies the input. That makes it the slope: 15 cents added per minute.' }, { tex: 'y = 2 + 0.15(20)', text: 'Substitute 20 minutes for m in the rule. The 20 is multiplied by the rate only, not by the unlock fee.' }, { tex: '0.15(20) = 3,\\ \\ 2 + 3 = 5', text: 'Multiply first: 0.15 times 20 is 3.00, which is $3 of riding. Then add the $2 unlock fee to get a total of $5.' }], answer: '\\$5' },
+      steps: { steps: [{ tex: '\\text{start} = 2', text: 'The unlock fee is charged once, before you move, so it is the starting value b. It does not grow with the minutes.' }, { tex: '\\text{slope} = 0.15', text: 'The per-minute price repeats for every minute, so it multiplies the input. That makes it the slope: 15 cents added per minute. (In this rule the letter m stands for minutes, not for the slope.)' }, { tex: 'y = 2 + 0.15(20)', text: 'Substitute 20 minutes for m in the rule. The 20 is multiplied by the rate only, not by the unlock fee.' }, { tex: '0.15(20) = 3,\\ \\ 2 + 3 = 5', text: 'Multiply first: 0.15 times 20 is 3.00, which is $3 of riding. Then add the $2 unlock fee to get a total of $5.' }], answer: '\\$5' },
     },
     {
       kind: 'example',
@@ -428,7 +428,7 @@ export const A1_SLIDES_U05_08: SlideBank = {
       kind: 'concept',
       head: 'From a table: jump, then start',
       body: 'In a table where x climbs by 1, look at how y JUMPS each step — that constant jump is m. Then find the y-value at x = 0 — that is b. If the table skips x = 0, step the pattern backward until you reach it.',
-      why: 'At x = 0 the mx part is zero, so the y-value in that row is b with nothing added. Each time x rises by 1, y changes by m, so the gap between neighbouring rows is m. If the table skips x = 0, undo one step by subtracting the jump: a row of 8 at x = 1 and a jump of 5 means 3 at x = 0.',
+      why: 'At x = 0 the mx part is zero, so the y-value in that row is b with nothing added. Each time x rises by 1, y changes by m, so the gap between neighboring rows is m. If the table skips x = 0, undo one step by subtracting the jump: a row of 8 at x = 1 and a jump of 5 means 3 at x = 0.',
       formula: { tex: 'm = \\dfrac{\\Delta y}{\\Delta x} \\qquad b = y \\text{ at } x = 0', note: 'The jump between rows is m; the row at x = 0 is b.', parts: [{ sym: '\\Delta y', means: 'the jump in y from one row to the next', tone: 'accent' }, { sym: 'y \\text{ at } 0', means: 'the row where x is zero gives b directly', tone: 'ok' }] },
       art: plotGrid([{ x: 0, y: 3 }, { x: 1, y: 8 }, { x: 2, y: 13 }], { join: true, range: { x: [0, 5], y: [0, 16] }, title: 'Jumps of 5, starting at 3', caption: 'The row at x = 0 gives b. The jump between rows gives m. So y = 5x + 3.' }),
     },
@@ -464,10 +464,10 @@ export const A1_SLIDES_U05_08: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'The draining tank: 40 litres, −6 an hour',
-      body: 'A tank starts with 40 litres and drains 6 litres every hour. Write the equation, then say when it is empty.',
-      art: lineGraph([{ m: -6, b: 40, label: 'litres left' }], { range: { x: [0, 8], y: [0, 56] }, xLabel: 'hours', yLabel: 'L', points: [{ x: 5, y: 10, label: '10 L at 5 h' }], title: 'Shrinking means a negative rate', caption: 'Anything that drains, cools or burns down has a negative slope.' }),
-      steps: { steps: [{ tex: 'b = 40', text: 'The amount at hour 0 is the starting value, so b = 40. It is a one-time amount, there before any hours pass.' }, { tex: 'm = -6', text: 'The tank loses 6 litres each hour, so each step across adds −6 to the amount. Losing means the rate is negative.' }, { tex: 'y = -6x + 40', text: 'Put m and b into y = mx + b. Check at x = 5: −30 + 40 = 10 litres, which matches 40 − 5 × 6.' }, { tex: '0 = -6x + 40 \\implies x = \\tfrac{40}{6} \\approx 6.7', text: 'To find when it is empty, set y = 0. Add 6x to both sides to get 6x = 40, then divide by 6. That gives about 6.7 hours, which is not a whole hour, and that is fine.' }], answer: 'y = -6x + 40' },
+      head: 'The draining tank: 40 liters, −6 an hour',
+      body: 'A tank starts with 40 liters and drains 6 liters every hour. Write the equation, then say when it is empty.',
+      art: lineGraph([{ m: -6, b: 40, label: 'liters left' }], { range: { x: [0, 8], y: [0, 56] }, xLabel: 'hours', yLabel: 'L', points: [{ x: 5, y: 10, label: '10 L at 5 h' }], title: 'Shrinking means a negative rate', caption: 'Anything that drains, cools or burns down has a negative slope.' }),
+      steps: { steps: [{ tex: 'b = 40', text: 'The amount at hour 0 is the starting value, so b = 40. It is a one-time amount, there before any hours pass.' }, { tex: 'm = -6', text: 'The tank loses 6 liters each hour, so each step across adds −6 to the amount. Losing means the rate is negative.' }, { tex: 'y = -6x + 40', text: 'Put m and b into y = mx + b. Check at x = 5: −30 + 40 = 10 liters, which matches 40 − 5 × 6.' }, { tex: '0 = -6x + 40 \\implies x = \\tfrac{40}{6} \\approx 6.7', text: 'To find when it is empty, set y = 0. Add 6x to both sides to get 6x = 40, then divide by 6. That gives about 6.7 hours, which is not a whole hour, and that is fine.' }], answer: 'y = -6x + 40' },
     },
     {
       kind: 'example',

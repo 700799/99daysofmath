@@ -5,39 +5,39 @@
   "orderInUnit": 3,
   "standard": "6.EE.B.7",
   "difficulty": 1,
-  "prompt": "Solve: $3x = 24$.",
+  "prompt": "Solve: $7x = 42$.",
   "answerType": "numeric",
-  "primaryAnswer": "8",
+  "primaryAnswer": "6",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Three equal groups of $x$ make $24$. How do you find the size of one group?",
+  "hint": "Seven equal groups of $x$ make $42$. How do you find the size of one group?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Three equal groups of $x$ make $24$. How do you find the size of one group?"
+      "text": "Seven equal groups of $x$ make $42$. How do you find the size of one group?"
     },
     {
       "level": "guide",
-      "text": "Divide both sides by $3$, because dividing undoes multiplying. Work out $24 \\div 3$."
+      "text": "Divide both sides by $7$, because dividing undoes multiplying. Work out $42 \\div 7$."
     },
     {
       "level": "reveal",
-      "text": "$24 \\div 3 = 8$, so each group is $8$ and the solution is $x = 8$."
+      "text": "$42 \\div 7 = 6$, so each group is $6$ and the solution is $x = 6$."
     }
   ],
   "explanation": [
-    "$3x$ means $3$ multiplied by $x$, and the result is $24$.",
-    "Divide both sides by $3$ to undo the multiplication and leave $x$ alone.",
-    "The right side becomes $24 \\div 3 = 8$, so the result is $x = 8$.",
-    "Check: $3 \\times 8 = 24$ is true, so the solution is $x = 8$."
+    "$7x$ means $7$ multiplied by $x$, and the result is $42$.",
+    "Divide both sides by $7$ to undo the multiplication and leave $x$ alone.",
+    "The right side becomes $42 \\div 7 = 6$, so the result is $x = 6$.",
+    "Check: $7 \\times 6 = 42$ is true, so the solution is $x = 6$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Skip count by 3",
+      "title": "Skip count by 7",
       "steps": [
-        "The equation says that $x$ jumps of $3$ land exactly on $24$.",
-        "Skip count and keep a tally of the jumps: $3, 6, 9, 12, 15, 18, 21, 24$.",
-        "It took $8$ jumps to reach $24$, so the solution is $x = 8$."
+        "The equation says that $x$ jumps of $7$ land exactly on $42$.",
+        "Skip count and keep a tally of the jumps: $7, 14, 21, 28, 35, 42$.",
+        "It took $6$ jumps to reach $42$, so the solution is $x = 6$."
       ]
     }
   ],

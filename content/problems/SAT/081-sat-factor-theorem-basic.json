@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$x - 4$",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "$x - 2$",
-      "correct": true
-    },
-    {
-      "id": "C",
       "label": "$x + 4$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "B",
+      "label": "$x - 4$",
+      "correct": false
+    },
+    {
+      "id": "C",
       "label": "$x^2 + 4$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$x - 2$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Look at the two terms of $p(x)$. They share a common factor, and removing it is the natural first step.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The full factorization is $p(x) = x(x + 2)(x - 2)$, so $x - 2$ is a factor, which is choice B."
+      "text": "The full factorization is $p(x) = x(x + 2)(x - 2)$, so $x - 2$ is a factor, which is choice D."
     }
   ],
   "learningObjective": "Factor a cubic by extracting a common term and a difference of squares.",
@@ -53,15 +53,15 @@
     "Both terms contain $x$, so factor it out first: $x^3 - 4x = x(x^2 - 4)$.",
     "The bracket is a difference of squares because $4 = 2^2$, so $x^2 - 4 = (x + 2)(x - 2)$.",
     "The complete factorization is $p(x) = x(x + 2)(x - 2)$, and none of the other choices appears in it.",
-    "The factor among the choices is $x - 2$, which is choice B."
+    "The factor among the choices is $x - 2$, which is choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "Test each candidate with the Factor Theorem",
       "steps": [
         "The Factor Theorem says $x - a$ is a factor of $p(x)$ exactly when $p(a) = 0$.",
-        "For choice B test $a = 2$: $p(2) = 8 - 8 = 0$, so $x - 2$ is a factor.",
-        "For A and C, $p(4) = 48$ and $p(-4) = -48$ are not zero, and D would produce $+4x$ instead of $-4x$, so the answer is B."
+        "For choice D test $a = 2$: $p(2) = 8 - 8 = 0$, so $x - 2$ is a factor.",
+        "For A and B, $p(-4) = -48$ and $p(4) = 48$ are not zero, and C would produce $+4x$ instead of $-4x$, so the answer is D."
       ]
     }
   ],

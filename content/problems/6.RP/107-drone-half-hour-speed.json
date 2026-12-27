@@ -1,0 +1,53 @@
+{
+  "id": "6.RP.107",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 7,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 2,
+  "prompt": "A drone flies $10$ miles in $30$ minutes. What is its speed in **miles per hour**?",
+  "answerType": "numeric",
+  "primaryAnswer": "20",
+  "alternativeAnswers": [
+    "20 mph",
+    "20 miles per hour"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Miles per hour asks how far the drone would fly in a full hour. How does $30$ minutes compare with an hour?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Miles per hour asks how far the drone would fly in a full hour. How does $30$ minutes compare with an hour?"
+    },
+    {
+      "level": "guide",
+      "text": "Change the time to hours: $30 \\div 60 = 0.5$ hour. Then use $r = d \\div t$, which is $10 \\div 0.5$."
+    },
+    {
+      "level": "reveal",
+      "text": "$10 \\div 0.5 = 20$, so the drone's speed is $20$ miles per hour."
+    }
+  ],
+  "explanation": [
+    "The answer must be miles per **hour**, so the time has to be in hours.",
+    "There are $60$ minutes in an hour, so divide to change the time: $30 \\div 60 = 0.5$ hour.",
+    "The rate is missing, so use $r = d \\div t$: $10 \\div 0.5 = 20$.",
+    "The drone flies at $20$ miles per hour. Dividing by $30$ would give miles per minute instead."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Double the time",
+      "steps": [
+        "Thirty minutes is half an hour, and two halves make a full hour.",
+        "At the same speed, twice the time covers twice the distance: $2 \\times 10 = 20$ miles.",
+        "The drone would go $20$ miles in one hour, so its speed is $20$ miles per hour."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time",
+    "conversion"
+  ],
+  "estimatedSeconds": 45
+}

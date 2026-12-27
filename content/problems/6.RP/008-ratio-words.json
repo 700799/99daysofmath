@@ -39,8 +39,9 @@
     {
       "title": "As a fraction",
       "steps": [
-        "Ratios can be written as fractions: $\\frac{5}{3}$.",
-        "This means $5$ reds **for every** $3$ blues."
+        "A ratio can also be written as a fraction, with the first amount named on top and the second on the bottom.",
+        "Red is named first, so red to blue is $\\frac{5}{3}$, which means $5$ reds **for every** $3$ blues.",
+        "The fraction $\\frac{5}{3}$ and the ratio $5 : 3$ say the same thing, so either form is correct."
       ]
     }
   ],

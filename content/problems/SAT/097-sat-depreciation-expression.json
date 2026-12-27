@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$24000(0.12)^t$",
+      "label": "$24000 - 0.12t$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$24000(1.12)^t$",
+      "label": "$24000(0.12)^t$",
       "correct": false
     },
     {
       "id": "C",
-      "label": "$24000(0.88)^t$",
-      "correct": true
+      "label": "$24000(1.12)^t$",
+      "correct": false
     },
     {
       "id": "D",
-      "label": "$24000 - 0.12t$",
-      "correct": false
+      "label": "$24000(0.88)^t$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "C",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The car loses part of its value each year, so think about the part it keeps. That kept fraction is the yearly multiplier.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "Multiplying by $0.88$ a total of $t$ times gives $24000(0.88)^t$, which is choice C."
+      "text": "Multiplying by $0.88$ a total of $t$ times gives $24000(0.88)^t$, which is choice D."
     }
   ],
   "learningObjective": "Build an exponential decay model from a percent loss.",
@@ -57,24 +57,24 @@
   "explanation": [
     "Losing $12\\%$ of the value leaves $88\\%$ of it, so each year the value is multiplied by $0.88$.",
     "Applying that multiplier once per year for $t$ years gives $24000(0.88)^t$.",
-    "Choice A keeps only $12\\%$ each year, choice B makes the value grow, and choice D subtracts a fixed $12$ cents a year.",
-    "The correct expression is $24000(0.88)^t$, which is choice C."
+    "Choice A subtracts a fixed $12$ cents a year, choice B keeps only $12\\%$ each year, and choice C makes the value grow.",
+    "The correct expression is $24000(0.88)^t$, which is choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "Check the first year",
       "steps": [
         "After one year the car loses $0.12 \\times 24000 = 2880$ dollars, so it should be worth $21120$ dollars.",
-        "Put $t = 1$ into each choice: A gives $2880$, B gives $26880$, C gives $21120$ and D gives $23999.88$.",
-        "Only choice C gives the expected first-year value, so the model is $24000(0.88)^t$."
+        "Put $t = 1$ into each choice: A gives $23999.88$, B gives $2880$, C gives $26880$ and D gives $21120$.",
+        "Only choice D gives the expected first-year value, so the model is $24000(0.88)^t$."
       ]
     },
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice A multiplies by $0.12$, which keeps only $12\\%$ of the value each year and leaves about $346$ dollars after two years.",
+        "Choice B multiplies by $0.12$, which keeps only $12\\%$ of the value each year and leaves about $346$ dollars after two years.",
         "The multiplier must be the part that remains, which is $1 - 0.12 = 0.88$.",
-        "With that factor the first year gives $24000 \\times 0.88 = 21120$ dollars, a sensible value, so the answer is C."
+        "With that factor the first year gives $24000 \\times 0.88 = 21120$ dollars, a sensible value, so the answer is D."
       ]
     }
   ],

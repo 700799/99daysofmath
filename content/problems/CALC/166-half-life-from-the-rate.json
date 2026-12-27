@@ -1,0 +1,55 @@
+{
+  "id": "CALC.166",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 6,
+  "standard": "CALC.INT.D.1",
+  "difficulty": 2,
+  "prompt": "A radioactive sample decays so that its mass $A$, in grams, satisfies $\\frac{dA}{dt} = -0.05A$, where $t$ is in days. How many days does it take for half of the sample to decay? Round to the nearest tenth of a day.",
+  "answerType": "numeric",
+  "primaryAnswer": "13.9",
+  "alternativeAnswers": [
+    "13.86",
+    "13.863"
+  ],
+  "acceptanceMode": "numeric-tolerance",
+  "numericTolerance": 0.05,
+  "hint": "The rate is a constant times the amount, so you know the type of function. The size of the starting mass will not matter.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The rate is a constant times the amount, so you know the type of function. The size of the starting mass will not matter."
+    },
+    {
+      "level": "guide",
+      "text": "The mass is $A = A_0e^{-0.05t}$. Set this equal to $\\frac{1}{2}A_0$, divide by $A_0$, and take the natural log of both sides."
+    },
+    {
+      "level": "reveal",
+      "text": "Half of the sample has decayed after $t = \\frac{\\ln 2}{0.05} \\approx 13.9$ days."
+    }
+  ],
+  "explanation": [
+    "An equation of the form $\\frac{dA}{dt} = kA$ has the solution $A = A_0e^{kt}$, and here $k = -0.05$ per day.",
+    "Half the sample is left when $A_0e^{-0.05t} = \\frac{1}{2}A_0$. Dividing by $A_0$ gives $e^{-0.05t} = \\frac{1}{2}$.",
+    "Take the natural log of both sides to free the exponent: $-0.05t = \\ln\\frac{1}{2} = -\\ln 2$, so $t = 20\\ln 2 \\approx 13.86$.",
+    "Rounded to the nearest tenth, half of the sample has decayed after $13.9$ days."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Separate with limits",
+      "steps": [
+        "Separate the equation to get $\\frac{dA}{A} = -0.05\\,dt$, then integrate from the full amount to half of it.",
+        "The left side is $\\ln\\frac{A_0}{2} - \\ln A_0 = -\\ln 2$, and the right side is $-0.05t$.",
+        "So $t = \\frac{\\ln 2}{0.05} \\approx 13.9$ days, whatever the starting mass is."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "exponential-decay",
+    "half-life",
+    "word-problem"
+  ],
+  "estimatedSeconds": 80
+}

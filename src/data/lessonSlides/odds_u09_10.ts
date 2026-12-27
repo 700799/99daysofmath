@@ -139,7 +139,7 @@ const pitchArt = ((): SlideArt => {
 
 const xgStackArt = ((): SlideArt => {
   const x0 = 40, wTot = 320, y = 96;
-  const segs: [number, string, string, string][] = [[0.6, 'penalty', '0.6', ROSE], [0.3, 'close', '0.3', AMB], [0.1, 'far', '0.1', SKY]];
+  const segs: [number, string, string, string][] = [[0.6, 'tap-in', '0.6', ROSE], [0.3, 'close', '0.3', AMB], [0.1, 'far', '0.1', SKY]];
   let b = text(W / 2, 28, 'Add the chances end to end', { size: 13, fill: VIO });
   let x = x0;
   for (const [p, name, s, col] of segs) {
@@ -151,7 +151,7 @@ const xgStackArt = ((): SlideArt => {
   b += line(x0, 166, x0 + wTot, 166, INK, 1.8) + line(x0, 161, x0, 171, INK, 1.8) + line(x0 + wTot, 161, x0 + wTot, 171, INK, 1.8);
   b += text(W / 2, 190, 'xG = 0.6 + 0.3 + 0.1 = 1.0', { size: 14 });
   b += text(W / 2, 226, 'one goal expected, on average', { size: 11, op: 0.8 });
-  return art('A bar made of three pieces laid end to end: a penalty worth 0.6, a close shot worth 0.3 and a far shot worth 0.1. Together they make a bar of length 1.0, the expected goals total.', b, 'Three shots, one expected goal.');
+  return art('A bar made of three pieces laid end to end: a tap-in worth 0.6, a close shot worth 0.3 and a far shot worth 0.1. Together they make a bar of length 1.0, the expected goals total.', b, 'Three shots, one expected goal.');
 })();
 
 const runningXgArt = ((): SlideArt => {
@@ -248,7 +248,7 @@ const normalRuleArt = normalFig({
   tick: (k) => (k === 0 ? 'μ' : `μ${k > 0 ? '+' : '−'}${Math.abs(k)}σ`),
   labels: [{ at: 0, y: 150, s: '68%', color: AMB, size: 14 }],
   foot: ['68% within 1σ, 95% within 2σ', '99.7% within 3σ'],
-  alt: 'A bell-shaped normal curve centred on the expected margin μ. The band within one standard deviation holds 68% of games, the band within two holds 95%, and almost all, 99.7%, lie within three.',
+  alt: 'A bell-shaped normal curve centered on the expected margin μ. The band within one standard deviation holds 68% of games, the band within two holds 95%, and almost all, 99.7%, lie within three.',
 });
 
 const tigersTailArt = normalFig({
@@ -256,7 +256,7 @@ const tigersTailArt = normalFig({
   shades: [{ from: 16, to: 100, color: ROSE }],
   labels: [{ at: 27, y: 148, s: '16%', color: ROSE, size: 13 }, { at: 4, y: 150, s: '68%', color: SKY, size: 13 }],
   foot: ['shaded: win by more than 16'],
-  alt: 'A normal curve of the Tigers winning margin centred at 4 points with marks every 12 points. The region above 16 points is shaded and labelled 16%. The middle band from −8 to 16 holds 68%.',
+  alt: 'A normal curve of the Tigers winning margin centered at 4 points with marks every 12 points. The region above 16 points is shaded and labelled 16%. The middle band from −8 to 16 holds 68%.',
 });
 
 const twoShotTreeArt = ((): SlideArt => {
@@ -361,7 +361,7 @@ const winsBellArt = normalFig({
   shades: [{ from: 40, to: 60, color: SKY }],
   labels: [{ at: 50, y: 150, s: '95%', color: SKY, size: 14 }],
   foot: ['expected 50 wins, give or take 5', 'two SDs each way: 40 to 60 wins'],
-  alt: 'A bell curve of the number of wins in 100 games for an even team, centred at 50 with marks every 5 wins. The region from 40 to 60 wins is shaded and holds about 95%.',
+  alt: 'A bell curve of the number of wins in 100 games for an even team, centered at 50 with marks every 5 wins. The region from 40 to 60 wins is shaded and holds about 95%.',
 });
 
 const regressionArt = ((): SlideArt => {
@@ -439,7 +439,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Expected goals: add the chances',
-    body: 'Every shot has a chance of scoring between 0 and 1. A penalty might be 0.6 and a long shot 0.1. Add the chances of all the shots and you get expected goals, written xG.',
+    body: 'Every shot has a chance of scoring between 0 and 1. A tap-in from right in front of goal might be 0.6 and a long shot 0.1. Add the chances of all the shots and you get expected goals, written xG.',
     formula: {
       tex: R`\text{xG} = p_1 + p_2 + \cdots + p_n`,
       note: 'Expected goals is the sum of the scoring chances of every shot.',
@@ -498,7 +498,7 @@ const U9: LessonSlide[] = [
       ],
     },
     art: pois15Art,
-    why: 'Split a match into many tiny moments, each with a very small chance of a goal. Counting the goals over all those moments gives exactly this pattern of chances, and the only number it depends on is the average.',
+    why: 'Split a match into many tiny moments, each with the same very small chance of a goal, whatever happened before. Counting the goals over all those moments gives exactly this pattern of chances, and the only number it depends on is the average.',
     alt: { title: 'Read it as three jobs', text: 'The formula does three jobs. The number e to the minus lambda is the chance of no goals at all. Multiplying by lambda to the power k raises the chance for each goal wanted. Dividing by k factorial corrects for the order of the goals, which does not matter.' },
   },
   {
@@ -768,7 +768,7 @@ const U10: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Regression to the mean',
-    body: 'An extreme early result is usually followed by one closer to average. This is called regression to the mean. Nothing causes it: no slump, no pressure. The extreme result had a lot of luck in it, and luck does not repeat.',
+    body: 'An extreme early result is usually followed by one closer to average. This is called regression to the mean. Nothing causes it: no slump, no pressure. The extreme result had a lot of luck in it, and that much luck is unlikely to come again.',
     art: regressionArt,
     why: 'To be far above average you usually need both skill and good luck at once. The skill carries on into the next stretch of games, but the good luck is no more likely than bad luck, so the next result tends to sit lower.',
     alt: { title: 'Look at the worst teams too', text: 'Regression works in both directions. The teams with the worst early records usually improve, even if they change nothing. Their terrible start was partly bad luck. People often give the credit to a new coach or a team talk, when chance alone explains it.' },
@@ -838,7 +838,7 @@ const U10: LessonSlide[] = [
       ],
       answer: R`\text{Jo } 66\%,\ \text{Maya } 44\%`,
     },
-    alt: { title: 'Follow the weights', text: 'Maya took 100 of her 110 shots in the hard second half, so her season sits close to her 40 percent. Jo took 100 of 110 shots in the easy first half, so his season sits close to his 70 percent. The mix of shots decides the total.' },
+    alt: { title: 'Follow the weights', text: 'Maya took 100 of her 110 shots in the hard second half, so her season sits close to her 40 percent. Jo took 100 of 110 shots in the easy first half, so Jo’s season sits close to the 70 percent. The mix of shots decides the total.' },
   },
   {
     kind: 'protip',

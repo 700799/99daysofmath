@@ -35,11 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Divide matching terms",
+      "title": "Compare the two rules",
       "steps": [
-        "Line up the terms that match: $2$ goes with $6$, $4$ goes with $12$, and $6$ goes with $18$.",
-        "Divide each B term by its partner: $6 \\div 2 = 3$, $12 \\div 4 = 3$ and $18 \\div 6 = 3$.",
-        "The quotient is the same every time, so each B term is $3$ times the matching A term."
+        "Both patterns start at $0$, so they begin level with each other.",
+        "On every jump, A goes up by $2$ and B goes up by $6$. Since $6 = 3 \\times 2$, B climbs $3$ times as far as A each time.",
+        "After any number of jumps B has gone $3$ times as far, so each B term is $3$ times the matching A term."
       ]
     }
   ],

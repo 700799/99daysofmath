@@ -10,17 +10,17 @@
   "choices": [
     {
       "id": "A",
+      "label": "$45^\\circ$",
+      "correct": false
+    },
+    {
+      "id": "B",
       "label": "$60^\\circ$",
       "correct": true
     },
     {
-      "id": "B",
-      "label": "$90^\\circ$",
-      "correct": false
-    },
-    {
       "id": "C",
-      "label": "$45^\\circ$",
+      "label": "$90^\\circ$",
       "correct": false
     },
     {
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "A triangle with three equal sides also has three equal angles. Think about the total those angles must share.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$180 \\div 3 = 60$, so each angle is $60^\\circ$, which is choice A."
+      "text": "$180 \\div 3 = 60$, so each angle is $60^\\circ$, which is choice B."
     }
   ],
   "explanation": [
     "An equilateral triangle has three congruent sides, and equal sides lie opposite equal angles, so all three angles are congruent.",
     "The Triangle Sum Theorem says those three equal angles must add to $180^\\circ$.",
-    "Sharing the total equally gives $180 \\div 3 = 60^\\circ$ for each angle, which is choice A."
+    "Sharing the total equally gives $180 \\div 3 = 60^\\circ$ for each angle, which is choice B."
   ],
   "alternativeExplanations": [
     {

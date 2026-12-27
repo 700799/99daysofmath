@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "GEO.AREA.1",
   "difficulty": 3,
-  "prompt": "A square patio tile is $12$ in on each side. A quarter circle with radius $12$ in is drawn with its center at one corner of the tile, and that quarter circle is painted blue. How many square inches of the tile stay unpainted? Round to the nearest tenth.",
+  "prompt": "A square patio tile is $12$ in on each side. A quarter circle with radius $12$ in is drawn with its center at one corner of the tile, and that quarter circle is painted blue. How many square inches of the tile stay unpainted? Use the $\\pi$ key on your calculator and round to the nearest tenth.",
   "answerType": "multiple-choice",
   "choices": [
     {
@@ -68,7 +68,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice C, $113.1$, is the painted quarter circle itself — a correct calculation of the wrong region, since the question asks for what is left UNPAINTED. Choice B comes from taking a quarter of the radius instead of a quarter of the area.",
+        "Choice C, $113.1$, is the painted quarter circle itself — a correct calculation of the wrong region, since the question asks for what is left UNPAINTED. Choice B comes from using $\\pi \\times 12 \\approx 37.7$ for the painted part, which never squares the radius or takes a quarter: $144 - 37.7 = 106.3$.",
         "Underline what the question asks for before computing, and finish by asking \"did I subtract?\" Here the last move must be $144 - 113.1$."
       ]
     }

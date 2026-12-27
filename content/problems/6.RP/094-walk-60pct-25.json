@@ -3,62 +3,70 @@
   "domain": "6.RP",
   "unit": 10,
   "orderInUnit": 4,
-  "standard": "6.RP.A.3.c",
+  "standard": "6.RP.A.3",
   "difficulty": 2,
-  "prompt": "$60\\%$ of the $25$ students in a class walk to school. How many students walk?",
-  "answerType": "numeric",
-  "primaryAnswer": "15",
-  "alternativeAnswers": [
-    "15 students"
-  ],
-  "acceptanceMode": "normalized",
-  "hint": "Sixty percent of the class means a fraction of the $25$ students. Which simple fraction equals $60\\%$?",
+  "prompt": "A lemonade recipe uses $5$ cups of water for every $2$ cups of juice. Which batch will taste **the same**?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "A batch tastes the same only when both ingredients were multiplied by the same number. Test each choice that way.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Sixty percent of the class means a fraction of the $25$ students. Which simple fraction equals $60\\%$?"
+      "text": "A batch tastes the same only when both ingredients were multiplied by the same number. Test each choice that way."
     },
     {
       "level": "guide",
-      "text": "$60\\% = \\frac{60}{100} = \\frac{3}{5}$. One fifth of $25$ is $5$ students, so take three of those fifths."
+      "text": "For each choice, divide the water by $5$ and the juice by $2$. In the right batch, the two answers match."
     },
     {
       "level": "reveal",
-      "text": "$3 \\times 5 = 15$, so $15$ students walk to school."
+      "text": "Fifteen cups is $5 \\times 3$ and six cups is $2 \\times 3$, so the batch with $15$ cups of water and $6$ cups of juice, choice B, tastes the same."
     }
   ],
   "explanation": [
-    "Write the percent as a fraction and simplify: $60\\% = \\frac{60}{100} = \\frac{3}{5}$.",
-    "Find one fifth of the class by dividing by $5$: $25 \\div 5 = 5$ students.",
-    "Three fifths is three times that amount: $3 \\times 5 = 15$. The decimal check $0.60 \\times 25 = 15$ agrees.",
-    "Fifteen of the students in the class walk to school."
+    "Batches taste the same when their ratios are equivalent, which means one scale factor works for both ingredients.",
+    "In choice B, $15 \\div 5 = 3$ and $6 \\div 2 = 3$, so both ingredients were tripled.",
+    "The others fail: A gives $2$ and $2.5$, C gives $1.4$ and $2$, and D gives $4$ and $5$.",
+    "Only choice B keeps the ratio $5 : 2$, so it tastes the same."
   ],
   "alternativeExplanations": [
     {
-      "title": "Use $\\tfrac{3}{5}$",
+      "title": "Compare water per cup of juice",
       "steps": [
-        "Simplify $60\\%$ by writing $\\frac{60}{100}$ and dividing both numbers by $20$ to get $\\frac{3}{5}$.",
-        "Multiply the fraction by the class size: $\\frac{3}{5} \\times 25 = \\frac{75}{5}$.",
-        "Dividing gives $75 \\div 5 = 15$, so $15$ students walk to school."
-      ]
-    },
-    {
-      "title": "Scale the class to 100",
-      "steps": [
-        "Percent means out of $100$, and four classes of $25$ would make exactly $100$ students.",
-        "Among those $100$ students, $60$ would walk, because the percent is $60\\%$.",
-        "One class is a quarter of that group, so $60 \\div 4 = 15$ students walk."
+        "In the recipe each cup of juice gets $5 \\div 2 = 2.5$ cups of water.",
+        "The choices give $10 \\div 5 = 2$, $15 \\div 6 = 2.5$, $7 \\div 4 = 1.75$ and $20 \\div 10 = 2$ cups of water for each cup of juice.",
+        "Only choice B matches $2.5$, so choice B tastes the same."
       ]
     }
   ],
   "tags": [
-    "percent",
-    "word"
+    "ratio",
+    "equivalent",
+    "recipe"
   ],
   "estimatedSeconds": 55,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "60 percent grid",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\" role=\"img\"><rect x=\"20\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"20\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"38\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"56\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"74\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"92\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"110\" width=\"18\" height=\"18\" fill=\"#0EA5E9\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"128\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"146\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"164\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"20\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"38\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"56\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"74\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"92\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"110\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"128\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"146\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"164\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/><rect x=\"182\" y=\"182\" width=\"18\" height=\"18\" fill=\"white\" stroke=\"#0f172a\" stroke-width=\"1\"/></svg>"
-  }
+  "choices": [
+    {
+      "id": "A",
+      "label": "$10$ cups water, $5$ cups juice",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$15$ cups water, $6$ cups juice",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$7$ cups water, $4$ cups juice",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$20$ cups water, $10$ cups juice",
+      "correct": false
+    }
+  ]
 }

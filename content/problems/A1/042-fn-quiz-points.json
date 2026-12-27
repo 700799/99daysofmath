@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "A1.FUN.A.1",
   "difficulty": 1,
-  "prompt": "On a quiz, each question is worth $4$ points, so your score is $f(q) = 4q$. What is $f(3)$? Give just the number.",
+  "prompt": "On a quiz, each correct answer is worth $4$ points, so your score for $q$ correct answers is $f(q) = 4q$. What is $f(3)$? Give just the number.",
   "answerType": "numeric",
   "primaryAnswer": "12",
   "alternativeAnswers": [],
@@ -26,7 +26,7 @@
     }
   ],
   "explanation": [
-    "The rule $f(q) = 4q$ takes a number of questions as its input and gives points as its output.",
+    "The rule $f(q) = 4q$ takes the number of correct answers as its input and gives points as its output.",
     "$f(3)$ means the input is $3$, so replace $q$ with $3$ and multiply: $4 \\times 3 = 12$.",
     "So $f(3) = 12$, meaning three correct questions earn $12$ points."
   ],

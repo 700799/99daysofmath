@@ -14,11 +14,11 @@
   ],
   "acceptanceMode": "numeric-tolerance",
   "numericTolerance": 0.001,
-  "hint": "The region does not touch the axis, so each slice is a washer with a hole. Decide which curve gives the outer radius and which gives the inner radius.",
+  "hint": "There is a gap between the region and the $x$-axis, so each slice is a washer with a hole. Decide which curve gives the outer radius and which gives the inner radius.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The region does not touch the axis, so each slice is a washer with a hole. Decide which curve gives the outer radius and which gives the inner radius."
+      "text": "There is a gap between the region and the $x$-axis, so each slice is a washer with a hole. Decide which curve gives the outer radius and which gives the inner radius."
     },
     {
       "level": "guide",

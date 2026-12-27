@@ -47,8 +47,9 @@
     {
       "title": "Sanity-check the size",
       "steps": [
-        "Sine is a height on a circle of radius 1, so it always sits between 0 and 1 in the top half.",
-        "30° is only a third of the way to the top (90°), so the height should be small. 1/2 = 0.5 fits; 1/3 or 1/4 would be too low for 30°."
+        "Sine is a height on a circle of radius 1, so between 0° and 90° it climbs from 0 up to 1.",
+        "30° is a third of the way from 0° to 90°. The point rises fastest at the start of the turn, so by 30° it is already more than a third of the way up.",
+        "Of the numbers 1/2, 1/3 and 1/4, only 1/2 is more than a third. That fits sin 30° = 1/2, so n = 2."
       ]
     }
   ],

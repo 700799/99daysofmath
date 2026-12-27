@@ -40,7 +40,7 @@
       "title": "Sine and cosine are twins here",
       "steps": [
         "At $45^\\circ$ the two legs are identical, so the opposite and adjacent sides are the same length.",
-        "That means $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$ — the only angle where they agree."
+        "That means $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$ — the only acute angle where they agree."
       ]
     }
   ],

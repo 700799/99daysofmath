@@ -3,63 +3,53 @@
   "domain": "6.EE",
   "unit": 2,
   "orderInUnit": 7,
-  "standard": "6.EE.A.2.b",
+  "standard": "6.EE.A.2.c",
   "difficulty": 3,
-  "prompt": "In the expression $4(2y + 3) - 5y + 8$, what is the **coefficient of $y$** **after fully simplifying**?",
+  "prompt": "Evaluate $5x - 2y$ when $x = 6$ and $y = 4$.",
   "answerType": "numeric",
-  "primaryAnswer": "3",
-  "alternativeAnswers": [
-    "3.0"
-  ],
+  "primaryAnswer": "22",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The coefficient can only be read off once every $y$ term has been collected into one term.",
+  "hint": "Each letter has its own number, and each term has its own multiplication. Finish both products before you subtract.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm-up: coefficient of $x$ in $2(3x) - 4x$? Distribute: $6x - 4x = 2x$. Coefficient = $2$. Same idea here."
+      "text": "Try $3x - y$ when $x = 2$ and $y = 1$. That is $3(2) - 1 = 6 - 1 = 5$. Now there is one more multiplication to do."
     },
     {
       "level": "nudge",
-      "text": "The coefficient can only be read off once every $y$ term has been collected into one term."
+      "text": "Each letter has its own number, and each term has its own multiplication. Finish both products before you subtract."
     },
     {
       "level": "guide",
-      "text": "Distribute the $4$ to get $8y + 12$. Then the $y$ terms to combine are $8y$ and $-5y$."
+      "text": "Substitute to get $5(6) - 2(4)$. Work out $5 \\times 6$ and $2 \\times 4$ separately, then subtract the second result from the first."
     },
     {
       "level": "reveal",
-      "text": "$8y - 5y = 3y$, so the simplified expression is $3y + 20$ and the coefficient of $y$ is $3$."
+      "text": "$5 \\times 6 = 30$ and $2 \\times 4 = 8$, so the value is $30 - 8 = 22$."
     }
   ],
   "explanation": [
-    "A **coefficient** is the number multiplying a variable, and it only shows clearly after like terms are combined.",
-    "Distribute the $4$ over both terms in the parentheses: $4(2y + 3) = 8y + 12$.",
-    "The whole expression is now $8y + 12 - 5y + 8$, with no parentheses left.",
-    "Group the terms that match each other: $(8y - 5y) + (12 + 8) = 3y + 20$.",
-    "The number in front of $y$ is $3$, so the coefficient of $y$ is $3$."
+    "Put $6$ in place of $x$ and $4$ in place of $y$: $5(6) - 2(4)$.",
+    "Multiplication comes before subtraction, so do both products first: $5 \\times 6 = 30$ and $2 \\times 4 = 8$.",
+    "Now subtract the second product from the first: $30 - 8 = 22$.",
+    "The value is $22$. Working left to right without the order of operations would give a different number."
   ],
   "alternativeExplanations": [
     {
-      "title": "Verify by plugging in",
+      "title": "Tell a money story",
       "steps": [
-        "Find the value of the original expression at $y = 0$: $4(0 + 3) - 0 + 8 = 12 + 8 = 20$.",
-        "Find the value again with $y$ one bigger, at $y = 1$: $4(2 + 3) - 5 + 8 = 20 - 5 + 8 = 23$.",
-        "Raising $y$ by $1$ raised the value by $23 - 20 = 3$, and that growth per $1$ of $y$ is the coefficient, so it is $3$."
-      ]
-    },
-    {
-      "title": "Coefficient vs constant",
-      "steps": [
-        "Count only the $y$ terms and ignore the plain numbers: $4(2y)$ gives $8y$, and then $5y$ is taken away.",
-        "That leaves $8y - 5y = 3y$, so the number attached to $y$ is $3$.",
-        "The plain numbers $12 + 8 = 20$ form the constant, which is not a coefficient, so the answer is $3$ and not $20$."
+        "You sell $5$ bracelets for $6$ dollars each, so you collect $5 \\times 6 = 30$ dollars.",
+        "You then buy $2$ packs of beads for $4$ dollars each, so you spend $2 \\times 4 = 8$ dollars.",
+        "You have $30 - 8 = 22$ dollars left, which is the value of the expression."
       ]
     }
   ],
   "tags": [
-    "vocabulary",
-    "MAP-practice"
+    "MAP-practice",
+    "evaluate",
+    "two-vars"
   ],
-  "estimatedSeconds": 90
+  "estimatedSeconds": 70
 }

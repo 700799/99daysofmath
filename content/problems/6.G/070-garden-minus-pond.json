@@ -9,8 +9,7 @@
   "answerType": "numeric",
   "primaryAnswer": "275",
   "alternativeAnswers": [
-    "275 sq units",
-    "275 sq ft"
+    "275 sq units"
   ],
   "acceptanceMode": "normalized",
   "hint": "The pond takes up part of the garden. The area that is not pond is the garden's area with the pond's area taken off.",
@@ -41,11 +40,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Use pond-sized tiles",
       "steps": [
-        "Check the result by adding the pond back, which should rebuild the whole garden.",
-        "The pond is $5 \\times 5 = 25$, and $275 + 25 = 300$, which equals $20 \\times 15$.",
-        "A second check uses pond-sized tiles: the garden holds $4 \\times 3 = 12$ of them, and the $11$ without water cover $11 \\times 25 = 275$ square units."
+        "Treat the $5$ by $5$ pond as a tile that covers $25$ square units.",
+        "The garden is $20 \\div 5 = 4$ tiles long and $15 \\div 5 = 3$ tiles wide, so it holds $4 \\times 3 = 12$ tiles.",
+        "The pond takes up one tile, so $11$ tiles are left, and $11 \\times 25 = 275$ square units are not covered by the pond."
       ]
     }
   ],

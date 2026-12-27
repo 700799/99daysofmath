@@ -34,7 +34,7 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Count the steps",
       "steps": [
         "Check by counting the steps on the grid from the lower point to the upper one.",
         "Starting at $y = 2$, the steps land on $3$, $4$ and $5$, which is three steps.",

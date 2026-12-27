@@ -855,7 +855,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\cos C = \\frac{5^2 + 7^2 - 10^2}{2(5)(7)} = \\frac{-26}{70}', text: 'Rearrange to get cos C alone: 70 cos C = 25 + 49 − 100 = −26. Then divide by 70, which gives −26/70 ≈ −0.371.' },
         { tex: 'C = \\cos^{-1}(-0.371) \\approx 111.8^\\circ', text: 'A negative cosine means an obtuse angle. Inverse cosine returns an angle between 0° and 180°, which is the right range for a triangle.' },
       ], answer: 'C \\approx 111.8^\\circ' },
-      art: triangle({ A: 'A', B: 'B', C: 'C ≈ 112°', a: '7', b: '5', c: '10', shape: [[60, 200], [340, 200], [130, 130]], title: 'The longest side faces the largest angle', caption: 'A negative cosine means an obtuse angle.' }),
+      art: triangle({ A: 'A', B: 'B', C: 'C ≈ 112°', a: '7', b: '5', c: '10', shape: [[60, 200], [340, 200], [166, 109]], title: 'The longest side faces the largest angle', caption: 'A negative cosine means an obtuse angle.' }),
     },
     {
       kind: 'example',
@@ -894,7 +894,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '= 36900 - 12312 \\approx 24588', text: 'Multiply 36000 × 0.3420 = 12312, then subtract it from 36900 to get about 24,588.' },
         { tex: 'AB = \\sqrt{24588} \\approx 157\\ \\text{m}', text: 'Take the square root to get a length. Since 157² = 24,649 is a little above 24,588, the answer is just under 157, about 157 m across the lake.' },
       ], answer: 'AB \\approx 157\\ \\text{m}' },
-      art: triangle({ A: 'A', B: 'B', C: 'C 70°', a: '150', b: '120', c: '? ≈ 157', shape: [[70, 200], [330, 200], [170, 70]], title: 'SAS: Law of Cosines', caption: 'You can measure across without crossing the water.' }),
+      art: triangle({ A: 'A', B: 'B', C: 'C 70°', a: '150', b: '120', c: '? ≈ 157', shape: [[90, 200], [290, 200], [157, 62]], title: 'SAS: Law of Cosines', caption: 'You can measure across without crossing the water.' }),
     },
     {
       kind: 'protip',

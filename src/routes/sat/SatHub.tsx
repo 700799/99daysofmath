@@ -98,7 +98,7 @@ export function SatHub() {
         <div className="font-display text-sm font-extrabold text-ink">📐 What the test actually asks</div>
         <p className="mt-1 text-xs text-ink-muted">
           Two modules of 22 questions, 35 minutes each. The four content areas are weighted like this —
-          which is why an even split of your study time over-invests in geometry by about a factor of two.
+          so an even split would give geometry 25% of your study time for about 16% of the questions.
         </p>
         <div className="mt-3 space-y-2">
           {SAT_AREAS.map((a) => (

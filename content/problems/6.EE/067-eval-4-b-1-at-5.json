@@ -3,47 +3,69 @@
   "domain": "6.EE",
   "unit": 7,
   "orderInUnit": 7,
-  "standard": "6.EE.A.2.c",
+  "standard": "6.EE.A.2.b",
   "difficulty": 2,
-  "prompt": "Evaluate $4(b + 1)$ when $b = 5$.",
-  "answerType": "numeric",
-  "primaryAnswer": "24",
+  "prompt": "In the term $6k$, the $6$ and the $k$ are multiplied together. What are $6$ and $k$ called?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "Terms",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "Constants",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "Factors",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "Coefficients",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
-  "acceptanceMode": "normalized",
-  "hint": "Once $b$ has a value, the parentheses hold a sum you can work out first.",
+  "acceptanceMode": "exact",
+  "hint": "Think about what joins the 6 and the k. Some of these words are for things that are added, and one is for things that are multiplied.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Once $b$ has a value, the parentheses hold a sum you can work out first."
+      "text": "Think about what joins the 6 and the k. Some of these words are for things that are added, and one is for things that are multiplied."
     },
     {
       "level": "guide",
-      "text": "With $b = 5$ the expression is $4(5 + 1)$. Add inside the parentheses, then multiply by $4$."
+      "text": "Terms are separated by plus or minus signs, and there are none here. Constants and coefficients are numbers, but $k$ is a letter. Which word fits both parts?"
     },
     {
       "level": "reveal",
-      "text": "$5 + 1 = 6$ and $4 \\times 6 = 24$, so the value is $24$."
+      "text": "Things that are multiplied together are called factors, so the answer is choice C."
     }
   ],
   "explanation": [
-    "Replace the letter $b$ with its value $5$ to get $4(5 + 1)$.",
-    "Parentheses come first, so add inside them: $5 + 1 = 6$.",
-    "Then multiply that sum by the $4$ outside: $4 \\times 6 = 24$.",
-    "The value of the expression is $24$."
+    "The term $6k$ means $6 \\times k$, so the two parts are joined by multiplication.",
+    "Numbers or letters that are multiplied to make a product are called factors of that product.",
+    "The whole of $6k$ is just one term. The word coefficient fits the $6$ but not the letter $k$, and $k$ is not a constant because it can change.",
+    "The word that fits both $6$ and $k$ is factors, which is choice C."
   ],
   "alternativeExplanations": [
     {
-      "title": "Distribute first",
+      "title": "Compare with a number fact",
       "steps": [
-        "Rewrite the expression before using the value: $4(b + 1) = 4b + 4$.",
-        "Now put the value $b = 5$ into the new form to get $4(5) + 4 = 20 + 4$.",
-        "The sum is $24$, the same value as adding inside the parentheses first."
+        "In $6 \\times 5 = 30$, the numbers $6$ and $5$ are called the factors of $30$.",
+        "The term $6k$ is built in the same way, with the letter $k$ in place of the $5$.",
+        "So $6$ and $k$ are the factors of $6k$, and the answer is choice C."
       ]
     }
   ],
   "tags": [
-    "evaluate",
-    "order-of-ops"
+    "expression",
+    "parts"
   ],
-  "estimatedSeconds": 55
+  "estimatedSeconds": 45
 }

@@ -3,63 +3,56 @@
   "domain": "6.RP",
   "unit": 6,
   "orderInUnit": 7,
-  "standard": "6.RP.A.3",
+  "standard": "6.RP.A.3.d",
   "difficulty": 3,
-  "prompt": "A bag has $\\frac{3}{5}$ red marbles. If there are $20$ marbles, how many are **NOT red**?",
+  "prompt": "A rope is $275$ centimeters long. How many **meters** is that? ($1$ m $= 100$ cm)",
   "answerType": "numeric",
-  "primaryAnswer": "8",
+  "primaryAnswer": "2.75",
   "alternativeAnswers": [
-    "8 marbles"
+    "2.75 m",
+    "2.75 meters",
+    "2 3/4"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The question asks about the marbles that are **not** red. If $\\frac{3}{5}$ are red, what fraction is left over for the other colors?",
+  "hint": "A meter is bigger than a centimeter, so the number of meters must be smaller than $275$.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Picture a smaller bag of just $5$ marbles with $3$ of them red. How many in that small bag are not red?"
+      "text": "How many whole meter sticks could you lay along the rope before it runs out?"
     },
     {
       "level": "nudge",
-      "text": "The question asks about the marbles that are **not** red. If $\\frac{3}{5}$ are red, what fraction is left over for the other colors?"
+      "text": "A meter is bigger than a centimeter, so the number of meters must be smaller than $275$."
     },
     {
       "level": "guide",
-      "text": "The rest is $1 - \\frac{3}{5} = \\frac{2}{5}$. One fifth of $20$ is $20 \\div 5 = 4$ marbles, so take two of those fifths."
+      "text": "Every $100$ centimeters make one meter, so divide by $100$. That moves the decimal point two places to the left."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 4 = 8$, so $8$ marbles are not red."
+      "text": "$275 \\div 100 = 2.75$, so the rope is $2.75$ meters long."
     }
   ],
   "explanation": [
-    "The whole bag is $\\frac{5}{5}$, so the fraction that is not red is $\\frac{5}{5} - \\frac{3}{5} = \\frac{2}{5}$.",
-    "Find one fifth of the bag by dividing by $5$: $20 \\div 5 = 4$ marbles.",
-    "Two fifths is twice as much, so $2 \\times 4 = 8$.",
-    "There are $8$ marbles that are not red, and the other $12$ are red."
+    "The conversion rate is $100$ centimeters for every $1$ meter.",
+    "Meters are the bigger unit, so there are fewer of them, and that means divide.",
+    "Dividing by $100$ moves the decimal point two places left: $275 \\div 100 = 2.75$.",
+    "The rope is $2.75$ meters long, which fits a rope a bit shorter than $3$ meters."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count the red ones first",
+      "title": "Split off the whole meters",
       "steps": [
-        "Find one fifth of the bag, $20 \\div 5 = 4$, so three fifths is $3 \\times 4 = 12$ red marbles.",
-        "Every marble is either red or not red, so take the red ones away from the total.",
-        "That leaves $20 - 12 = 8$ marbles that are not red."
-      ]
-    },
-    {
-      "title": "Draw a tape diagram",
-      "steps": [
-        "Draw a bar for the $20$ marbles and cut it into $5$ equal boxes, so each box holds $4$ marbles.",
-        "Shade $3$ boxes for red, which leaves $2$ boxes unshaded for the other colors.",
-        "The two unshaded boxes hold $2 \\times 4 = 8$ marbles that are not red."
+        "Break $275$ centimeters into $200$ centimeters and $75$ centimeters.",
+        "The $200$ centimeters are $2$ meters, and $75$ of the $100$ centimeters in a meter is $0.75$ meter.",
+        "Together the rope is $2 + 0.75 = 2.75$ meters long."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "fraction",
-    "ratio"
+    "conversion",
+    "metric"
   ],
   "estimatedSeconds": 65
 }

@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
+      "label": "$f(x) = a(x - h)^2 + k$",
+      "correct": true
+    },
+    {
+      "id": "B",
       "label": "$f(x) = ax^2 + bx + c$",
       "correct": false
     },
     {
-      "id": "B",
+      "id": "C",
       "label": "$f(x) = a(x - p)(x - q)$",
       "correct": false
-    },
-    {
-      "id": "C",
-      "label": "$f(x) = a(x - h)^2 + k$",
-      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "C",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Each form of a quadratic shows a different feature without any work. Think about which form is named after the vertex.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The form $f(x) = a(x - h)^2 + k$ shows the vertex $(h, k)$ directly, which is choice C."
+      "text": "The form $f(x) = a(x - h)^2 + k$ shows the vertex $(h, k)$ directly, which is choice A."
     }
   ],
   "learningObjective": "Match each quadratic form to the feature it reveals.",

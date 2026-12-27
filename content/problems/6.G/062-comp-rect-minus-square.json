@@ -35,11 +35,12 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Split what is left",
       "steps": [
-        "To test the answer, put the square back: the remaining area plus the cut-out should rebuild the full rectangle.",
-        "The cut-out square has area $2 \\times 2 = 4$, and adding it back gives $26 + 4 = 30$.",
-        "The full rectangle is $6 \\times 5 = 30$, which matches, so $26$ square units is the area remaining."
+        "Picture the $2 \\times 2$ square cut from a corner. The area left is the same wherever the square comes from.",
+        "Beside the cut is a full strip $6$ wide and $5 - 2 = 3$ tall, with area $6 \\times 3 = 18$.",
+        "Next to the missing square is a piece $6 - 2 = 4$ wide and $2$ tall, with area $4 \\times 2 = 8$.",
+        "Together the two pieces cover $18 + 8 = 26$ square units."
       ]
     }
   ],

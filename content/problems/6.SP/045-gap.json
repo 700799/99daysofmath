@@ -9,7 +9,8 @@
   "answerType": "short-text",
   "primaryAnswer": "gap",
   "alternativeAnswers": [
-    "Gap"
+    "a gap",
+    "gaps"
   ],
   "acceptanceMode": "normalized",
   "hint": "Think of the ordinary word for an empty space between two things.",

@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "Maya, because her $z$-score of $1.5$ beats Leo's $z$-score of $1$",
-      "correct": true
+      "label": "They did equally well, since both are above their class mean",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "They did equally well, since both are above their class mean",
-      "correct": false
+      "label": "Maya, because her $z$-score of $1.5$ beats Leo's $z$-score of $1$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The two tests have different means and spreads, so raw scores cannot be compared directly. What measure puts both on a common scale?",
@@ -44,20 +44,20 @@
     },
     {
       "level": "reveal",
-      "text": "Maya's $z$-score is $1.5$ and Leo's is $1$, so Maya did better relative to her class: choice B."
+      "text": "Maya's $z$-score is $1.5$ and Leo's is $1$, so Maya did better relative to her class: choice D."
     }
   ],
   "explanation": [
     "A $z$-score tells how many standard deviations a score is above its own class mean, so it allows a fair comparison across tests.",
     "Maya is $12$ points above a class mean of $70$ with SD $8$, so $z = \\frac{82 - 70}{8} = \\frac{12}{8} = 1.5$.",
     "Leo is $10$ points above a class mean of $80$ with SD $10$, so $z = \\frac{90 - 80}{10} = 1$, which is smaller even though his raw score is higher.",
-    "Maya is farther above her class mean in standard deviations, so she did better relative to her class. That is choice B."
+    "Maya is farther above her class mean in standard deviations, so she did better relative to her class. That is choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "Why the raw scores mislead",
       "steps": [
-        "Leo's 90 is a bigger number, but his class average was 80, so the test was easier or graded more generously.",
+        "Leo's 90 is a bigger number, but his class average was 80, so he was only 10 points above a typical score in his class.",
         "Maya's 82 came in a class averaging 70, and her class spread is tighter (SD 8), so 12 points above the mean is a big deal.",
         "Standardizing removes the scale: 1.5 SDs beats 1.0 SD."
       ]

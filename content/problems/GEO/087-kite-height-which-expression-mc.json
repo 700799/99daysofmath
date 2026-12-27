@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$80 \\sin 40^\\circ \\approx 51.4$ ft",
-      "correct": true
+      "label": "$\\frac{80}{\\sin 40^\\circ} \\approx 124.5$ ft",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$\\frac{80}{\\sin 40^\\circ} \\approx 124.5$ ft",
-      "correct": false
+      "label": "$80 \\sin 40^\\circ \\approx 51.4$ ft",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Picture the right triangle formed by the string, the ground and the kite's height. Name each side relative to the $40^\\circ$ angle.",
@@ -44,20 +44,20 @@
     },
     {
       "level": "reveal",
-      "text": "Multiplying by $80$ gives $h = 80 \\sin 40^\\circ \\approx 51.4$ feet, which is choice A."
+      "text": "Multiplying by $80$ gives $h = 80 \\sin 40^\\circ \\approx 51.4$ feet, which is choice D."
     }
   ],
   "explanation": [
     "The taut string runs from the ground to the kite across from the right angle, so it is the hypotenuse of length $80$ feet.",
     "The height is opposite the $40^\\circ$ angle, and opposite over hypotenuse is sine, so $\\sin 40^\\circ = \\frac{h}{80}$.",
-    "Multiplying both sides by $80$ gives $h = 80 \\sin 40^\\circ \\approx 51.4$ feet, which is choice A."
+    "Multiplying both sides by $80$ gives $h = 80 \\sin 40^\\circ \\approx 51.4$ feet, which is choice D."
   ],
   "alternativeExplanations": [
     {
       "title": "Eliminate the impossible",
       "steps": [
-        "The height can never exceed the $80$ ft of string, so choice D is out before any arithmetic.",
-        "Choice B is the horizontal distance and C uses the wrong pair of sides entirely — only A pairs the height with the hypotenuse."
+        "The height can never exceed the $80$ ft of string, so choice A is out before any arithmetic.",
+        "Choice B is the horizontal distance and C uses the wrong pair of sides entirely — only D pairs the height with the hypotenuse."
       ]
     }
   ],

@@ -1,0 +1,70 @@
+{
+  "id": "CALC.145",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 5,
+  "standard": "CALC.DER.C.1",
+  "difficulty": 2,
+  "prompt": "What is the derivative of $y = \\arcsin\\left(\\dfrac{x}{3}\\right)$ for $-3 < x < 3$?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\dfrac{1}{\\sqrt{9 - x^2}}$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$\\dfrac{1}{3\\sqrt{9 - x^2}}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\dfrac{1}{\\sqrt{1 - x^2}}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\dfrac{3}{9 + x^2}$",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The outside function is arcsine and the inside is $\\frac{x}{3}$. The chain rule needs a derivative for each of them.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The outside function is arcsine and the inside is $\\frac{x}{3}$. The chain rule needs a derivative for each of them."
+    },
+    {
+      "level": "guide",
+      "text": "The chain rule gives $y' = \\frac{1}{\\sqrt{1 - (x/3)^2}} \\cdot \\frac{1}{3}$. Move the $3$ inside the square root as $9$ and simplify."
+    },
+    {
+      "level": "reveal",
+      "text": "Since $3\\sqrt{1 - \\frac{x^2}{9}} = \\sqrt{9 - x^2}$, the derivative is $\\frac{1}{\\sqrt{9 - x^2}}$, choice A."
+    }
+  ],
+  "explanation": [
+    "Use the arcsine rule on the outside and keep the inside: the first factor is $\\frac{1}{\\sqrt{1 - x^2/9}}$.",
+    "Multiply by the derivative of the inside function, which is $\\frac{1}{3}$, to get $y' = \\frac{1}{3\\sqrt{1 - x^2/9}}$.",
+    "Because $3 = \\sqrt{9}$, the denominator is $\\sqrt{9 - x^2}$, so $y' = \\frac{1}{\\sqrt{9 - x^2}}$. This is choice A."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Differentiate the sine equation",
+      "steps": [
+        "Write the equation as $\\sin y = \\frac{x}{3}$ and differentiate both sides to get $\\cos y \\cdot y' = \\frac{1}{3}$.",
+        "A right triangle with opposite side $x$ and hypotenuse $3$ has adjacent side $\\sqrt{9 - x^2}$, so $\\cos y = \\frac{\\sqrt{9 - x^2}}{3}$.",
+        "Dividing both sides by the cosine gives $y' = \\frac{1}{3} \\cdot \\frac{3}{\\sqrt{9 - x^2}} = \\frac{1}{\\sqrt{9 - x^2}}$, which is choice A."
+      ]
+    }
+  ],
+  "tags": [
+    "inverse-trig",
+    "chain-rule"
+  ],
+  "estimatedSeconds": 75
+}

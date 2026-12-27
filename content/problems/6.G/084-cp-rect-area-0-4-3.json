@@ -35,7 +35,7 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Count the grid squares",
       "steps": [
         "Check by drawing the rectangle on grid paper and counting the unit squares inside.",
         "There are $3$ rows between $y = 0$ and $y = 3$, and each row has $4$ squares.",

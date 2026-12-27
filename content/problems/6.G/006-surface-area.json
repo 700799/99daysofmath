@@ -3,55 +3,55 @@
   "domain": "6.G",
   "unit": 2,
   "orderInUnit": 2,
-  "standard": "6.G.A.4",
+  "standard": "6.G.A.3",
   "difficulty": 2,
-  "prompt": "A cube has side length $3$ in. What is its **total surface area** in square inches?",
+  "prompt": "A rectangle has vertices at $(-1, -2)$, $(6, -2)$, $(6, 1)$, and $(-1, 1)$. What is its **perimeter**?",
   "answerType": "numeric",
-  "primaryAnswer": "54",
+  "primaryAnswer": "20",
   "alternativeAnswers": [
-    "54 in^2"
+    "20 units"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Surface area is the total area of every outside face. How many faces does a cube have, and what shape are they?",
+  "hint": "Perimeter is the whole trip around the rectangle. Find how far it stretches across and how far it stretches up.",
   "explanation": [
-    "Surface area means the sum of the areas of all the faces, so start with one face.",
-    "Each face of the cube is a $3$ in by $3$ in square, and its area is $3 \\times 3 = 9$ square inches.",
-    "A cube has $6$ identical faces: top, bottom, and four around the sides.",
-    "Multiply the area of one face by the number of faces: $6 \\times 9 = 54$.",
-    "The total surface area of the cube is $54$ square inches."
+    "The bottom side runs from $(-1, -2)$ to $(6, -2)$. Only $x$ changes, so its length is $6 - (-1) = 6 + 1 = 7$ units.",
+    "The right side runs from $(6, -2)$ to $(6, 1)$. Only $y$ changes, so its length is $1 - (-2) = 1 + 2 = 3$ units.",
+    "Opposite sides of a rectangle are equal, so there are two sides of $7$ and two sides of $3$: $P = 2(7 + 3)$.",
+    "Add first and then double: $2 \\times 10 = 20$, so the perimeter is $20$ units."
   ],
   "alternativeExplanations": [
     {
-      "title": "Net unfolding",
+      "title": "Count through zero",
       "steps": [
-        "Imagine cutting the cube along some edges and unfolding it flat into a cross made of $6$ squares.",
-        "Each square in this net is a face of the cube, with area $3 \\times 3 = 9$ square inches.",
-        "The net covers the cube exactly, so add the six squares: $6 \\times 9 = 54$ square inches of surface area."
+        "Go across from $x = -1$: it is $1$ step to reach $0$ and $6$ more steps to reach $6$, so the rectangle is $7$ wide.",
+        "Go up from $y = -2$: it is $2$ steps to reach $0$ and $1$ more step to reach $1$, so the rectangle is $3$ tall.",
+        "Walk around the edge and add the four sides: $7 + 3 + 7 + 3 = 20$ units."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "surface-area"
+    "coordinate-plane",
+    "perimeter",
+    "negative-numbers"
   ],
   "estimatedSeconds": 55,
   "hints": [
     {
       "level": "nudge",
-      "text": "Surface area is the total area of every outside face. How many faces does a cube have, and what shape are they?"
+      "text": "Perimeter is the whole trip around the rectangle. Find how far it stretches across and how far it stretches up."
     },
     {
       "level": "guide",
-      "text": "Each face is a square with side $3$ in, so one face has area $3 \\times 3 = 9$. Now count all the faces of the cube and multiply."
+      "text": "The width goes from $x = -1$ to $x = 6$, which is $6 - (-1) = 7$. The height goes from $y = -2$ to $y = 1$, which is $1 - (-2) = 3$. Now add up all four sides."
     },
     {
       "level": "reveal",
-      "text": "A cube has $6$ faces, so the total surface area is $6 \\times 9 = 54$ square inches."
+      "text": "$2(7 + 3) = 2 \\times 10 = 20$, so the perimeter of the rectangle is $20$ units."
     }
   ],
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Square with side 3",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 184 184\" role=\"img\"><rect x=\"38\" y=\"38\" width=\"108\" height=\"108\" fill=\"#FFE8B5\" stroke=\"#F59E0B\" stroke-width=\"3\"/><g font-family=\"Nunito, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"92\" y=\"28\">3</text><text x=\"92\" y=\"168\">3</text><text x=\"24\" y=\"97\" transform=\"rotate(-90 24 97)\">3</text><text x=\"160\" y=\"97\" transform=\"rotate(90 160 97)\">3</text></g></svg>"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 300\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"229.2\" x2=\"28\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"54.4\" y1=\"229.2\" x2=\"54.4\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"80.8\" y1=\"229.2\" x2=\"80.8\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"107.2\" y1=\"229.2\" x2=\"107.2\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"133.6\" y1=\"229.2\" x2=\"133.6\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"160\" y1=\"229.2\" x2=\"160\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"186.4\" y1=\"229.2\" x2=\"186.4\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"212.8\" y1=\"229.2\" x2=\"212.8\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"239.2\" y1=\"229.2\" x2=\"239.2\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"265.6\" y1=\"229.2\" x2=\"265.6\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"292\" y1=\"229.2\" x2=\"292\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"229.2\" x2=\"292\" y2=\"229.2\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"202.8\" x2=\"292\" y2=\"202.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"176.4\" x2=\"292\" y2=\"176.4\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"150\" x2=\"292\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"28\" y1=\"123.6\" x2=\"292\" y2=\"123.6\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"97.2\" x2=\"292\" y2=\"97.2\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><line x1=\"28\" y1=\"70.8\" x2=\"292\" y2=\"70.8\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.18\"/><text x=\"28\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">-2</text><text x=\"54.4\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">-1</text><text x=\"107.2\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">1</text><text x=\"133.6\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">2</text><text x=\"160\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">3</text><text x=\"186.4\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">4</text><text x=\"212.8\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">5</text><text x=\"239.2\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">6</text><text x=\"265.6\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">7</text><text x=\"292\" y=\"164\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.6\">8</text><text x=\"72.8\" y=\"233.2\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">-3</text><text x=\"72.8\" y=\"206.8\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">-2</text><text x=\"72.8\" y=\"180.4\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">-1</text><text x=\"72.8\" y=\"127.6\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">1</text><text x=\"72.8\" y=\"101.2\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">2</text><text x=\"72.8\" y=\"74.8\" font-size=\"10\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.6\">3</text><polygon points=\"54.4,202.8 239.2,202.8 239.2,123.6 54.4,123.6\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"54.4\" cy=\"202.8\" r=\"5.5\" fill=\"#F59E0B\"/><text x=\"62.4\" y=\"194.8\" font-size=\"12\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"start\">(−1, −2)</text><circle cx=\"239.2\" cy=\"202.8\" r=\"5.5\" fill=\"#F43F5E\"/><text x=\"247.2\" y=\"194.8\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"start\">(6, −2)</text><circle cx=\"239.2\" cy=\"123.6\" r=\"5.5\" fill=\"#F43F5E\"/><text x=\"247.2\" y=\"115.6\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"start\">(6, 1)</text><circle cx=\"54.4\" cy=\"123.6\" r=\"5.5\" fill=\"#F43F5E\"/><text x=\"62.4\" y=\"115.6\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"start\">(−1, 1)</text></svg>",
+    "alt": "A rectangle on a coordinate grid with corners (−1, −2), (6, −2), (6, 1) and (−1, 1)"
   }
 }

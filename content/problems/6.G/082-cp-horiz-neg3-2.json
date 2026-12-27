@@ -35,7 +35,7 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Count through zero",
       "steps": [
         "Check by starting at the left point and moving the answer's distance to the right.",
         "From $x = -3$, three steps reach $0$ and two more steps reach $2$, which is $5$ steps.",

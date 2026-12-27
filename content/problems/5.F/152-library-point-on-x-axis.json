@@ -39,7 +39,8 @@
       "title": "Zero is a real coordinate",
       "steps": [
         "A $y$-coordinate of $0$ does not mean the point is missing.",
-        "It means the point is sitting right on the horizontal axis."
+        "It means the point is sitting right on the horizontal axis.",
+        "The library is $6$ across and $0$ up, so its coordinates are $(6, 0)$."
       ]
     }
   ],

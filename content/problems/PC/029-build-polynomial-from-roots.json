@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "PC.POLY.A.1",
   "difficulty": 3,
-  "prompt": "Write a polynomial in FACTORED form whose only zeros are $4$ and $-3$, with leading coefficient $1$.",
+  "prompt": "Write a polynomial of degree $2$ in FACTORED form with zeros $4$ and $-3$ and leading coefficient $1$.",
   "answerType": "expression",
   "primaryAnswer": "(x - 4)(x + 3)",
   "alternativeAnswers": [
@@ -37,7 +37,7 @@
   "explanation": [
     "A zero at $r$ always comes from the factor $(x - r)$, because that factor equals zero when $x = r$.",
     "The zero $4$ gives the factor $(x - 4)$, and the zero $-3$ gives $(x - (-3)) = (x + 3)$.",
-    "Multiplying the factors with nothing extra in front keeps the leading coefficient $1$, so the answer is $(x - 4)(x + 3)$."
+    "Two factors make the degree $2$, and nothing extra in front keeps the leading coefficient $1$, so the answer is $(x - 4)(x + 3)$."
   ],
   "alternativeExplanations": [
     {
@@ -45,7 +45,7 @@
       "steps": [
         "Try the product $(x - 4)(x + 3)$ and plug in $x = 4$: $(4 - 4)(4 + 3) = 0 \\times 7 = 0$.",
         "Plug in $x = -3$ as well: $(-3 - 4)(-3 + 3) = -7 \\times 0 = 0$, so both required zeros work.",
-        "Multiplying out gives $x^2 - x - 12$, which starts with $1x^2$, so $(x - 4)(x + 3)$ fits every condition."
+        "Multiplying out gives $x^2 - x - 12$, which starts with $1x^2$ (degree $2$, leading coefficient $1$), so $(x - 4)(x + 3)$ fits every condition."
       ]
     }
   ],

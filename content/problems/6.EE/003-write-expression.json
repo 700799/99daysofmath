@@ -3,48 +3,48 @@
   "domain": "6.EE",
   "unit": 1,
   "orderInUnit": 3,
-  "standard": "6.EE.A.2.a",
+  "standard": "6.EE.A.1",
   "difficulty": 1,
-  "prompt": "Write an expression for: **\"$8$ more than a number $x$\"**.",
+  "prompt": "Write $6 \\times 6 \\times 6 \\times 6$ as a power. Type ^ before the exponent, like 2^5 for $2^5$.",
   "answerType": "expression",
-  "primaryAnswer": "x+8",
+  "primaryAnswer": "6^4",
   "alternativeAnswers": [
-    "8+x"
+    "6⁴"
   ],
   "acceptanceMode": "exact",
-  "hint": "\"More than\" means add. \"$8$ more than $x$\" starts with $x$, then adds $8$.",
+  "hint": "A power has a big number and a small number. One is the number being multiplied, and the other counts the copies.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "A power has a big number and a small number. One is the number being multiplied, and the other counts the copies."
+    },
+    {
+      "level": "guide",
+      "text": "The number being multiplied is $6$, so $6$ is the base. Count how many times it appears to find the exponent."
+    },
+    {
+      "level": "reveal",
+      "text": "The number $6$ appears four times, so the power is $6^4$. You type it as 6^4."
+    }
+  ],
   "explanation": [
-    "The words \"more than\" tell you to **add** something to the number.",
-    "Start with the number $x$ and add $8$ to it, which is written $x + 8$.",
-    "Adding works in either order, so $8 + x$ means the same thing. The expression is $x + 8$."
+    "Every factor in the multiplication is $6$, so the base of the power is $6$.",
+    "Count the factors in $6 \\times 6 \\times 6 \\times 6$. There are four of them, so the exponent is $4$.",
+    "Write the base first and the exponent after it, which gives $6^4$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Try a concrete value",
+      "title": "Build it one copy at a time",
       "steps": [
-        "Pick a number for $x$, say $x = 5$. In plain words, \"$8$ more than $5$\" is $13$.",
-        "Put $x = 5$ into $x + 8$ and it gives $5 + 8 = 13$, the same number.",
-        "The wrong idea $8x$ would give $40$, so the expression that fits the words is $x + 8$."
+        "Start with a single $6$, which is $6^1$. Each extra copy of $6$ raises the exponent by one.",
+        "Two copies make $6^2$, three copies make $6^3$, and all four copies make $6^4$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "writing-expressions"
+    "exponent",
+    "notation"
   ],
-  "estimatedSeconds": 45,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "\"More than\" means add. \"$8$ more than $x$\" starts with $x$, then adds $8$."
-    },
-    {
-      "level": "guide",
-      "text": "\"More than a number\" means **add** to that number."
-    },
-    {
-      "level": "reveal",
-      "text": "By the commutative property, $8 + x$ is also correct."
-    }
-  ]
+  "estimatedSeconds": 35
 }

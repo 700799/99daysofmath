@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$f$ has a local minimum at $x = 3$ and no local extremum at $x = 0$.",
-      "correct": true
+      "label": "$f$ has a local maximum at $x = 3$.",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$f$ has a local maximum at $x = 3$.",
-      "correct": false
+      "label": "$f$ has a local minimum at $x = 3$ and no local extremum at $x = 0$.",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Find the critical numbers from $f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$. Then check whether $f'$ actually changes sign at each one.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "No sign change at $0$ (no extremum); $-$ to $+$ at $3$ (local min). Choice A."
+      "text": "No sign change at $0$ (no extremum); $-$ to $+$ at $3$ (local min). Choice D."
     }
   ],
   "explanation": [
     "$f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$, so the critical numbers are $x = 0$ and $x = 3$.",
     "Sign of $f'$: the factor $4x^2$ is never negative, so $f'$ has the sign of $x - 3$. That is negative on $(-\\infty, 0)$ and on $(0, 3)$, positive on $(3, \\infty)$.",
-    "At $x = 0$ there is no sign change, so no extremum — the graph just flattens momentarily (it is an inflection point). At $x = 3$ the sign goes $-$ to $+$: a local minimum, $f(3) = -27$. Choice A."
+    "At $x = 0$ there is no sign change, so no extremum — the graph just flattens momentarily (it is an inflection point). At $x = 3$ the sign goes $-$ to $+$: a local minimum, $f(3) = -27$. Choice D."
   ],
   "alternativeExplanations": [
     {
@@ -63,7 +63,7 @@
       "steps": [
         "Compute $f''(x) = 12x^2 - 24x = 12x(x - 2)$. At the critical point $x = 3$, $f''(3) = 36 > 0$, so there is a local minimum.",
         "At the critical point $x = 0$, $f''(0) = 0$, so the test is **inconclusive**. It does not say there is no extremum, only that more work is needed.",
-        "The sign chart of $f'(x) = 4x^2(x - 3)$ shows $f'$ is negative on both sides of $0$, so there is no extremum there. That confirms choice A."
+        "The sign chart of $f'(x) = 4x^2(x - 3)$ shows $f'$ is negative on both sides of $0$, so there is no extremum there. That confirms choice D."
       ]
     }
   ],

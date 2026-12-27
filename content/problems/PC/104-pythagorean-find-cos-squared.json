@@ -42,9 +42,9 @@
     {
       "title": "Check with the triangle",
       "steps": [
-        "If $\\sin^2\\theta = 0.36$ then the height of the unit-circle triangle is $0.6$, and its slanted side is $1$.",
+        "If $\\sin^2\\theta = 0.36$ then the up leg of the unit-circle triangle has length $0.6$, and its slanted side is $1$.",
         "This is the $3$-$4$-$5$ triangle divided by $5$, with sides $0.6$, $0.8$ and $1$.",
-        "The across leg is the cosine, $0.8$, and squaring it gives $\\cos^2\\theta = 0.64$."
+        "The across leg has length $0.8$, so the cosine is $0.8$ or $-0.8$. Squaring either one gives $\\cos^2\\theta = 0.64$."
       ]
     }
   ],

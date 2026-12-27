@@ -1,0 +1,48 @@
+{
+  "id": "CALC.162",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 2,
+  "standard": "CALC.INT.D.1",
+  "difficulty": 1,
+  "prompt": "A slope field is drawn for $\\frac{dy}{dx} = x - 2y$. What is the slope of the segment at the point $(4, -1)$?",
+  "answerType": "numeric",
+  "primaryAnswer": "6",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The right side of the equation is a rule for slope. It needs both coordinates of the point.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The right side of the equation is a rule for slope. It needs both coordinates of the point."
+    },
+    {
+      "level": "guide",
+      "text": "Replace $x$ with $4$ and $y$ with $-1$ in $x - 2y$, and keep the parentheses: $4 - 2(-1)$. Watch the two negative signs."
+    },
+    {
+      "level": "reveal",
+      "text": "The slope of the segment is $4 + 2 = 6$."
+    }
+  ],
+  "explanation": [
+    "In a slope field, the segment at a point has the slope that the differential equation gives there.",
+    "Substitute the point $(4, -1)$ into the right side: $\\frac{dy}{dx} = 4 - 2(-1)$.",
+    "Subtracting a negative adds, so the slope of this segment is $4 + 2 = 6$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Move away from a flat point",
+      "steps": [
+        "The slope is zero where $x = 2y$, so at height $y = -1$ the segment is flat at $x = -2$.",
+        "Along a row, $y$ stays fixed and the slope goes up by $1$ each time $x$ goes up by $1$.",
+        "From $x = -2$ to $x = 4$ is six steps, so the slope there is $6$."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "slope-field"
+  ],
+  "estimatedSeconds": 35
+}

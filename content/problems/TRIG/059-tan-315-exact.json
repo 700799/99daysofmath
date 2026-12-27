@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Warm up with $\\tan 135^\\circ$: the reference angle $45^\\circ$ sets the size at $1$, and Quadrant II makes tangent negative, so $-1$. Size first, then sign."
+      "text": "Warm up with $\\tan 240^\\circ$: the reference angle $60^\\circ$ sets the size at $\\sqrt{3}$, and in Quadrant III both $x$ and $y$ are negative, so $\\frac{y}{x}$ is positive and the value is $+\\sqrt{3}$. Size first, then sign."
     },
     {
       "level": "guide",

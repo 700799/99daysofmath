@@ -3,68 +3,64 @@
   "domain": "6.NS",
   "unit": 2,
   "orderInUnit": 6,
-  "standard": "6.NS.B.2",
+  "standard": "6.NS.B.3",
   "difficulty": 3,
-  "prompt": "A school district orders $42$ identical buses. Each bus costs $\\$87{,}315$. What is the total cost?",
+  "prompt": "Compute $13.6 \\times 4.5$.",
   "answerType": "numeric",
-  "primaryAnswer": "3667230",
+  "primaryAnswer": "61.2",
   "alternativeAnswers": [
-    "3,667,230",
-    "$3,667,230",
-    "3667230.0",
-    "3667230.00"
+    "61.20"
   ],
   "acceptanceMode": "normalized",
-  "hint": "An estimate tells you what size of answer to expect. Round the bus price to an easy number and think about roughly how many millions the total should be.",
+  "hint": "Decimal points can be left out during the multiplication and put back at the end. Count how many decimal places the two factors have altogether.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Break $42$ into $40 + 2$. Multiply each piece, then add. Big multiplications get tidy this way."
+      "title": "🪜 Try a simpler one",
+      "text": "Estimate with easier numbers first: $14 \\times 4.5$ is $63$. An estimate like this tells you where the decimal point must go."
     },
     {
       "level": "nudge",
-      "text": "An estimate tells you what size of answer to expect. Round the bus price to an easy number and think about roughly how many millions the total should be."
+      "text": "Decimal points can be left out during the multiplication and put back at the end. Count how many decimal places the two factors have altogether."
     },
     {
       "level": "guide",
-      "text": "Split the multiplication into $87{,}315 \\times 40$ and $87{,}315 \\times 2$. The first is $87{,}315 \\times 4$ with a zero attached. Find both products and add them."
+      "text": "Multiply $136 \\times 45$ by adding $136 \\times 40$ and $136 \\times 5$. Each factor has one decimal place, so the product needs two."
     },
     {
       "level": "reveal",
-      "text": "$3{,}492{,}600 + 174{,}630 = 3{,}667{,}230$, so the buses cost $3{,}667{,}230$ dollars in total."
+      "text": "$5440 + 680 = 6120$, and with two decimal places the product is $61.20$, which is $61.2$."
     }
   ],
   "explanation": [
-    "The total cost is $42$ equal amounts of $87{,}315$ dollars, so multiply $87{,}315 \\times 42$.",
-    "Split $42$ into $40 + 2$. The distributive property lets you multiply by each part and add: $87315 \\times 40 + 87315 \\times 2$.",
-    "First find the smaller part by doubling: $87315 \\times 2 = 174{,}630$.",
-    "For the larger part multiply by $4$ and then by $10$: $87315 \\times 4 = 349{,}260$, so $87315 \\times 40 = 3{,}492{,}600$.",
-    "Add the two parts: $3{,}492{,}600 + 174{,}630 = 3{,}667{,}230$. The total cost is $3{,}667{,}230$ dollars."
+    "Drop the decimal points and multiply the whole numbers $136 \\times 45$ in two parts.",
+    "The parts are $136 \\times 40 = 5440$ and $136 \\times 5 = 680$, and their sum is $6120$.",
+    "Each factor has one decimal place, so the product needs $1 + 1 = 2$ decimal places.",
+    "Placing the point gives $61.20$, so the product is $61.2$. This is close to the estimate $14 \\times 4.5 = 63$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Standard algorithm",
+      "title": "Split the 4.5",
       "steps": [
-        "Stack $87315$ above $42$ and multiply by one digit of $42$ at a time, starting with the ones digit.",
-        "Multiplying by the $2$ ones gives the first partial product: $87315 \\times 2 = 174{,}630$.",
-        "Multiplying by the $4$ tens gives $87315 \\times 4 = 349{,}260$, which is written one place to the left as $3{,}492{,}600$.",
-        "Add the two rows: $174{,}630 + 3{,}492{,}600 = 3{,}667{,}230$, so the buses cost $3{,}667{,}230$ dollars."
+        "Break $4.5$ into $4 + 0.5$, because multiplying by $4$ and by one half are both easy.",
+        "Four times $13.6$ is found by doubling twice: $27.2$ and then $54.4$.",
+        "Half of $13.6$ is $6.8$, which is the part that comes from the $0.5$.",
+        "Add the two parts: $54.4 + 6.8 = 61.2$, so the product $13.6 \\times 4.5$ is $61.2$."
       ]
     },
     {
-      "title": "Estimate to sanity-check",
+      "title": "Halve and double",
       "steps": [
-        "Round each number to one that is easy to multiply: $87{,}315$ is about $90{,}000$ and $42$ is about $40$.",
-        "The estimate is $90{,}000 \\times 40 = 3{,}600{,}000$, so the exact total should be close to $3.6$ million.",
-        "The answer $3{,}667{,}230$ is close to that, while $366{,}723$ or $36{,}672{,}300$ would be ten times off and show a place-value slip."
+        "Halving one factor and doubling the other keeps a product the same, so $13.6 \\times 4.5 = 6.8 \\times 9$.",
+        "Nine is one less than ten, so compute $6.8 \\times 10 = 68$ and then take away one $6.8$.",
+        "The result is $68 - 6.8 = 61.2$, which is the product."
       ]
     }
   ],
   "tags": [
-    "multiply",
-    "multi-digit",
-    "MAP-practice"
+    "MAP-practice",
+    "decimal",
+    "multiply"
   ],
-  "estimatedSeconds": 120
+  "estimatedSeconds": 95
 }

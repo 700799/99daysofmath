@@ -5,61 +5,61 @@
   "orderInUnit": 4,
   "standard": "6.RP.A.1",
   "difficulty": 2,
-  "prompt": "Which is **NOT** equivalent to $4 : 6$?",
+  "prompt": "A box has $4$ red pens and $6$ blue pens. Which of these is a **part-to-part** ratio?",
   "answerType": "multiple-choice",
   "choices": [
     {
       "id": "A",
-      "label": "$2 : 3$",
+      "label": "red pens to all pens",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$8 : 12$",
+      "label": "blue pens to all pens",
       "correct": false
     },
     {
       "id": "C",
-      "label": "$6 : 9$",
+      "label": "all pens to red pens",
       "correct": false
     },
     {
       "id": "D",
-      "label": "$5 : 7$",
+      "label": "red pens to blue pens",
       "correct": true
     }
   ],
   "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Three of the choices are the same ratio in disguise. Simplify the given ratio first, then see which choice does not match it.",
+  "hint": "A part-to-part ratio compares one group with another group. A part-to-whole ratio compares a group with everything.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Three of the choices are the same ratio in disguise. Simplify the given ratio first, then see which choice does not match it."
+      "text": "A part-to-part ratio compares one group with another group. A part-to-whole ratio compares a group with everything."
     },
     {
       "level": "guide",
-      "text": "$4 : 6$ simplifies to $2 : 3$. Simplify $8 : 12$ and $6 : 9$ and compare each choice with $2 : 3$."
+      "text": "Look for the word \"all\" in each choice. It means the total, $4 + 6 = 10$ pens, is being used, so that ratio is not part-to-part."
     },
     {
       "level": "reveal",
-      "text": "$8 : 12$ and $6 : 9$ both simplify to $2 : 3$, but $5 : 7$ does not, so the answer is $5 : 7$, choice D."
+      "text": "Red pens to blue pens compares the two groups with each other, so the part-to-part ratio is choice D."
     }
   ],
   "explanation": [
-    "Divide both parts of $4 : 6$ by $2$ to get its simplest form, $2 : 3$.",
-    "Choice A is already $2 : 3$, choice B is $8 : 12$ divided by $4$, and choice C is $6 : 9$ divided by $3$, so all three match.",
-    "Choice D, $5 : 7$, is already in simplest form and it is not $2 : 3$.",
-    "The ratio that is NOT equivalent to $4 : 6$ is $5 : 7$, choice D."
+    "The box holds two parts, the $4$ red pens and the $6$ blue pens, and the whole is $4 + 6 = 10$ pens.",
+    "Choices A, B and C all use the $10$ pens in the box, so each one compares a part with the whole.",
+    "Choice D compares the red pens with the blue pens, $4 : 6$, and neither number is the total.",
+    "The part-to-part ratio is red pens to blue pens, choice D."
   ],
   "alternativeExplanations": [
     {
-      "title": "Test with cross products",
+      "title": "Write each ratio in numbers",
       "steps": [
-        "A ratio $a : b$ is equivalent to $4 : 6$ exactly when $4 \\times b$ equals $6 \\times a$.",
-        "A gives $12$ and $12$, B gives $48$ and $48$, and C gives $36$ and $36$, so those three are equivalent.",
-        "D gives $4 \\times 7 = 28$ but $6 \\times 5 = 30$, which do not match, so $5 : 7$ (choice D) is NOT equivalent."
+        "Turn each choice into numbers: A is $4 : 10$, B is $6 : 10$, C is $10 : 4$ and D is $4 : 6$.",
+        "The number $10$ is the total number of pens, and it appears in A, B and C.",
+        "Only $4 : 6$ leaves the total out and compares the two parts, so the answer is choice D."
       ]
     }
   ],
@@ -70,7 +70,7 @@
   "estimatedSeconds": 50,
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 4 : 6",
+    "alt": "Tape diagram with one section for 4 red pens and one section for 6 blue pens",
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"136\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"88\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">4</text><rect x=\"156\" y=\"30\" width=\"204\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"258\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">6</text></svg>"
   }
 }

@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "6.EE.B.8",
   "difficulty": 2,
-  "prompt": "On a number line for $x < -2$, the arrow points which direction?",
+  "prompt": "On a number line for $x < -2$, which direction does the arrow point? Type left or right.",
   "answerType": "short-text",
   "primaryAnswer": "left",
   "alternativeAnswers": [

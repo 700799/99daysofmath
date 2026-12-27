@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "A1.POLY.A.1",
   "difficulty": 2,
-  "prompt": "A rectangular garden is $(x + 3)$ meters long and $(x + 2)$ meters wide. Multiply to write its area.",
+  "prompt": "A rectangular garden is $(x + 3)$ meters long and $(x + 2)$ meters wide. Multiply out the area and combine like terms. Write your answer without parentheses.",
   "answerType": "expression",
   "primaryAnswer": "x^2 + 5x + 6",
   "alternativeAnswers": [
@@ -49,7 +49,7 @@
       "steps": [
         "Check with a real garden by letting $x = 5$, so it is $8$ m long and $7$ m wide with area $56$ square meters.",
         "With the same value of $x$, the expanded form gives $5^2 + 5 \\cdot 5 + 6 = 25 + 25 + 6 = 56$.",
-        "The two areas match, so $x^2 + 5x + 6$ is the correct expansion."
+        "The two areas match, which supports the expansion $x^2 + 5x + 6$."
       ]
     }
   ],

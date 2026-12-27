@@ -37,6 +37,8 @@ export interface Segment {
   parts?: (string | undefined)[];
   /** What is written under the whole run, in a brace. */
   whole?: string;
+  /** 'between': where the points sit, as fractions of the run (default: even spacing). */
+  split?: number[];
   /** Mark the middle point as the midpoint (tick marks on both halves). */
   mid?: boolean;
   /** 'numberline': the span drawn and the marks on it. */
@@ -77,6 +79,8 @@ export interface Net {
   variant: 'cube' | 'prism';
   labels?: Record<string, string>;
   caption?: string;
+  /** 'cube': a taller canvas, so the caption clears the bottom face. */
+  roomy?: boolean;
 }
 
 /** A claim, its rearrangements, and what breaks it. */
@@ -88,6 +92,8 @@ export interface Logic {
   claim?: string;
   /** 'chain' links, or 'steps' lines, or the counterexample itself. */
   items?: string[];
+  /** Leave out the name being asked for (hypothesis, converse and so on). */
+  plain?: boolean;
   /** Which part to highlight: the hypothesis or the conclusion. */
   mark?: 'p' | 'q';
   caption?: string;
@@ -171,10 +177,10 @@ const lab = (
 ): string => (t ? text(x, y, t, { size, fill: t.includes('?') ? ROSE : col, anchor }) : '');
 
 /** A rounded box with a line of text in it. */
-function box(x: number, y: number, w: number, h: number, t: string, col = INK, size = 13): string {
+function box(x: number, y: number, w: number, h: number, t: string, col = INK, size = 13, line = size): string {
   return (
     `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="9" fill="${col === INK ? 'none' : `${col}14`}" stroke="${col}" stroke-width="2"/>` +
-    text(x + w / 2, y + h / 2 + size * 0.36, t, { size, fill: col })
+    text(x + w / 2, y + h / 2 + line * 0.36, t, { size, fill: col })
   );
 }
 
@@ -253,7 +259,7 @@ function drawSegment(s: Segment): { svg: string; alt: string } {
       const names = s.points ?? ['A', 'B', 'C'];
       const y = 96;
       const x0 = 46, x1 = W - 46;
-      const xs = names.map((_, i) => x0 + ((x1 - x0) * i) / (names.length - 1));
+      const xs = names.map((_, i) => x0 + (x1 - x0) * (s.split?.[i] ?? i / (names.length - 1)));
       b += line(x0 - 16, y, x1 + 16, y, INK, 1.4, '5 5', 0.35);
       b += line(x0, y, x1, y, AMB, 3.4);
       names.forEach((n, i) => {
@@ -439,7 +445,22 @@ function drawCongruence(s: Congruence): { svg: string; alt: string } {
   } else if (s.caption) {
     b += lab(W / 2, 30, s.caption, INK, 'middle', 12);
   }
-  return svg(W, H, `Two triangles with the matching parts marked (${s.variant.toUpperCase()})`, b);
+  // the alt says what is marked, never the criterion's name: that is the question
+  const marks: Record<string, string> = {
+    sss: 'three pairs of sides',
+    sas: 'two pairs of sides and the angle between them',
+    asa: 'two pairs of angles and the side between them',
+    aas: 'two pairs of angles and a side that is not between them',
+    hl: 'a right angle, the hypotenuse and one leg',
+    ssa: 'two pairs of sides and an angle that is not between them',
+    aaa: 'three pairs of angles',
+    cpctc: 'two pairs of sides and the angle between them',
+  };
+  const corners = ['A', 'B', 'C', 'D', 'E', 'F'].filter((k) => L[k]).map((k) => `${k} = ${L[k]}`).join(', ');
+  const alt = marks[s.variant]
+    ? `Two triangles with matching marks on ${marks[s.variant]}`
+    : `Two triangles, ${L.left ?? '△ABC'} and ${L.right ?? '△DEF'}${corners ? `, with ${corners}` : ''}`;
+  return svg(W, H, alt, b);
 }
 
 // ── solids ─────────────────────────────────────────────────────────────────
@@ -463,9 +484,11 @@ function drawSolid(s: Solid): { svg: string; alt: string } {
       b += lab(x - 12, y - bh / 2 + 4, cube ? undefined : L.h, INK, 'end');
       b += lab(x + bw + bd * 0.3 + 16, y - bd * 0.2 + 12, cube ? undefined : L.w, INK, 'start');
       if (cube) b += lab(x + bw / 2, y + 24, L.edge ?? L.s, INK);
-      b += lab(W / 2, 40, L.v ?? L.sa, AMB, 'middle', 15);
+      // a tall box reaches the usual title line: lift the title clear of it
+      const tall = y - bh - bd * 0.4 < 46;
+      b += lab(W / 2, tall ? 22 : 40, L.v ?? L.sa, AMB, 'middle', 15);
       b += lab(W / 2, 232, s.caption, INK, 'middle', 12);
-      return svg(W, H, cube ? `A cube with edge ${L.edge ?? L.s ?? ''}` : `A rectangular prism ${L.l} by ${L.w} by ${L.h}`, b);
+      return svg(W, tall ? H + 6 : H, cube ? `A cube with edge ${L.edge ?? L.s ?? ''}` : `A rectangular prism ${L.l} by ${L.w} by ${L.h}`, b);
     }
     case 'cylinder': {
       const cx = 180, top = 62, bot = 196, rx = 62, ry = 20;
@@ -636,8 +659,8 @@ function drawNet(s: Net): { svg: string; alt: string } {
     places.forEach(([x, y, t]) => { b += cell(x, y, u, u, t, AMB); });
     b += lab(x0 + u / 2, 30, L.title ?? 'a cube unfolded', INK, 'middle', 13);
     b += lines(292, 128, wrap(L.count ?? '6 faces', 14, 2), SKY, 12);
-    b += lab(W / 2, 246, s.caption, INK, 'middle', 12);
-    return svg(W, H, 'A net of a cube: six squares in a cross', b);
+    b += lab(W / 2, s.roomy ? 256 : 246, s.caption, INK, 'middle', 12);
+    return svg(W, s.roomy ? H + 14 : H, 'A net of a cube: six squares in a cross', b);
   }
   // rectangular prism: two rows — the four sides, plus top and bottom
   const uw = 58, uh = 46, x0 = 62, y0 = 86;
@@ -675,6 +698,12 @@ function drawLogic(s: Logic): { svg: string; alt: string } {
   };
   switch (s.variant) {
     case 'conditional': {
+      if (s.plain) {
+        b += pair(70, P, Q, AMB, SKY).o;
+        b += lab(87, 54, 'if …', AMB, 'middle', 11) + lab(W - 87, 54, 'then …', SKY, 'middle', 11);
+        b += lab(W / 2, 32, s.caption, INK, 'middle', 12);
+        return svg(W, H, `An if-then statement. If: ${P}. Then: ${Q}.`, b);
+      }
       const r = pair(70, P, Q, s.mark === 'q' ? INK : AMB, s.mark === 'q' ? AMB : INK);
       b += r.o;
       b += lab(87, 54, 'hypothesis (if …)', s.mark === 'q' ? INK : AMB, 'middle', 11);
@@ -687,19 +716,20 @@ function drawLogic(s: Logic): { svg: string; alt: string } {
     case 'contrapositive': {
       const neg = s.variant !== 'converse';
       const swap = s.variant !== 'inverse';
+      const name = s.plain ? 'new statement' : s.variant;
       const p2 = neg ? `not ${P}` : P;
       const q2 = neg ? `not ${Q}` : Q;
       const r1 = pair(58, P, Q, AMB, SKY, 'original');
       b += r1.o;
       const y2 = 58 + r1.h + 34;
-      const r2 = swap ? pair(y2, q2, p2, SKY, AMB, s.variant) : pair(y2, p2, q2, AMB, SKY, s.variant);
+      const r2 = swap ? pair(y2, q2, p2, SKY, AMB, name) : pair(y2, p2, q2, AMB, SKY, name);
       b += r2.o;
       if (swap) {
         b += path(`M 150 ${f(58 + r1.h)} C 120 ${f(y2 - 10)} 250 ${f(58 + r1.h + 8)} 250 ${f(y2)}`, VIO, 1.8, 'none', '5 4');
         b += path(`M 250 ${f(58 + r1.h)} C 280 ${f(y2 - 10)} 110 ${f(58 + r1.h + 8)} 110 ${f(y2)}`, VIO, 1.8, 'none', '5 4');
       }
       b += lab(W / 2, 28, s.caption ?? (swap ? 'swap the two halves' : 'negate both halves'), VIO, 'middle', 12);
-      return svg(W, H, `An if-then statement and its ${s.variant}`, b);
+      return svg(W, H, s.plain ? 'An if-then statement and a new statement made from its two halves' : `An if-then statement and its ${s.variant}`, b);
     }
     case 'counterexample': {
       const cl = wrap(s.claim ?? 'every … is …', 40, 2);
@@ -899,7 +929,7 @@ function drawConvert(s: Convert): { svg: string; alt: string } {
     const cw = Math.min(104, (W - 40) / Math.max(1, opts.length));
     opts.forEach((o, i) => {
       const x = W / 2 - (opts.length * cw) / 2 + i * cw;
-      b += box(x + 5, 74, cw - 10, 46, o, SKY, 13);
+      b += box(x + 5, 74, cw - 10, 46, o, SKY, o.length * 13 * 0.6 > cw - 10 ? 11 : 13, 13);
     });
     b += text(W / 2, 148, '?', { size: 24, fill: ROSE });
     b += lab(W / 2, 182, s.caption ?? 'which unit is the right size for it?', INK, 'middle', 12);
@@ -972,7 +1002,8 @@ function shapeOutline(name: ShapeName, cx: number, cy: number, r: number, col: s
   if (name === 'square' || name === 'rectangle') {
     b += rightMark(pts[3][0], pts[3][1], 0, -90, 9);
   }
-  if (name === 'right') b += rightMark(pts[0][0], pts[0][1], 0, -90, 9);
+  // the right angle is at the bottom left, so its mark opens up and to the right
+  if (name === 'right') b += rightMark(pts[0][0], pts[0][1], 0, 90, 9);
   if (name === 'square' || name === 'rhombus') {
     // all four sides equal
     for (let i = 0; i < 4; i++) {
@@ -990,7 +1021,8 @@ function shapeOutline(name: ShapeName, cx: number, cy: number, r: number, col: s
     });
   }
   if (name === 'trapezoid') {
-    b += TICK(cx, cy - r * 0.66, 0, SKY) + TICK(cx, cy + r * 0.66, 0, SKY);
+    // arrowheads say parallel; a tick would say equal in length
+    for (const y of [cy - r * 0.66, cy + r * 0.66]) b += path(`M ${f(cx - 4)} ${f(y - 5)} L ${f(cx + 4)} ${f(y)} L ${f(cx - 4)} ${f(y + 5)}`, SKY, 2.2);
   }
   return b;
 }

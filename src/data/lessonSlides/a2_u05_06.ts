@@ -205,7 +205,7 @@ const twoRootsOneRootFig = (() => {
   b += line(225, RY(-8), 385, RY(-8), ROSE, 1.8, '6 5') + text(350, RY(-8) - 8, 'y = −8', { size: 11, fill: ROSE });
   b += line(RX(-2), RY(-8), RX(-2), 130, ROSE, 1.4, '3 4') + dot(RX(-2), RY(-8), 4.5, ROSE) + text(RX(-2), 122, '−2', { size: 11, fill: ROSE });
   b += text(305, 240, 'x³ = −8 has one root', { size: 11, fill: AMB });
-  return art('On the left the parabola y equals x squared is cut by the line y equals 9 at two points, x equals negative 3 and 3. On the right the cubic y equals x cubed is cut by the line y equals negative 8 at one point, x equals negative 2', b, 'A level line meets x² twice or never, but meets x³ exactly once.');
+  return art('On the left the parabola y equals x squared is cut by the line y equals 9 at two points, x equals negative 3 and 3. On the right the cubic y equals x cubed is cut by the line y equals negative 8 at one point, x equals negative 2', b, 'A level line meets x² twice, once (at 0) or never, but meets x³ exactly once.');
 })();
 
 /** The prime factors of 72: pairs leave the square root, the single stays. */
@@ -325,7 +325,7 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The rational root theorem',
-    body: 'Some polynomials do not factor by sight. The RATIONAL ROOT THEOREM gives a short list of candidates. If the coefficients are whole numbers, every rational zero is p ÷ q, where p divides the constant term and q divides the leading coefficient. For 2x³ − 3x² − 8x + 12, p divides 12 and q divides 2.',
+    body: 'Some polynomials do not factor by sight. The RATIONAL ROOT THEOREM gives a short list of candidates. If the coefficients are integers, every rational zero is p ÷ q, where p divides the constant term and q divides the leading coefficient. For 2x³ − 3x² − 8x + 12, p divides 12 and q divides 2.',
     why: 'Suppose the fraction p/q in lowest terms is a zero. Substitute it and multiply through by q cubed. Every term except the last then contains p, so p must divide the constant term times a power of q. Since p shares no factor with q, it divides the constant term. The same argument from the other end shows q divides the leading coefficient.',
     formula: {
       tex: 'x = \\pm\\frac{p}{q}',
@@ -569,7 +569,7 @@ const A2_6: LessonSlide[] = [
       parts: [
         { sym: 'n', means: 'the denominator: the index of the root', tone: 'accent' },
         { sym: 'm', means: 'the numerator: the power to raise to', tone: 'ok' },
-        { sym: 'a', means: 'the base, which must be positive when n is even', tone: 'plain' },
+        { sym: 'a', means: 'the base, which must not be negative when n is even', tone: 'plain' },
       ],
     },
     table: {

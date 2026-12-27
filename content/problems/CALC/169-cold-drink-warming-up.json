@@ -1,0 +1,67 @@
+{
+  "id": "CALC.169",
+  "domain": "CALC",
+  "unit": 17,
+  "orderInUnit": 9,
+  "standard": "CALC.INT.D.1",
+  "difficulty": 3,
+  "prompt": "A drink at $4$ degrees Celsius is taken out into a $24$ degree room. It warms at a rate proportional to the difference between the room temperature and its own temperature. After $10$ minutes it is at $14$ degrees. What is its temperature, in degrees Celsius, after $30$ minutes? Give the exact decimal.",
+  "answerType": "numeric",
+  "primaryAnswer": "21.5",
+  "alternativeAnswers": [
+    "21.5°C",
+    "21.5 degrees"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Do not follow the temperature itself. Follow the gap between the drink and the room, because the rate depends on that gap.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Warm up with a gap of $8$ degrees that falls to $4$ degrees in one minute. The gap decays exponentially, so it is multiplied by $\\frac{1}{2}$ every minute. After two minutes it is $2$ degrees."
+    },
+    {
+      "level": "nudge",
+      "text": "Do not follow the temperature itself. Follow the gap between the drink and the room, because the rate depends on that gap."
+    },
+    {
+      "level": "guide",
+      "text": "The model is $\\frac{dT}{dt} = k(24 - T)$, so the gap is $24 - T = 20e^{-kt}$. At $10$ minutes the gap is $10$. Find the factor for each ten minutes and use it three times."
+    },
+    {
+      "level": "reveal",
+      "text": "The gap after thirty minutes is $20 \\cdot \\frac{1}{8} = 2.5$ degrees, so the drink is at $24 - 2.5 = 21.5$ degrees."
+    }
+  ],
+  "explanation": [
+    "Write the equation: $\\frac{dT}{dt} = k(24 - T)$ with $T(0) = 4$. The drink is never at $24$ degrees, so dividing by $24 - T$ is allowed.",
+    "Separate and integrate: $-\\ln|24 - T| = kt + C$. This gives $24 - T = 20e^{-kt}$, because the gap at the start is $20$.",
+    "At $10$ minutes the gap is $24 - 14 = 10$, so $e^{-10k} = \\frac{1}{2}$. At $30$ minutes the factor is $e^{-30k} = \\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$.",
+    "The gap is then $20 \\cdot \\frac{1}{8} = 2.5$, so the temperature is $24 - 2.5 = 21.5$ degrees."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Halve the gap in steps",
+      "steps": [
+        "The gap fell from $20$ degrees to $10$ degrees in ten minutes, so it is cut in half every ten minutes.",
+        "After twenty minutes the gap is $5$ degrees, and after thirty minutes it is $2.5$ degrees.",
+        "The drink is that far below the room temperature, so it is at $24 - 2.5 = 21.5$ degrees."
+      ]
+    },
+    {
+      "title": "Find k and use a calculator",
+      "steps": [
+        "From $e^{-10k} = \\frac{1}{2}$ the constant is $k = \\frac{\\ln 2}{10} \\approx 0.069315$ per minute.",
+        "The model is $T = 24 - 20e^{-0.069315t}$. At thirty minutes the exponential is about $0.125$.",
+        "Put that into the model to get the temperature of the drink: $T = 24 - 20(0.125) = 21.5$ degrees."
+      ]
+    }
+  ],
+  "tags": [
+    "differential-equations",
+    "newtons-law",
+    "exponential-decay",
+    "word-problem"
+  ],
+  "estimatedSeconds": 130
+}

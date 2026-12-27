@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "So that both groups experience the same expectation of relief, letting the pill's real effect be separated from the placebo effect",
-      "correct": true
+      "label": "To make the experiment take less time",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "To make the experiment take less time",
-      "correct": false
+      "label": "So that both groups experience the same expectation of relief, letting the pill's real effect be separated from the placebo effect",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "People often feel better just because they believe they were treated. That is the placebo effect.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "The sugar pill equalizes expectations so any difference is due to the medicine: choice B."
+      "text": "The sugar pill equalizes expectations so any difference is due to the medicine: choice C."
     }
   ],
   "explanation": [
     "Subjects who think they are being treated often report improvement even from a fake treatment: the placebo effect.",
-    "By giving the control group an identical placebo, both groups get the same expectation. Any extra improvement in the pill group must come from the pill itself.",
-    "This is a control with blinding. Choice B."
+    "By giving the control group an identical placebo, both groups get the same expectation. Any extra improvement in the pill group, beyond what chance would explain, can then be credited to the pill itself.",
+    "This is a control with blinding. Choice C."
   ],
   "alternativeExplanations": [
     {

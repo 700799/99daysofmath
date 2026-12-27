@@ -284,7 +284,7 @@ const ZERO: MathFigure[] = [
   ),
   draw(
     'A timeline of zero’s journey: Brahmagupta in India in 628, al-Khwarizmi in Baghdad around 825, Fibonacci in Europe around 1200, and today’s phones',
-    label(200, 36, 'how zero travelled', { size: 15, fill: DIM }) +
+    label(200, 36, 'how zero traveled', { size: 15, fill: DIM }) +
       timeline(560, 2080, [
         { at: 628, text: '628 India', y: 118, hi: true, sub: 'Brahmagupta' },
         { at: 825, text: 'c. 825 Baghdad', y: 234, sub: 'al-Khwarizmi' },
@@ -398,13 +398,13 @@ const JOHNSON: MathFigure[] = [
     );
   })(),
   draw(
-    'Two graphs of the same arch: the left one has no axis labels and means nothing, the right one is labelled downrange distance and altitude',
+    'Two graphs of the same arch: the left one has no axis labels and means nothing, the right one is labeled downrange distance and altitude',
     [30, 220].map((x0, i) =>
       arrow(x0, 240, x0 + 150, 240, INK, 2.5) + arrow(x0, 240, x0, 80, INK, 2.5) +
       `<path d="M ${x0} 240 Q ${x0 + 70} 60 ${x0 + 140} 240" fill="none" stroke="${i ? OK : NO}" stroke-width="3"/>`,
     ).join('') +
       label(100, 50, 'no labels', { size: 15, fill: NO }) + label(110, 150, '?', { size: 36, fill: NO }) +
-      label(300, 50, 'labelled', { size: 15, fill: OK }) +
+      label(300, 50, 'labeled', { size: 15, fill: OK }) +
       label(226, 76, 'altitude (y)', { size: 12, fill: OK, anchor: 'start' }) +
       label(300, 264, 'downrange (x)', { size: 12, fill: OK }) +
       label(100, 296, 'what is this?', { size: 13, fill: DIM }) + label(300, 296, 'a rocket climbs', { size: 13, fill: DIM }),
@@ -425,7 +425,7 @@ const JOHNSON: MathFigure[] = [
     );
   })(),
   draw(
-    'Katherine Johnson’s three tools: geometry (a right triangle), coordinates (a point on axes) and arithmetic (27.5 + 14.8 = 42.3), honoured with the Medal of Freedom at 97',
+    'Katherine Johnson’s three tools: geometry (a right triangle), coordinates (a point on axes) and arithmetic (27.5 + 14.8 = 42.3), honored with the Medal of Freedom at 97',
     label(70, 60, 'geometry', { size: 14, fill: HI }) + label(200, 60, 'coordinates', { size: 14, fill: SKY }) + label(330, 60, 'arithmetic', { size: 14, fill: OK }) +
       `<polygon points="20,220 120,220 120,110" fill="${HI}" fill-opacity="0.15" stroke="${HI}" stroke-width="3"/>` + rightAngle(120, 220, -1, -1) +
       arrow(150, 220, 260, 220, INK, 2.5) + arrow(150, 220, 150, 100, INK, 2.5) +
@@ -456,11 +456,11 @@ const JOHNSON: MathFigure[] = [
 
 const GAUSS: MathFigure[] = [
   draw(
-    'A timeline of Gauss’s life: born 1777, adds 1 to 100 at age 7 around 1784, publishes his great number book in 1801, dies 1855',
+    'A timeline of Gauss’s life: born 1777, a schoolboy in the 1780s, when the story of adding 1 to 100 is set, publishes his great number book in 1801, dies 1855',
     label(200, 32, 'Carl Friedrich Gauss, Germany', { size: 15, fill: HI }) +
       timeline(1770, 1860, [
         { at: 1777, text: '1777 born', y: 118 },
-        { at: 1784, text: '1784 age 7', y: 234, hi: true, sub: 'adds 1 to 100' },
+        { at: 1784, text: '1780s at school', y: 234, hi: true, sub: 'the 1 to 100 story' },
         { at: 1801, text: '1801 great book', y: 82 },
         { at: 1855, text: '1855 dies', y: 234 },
       ]),
@@ -575,7 +575,7 @@ const DESCARTES: MathFigure[] = [
     label(200, 36, 'René Descartes, France', { size: 16, fill: HI }) +
       timeline(1590, 1660, [
         { at: 1596, text: '1596 born', y: 118 },
-        { at: 1637, text: '1637 the fly', y: 234, hi: true, sub: 'La Géométrie' },
+        { at: 1637, text: '1637 his book', y: 234, hi: true, sub: 'La Géométrie' },
         { at: 1650, text: '1650 dies', y: 118 },
       ]),
   ),

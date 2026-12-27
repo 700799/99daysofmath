@@ -5,46 +5,75 @@
   "orderInUnit": 7,
   "standard": "STAT.INF.C.4",
   "difficulty": 2,
-  "prompt": "Using the model $\\hat{y} = 12.5 + 3.2x$ for exam score versus hours studied, one student studied $5$ hours and scored $30$. What is the residual for this student?",
-  "answerType": "numeric",
-  "primaryAnswer": "1.5",
+  "prompt": "Braking distance (feet) is regressed on speed (tens of mph) for seven speeds. The line has $r = 0.98$, and its residual plot is shown. What does the residual plot tell you?",
+  "diagram": {
+    "kind": "inline-svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\" role=\"img\" font-family=\"'Space Grotesk', Inter, system-ui, sans-serif\" font-variant-numeric=\"tabular-nums\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"77.5\" y1=\"226\" x2=\"77.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"121\" y1=\"226\" x2=\"121\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"164.5\" y1=\"226\" x2=\"164.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"208\" y1=\"226\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"251.5\" y1=\"226\" x2=\"251.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"295\" y1=\"226\" x2=\"295\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"338.5\" y1=\"226\" x2=\"338.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"194.3\" x2=\"382\" y2=\"194.3\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"162.7\" x2=\"382\" y2=\"162.7\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"99.3\" x2=\"382\" y2=\"99.3\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"67.7\" x2=\"382\" y2=\"67.7\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.14\"/><line x1=\"34\" y1=\"131\" x2=\"390\" y2=\"131\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"383\" y1=\"134.8\" x2=\"390\" y2=\"131\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"383\" y1=\"127.2\" x2=\"390\" y2=\"131\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"226\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"37.8\" y1=\"35\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"30.2\" y1=\"35\" x2=\"34\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"77.5\" y1=\"127\" x2=\"77.5\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"77.5\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">1</text><line x1=\"121\" y1=\"127\" x2=\"121\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"121\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">2</text><line x1=\"164.5\" y1=\"127\" x2=\"164.5\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"164.5\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">3</text><line x1=\"208\" y1=\"127\" x2=\"208\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"208\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">4</text><line x1=\"251.5\" y1=\"127\" x2=\"251.5\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"251.5\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">5</text><line x1=\"295\" y1=\"127\" x2=\"295\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"295\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">6</text><line x1=\"338.5\" y1=\"127\" x2=\"338.5\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"338.5\" y=\"149\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.7\">7</text><line x1=\"30\" y1=\"194.3\" x2=\"38\" y2=\"194.3\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"198.3\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">−20</text><line x1=\"30\" y1=\"162.7\" x2=\"38\" y2=\"162.7\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"166.7\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">−10</text><line x1=\"30\" y1=\"99.3\" x2=\"38\" y2=\"99.3\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"103.3\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">10</text><line x1=\"30\" y1=\"67.7\" x2=\"38\" y2=\"67.7\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.6\"/><text x=\"26\" y=\"71.7\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\" opacity=\"0.7\">20</text><text x=\"48\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"start\" opacity=\"0.75\">residual (feet)</text><circle cx=\"77.5\" cy=\"51.8\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"121\" cy=\"131\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"164.5\" cy=\"178.5\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"208\" cy=\"194.3\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"251.5\" cy=\"178.5\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"295\" cy=\"131\" r=\"5\" fill=\"#F43F5E\"/><circle cx=\"338.5\" cy=\"51.8\" r=\"5\" fill=\"#F43F5E\"/><text x=\"200\" y=\"256\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.75\">speed (tens of mph)</text></svg>",
+    "alt": "A residual plot against speed in tens of miles per hour. The residuals are 25, 0, -15, -20, -15, 0 and 25 at speeds 1 through 7, forming a U shape."
+  },
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "A line is not an appropriate model, because the residuals show a curved pattern.",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "A line is an appropriate model, because $r = 0.98$ is close to $1$.",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "A line is an appropriate model, because the residuals add to zero.",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "Braking distance goes down as speed goes up, because the residuals go down at first.",
+      "correct": false
+    }
+  ],
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
-  "acceptanceMode": "numeric-tolerance",
-  "numericTolerance": 0.01,
-  "hint": "A residual is the gap between what the student actually scored and what the line predicted, taken as actual minus predicted.",
+  "acceptanceMode": "exact",
+  "hint": "When a line is the right model, the residuals scatter around zero with no pattern. Read this plot from left to right: do the residuals follow a pattern?",
   "hints": [
     {
       "level": "nudge",
-      "text": "A residual is the gap between what the student actually scored and what the line predicted, taken as actual minus predicted."
+      "text": "When a line is the right model, the residuals scatter around zero with no pattern. Read this plot from left to right: do the residuals follow a pattern?"
     },
     {
       "level": "guide",
-      "text": "The prediction for $5$ hours is $12.5 + 3.2(5) = 28.5$. Subtract that from the actual score of $30$."
+      "text": "The residuals start high, dip below zero in the middle and climb again. So the line guesses too low at both ends and too high in the middle, which is what happens when a straight line is laid across a bend."
     },
     {
       "level": "reveal",
-      "text": "$30 - 28.5 = 1.5$, so the residual is $1.5$ points."
+      "text": "The U-shaped pattern means the true relationship is curved, so a line is not the right model even though $r = 0.98$: choice A."
     }
   ],
   "explanation": [
-    "First find the predicted score for 5 hours: $\\hat{y} = 12.5 + 16 = 28.5$.",
-    "The residual is actual minus predicted: $y - \\hat{y} = 30 - 28.5 = 1.5$.",
-    "The residual is $1.5$. It is positive, so the student scored $1.5$ points HIGHER than the line predicted."
+    "A residual is actual minus predicted. If a line fits the form of the data, residuals look like random scatter above and below zero.",
+    "Here the residuals run positive, then negative, then positive again. That U shape is a leftover pattern the line did not capture, so the relationship is curved.",
+    "A high $r$ only says the points stay near a line. It does not say the form is linear. So the line is not an appropriate model, which is choice A.",
+    "Choice C is true of every least-squares line, good or bad, so it proves nothing. Choice D reads the first half of the residual plot as if it were the scatterplot."
   ],
   "alternativeExplanations": [
     {
-      "title": "Picture the point and the line",
+      "title": "Look at the actual data",
       "steps": [
-        "At $x = 5$ the line is at height $28.5$.",
-        "The data point sits at height $30$, a little above the line.",
-        "The vertical gap, $1.5$, is the residual — positive because the point is above."
+        "The seven braking distances are $5, 20, 45, 80, 125, 180$ and $245$ feet. Each extra $10$ mph adds more than the one before: $15$, then $25$, then $35$, and so on up to $65$.",
+        "A line would need equal increases, so the relationship bends upward.",
+        "The residual plot shows that same bend as a U shape. A curved model is needed, which matches choice A."
       ]
     }
   ],
   "tags": [
     "regression",
-    "residual",
+    "residual-plot",
+    "linearity",
+    "conditions",
     "word-problem"
   ],
-  "estimatedSeconds": 40
+  "estimatedSeconds": 55
 }

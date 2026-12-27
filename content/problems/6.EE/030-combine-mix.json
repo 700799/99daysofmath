@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "6.EE.A.3",
   "difficulty": 3,
-  "prompt": "Simplify: $5y - 2y + 3$.",
+  "prompt": "Simplify: $5y - 2y + 3$. Write your answer like $2y + 7$.",
   "answerType": "short-text",
   "primaryAnswer": "3y+3",
   "alternativeAnswers": [

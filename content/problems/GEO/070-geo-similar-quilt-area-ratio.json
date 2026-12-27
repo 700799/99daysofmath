@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "$45$ square inches",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$30$ square inches",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$40$ square inches",
       "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$45$ square inches",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Area is measured in square units, so it does not grow by the same ratio as the side lengths. Think about what happens to the ratio.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "$20 \\times \\frac{9}{4} = 45$, so the larger patch has an area of $45$ square inches, choice A."
+      "text": "$20 \\times \\frac{9}{4} = 45$, so the larger patch has an area of $45$ square inches, choice C."
     }
   ],
   "explanation": [

@@ -5,51 +5,46 @@
   "orderInUnit": 8,
   "standard": "6.NS.B.3",
   "difficulty": 2,
-  "prompt": "You buy items for \\$$4.75$, \\$$3.20$, and \\$$1.05$. What is the total?",
+  "prompt": "Divide: $7.2 \\div 0.08$.",
   "answerType": "numeric",
-  "primaryAnswer": "9",
-  "alternativeAnswers": [
-    "$9",
-    "$9.00",
-    "9.00"
-  ],
+  "primaryAnswer": "90",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "A total means adding all three prices. With money, keep the decimal points lined up so cents are added to cents.",
+  "hint": "Dividing by a decimal gets easier once the divisor is a whole number. How far must its point move?",
   "hints": [
     {
       "level": "nudge",
-      "text": "A total means adding all three prices. With money, keep the decimal points lined up so cents are added to cents."
+      "text": "Dividing by a decimal gets easier once the divisor is a whole number. How far must its point move?"
     },
     {
       "level": "guide",
-      "text": "Add two prices first, for example $4.75 + 3.20$. Then add $1.05$ to that result, carrying when a column passes $9$."
+      "text": "Move both decimal points two places to the right. $0.08$ becomes $8$, and $7.2$ becomes $720$ because an empty place is filled with a zero."
     },
     {
       "level": "reveal",
-      "text": "$4.75 + 3.20 = 7.95$ and $7.95 + 1.05 = 9.00$, so the total is $9$ dollars."
+      "text": "The problem becomes $720 \\div 8 = 90$, so the answer to $7.2 \\div 0.08$ is $90$."
     }
   ],
   "explanation": [
-    "To find the total, add the three prices with their decimal points lined up.",
-    "Add the first two prices together: $4.75 + 3.20 = 7.95$.",
-    "Add the third price: $7.95 + 1.05$. The cents make $95 + 5 = 100$ cents, which is one more dollar.",
-    "So $7.95 + 1.05 = 9.00$, and the total cost is $9$ dollars."
+    "The divisor $0.08$ has two decimal places, so multiply both numbers by $100$ to make it whole.",
+    "$0.08 \\times 100 = 8$ and $7.2 \\times 100 = 720$. The quotient does not change, because both numbers grew the same way.",
+    "Now divide the two whole numbers in the usual way: $720 \\div 8 = 90$.",
+    "Check by multiplying back: $90 \\times 0.08 = 7.2$, so the answer is $90$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Add dollars and cents separately",
+      "title": "Count in hundredths",
       "steps": [
-        "Split each price into whole dollars and cents: $4$ and $75$, $3$ and $20$, $1$ and $5$.",
-        "Add the whole dollars first: $4 + 3 + 1 = 8$ dollars.",
-        "Add the cents next: $75 + 20 + 5 = 100$ cents, which is exactly $1$ more dollar.",
-        "Put the two results together: $8 + 1 = 9$, so the total is $9$ dollars."
+        "Name both numbers in hundredths: $7.2$ is $720$ hundredths and $0.08$ is $8$ hundredths.",
+        "The question is now how many groups of $8$ fit into $720$, and $72 \\div 8 = 9$ helps.",
+        "Since $720$ is ten times as big as $72$, there are $90$ groups, so the answer is $90$."
       ]
     }
   ],
   "tags": [
     "CA",
     "decimal",
-    "money"
+    "divide"
   ],
   "estimatedSeconds": 55
 }

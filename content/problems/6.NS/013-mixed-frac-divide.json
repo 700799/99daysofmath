@@ -3,61 +3,54 @@
   "domain": "6.NS",
   "unit": 1,
   "orderInUnit": 10,
-  "standard": "6.NS.A.1",
+  "standard": "6.NS.B.3",
   "difficulty": 3,
-  "prompt": "How many $\\frac{1}{3}$ cup servings are in $2$ cups?",
+  "prompt": "What number goes in the box? $\\square + 2.87 = 6.4$",
   "answerType": "numeric",
-  "primaryAnswer": "6",
+  "primaryAnswer": "3.53",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The question asks how many groups of one size fit into a total. Which operation counts how many thirds fit into the cups you have?",
+  "hint": "You know the total and one of the two parts. Which operation finds the part that is missing?",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Start smaller: how many $\\frac{1}{3}$ cup servings fill just $1$ cup? Then think about what changes with $2$ cups."
+      "title": "🪜 Try a simpler one",
+      "text": "Try $\\square + 2 = 6$ first. You find the missing number by taking $2$ away from $6$. The same move works with decimals."
     },
     {
       "level": "nudge",
-      "text": "The question asks how many groups of one size fit into a total. Which operation counts how many thirds fit into the cups you have?"
+      "text": "You know the total and one of the two parts. Which operation finds the part that is missing?"
     },
     {
       "level": "guide",
-      "text": "Set up $2 \\div \\frac{1}{3}$. Each whole cup holds three servings of $\\frac{1}{3}$ cup, so the division turns into $2 \\times 3$."
+      "text": "The missing number is $6.4 - 2.87$. Write $6.4$ as $6.40$ first, because $2.87$ has a hundredths digit."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 3 = 6$, so there are $6$ servings in $2$ cups."
+      "text": "$6.40 - 2.87 = 3.53$, so the number in the box is $3.53$."
     }
   ],
   "explanation": [
-    "Finding how many $\\frac{1}{3}$ cup servings fit in $2$ cups is a division: $2 \\div \\frac{1}{3}$.",
-    "Dividing by $\\frac{1}{3}$ is the same as multiplying by its reciprocal $\\frac{3}{1}$, because each cup holds $3$ thirds.",
-    "Multiply the whole number by the reciprocal to finish: $2 \\times \\frac{3}{1} = 6$.",
-    "There are $6$ servings of $\\frac{1}{3}$ cup in $2$ cups."
+    "The box and $2.87$ together make $6.4$, so the box is what remains after taking $2.87$ away from $6.4$.",
+    "Write $6.4$ as $6.40$ and start with the hundredths: borrow one tenth, and $10 - 7 = 3$.",
+    "Tenths: only $3$ tenths remain, so borrow one whole and compute $13 - 8 = 5$.",
+    "Ones: $5 - 2 = 3$, so the missing number is $3.53$. Check: $3.53 + 2.87 = 6.40$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Cut each cup into thirds",
+      "title": "Count up to the total",
       "steps": [
-        "Picture the $2$ cups side by side and cut each cup into $3$ equal parts, so each part is one $\\frac{1}{3}$ cup serving.",
-        "One cup gives $3$ servings, so the first cup holds servings $1$, $2$, $3$ and the second cup holds servings $4$, $5$, $6$.",
-        "Counting all the parts gives $3 + 3 = 6$, so there are $6$ servings in $2$ cups."
-      ]
-    },
-    {
-      "title": "Check by adding servings",
-      "steps": [
-        "Start at $0$ and keep adding one serving of $\\frac{1}{3}$ cup until the total reaches $2$ cups.",
-        "After $3$ servings the total is $\\frac{3}{3} = 1$ cup, so the first cup is used up.",
-        "Three more servings fill the second cup, so the total reaches $2$ cups after exactly $6$ servings."
+        "Start at $2.87$ and count up. A jump of $0.13$ takes you to the whole number $3$.",
+        "A second jump of $3.4$ takes you from $3$ to the total of $6.4$.",
+        "The two jumps together fill the box: $0.13 + 3.4 = 3.53$."
       ]
     }
   ],
   "tags": [
     "CA",
-    "fraction-division",
-    "word"
+    "decimal",
+    "subtract",
+    "missing-number"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 75
 }

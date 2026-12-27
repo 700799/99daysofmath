@@ -5,12 +5,12 @@
   "orderInUnit": 1,
   "standard": "6.EE.A.4",
   "difficulty": 1,
-  "prompt": "Are $2x + 6$ and $2(x + 3)$ equivalent expressions? (yes/no)",
+  "prompt": "Are $2x + 3$ and $2(x + 3)$ equivalent expressions? (yes/no)",
   "answerType": "short-text",
-  "primaryAnswer": "yes",
+  "primaryAnswer": "no",
   "alternativeAnswers": [
-    "Yes",
-    "y"
+    "No",
+    "n"
   ],
   "acceptanceMode": "exact",
   "hint": "Equivalent expressions always give the same value. Rewriting one of them can show whether they match.",
@@ -21,25 +21,26 @@
     },
     {
       "level": "guide",
-      "text": "Expand $2(x + 3)$ by multiplying $2$ by each term inside. Compare what you get with $2x + 6$."
+      "text": "Expand $2(x + 3)$ by multiplying $2$ by each term inside. Compare what you get with $2x + 3$, looking at both terms."
     },
     {
       "level": "reveal",
-      "text": "$2(x + 3) = 2x + 6$, the same as the first expression, so the answer is yes."
+      "text": "$2(x + 3) = 2x + 6$, which is not the same as $2x + 3$, so the answer is no."
     }
   ],
   "explanation": [
     "Use the distributive property on the second expression, $2(x + 3)$.",
     "Multiplying the $2$ by each term inside gives $2 \\cdot x + 2 \\cdot 3 = 2x + 6$.",
-    "That is exactly the first expression, so the two are equivalent. The answer is yes."
+    "Compare this with $2x + 3$. The $x$ terms match, but the constants $6$ and $3$ do not.",
+    "The two expressions always differ by $3$, so they are not equivalent. The answer is no."
   ],
   "alternativeExplanations": [
     {
-      "title": "Factor the first one",
+      "title": "Test one value",
       "steps": [
-        "Work from the other side and look for a common factor in $2x + 6$.",
-        "Both terms are multiples of $2$, since $2x = 2 \\cdot x$ and $6 = 2 \\cdot 3$.",
-        "Pulling the $2$ out front gives $2(x + 3)$, the second expression, so the answer is yes."
+        "Pick an easy value such as $x = 1$ and put it into both expressions.",
+        "The first expression gives $2(1) + 3 = 5$, and the second gives $2(1 + 3) = 8$.",
+        "One mismatch is enough to prove that two expressions are not equivalent, so the answer is no."
       ]
     }
   ],

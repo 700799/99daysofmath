@@ -48,7 +48,7 @@
     }
   ],
   "explanation": [
-    "The expected margin of $5$ points is the centre of the normal curve.",
+    "The expected margin of $5$ points is the center of the normal curve.",
     "The range runs from $5 - 10 = -5$ to $5 + 10 = 15$, one standard deviation each way.",
     "The 68–95–99.7 rule says about $68\\%$ of games land there, which is choice B."
   ],

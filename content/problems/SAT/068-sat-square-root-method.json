@@ -41,7 +41,7 @@
     {
       "title": "The forgotten negative root",
       "steps": [
-        "Writing only $x - 3 = 4$ loses half the answer, and the missing root is always among the choices.",
+        "Writing only $x - 3 = 4$ loses half the answer, because $x - 3 = -4$ gives a second solution, $x = -1$.",
         "Every time you take a square root to undo a square, write the $\\pm$ before anything else.",
         "Expanding to $x^2 - 6x - 7 = 0$ and factoring to $(x - 7)(x + 1)$ gives the same pair — but takes longer."
       ]

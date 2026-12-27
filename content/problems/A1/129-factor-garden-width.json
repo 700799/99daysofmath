@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "A1.POLY.A.2",
   "difficulty": 3,
-  "prompt": "A community garden covers $x^2 + 9x + 18$ square meters. Its length is $(x + 6)$ meters. Factor to find its width.",
+  "prompt": "A community garden covers $x^2 + 9x + 18$ square meters. Its length is $(x + 6)$ meters. Factor to find its width, and write it as an expression in $x$.",
   "answerType": "expression",
   "primaryAnswer": "x + 3",
   "alternativeAnswers": [

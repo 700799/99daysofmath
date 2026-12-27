@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "Parallel",
-      "correct": false
+      "label": "Perpendicular",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "Perpendicular",
-      "correct": true
+      "label": "Parallel",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The way two lines are related shows up in their slopes. Find the slope of each line from its two points.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$\\frac{1}{2} \\times (-2) = -1$, so the lines are perpendicular, which is choice B."
+      "text": "$\\frac{1}{2} \\times (-2) = -1$, so the lines are perpendicular, which is choice A."
     }
   ],
   "explanation": [
     "The slope of line $j$ is the change in $y$ over the change in $x$: $\\frac{3 - 1}{4 - 0} = \\frac{1}{2}$.",
     "In the same way, the slope of line $k$ is $\\frac{3 - 5}{2 - 1} = -2$.",
-    "The slopes are opposite reciprocals with product $-1$, so the lines are perpendicular, which is choice B."
+    "The slopes are opposite reciprocals with product $-1$, so the lines are perpendicular, which is choice A."
   ],
   "alternativeExplanations": [
     {

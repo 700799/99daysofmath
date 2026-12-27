@@ -3,51 +3,49 @@
   "domain": "6.NS",
   "unit": 9,
   "orderInUnit": 4,
-  "standard": "6.NS.C.5",
+  "standard": "6.NS.C.6.a",
   "difficulty": 2,
-  "prompt": "An elevator goes **down** $3$ floors, then **up** $5$ floors. What is the **net change** in floors?",
+  "prompt": "Evaluate $-(-(-6))$.",
   "answerType": "numeric",
-  "primaryAnswer": "2",
+  "primaryAnswer": "-6",
   "alternativeAnswers": [
-    "+2",
-    "2 floors up"
+    "−6"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Give each movement a sign. Decide which direction is positive and which is negative, then combine the two moves.",
+  "hint": "Each minus sign outside means \"take the opposite\". Start with the number that is deepest inside.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Give each movement a sign. Decide which direction is positive and which is negative, then combine the two moves."
+      "text": "Each minus sign outside means \"take the opposite\". Start with the number that is deepest inside."
     },
     {
       "level": "guide",
-      "text": "Going down $3$ floors is $-3$ and going up $5$ floors is $+5$. The net change is the sum $-3 + 5$."
+      "text": "The innermost number is $-6$. Its opposite is $6$. There is still one minus sign left, so take the opposite once more."
     },
     {
       "level": "reveal",
-      "text": "$-3 + 5 = 2$, so the net change is $2$ floors up."
+      "text": "$-(-6) = 6$, and the opposite of $6$ is $-6$, so the value is $-6$."
     }
   ],
   "explanation": [
-    "Write each move as an integer: down $3$ floors is $-3$ and up $5$ floors is $+5$.",
-    "The net change is the sum of the moves: $-3 + 5$.",
-    "Going up $5$ cancels the $3$ floors down and leaves $2$ more, so $-3 + 5 = 2$.",
-    "The net change is $2$ floors up."
+    "Start inside the parentheses. The number there is $-6$, which is $6$ units left of zero.",
+    "The next minus sign asks for the opposite of $-6$. Flipping across zero gives $6$.",
+    "The outside minus sign asks for the opposite again. Flipping $6$ across zero gives $-6$.",
+    "Two flips cancel each other, so the number ends where it started. The value is $-6$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Track the side of zero",
       "steps": [
-        "Test the answer with real floor numbers by choosing a starting floor, for example floor $10$.",
-        "Going down $3$ floors reaches floor $7$, and going up $5$ floors from there reaches floor $12$.",
-        "Floor $12$ is $2$ floors above the starting floor $10$, so the net change of $2$ floors up is confirmed."
+        "Every opposite moves a number to the other side of zero and keeps the distance the same.",
+        "The number starts on the left side at $-6$. Two flips take it right and then left again.",
+        "It finishes on the left side, still $6$ units from zero, so the value is $-6$."
       ]
     }
   ],
   "tags": [
     "integer",
-    "context",
-    "word"
+    "opposite"
   ],
-  "estimatedSeconds": 55
+  "estimatedSeconds": 50
 }

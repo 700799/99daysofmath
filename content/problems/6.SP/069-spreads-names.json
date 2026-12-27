@@ -3,59 +3,75 @@
   "domain": "6.SP",
   "unit": 7,
   "orderInUnit": 9,
-  "standard": "6.SP.A.3",
+  "standard": "6.SP.A.1",
   "difficulty": 3,
-  "prompt": "Name TWO measures of **variability** for a data set (separate with a comma).",
-  "answerType": "short-text",
-  "primaryAnswer": "range, IQR",
-  "alternativeAnswers": [
-    "IQR, range",
-    "range, MAD",
-    "MAD, range",
-    "IQR, MAD",
-    "range and IQR"
-  ],
+  "prompt": "You ask $30$ classmates each of these questions. Which one would give data with **no variability**?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "B",
+  "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Variability describes how spread out the data values are, not where they are centered.",
+  "hint": "No variability means that every correct answer is the same number. Look for a fact that does not depend on who you ask.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🪜 Try a simpler one",
-      "text": "Think about a simple list such as $1, 5, 9$. Which numbers could you report to describe how spread out it is?"
+      "title": "🔁 Another angle",
+      "text": "Answer each question for yourself and then for a friend. Which answers are sure to be the same?"
     },
     {
       "level": "nudge",
-      "text": "Variability describes how spread out the data values are, not where they are centered."
+      "text": "No variability means that every correct answer is the same number. Look for a fact that does not depend on who you ask."
     },
     {
       "level": "guide",
-      "text": "Think of the measures found by subtracting: largest minus smallest, and $Q_3 - Q_1$. A third one averages the distances from the mean. Name any two."
+      "text": "Sleep, brothers and sisters, and travel time change from student to student. Which question has one fixed answer for everyone?"
     },
     {
       "level": "reveal",
-      "text": "Two measures of variability are the range and the IQR (the MAD would also count)."
+      "text": "Everyone gives the same answer, $12$, for the months in a year, so the data has no variability, choice B."
     }
   ],
   "explanation": [
-    "A measure of variability tells how spread out the values of a data set are.",
-    "The range is the largest value minus the smallest, and the IQR (interquartile range) is $Q_3 - Q_1$.",
-    "The MAD (mean absolute deviation) is the average distance of the values from the mean.",
-    "Any two of these work, so one correct answer is range, IQR."
+    "Data has variability when the values differ from one another.",
+    "Classmates sleep different amounts, have different families and live different distances from school, so A, C and D give data that varies.",
+    "A year has $12$ months for everyone, so all $30$ correct answers would be $12$.",
+    "Thirty equal values have no variability, so the answer is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Compare two data sets",
+      "title": "Find the range of the answers",
       "steps": [
-        "The sets $4, 5, 5, 6$ and $1, 3, 7, 9$ have the same mean and median, $5$, so a center cannot tell them apart.",
-        "Their ranges are $6 - 4 = 2$ and $9 - 1 = 8$, so the range picks up the difference.",
-        "Their IQRs are $5.5 - 4.5 = 1$ and $8 - 2 = 6$, so the IQR picks it up too.",
-        "Both numbers grow when the data spreads out, so two measures of variability are range, IQR."
+        "For the months in a year, the largest and smallest answers are both $12$, so the range is $12 - 12 = 0$.",
+        "For the other questions the answers would differ, so the range would be more than $0$.",
+        "A range of $0$ means no variability, so the answer is choice B."
       ]
     }
   ],
   "tags": [
-    "vocabulary",
-    "spread"
+    "statistical-question",
+    "variability",
+    "MAP-practice"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 50,
+  "choices": [
+    {
+      "id": "A",
+      "label": "How many hours did you sleep last night?",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "How many months are in a year?",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "How many brothers and sisters do you have?",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "How many minutes does your trip to school take?",
+      "correct": false
+    }
+  ]
 }

@@ -10,17 +10,17 @@
   "choices": [
     {
       "id": "A",
-      "label": "$-3x^{2}$",
-      "correct": false
-    },
-    {
-      "id": "B",
       "label": "$\\dfrac{3}{x^{2}}$",
       "correct": true
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\dfrac{1}{3x^{2}}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$-3x^{2}$",
       "correct": false
     },
     {
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A negative exponent does not make anything negative. Recall what it means for the position of its base in a fraction.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The expression becomes $3 \\cdot \\dfrac{1}{x^2} = \\dfrac{3}{x^2}$, which is choice B."
+      "text": "The expression becomes $3 \\cdot \\dfrac{1}{x^2} = \\dfrac{3}{x^2}$, which is choice A."
     }
   ],
   "learningObjective": "Rewrite a negative exponent as a reciprocal.",
@@ -52,7 +52,7 @@
   "explanation": [
     "A negative exponent flips its base into the denominator: $x^{-2} = \\dfrac{1}{x^2}$.",
     "The coefficient $3$ has no negative exponent, so it stays in the numerator: $\\dfrac{3}{x^2}$.",
-    "Choice A treats the negative exponent as a negative sign. Choice C wrongly moves the $3$ down with the $x$."
+    "Choice B wrongly moves the $3$ down with the $x$. Choice C treats the negative exponent as a negative sign."
   ],
   "alternativeExplanations": [
     {
@@ -60,7 +60,7 @@
       "steps": [
         "In $3x^{-2}$ the exponent $-2$ is attached to $x$ only, so only $x^2$ moves to the denominator and the result is $\\dfrac{3}{x^2}$.",
         "If the expression were $(3x)^{-2}$, the $3$ would move too and the result would be $\\dfrac{1}{9x^2}$, a different expression.",
-        "A test with $x = 2$ agrees: $3 \\cdot 2^{-2} = \\dfrac{3}{4}$, and choice B also gives $\\dfrac{3}{4}$."
+        "A test with $x = 2$ agrees: $3 \\cdot 2^{-2} = \\dfrac{3}{4}$, and choice A also gives $\\dfrac{3}{4}$."
       ]
     }
   ],

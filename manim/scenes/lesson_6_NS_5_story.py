@@ -37,7 +37,7 @@ def _rocket(scale=1.0):
 class Lesson6NS5Story(StoryDeck):
     TITLE = "Story: Katherine Johnson & Apollo"
     DOMAIN = "6.NS"
-    SUBTITLE = "The mathematician who got Apollo 11 to the Moon."
+    SUBTITLE = "A mathematician who helped get Apollo 11 to the Moon."
 
     # ── Bespoke visuals — real coordinate plane + planets + trajectory ──
 
@@ -155,19 +155,31 @@ class Lesson6NS5Story(StoryDeck):
 
     BEATS = [
         {"head": "Math superstar",
-         "body": "Katherine Johnson was a Black mathematician at NASA. She did some of the hardest math humans had ever attempted.",
+         "body": "Katherine Johnson was a Black mathematician at NASA during the Space Race, hired as a human “computer.” She did some of the hardest and most important math humans had ever attempted — by hand.",
          "visual": v_nasa_room},
         {"head": "Plotting a path",
-         "body": "She used the coordinate plane. Every point in space gets a label like (x, y). Earth here, Moon way over there.",
+         "body": "Her canvas was the coordinate plane. Every point in space gets a label like (x, y): Earth sits here, the Moon way over there, and a spacecraft is just a moving point between them.",
          "visual": v_coord_plane},
         {"head": "The trajectory",
-         "body": "Katherine calculated the EXACT curve a rocket would follow from Earth to Moon — every (x, y) point along the way.",
+         "body": "Katherine helped calculate the curve a spacecraft must follow between Earth and the Moon, point after point along the path, with gravity bending the route the entire way.",
          "visual": v_trajectory},
         {"head": "Astronaut's choice",
-         "body": "Astronaut John Glenn refused to fly unless Katherine personally checked the trajectory. The computers might be wrong — but she wouldn't be.",
+         "body": "Astronaut John Glenn famously refused to fly his orbital mission unless Katherine personally re-checked the electronic computer’s trajectory numbers. The machines might be wrong — but her math wouldn’t be.",
          "visual": v_glenn},
         {"head": "We made it",
-         "body": "Her work helped Apollo 11 land on the Moon in July 1969. The coordinate plane took humans to another world.",
+         "body": "Her calculations, together with the work of thousands of others, helped Apollo 11 land on the Moon in July 1969 and — just as critically — return home safely. The humble coordinate plane carried humans to another world.",
+         "visual": v_landing},
+        {"head": "Plot a mini-trajectory",
+         "body": "Try a tiny version: a ball’s path passes through (0, 0), (1, 4), (2, 6), (3, 6), (4, 4), (5, 0). Plot the points and connect them — you just graphed a trajectory, exactly Katherine’s core move.",
+         "visual": v_landing},
+        {"head": "Pro tip: label your axes",
+         "body": "Pro tip: Katherine’s work only made sense because every axis had meaning — x might be downrange distance, y altitude. Always say what your axes measure; an unlabeled graph is a story with no characters.",
+         "visual": v_landing},
+        {"head": "Trap: swapping x and y",
+         "body": "Trap: plotting (3, 5) by going UP 3 and ACROSS 5. Order matters: x comes first and runs horizontally. For a spacecraft, swapping coordinates wouldn’t be a small mistake — it would miss the Moon.",
+         "visual": v_landing},
+        {"head": "Hidden Figures, real math",
+         "body": "Katherine’s story became the film Hidden Figures, but the math was no Hollywood prop: geometry, coordinates, and careful arithmetic. She received the Presidential Medal of Freedom at age 97 for that pencil-and-paper heroism.",
          "visual": v_landing},
     ]
-    LEARNED = "The coordinate plane pinpoints any location — even a spacecraft (x, y) million miles from home."
+    LEARNED = "The coordinate plane pinpoints any location with two numbers, (x, y), even for a spacecraft far from home."

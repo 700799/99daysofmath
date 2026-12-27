@@ -56,9 +56,9 @@
     {
       "title": "Why it is not an SRS",
       "steps": [
-        "In an SRS of students, any two students have the same chance of being chosen together.",
-        "Here, two students in the same homeroom are always chosen together, and two in different unchosen rooms never are.",
-        "That dependence is the mark of a cluster sample."
+        "In an SRS of students, every pair of students has the same chance of being chosen together.",
+        "Here, two students in the same homeroom are either both chosen or both left out. Two students in different homerooms are both chosen only if both rooms are picked, which is much less likely.",
+        "The chances for pairs are not equal, so this is not an SRS. Choosing whole groups at once is the mark of a cluster sample."
       ]
     }
   ],

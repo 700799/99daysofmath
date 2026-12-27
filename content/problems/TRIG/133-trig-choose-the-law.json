@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "The Law of Cosines",
-      "correct": true
+      "label": "The Law of Sines",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "The Law of Sines",
-      "correct": false
+      "label": "The Law of Cosines",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The Law of Sines needs a side and the angle OPPOSITE it, as a matched pair.",
@@ -57,7 +57,7 @@
       "title": "A quick decision rule",
       "steps": [
         "Use the Law of Cosines when you know all three sides (SSS) or two sides and the included angle (SAS).",
-        "Use the Law of Sines when you have a matched side-angle pair (AAS, ASA, or SSA).",
+        "Use the Law of Sines when you have a matched side-angle pair (AAS or SSA). For ASA, find the third angle first and then you have a pair.",
         "Once the Law of Cosines has given you one more piece, the Law of Sines usually finishes the triangle faster."
       ]
     }

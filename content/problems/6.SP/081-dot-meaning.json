@@ -12,7 +12,16 @@
     "one value",
     "one data value",
     "a data point",
-    "1 value"
+    "1 value",
+    "data point",
+    "1 data point",
+    "a value",
+    "a data value",
+    "data value",
+    "1 data value",
+    "one piece of data",
+    "a piece of data",
+    "one observation"
   ],
   "acceptanceMode": "exact",
   "hint": "Think about how a dot plot is built: a dot is added every time a value is recorded.",

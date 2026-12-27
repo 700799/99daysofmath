@@ -3,49 +3,47 @@
   "domain": "6.EE",
   "unit": 2,
   "orderInUnit": 2,
-  "standard": "6.EE.B.7",
+  "standard": "6.EE.A.2.c",
   "difficulty": 2,
-  "prompt": "Solve for $x$: $3x = 24$.",
+  "prompt": "Evaluate $4(m - 3)$ when $m = 8$.",
   "answerType": "numeric",
-  "primaryAnswer": "8",
-  "alternativeAnswers": [
-    "x=8"
-  ],
+  "primaryAnswer": "20",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "$3x$ means $3$ times $x$. Which operation undoes multiplying a number by $3$?",
+  "hint": "Once m has a value, the parentheses hold a small subtraction. What should be done before multiplying?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Once m has a value, the parentheses hold a small subtraction. What should be done before multiplying?"
+    },
+    {
+      "level": "guide",
+      "text": "Put $8$ in place of $m$ to get $4(8 - 3)$. Work out the parentheses, then multiply the result by $4$."
+    },
+    {
+      "level": "reveal",
+      "text": "$8 - 3 = 5$ and $4 \\times 5 = 20$, so the value of the expression is $20$."
+    }
+  ],
   "explanation": [
-    "The equation $3x = 24$ says that three copies of $x$ make $24$.",
-    "Division undoes multiplication, so divide both sides by $3$: $\\frac{3x}{3} = \\frac{24}{3}$.",
-    "The left side becomes $x$ and the right side becomes $8$, so $x = 8$.",
-    "Check by multiplying: $3 \\times 8 = 24$, which is true. The solution is $x = 8$."
+    "Replace the letter $m$ with its value $8$ to get $4(8 - 3)$.",
+    "Parentheses come first in the order of operations, so subtract inside them: $8 - 3 = 5$.",
+    "A number next to parentheses means multiply, so find $4 \\times 5 = 20$.",
+    "The value of the expression is $20$ when $m = 8$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Multiplication facts",
+      "title": "Add four copies",
       "steps": [
-        "Read $3x = 24$ as a question: $3$ times what number equals $24$?",
-        "Skip count by $3$ until you reach $24$: $3, 6, 9, 12, 15, 18, 21, 24$.",
-        "That took $8$ counts, so $3 \\times 8 = 24$ and the solution is $x = 8$."
+        "Multiplying by $4$ means adding four copies of $(m - 3)$.",
+        "With $m = 8$, every one of the four copies is worth $8 - 3 = 5$.",
+        "Four copies of five make $5 + 5 + 5 + 5 = 20$, so the value is $20$."
       ]
     }
   ],
   "tags": [
     "MAP-practice",
-    "equations"
+    "evaluate"
   ],
-  "estimatedSeconds": 35,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "$3x$ means $3$ times $x$. Which operation undoes multiplying a number by $3$?"
-    },
-    {
-      "level": "guide",
-      "text": "Divide both sides by $3$ to leave $x$ alone. That means working out $24 \\div 3$."
-    },
-    {
-      "level": "reveal",
-      "text": "$24 \\div 3 = 8$, so the solution of the equation is $x = 8$."
-    }
-  ]
+  "estimatedSeconds": 40
 }

@@ -5,63 +5,54 @@
   "orderInUnit": 9,
   "standard": "6.EE.A.2.a",
   "difficulty": 3,
-  "prompt": "Write an expression for \"**$3$ times the quantity \"$8$ less than $x$\", increased by $x$**\" and then **simplify**. Use no spaces.",
+  "prompt": "Write an expression for \"**the quotient of a number $x$ and $4$, increased by $9$**\". Type / for divide. Write your answer like $n/2 - 3$.",
   "answerType": "short-text",
-  "primaryAnswer": "4x-24",
+  "primaryAnswer": "x/4+9",
   "alternativeAnswers": [
-    "4x - 24",
-    "-24+4x",
-    "3(x-8)+x"
+    "x/4 + 9",
+    "(x/4)+9",
+    "x÷4+9"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Build the expression one phrase at a time, then look for like terms you can combine.",
+  "hint": "Split the phrase at the comma. Translate the first part, then decide what happens to it in the second part.",
   "hints": [
     {
       "level": "nudge",
       "title": "🔁 Another angle",
-      "text": "\"$8$ less than $x$\" means start at $x$ and subtract $8$: $x - 8$. Think of \"$8$ less than my age\": if I am $20$, the answer is $12$, not $-12$."
+      "text": "Follow the words with $x = 20$. The quotient of $20$ and $4$ is $5$, and increased by $9$ it is $14$. Write down what you did, with $x$ in place of $20$."
     },
     {
       "level": "nudge",
-      "text": "Build the expression one phrase at a time, then look for like terms you can combine."
+      "text": "Split the phrase at the comma. Translate the first part, then decide what happens to it in the second part."
     },
     {
       "level": "guide",
-      "text": "The words give $3(x-8)+x$. Distribute the $3$ to get $3x - 24 + x$, then combine the two $x$ terms."
+      "text": "\"Quotient\" means the answer to a division, so the first part is $x$ divided by $4$. \"Increased by $9$\" is an addition that comes afterward."
     },
     {
       "level": "reveal",
-      "text": "$3x + x = 4x$, so the simplified expression is $4x-24$."
+      "text": "Divide first and then add nine, which gives the expression $\\frac{x}{4} + 9$. You type it as x/4+9."
     }
   ],
   "explanation": [
-    "\"$8$ less than $x$\" means $8$ is taken away from $x$, so it is $x - 8$.",
-    "\"$3$ times the quantity\" multiplies that whole difference by $3$: $3(x - 8)$.",
-    "\"Increased by $x$\" adds one more $x$, giving $3(x - 8) + x$.",
-    "Distribute the $3$ to remove the parentheses: $3x - 24 + x$.",
-    "Combine the like terms $3x$ and $x$ to get $4x$, so the answer is $4x - 24$."
+    "The word \"quotient\" names a division, and the numbers go in the order you hear them: $x \\div 4$, or $\\frac{x}{4}$.",
+    "\"Increased by $9$\" means that $9$ is added to that whole quotient.",
+    "Put the two parts together to get $\\frac{x}{4} + 9$.",
+    "Only $x$ is divided by $4$. Writing $\\frac{x + 9}{4}$ would divide the $9$ as well, which is not what the words say."
   ],
   "alternativeExplanations": [
     {
-      "title": "Check at $x=10$",
+      "title": "Test it with a number",
       "steps": [
-        "Follow the words with $x = 10$: $8$ less than $10$ is $2$, three times that is $6$, and increased by $10$ it is $16$.",
-        "Put $x = 10$ into $4x - 24$ and it gives $40 - 24 = 16$, the same number.",
-        "A second test with $x = 8$ gives $0 + 8 = 8$ from the words and $32 - 24 = 8$ from the expression, so $4x - 24$ is right."
-      ]
-    },
-    {
-      "title": "Why \"less than\" flips the order",
-      "steps": [
-        "\"$8$ less than $x$\" names a number that is $8$ smaller than $x$, so it must be written $x - 8$, not $8 - x$.",
-        "Three of these, written out, are $(x - 8) + (x - 8) + (x - 8)$, which is three $x$ with $24$ taken away.",
-        "\"Increased by $x$\" adds a fourth $x$, so the total is four $x$ with $24$ taken away: $4x - 24$."
+        "Choose $x = 8$ and follow the words: eight divided by four is $2$, and increased by nine it is $11$.",
+        "Put $x = 8$ into $\\frac{x}{4} + 9$ and it gives $2 + 9 = 11$, the same number.",
+        "The tempting $\\frac{x + 9}{4}$ gives $\\frac{17}{4}$ instead, so the right expression is $\\frac{x}{4} + 9$."
       ]
     }
   ],
   "tags": [
-    "translate",
-    "MAP-practice"
+    "MAP-practice",
+    "translate"
   ],
-  "estimatedSeconds": 105
+  "estimatedSeconds": 80
 }

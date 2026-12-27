@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "A1.POLY.A.1",
   "difficulty": 1,
-  "prompt": "Add: $(3x + 4) + (2x + 5)$.",
+  "prompt": "Add: $(3x + 4) + (2x + 5)$. Combine like terms in your answer.",
   "answerType": "expression",
   "primaryAnswer": "5x + 9",
   "alternativeAnswers": [

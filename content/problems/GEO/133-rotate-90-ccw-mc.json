@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$(-1, 3)$",
-      "correct": true
+      "label": "$(3, -1)$",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$(3, -1)$",
-      "correct": false
+      "label": "$(-1, 3)$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "A quarter turn counterclockwise about the origin has a coordinate rule. It swaps the two coordinates and changes one sign.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "The image is the point $(-1, 3)$, which is choice A."
+      "text": "The image is the point $(-1, 3)$, which is choice D."
     }
   ],
   "explanation": [
     "A $90^\\circ$ counterclockwise turn about the origin follows $(x, y) \\to (-y, x)$.",
     "Here $x = 3$ and $y = 1$, so the image is $(-1, 3)$.",
-    "Choice A. (Choice B is the clockwise rotation and choice C is a $180^\\circ$ turn.)"
+    "Choice D. (Choice B is the clockwise rotation and choice C is a $180^\\circ$ turn.)"
   ],
   "alternativeExplanations": [
     {

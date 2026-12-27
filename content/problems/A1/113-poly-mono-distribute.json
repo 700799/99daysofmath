@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "A1.POLY.A.1",
   "difficulty": 1,
-  "prompt": "Multiply: $x(x + 5)$.",
+  "prompt": "Multiply: $x(x + 5)$. Write your answer without parentheses.",
   "answerType": "expression",
   "primaryAnswer": "x^2 + 5x",
   "alternativeAnswers": [

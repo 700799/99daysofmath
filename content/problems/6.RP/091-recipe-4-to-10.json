@@ -5,7 +5,7 @@
   "orderInUnit": 1,
   "standard": "6.RP.A.3",
   "difficulty": 2,
-  "prompt": "A recipe for $4$ servings uses $6$ cups of flour. How much flour is needed for $10$ servings?",
+  "prompt": "A recipe for $4$ servings uses $6$ cups of flour. How many cups of flour are needed for $10$ servings?",
   "answerType": "numeric",
   "primaryAnswer": "15",
   "alternativeAnswers": [

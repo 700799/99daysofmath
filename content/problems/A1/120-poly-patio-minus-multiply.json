@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "A1.POLY.A.1",
   "difficulty": 3,
-  "prompt": "A patio is $(x + 5)$ meters long and $(x - 2)$ meters wide. Multiply to write its area.",
+  "prompt": "A patio is $(x + 5)$ meters long and $(x - 2)$ meters wide. Multiply out the area and combine like terms. Write your answer without parentheses.",
   "answerType": "expression",
   "primaryAnswer": "x^2 + 3x - 10",
   "alternativeAnswers": [
@@ -44,7 +44,7 @@
     {
       "title": "Area model with a sign",
       "steps": [
-        "Split the rectangle into $4$ patches, labelling the length pieces $x$ and $5$ and the width pieces $x$ and $-2$.",
+        "Split the rectangle into $4$ patches, labeling the length pieces $x$ and $5$ and the width pieces $x$ and $-2$.",
         "The patch areas are $x^2$, $-2x$, $5x$ and $-10$, where a negative area is a part being trimmed off.",
         "Add the four patches and combine $-2x + 5x = 3x$ to get $x^2 + 3x - 10$."
       ]
@@ -54,7 +54,7 @@
       "steps": [
         "Test with $x = 4$, where the patio is $9$ m long and $2$ m wide, so its area is $18$ square meters.",
         "With the same value of $x$, the answer formula gives $4^2 + 3 \\cdot 4 - 10 = 16 + 12 - 10 = 18$.",
-        "The two areas match, so $x^2 + 3x - 10$ is the correct expansion."
+        "The two areas match, which supports the expansion $x^2 + 3x - 10$."
       ]
     }
   ],

@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "TRIG.LAW.1",
   "difficulty": 2,
-  "prompt": "To measure across a lake, a surveyor marks points $A$, $B$ and $C$ with $B$ on the far shore. She measures $AC = 210$ m, angle $A = 62^\\circ$ and angle $C = 48^\\circ$. How long is $AB$, in metres, rounded to one decimal place?",
+  "prompt": "To measure across a lake, a surveyor marks points $A$, $B$ and $C$ with $B$ on the far shore. She measures $AC = 210$ m, angle $A = 62^\\circ$ and angle $C = 48^\\circ$. How long is $AB$, in meters, rounded to one decimal place?",
   "answerType": "numeric",
   "primaryAnswer": "166.1",
   "alternativeAnswers": [],

@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "Matched pairs design; each runner is their own control, so runner-to-runner differences are removed from the comparison",
-      "correct": true
+      "label": "Observational study; the runners chose their own shoes",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "Observational study; the runners chose their own shoes",
-      "correct": false
+      "label": "Matched pairs design; each runner is their own control, so runner-to-runner differences are removed from the comparison",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Every runner tries BOTH treatments. That is the fingerprint of one specific design.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "Matched pairs, and the advantage is removing runner-to-runner variability: choice B."
+      "text": "Matched pairs, and the advantage is removing runner-to-runner variability: choice C."
     }
   ],
   "explanation": [
     "Each runner receives both treatments, and the two times for that runner are compared. This is a matched pairs design, a special block design where each subject is a block.",
     "Runners vary hugely in speed. By comparing a runner only with themselves, that variability is removed, making a real shoe difference much easier to detect.",
-    "Randomizing the order of X and Y controls for warm-up and fatigue. Choice B."
+    "Randomizing the order of X and Y controls for warm-up and fatigue. Choice C."
   ],
   "alternativeExplanations": [
     {

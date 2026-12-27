@@ -5,16 +5,15 @@
   "orderInUnit": 6,
   "standard": "6.SP.B.5.c",
   "difficulty": 2,
-  "prompt": "Find the mean of $2.5, 3.5, 4$.",
+  "prompt": "Find the mean of $2.5, 3.5, 4$. Round to two decimal places.",
   "answerType": "numeric",
   "primaryAnswer": "3.33",
   "alternativeAnswers": [
     "10/3",
-    "3.333",
-    "3.3"
+    "3.333"
   ],
   "acceptanceMode": "numeric-tolerance",
-  "numericTolerance": 0.05,
+  "numericTolerance": 0.005,
   "hint": "Decimals work the same way as whole numbers here: find the total, then share it equally.",
   "hints": [
     {

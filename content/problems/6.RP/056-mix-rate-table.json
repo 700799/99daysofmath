@@ -3,63 +3,54 @@
   "domain": "6.RP",
   "unit": 6,
   "orderInUnit": 8,
-  "standard": "6.RP.A.3.b",
+  "standard": "6.RP.A.3.d",
   "difficulty": 3,
-  "prompt": "At a rate of $4$ tickets for \\$$10$, how much do $14$ tickets cost?",
+  "prompt": "A ribbon is $3$ feet long. It is cut into pieces that are each $4$ inches long. How many pieces are there? ($1$ ft $= 12$ in)",
   "answerType": "numeric",
-  "primaryAnswer": "35",
+  "primaryAnswer": "9",
   "alternativeAnswers": [
-    "$35",
-    "$35.00"
+    "9 pieces"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Four does not multiply neatly to fourteen, so find what one ticket costs and build up from there.",
+  "hint": "The ribbon is measured in feet and the pieces in inches. What should you do before you compare them?",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Try halving the deal: if $4$ tickets cost $10$ dollars, what do $2$ tickets cost? Can you make $14$ out of groups of $4$ and $2$?"
+      "title": "🪜 Try a simpler one",
+      "text": "Start with only $1$ foot of ribbon. How many $4$-inch pieces can you cut from it?"
     },
     {
       "level": "nudge",
-      "text": "Four does not multiply neatly to fourteen, so find what one ticket costs and build up from there."
+      "text": "The ribbon is measured in feet and the pieces in inches. What should you do before you compare them?"
     },
     {
       "level": "guide",
-      "text": "One ticket costs $10 \\div 4 = 2.50$ dollars. Multiply that unit price by $14$ tickets."
+      "text": "Change the ribbon to inches first: $3 \\times 12 = 36$ inches. Then find how many $4$-inch pieces fit in $36$ inches."
     },
     {
       "level": "reveal",
-      "text": "$14 \\times 2.50 = 35$, so the cost of $14$ tickets is $35$ dollars."
+      "text": "Nine groups of $4$ inches fit, because $36 \\div 4 = 9$, so there are $9$ pieces."
     }
   ],
   "explanation": [
-    "Find the unit rate by dividing cost by tickets: $10 \\div 4 = 2.50$ dollars per ticket.",
-    "Multiply by the number of tickets wanted, since every ticket costs the same: $14 \\times 2.50$.",
-    "Work it in pieces: $14 \\times 2 = 28$ and $14 \\times 0.50 = 7$, and $28 + 7 = 35$.",
-    "The cost of fourteen tickets is $35$ dollars."
+    "The two lengths use different units, so change the feet to inches first.",
+    "Three feet is $3 \\times 12 = 36$ inches of ribbon.",
+    "Each piece uses $4$ inches, so count the groups of $4$ in $36$: $36 \\div 4 = 9$.",
+    "The ribbon makes $9$ pieces with nothing left over, because $9 \\times 4 = 36$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Build a ratio table",
+      "title": "Count pieces per foot",
       "steps": [
-        "Start with $4$ tickets for $10$ dollars and triple the row to get $12$ tickets for $30$ dollars.",
-        "Halve the first row to get $2$ tickets for $5$ dollars.",
-        "Add those two rows to reach $14$ tickets: $30 + 5 = 35$ dollars."
-      ]
-    },
-    {
-      "title": "Count groups of four",
-      "steps": [
-        "Tickets are sold $4$ for $10$ dollars, and $14 \\div 4 = 3.5$, so you need three and a half groups.",
-        "Three groups cost $30$ dollars and half a group costs half of $10$, which is $5$ dollars.",
-        "Together that is $30 + 5 = 35$ dollars for $14$ tickets."
+        "One foot is $12$ inches, and $12 \\div 4 = 3$, so each foot makes $3$ pieces.",
+        "The ribbon is $3$ feet long, and every foot makes the same number of pieces.",
+        "Three feet with $3$ pieces from each foot make $3 \\times 3 = 9$ pieces."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "rate"
+    "conversion",
+    "multi-step"
   ],
   "estimatedSeconds": 70
 }

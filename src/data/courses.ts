@@ -73,7 +73,7 @@ export const COURSES: Course[] = [
     color: DOMAIN_COLORS.CALC,
     kicker: 'After Precalculus',
     blurb:
-      'The full AB course: limits and continuity, the derivative and every rule for taking it, related rates and optimization, Riemann sums, the Fundamental Theorem of Calculus, and integrals for area and volume.',
+      'The full AB course: limits and continuity, the derivative and every rule for taking it, related rates and optimization, Riemann sums, the Fundamental Theorem of Calculus, integrals for area and volume, inverse functions and L\'Hospital\'s rule, and differential equations.',
     strands: [{ domain: 'CALC', label: 'AP Calculus AB' }],
   },
   {

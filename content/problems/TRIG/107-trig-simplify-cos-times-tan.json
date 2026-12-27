@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "TRIG.IDENT.1",
   "difficulty": 2,
-  "prompt": "Simplify $\\cos\\theta \\cdot \\tan\\theta$ to a single trig function. Write it like \"sin(theta)\".",
+  "prompt": "Simplify $\\cos\\theta \\cdot \\tan\\theta$ to a single trig function. Write it in a form like \"sec(theta)\".",
   "answerType": "expression",
   "primaryAnswer": "sin(theta)",
   "alternativeAnswers": [
@@ -34,7 +34,7 @@
   "explanation": [
     "Rewrite the tangent using the quotient identity: $\\cos\\theta \\cdot \\frac{\\sin\\theta}{\\cos\\theta}$.",
     "The $\\cos\\theta$ in front cancels with the $\\cos\\theta$ in the denominator.",
-    "What is left after cancelling is $\\sin\\theta$, a single trig function."
+    "What is left after canceling is $\\sin\\theta$, a single trig function."
   ],
   "alternativeExplanations": [
     {

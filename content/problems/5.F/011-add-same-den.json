@@ -8,8 +8,8 @@
   "prompt": "Add: $\\frac{1}{4} + \\frac{2}{4}$",
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg viewBox=\"0 0 260 44\" width=\"260\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.0\" y=\"4\" width=\"65.0\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"65.0\" y=\"4\" width=\"65.0\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"130.0\" y=\"4\" width=\"65.0\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"195.0\" y=\"4\" width=\"65.0\" height=\"36\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/></svg>",
-    "alt": "A bar split into 4 equal parts with 3 shaded"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 76\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"8\" width=\"65\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"75\" y=\"8\" width=\"65\" height=\"38\" fill=\"#F59E0B\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"140\" y=\"8\" width=\"65\" height=\"38\" fill=\"#F59E0B\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"205\" y=\"8\" width=\"65\" height=\"38\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"42.5\" y=\"66\" font-size=\"14\" font-weight=\"700\" fill=\"#14B8A6\" text-anchor=\"middle\">1/4</text><text x=\"140\" y=\"66\" font-size=\"14\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">2/4</text></svg>",
+    "alt": "A bar cut into 4 equal parts: 1 part in one color, 2 parts in a second color, and 1 part left empty"
   },
   "answerType": "fraction",
   "primaryAnswer": "3/4",

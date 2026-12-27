@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2\\sin\\theta\\cos\\theta$",
-      "correct": true
-    },
-    {
-      "id": "B",
       "label": "$2\\sin\\theta$",
       "correct": false
     },
     {
-      "id": "C",
+      "id": "B",
       "label": "$\\sin^2\\theta$",
       "correct": false
     },
     {
-      "id": "D",
+      "id": "C",
       "label": "$\\sin\\theta + \\sin\\theta$",
       "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$2\\sin\\theta\\cos\\theta$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A doubled angle is the same angle added to itself. That lets you use the sum formula for sine.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "You get $\\sin\\theta\\cos\\theta + \\cos\\theta\\sin\\theta = 2\\sin\\theta\\cos\\theta$, which is choice A."
+      "text": "You get $\\sin\\theta\\cos\\theta + \\cos\\theta\\sin\\theta = 2\\sin\\theta\\cos\\theta$, which is choice D."
     }
   ],
   "explanation": [
@@ -57,8 +57,8 @@
       "title": "Why the tempting answers fail",
       "steps": [
         "Test $\\theta = 30^\\circ$, where the target value is $\\sin 60^\\circ \\approx 0.866$.",
-        "Choices B and D both give $2\\sin 30^\\circ = 1$, and choice C gives $\\sin^2 30^\\circ = 0.25$, so all three are wrong.",
-        "Choice A gives $2(0.5)(0.866) = 0.866$, which matches the target, so $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$."
+        "Choices A and C both give $2\\sin 30^\\circ = 1$, and choice B gives $\\sin^2 30^\\circ = 0.25$, so all three are wrong.",
+        "Choice D gives $2(0.5)(0.866) = 0.866$, which matches the target, so $\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$."
       ]
     }
   ],

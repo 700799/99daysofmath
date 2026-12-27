@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "A1.INEQ.A.1",
   "difficulty": 3,
-  "prompt": "Solve the inequality $-4x + 3 < 23$. Write your answer like \"x > -5\".",
+  "prompt": "Solve the inequality $-4x + 3 < 23$. Type it with $x$ first, in a form like \"x <= 9\" (that is only an example, not the answer).",
   "answerType": "short-text",
   "primaryAnswer": "x > -5",
   "alternativeAnswers": [

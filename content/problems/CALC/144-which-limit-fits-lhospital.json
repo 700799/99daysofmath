@@ -1,0 +1,71 @@
+{
+  "id": "CALC.144",
+  "domain": "CALC",
+  "unit": 15,
+  "orderInUnit": 4,
+  "standard": "CALC.LIM.C.1",
+  "difficulty": 2,
+  "prompt": "L'Hospital's rule may be applied directly to exactly one of these limits. Which one?",
+  "answerType": "multiple-choice",
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\displaystyle\\lim_{x \\to 0} \\frac{x^2 + 1}{x + 2}$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$\\displaystyle\\lim_{x \\to 0} \\frac{\\cos x}{x}$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$\\displaystyle\\lim_{x \\to 2} \\frac{x^2 - 4}{x + 2}$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$\\displaystyle\\lim_{x \\to 1} \\frac{\\ln x}{x - 1}$",
+      "correct": true
+    }
+  ],
+  "primaryAnswer": "D",
+  "alternativeAnswers": [],
+  "acceptanceMode": "normalized",
+  "hint": "The rule needs one of two special forms. For each choice, find the limit of the top and the limit of the bottom separately.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The rule needs one of two special forms. For each choice, find the limit of the top and the limit of the bottom separately."
+    },
+    {
+      "level": "guide",
+      "text": "Plug in: choice A gives $\\frac{1}{2}$, choice B gives $\\frac{1}{0}$, and choice C gives $\\frac{0}{4}$. Check whether choice D gives $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$."
+    },
+    {
+      "level": "reveal",
+      "text": "Only choice D has the form $\\frac{0}{0}$, since $\\ln 1 = 0$ and $1 - 1 = 0$."
+    }
+  ],
+  "explanation": [
+    "L'Hospital's rule applies only when the top and bottom both go to $0$, or both go to $\\pm\\infty$, so check each form.",
+    "Choice A goes to $\\frac{1}{2}$ and choice C goes to $\\frac{0}{4} = 0$, so both are settled by plugging in. In choice B the top goes to $1$ while the bottom goes to $0$, so it is not an allowed form.",
+    "In choice D, $\\ln x \\to 0$ and $x - 1 \\to 0$ as $x \\to 1$, which is the form $\\frac{0}{0}$. The answer is choice D, and the rule gives $\\lim_{x \\to 1} \\frac{1/x}{1} = 1$."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "See what goes wrong elsewhere",
+      "steps": [
+        "Try the rule on choice A anyway: it gives $\\frac{2x}{1} \\to 0$, but the true limit is $\\frac{1}{2}$, so the rule fails there.",
+        "On choice C it gives $\\frac{2x}{1} \\to 4$, but the true limit is $\\frac{0}{4} = 0$, so it fails again. On choice B it gives $\\frac{-\\sin x}{1} \\to 0$, but the ratio really grows without bound.",
+        "Only choice D has both parts going to zero, so only choice D is safe for the rule."
+      ]
+    }
+  ],
+  "tags": [
+    "lhospital",
+    "indeterminate-form",
+    "limits"
+  ],
+  "estimatedSeconds": 60
+}
