@@ -148,11 +148,11 @@ const module1: SatTestQuestion[] = [
     proTip: 'Reduce to a per-machine-hour rate first. Scaling the two factors separately works too but is easier to get backwards.',
   },
   {
-    id: 'T4.M1.17', area: 'PSDA', unit: 13, module: 1, n: 17, difficulty: 3,
-    prompt: 'A set of $6$ numbers has a mean of $20$. If a seventh number is added and the new mean is $22$, what is the seventh number?',
-    answerType: 'numeric', answer: '34',
-    explanation: ['Current sum: $6 \\times 20 = 120$.', 'Required sum: $7 \\times 22 = 154$.', 'The new number is $154 - 120 = 34$.'],
-    proTip: 'Or: lifting six values by 2 each needs 12 extra, so the new value is 22 + 12 = 34. Both routes are fast.',
+    id: 'T4.M1.17', area: 'ALG', unit: 2, module: 1, n: 17, difficulty: 3,
+    prompt: 'The function $h$ is linear. For every value of $x$, $h(x + 3) = h(x) + 12$. If $h(2) = 5$, what is the value of $h(10)$?',
+    answerType: 'numeric', answer: '37',
+    explanation: ['The rule says that raising the input by $3$ raises the output by $12$, so the slope is $\\dfrac{12}{3} = 4$.', 'From $x = 2$ to $x = 10$ the input rises by $8$, so the output rises by $8 \\times 4 = 32$.', '$h(10) = 5 + 32 = 37$. Check with the formula $h(x) = 4x - 3$: $h(2) = 5$ and $h(10) = 37$ ✓'],
+    proTip: 'Turn the rule into a rate per 1 before using it. Treating 12 as the slope would give $5 + 8(12) = 101$, which is three times too much growth.',
   },
   {
     id: 'T4.M1.18', area: 'PSDA', unit: 14, module: 1, n: 18, difficulty: 3,

@@ -1,8 +1,12 @@
 // ── The Digital SAT Math blueprint ─────────────────────────────────────────
-// The College Board organizes SAT Math into four content areas with fixed
-// weighting. Every unit, drill, and mock-test question in this section is
-// tagged to one of them, so a student's score report reads in the same
-// vocabulary the official score report uses.
+// The College Board organizes SAT Math into four content areas with published
+// weights: about 35% Algebra, 35% Advanced Math, 15% data and 15% geometry.
+// The section has two 35-minute modules of 22 questions, 44 in all. Two in each
+// module are unscored pretest questions, so 40 count toward the score. Each mock
+// test uses 15 / 15 / 7 / 7, inside the published ranges (13-15, 13-15, 5-7, 5-7).
+// Every unit, drill, and mock-test question in this section is tagged to one of
+// the areas, so a student's score report reads in the same vocabulary the
+// official score report uses.
 
 export type SatArea = 'ALG' | 'ADV' | 'PSDA' | 'GEO';
 
@@ -12,7 +16,7 @@ export interface SatAreaInfo {
   key: SatArea;
   name: string;
   short: string;
-  /** Share of the 44 scored math questions, per the College Board blueprint. */
+  /** Approximate share of the math section, per the College Board blueprint. */
   weight: number;
   /** Questions out of 44 on a full math section. */
   perTest: number;
@@ -29,11 +33,11 @@ export const SAT_AREA_INFO: Record<SatArea, SatAreaInfo> = {
     name: 'Algebra',
     short: 'Algebra',
     weight: 0.35,
-    perTest: 14,
+    perTest: 15,
     color: '#4E7BA6',
     emoji: '⚖️',
     blurb:
-      'Linear equations, linear functions, systems, and inequalities. The largest area and the most predictable — these points are the foundation of a good score.',
+      'Linear equations, linear functions, systems, and inequalities. One of the two largest areas, and the most predictable — these points are the foundation of a good score.',
     units: [1, 2, 3, 4, 5],
   },
   ADV: {
@@ -53,7 +57,7 @@ export const SAT_AREA_INFO: Record<SatArea, SatAreaInfo> = {
     name: 'Problem-Solving and Data Analysis',
     short: 'Data',
     weight: 0.15,
-    perTest: 8,
+    perTest: 7,
     color: '#5F8C5A',
     emoji: '📊',
     blurb:
@@ -69,7 +73,7 @@ export const SAT_AREA_INFO: Record<SatArea, SatAreaInfo> = {
     color: '#B07C4F',
     emoji: '📐',
     blurb:
-      'Lines, angles, triangles, area and volume, right-triangle trig, and circles. The smallest area, but it rewards memorized formulas more directly than any other.',
+      'Lines, angles, triangles, area and volume, right-triangle trig, and circles. One of the two smaller areas, but it rewards memorized formulas more directly than any other.',
     units: [15, 16, 17, 18],
   },
 };

@@ -3,6 +3,7 @@
 // keeps working even when every call here fails. Strategy: pull + lossless merge
 // on sign-in, then debounced push on change.
 import { useProgress } from './progress';
+import { upgradeSatTests } from '../data/sat/tests/answerMap';
 import { getFirebase, peekFirebase, type FirebaseHandles } from '../lib/firebase';
 
 // Matches the persisted store version in progress.ts.
@@ -61,7 +62,9 @@ function mergeValue(a: unknown, b: unknown): unknown {
  */
 export function mergeProgress(local: Dict, remote: Dict | null | undefined): Dict {
   if (!remote || Object.keys(remote).length === 0) return local;
-  const merged = mergeValue(local, remote) as Dict;
+  // The cloud copy may predate the reordered SAT choices.
+  const current = remote.satTests ? { ...remote, satTests: upgradeSatTests(remote.satTests) } : remote;
+  const merged = mergeValue(local, current) as Dict;
   merged.soundEnabled = local.soundEnabled;
   return merged;
 }

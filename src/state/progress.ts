@@ -1,3 +1,4 @@
+import { SAT_KEY_VERSION, upgradeSatTests } from '../data/sat/tests/answerMap';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DOMAINS, CORE_DOMAINS, type Domain } from '../types/problem';
@@ -73,6 +74,7 @@ export interface SatTestResult {
   seconds: number;
   completedAt: string;                 // ISO timestamp
   answers: Record<string, string>;     // questionId -> what the student entered
+  keyVersion?: number;                 // which edition of the tests the letters refer to
 }
 
 /**
@@ -764,6 +766,11 @@ export function migrateProgress(persisted: unknown, fromVersion: number): unknow
       stateAny[key] = rec;
     }
   }
+  if (fromVersion < 34) {
+    // SAT mock-test choices were reordered: carry finished attempts across.
+    const stateAny = state as Record<string, unknown>;
+    if (stateAny.satTests) stateAny.satTests = upgradeSatTests(stateAny.satTests);
+  }
   if (fromVersion < 33) {
     // The Algebra 2 course arrives: seed its trail record.
     const stateAny = state as Record<string, unknown>;
@@ -965,7 +972,7 @@ export const useProgress = create<ProgressState>()(
       setTheme: (t) => set(() => ({ theme: t })),
       recordSatTest: (n, result) =>
         set((st) => ({
-          satTests: { ...(st.satTests ?? {}), [n]: result },
+          satTests: { ...(st.satTests ?? {}), [n]: { ...result, keyVersion: SAT_KEY_VERSION } },
           // Only ever climbs — a bad retake should not erase a good score.
           satBestScaled: Math.max(st.satBestScaled ?? 0, result.scaled),
         })),
@@ -1508,7 +1515,7 @@ export const useProgress = create<ProgressState>()(
     }),
     {
       name: '99daysofmath:progress',
-      version: 33,
+      version: 34,
       migrate: migrateProgress,
     },
   ),
