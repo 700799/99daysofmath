@@ -8,16 +8,15 @@
   "prompt": "Subtract and simplify: $\\frac{5}{6} - \\frac{2}{6}$",
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg viewBox=\"0 0 260 44\" width=\"260\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0.0\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"43.3\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"86.7\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"130.0\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"173.3\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#14B8A6\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"216.7\" y=\"4\" width=\"43.3\" height=\"36\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/></svg>",
-    "alt": "A bar split into 6 equal parts with 5 shaded"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 278 54\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"8\" width=\"43\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"53\" y=\"8\" width=\"43\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"96\" y=\"8\" width=\"43\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"139\" y=\"8\" width=\"43\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M 147 16 L 174 38 M 174 16 L 147 38\" stroke=\"#F43F5E\" stroke-width=\"2.4\" fill=\"none\"/><rect x=\"182\" y=\"8\" width=\"43\" height=\"38\" fill=\"#14B8A6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M 190 16 L 217 38 M 217 16 L 190 38\" stroke=\"#F43F5E\" stroke-width=\"2.4\" fill=\"none\"/><rect x=\"225\" y=\"8\" width=\"43\" height=\"38\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>",
+    "alt": "A bar cut into 6 equal parts with 5 shaded, and 2 of the shaded parts crossed out"
   },
   "answerType": "fraction",
   "primaryAnswer": "1/2",
   "alternativeAnswers": [
-    "3/6",
     "0.5"
   ],
-  "acceptanceMode": "normalized",
+  "acceptanceMode": "exact",
   "hint": "The denominators are the same, so the pieces match in size. Take pieces away, then check whether the result can be simplified.",
   "hints": [
     {

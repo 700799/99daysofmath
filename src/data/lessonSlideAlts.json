@@ -124,8 +124,8 @@
   "text": "Read the numbers as money. 0.2 of a dollar is 2 dimes, which is 20 cents. 0.35 of a dollar is 35 cents. Together they make 20 + 35 = 55 cents. Fifty-five cents written in dollars is 0.55."
  },
  "5.F-4#5": {
-  "title": "Add tenths first",
-  "text": "Break 0.45 into 0.4 and 0.05. Add the tenths: 0.3 + 0.4 = 0.7. Then put the 0.05 back on: 0.7 + 0.05 = 0.75. It is like having 3 dimes, then getting 4 more dimes and a nickel. That is 75 cents."
+  "title": "Zoom in on a number line",
+  "text": "Draw a number line from 4.3 to 4.4 and split it into ten tiny steps: 4.31, 4.32, and so on. The halfway mark is 4.35. The number 4.37 sits past the halfway mark, so it is closer to 4.4. Any number past 4.35 goes up to 4.4, and any number before it goes down to 4.3."
  },
  "5.F-4#6": {
   "title": "Count up to make change",
@@ -136,8 +136,8 @@
   "text": "The decimal 0.5 is one half, so 0.5 × 0.8 means half of 0.8. Half of 8 tenths is 4 tenths, which is 0.4. In money, half of 80 cents is 40 cents. Fractions agree: 5/10 × 8/10 = 40/100, and that is 0.40."
  },
  "5.F-4#8": {
-  "title": "Add four times",
-  "text": "Multiplying by 4 means adding four copies: 1.5 + 1.5 + 1.5 + 1.5. The first two make 3 and the last two make 3, so the total is 6. Or double twice: 1.5 doubled is 3, and 3 doubled is 6."
+  "title": "Count the jumps",
+  "text": "Count up by 0.3 until you reach 1.5. The jumps land on 0.3, 0.6, 0.9, 1.2 and 1.5. That took 5 jumps, so 5 groups of 0.3 fit in 1.5. In money, it is like asking how many 30-cent stickers you can buy with 1 dollar and 50 cents. The answer is 5 stickers."
  },
  "5.F-4#9": {
   "title": "Shade a hundred grid",
@@ -361,7 +361,7 @@
  },
  "5.F-10#9": {
   "title": "Measure in centimeters",
-  "text": "A ribbon of 0.6 meters is 60 centimeters long. Five ribbons need 5 × 60 = 300 centimeters. One meter is 100 centimeters, so 300 centimeters is 3 meters. No decimal point is needed until the very end."
+  "text": "One meter is 100 centimeters, so the ribbon is 300 centimeters long and each piece is 60 centimeters. Now there are no decimal points at all. Count up by sixties: 60, 120, 180, 240, 300. That is 5 pieces, and the last one ends exactly at the end of the ribbon."
  },
  "5.F-11#1": {
   "title": "Test it with easy numbers",
@@ -1000,12 +1000,12 @@
   "text": "The half can go on either number. Half of the height 4 is 2. Picture the top of the triangle cut off and tucked in beside the bottom part, making a rectangle 10 wide and 2 tall. Its area is 10 × 2 = 20 square units. Halving the base works too: 5 × 4 = 20."
  },
  "6.G-1#7": {
-  "title": "Use 6 × 10, then trim",
-  "text": "Nine is one less than ten, so start with an easier rectangle. A 6-by-10 rectangle has area 60. The 6-by-9 rectangle is one strip of 6 squares narrower, so take that strip away: 60 − 6 = 54 square units. No half is needed because a rectangle is the whole box."
+  "title": "Split it into two triangles",
+  "text": "Draw a diagonal from one corner of the parallelogram to the opposite corner. It cuts the shape into two matching triangles, each with base 8 and height 5. One triangle has area ½ × 8 × 5 = 20. Two of them make 20 + 20 = 40 square units, the same as base times height."
  },
  "6.G-1#8": {
-  "title": "Two copies make a parallelogram",
-  "text": "Make a second copy of the triangle, flip it, and fit it against the first. The pair forms a parallelogram with base 12 and height 5, so its area is 12 × 5 = 60. One triangle is half of the pair: 60 ÷ 2 = 30 square units."
+  "title": "Cut it into two triangles",
+  "text": "Draw a diagonal across the trapezoid. It makes two triangles that share the same height of 5. One has the short side 4 as its base, so its area is ½ × 4 × 5 = 10. The other has the long side 8 as its base, so its area is ½ × 8 × 5 = 20. Together they cover 10 + 20 = 30 square units."
  },
  "6.G-1#9": {
   "title": "Multiply first, halve last",

@@ -38,11 +38,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Halve one edge first",
       "steps": [
-        "Divide the answer by one dimension and see if the product of the other two comes back.",
-        "Dividing by the side of $4$ gives $12 \\div 4 = 3$.",
-        "The other two sides give $6 \\times \\frac{1}{2} = 3$, which matches, so the volume is $12$ cubic units."
+        "Let the half act on an even edge before doing anything else: $6 \\times \\frac{1}{2} = 3$.",
+        "Now multiply by the edge that is left: $3 \\times 4 = 12$.",
+        "Any order of multiplying gives the same product, so the volume is $12$ cubic units."
       ]
     }
   ],

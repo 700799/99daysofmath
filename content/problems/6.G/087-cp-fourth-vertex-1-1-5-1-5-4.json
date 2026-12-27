@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "6.G.A.3",
   "difficulty": 2,
-  "prompt": "Three vertices of a rectangle are $(1,1)$, $(5,1)$, $(5,4)$. What is the **fourth vertex**?",
+  "prompt": "Three vertices of a rectangle are $(1,1)$, $(5,1)$, $(5,4)$. What is the **fourth vertex**? Write it like $(x, y)$.",
   "answerType": "short-text",
   "primaryAnswer": "(1, 4)",
   "alternativeAnswers": [

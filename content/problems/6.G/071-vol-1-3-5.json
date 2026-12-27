@@ -35,11 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "It is a single layer",
       "steps": [
-        "Undo the multiplication with division to see if the dimensions come back.",
-        "Divide the volume by the longest edge: $15 \\div 5 = 3$, which should be the area of the $1$ by $3$ face.",
-        "Since $1 \\times 3 = 3$ matches, the volume of $15$ cubic units is correct."
+        "An edge of $1$ means the box is only one cube thick, so lay it flat.",
+        "It looks like a $3$ by $5$ rectangle of cubes, which is $3$ rows with $5$ cubes in each row.",
+        "Count the rows: $5 + 5 + 5 = 15$ cubes, so the volume is $15$ cubic units."
       ]
     }
   ],

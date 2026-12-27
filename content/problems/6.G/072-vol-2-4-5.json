@@ -35,11 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Make a ten first",
       "steps": [
-        "Work backwards from the volume by dividing out one dimension at a time.",
-        "Divide by the height of $5$: $40 \\div 5 = 8$, the number of cubes in one layer.",
-        "The layer is $2 \\times 4 = 8$, which matches, so the volume is $40$ cubic units."
+        "The edges can be multiplied in any order, so pair $2$ with $5$ because $2 \\times 5 = 10$.",
+        "Multiply by the edge that is left over: $10 \\times 4 = 40$.",
+        "This is like standing the box on its $2$ by $5$ face and stacking $4$ layers of $10$, so the volume is $40$ cubic units."
       ]
     }
   ],

@@ -39,7 +39,8 @@
       "title": "Match the side lengths",
       "steps": [
         "The bottom edge runs from $x = 1$ to $x = 7$, a width of $6$.",
-        "The top edge must have the same width and sit at $y = 6$, so it runs from $(1,6)$ to $(7,6)$."
+        "The top edge must have the same width and sit at $y = 6$, so it runs from $(1,6)$ to $(7,6)$.",
+        "Its left end is the missing corner, so the fourth corner is at $(1, 6)$."
       ]
     }
   ],

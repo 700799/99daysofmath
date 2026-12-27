@@ -35,10 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Estimate to check",
+      "title": "Work in hundredths",
       "steps": [
-        "The times are about $12.5$ and $13.2$, a gap of roughly $0.7$ seconds.",
-        "$0.75$ fits that, so the answer makes sense ✓"
+        "Change both times to hundredths of a second: $13.20$ is $1320$ hundredths and $12.45$ is $1245$ hundredths.",
+        "Now both times are whole numbers of hundredths, so subtract them: $1320 - 1245 = 75$ hundredths.",
+        "Seventy-five hundredths is $0.75$, so Mia was $0.75$ seconds faster."
       ]
     }
   ],

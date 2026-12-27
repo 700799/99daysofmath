@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "5.MD.C.5",
   "difficulty": 3,
-  "prompt": "A step is built from two boxes glued together: one is $5 \\times 4 \\times 3$ and the other is $5 \\times 4 \\times 2$. What is the **total volume**?",
+  "prompt": "A step is built from two boxes glued together: one is $5 \\times 4 \\times 3$ and the other is $5 \\times 4 \\times 2$. What is the **total volume**, in cubic units?",
   "answerType": "numeric",
   "primaryAnswer": "100",
   "alternativeAnswers": [],

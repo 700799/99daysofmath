@@ -34,8 +34,9 @@
     {
       "title": "Compare the step sizes",
       "steps": [
-        "X grows by $3$ each step; Y grows by $9$ each step.",
-        "$9$ is $3$ times $3$, and both start in step, so Y stays $3$ times X."
+        "The first numbers are $3$ and $9$, so Y already starts at $3$ times X.",
+        "After that X grows by $3$ each step and Y grows by $9$, which is $3$ times as much.",
+        "Y starts $3$ times as big and grows $3$ times as fast, so it stays $3$ times X all the way along."
       ]
     }
   ],

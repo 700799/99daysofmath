@@ -35,11 +35,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Walk around the corners",
       "steps": [
-        "Check by tracing the rectangle corner to corner and adding each side as you go.",
-        "The sides in order are $4$, then $3$, then $4$, then $3$.",
-        "Their sum is $4 + 3 + 4 + 3 = 14$, which agrees with the perimeter of $14$ units."
+        "Start at $(0,0)$ and walk along the bottom to $(4,0)$, which is $4$ units, then up to $(4,3)$, which is $3$ more.",
+        "Walk back along the top to $(0,3)$ for $4$ units, then down to $(0,0)$ for $3$ units.",
+        "The whole walk is $4 + 3 + 4 + 3 = 14$, so the perimeter is $14$ units."
       ]
     }
   ],

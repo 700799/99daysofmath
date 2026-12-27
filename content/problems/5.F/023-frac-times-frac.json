@@ -9,10 +9,9 @@
   "answerType": "fraction",
   "primaryAnswer": "1/2",
   "alternativeAnswers": [
-    "6/12",
     "0.5"
   ],
-  "acceptanceMode": "normalized",
+  "acceptanceMode": "exact",
   "hint": "Fraction multiplication works straight across. After you multiply, check whether the result can be written with smaller numbers.",
   "hints": [
     {

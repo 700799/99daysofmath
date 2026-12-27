@@ -9,7 +9,7 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Area: pick the right formula',
-      body: 'Today you will find the area of rectangles and triangles. Two formulas do all the work. The trick is knowing which one to grab — and never forgetting the ½.',
+      body: 'Today you will find the area of rectangles and triangles, and use them to handle parallelograms and trapezoids too. The trick is knowing which formula to grab — and never forgetting the ½.',
       art: flow([{ label: 'Which shape is it?' }, { label: 'Find base and height' }, { label: 'Rectangle: b × h' }, { label: 'Triangle: half of b × h' }], { title: 'The whole of area, in four moves', caption: 'Shape first, numbers second — the formula follows from the picture.' }),
     },
     {
@@ -34,7 +34,7 @@ export const G_SLIDES: SlideBank = {
       body: 'The height is NOT a slanted side. It must meet the base at a right angle — perpendicular, like a flagpole on flat ground. On a tilted triangle, the height can even be a dashed line drawn inside or outside.',
       why: 'Area measures how many rows of squares stack up above the base. Rows stack straight up, so only the straight-up distance counts them. A slanted side is a longer, tilted path, so using it would count more rows than are really there.',
       formula: { tex: 'h \\perp b', note: 'Height is the perpendicular distance, never the slanted edge.', parts: [{ sym: '\\perp', means: 'meets the base at a right angle', tone: 'accent' }, { sym: '\\text{slant}', means: 'is longer than h and never goes in the formula', tone: 'bad' }] },
-      art: triHeight('base = 8', 'height = 5', { apex: 0.12, inside: 'lean does not matter', title: 'Height is perpendicular, always', caption: 'Even when the top leans past the base, height is the straight-up distance — never the slanted edge.' }),
+      art: triHeight('base = 8', 'height = 5', { apex: 0.12, inside: 'lean does not matter', title: 'Height is perpendicular, always', caption: 'However much the triangle leans, height is the straight-up distance — never the slanted edge.' }),
     },
     {
       kind: 'example',
@@ -71,22 +71,22 @@ export const G_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Rectangle 6 by 9',
-      body: 'A rectangle measures 6 by 9. Does it need a half like a triangle does?',
+      head: 'Parallelogram: base 8, height 5',
+      body: 'A parallelogram has base 8 and a straight-up height of 5. Its other two sides slant. Does it need a half like a triangle does?',
       steps: { steps: [
-        { tex: 'A = b \\times h', text: 'Use the plain rectangle formula. A rectangle is the whole box, so there is no half to take at any point.' },
-        { tex: 'A = 6 \\times 9', text: 'Put in the two side lengths. Either one can be the base, because multiplying gives the same answer in either order.' },
-        { tex: '6 \\times 9 = 54', text: 'Multiply to get 54. You can picture it as 6 rows with 9 squares in each row, all added together.' },
-      ], answer: '54\\text{ square units}' },
+        { tex: '\\text{cut and slide}', text: 'Cut a right triangle off one slanted end and slide it to the other end. The pieces now make a rectangle, and no area was lost.' },
+        { tex: 'A = b \\times h', text: 'The rectangle has the same base and height as the parallelogram, so the area is base times height. There is no half to take.' },
+        { tex: '8 \\times 5 = 40', text: 'Multiply the base 8 by the height 5. Use the straight-up height, never the slanted side, because rows of squares stack straight up.' },
+      ], answer: '40\\text{ square units}' },
     },
     {
       kind: 'example',
-      head: 'Triangle: base 12, height 5',
-      body: 'A triangle has base 12 and height 5. Use the formula and halve the number that makes the work easiest.',
+      head: 'Trapezoid: sides 4 and 8, height 5',
+      body: 'A trapezoid has parallel sides 4 and 8, and the straight-up distance between them is 5. Which width do you use, 4 or 8?',
       steps: { steps: [
-        { tex: 'A = \\tfrac{1}{2}(12)(5)', text: 'Substitute the base and the height into the triangle formula, keeping the one-half because the shape is a triangle.' },
-        { tex: '\\tfrac{1}{2}(12) = 6', text: 'Halve the even number first. Since the factors can be multiplied in any order, this is easier than halving 60 later.' },
-        { tex: '6 \\times 5 = 30', text: 'Multiply the half-base 6 by the height 5. The answer is the same as half of the 12 by 5 box, which is 60 ÷ 2.' },
+        { tex: 'A = \\tfrac{1}{2}(b_1 + b_2)h', text: 'Use neither one alone. The shape is 4 wide at one end and 8 wide at the other, so use the average of the two widths.' },
+        { tex: '\\tfrac{1}{2}(4 + 8) = 6', text: 'Find the average by adding the two parallel sides and taking half. The trapezoid covers the same space as a rectangle that is 6 wide.' },
+        { tex: '6 \\times 5 = 30', text: 'Multiply the average width by the height. The height is the straight-up distance between the parallel sides, which is 5.' },
       ], answer: '30\\text{ square units}' },
     },
     {
@@ -137,8 +137,8 @@ export const G_SLIDES: SlideBank = {
     },
     {
       kind: 'summary',
-      head: 'Two formulas, one warning',
-      body: 'Rectangle: area = length × width. Triangle: area = ½ × base × height, with a height that stands straight up from the base. Write the ½ FIRST for triangles and you\'ll never lose it.',
+      head: 'Pick the shape, then the formula',
+      body: 'Rectangle: area = length × width. Parallelogram: base × height. Triangle: ½ × base × height. Trapezoid: the average of the parallel sides × height. The height always stands straight up. Write the ½ FIRST for triangles and you\'ll never lose it.',
       compare: { cols: [{ title: 'Rectangle', tex: 'A = bh', lines: ['Two lengths, multiplied', 'No halving'], tone: 'ok' }, { title: 'Triangle', tex: 'A = \\tfrac{1}{2}bh', lines: ['Same two lengths', 'Then halve it'], tone: 'accent' }], note: 'The height must be perpendicular in BOTH cases.' },
     },
   ],
@@ -220,7 +220,7 @@ export const G_SLIDES: SlideBank = {
         { tex: '5 + 2 = 7', text: 'Subtracting a negative is the same as adding its opposite, so the minus and the minus turn into a plus.' },
         { tex: '2 + 5 = 7', text: 'Check by counting. It takes 2 steps up from y = −2 to reach zero, then 5 more steps up to y = 5.' },
       ], answer: '7\\text{ units}' },
-      art: numberLine(-4, 3, [{ at: -3, label: 'start', color: SKY }, { at: 2, label: 'end', color: EMR }], { span: { from: -3, to: 2, label: '5 units apart' }, caption: 'Distance across zero is still a count of steps: 3 on the left plus 2 on the right.' }),
+      art: numberLine(-3, 6, [{ at: -2, label: 'y = −2', color: SKY }, { at: 5, label: 'y = 5', color: EMR }], { span: { from: -2, to: 5, label: '7 units apart' }, caption: 'The y-values on a number line: 2 steps from −2 to zero, plus 5 more steps to 5.' }),
     },
     {
       kind: 'example',
@@ -260,7 +260,7 @@ export const G_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: subtracting mismatched points',
       body: 'You can only subtract directly when the points share an x (vertical side) or share a y (horizontal side). If BOTH numbers differ, the side is slanted, and plain subtraction won\'t give its length. Check for the matching coordinate first.',
-      art: flow([{ label: 'Do the x-values match?' }, { label: 'Yes → subtract the y-values' }, { label: 'No → check the y-values' }, { label: 'Neither matches? Not a side' }], { title: 'Check before you subtract', caption: 'Two points only bound a side when one coordinate is shared. Otherwise you are measuring a diagonal.' }),
+      art: flow([{ label: 'Do the x-values match?' }, { label: 'Yes → subtract the y-values' }, { label: 'No → check the y-values' }, { label: 'Neither? The line slants' }], { title: 'Check before you subtract', caption: 'Subtracting one pair of coordinates only measures lines that run straight across or straight up. A slanted line is longer than either difference.' }),
     },
     {
       kind: 'challenge',
@@ -306,7 +306,7 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Fractions are welcome',
-      body: 'The formula doesn\'t care if an edge is ½ or 3¼ — multiply all three edges anyway. A box ½ unit tall simply holds half-height cubes. Multiply the whole numbers first, then bring in the fraction.',
+      body: 'The formula doesn\'t care if an edge is ½ or 3¼ — multiply all three edges anyway. A box ½ unit tall simply holds half-height cubes. Multiply the whole numbers first, then bring in the fraction. A tiny cube with ⅓-unit edges has volume ⅓ × ⅓ × ⅓ = 1/27.',
       why: 'Layers that are only half a unit thick hold half as much space as layers a whole unit thick. Multiplying by ½ means taking half of something, which is exactly that. For a 3 by 4 floor, height 1 gives 12 and height ½ gives 6.',
       formula: { tex: 'V = l \\times w \\times h \\ \\text{even when } h = \\tfrac{1}{2}', note: 'A fraction edge changes nothing about the method.', parts: [{ sym: '\\tfrac{1}{2}', means: 'a half-unit edge multiplies like any other', tone: 'accent' }, { sym: '\\text{order}', means: 'does not matter, so save the fraction for last', tone: 'ok' }] },
     },
@@ -421,8 +421,8 @@ export const G_SLIDES: SlideBank = {
       head: 'A net is a flattened solid',
       body: 'Cut a cereal box along its edges and flatten it out — that flat pattern is a NET. Every face of the box becomes a flat rectangle you can see all at once. Nets turn a 3-D problem into a bunch of easy 2-D ones.',
       why: 'If you fold the net back up along its creases, each flat rectangle becomes exactly one face and the box is rebuilt. Because every piece lies flat, you can measure each one with an ordinary area formula, and no face is hidden behind another.',
-      formula: { tex: '\\text{net} \\to \\text{every face visible at once}', note: 'Unfolding is what stops you forgetting the two faces round the back.', parts: [{ sym: '\\text{unfold}', means: 'cut along edges and flatten the box out', tone: 'accent' }, { sym: '\\text{no hiding}', means: 'all six faces are now in plain sight', tone: 'ok' }] },
-      art: boxNet({ top: '2 × 3', left: '1 × 3', front: '2 × 3', right: '1 × 3', back: '2 × 1', bottom: '2 × 1' }, { total: 'Add the six: 6 + 3 + 6 + 3 + 2 + 2 = 22', title: 'A net of a 2 × 3 × 1 box' }),
+      formula: { tex: '\\text{net} \\to \\text{every face visible at once}', note: 'Unfolding is what stops you forgetting the two faces around the back.', parts: [{ sym: '\\text{unfold}', means: 'cut along edges and flatten the box out', tone: 'accent' }, { sym: '\\text{no hiding}', means: 'all six faces are now in plain sight', tone: 'ok' }] },
+      art: boxNet({ top: '2 × 1', left: '1 × 3', front: '2 × 3', right: '1 × 3', back: '2 × 3', bottom: '2 × 1' }, { total: 'Add the six: 2 + 3 + 6 + 3 + 6 + 2 = 22', title: 'A net of a 2 × 3 × 1 box' }),
     },
     {
       kind: 'concept',
@@ -492,7 +492,7 @@ export const G_SLIDES: SlideBank = {
         { tex: 'lw = 6,\\ lh = 2,\\ wh = 3', text: 'Find the three different face areas by multiplying pairs of edges: 2 × 3, 2 × 1 and 3 × 1.' },
         { tex: '6 + 2 + 3 = 11', text: 'Add one of each kind. This is the area of half of the box, because every face has a twin.' },
         { tex: '2 \\times 11', text: 'Double the sum to count each twin. The top and bottom match, and so do the front and back, and the sides.' },
-        { tex: '2 \\times 11 = 22', text: 'Multiply to finish. This agrees with the net, where the six faces 6, 3, 6, 3, 2 and 2 add up to 22.' },
+        { tex: '2 \\times 11 = 22', text: 'Multiply to finish. This agrees with the net, where the six faces 2, 3, 6, 3, 6 and 2 add up to 22.' },
       ], answer: '22\\text{ square units}' },
     },
     {
@@ -526,14 +526,14 @@ export const G_SLIDES: SlideBank = {
     },
     {
       kind: 'challenge',
-      head: 'Extra credit: wrap a cube',
-      body: 'How much paper exactly wraps a cube with edge 5? There should be no gaps and no overlap.',
+      head: 'Extra credit: work backward',
+      body: 'A cube has a surface area of 54 square units. How long is each edge? Start from the total and undo the steps.',
       steps: { steps: [
-        { tex: '\\text{6 faces, each } 5 \\times 5', text: 'Wrapping the cube means covering all six faces, and each is a square with side 5, since cube edges are equal.' },
-        { tex: '5 \\times 5 = 25', text: 'Find the area of one face by multiplying its two sides. That is the paper needed for a single face.' },
-        { tex: '6 \\times 25', text: 'Multiply by six, because the six faces are identical and each one needs its own piece of paper.' },
-        { tex: '6 \\times 25 = 150', text: 'Work out the product. It is square units, since it is a total of areas, and it is far more than the volume 125.' },
-      ], answer: '150\\text{ square units}' },
+        { tex: '6 \\times \\text{face} = 54', text: 'The surface area is six equal square faces added together, so six times one face makes 54.' },
+        { tex: '\\text{face} = 54 \\div 6 = 9', text: 'Divide by 6 to undo the multiplication. That gives the area of just one face, 9 square units.' },
+        { tex: 's \\times s = 9', text: 'Each face is a square, so ask which number times itself makes 9. That number is the edge of the cube.' },
+        { tex: '3 \\times 3 = 9', text: 'Three times 3 is 9, so the edge is 3. Check it forward: one face is 9, and 6 times 9 is 54.' },
+      ], answer: '3\\text{ units}' },
     },
     {
       kind: 'summary',
@@ -631,11 +631,11 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Find a missing side first',
-      body: 'An L-shape is 8 wide and 5 tall, and its notch is 3 wide and 2 tall. Some lengths are not labelled, so find them before you compute.',
+      body: 'An L-shape is 8 wide and 5 tall, and its notch is 3 wide and 2 tall. Some lengths are not labeled, so find them before you compute.',
       steps: { steps: [
         { tex: '8 \\times (5 - 2) = 8 \\times 3', text: 'Cut off the full-width bottom strip. Its height is the total 5 minus the 2 the notch takes up, which is 3.' },
         { tex: '8 \\times 3 = 24', text: 'Find the area of the bottom strip with length times width. It is 8 wide and 3 tall, so it covers 24 squares.' },
-        { tex: '8 - 3 = 5', text: 'The top piece is narrower, because the notch takes 3 of the 8. The unlabelled width is the difference, 5.' },
+        { tex: '8 - 3 = 5', text: 'The top piece is narrower, because the notch takes 3 of the 8. The unlabeled width is the difference, 5.' },
         { tex: '5 \\times 2 = 10', text: 'Find the area of the top piece, which is 5 wide and 2 tall. Then add the pieces: 24 + 10 = 34.' },
       ], answer: '34\\text{ square units}' },
     },
@@ -650,7 +650,7 @@ export const G_SLIDES: SlideBank = {
         { tex: '\\text{check by splitting}', text: 'Split the L another way: one piece is 6 × 6 = 36 and the other is 2 × 2 = 4, and 36 + 4 = 40, which agrees.' },
       ], answer: '40\\text{ square units}' },
     },
-    { kind: 'protip', head: 'Draw the cut lines', body: 'Actually draw your slicing lines on the figure, then label every piece\'s base and height. Unlabeled lengths cause more errors than bad arithmetic. Sometimes a side\'s length is hiding — find it by subtracting known sides.' },
+    { kind: 'protip', head: 'Draw the cut lines', body: 'Actually draw your slicing lines on the figure, then label every piece\'s base and height. Unlabeled lengths cause more errors than bad arithmetic. Sometimes a side\'s length is hiding — find it by subtracting known sides. If you need the PERIMETER, add only the outside edges, never the cut lines.' },
     {
       kind: 'trap',
       head: 'Trap: double-counting the seam',
@@ -701,9 +701,9 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Underline before you calculate',
-      body: 'Underline WHAT is asked and the UNITS before touching numbers. "How much carpet?" is area. "How much water fits?" is volume. Ten seconds of reading saves a whole wrong answer.',
+      body: 'Underline WHAT is asked and the UNITS before touching numbers. "How much carpet?" is area. "How much water fits?" is volume. "How much fence goes around?" is perimeter, so add the sides. "How much paint covers every face of a box?" is surface area, so add the faces. Ten seconds of reading saves a whole wrong answer.',
       why: 'Carpet and paint cover a surface, so they need square units. Water, sand and air fill a space, so they need cubic units. Each formula is perfectly correct for its own question, so choosing the formula first is what really gets the answer right.',
-      formula: { tex: '\\text{lengths multiplied} \\to \\text{the units}', note: 'You never have to memorise units. Count the multiplications.', parts: [{ sym: '\\text{two}', means: 'square units, because it is a flat area', tone: 'accent' }, { sym: '\\text{three}', means: 'cubic units, because it is a volume', tone: 'ok' }] },
+      formula: { tex: '\\text{lengths multiplied} \\to \\text{the units}', note: 'You never have to memorize units. Count the multiplications.', parts: [{ sym: '\\text{two}', means: 'square units, because it is a flat area', tone: 'accent' }, { sym: '\\text{three}', means: 'cubic units, because it is a volume', tone: 'ok' }] },
     },
     {
       kind: 'example',
@@ -785,7 +785,7 @@ export const G_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: mixing up the units',
       body: 'Writing "30 square units" for a prism\'s volume — or "27 cubic units" for a triangle\'s area — is the classic review-day slip. Square units cover flat shapes; cubic units fill solids. Match the units to the shape every single time.',
-      art: flow([{ label: 'Two lengths → square units', color: SKY }, { label: 'Three lengths → cubic units', color: EMR }, { label: 'Count your multiplications', color: VIO }], { title: 'Units come from the multiplying', caption: 'You never have to memorise the units — just count how many lengths went into the product.' }),
+      art: flow([{ label: 'Two lengths → square units', color: SKY }, { label: 'Three lengths → cubic units', color: EMR }, { label: 'Count your multiplications', color: VIO }], { title: 'Units come from the multiplying', caption: 'You never have to memorize the units — just count how many lengths went into the product.' }),
     },
     {
       kind: 'challenge',
@@ -818,7 +818,7 @@ export const G_SLIDES: SlideBank = {
       body: 'Every composite figure hides simple shapes inside. Slice it into rectangles and triangles whose formulas you already know. One straight cut is often all it takes.',
       why: 'There is no formula for an odd shape, but area adds up: the space of the whole equals the space of its parts, as long as the parts cover everything and never overlap. So the right cut turns one unknown problem into several known ones.',
       formula: { tex: 'A = A_1 + A_2 + \\cdots', note: 'No composite formula exists. Cut it into shapes that do have formulas.', parts: [{ sym: 'A_1, A_2', means: 'the simple rectangles your cut produced', tone: 'accent' }, { sym: '+', means: 'add them, once each, with nothing double-counted', tone: 'ok' }] },
-      art: flow([{ label: 'Label every length' }, { label: 'Cut into rectangles' }, { label: 'Area of each piece' }, { label: 'Add or subtract' }], { title: 'The routine, every time', caption: 'Labelling first is what stops the missing-side mistakes later.' }),
+      art: flow([{ label: 'Label every length' }, { label: 'Cut into rectangles' }, { label: 'Area of each piece' }, { label: 'Add or subtract' }], { title: 'The routine, every time', caption: 'Labeling first is what stops the missing-side mistakes later.' }),
     },
     {
       kind: 'concept',
@@ -831,8 +831,8 @@ export const G_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Label every length first',
       body: 'Most composite-figure errors aren\'t math errors — they\'re missing or confused side lengths. Before computing, write a number on EVERY side of every piece. If a length isn\'t given, find it by adding or subtracting the sides you know.',
-      why: 'Opposite sides of a figure that has square corners cover the same total distance. So if the whole side is 10 and the labelled parts add to 4, the missing part must be 10 − 4 = 6. The missing length is always forced by the labelled ones, so it never has to be guessed.',
-      formula: { tex: '\\text{missing side} = \\text{long side} - \\text{short side}', note: 'An unlabelled side always comes from subtracting two labelled ones.', parts: [{ sym: '\\text{long side}', means: 'the full length across the whole shape', tone: 'accent' }, { sym: '\\text{short side}', means: 'the labelled part you take away from it', tone: 'ok' }] },
+      why: 'Opposite sides of a figure that has square corners cover the same total distance. So if the whole side is 10 and the labeled parts add to 4, the missing part must be 10 − 4 = 6. The missing length is always forced by the labeled ones, so it never has to be guessed.',
+      formula: { tex: '\\text{missing side} = \\text{long side} - \\text{short side}', note: 'An unlabeled side always comes from subtracting two labeled ones.', parts: [{ sym: '\\text{long side}', means: 'the full length across the whole shape', tone: 'accent' }, { sym: '\\text{short side}', means: 'the labeled part you take away from it', tone: 'ok' }] },
     },
     {
       kind: 'example',
@@ -894,9 +894,9 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Hunt the hidden length',
-      body: 'A T-shape has a top bar 9 wide and 2 tall. The stem is 3 wide, and the whole T is 6 tall. The stem height is not labelled, so find it.',
+      body: 'A T-shape has a top bar 9 wide and 2 tall. The stem is 3 wide, and the whole T is 6 tall. The stem height is not labeled, so find it.',
       steps: { steps: [
-        { tex: '6 - 2 = 4', text: 'The whole T is 6 tall and the bar uses 2 of that. The unlabelled stem height is the difference, which is 4.' },
+        { tex: '6 - 2 = 4', text: 'The whole T is 6 tall and the bar uses 2 of that. The unlabeled stem height is the difference, which is 4.' },
         { tex: '9 \\times 2 = 18', text: 'Find the area of the top bar with length times width. It is 9 wide and 2 tall, so it covers 18 squares.' },
         { tex: '3 \\times 4 = 12', text: 'Find the area of the stem, using the height we just worked out. It is 3 wide and 4 tall, so it covers 12.' },
         { tex: '18 + 12 = 30', text: 'Add the bar and the stem. They touch along one edge without overlapping, so the T has area 30.' },
@@ -919,7 +919,7 @@ export const G_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: trusting an unlabeled side',
       body: 'Don\'t guess a length because it "looks like 3." Every length you use must be given or computed from given sides — often by subtracting (whole side − known part). Label first, calculate second.',
-      art: composite([[70, 80], [230, 80], [230, 140], [330, 140], [330, 194], [70, 194]], { pieces: [{ x: 150, y: 70, label: 'given: 10', color: SKY }, { x: 280, y: 132, label: 'given: 4', color: SKY }, { x: 232, y: 168, label: 'this one: 10 − 4 = 6', color: ROSE }], title: 'A missing length is not a free length', caption: 'Unlabelled sides come from subtracting two labelled ones — never from guessing.' }),
+      art: composite([[70, 80], [230, 80], [230, 140], [330, 140], [330, 194], [70, 194]], { pieces: [{ x: 200, y: 214, label: 'given: 10', color: SKY }, { x: 280, y: 132, label: 'given: 4', color: SKY }, { x: 150, y: 70, label: 'this one: 10 − 4 = 6', color: ROSE }], title: 'A missing length is not a free length', caption: 'Unlabeled sides come from subtracting two labeled ones — never from guessing.' }),
     },
     {
       kind: 'challenge',
@@ -952,7 +952,7 @@ export const G_SLIDES: SlideBank = {
       body: 'Volume measures the space inside a box, counted in unit cubes. Multiply the three edges: length × width × height. The answer is in CUBIC units, like in³, cm³, or ft³.',
       why: 'The floor holds l × w cubes in one layer, and every layer is the same, so h layers hold h times as many. The unit is cubic because each little cube is 1 unit long, 1 unit wide and 1 unit tall, and inch × inch × inch is written in³.',
       formula: { tex: 'V = l \\times w \\times h', note: 'Three edge lengths multiplied together, every time.', parts: [{ sym: 'l \\times w', means: 'the floor area of one layer', tone: 'accent' }, { sym: 'h', means: 'how many of those layers stack up', tone: 'ok' }] },
-      art: prism('5', '3', '1', { layers: 1, inside: 'V = 15 cubic units', title: 'One layer of 15 cubes' }),
+      art: prism('5', '3', '1', { inside: 'V = 15 cubic units', title: 'One layer of 15 cubes' }),
     },
     {
       kind: 'concept',
@@ -1185,7 +1185,7 @@ export const G_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: the "negative distance"',
       body: 'Computing 2 − 7 = −5 and calling a side −5 long is the classic slip. A negative just means you flipped the subtraction order. Take the absolute value: the length is 5, full stop.',
-      art: numberLine(-3, 4, [{ at: 4, label: 'from here', color: SKY }, { at: -2, label: 'to here', color: EMR }], { span: { from: -2, to: 4, label: '6, not −6' }, caption: 'Subtracting the other way round flips the sign, but the gap on the line never changes.' }),
+      art: numberLine(0, 8, [{ at: 7, label: 'x = 7', color: SKY }, { at: 2, label: 'x = 2', color: EMR }], { span: { from: 2, to: 7, label: '5, not −5' }, caption: 'Subtracting the other way around flips the sign, but the gap on the line never changes.' }),
     },
     {
       kind: 'challenge',
@@ -1210,14 +1210,14 @@ export const G_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Wrap it up: surface area',
       body: 'Today you will compute surface area — the total area of every face of a prism — using nets. Cubes get a shortcut formula, and boxes get the three-pairs trick.',
-      art: boxNet({ top: '2 × 3', left: '4 × 3', front: '2 × 3', right: '4 × 3', back: '2 × 4', bottom: '2 × 4' }, { total: 'SA = 6 + 12 + 6 + 12 + 8 + 8 = 52', title: 'A 2 × 3 × 4 box, unfolded' }),
+      art: boxNet({ top: '2 × 3', left: '3 × 4', front: '2 × 4', right: '3 × 4', back: '2 × 4', bottom: '2 × 3' }, { total: 'SA = 6 + 12 + 8 + 12 + 8 + 6 = 52', title: 'A 2 × 3 × 4 box, unfolded' }),
     },
     {
       kind: 'concept',
       head: 'Nets show every face at once',
       body: 'A NET is the prism unfolded flat, like a cardboard box opened up. Every face becomes a rectangle you can see on paper. No face can hide from you in a net.',
       why: 'In a drawing of a box you can see only three faces and the other three are hidden. A net lays all of them flat, so you can count the rectangles and measure each with an ordinary area formula. A box always gives six rectangles in its net.',
-      art: boxNet({ top: 'top', left: 'left', front: 'front', right: 'right', back: 'back', bottom: 'bottom' }, { title: 'Nothing hidden round the back', caption: 'The two faces you cannot see in a drawing are the two people forget. A net shows all six.' }),
+      art: boxNet({ top: 'top', left: 'left', front: 'front', right: 'right', back: 'back', bottom: 'bottom' }, { title: 'Nothing hidden around the back', caption: 'The two faces you cannot see in a drawing are the two people forget. A net shows all six.' }),
     },
     {
       kind: 'concept',
@@ -1283,7 +1283,7 @@ export const G_SLIDES: SlideBank = {
         { tex: 'lw = 6,\\ lh = 8,\\ wh = 12', text: 'Find the three different face areas by multiplying pairs of edges: 2 × 3, 2 × 4 and 3 × 4.' },
         { tex: '6 + 8 + 12 = 26', text: 'Add one of each kind. This is the area of half of the box, because every face has a twin on the other side.' },
         { tex: '2 \\times 26', text: 'Double the sum to count each twin. The top matches the bottom, the front matches the back, and the sides match.' },
-        { tex: '2 \\times 26 = 52', text: 'Multiply to finish. This agrees with the net, where the six faces 6, 12, 6, 12, 8 and 8 add up to 52.' },
+        { tex: '2 \\times 26 = 52', text: 'Multiply to finish. This agrees with the net, where the six faces 6, 12, 8, 12, 8 and 6 add up to 52.' },
       ], answer: '52\\text{ square units}' },
     },
     {
@@ -1310,7 +1310,7 @@ export const G_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: six faces, not a formula',
-      body: 'Find the surface area of a 2 × 5 × 6 prism by writing out the six faces in three pairs, not by memorising a formula.',
+      body: 'Find the surface area of a 2 × 5 × 6 prism by writing out the six faces in three pairs, not by memorizing a formula.',
       steps: { steps: [
         { tex: '2(2 \\times 5) = 20', text: 'The 2 by 5 faces come in a pair. Each has area 10, and there are two of them, so together they give 20.' },
         { tex: '2(5 \\times 6) = 60', text: 'The 5 by 6 faces come in a pair. Each has area 30, and there are two of them, so together they give 60.' },
@@ -1328,14 +1328,14 @@ export const G_SLIDES: SlideBank = {
     },
     {
       kind: 'challenge',
-      head: 'Extra credit: cube surface',
-      body: 'Find the surface area of a cube with edge 4. Use the cube shortcut and then check it with a different method.',
+      head: 'Extra credit: surface to volume',
+      body: 'A cube has a surface area of 150 square units. What is its volume? You cannot jump straight there, so find the edge first.',
       steps: { steps: [
-        { tex: '\\text{face} = 4 \\times 4 = 16', text: 'Find the area of one face. Every face of a cube is a square with side 4, so each covers 16 unit squares.' },
-        { tex: '6 \\times 16', text: 'A cube has six faces and they all match, so multiply one face area by 6 instead of adding the same number six times.' },
-        { tex: '6 \\times 16 = 96', text: 'Work out the product: 6 times 10 is 60 and 6 times 6 is 36, so the total is 96, in square units.' },
-        { tex: '2(16 + 16 + 16) = 96', text: 'Check with the three-pairs method. A cube has three matching face types, all 16, and doubling their sum gives 96 again.' },
-      ], answer: '96\\text{ square units}' },
+        { tex: '150 \\div 6 = 25', text: 'A cube has six equal faces, so divide the surface area by 6. One face has an area of 25 square units.' },
+        { tex: '5 \\times 5 = 25', text: 'Each face is a square, so ask which number times itself makes 25. That is 5, so the edge of the cube is 5.' },
+        { tex: 'V = 5 \\times 5 \\times 5', text: 'Now you know the edge, so you can use the volume formula. Volume multiplies the edge three times, once for each direction.' },
+        { tex: '25 \\times 5 = 125', text: 'Multiply to finish. The surface is 150 square units and the volume is 125 cubic units, two different measures of the same cube.' },
+      ], answer: '125\\text{ cubic units}' },
     },
     { kind: 'summary', head: 'Every face counts', body: 'Unfold the prism into a net and add up ALL the face areas, in square units. Cube: SA = 6s². Box: find the three different faces, add, then double. Wrapping = surface area; filling = volume.' },
   ],

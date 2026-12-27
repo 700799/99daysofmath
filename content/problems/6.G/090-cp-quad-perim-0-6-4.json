@@ -40,11 +40,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Check the answer",
+      "title": "Walk around the corners",
       "steps": [
-        "Check by walking once around the rectangle, starting and ending at $(0, 0)$.",
-        "The four sides in order are $6$, $4$, $6$ and $4$ units long.",
-        "Their sum is $6 + 4 + 6 + 4 = 20$, which agrees with the perimeter of $20$ units."
+        "Start at $(0, 0)$. Walking to $(6, 0)$ is $6$ units, and going up to $(6, 4)$ is $4$ more, which makes $10$.",
+        "The other two sides match these two, so the second half of the walk is also $10$ units.",
+        "The full trip is $10 + 10 = 20$, so the perimeter is $20$ units."
       ]
     }
   ],

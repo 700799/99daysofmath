@@ -14,7 +14,8 @@
     "5*(40-9)",
     "5 × (40 - 9)",
     "(40 - 9) x 5",
-    "5(40-9)"
+    "5(40-9)",
+    "5x(40-9)"
   ],
   "acceptanceMode": "normalized",
   "hint": "Read the phrase \"subtract nine from forty\" carefully. Which number is written first in that subtraction?",

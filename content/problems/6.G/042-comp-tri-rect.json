@@ -49,7 +49,7 @@
   "estimatedSeconds": 75,
   "diagram": {
     "kind": "inline-svg",
-    "alt": "Triangle with base 6 and height 3",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 292 184\" role=\"img\"><polygon points=\"38,146 254,146 124.4,38\" fill=\"#A7F3D0\" stroke=\"#10B981\" stroke-width=\"3\"/><line x1=\"124.4\" y1=\"38\" x2=\"124.4\" y2=\"146\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><g font-family=\"Nunito, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"146\" y=\"168\">b = 6</text><text x=\"163.28\" y=\"97\">h = 3</text></g></svg>"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"132.9\" y=\"137.1\" width=\"94.3\" height=\"62.9\" fill=\"#F59E0B1e\" stroke=\"#F59E0B\" stroke-width=\"2.6\"/><polygon points=\"132.9,137.1 227.1,137.1 180,90\" fill=\"#0EA5E91e\" stroke=\"#0EA5E9\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"180\" y1=\"137.1\" x2=\"180\" y2=\"90\" stroke=\"#10B981\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"220\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"middle\">6</text><text x=\"122.9\" y=\"172.6\" font-size=\"13\" font-weight=\"700\" fill=\"#F59E0B\" text-anchor=\"end\">4</text><text x=\"192\" y=\"117.6\" font-size=\"12\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">3</text><text x=\"180\" y=\"34\" font-size=\"14\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">total area = ?</text></svg>",
+    "alt": "A 6 by 4 rectangle with a triangle of base 6 and height 3 on top"
   }
 }

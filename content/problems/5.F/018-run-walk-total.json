@@ -29,7 +29,7 @@
     },
     {
       "level": "reveal",
-      "text": "$\\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12} = 1\\frac{5}{12}$, so Maya travelled $1\\frac{5}{12}$ miles in all."
+      "text": "$\\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12} = 1\\frac{5}{12}$, so Maya traveled $1\\frac{5}{12}$ miles in all."
     }
   ],
   "explanation": [
@@ -40,10 +40,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Estimate first",
+      "title": "Subtract what is missing from 2",
       "steps": [
-        "$\\frac{2}{3}$ and $\\frac{3}{4}$ are each a bit less than $1$.",
-        "So the total should be a bit less than $2$ — and $1\\frac{5}{12}$ fits."
+        "Each distance is a little less than a whole mile: $\\frac{2}{3}$ is $\\frac{1}{3}$ short of $1$, and $\\frac{3}{4}$ is $\\frac{1}{4}$ short of $1$.",
+        "Together the missing parts are $\\frac{1}{3} + \\frac{1}{4} = \\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$ of a mile.",
+        "Take that away from $2$ whole miles: $2 - \\frac{7}{12} = 1\\frac{5}{12}$ miles."
       ]
     }
   ],

@@ -58,7 +58,8 @@
       "title": "Why the others are wrong",
       "steps": [
         "$34.5$ uses only one decimal place, and $0.345$ uses three.",
-        "$345$ uses none at all, which would mean multiplying two numbers near $2$ and getting three hundred."
+        "$345$ uses none at all, which would mean multiplying two numbers near $2$ and getting three hundred.",
+        "$2.3 \\times 1.5$ is a little more than $2 \\times 1.5 = 3$, so only $3.45$, choice C, is the right size."
       ]
     }
   ],

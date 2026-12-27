@@ -13,7 +13,7 @@
     "8,24"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Find the pair with $x = 4$ first. In Pattern A, $4$ is the 3rd number; the 3rd number of Pattern B is $12$, so that pair is $(4, 12)$. Do the same hunt for $x = 8$.",
+  "hint": "The $x$-coordinates come from Pattern A, so find where $8$ sits in Pattern A.",
   "hints": [
     {
       "level": "nudge",

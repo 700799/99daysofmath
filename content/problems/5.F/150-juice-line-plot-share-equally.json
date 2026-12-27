@@ -41,10 +41,12 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Use twelfths of a cup… or just check it",
+      "title": "Level out the cups",
       "steps": [
-        "If every cup ends with $\\frac{1}{4}$, then $6 \\times \\frac{1}{4} = \\frac{6}{4} = 1\\frac{1}{2}$ cups.",
-        "That matches the total we found, so $\\frac{1}{4}$ cup each is right."
+        "Three cups already hold $\\frac{1}{4}$ cup, which is $\\frac{2}{8}$, so leave them alone.",
+        "The fullest cup holds $\\frac{1}{2} = \\frac{4}{8}$. Pour $\\frac{1}{8}$ from it into each of the two cups that hold only $\\frac{1}{8}$.",
+        "Now those two cups hold $\\frac{2}{8}$ each, and the full one has $\\frac{4}{8} - \\frac{2}{8} = \\frac{2}{8}$ left.",
+        "Every cup holds $\\frac{2}{8} = \\frac{1}{4}$ cup, so that is the equal share."
       ]
     },
     {

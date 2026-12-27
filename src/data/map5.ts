@@ -219,14 +219,14 @@ export function map5Band(rit: number): Map5Band {
       label: 'On track, upper half',
       tone: 'ok',
       blurb:
-        'At or above a typical spring score for 5th grade. Keep the weakest strand below from slipping and this holds through the spring test.',
+        'Around or above where a typical 5th grader sits in the middle of the year. Scores usually keep rising until spring, so keep the weakest strand below growing too.',
     };
   if (rit >= 198)
     return {
       label: 'On track',
       tone: 'accent',
       blurb:
-        'Right around where a typical 5th grader sits during the year. The fastest gains now come from your weakest strand, not from more of what you already know.',
+        'Close to where a typical 5th grader sits early in the year. The fastest gains now come from your weakest strand, not from more of what you already know.',
     };
   if (rit >= 188)
     return {

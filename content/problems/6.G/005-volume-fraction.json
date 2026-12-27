@@ -3,70 +3,70 @@
   "domain": "6.G",
   "unit": 2,
   "orderInUnit": 1,
-  "standard": "6.G.A.2",
+  "standard": "6.G.A.3",
   "difficulty": 3,
-  "prompt": "A rectangular box has length $\\frac{1}{2}$ ft, width $\\frac{1}{2}$ ft, and height $\\frac{1}{2}$ ft. What is its **volume** in cubic feet?",
+  "prompt": "A rectangle has corners at $(0, 0)$, $\\left(\\frac{3}{4}, 0\\right)$, $\\left(\\frac{3}{4}, \\frac{1}{2}\\right)$ and $\\left(0, \\frac{1}{2}\\right)$. What is its **area** in square units?",
   "answerType": "fraction",
-  "primaryAnswer": "1/8",
+  "primaryAnswer": "3/8",
   "alternativeAnswers": [
-    "0.125"
+    "0.375"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Volume is still length times width times height when the sides are fractions. How do you multiply fractions together?",
+  "hint": "Fraction coordinates work just like whole ones. Which numbers tell you how wide and how tall the rectangle is?",
   "explanation": [
-    "The volume of a box is length times width times height, and this rule also holds for fraction side lengths.",
-    "Write the product with the given sides: $V = \\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2}$.",
-    "To multiply fractions, multiply the numerators: $1 \\times 1 \\times 1 = 1$.",
-    "Then multiply the denominators to get the bottom of the answer: $2 \\times 2 \\times 2 = 8$.",
-    "The volume is $\\frac{1}{8}$ cubic foot, which makes sense because $8$ of these small boxes fill a $1$ ft cube."
+    "The bottom side runs from $(0, 0)$ to $\\left(\\frac{3}{4}, 0\\right)$. Only $x$ changes, so the width is $\\frac{3}{4} - 0 = \\frac{3}{4}$.",
+    "The left side runs from $(0, 0)$ to $\\left(0, \\frac{1}{2}\\right)$. Only $y$ changes, so the height is $\\frac{1}{2} - 0 = \\frac{1}{2}$.",
+    "The area of a rectangle is width times height, which gives $\\frac{3}{4} \\times \\frac{1}{2}$.",
+    "Multiply the tops and multiply the bottoms: $\\frac{3 \\times 1}{4 \\times 2} = \\frac{3}{8}$.",
+    "The area is $\\frac{3}{8}$ square unit, which is less than $1$ because both sides are shorter than $1$ unit."
   ],
   "alternativeExplanations": [
     {
-      "title": "As $\\left(\\frac{1}{2}\\right)^3$",
+      "title": "Cut up a unit square",
       "steps": [
-        "All three sides have the same length, so the volume is $\\frac{1}{2}$ used as a factor three times: $\\left(\\frac{1}{2}\\right)^3$.",
-        "Cube the top and the bottom of the fraction separately: $\\frac{1^3}{2^3} = \\frac{1 \\times 1 \\times 1}{2 \\times 2 \\times 2}$.",
-        "That works out to $\\frac{1}{8}$, so the volume of the box is $\\frac{1}{8}$ cubic foot."
+        "Start with the unit square whose corners are $(0, 0)$, $(1, 0)$, $(1, 1)$ and $(0, 1)$. Its area is $1$.",
+        "Cut it into $4$ equal columns and $2$ equal rows, which makes $4 \\times 2 = 8$ equal boxes.",
+        "The rectangle covers $3$ of the columns and $1$ of the rows, so it covers $3 \\times 1 = 3$ boxes.",
+        "Three boxes out of eight is $\\frac{3}{8}$ of the unit square, so the area is $\\frac{3}{8}$ square unit."
       ]
     },
     {
-      "title": "Fill a one-foot cube",
+      "title": "Use decimals",
       "steps": [
-        "Picture a larger cube that is $1$ ft on every edge, which has a volume of $1$ cubic foot.",
-        "Two of the small boxes fit along each edge, because $\\frac{1}{2} + \\frac{1}{2} = 1$.",
-        "So the large cube holds $2 \\times 2 \\times 2 = 8$ small boxes with no space left over.",
-        "Eight equal boxes share $1$ cubic foot, so each one has a volume of $\\frac{1}{8}$ cubic foot."
+        "Write the side lengths as decimals: the width is $0.75$ and the height is $0.5$.",
+        "Multiplying by $0.5$ means taking half, and half of $0.75$ is $0.375$.",
+        "As a fraction, $0.375 = \\frac{375}{1000} = \\frac{3}{8}$, so the area is $\\frac{3}{8}$ square unit."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "volume",
-    "fractional-sides"
+    "coordinate-plane",
+    "area",
+    "fractions"
   ],
   "estimatedSeconds": 70,
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try whole numbers first: a box that is $2$ by $2$ by $2$ has volume $2 \\times 2 \\times 2 = 8$. Fractions follow the same rule."
+      "text": "Try whole numbers first: corners at $(0, 0)$, $(3, 0)$, $(3, 2)$ and $(0, 2)$ make a rectangle $3$ wide and $2$ tall, so its area is $3 \\times 2 = 6$. Fractions follow the same plan."
     },
     {
       "level": "nudge",
-      "text": "Volume is still length times width times height when the sides are fractions. How do you multiply fractions together?"
+      "text": "Fraction coordinates work just like whole ones. Which numbers tell you how wide and how tall the rectangle is?"
     },
     {
       "level": "guide",
-      "text": "Set up $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2}$. Multiply the three numerators together, then multiply the three denominators together."
+      "text": "The width is $\\frac{3}{4} - 0 = \\frac{3}{4}$ and the height is $\\frac{1}{2} - 0 = \\frac{1}{2}$. Multiply the two lengths: tops with tops and bottoms with bottoms."
     },
     {
       "level": "reveal",
-      "text": "The numerators give $1$ and the denominators give $8$, so the volume is $\\frac{1}{8}$ cubic foot."
+      "text": "$\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$, so the area of the rectangle is $\\frac{3}{8}$ square unit."
     }
   ],
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"94.8,80 155.3,36 265.3,36 204.8,80\" fill=\"#F59E0B10\" stroke=\"#F59E0B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"204.8,80 265.3,36 265.3,146 204.8,190\" fill=\"#F59E0B18\" stroke=\"#F59E0B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"94.8,190 204.8,190 204.8,80 94.8,80\" fill=\"#F59E0B26\" stroke=\"#F59E0B\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><line x1=\"155.3\" y1=\"146\" x2=\"155.3\" y2=\"36\" stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/><line x1=\"155.3\" y1=\"146\" x2=\"265.3\" y2=\"146\" stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/><line x1=\"94.8\" y1=\"190\" x2=\"155.3\" y2=\"146\" stroke=\"#F59E0B\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/><text x=\"149.8\" y=\"214\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">½ ft</text><text x=\"180\" y=\"40\" font-size=\"15\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">V = ?</text></svg>",
-    "alt": "A cube with edge ½ ft"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.8\"/><line x1=\"105\" y1=\"40\" x2=\"105\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"105\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">1/4</text><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"150\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">1/2</text><line x1=\"195\" y1=\"40\" x2=\"195\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"195\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">3/4</text><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"240\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">1</text><line x1=\"60\" y1=\"220\" x2=\"240\" y2=\"220\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.8\"/><line x1=\"60\" y1=\"130\" x2=\"240\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"50\" y=\"134\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\">1/2</text><line x1=\"60\" y1=\"40\" x2=\"240\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/><text x=\"50\" y=\"44\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"end\">1</text><text x=\"50\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">0</text><rect x=\"60\" y=\"130\" width=\"135\" height=\"90\" fill=\"#F59E0B26\" stroke=\"#F59E0B\" stroke-width=\"2.6\"/><circle cx=\"60\" cy=\"220\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"195\" cy=\"220\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"195\" cy=\"130\" r=\"5\" fill=\"#F59E0B\"/><circle cx=\"60\" cy=\"130\" r=\"5\" fill=\"#F59E0B\"/><text x=\"127.5\" y=\"180\" font-size=\"14\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">area = ?</text></svg>",
+    "alt": "A rectangle on a grid from 0 to three fourths across and from 0 to one half up"
   }
 }

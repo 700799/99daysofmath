@@ -34,8 +34,9 @@
     {
       "title": "A picture for it",
       "steps": [
-        "Imagine $36$ trading cards, $12$ given away, and the rest split among $4$ friends.",
-        "$24$ cards split $4$ ways gives each friend $6$ cards."
+        "Imagine you have $36$ trading cards and give $12$ of them away, so $36 - 12 = 24$ cards are left.",
+        "Split those $24$ cards equally among $4$ friends, and each friend gets $24 \\div 4 = 6$ cards.",
+        "The story matches the expression step by step, so $(36 - 12) \\div 4 = 6$."
       ]
     }
   ],
