@@ -53,7 +53,7 @@
         "The point $(5, -3)$ is $5$ steps right and $3$ steps below the x-axis.",
         "The x-axis is a flat mirror, so the point jumps to $3$ steps above it and stays $5$ steps right: $(5, 3)$.",
         "The y-axis is an upright mirror, so the point jumps to $5$ steps left of it and stays $3$ steps up: $(-5, 3)$.",
-        "The final coordinates are $(-5, 3)$."
+        "Both mirrors are done: the point is now $5$ steps left and $3$ steps up, which is $(-5, 3)$."
       ]
     },
     {

@@ -44,7 +44,7 @@ const H = 720;
 
 // ── which slides make the video ─────────────────────────────────────────────
 // A deck runs 12–22 slides; read aloud at a child's pace that is ten minutes,
-// and the player does not let anyone skip ahead. The video keeps the spine of
+// and longer than most students will watch. The video keeps the spine of
 // the lesson (the goal, the key ideas, two worked examples, one trap, the
 // summary), preferring the slides that carry a drawing.
 

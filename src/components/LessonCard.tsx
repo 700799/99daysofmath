@@ -462,12 +462,12 @@ function VideoPage({
 }) {
   return (
     <div>
-      <PageTitle eyebrow="Animation" title={title} />
+      <PageTitle eyebrow="Video" title={title} />
       <div className="mt-3">
         <LessonVideo src={src} title={title} objective={objective} points={points} />
       </div>
       <p className="text-xs text-ink-muted text-center mt-2">
-        Tap to watch the animation full-screen — with the key idea beside it.
+        Plays full screen, with no sound. Pause or skip between parts whenever you like.
       </p>
     </div>
   );

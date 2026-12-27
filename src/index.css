@@ -279,3 +279,7 @@ ol.steps,
 
 /* A letter with a bar or hat: one font for both, so the mark sits on top. */
 .marked { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif; white-space: nowrap; }
+/* The outline matches the tinted card a drawing sits on. */
+.bg-accent-soft { --art-ground: var(--accent-soft); }
+.bg-ok-soft { --art-ground: var(--ok-soft); }
+.bg-warn-soft { --art-ground: var(--warn-soft); }
