@@ -203,7 +203,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'trap',
       head: 'Keep the order the same',
-      body: 'If you subtract the second point from the first on top, do it on the bottom too. Mixing the orders flips the sign of the slope, and the wrong sign is always one of the choices.',
+      body: 'If you subtract the second point from the first on top, do it on the bottom too. Mixing the orders flips the sign of the slope, and the wrong sign is often one of the choices.',
       compare: {
         cols: [
           { title: 'Mixed order', tex: '\\frac{17 - 5}{2 - 6} = -3', lines: ['Top and bottom disagree'], tone: 'bad' },
@@ -288,7 +288,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       head: 'Picture it first: ticket sales',
       body: 'Adult tickets are $12, child tickets $8, and the sales total was $480. Write the equation, then sketch it by finding where it meets the axes.',
       art: plotGrid([{ x: 40, y: 0, label: '(40, 0)', color: SKY }, { x: 0, y: 60, label: '(0, 60)', color: ROSE }], { join: true, range: { x: [0, 50], y: [0, 75] }, xLabel: 'adults', title: 'Every mix that makes $480', caption: 'Standard form is how a total of two kinds of things is written.' }),
-      steps: { steps: [{ tex: '12a + 8c = 480', text: 'Add up the money. 12 dollars for each of a adult tickets plus 8 dollars for each of c child tickets makes 480. That is standard form, the usual way to write a total.' }, { tex: 'a = 0:\\; 8c = 480,\\; c = 60', text: 'Find one end of the line by covering a. If no adults came, all 480 dollars came from children, so 480 ÷ 8 gives 60 child tickets. That is the point (0, 60).' }, { tex: 'c = 0:\\; 12a = 480,\\; a = 40', text: 'Cover c to find the other end. If no children came, 480 ÷ 12 gives 40 adult tickets, the point (40, 0).' }, { tex: 'a = 20:\\; 240 + 8c = 480,\\; c = 30', text: 'Every point on the line between them is a valid mix. For example, 20 adults bring in 240 dollars, leaving 240 for children, which is 30 tickets. Check: 12(20) + 8(30) = 480.' }], answer: '12a + 8c = 480' },
+      steps: { steps: [{ tex: '12a + 8c = 480', text: 'Add up the money. 12 dollars for each of a adult tickets plus 8 dollars for each of c child tickets makes 480. That is standard form, the usual way to write a total.' }, { tex: 'a = 0:\\; 8c = 480,\\; c = 60', text: 'Find one end of the line by covering a. If no adults came, all 480 dollars came from children, so 480 ÷ 8 gives 60 child tickets. That is the point (0, 60).' }, { tex: 'c = 0:\\; 12a = 480,\\; a = 40', text: 'Cover c to find the other end. If no children came, 480 ÷ 12 gives 40 adult tickets, the point (40, 0).' }, { tex: 'a = 20:\\; 240 + 8c = 480,\\; c = 30', text: 'Every whole-number point on the line between them is a valid mix. For example, 20 adults bring in 240 dollars, leaving 240 for children, which is 30 tickets. Check: 12(20) + 8(30) = 480.' }], answer: '12a + 8c = 480' },
     },
     {
       kind: 'example',
@@ -525,7 +525,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'trap',
       head: 'Dividing by a negative flips the sign',
-      body: 'This is the most common inequality mistake on the test. The wrong answer, with the sign unflipped, is always one of the choices.',
+      body: 'This is the most common inequality mistake on the test. The wrong answer, with the sign unflipped, is often one of the choices.',
       compare: {
         cols: [
           { title: 'Forgot to flip', tex: '-3x > 12 \\Rightarrow x > -4', lines: ['Kept the old direction'], tone: 'bad' },
@@ -582,7 +582,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       head: 'Fractional exponents are roots',
       body: 'The bottom of a fractional exponent is a root and the top is a power. So x to the 1/2 is the square root of x, and 8 to the 2/3 is the cube root of 8, squared: 4.',
       formula: { tex: 'x^{\\frac{m}{n}} = \\sqrt[n]{x^m}', note: 'Denominator is the root, numerator is the power.', parts: [{ sym: 'n', means: 'the root: 2 is square root, 3 is cube root', tone: 'accent' }, { sym: 'm', means: 'the power the result is raised to', tone: 'ok' }] },
-      why: 'The exponent rules have to keep working. If x^(1/2) times itself follows the add rule, it gives x^(1/2 + 1/2) = x¹, so x^(1/2) is a number whose square is x, which is the square root. In the same way x^(1/3) cubed is x, so it is a cube root, and the top number m just raises the root to a power.',
+      why: 'The exponent rules have to keep working. If x^(1/2) times itself follows the add rule, it gives x^(1/2 + 1/2) = x¹, so x^(1/2) is a number whose square is x, which is the square root. In the same way x^(1/3) cubed is x, so it is a cube root, and the top number m just raises the root to a power. To simplify a root like √50, pull out the largest perfect square: √50 = √25 · √2 = 5√2.',
     },
     {
       kind: 'example',
@@ -608,7 +608,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       head: 'Difference of squares: x² − 49',
       body: 'Factor x² − 49. Both terms are perfect squares and there is a minus between them, which is a special pattern you can recognize.',
       art: areaModel([{ label: 'x', w: 2 }, { label: '+7', w: 1.3 }], [{ label: 'x', h: 1.4 }, { label: '−7', h: 1 }], [['x²', '7x'], ['−7x', '−49']], { title: '(x − 7)(x + 7)', total: '7x and −7x cancel', caption: 'Only x² and −49 survive.' }),
-      steps: { steps: [{ tex: 'x^2 - 49 = x^2 - 7^2', text: 'Spot the pattern. x² is a perfect square and 49 is 7², with a minus between them.' }, { tex: 'a^2 - b^2 = (a - b)(a + b)', text: 'Use the difference-of-squares rule with a = x and b = 7. It works for any two squares being subtracted.' }, { tex: '(x - 7)(x + 7) = x^2 + 7x - 7x - 49', text: 'Check by multiplying out. The two middle terms, +7x and −7x, are opposites and cancel, which is why the rule only works with a minus.' }, { tex: '= x^2 - 49', text: 'Only the first and last terms survive, which matches the original. A quick test at x = 2: x² − 49 is −45 and (−5)(9) is also −45.' }], answer: '(x - 7)(x + 7)' },
+      steps: { steps: [{ tex: 'x^2 - 49 = x^2 - 7^2', text: 'Spot the pattern. x² is a perfect square and 49 is 7², with a minus between them.' }, { tex: 'a^2 - b^2 = (a - b)(a + b)', text: 'Use the difference-of-squares rule with a = x and b = 7. It works for any two squares being subtracted.' }, { tex: '(x - 7)(x + 7) = x^2 + 7x - 7x - 49', text: 'Check by multiplying out. The two middle terms, +7x and −7x, are opposites and cancel, which is why the rule only works with a minus.' }, { tex: '= x^2 - 49', text: 'Only the first and last terms survive, which matches the original. A quick test at x = 2: x² − 49 is −45 and (−5)(9) is also −45. Factoring also simplifies fractions: (x² − 49)/(x − 7) is x + 7 when x is not 7, because the shared factor cancels.' }], answer: '(x - 7)(x + 7)' },
     },
     {
       kind: 'example',
@@ -629,7 +629,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       head: 'Plug in a number to check',
       body: 'Choose a small number that is not 0 or 1 — those hide differences. Evaluate the original and each choice. The one that matches is equivalent. It takes seconds and avoids algebra slips.',
       art: flow([{ label: 'Pick x = 2 or 3', color: SKY }, { label: 'Evaluate the original', color: AMB }, { label: 'Keep the choice that matches', color: EMR }], { title: 'The plug-in check', caption: 'Avoid 0 and 1 — too many expressions agree there.' }),
-      why: 'Two expressions are equivalent only if they match for every x, so any single number should give the same value in both, and a mismatch exposes a wrong choice immediately. 0 and 1 are weak tests because 0 to any power is 0 and 1 to any power is 1, so many different powers agree there.',
+      why: 'Two expressions are equivalent only if they match for every x, so any single number should give the same value in both, and a mismatch exposes a wrong choice immediately. 0 and 1 are weak tests because 0 to any positive power is 0 and 1 to any power is 1, so many different powers agree there.',
     },
     {
       kind: 'trap',

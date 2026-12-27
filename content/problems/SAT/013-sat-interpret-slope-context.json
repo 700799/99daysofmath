@@ -15,21 +15,21 @@
     },
     {
       "id": "B",
+      "label": "The number of hours included in the base charge",
+      "correct": false
+    },
+    {
+      "id": "C",
       "label": "The cost per hour of work",
       "correct": true
     },
     {
-      "id": "C",
-      "label": "The total cost of a one-hour job",
-      "correct": false
-    },
-    {
       "id": "D",
-      "label": "The number of hours included in the base charge",
+      "label": "The total cost of a one-hour job",
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The number attached to $t$ is a *rate*. Ask what units it must carry.",
@@ -52,7 +52,7 @@
   "explanation": [
     "In a linear model, the coefficient of the variable is the slope, and the slope is always a rate: output units per input unit.",
     "Here the output is dollars and the input is hours, so $32$ is measured in dollars per hour — the cost of each additional hour.",
-    "The constant $150$ is what you pay when $t = 0$: the fixed charge. Choice C is the trap — a one-hour job costs $32 + 150 = \\$182$, not $\\$32$."
+    "The constant $150$ is what you pay when $t = 0$: the fixed charge. Choice D is the trap — a one-hour job costs $32 + 150 = \\$182$, not $\\$32$."
   ],
   "alternativeExplanations": [
     {
@@ -60,7 +60,7 @@
       "steps": [
         "Work out the cost for $3$ hours and for $4$ hours: $C(3) = 32(3) + 150 = 246$ and $C(4) = 32(4) + 150 = 278$.",
         "One extra hour of work raised the bill by $278 - 246 = 32$ dollars.",
-        "So $32$ is what each additional hour costs, the cost per hour of work, which is choice B."
+        "So $32$ is what each additional hour costs, the cost per hour of work, which is choice C."
       ]
     }
   ],

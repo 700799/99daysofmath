@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
-      "label": "$2\\pi$",
+      "label": "$36\\pi$",
       "correct": false
     },
     {
       "id": "B",
-      "label": "$6\\pi$",
-      "correct": true
-    },
-    {
-      "id": "C",
       "label": "$12\\pi$",
       "correct": false
     },
     {
+      "id": "C",
+      "label": "$6\\pi$",
+      "correct": true
+    },
+    {
       "id": "D",
-      "label": "$36\\pi$",
+      "label": "$2\\pi$",
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A sector is a slice of the circle. The central angle tells you what fraction of the full area the slice covers.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "One sixth of $36\\pi$ is $6\\pi$, so the area of the sector is $6\\pi$, which is choice B."
+      "text": "One sixth of $36\\pi$ is $6\\pi$, so the area of the sector is $6\\pi$, which is choice C."
     }
   ],
   "learningObjective": "Compute a sector area as a fraction of the circle area.",
@@ -52,7 +52,7 @@
   "explanation": [
     "The central angle is $\\dfrac{60}{360} = \\dfrac{1}{6}$ of a full turn, so the sector is one sixth of the circle.",
     "The area of the full circle is $\\pi r^2 = \\pi(6)^2 = 36\\pi$.",
-    "One sixth of that area is $\\tfrac{1}{6}(36\\pi) = 6\\pi$, so the sector area is choice B."
+    "One sixth of that area is $\\tfrac{1}{6}(36\\pi) = 6\\pi$, so the sector area is choice C."
   ],
   "alternativeExplanations": [
     {
@@ -60,7 +60,7 @@
       "steps": [
         "A sector is a pie slice — a two-dimensional region measured in square units.",
         "An arc is just the curved edge — a one-dimensional length.",
-        "Here the arc would be $\\tfrac{1}{6}(12\\pi) = 2\\pi$, which is choice A. Both appear among the choices deliberately."
+        "Here the arc would be $\\tfrac{1}{6}(12\\pi) = 2\\pi$, which is choice D. Both appear among the choices deliberately."
       ]
     }
   ],

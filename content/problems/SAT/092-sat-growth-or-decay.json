@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "The quantity decreases by 15% each period",
-      "correct": true
+      "label": "The quantity increases by 85% each period",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,16 +20,16 @@
     },
     {
       "id": "C",
-      "label": "The quantity increases by 85% each period",
+      "label": "The quantity decreases by 500 each period",
       "correct": false
     },
     {
       "id": "D",
-      "label": "The quantity decreases by 500 each period",
-      "correct": false
+      "label": "The quantity decreases by 15% each period",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The base $0.85$ is less than $1$, so this is decay. But by how much?",

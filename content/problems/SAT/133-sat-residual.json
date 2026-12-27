@@ -38,7 +38,7 @@
       "steps": [
         "Positive residual: the actual value is above the line, so the model under-predicted.",
         "Negative residual: the point is below the line, so the model over-predicted.",
-        "Computing predicted minus actual reverses the sign and gives $-4$ — which will be an answer choice."
+        "Computing predicted minus actual reverses the sign and gives $-4$ — which wrongly says the point is below the line."
       ]
     }
   ],

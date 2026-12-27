@@ -151,9 +151,11 @@ export const SAT_LESSONS: Lesson[] = [
     objective: 'Rewrite expressions with exponent rules, factoring, and radicals.',
     concept: [
       'Same base: MULTIPLY → ADD exponents (x³ · x⁴ = x⁷). DIVIDE → SUBTRACT (x⁶ ÷ x² = x⁴). POWER of a power → MULTIPLY ((x²)³ = x⁶).',
-      'A NEGATIVE exponent means reciprocal: x⁻² = 1/x². A zero exponent gives 1.',
+      'A NEGATIVE exponent means reciprocal: x⁻² = 1/x². A zero exponent gives 1. Both need a nonzero base.',
       'A FRACTIONAL exponent is a root: x^(1/2) = √x and x^(3/2) = (√x)³.',
       'FACTORING undoes distributing: pull out the greatest common factor first, then look for patterns like a² − b² = (a − b)(a + b).',
+      'SIMPLIFY A RADICAL by pulling out the largest perfect square factor: √50 = √25 · √2 = 5√2.',
+      'SIMPLIFY A FRACTION by factoring first, then cancelling a shared FACTOR, never a single term: (x² − 4)/(x + 2) = (x + 2)(x − 2)/(x + 2) = x − 2, for x ≠ −2.',
       'PRO MOVE — to check two expressions are equivalent, plug in a test number like x = 2 into both. Different values means not equivalent.',
     ],
     examples: [
@@ -179,7 +181,8 @@ export const SAT_LESSONS: Lesson[] = [
     objective: 'Solve quadratics by factoring or formula, and count real solutions with the discriminant.',
     concept: [
       'Set the quadratic EQUAL TO ZERO first: ax² + bx + c = 0.',
-      'FACTOR when you can: find two numbers that multiply to c and add to b. Then each factor = 0 (zero-product rule).',
+      'FACTOR when you can. If a = 1, find two numbers that multiply to c and add to b. Then each factor = 0 (zero-product rule).',
+      'If a is not 1, try factors like (2x + ?)(x + ?) and check the middle term: 2x² + 5x − 3 = (2x − 1)(x + 3), because 6x − x = 5x.',
       'The QUADRATIC FORMULA always works: x = (−b ± √(b² − 4ac)) ÷ 2a.',
       'The DISCRIMINANT b² − 4ac counts real solutions: positive → two, zero → one, negative → none.',
       'PRO MOVE — the sum of the solutions is −b/a and the product is c/a. A "sum of solutions" question needs no solving at all.',
@@ -232,12 +235,14 @@ export const SAT_LESSONS: Lesson[] = [
   // ---------------- SAT Unit 9 — Nonlinear systems, polynomials, rational equations ----------------
   {
     domain: 'SAT', unit: 9, title: 'Nonlinear systems, polynomials, and rational equations',
-    objective: 'Find where a line meets a curve, use the Factor Theorem, and solve equations with x in a denominator.',
+    objective: 'Find where a line meets a curve, use the Factor Theorem, and solve equations with x in a denominator or under a square root.',
     concept: [
       'A LINE AND A PARABOLA can meet 0, 1, or 2 times. Set the two expressions equal and solve the quadratic.',
-      'FACTOR THEOREM: if p(a) = 0, then (x − a) is a factor of p(x) — and a zero of the graph.',
+      'FACTOR THEOREM: if p(a) = 0, then (x − a) is a factor of p(x), and the graph meets the x-axis at x = a.',
       'REMAINDER THEOREM: dividing p(x) by (x − a) leaves remainder p(a).',
+      'DIVIDE OUT a known factor to finish a cubic: x³ − 4x² + x + 6 = (x − 2)(x² − 2x − 3) = (x − 2)(x − 3)(x + 1). When polynomials multiply, their DEGREES add.',
       'RATIONAL EQUATIONS: multiply every term by the common denominator to clear fractions — then CHECK for values that make a denominator zero.',
+      'RADICAL EQUATIONS: square both sides to remove the root, then CHECK every answer. √x = x − 2 leads to x = 1 and x = 4, but only x = 4 works in the original.',
       'PRO MOVE — a factor (x − 3) means a zero at x = 3, and a zero at x = −2 means a factor (x + 2). Read one straight off the other.',
     ],
     examples: [
@@ -264,7 +269,7 @@ export const SAT_LESSONS: Lesson[] = [
     concept: [
       'LINEAR grows by ADDING the same amount each step; EXPONENTIAL grows by MULTIPLYING by the same factor.',
       'In y = a · bˣ, a is the STARTING value and b is the GROWTH FACTOR per step.',
-      'GROWTH by r%: b = 1 + r (5% up → 1.05). DECAY by r%: b = 1 − r (5% down → 0.95).',
+      'Write the percent as a decimal r. GROWTH: b = 1 + r (5% up → 1.05). DECAY: b = 1 − r (5% down → 0.95).',
       'b > 1 means growth; 0 < b < 1 means decay. The graph never touches zero.',
       'PRO MOVE — "doubles every 3 years" is a · 2^(t/3). The exponent counts HOW MANY doublings have happened.',
     ],
@@ -350,6 +355,7 @@ export const SAT_LESSONS: Lesson[] = [
       'An OUTLIER drags the mean toward it; the median barely moves. That is why median describes skewed data better.',
       'SKEW: a long tail to the right pulls mean ABOVE median. A tail to the left pulls mean below.',
       'STANDARD DEVIATION measures typical distance from the mean. Tightly bunched data → small; spread out → large.',
+      'RANGE = largest value − smallest value. In a FREQUENCY TABLE, multiply each value by its count, add, then divide by the total count.',
       'PRO MOVE — for "the new mean" questions, work with SUMS: new mean = (old sum + new value) ÷ new count.',
     ],
     examples: [
@@ -375,6 +381,7 @@ export const SAT_LESSONS: Lesson[] = [
     objective: 'Read scatterplots and two-way tables, find probabilities, and judge what a sample can justify.',
     concept: [
       'A LINE OF BEST FIT predicts: plug in x to estimate y. Its SLOPE is the predicted change in y per 1 unit of x.',
+      'RESIDUAL = actual − predicted. For y = 3x + 8 and the point (6, 30), the line predicts 26, so the residual is 30 − 26 = 4. Positive means the point is above the line.',
       'PROBABILITY = favorable ÷ total. In a two-way table, the question\'s wording picks the TOTAL (the row, the column, or everything).',
       'CONDITIONAL: "given that they are juniors" means divide by the number of juniors only.',
       'A RANDOM sample lets you generalize to the population it was drawn from — and ONLY that population. Cause needs random ASSIGNMENT.',
@@ -406,6 +413,7 @@ export const SAT_LESSONS: Lesson[] = [
       'PARALLEL lines cut by a transversal: every angle is one of TWO sizes, and the two sizes add to 180°.',
       'The angles of a triangle add to 180°.',
       'EXTERIOR ANGLE: an outside angle of a triangle equals the sum of the two FAR inside angles.',
+      'TRIANGLE INEQUALITY: three lengths make a triangle only if the two shorter ones add to MORE than the longest. A POLYGON with n sides has interior angles adding to (n − 2) · 180°.',
       'PRO MOVE — isosceles means two equal sides AND two equal base angles. Spot equal sides, then mark equal angles.',
     ],
     examples: [
@@ -431,7 +439,7 @@ export const SAT_LESSONS: Lesson[] = [
     objective: 'Find composite areas and volumes, and scale them correctly for similar figures.',
     concept: [
       'AREA: rectangle lw, triangle ½bh, circle πr². The reference sheet has these — know where they are.',
-      'VOLUME: prism = base area × height; cylinder πr²h; cone and pyramid are ⅓ of their prism.',
+      'VOLUME: prism = base area × height; cylinder πr²h; sphere (4/3)πr³. A cone is ⅓ of the cylinder, and a pyramid ⅓ of the prism, with the same base and height.',
       'COMPOSITE shapes: split into pieces you know, then add — or take the big shape and SUBTRACT the hole.',
       'SIMILAR figures with scale factor k: lengths ×k, AREAS ×k², VOLUMES ×k³.',
       'PRO MOVE — similar triangles give proportional sides: match corresponding sides and set up a single proportion.',
@@ -462,7 +470,7 @@ export const SAT_LESSONS: Lesson[] = [
       'Common triples save time: 3-4-5, 5-12-13, 8-15-17, and their multiples (6-8-10).',
       'SPECIAL TRIANGLES: 45-45-90 has sides x, x, x√2. 30-60-90 has sides x, x√3, 2x.',
       'SOH-CAH-TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.',
-      'PRO MOVE — complementary angles swap: sin(x°) = cos(90° − x°). If sin 30° = cos A, then A = 60°.',
+      'PRO MOVE — complementary angles swap: sin(x°) = cos(90° − x°). If sin 30° = cos A and A is acute, then A = 60°.',
     ],
     examples: [
       { q: 'Legs 9 and 12. Hypotenuse?', steps: ['9² + 12² = 81 + 144 = 225.', '√225.', '= 15.'], answer: '15' },

@@ -10,18 +10,18 @@
   "choices": [
     {
       "id": "A",
-      "label": "About $62\\%$ of all high school students nationwide prefer a later start time",
+      "label": "A later start time causes students to perform better",
       "correct": false
     },
     {
       "id": "B",
-      "label": "About $62\\%$ of students at Lincoln High School prefer a later start time",
-      "correct": true
+      "label": "About $62\\%$ of all high school students nationwide prefer a later start time",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "A later start time causes students to perform better",
-      "correct": false
+      "label": "About $62\\%$ of students at Lincoln High School prefer a later start time",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "A sample can only speak for the population it was drawn from.",
@@ -51,8 +51,8 @@
   "topic": "Inference from samples",
   "explanation": [
     "The students were randomly selected from Lincoln High School, so that school is the population the sample represents.",
-    "Choice A over-generalizes to a population never sampled. Choice C claims causation, which requires a controlled experiment with random assignment.",
-    "Choice D says \"exactly\", but a sample gives an estimate with uncertainty, not an exact population value. Choice B — \"about\", and scoped to the right population — is correct."
+    "Choice A claims causation, which requires a controlled experiment with random assignment. Choice B over-generalizes to a population never sampled.",
+    "Choice D says \"exactly\", but a sample gives an estimate with uncertainty, not an exact population value. Choice C — \"about\", and scoped to the right population — is correct."
   ],
   "alternativeExplanations": [
     {

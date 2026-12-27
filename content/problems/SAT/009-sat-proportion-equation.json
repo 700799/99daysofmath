@@ -50,7 +50,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Cross-multiplying only one way — writing 3(2x − 1) = x + 4 — forgets the 5 and lands on a tidy wrong x.",
+        "Cross-multiplying only one way — writing 3(2x − 1) = x + 4 — forgets the 5 and gives x = 1.4, which fails when you check it in the original.",
         "In a cross-multiplication BOTH numerators pick up the opposite denominator. Draw the two diagonal arrows before writing anything."
       ]
     }

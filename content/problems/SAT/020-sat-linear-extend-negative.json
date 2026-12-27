@@ -50,7 +50,7 @@
       "title": "⚠️ The trap here",
       "steps": [
         "Stepping the wrong way gives 1 + 8 = 9, the mirror image of the right answer.",
-        "The outputs fell from 9 to 1, so at a larger x they must be smaller still. Predict the sign of the answer first; −7 is the only choice below 1."
+        "The outputs fell from 9 to 1, so at a larger x they must be smaller still. Predict the direction first: the answer must come out below 1, and 1 − 8 = −7 does."
       ]
     }
   ],

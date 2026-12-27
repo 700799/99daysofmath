@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "$(x + 3)(x - 3)$",
-      "correct": true
+      "label": "$(x + 3)^2$",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "$(x + 3)^2$",
-      "correct": false
+      "label": "$(x + 3)(x - 3)$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Look at the two terms separately. Each one is a perfect square, and they are joined by a minus sign. Which factoring pattern fits?",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The pattern gives $(x + 3)(x - 3)$, which is choice B."
+      "text": "The pattern gives $(x + 3)(x - 3)$, which is choice C."
     }
   ],
   "learningObjective": "Factor a difference of two squares.",
@@ -53,15 +53,15 @@
     "Rewrite the expression as $x^2 - 3^2$, which shows that it is a difference of two squares.",
     "The pattern $a^2 - b^2 = (a + b)(a - b)$ applies with $a = x$ and $b = 3$, giving $(x + 3)(x - 3)$.",
     "Expanding confirms it, because the middle terms $-3x$ and $+3x$ cancel to leave $x^2 - 9$.",
-    "The equivalent expression is $(x + 3)(x - 3)$, which is choice B."
+    "The equivalent expression is $(x + 3)(x - 3)$, which is choice C."
   ],
   "alternativeExplanations": [
     {
       "title": "Why the middle term vanishes",
       "steps": [
-        "Expand choice B one term at a time: $(x + 3)(x - 3) = x^2 - 3x + 3x - 9$.",
+        "Expand choice C one term at a time: $(x + 3)(x - 3) = x^2 - 3x + 3x - 9$.",
         "The middle terms $-3x$ and $+3x$ are opposites, so they cancel and leave $x^2 - 9$.",
-        "Choices A, C and D each keep a middle term when expanded ($-6x$, $+6x$ and $-8x$), so only B is equivalent."
+        "Choices A, B and D each keep a middle term when expanded ($-6x$, $+6x$ and $-8x$), so only C is equivalent."
       ]
     }
   ],

@@ -38,7 +38,7 @@
       "steps": [
         "Volume is what fits inside, measured in cubic units.",
         "Surface area is the wrapping, measured in square units — here it would be $2(20 + 24 + 30) = 148$.",
-        "The units in the answer choices often tell you which one is wanted, so read them."
+        "The question asks for volume, so multiply the three dimensions: $4 \\times 5 \\times 6 = 120$."
       ]
     }
   ],

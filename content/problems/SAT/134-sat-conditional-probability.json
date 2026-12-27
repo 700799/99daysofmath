@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "SAT.PSDA.4",
   "difficulty": 2,
-  "prompt": "Using the commuting table, a student is selected at random from Grade $10$. What is the probability that this student takes the bus? Give your answer as a decimal rounded to the nearest hundredth.",
+  "prompt": "The table shows how $200$ students commute to school. A student is selected at random from Grade $10$. What is the probability that this student takes the bus? Give your answer as a decimal rounded to the nearest hundredth.",
   "diagram": {
     "kind": "ascii",
     "art": "           | Grade 9 | Grade 10 | Total\n-----------+---------+----------+------\n  Bus      |    45   |    35    |   80\n  Walk     |    30   |    20    |   50\n  Car      |    35   |    35    |   70\n-----------+---------+----------+------\n  Total    |   110   |    90    |  200"

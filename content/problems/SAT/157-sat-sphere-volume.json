@@ -15,13 +15,13 @@
     },
     {
       "id": "B",
-      "label": "$36\\pi$",
-      "correct": true
+      "label": "$27\\pi$",
+      "correct": false
     },
     {
       "id": "C",
-      "label": "$27\\pi$",
-      "correct": false
+      "label": "$36\\pi$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "The volume formula for a sphere is on the reference sheet. It uses the radius raised to a power, so take care with the order of steps.",
@@ -49,7 +49,7 @@
     },
     {
       "level": "reveal",
-      "text": "Since $\\tfrac{4}{3} \\times 27 = 36$, the volume of the sphere is $36\\pi$, which is choice B."
+      "text": "Since $\\tfrac{4}{3} \\times 27 = 36$, the volume of the sphere is $36\\pi$, which is choice C."
     }
   ],
   "learningObjective": "Apply the sphere volume formula.",
@@ -58,15 +58,15 @@
     "The volume of a sphere is $V = \\tfrac{4}{3}\\pi r^3$, and the radius here is $3$.",
     "Cube the radius first, because the exponent applies only to $r$: $3^3 = 27$.",
     "Then multiply by the fraction, dividing $27$ by $3$ first: $\\tfrac{4}{3} \\times 27 = 4 \\times 9 = 36$.",
-    "The volume of the sphere is $36\\pi$, which is choice B."
+    "The volume of the sphere is $36\\pi$, which is choice C."
   ],
   "alternativeExplanations": [
     {
       "title": "Use the reference sheet without losing time",
       "steps": [
-        "The sphere, cone, and pyramid formulas are all provided — you do not need to memorize them.",
-        "But each lookup costs about fifteen seconds, and geometry questions cluster late in a module.",
-        "Knowing them cold converts that lookup time into checking time."
+        "The sphere, cone and pyramid formulas are all provided on the reference sheet, so you do not need to memorize them.",
+        "Copy the formula first, then write the value under each letter: $V = \\tfrac{4}{3}\\pi(3)^3$.",
+        "That gives $\\tfrac{4}{3}\\pi(27) = 36\\pi$. As a check, the cube around the sphere has volume $6^3 = 216$, and $36\\pi \\approx 113$ fits inside it."
       ]
     },
     {

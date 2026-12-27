@@ -54,7 +54,7 @@ function parallelCut(): SlideArt {
     return fades(text(px, py + 5, s, { size: 13, fill: c }), 0.5);
   };
   b += lab(up, y1, 30, 50, '72°', AMB) + lab(up, y1, 128, 50, '108°', EMR) + lab(xLow, y2, 30, 50, '72°', AMB);
-  return art('Two parallel lines crossed by a transversal; the matching corners are both 72 degrees and the neighbouring angle is 108 degrees', b, 'Every angle is 72° or 108°, and the two sizes add to 180°.');
+  return art('Two parallel lines crossed by a transversal; the matching corners are both 72 degrees and the neighboring angle is 108 degrees', b, 'Every angle is 72° or 108°, and the two sizes add to 180°.');
 }
 
 /** A triangle with its base extended: the exterior angle is the two far angles. */
@@ -115,7 +115,7 @@ function circleOnGrid(): SlideArt {
   b += line(ax.X(2), ax.Y(-1), ax.X(5), ax.Y(-1), EMR, 2.4);
   b += text(ax.X(3.5), ax.Y(-1) + 18, 'radius 3', { size: 11, fill: EMR });
   b += text(ax.X(2) - 8, ax.Y(-1) + 18, '(2, −1)', { size: 11, fill: ROSE, anchor: 'end' });
-  return art('A circle of radius 3 centred at the point (2, −1) on a coordinate grid', b, 'Center (2, −1), radius 3: read both straight from the equation.');
+  return art('A circle of radius 3 centered at the point (2, −1) on a coordinate grid', b, 'Center (2, −1), radius 3: read both straight from the equation.');
 }
 
 /** A sector: a 60° slice of a circle of radius 9. */
@@ -193,7 +193,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'concept',
       head: 'Standard deviation measures spread',
-      body: 'Standard deviation is roughly the typical distance from the mean. Tightly bunched data have a small one; spread-out data have a large one. On the SAT you compare them by eye — no calculating.',
+      body: 'Standard deviation is roughly the typical distance from the mean. Tightly bunched data have a small one; spread-out data have a large one. On the SAT you compare them by eye. The RANGE, largest minus smallest, is a simpler measure of spread.',
       art: spreadRows(),
       why: 'Set A (48, 50, 52) and Set B (20, 50, 80) both have mean 50. Every A value is within 2 of 50, but the B values are 30 away at the ends. Larger typical distance from the mean means a larger standard deviation, so B wins. You only need to judge which set sits farther from its mean.',
     },
@@ -269,7 +269,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'New-mean questions: use sums',
       body: 'Averages cannot be added, but totals can. Turn every mean into a sum, add or remove values, then divide by the new count.',
       formula: { tex: '\\bar{x}_{\\text{new}} = \\frac{\\text{old sum} + \\text{new value}}{n + 1}', note: 'Sum, adjust, divide.', parts: [{ sym: '\\text{old sum}', means: 'the old mean times the old count', tone: 'accent' }, { sym: 'n + 1', means: 'the count after adding one value', tone: 'ok' }] },
-      why: 'A mean is just total divided by count, so multiplying the mean by the count gives back the total. Totals add and subtract honestly, while two means with different counts cannot simply be averaged. Always go to the sum, change it, and divide by the new count.',
+      why: 'A mean is just total divided by count, so multiplying the mean by the count gives back the total. Totals add and subtract honestly, while two means with different counts cannot simply be averaged. Always go to the sum, change it, and divide by the new count. In a frequency table, get the sum by multiplying each value by its count and adding.',
     },
     {
       kind: 'trap',
@@ -313,7 +313,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'concept',
       head: 'Predict with the line, read its slope',
-      body: 'To predict, plug x into the line of best fit. The slope is the PREDICTED change in y for each 1-unit increase in x — a prediction, not a promise about any single point.',
+      body: 'To predict, plug x into the line of best fit. The slope is the PREDICTED change in y for each 1-unit increase in x — a prediction, not a promise about any single point. A RESIDUAL is how far a point is from the line: actual y minus predicted y.',
       formula: { tex: '\\hat{y} = mx + b', note: 'The hat means predicted, not measured.', parts: [{ sym: 'm', means: 'predicted change in y for each 1 in x', tone: 'accent' }, { sym: 'b', means: 'predicted y when x is zero', tone: 'ok' }] },
       why: 'The line is drawn to run through the middle of the cloud, not through every dot, so real points land above and below it. Slope is rise over run, so a slope of 2.5 means that moving 1 step right moves the line 2.5 up. That is a trend for the whole group, not a rule for one point.',
     },
@@ -345,7 +345,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       steps: { steps: [
         { tex: '\\hat{y} = 2.5(8) + 10', text: 'Substitute 8 for x. The line of best fit gives the predicted y for any x, so putting the x-value in is how you make a prediction.' },
         { tex: '2.5(8) = 20', text: 'Multiply first, before adding. Order of operations says multiplication comes before addition, and the slope 2.5 is multiplying x.' },
-        { tex: '20 + 10 = 30', text: 'Add the intercept 10, the predicted y when x is 0. The answer is a prediction, so real data at x = 8 may differ a little, like the dot at 28 on the graph.' },
+        { tex: '20 + 10 = 30', text: 'Add the intercept 10, the predicted y when x is 0. The answer is a prediction, so real data at x = 8 may differ a little, like the dot at 28 on the graph. Its residual is actual minus predicted, 28 − 30 = −2.' },
       ], answer: '\\hat{y} = 30' },
     },
     {
@@ -526,7 +526,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       steps: { steps: [
         { text: 'Parallel lines cut by a transversal make only two angle sizes, so every partner of the 72° angle is either 72° or something that adds with it to 180°.' },
         { tex: '\\text{corresponding} = 72^\\circ', text: 'Corresponding angles are in the same spot at each crossing. Parallel lines slant the same way, so they are equal. Alternate interior angles are also equal.' },
-        { tex: '180 - 72 = 108', text: 'Co-interior angles sit between the parallels on the same side, so they form a straight-line pair with the 72° angle and add to 180. That makes the partner 108°.' },
+        { tex: '180 - 72 = 108', text: 'Co-interior angles sit between the parallels on the same side. The co-interior partner equals the angle next to 72° on its straight line, because those two correspond, so it is 180 minus 72, which is 108°.' },
       ], answer: '108^\\circ' },
     },
     {
@@ -586,8 +586,8 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'summary',
       head: 'Angles and triangles, wrapped up',
-      body: 'A straight line is 180° and vertical angles are equal. Parallel lines make only two angle sizes that add to 180°. Triangle angles add to 180°, and an exterior angle equals the two far interior angles.',
-      table: { head: ['Rule', 'Says'], rows: [['straight line', 'adds to 180°'], ['vertical angles', 'equal'], ['triangle', 'adds to 180°'], ['exterior angle', 'sum of the two far angles']] },
+      body: 'A straight line is 180° and vertical angles are equal. Parallel lines make only two angle sizes that add to 180°. Triangle angles add to 180°, and an exterior angle equals the two far interior angles. Two more: an n-sided polygon splits into n − 2 triangles, and in any triangle the two shorter sides add to more than the longest.',
+      table: { head: ['Rule', 'Says'], rows: [['straight line', 'adds to 180°'], ['vertical angles', 'equal'], ['triangle', 'adds to 180°'], ['exterior angle', 'sum of the two far angles'], ['n-sided polygon', '(n − 2) × 180°'], ['sides 3, 4, 8', 'no triangle: 3 + 4 < 8']] },
     },
   ],
 
@@ -616,7 +616,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'concept',
       head: 'Volume: base area times height',
-      body: 'A prism or cylinder is a stack of identical layers, so its volume is the area of the base times the height. A cone or pyramid is exactly one third of its matching prism.',
+      body: 'A prism or cylinder is a stack of identical layers, so its volume is the area of the base times the height. A cone or pyramid is exactly one third of its matching cylinder or prism. A sphere has its own formula, V = (4/3)πr³, so r = 3 gives 36π.',
       formula: { tex: 'V = Bh, \\qquad V_{\\text{cone}} = \\tfrac{1}{3}Bh', note: 'Pointed solids hold a third as much.', parts: [{ sym: 'B', means: 'the area of the base layer', tone: 'accent' }, { sym: '\\tfrac{1}{3}', means: 'for a cone or pyramid only', tone: 'ok' }] },
       art: prism('4', '3', '5', { inside: 'V = 60', layers: 5, title: 'Five layers of 12', caption: 'Base 4 × 3 = 12, stacked 5 high: 60.' }),
       why: 'Each layer of a prism has the same area B, and stacking h layers of thickness 1 gives B times h units of space. A cone narrows to a point, so its layers shrink as you go up. Exactly three cones of the same base and height fill one matching cylinder, so a cone holds one third.',
@@ -696,9 +696,9 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'protip',
       head: 'The reference sheet has the formulas',
-      body: 'Every area and volume formula you need is printed at the start of the test. Your job is knowing WHICH one and plugging in carefully — and remembering that k² and k³ are not on it.',
+      body: 'The standard area and volume formulas are on the reference sheet, which you can open at any time during the test. Your job is knowing WHICH one and plugging in carefully — and remembering that k² and k³ are not on it.',
       art: flow([{ label: 'Name the shape', color: SKY }, { label: 'Pick the formula', color: AMB }, { label: 'Scaled? Use k² or k³', color: EMR }], { title: 'Area and volume in three moves', caption: 'The scaling rule is the one thing you must bring yourself.' }),
-      why: 'The reference sheet lists the area and volume formulas, so memorizing them is not where points are won. The errors come from picking the wrong shape or forgetting that scaling changes area and volume by more than the scale factor. Naming the shape first and checking for scaling second catches most mistakes.',
+      why: 'The reference sheet lists the standard area and volume formulas, so memorizing them is not where points are won. The errors come from picking the wrong shape or forgetting that scaling changes area and volume by more than the scale factor. Naming the shape first and checking for scaling second catches most mistakes.',
     },
     {
       kind: 'trap',
@@ -842,13 +842,13 @@ export const SAT_SLIDES_U13_18: SlideBank = {
         { text: 'The two acute angles of a right triangle add to 90°, because all three angles add to 180° and the right angle uses 90° of that.' },
         { text: 'The side opposite one acute angle is the side adjacent to the other. Sine is opposite over hypotenuse and cosine is adjacent over hypotenuse, so the sine of one angle equals the cosine of the other.' },
         { tex: 'x + 25 = 90', text: 'So if sin x equals cos 25, the angles x and 25 are the two acute angles of one right triangle, and they add to 90.' },
-        { tex: 'x = 90 - 25 = 65', text: 'Subtract 25 from both sides. Test-day move: whenever sine equals cosine in a question, add the angles and set the sum to 90 without drawing anything.' },
+        { tex: 'x = 90 - 25 = 65', text: 'Subtract 25 from both sides. Test-day move: when the sine of one acute angle equals the cosine of another, add the angles and set the sum to 90 without drawing anything.' },
       ], answer: 'x = 65' },
     },
     {
       kind: 'protip',
       head: 'Complementary angles swap sine and cosine',
-      body: 'If sin A = cos B, then A + B = 90°. The SAT asks this almost every test. Recognize it and you are done in seconds.',
+      body: 'If sin A = cos B and both angles are acute, then A + B = 90°. The SAT asks this often. Recognize it and you are done in seconds.',
       art: flow([{ label: 'See sin A = cos B', color: SKY }, { label: 'So A + B = 90°', color: AMB }, { label: 'Subtract to find the angle', color: EMR }], { title: 'The co-function shortcut', caption: 'The opposite side for one angle is the adjacent side for the other.' }),
       why: 'In a right triangle, the leg that is opposite angle A is the leg next to angle B, and both ratios use the same hypotenuse. So sin A and cos B are the same fraction. Since the two acute angles always add to 90, sine of one equals cosine of the other.',
     },

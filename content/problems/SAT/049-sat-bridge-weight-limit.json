@@ -50,7 +50,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "5000 ÷ 45 ≈ 111 boxes ignores the truck itself — an answer both offered and absurd on reflection.",
+        "5000 ÷ 45 ≈ 111 boxes ignores the weight of the van itself, so the loaded van would be far over the limit.",
         "The van's 3,200 pounds use up capacity before the first box loads. Subtract the fixed weight, then divide."
       ]
     }

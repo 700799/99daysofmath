@@ -44,13 +44,13 @@
       "steps": [
         "The target slope is positive, but the slope formula is $-3/k$ with a positive $3$ on top.",
         "A negative divided by $k$ can only be positive if $k$ itself is negative — so $k < 0$ before any computation.",
-        "That alone eliminates the positive choices, and the magnitude $|k| = 2$ finishes it."
+        "That rules out any positive answer, and the size $|k| = 2$ then gives $k = -2$."
       ]
     },
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Dropping the negative in −A/B gives k = 2 instead of −2, and both signs sit among the choices.",
+        "Dropping the negative in −A/B gives k = 2 instead of −2, and that value would make the slope −3/2.",
         "Reason about sign before magnitude: a positive target slope from −3/k forces k negative. Then the size |k| = 2 is easy."
       ]
     }

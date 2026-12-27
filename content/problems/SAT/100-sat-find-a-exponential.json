@@ -49,7 +49,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "b = 2 is the halfway result, and it is offered as a choice.",
+        "b = 2 is only the halfway result, and it is easy to stop there.",
         "The question wants a. After b emerges, one substitution remains: a·2 = 12, so a = 6. Halfway numbers are the most common wrong answers on two-parameter problems."
       ]
     }

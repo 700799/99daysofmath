@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "Exactly one",
-      "correct": false
+      "label": "No solutions",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "No solutions",
-      "correct": true
+      "label": "Exactly one",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Compare the coefficients in the two equations. One left side looks like a multiple of the other, so make them match and see.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The same expression cannot equal both $24$ and $18$, so the lines are parallel and there are no solutions, which is choice B."
+      "text": "The same expression cannot equal both $24$ and $18$, so the lines are parallel and there are no solutions, which is choice A."
     }
   ],
   "learningObjective": "Recognize an inconsistent system from proportional coefficients with a mismatched constant.",
@@ -53,15 +53,15 @@
     "Multiply the first equation by $2$ so its left side matches the second equation: $4x + 6y = 24$.",
     "The second equation says the same expression $4x + 6y$ equals $18$. No pair of numbers can make it equal both $24$ and $18$.",
     "The two lines have the same slope and different intercepts, so they are parallel and never meet.",
-    "The system therefore has no solutions, which is choice B."
+    "The system therefore has no solutions, which is choice A."
   ],
   "alternativeExplanations": [
     {
-      "title": "Contrast with the previous question",
+      "title": "Contrast with a system that has infinitely many",
       "steps": [
-        "These two questions have identical left sides; only the constant differs.",
+        "Compare this with the system $2x + 3y = 12$ and $4x + 6y = 24$. The left sides are the same and only one constant differs.",
         "Matching constants means one line drawn twice — infinitely many solutions. Mismatched constants mean two parallel lines — none.",
-        "The coefficients decide *whether* the lines are parallel; the constant decides whether they are the same line."
+        "Here doubling the first equation gives $24$, which does not match $18$, so the lines are parallel and there are no solutions, choice A."
       ]
     }
   ],

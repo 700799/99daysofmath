@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "The exercise program likely caused the lower heart rates among these volunteers",
-      "correct": true
+      "label": "The exercise program lowers heart rates for all adults",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "The exercise program lowers heart rates for all adults",
-      "correct": false
+      "label": "The exercise program likely caused the lower heart rates among these volunteers",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Two features of the design matter: how people got into the study and how they were put into groups. Each one limits or allows a different conclusion.",
@@ -49,14 +49,14 @@
     },
     {
       "level": "reveal",
-      "text": "The best conclusion is that the program likely caused the lower heart rates among these volunteers, which is choice A."
+      "text": "The best conclusion is that the program likely caused the lower heart rates among these volunteers, which is choice B."
     }
   ],
   "learningObjective": "Distinguish what random assignment and random selection each justify.",
   "topic": "Experimental design",
   "explanation": [
     "Random *assignment* to treatment groups controls for confounding variables, so a causal claim is justified — that is what makes this an experiment rather than an observational study.",
-    "But the participants were volunteers, not a random sample of all adults, so the result cannot be generalized beyond them. That rules out choice B.",
+    "But the participants were volunteers, not a random sample of all adults, so the result cannot be generalized beyond them. That rules out choice A.",
     "Choice C reverses the direction the design established, and choice D wrongly denies that random assignment supports causation."
   ],
   "alternativeExplanations": [
@@ -71,7 +71,7 @@
     {
       "title": "⚠️ The trap here",
       "steps": [
-        "Choice B feels generous and reasonable — and it quietly extends the finding to millions of adults who were never sampled.",
+        "Choice A feels generous and reasonable — and it quietly extends the finding to millions of adults who were never sampled.",
         "Volunteers were randomly ASSIGNED, not randomly SELECTED. Assignment buys the causal claim; only selection would buy the generalization."
       ]
     }

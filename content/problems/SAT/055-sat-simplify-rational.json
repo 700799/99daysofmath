@@ -10,26 +10,26 @@
   "choices": [
     {
       "id": "A",
+      "label": "$x - 4$",
+      "correct": false
+    },
+    {
+      "id": "B",
       "label": "$x - 2$",
       "correct": true
     },
     {
-      "id": "B",
+      "id": "C",
       "label": "$x + 2$",
       "correct": false
     },
     {
-      "id": "C",
-      "label": "$x^2 - 2$",
-      "correct": false
-    },
-    {
       "id": "D",
-      "label": "$x - 4$",
+      "label": "$x^2 - 2$",
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
   "hint": "Nothing can be cancelled while the numerator is a difference. Look for a way to write the numerator as a product.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "The factor $(x + 2)$ cancels from top and bottom, leaving $x - 2$, which is choice A."
+      "text": "The factor $(x + 2)$ cancels from top and bottom, leaving $x - 2$, which is choice B."
     }
   ],
   "learningObjective": "Simplify a rational expression by factoring and cancelling.",
@@ -53,7 +53,7 @@
     "Factor the numerator as a difference of squares, since $4 = 2^2$: $x^2 - 4 = (x + 2)(x - 2)$.",
     "The fraction is now $\\dfrac{(x + 2)(x - 2)}{x + 2}$, with the same factor on the top and the bottom.",
     "Cancel the common factor $(x + 2)$. This is allowed because $x \\neq -2$, so the factor is not zero.",
-    "What remains is $x - 2$, which is choice A."
+    "What remains is $x - 2$, which is choice B."
   ],
   "alternativeExplanations": [
     {
