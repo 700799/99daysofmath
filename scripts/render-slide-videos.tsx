@@ -153,9 +153,11 @@ function blockHtml(s: LessonSlide, b: Block): string {
 }
 
 /** Fractions at full height: the inline size is too small on a phone. */
-const tall = <T extends NonNullable<LessonSlide['steps']>>(b: T): T => ({
+const tallTex = (tex: string) => (/\\[td]?frac|\\int|\\sum/.test(tex) ? '\\displaystyle ' + tex.replace(/\\tfrac/g, '\\frac') : tex);
+const tall = (b: NonNullable<LessonSlide['steps']>): NonNullable<LessonSlide['steps']> => ({
   ...b,
-  steps: b.steps.map((st) => (st.tex && /\\[td]?frac|\\int|\\sum/.test(st.tex) ? { ...st, tex: '\\displaystyle ' + st.tex.replace(/\\tfrac/g, '\\frac') } : st)),
+  steps: b.steps.map((st) => (st.tex ? { ...st, tex: tallTex(st.tex) } : st)),
+  ...(b.answer ? { answer: tallTex(b.answer) } : {}),
 });
 
 const head = (text: string, tag = 'h2') => `<${tag} class="v-head">${html(h(Scripts, { text }))}</${tag}>`;
