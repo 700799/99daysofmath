@@ -34,7 +34,7 @@
   ],
   "explanation": [
     "The scatterplot of $y$ was curved, so the count was replaced by its logarithm, which made the pattern linear. The line therefore predicts $\\log_{10} y$.",
-    "Substituting $x = 6$ gives $\\widehat{\\log_{10} y} = 1.2 + 0.3(6) = 1.2 + 1.8 = 3$.",
+    "The question asks about $6$ hours, so substitute $x = 6$ into the line to get the predicted logarithm: $\\widehat{\\log_{10} y} = 1.2 + 0.3(6) = 1.2 + 1.8 = 3$.",
     "A logarithm of $3$ means the count is $10$ raised to the power $3$, so $\\hat{y} = 10^3 = 1000$ bacteria."
   ],
   "alternativeExplanations": [

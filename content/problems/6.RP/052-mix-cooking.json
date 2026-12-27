@@ -31,14 +31,14 @@
   "explanation": [
     "The conversion rate is $12$ inches for every $1$ foot.",
     "A foot is bigger than an inch, so there will be fewer feet, and that means divide.",
-    "Since $12 \\times 7 = 84$, the division gives $84 \\div 12 = 7$.",
+    "Use a multiplication fact to divide: because $12 \\times 7 = 84$, it follows that $84 \\div 12 = 7$.",
     "The garden bed is $7$ feet long."
   ],
   "alternativeExplanations": [
     {
       "title": "Use a length you know",
       "steps": [
-        "Five feet is $5 \\times 12 = 60$ inches.",
+        "Start with an easy length that is shorter than the bed: five feet is $5 \\times 12 = 60$ inches.",
         "That leaves $84 - 60 = 24$ inches, which is $2$ more feet.",
         "Altogether the bed is $5 + 2 = 7$ feet long."
       ]

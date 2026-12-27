@@ -35,7 +35,7 @@
   ],
   "explanation": [
     "The speed is different in each part, so find the two distances separately with $d = r \\times t$.",
-    "The first part is $50 \\times 2 = 100$ miles.",
+    "In the first part the family drives $2$ hours at $50$ miles per hour, which is $50 \\times 2 = 100$ miles.",
     "The second part is $40 \\times 1.5 = 60$ miles, because one hour gives $40$ miles and half an hour gives $20$ more.",
     "Add the parts of the trip: $100 + 60 = 160$ miles in total."
   ],
@@ -45,7 +45,7 @@
       "steps": [
         "At $50$ miles per hour, each half hour is $25$ miles, and the first part has $4$ half hours: $4 \\times 25 = 100$ miles.",
         "At $40$ miles per hour, each half hour is $20$ miles, and the second part has $3$ half hours: $3 \\times 20 = 60$ miles.",
-        "Together the trip is $100 + 60 = 160$ miles."
+        "One part follows the other, so add them to get the whole trip: $100 + 60 = 160$ miles."
       ]
     }
   ],

@@ -52,7 +52,7 @@
       "steps": [
         "Half of the grade is $40$ students, which is $50\\%$.",
         "That is $15\\%$ too much, and $15\\%$ of $80$ is $8 + 4 = 12$ students.",
-        "Take the extra away: $40 - 12 = 28$ students."
+        "Take the extra students away from half the grade: $40 - 12 = 28$ students play an instrument."
       ]
     }
   ],

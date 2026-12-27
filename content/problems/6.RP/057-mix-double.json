@@ -35,7 +35,7 @@
   "explanation": [
     "Use the first fact to change gallons to quarts: $2 \\times 4 = 8$ quarts.",
     "Use the second fact to change quarts to cups: each quart is $4$ cups, so multiply by $4$ again.",
-    "That gives $8 \\times 4 = 32$ cups.",
+    "There are $8$ quarts with $4$ cups in each one, which gives $8 \\times 4 = 32$ cups.",
     "Both steps go to a smaller unit, so the number grows each time, and the jug holds $32$ cups."
   ],
   "alternativeExplanations": [
@@ -44,7 +44,7 @@
       "steps": [
         "One gallon is $4$ quarts, and each quart is $4$ cups, so one gallon is $4 \\times 4 = 16$ cups.",
         "The jug holds two gallons, which is two groups of $16$ cups.",
-        "Two groups of $16$ make $32$ cups."
+        "Add the cups from both gallons: $16 + 16 = 32$ cups in the jug."
       ]
     }
   ],

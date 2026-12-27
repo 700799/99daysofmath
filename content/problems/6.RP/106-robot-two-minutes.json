@@ -31,7 +31,7 @@
   "explanation": [
     "The rate is meters per second, so the time must be in seconds.",
     "Each minute is $60$ seconds, so $2$ minutes is $2 \\times 60 = 120$ seconds.",
-    "Use $d = r \\times t$ with matching units: $3 \\times 120 = 360$.",
+    "Both numbers now use seconds, so multiply the rate by the time with $d = r \\times t$: $3 \\times 120 = 360$.",
     "The robot rolls $360$ meters in $2$ minutes."
   ],
   "alternativeExplanations": [

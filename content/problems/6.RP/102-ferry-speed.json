@@ -31,7 +31,7 @@
   "explanation": [
     "The missing number is the rate, so use $r = d \\div t$.",
     "Put in the distance and the time: $r = 96 \\div 4$.",
-    "Split $96$ into $80 + 16$: $80 \\div 4 = 20$ and $16 \\div 4 = 4$, which makes $24$.",
+    "Split $96$ into $80 + 16$, because both pieces are easy to divide by $4$. They give $20$ and $4$, which makes $24$.",
     "The ferry's speed is $24$ kilometers per hour, and $24 \\times 4 = 96$ checks."
   ],
   "alternativeExplanations": [

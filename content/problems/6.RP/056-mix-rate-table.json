@@ -29,14 +29,14 @@
     },
     {
       "level": "reveal",
-      "text": "$36 \\div 4 = 9$, so there are $9$ pieces."
+      "text": "Nine groups of $4$ inches fit, because $36 \\div 4 = 9$, so there are $9$ pieces."
     }
   ],
   "explanation": [
     "The two lengths use different units, so change the feet to inches first.",
     "Three feet is $3 \\times 12 = 36$ inches of ribbon.",
     "Each piece uses $4$ inches, so count the groups of $4$ in $36$: $36 \\div 4 = 9$.",
-    "The ribbon makes $9$ pieces."
+    "The ribbon makes $9$ pieces with nothing left over, because $9 \\times 4 = 36$."
   ],
   "alternativeExplanations": [
     {
@@ -44,7 +44,7 @@
       "steps": [
         "One foot is $12$ inches, and $12 \\div 4 = 3$, so each foot makes $3$ pieces.",
         "The ribbon is $3$ feet long, and every foot makes the same number of pieces.",
-        "That is $3 \\times 3 = 9$ pieces."
+        "Three feet with $3$ pieces from each foot make $3 \\times 3 = 9$ pieces."
       ]
     }
   ],

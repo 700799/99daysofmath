@@ -43,9 +43,9 @@
     {
       "title": "Compare in meters",
       "steps": [
-        "Change Ben's scarf instead: $265 \\div 100 = 2.65$ meters.",
-        "The difference is $2.65 - 2.4 = 0.25$ meter.",
-        "A quarter of a meter is $0.25 \\times 100 = 25$ centimeters."
+        "Change Ben's scarf to meters instead, by dividing by $100$: $265 \\div 100 = 2.65$ meters.",
+        "Both lengths are now in meters, so subtract to find the difference: $2.65 - 2.4 = 0.25$ meter.",
+        "The question asks for centimeters, so multiply by $100$ to change back: $0.25 \\times 100 = 25$ centimeters."
       ]
     }
   ],

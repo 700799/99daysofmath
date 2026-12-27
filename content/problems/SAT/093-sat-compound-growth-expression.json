@@ -59,7 +59,7 @@
     {
       "title": "Sanity-check with one year",
       "steps": [
-        "After one year, $\\$400$ growing $6\\%$ should be $\\$424$.",
+        "Work out the first year by hand: $6\\%$ of $400$ dollars is $24$ dollars, so after one year the investment should be worth $424$ dollars.",
         "Test each choice at $t = 1$: A gives $424$ ✓, B gives $24$, C gives $2400$, D gives $400.06$.",
         "A single well-chosen test value eliminates three choices instantly, and $t = 1$ is almost always the right one to pick."
       ]

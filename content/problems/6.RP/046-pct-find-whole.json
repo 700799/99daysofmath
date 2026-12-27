@@ -25,13 +25,13 @@
     },
     {
       "level": "reveal",
-      "text": "$\\frac{3}{5} = \\frac{60}{100}$, and $60$ out of $100$ is $60\\%$."
+      "text": "The fraction becomes $\\frac{60}{100}$, and $60$ out of $100$ is what $60\\%$ means."
     }
   ],
   "explanation": [
     "A percent is a fraction with $100$ on the bottom, so change $\\frac{3}{5}$ into that form.",
     "Since $5 \\times 20 = 100$, multiply the top by $20$ too: $3 \\times 20 = 60$.",
-    "That gives $\\frac{3}{5} = \\frac{60}{100}$.",
+    "Multiplying top and bottom by the same number keeps the value the same, so $\\frac{3}{5} = \\frac{60}{100}$.",
     "Sixty out of every hundred is $60\\%$."
   ],
   "alternativeExplanations": [
@@ -40,7 +40,7 @@
       "steps": [
         "The whole is $100\\%$, and one fifth of it is $100\\% \\div 5 = 20\\%$.",
         "Three fifths is three of those pieces.",
-        "Three pieces of $20\\%$ make $60\\%$."
+        "Each piece is worth $20\\%$, so three of them make $3 \\times 20\\% = 60\\%$."
       ]
     }
   ],

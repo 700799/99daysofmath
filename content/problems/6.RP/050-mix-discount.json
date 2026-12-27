@@ -24,13 +24,13 @@
     },
     {
       "level": "reveal",
-      "text": "$5 \\times 4 = 20$, so $5$ quarts is $20$ cups."
+      "text": "Five groups of four make $5 \\times 4 = 20$, so the cooler holds $20$ cups."
     }
   ],
   "explanation": [
     "The conversion rate is $4$ cups for every $1$ quart.",
     "Cups are the smaller unit, so it takes more of them, and that means multiply.",
-    "Five quarts give $5 \\times 4 = 20$ cups.",
+    "Each of the $5$ quarts fills $4$ cups, so multiply to get $5 \\times 4 = 20$ cups.",
     "The cooler holds $20$ cups of lemonade."
   ],
   "alternativeExplanations": [

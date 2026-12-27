@@ -36,7 +36,7 @@
     "A statistical question expects different answers from the group it asks about.",
     "Question (1) is about one movie and question (3) is one count of one team, so each has a single answer.",
     "Question (2) covers many students, question (4) covers each player and question (5) covers each dog, so those answers vary.",
-    "That makes $3$ statistical questions."
+    "Only the questions with varying answers count, and there are $3$ of them: (2), (4) and (5)."
   ],
   "alternativeExplanations": [
     {
@@ -44,12 +44,13 @@
       "steps": [
         "There are $5$ questions, so cross out each one that a single measurement or count would settle.",
         "One movie has one length, and one team has one number of players today, so (1) and (3) go.",
-        "That leaves $5 - 2 = 3$ statistical questions."
+        "The questions left over all have answers that vary, so $5 - 2 = 3$ of them are statistical."
       ]
     }
   ],
   "tags": [
-    "statistical-question"
+    "statistical-question",
+    "MAP-practice"
   ],
   "estimatedSeconds": 50
 }

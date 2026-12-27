@@ -45,7 +45,7 @@
       "steps": [
         "The train goes $80$ miles in $60$ minutes, and $20$ miles is one quarter of $80$ miles.",
         "A quarter of the distance takes a quarter of the time.",
-        "A quarter of $60$ minutes is $15$ minutes."
+        "A full hour is $60$ minutes, so the train needs a quarter of that, $60 \\div 4 = 15$ minutes."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "steps": [
         "Going $80$ miles takes $60$ minutes, so each mile takes $60 \\div 80 = 0.75$ minute.",
         "Twenty miles take $20$ times as long.",
-        "That is $20 \\times 0.75 = 15$ minutes."
+        "Multiply the time for one mile by the $20$ miles: $20 \\times 0.75 = 15$ minutes."
       ]
     }
   ],

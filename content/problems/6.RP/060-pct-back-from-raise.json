@@ -35,8 +35,8 @@
   "explanation": [
     "The full tank is $100\\%$, so the empty part is $100\\% - 85\\% = 15\\%$.",
     "Build $15\\%$ from easy pieces: $10\\%$ of $60$ is $6$ gallons, and $5\\%$ is half of that, $3$ gallons.",
-    "The empty part is $6 + 3 = 9$ gallons.",
-    "The rest is water: $60 - 9 = 51$ gallons."
+    "Add the two pieces to find the size of the empty part: $6 + 3 = 9$ gallons.",
+    "The rest of the tank is water, so take the empty part from the full tank: $60 - 9 = 51$ gallons."
   ],
   "alternativeExplanations": [
     {

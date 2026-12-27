@@ -32,7 +32,7 @@
     "The missing number is the distance, so use $d = r \\times t$.",
     "The speed is per hour and the time is in hours, so the units match.",
     "Multiply the rate by the time: $45 \\times 3 = 135$.",
-    "The bus travels $135$ miles."
+    "The bus travels $135$ miles, because each of the $3$ hours adds another $45$ miles."
   ],
   "alternativeExplanations": [
     {

@@ -37,7 +37,7 @@
       "steps": [
         "Go the other way: the small ratio is multiplied by $4$ to make the big one, because $3 \\times 4 = 12$.",
         "So the missing number times $4$ must make $20$.",
-        "Since $5 \\times 4 = 20$, the missing number is $5$."
+        "The number that works is $5$, because $5 \\times 4 = 20$, so the missing number is $5$."
       ]
     }
   ],

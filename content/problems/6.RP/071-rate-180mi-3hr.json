@@ -31,7 +31,7 @@
   "explanation": [
     "Speed is distance divided by time, because it measures the distance covered in each hour.",
     "Put in the numbers from the problem: $220 \\text{ miles} \\div 4 \\text{ hours}$.",
-    "Split $220$ into $200 + 20$: $200 \\div 4 = 50$ and $20 \\div 4 = 5$, so $220 \\div 4 = 55$.",
+    "Split $220$ into $200 + 20$, because both pieces are easy to divide by $4$. They give $50$ and $5$, so $220 \\div 4 = 55$.",
     "The speed of the bus is $55$ miles per hour."
   ],
   "alternativeExplanations": [

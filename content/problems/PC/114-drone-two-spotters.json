@@ -45,7 +45,7 @@
       "steps": [
         "The angle at the drone is 90°, so the 100 m gap is the hypotenuse and SOH-CAH-TOA works.",
         "The side from B to the drone touches the 60° angle at B, so it is the adjacent side: $\\cos 60^\\circ = \\frac{x}{100}$.",
-        "Since $\\cos 60^\\circ = \\frac{1}{2}$, the distance is $x = 100 \\times \\frac{1}{2} = 50$ m."
+        "Multiply both sides by $100$ to get $x$ alone. Since $\\cos 60^\\circ = \\frac{1}{2}$, the distance from friend B is $x = 100 \\times \\frac{1}{2} = 50$ m."
       ]
     }
   ],

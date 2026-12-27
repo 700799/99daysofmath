@@ -21,7 +21,7 @@
     },
     {
       "level": "guide",
-      "text": "The pay is \\$$9$ for one hour, $2 \\times 9$ for two hours, and so on. Write that pattern with $h$ in place of the number of hours, after $p =$."
+      "text": "The pay is $9$ dollars for one hour, $2 \\times 9$ for two hours, and so on. Write that same pattern with $h$ in place of the number of hours, after $p =$."
     },
     {
       "level": "reveal",

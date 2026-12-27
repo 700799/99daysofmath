@@ -36,7 +36,7 @@
   ],
   "explanation": [
     "Find the first discount: $25\\%$ of $80$ is one quarter of it, $20$ dollars.",
-    "The reduced price is $80 - 20 = 60$ dollars.",
+    "A discount comes off the price, so the reduced price is $80 - 20 = 60$ dollars.",
     "The coupon takes $10\\%$ of the reduced price, which is $60 \\div 10 = 6$ dollars.",
     "The final price is $60 - 6 = 54$ dollars. Taking $35\\%$ off at once would give $52$ dollars, which is not the same."
   ],

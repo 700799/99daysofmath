@@ -30,7 +30,7 @@
   ],
   "explanation": [
     "The answer must be miles per **hour**, so the time has to be in hours.",
-    "Thirty minutes is $30 \\div 60 = 0.5$ hour.",
+    "There are $60$ minutes in an hour, so divide to change the time: $30 \\div 60 = 0.5$ hour.",
     "The rate is missing, so use $r = d \\div t$: $10 \\div 0.5 = 20$.",
     "The drone flies at $20$ miles per hour. Dividing by $30$ would give miles per minute instead."
   ],

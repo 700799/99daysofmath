@@ -30,21 +30,21 @@
     },
     {
       "level": "reveal",
-      "text": "$72 + 6 = 78$, so $6.5$ feet is $78$ inches."
+      "text": "Adding the two lengths gives $72 + 6 = 78$, so the shelf is $78$ inches long."
     }
   ],
   "explanation": [
     "Each foot is $12$ inches, and inches are the smaller unit, so multiply the feet by $12$.",
     "Split $6.5$ feet into $6$ feet and half a foot to make the multiplying easy.",
     "Six feet is $6 \\times 12 = 72$ inches, and half a foot is $12 \\div 2 = 6$ inches.",
-    "Add the pieces: $72 + 6 = 78$ inches."
+    "Add the two pieces to get the whole length of the shelf: $72 + 6 = 78$ inches."
   ],
   "alternativeExplanations": [
     {
       "title": "Double it first",
       "steps": [
         "Two shelves would be $13$ feet long, and that has no decimal.",
-        "Thirteen feet is $13 \\times 12 = 156$ inches.",
+        "Every foot is $12$ inches, so the two shelves together are $13 \\times 12 = 156$ inches.",
         "One shelf is half of that: $156 \\div 2 = 78$ inches."
       ]
     }

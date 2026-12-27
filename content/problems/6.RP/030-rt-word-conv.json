@@ -27,7 +27,7 @@
     },
     {
       "level": "reveal",
-      "text": "$5 \\times 3 = 15$, so $y$ is $15$ when $x$ is $6$."
+      "text": "Tripling $5$ gives $5 \\times 3 = 15$, so the line reaches $y = 15$ when $x$ is $6$."
     }
   ],
   "explanation": [
@@ -42,7 +42,7 @@
       "steps": [
         "Divide the row $2 \\to 5$ by $2$ to find what goes with $x = 1$: the $y$ value is $2.5$.",
         "That is the unit rate, so the line climbs $2.5$ for every $1$ step to the right.",
-        "Six steps climb $6 \\times 2.5 = 15$, so $y = 15$."
+        "From $0$ to $6$ is six steps, and together they climb $6 \\times 2.5 = 15$, so $y = 15$."
       ]
     },
     {
@@ -50,7 +50,7 @@
       "steps": [
         "From $(2, 5)$ to $(4, 10)$ is $2$ to the right and $5$ up.",
         "The line is straight, so the same move works again from $(4, 10)$.",
-        "That lands on $(4 + 2, 10 + 5) = (6, 15)$, so $y = 15$."
+        "That move lands on the point $(4 + 2, 10 + 5) = (6, 15)$, so $y = 15$ when $x = 6$."
       ]
     }
   ],

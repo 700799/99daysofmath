@@ -642,7 +642,7 @@
   "Here the part is known and the whole is missing, so the answer must be bigger than 6.",
   "10% is one tenth, so 6 is one of ten equal pieces of the whole.",
   "Put all ten pieces of 6 together to make the whole: 6 × 10 = 60.",
-  "So 6 is 10% of 60. Check: 60 ÷ 10 = 6."
+  "Check by going forward: 10% of 60 is 60 ÷ 10 = 6, so the whole number is 60."
  ],
  "6.RP-8#0": [
   "Speed in mph means how many miles the car goes in one hour.",

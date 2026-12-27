@@ -32,7 +32,7 @@
   "explanation": [
     "Find $35\\%$ of the price in easy pieces, starting with $10\\%$: $80 \\div 10 = 8$ dollars.",
     "Thirty percent is $3 \\times 8 = 24$ dollars, and $5\\%$ is half of $8$, which is $4$ dollars.",
-    "The discount is $24 + 4 = 28$ dollars.",
+    "Since $35\\% = 30\\% + 5\\%$, add the two pieces to get the discount: $24 + 4 = 28$ dollars.",
     "A discount comes off the price, so the sale price is $80 - 28 = 52$ dollars."
   ],
   "alternativeExplanations": [
