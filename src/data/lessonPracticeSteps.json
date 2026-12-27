@@ -1084,7 +1084,7 @@
   "Every step multiplies by 3, so the growth factor is 3."
  ],
  "A1-11#3": [
-  "Check whether the pattern adds or multiplies by comparing neighbouring terms.",
+  "Check whether the pattern adds or multiplies by comparing neighboring terms.",
   "Each term is double the one before it, since 10 ÷ 5 = 2 and 20 ÷ 10 = 2.",
   "Multiply the last term by 2: 40 × 2 = 80, so the next number is 80."
  ],
@@ -2188,7 +2188,7 @@
  ],
  "SAT-10#0": [
   "The starting value of an exponential model is its output when x = 0.",
-  "Any number to the power 0 is 1, so (1.25)⁰ = 1.",
+  "Any nonzero number to the power 0 is 1, so (1.25)⁰ = 1.",
   "That leaves only the number in front: y = 400 × 1 = 400.",
   "The starting value of the model is 400."
  ],
@@ -2872,9 +2872,9 @@
   "(9 + 1)/2 = 10/2 = 5, so the midline of the wave is d = 5."
  ],
  "TRIG-9#0": [
-  "Tangent is sine divided by cosine, so compare the sine and cosine of 45°.",
-  "At 45° the sine and the cosine are equal; both are √2/2.",
-  "A number divided by itself is 1, so tan 45° = 1."
+  "Secant is the reciprocal of cosine, so the job is to flip the cosine you are given.",
+  "Write the definition with the value in it: sec θ = 1/cos θ = 1 ÷ (−1/4).",
+  "Dividing by −1/4 is the same as multiplying by −4, and a reciprocal keeps its sign, so sec θ = −4."
  ],
  "TRIG-9#1": [
   "Secant is the reciprocal of cosine, so find the cosine of the angle first.",

@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "Corresponding angles are congruent and corresponding sides are proportional",
-      "correct": true
+      "label": "Both corresponding angles and corresponding sides are congruent",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "Both corresponding angles and corresponding sides are congruent",
-      "correct": false
+      "label": "Corresponding angles are congruent and corresponding sides are proportional",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Scaling a drawing changes lengths but never tilts the corners.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "Angles congruent, sides proportional — choice A."
+      "text": "Angles congruent, sides proportional — choice C."
     }
   ],
   "explanation": [
     "Similar figures have the same shape but not necessarily the same size.",
     "Same shape means every pair of corresponding angles is congruent — angles do not scale.",
-    "Different size means every pair of corresponding sides is in the same ratio, the scale factor. Choice C describes congruent figures, a special case where the scale factor is 1."
+    "Different size means every pair of corresponding sides is in the same ratio, the scale factor. Choice A describes congruent figures, a special case where the scale factor is 1."
   ],
   "alternativeExplanations": [
     {

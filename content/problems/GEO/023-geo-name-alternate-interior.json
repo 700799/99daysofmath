@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "Alternate interior angles",
-      "correct": true
+      "label": "Co-interior (same-side interior) angles",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "Co-interior (same-side interior) angles",
-      "correct": false
+      "label": "Alternate interior angles",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Read the description one word at a time: \"between the lines\" tells you interior or exterior.",

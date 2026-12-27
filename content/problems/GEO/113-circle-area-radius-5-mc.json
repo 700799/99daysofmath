@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$10\\pi$ square inches",
-      "correct": false
+      "label": "$25\\pi$ square inches",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "$25\\pi$ square inches",
-      "correct": true
+      "label": "$10\\pi$ square inches",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Recall the formula for the area of a circle. Pay attention to what happens to the radius in it.",
@@ -44,19 +44,19 @@
     },
     {
       "level": "reveal",
-      "text": "$5^2 = 25$, so the area is $25\\pi$ square inches, which is choice B."
+      "text": "$5^2 = 25$, so the area is $25\\pi$ square inches, which is choice A."
     }
   ],
   "explanation": [
     "The area of a circle is $A = \\pi r^2$, and here the radius is $r = 5$ inches.",
     "The exponent applies to the radius first, so compute $5^2 = 25$.",
-    "The exact area is $25\\pi$ square inches, which is choice B."
+    "The exact area is $25\\pi$ square inches, which is choice A."
   ],
   "alternativeExplanations": [
     {
       "title": "Sort the two formulas",
       "steps": [
-        "$2\\pi r$ is CIRCUMFERENCE — a distance around, measured in inches. With $r = 5$ that is the $10\\pi$ in choice A.",
+        "$2\\pi r$ is CIRCUMFERENCE — a distance around, measured in inches. With $r = 5$ that is the $10\\pi$ in choice B.",
         "$\\pi r^2$ is AREA — a covering, measured in square inches. The question asks for area, so square the radius: $25\\pi$."
       ]
     }

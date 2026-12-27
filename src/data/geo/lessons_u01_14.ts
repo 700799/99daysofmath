@@ -9,8 +9,8 @@ export const GEO_LESSONS: Lesson[] = [
     domain: 'GEO', unit: 1, title: 'Points, lines, planes and segments',
     objective: 'Name points, lines, planes and segments correctly, and find lengths and midpoints along a line.',
     concept: [
-      'A POINT is a location with no size, a LINE runs forever in both directions, and a PLANE is a flat surface with no edges — a dot on a street map, a taut wire, a tabletop that never stops.',
-      'NOTATION matters: line AB has arrowheads on both ends, ray AB starts at A and shoots through B forever, and segment AB is only the piece between A and B. Written plain, AB means the LENGTH — a number.',
+      'A POINT is a location with no size, a LINE runs forever in both directions, and a PLANE is a flat surface with no edges — a dot on a street map, a taut wire, a tabletop that never stops. Points on one line are COLLINEAR; points in one plane are COPLANAR.',
+      'NOTATION matters: line AB has arrowheads on both ends, ray AB starts at A and shoots through B forever, and segment AB is only the piece between A and B. Written plain, AB means the LENGTH — a number. Two rays that start at the same point and head in exactly opposite directions are OPPOSITE RAYS.',
       'SEGMENT ADDITION: if B is between A and C, then AB + BC = AC. Distances along a straight path stack up the way mile markers do.',
       'The MIDPOINT slices a segment into two equal halves. On a number line, the midpoint of a and b is (a + b)/2 — just the average — and the distance between them is |b − a|.',
       'PRO MOVE — before writing any equation, sketch the points in the ORDER the problem names them and label every known piece. Nine times out of ten a "between" problem is only AB + BC = AC with one letter missing.',
@@ -39,16 +39,16 @@ export const GEO_LESSONS: Lesson[] = [
     concept: [
       'An ANGLE is two rays sharing an endpoint called the VERTEX. Name it with three letters and the vertex in the MIDDLE: angle ABC turns at B.',
       'Angles are measured in DEGREES: acute is under 90°, right is exactly 90°, obtuse is between 90° and 180°, and a straight angle is 180°.',
-      'ANGLE ADDITION: if ray BD lies inside angle ABC, then angle ABD + angle DBC = angle ABC. Angles at a shared vertex stack like slices of pizza.',
+      'ANGLE ADDITION: if ray BD lies inside angle ABC, then angle ABD + angle DBC = angle ABC. Angles at a shared vertex stack like slices of pizza. An angle BISECTOR is a ray that cuts an angle into two equal halves.',
       'COMPLEMENTARY angles add to 90°; SUPPLEMENTARY angles add to 180°. A LINEAR PAIR — two angles side by side along a straight line — is always supplementary.',
-      'PRO MOVE — when two lines cross, VERTICAL angles (the ones directly opposite) are equal and neighbours add to 180°. So one measure hands you all four at once: 40°, 140°, 40°, 140°.',
+      'PRO MOVE — when two lines cross, VERTICAL angles (the ones directly opposite) are equal and neighbors add to 180°. So one measure hands you all four at once: 40°, 140°, 40°, 140°.',
     ],
     examples: [
       { q: 'Angle A measures 37°. Find its complement.', steps: ['Complementary angles add to 90°.', '90 − 37 = 53.'], answer: '53°' },
       { q: 'Two angles form a linear pair and one of them is 118°. Find the other.', steps: ['A linear pair is supplementary, adding to 180°.', '180 − 118 = 62.'], answer: '62°' },
       { q: 'Ray BD lies inside angle ABC. angle ABD = 25° and angle DBC = 48°. Find angle ABC.', steps: ['Angle addition: the parts add to the whole.', '25 + 48 = 73.'], answer: '73°' },
       { q: 'Two straight streets cross. One of the four angles at the intersection measures 65°. Find the angle directly opposite it.', steps: ['Angles directly opposite at a crossing are vertical angles.', 'Vertical angles are congruent, so it is also 65°.'], answer: '65°' },
-      { q: 'At that same 65° street crossing, find the measure of an angle right next to the 65° angle.', steps: ['Neighbours at a crossing form a linear pair.', '180 − 65 = 115.'], answer: '115°' },
+      { q: 'At that same 65° street crossing, find the measure of an angle right next to the 65° angle.', steps: ['Neighbors at a crossing form a linear pair.', '180 − 65 = 115.'], answer: '115°' },
       { q: 'Angle 1 and angle 2 are complementary, with angle 1 = 2x and angle 2 = x + 30. Find x.', steps: ['Complementary means 2x + (x + 30) = 90.', '3x + 30 = 90, so 3x = 60.', 'x = 20.'], answer: 'x = 20' },
     ],
     practice: [
@@ -57,7 +57,7 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'Two lines cross and one angle measures 143°. What is the measure of the angle vertical to it, in degrees?', answers: ['143', '143 degrees', '143°'], steps: ['Vertical angles are congruent.', 'The opposite angle is also 143°.'] },
       { q: 'An angle measures 44°. What is the measure of its complement, in degrees?', answers: ['46', '46 degrees', '46°'], steps: ['Complements add to 90°.', '90 − 44 = 46.'] },
     ],
-    watchOut: 'Complementary is the 90° Corner, supplementary is the 180° Straight line — students swap those two all year. And vertical angles are EQUAL, never supplementary; it is the neighbours that add to 180°.',
+    watchOut: 'Complementary is the 90° Corner, supplementary is the 180° Straight line — students swap those two all year. And vertical angles are EQUAL; it is the neighbors that add to 180°. (Vertical angles add to 180° only when the lines are perpendicular and all four are 90°.)',
   },
 
   // ---------------- GEO Unit 3 — Parallel lines and transversals ----------------
@@ -67,9 +67,9 @@ export const GEO_LESSONS: Lesson[] = [
     concept: [
       'A TRANSVERSAL is a line that cuts across two others — a road slicing over a set of railway tracks — creating eight angles in two matching clusters of four.',
       'CORRESPONDING angles sit in the same seat in each cluster (upper-left with upper-left). When the lines are parallel, corresponding angles are EQUAL.',
-      'ALTERNATE INTERIOR angles sit between the parallels on opposite sides of the transversal (the Z shape) and are EQUAL. ALTERNATE EXTERIOR angles sit outside on opposite sides and are equal too.',
-      'CO-INTERIOR angles (same-side interior, the C shape) sit between the parallels on the SAME side and are SUPPLEMENTARY — they add to 180°.',
-      'PRO MOVE — with parallel lines there are only TWO angle sizes in the whole picture, and they add to 180°. Mark every acute angle x and every obtuse one 180 − x, then read your answer straight off the figure.',
+      'ALTERNATE INTERIOR angles sit between the parallels on opposite sides of the transversal (the Z shape) and are EQUAL. ALTERNATE EXTERIOR angles sit outside on opposite sides and are equal too, again only when the lines are parallel.',
+      'CO-INTERIOR angles (same-side interior, the C shape) sit between the parallels on the SAME side and are SUPPLEMENTARY — they add to 180°. The rules also run BACKWARDS: if corresponding or alternate angles are equal, or co-interior angles add to 180°, then the lines must be parallel.',
+      'PRO MOVE — with parallel lines there are only TWO angle sizes in the whole picture, and they add to 180°. Mark every acute angle x and every obtuse one 180 − x, then read your answer straight off the figure. (If the transversal is perpendicular, all eight are 90°.)',
     ],
     examples: [
       { q: 'Two parallel lines are cut by a transversal, and one angle measures 68°. Find its corresponding angle.', steps: ['Corresponding angles on parallel lines are equal.', 'The corresponding angle is 68°.'], answer: '68°' },
@@ -96,8 +96,8 @@ export const GEO_LESSONS: Lesson[] = [
       'A CONDITIONAL is an if-then sentence: "If a figure is a square, then it has four right angles." The if-part is the HYPOTHESIS, the then-part is the CONCLUSION.',
       'The CONVERSE swaps the parts, the INVERSE negates both, and the CONTRAPOSITIVE swaps AND negates. Only the contrapositive is guaranteed to be true whenever the original is.',
       'A COUNTEREXAMPLE is one case that meets the hypothesis but breaks the conclusion. A single counterexample kills a claim; a thousand friendly examples never prove one.',
-      'A TWO-COLUMN PROOF puts Statements on the left and Reasons on the right. Every reason must be a given, a definition, a postulate, or a theorem already proved.',
-      'PRO MOVE — write the GIVEN at the top and the PROVE at the bottom, then work toward the middle from both ends. The final reason is almost always the definition of the very thing you are proving.',
+      'A TWO-COLUMN PROOF puts Statements on the left and Reasons on the right. Every reason must be a given, a definition, a property (such as Reflexive or Transitive), a postulate, or a theorem already proved.',
+      'PRO MOVE — write the GIVEN at the top and the PROVE at the bottom, then work toward the middle from both ends. The last statement must be exactly what you were asked to prove.',
     ],
     examples: [
       { q: 'Write the converse of: "If it is raining, then the ground is wet."', steps: ['The converse swaps hypothesis and conclusion.', 'Converse: If the ground is wet, then it is raining.'], answer: 'If the ground is wet, then it is raining.' },
@@ -113,7 +113,7 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'If angle A = angle B and angle B = angle C, then angle A = angle C. Name the property used.', answers: ['transitive', 'transitive property', 'the transitive property'], steps: ['Equalities chain through the shared angle B.', 'That is the Transitive Property.'] },
       { q: 'A single example that makes a claim false is called a ___.', answers: ['counterexample', 'a counterexample'], steps: ['One case that fits the hypothesis but breaks the conclusion.', 'That is a counterexample.'] },
     ],
-    watchOut: 'The converse of a true statement is very often FALSE. "If it is a square, then it is a rectangle" is true; flipped, it is nonsense. Never quote a rule backwards without checking that it still holds.',
+    watchOut: 'The converse of a true statement is very often FALSE. "If it is a square, then it is a rectangle" is true; flipped, it is false. Never quote a rule backwards without checking that it still holds.',
   },
 
   // ---------------- GEO Unit 5 — Triangle congruence ----------------
@@ -169,7 +169,7 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'In △PQR, M and N are the midpoints of PQ and PR, and QR = 24 cm. What is MN, in cm?', answers: ['12', '12 cm'], steps: ['MN is a midsegment, half of QR.', '24 ÷ 2 = 12 cm.'] },
       { q: 'An exterior angle of a triangle measures 130° and one remote interior angle is 45°. What is the other remote interior angle, in degrees?', answers: ['85', '85 degrees', '85°'], steps: ['The two remote interior angles add to the exterior angle.', '130 − 45 = 85.'] },
     ],
-    watchOut: 'An exterior angle equals the sum of the two REMOTE interior angles — not the angle sitting right beside it. The neighbour is its supplement, a completely different number.',
+    watchOut: 'An exterior angle equals the sum of the two REMOTE interior angles — not the angle sitting right beside it. The neighbor is its supplement, a completely different number.',
   },
 
   // ---------------- GEO Unit 7 — Similarity and proportion ----------------
@@ -178,8 +178,8 @@ export const GEO_LESSONS: Lesson[] = [
     objective: 'Prove triangles similar using AA, SSS or SAS similarity and use the scale factor to find unknown lengths.',
     concept: [
       'SIMILAR figures have the same shape at a different size: equal angles, and sides in the same RATIO. Write △ABC ~ △DEF with the letters in matching order.',
-      'The SCALE FACTOR is the number every length gets multiplied by. A scale factor of 3 triples every side; a scale factor of 1/2 halves them.',
-      'AA similarity: two pairs of equal angles is enough, because the third pair follows automatically from the 180° angle sum.',
+      'The SCALE FACTOR is the number every length gets multiplied by. A scale factor of 3 triples every side; a scale factor of 1/2 halves them. AREAS grow by the SQUARE of the scale factor, so tripling the sides makes the area 9 times as large.',
+      'AA similarity: two pairs of equal angles is enough, because the third pair follows automatically from the 180° angle sum. So a line parallel to one side of a triangle cuts off a similar triangle, and it splits the other two sides in the same ratio.',
       'SSS similarity: all three pairs of sides in the same ratio. SAS similarity: two pairs of sides in ratio with the INCLUDED angles equal.',
       'PRO MOVE — INDIRECT MEASUREMENT: a person and a flagpole cast shadows at the same instant, so the two triangles are similar. Set height/shadow = height/shadow and you have measured something you could never climb.',
     ],
@@ -203,11 +203,11 @@ export const GEO_LESSONS: Lesson[] = [
   // ---------------- GEO Unit 8 — Right triangles and the Pythagorean theorem ----------------
   {
     domain: 'GEO', unit: 8, title: 'Right triangles and the Pythagorean theorem',
-    objective: 'Apply the Pythagorean theorem and its converse, recognise triples and special right triangles, and use the distance formula.',
+    objective: 'Apply the Pythagorean theorem and its converse, recognize triples and special right triangles, and use the distance formula.',
     concept: [
       'In a right triangle, a² + b² = c², where c is the HYPOTENUSE — the longest side, always sitting opposite the right angle.',
-      'The CONVERSE is a test: if a² + b² = c² the triangle is right; if a² + b² > c² it is acute; if a² + b² < c² it is obtuse.',
-      'PYTHAGOREAN TRIPLES are whole-number families worth memorising: 3-4-5, 5-12-13, 8-15-17, 7-24-25 — plus every multiple, such as 6-8-10 and 9-12-15.',
+      'The CONVERSE is a test. Let c be the longest side: if a² + b² = c² the triangle is right; if a² + b² > c² it is acute; if a² + b² < c² it is obtuse.',
+      'PYTHAGOREAN TRIPLES are whole-number families worth memorizing: 3-4-5, 5-12-13, 8-15-17, 7-24-25 — plus every multiple, such as 6-8-10 and 9-12-15.',
       'SPECIAL RIGHT TRIANGLES: a 45-45-90 has sides x, x, x√2. A 30-60-90 has sides x, x√3, 2x, with the SHORT leg opposite the 30°.',
       'PRO MOVE — the DISTANCE FORMULA is Pythagoras wearing a coordinate disguise: d = √((x₂ − x₁)² + (y₂ − y₁)²) is just the hypotenuse of the run and the rise. Sketch that right triangle and you can never misremember it.',
     ],
@@ -223,7 +223,7 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'A right triangle has legs of 9 and 12. What is the length of the hypotenuse?', answers: ['15', '15 units'], steps: ['81 + 144 = 225.', 'c = √225 = 15.'] },
       { q: 'A rectangular TV screen is 36 in wide and 15 in tall. What is the length of its diagonal, in inches?', answers: ['39', '39 in'], steps: ['36² + 15² = 1296 + 225 = 1521.', '√1521 = 39 in.'] },
       { q: 'What is the distance between the points (−2, 1) and (3, 13)?', answers: ['13', '13 units'], steps: ['Run = 5 and rise = 12.', 'd = √(25 + 144) = √169 = 13.'] },
-      { q: 'Each leg of a 45-45-90 triangle is 10 cm. What is the hypotenuse? (Use √2 in your answer.)', answers: ['10√2', '10 sqrt2', '10root2', '14.14', '14.142'], steps: ['Hypotenuse = leg × √2.', '10√2 ≈ 14.14 cm.'] },
+      { q: 'Each leg of a 45-45-90 triangle is 10 cm. What is the hypotenuse? (Use √2 in your answer.)', answers: ['10√2', '10 sqrt2', '10sqrt2', '10sqrt(2)', '10root2', '14.14', '14.142'], steps: ['Hypotenuse = leg × √2.', '10√2 ≈ 14.14 cm.'] },
     ],
     watchOut: 'c is ALWAYS the hypotenuse, the side opposite the right angle. If the problem hands you the hypotenuse and one leg, you SUBTRACT: leg² = c² − a². Adding there is the single most common Pythagoras error.',
   },
@@ -243,9 +243,9 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'In right triangle ABC the right angle is at C, angle A = 30°, and the hypotenuse AB = 20. Find BC, the side opposite angle A.', steps: ['Opposite and hypotenuse means sine.', 'sin 30° = BC/20, and sin 30° = 0.5.', 'BC = 20 × 0.5 = 10.'], answer: '10' },
       { q: 'A 10 m ladder leans at 65° to the ground. How high up the wall does it touch? Round to one decimal place.', steps: ['The height is opposite the 65° and the ladder is the hypotenuse, so use sine.', 'h = 10 × sin 65° ≈ 10 × 0.9063.', 'h ≈ 9.1 m.'], answer: 'about 9.1 m' },
       { q: 'In a right triangle, the side opposite an acute angle is 7 and the adjacent side is 24. Find that angle to the nearest degree.', steps: ['Opposite over adjacent means tangent.', 'tan θ = 7/24 ≈ 0.2917.', 'θ = tan⁻¹(0.2917) ≈ 16°.'], answer: 'about 16°' },
-      { q: 'Standing 50 m from a flagpole, the angle of elevation to its top is 40°. Find the height of the pole to the nearest metre.', steps: ['The height is opposite and the 50 m is adjacent, so use tangent.', 'h = 50 × tan 40° ≈ 50 × 0.8391.', 'h ≈ 42 m.'], answer: 'about 42 m' },
+      { q: 'Standing 50 m from a flagpole, the angle of elevation to its top is 40°. Find the height of the pole to the nearest meter.', steps: ['The height is opposite and the 50 m is adjacent, so use tangent.', 'h = 50 × tan 40° ≈ 50 × 0.8391.', 'h ≈ 42 m.'], answer: 'about 42 m' },
       { q: 'A right triangle has two legs of 5 each. Find its acute angles.', steps: ['tan θ = 5/5 = 1.', 'θ = tan⁻¹(1) = 45°.', 'Both acute angles measure 45°.'], answer: '45° each' },
-      { q: 'From the top of a 60 m bridge tower the angle of depression to a boat is 25°. How far is the boat from the base of the tower, to the nearest metre?', steps: ['The angle of depression equals the boat angle of elevation, 25°.', 'tan 25° = 60/d, so d = 60 ÷ tan 25° ≈ 60 ÷ 0.4663.', 'd ≈ 129 m.'], answer: 'about 129 m' },
+      { q: 'From the top of a 60 m bridge tower the angle of depression to a boat is 25°. How far is the boat from the base of the tower, to the nearest meter?', steps: ['The angle of depression equals the boat angle of elevation, 25°.', 'tan 25° = 60/d, so d = 60 ÷ tan 25° ≈ 60 ÷ 0.4663.', 'd ≈ 129 m.'], answer: 'about 129 m' },
     ],
     practice: [
       { q: 'In a right triangle the side opposite an angle is 3 and the hypotenuse is 5. What is the sine of that angle, as a decimal?', answers: ['0.6', '.6', '3/5'], steps: ['sin = opposite/hypotenuse = 3/5.', '3/5 = 0.6.'] },
@@ -289,9 +289,9 @@ export const GEO_LESSONS: Lesson[] = [
     domain: 'GEO', unit: 11, title: 'Circles',
     objective: 'Relate central and inscribed angles to their arcs, apply chord and tangent properties, and compute arc length and sector area.',
     concept: [
-      'A CENTRAL angle has its vertex at the CENTRE, and it equals its intercepted arc: a 70° central angle cuts a 70° arc.',
-      'An INSCRIBED angle has its vertex ON the circle and measures HALF its intercepted arc. So any angle inscribed in a semicircle is exactly 90°.',
-      'A CHORD joins two points on the circle. A radius drawn perpendicular to a chord bisects it, and chords of equal length sit equally far from the centre.',
+      'A CENTRAL angle has its vertex at the CENTER, and it equals its intercepted arc: a 70° central angle cuts a 70° arc.',
+      'An INSCRIBED angle has its vertex ON the circle and measures HALF its intercepted arc. So any angle inscribed in a semicircle is exactly 90°. If all four corners of a quadrilateral lie on a circle, its OPPOSITE angles add to 180°, because together they intercept the whole circle.',
+      'A CHORD joins two points on the circle. A radius drawn perpendicular to a chord bisects it, and chords of equal length sit equally far from the center.',
       'A TANGENT touches the circle at exactly one point and is PERPENDICULAR to the radius at that point — the 90° that turns tangent problems into right-triangle problems.',
       'PRO MOVE — arc length and sector area are just fractions of the whole circle: arc = (θ/360) × 2πr and sector = (θ/360) × πr². A 90° pizza slice is a quarter of the pie, so it carries a quarter of the crust and a quarter of the cheese.',
     ],
@@ -299,17 +299,17 @@ export const GEO_LESSONS: Lesson[] = [
       { q: 'A central angle of 80° is drawn in a circle. What is the measure of its intercepted arc?', steps: ['A central angle equals its intercepted arc.', 'The arc measures 80°.'], answer: '80°' },
       { q: 'An inscribed angle intercepts an arc of 100°. Find the inscribed angle.', steps: ['An inscribed angle is half its intercepted arc.', '100 ÷ 2 = 50°.'], answer: '50°' },
       { q: 'Triangle ABC is inscribed in a circle and side AC is a diameter. Find angle B.', steps: ['Angle B is inscribed in a semicircle, so it intercepts a 180° arc.', '180 ÷ 2 = 90°.'], answer: '90°' },
-      { q: 'A tangent line touches a circle at point P, and O is the centre. Find the angle between the tangent and radius OP.', steps: ['A tangent is perpendicular to the radius at the point of contact.', 'The angle is 90°.'], answer: '90°' },
+      { q: 'A tangent line touches a circle at point P, and O is the center. Find the angle between the tangent and radius OP.', steps: ['A tangent is perpendicular to the radius at the point of contact.', 'The angle is 90°.'], answer: '90°' },
       { q: 'A pizza of radius 12 in is cut into a 60° slice. Find the arc length of its crust, in terms of π.', steps: ['Arc = (60/360) × 2πr = (1/6) × 24π.', 'Arc = 4π in.'], answer: '4π in' },
       { q: 'Find the area of a 90° sector of a circle with radius 10 cm, in terms of π.', steps: ['Sector = (90/360) × πr² = (1/4) × 100π.', 'Sector = 25π cm².'], answer: '25π cm²' },
     ],
     practice: [
       { q: 'An inscribed angle in a circle measures 35°. What is the measure of its intercepted arc, in degrees?', answers: ['70', '70 degrees', '70°'], steps: ['The arc is twice the inscribed angle.', '35 × 2 = 70.'] },
       { q: 'A central angle of 120° is drawn in a circle of radius 6. What is the arc length, in terms of π?', answers: ['4π', '4pi', '4 pi'], steps: ['Arc = (120/360) × 2π(6) = (1/3) × 12π.', 'Arc = 4π.'] },
-      { q: 'A tangent line touches a circle at T and O is the centre. What is the measure of the angle between the tangent and radius OT, in degrees?', answers: ['90', '90 degrees', '90°'], steps: ['Tangent and radius meet at right angles.', 'The angle is 90°.'] },
+      { q: 'A tangent line touches a circle at T and O is the center. What is the measure of the angle between the tangent and radius OT, in degrees?', answers: ['90', '90 degrees', '90°'], steps: ['Tangent and radius meet at right angles.', 'The angle is 90°.'] },
       { q: 'A sector of a circle of radius 4 cm has a central angle of 90°. What is its area, in terms of π?', answers: ['4π', '4pi', '4 pi'], steps: ['Sector = (1/4) × π(4²) = (1/4) × 16π.', 'Sector = 4π cm².'] },
     ],
-    watchOut: 'A CENTRAL angle equals its arc, but an INSCRIBED angle is only HALF of it. Look at where the vertex sits — centre or rim — before you decide whether to double or to halve.',
+    watchOut: 'A CENTRAL angle equals its arc, but an INSCRIBED angle is only HALF of it. Look at where the vertex sits — center or rim — before you decide whether to double or to halve.',
   },
 
   // ---------------- GEO Unit 12 — Perimeter, area and composite figures ----------------
@@ -320,7 +320,7 @@ export const GEO_LESSONS: Lesson[] = [
       'PERIMETER is the walk around the outside (plain units); AREA is the surface covered (square units). Fencing a garden bed is perimeter; laying turf inside it is area.',
       'Triangle A = (1/2)bh, parallelogram A = bh, trapezoid A = (1/2)(b₁ + b₂)h. In every one of these the height is PERPENDICULAR to the base, never the slanted side.',
       'Circle: circumference C = 2πr and area A = πr². The radius is half the diameter — halve FIRST, then square.',
-      'REGULAR POLYGON: A = (1/2) × apothem × perimeter, where the apothem runs from the centre to the middle of a side.',
+      'REGULAR POLYGON: A = (1/2) × apothem × perimeter, where the apothem runs from the center to the middle of a side.',
       'PRO MOVE — for a SHADED region, find the big shape and subtract the hole. A round flower bed cut out of a square lawn is simply square − circle; never try to measure those leftover corners directly.',
     ],
     examples: [
@@ -374,9 +374,9 @@ export const GEO_LESSONS: Lesson[] = [
     objective: 'Perform translations, reflections, rotations and dilations on the coordinate plane and use slope, midpoint and distance to prove facts about figures.',
     concept: [
       'A TRANSLATION slides a figure: (x, y) → (x + a, y + b). Translations, reflections and rotations are RIGID motions — size and shape survive, so the image is CONGRUENT to the original.',
-      'REFLECTION rules: across the x-axis (x, y) → (x, −y); across the y-axis (x, y) → (−x, y); across the line y = x, (x, y) → (y, x).',
+      'REFLECTION rules: across the x-axis (x, y) → (x, −y); across the y-axis (x, y) → (−x, y); across the line y = x, (x, y) → (y, x). A LINE OF SYMMETRY is a mirror line that reflects a figure onto itself; a regular polygon with n sides has exactly n of them.',
       'ROTATION about the origin: 90° counterclockwise (x, y) → (−y, x); 180° (x, y) → (−x, −y); 270° counterclockwise (x, y) → (y, −x).',
-      'A DILATION centred at the origin with scale factor k sends (x, y) → (kx, ky). It is NOT rigid: the image is SIMILAR to the original, not congruent, unless k = 1.',
+      'A DILATION centered at the origin with scale factor k sends (x, y) → (kx, ky). It is NOT rigid: the image is SIMILAR to the original, not congruent, unless k = 1.',
       'PRO MOVE — coordinate proofs run on three tools: slope m = (y₂ − y₁)/(x₂ − x₁) tests parallel (equal slopes) and perpendicular (slopes multiply to −1); the midpoint ((x₁ + x₂)/2, (y₁ + y₂)/2) tests bisection; the distance formula tests equal lengths.',
     ],
     examples: [

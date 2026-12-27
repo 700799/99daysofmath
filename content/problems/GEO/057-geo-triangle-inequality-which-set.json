@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$4$, $5$, $9$",
-      "correct": true
+      "label": "$5$, $9$, $12$",
+      "correct": false
     },
     {
       "id": "B",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$5$, $9$, $12$",
-      "correct": false
+      "label": "$4$, $5$, $9$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The two shorter boards have to reach across the longest one.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "For choice A, $4 + 5 = 9$, which only equals the longest board — the triangle flattens instead of closing."
+      "text": "For choice D, $4 + 5 = 9$, which only equals the longest board — the triangle flattens instead of closing."
     }
   ],
   "explanation": [
     "The Triangle Inequality says the sum of any two sides must be GREATER than the third.",
     "Check each set with its two shortest boards: $6 + 8 = 14 > 10$ ✓, $7 + 7 = 14 > 7$ ✓, $5 + 9 = 14 > 12$ ✓.",
-    "But $4 + 5 = 9$, which is exactly equal to the longest board, not greater. The two short boards lie flat along the long one and enclose no area, so choice A cannot form a triangle."
+    "But $4 + 5 = 9$, which is exactly equal to the longest board, not greater. The two short boards lie flat along the long one and enclose no area, so choice D cannot form a triangle."
   ],
   "alternativeExplanations": [
     {
@@ -68,7 +68,7 @@
   "estimatedSeconds": 55,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#F59E0B\" stroke-width=\"3\"/><text x=\"180\" y=\"212\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">9</text><path d=\"M 165 171.5 A 106.7 106.7 0 0 0 6.7 97.6\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M 366.7 74.5 A 133.3 133.3 0 0 0 168.7 166.8\" fill=\"none\" stroke=\"#10B981\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"60\" y1=\"190\" x2=\"96.5\" y2=\"89.8\" stroke=\"#0EA5E9\" stroke-width=\"3\"/><line x1=\"300\" y1=\"190\" x2=\"254.4\" y2=\"64.7\" stroke=\"#10B981\" stroke-width=\"3\"/><text x=\"86.5\" y=\"83.8\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"end\">4</text><text x=\"264.4\" y=\"58.7\" font-size=\"13\" font-weight=\"700\" fill=\"#10B981\" text-anchor=\"start\">5</text><text x=\"180\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">the two short sides cannot reach each other</text></svg>",
-    "alt": "Sides 4 and 5 swung from the ends of a side 9, failing to meet"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"55,200 305,200 146.9,70.2\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"43\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">A</text><text x=\"317\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">B</text><text x=\"146.9\" y=\"60.2\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">C</text><text x=\"248.4\" y=\"131.6\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">board 2</text><text x=\"78.1\" y=\"132.8\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">board 1</text><text x=\"185.9\" y=\"228.3\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">board 3</text></svg>",
+    "alt": "Triangle ABC with a = board 2, b = board 1, c = board 3"
   }
 }

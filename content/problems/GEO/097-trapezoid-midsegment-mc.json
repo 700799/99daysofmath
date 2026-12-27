@@ -15,21 +15,21 @@
     },
     {
       "id": "B",
+      "label": "$11$ ft",
+      "correct": false
+    },
+    {
+      "id": "C",
       "label": "$18$ ft",
       "correct": true
     },
     {
-      "id": "C",
-      "label": "$36$ ft",
-      "correct": false
-    },
-    {
       "id": "D",
-      "label": "$11$ ft",
+      "label": "$36$ ft",
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The midsegment of a trapezoid lies halfway between the two parallel sides. Its length is related to both of them.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$\\frac{14 + 22}{2} = \\frac{36}{2} = 18$, so the hose is $18$ feet long, choice B."
+      "text": "$\\frac{14 + 22}{2} = \\frac{36}{2} = 18$, so the hose is $18$ feet long, choice C."
     }
   ],
   "explanation": [
     "The midsegment of a trapezoid is parallel to the bases, and its length is their average, $\\frac{b_1 + b_2}{2}$.",
     "Substituting the two parallel sides gives $\\frac{14 + 22}{2} = \\frac{36}{2}$.",
-    "That equals $18$, so the hose is $18$ feet long, which is choice B."
+    "That equals $18$, so the hose is $18$ feet long, which is choice C."
   ],
   "alternativeExplanations": [
     {

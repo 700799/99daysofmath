@@ -2765,7 +2765,7 @@
  },
  "A1-2#12": {
   "title": "Add up the four shares",
-  "text": "Each of the four friends put 7 dollars on the table. Add what is on the table: 7 + 7 + 7 + 7 = 28 dollars. That pile is the whole bill, so b = 28. A tape diagram shows the same thing: one long bar for the bill cut into four equal parts, each part labelled 7."
+  "text": "Each of the four friends put 7 dollars on the table. Add what is on the table: 7 + 7 + 7 + 7 = 28 dollars. That pile is the whole bill, so b = 28. A tape diagram shows the same thing: one long bar for the bill cut into four equal parts, each part labeled 7."
  },
  "A1-2#13": {
   "title": "Estimate, then adjust",
@@ -2773,7 +2773,7 @@
  },
  "A1-2#14": {
   "title": "Draw a tape diagram",
-  "text": "Draw one long bar labelled 96. Mark off a small piece of 6 at the end for the fee. What is left of the bar is 96 − 6 = 90, and it is made of two equal ticket pieces. Cut it in half: each piece is 45. The picture gives t = 45 without writing an equation."
+  "text": "Draw one long bar labeled 96. Mark off a small piece of 6 at the end for the fee. What is left of the bar is 96 − 6 = 90, and it is made of two equal ticket pieces. Cut it in half: each piece is 45. The picture gives t = 45 without writing an equation."
  },
  "A1-3#1": {
   "title": "Three identical gift bags",
@@ -2793,7 +2793,7 @@
  },
  "A1-3#5": {
   "title": "Paying back twice",
-  "text": "Read −2(x − 5) as \"take away two copies of x − 5\". Each copy is x with 5 already removed. Taking away two copies removes 2x, but it also removes two of those 5s that were being subtracted, and cancelling a subtraction gives the amount back. So you get −2x and +10. It is like cancelling two 5 dollar charges: your balance goes up by 10."
+  "text": "Read −2(x − 5) as \"take away two copies of x − 5\". Each copy is x with 5 already removed. Taking away two copies removes 2x, but it also removes two of those 5s that were being subtracted, and canceling a subtraction gives the amount back. So you get −2x and +10. It is like canceling two 5 dollar charges: your balance goes up by 10."
  },
  "A1-3#6": {
   "title": "Divide before you distribute",
@@ -2941,7 +2941,7 @@
  },
  "A1-6#1": {
   "title": "Slope as a unit rate",
-  "text": "Think of a hiking trail instead of stairs. One trail climbs 6 metres while you walk 2 metres forward. Another climbs 12 metres while you walk 4 forward. Both gain 3 metres of height for every 1 metre forward, so they are equally steep. Slope is that \"per 1 step forward\" number: 6 ÷ 2 = 3 and 12 ÷ 4 = 3."
+  "text": "Think of a hiking trail instead of stairs. One trail climbs 6 meters while you walk 2 meters forward. Another climbs 12 meters while you walk 4 forward. Both gain 3 meters of height for every 1 meter forward, so they are equally steep. Slope is that \"per 1 step forward\" number: 6 ÷ 2 = 3 and 12 ÷ 4 = 3."
  },
  "A1-6#2": {
   "title": "Tables that rise and fall",
@@ -3065,7 +3065,7 @@
  },
  "A1-8#4": {
   "title": "Two bills side by side",
-  "text": "Compare two bills for a bike hire that costs 5 dollars to unlock and 2 dollars per hour. For 1 hour you pay 7. For 4 hours you pay 13. The 5 appears once in each bill, however long the ride, so it is b. The 2 is paid again every hour, so it multiplies the hours and is m. The rule is cost = 2x + 5."
+  "text": "Compare two bills for a bike rental that costs 5 dollars to unlock and 2 dollars per hour. For 1 hour you pay 7. For 4 hours you pay 13. The 5 appears once in each bill, however long the ride, so it is b. The 2 is paid again every hour, so it multiplies the hours and is m. The rule is cost = 2x + 5."
  },
  "A1-8#5": {
   "title": "Step along the line",
@@ -3077,7 +3077,7 @@
  },
  "A1-8#7": {
   "title": "Table of the tank",
-  "text": "Write the level each hour: 40, 34, 28, 22, 16, 10, 4. The level starts at 40 and falls by 6 every hour, so the rule is y = −6x + 40. After 6 hours 4 litres are left, and the next hour would need 6, so the tank empties during the seventh hour, about 6.7 hours after the start."
+  "text": "Write the level each hour: 40, 34, 28, 22, 16, 10, 4. The level starts at 40 and falls by 6 every hour, so the rule is y = −6x + 40. After 6 hours 4 liters are left, and the next hour would need 6, so the tank empties during the seventh hour, about 6.7 hours after the start."
  },
  "A1-8#8": {
   "title": "Build it from a table",
@@ -3133,7 +3133,7 @@
  },
  "A1-9#7": {
   "title": "Consecutive number story",
-  "text": "The rule y = x + 1 says y is the next number after x. The other rule says the two add to 9. Look for two neighbouring whole numbers with a sum of 9. Half of 9 is 4.5, and the neighbours on either side of it are 4 and 5. So x = 4 and y = 5."
+  "text": "The rule y = x + 1 says y is the next number after x. The other rule says the two add to 9. Look for two neighboring whole numbers with a sum of 9. Half of 9 is 4.5, and the neighbors on either side of it are 4 and 5. So x = 4 and y = 5."
  },
  "A1-9#8": {
   "title": "Table of guesses",
@@ -3209,7 +3209,7 @@
  },
  "A1-10#14": {
   "title": "Divide a number by itself",
-  "text": "Use the quotient rule on 4² ÷ 4². Subtracting the exponents gives 4²⁻² = 4⁰. Now work the same division with ordinary numbers: 16 ÷ 16 = 1, because anything divided by itself is 1. Both lines describe the same calculation, so 4⁰ = 1."
+  "text": "Use the quotient rule on 4² ÷ 4². Subtracting the exponents gives 4²⁻² = 4⁰. Now work the same division with ordinary numbers: 16 ÷ 16 = 1, because any nonzero number divided by itself is 1. Both lines describe the same calculation, so 4⁰ = 1."
  },
  "A1-11#1": {
   "title": "Stack paper or fold paper",
@@ -3268,8 +3268,8 @@
   "text": "Work with percents before turning them into decimals. The original amount is 100 percent. A rise of 10 percent makes 100 + 10 = 110 percent, and 110 percent written as a decimal is 1.10. A fall of 20 percent leaves 100 − 20 = 80 percent, which is 0.80. So the factors are 1.10 and 0.80."
  },
  "A1-12#1": {
-  "title": "Metres and square metres",
-  "text": "Units show the idea. 4 metres of rope and 3 metres of rope make 7 metres of rope. But 4 metres of rope and 3 square metres of carpet do not make 7 of anything, because a length and an area are different kinds of quantity. In the same way x measures a length and x² measures an area, so 4x + 3x² has to stay as two terms."
+  "title": "Meters and square meters",
+  "text": "Units show the idea. 4 meters of rope and 3 meters of rope make 7 meters of rope. But 4 meters of rope and 3 square meters of carpet do not make 7 of anything, because a length and an area are different kinds of quantity. In the same way x measures a length and x² measures an area, so 4x + 3x² has to stay as two terms."
  },
  "A1-12#2": {
   "title": "Two shopping lists",
@@ -3357,7 +3357,7 @@
  },
  "A1-13#8": {
   "title": "Try smaller bag counts",
-  "text": "Test possible bag counts on 6x + 12. Two bags work: each gets 3x + 6. Three bags work: each gets 2x + 4. Six bags work: each gets x + 2. No larger number divides both 6x and 12 evenly. With 2 or 3 bags the contents could still be split further, but x + 2 cannot, so the complete factoring is 6(x + 2)."
+  "text": "Test possible bag counts on 6x red tickets and 12 blue ones. Two bags work: each gets 3x red and 6 blue. Three bags work: 2x red and 4 blue. Six bags work: x red and 2 blue. Twelve bags can fail: if x = 1 there are only 6 red tickets. So 6 is the most that always works, and the complete factoring is 6(x + 2)."
  },
  "A1-13#9": {
   "title": "Split the middle term",
@@ -3425,11 +3425,11 @@
  },
  "A1-14#11": {
   "title": "Table of the fall",
-  "text": "Work out the height second by second.\nt = 0: 45 metres.\nt = 1: 45 − 5 = 40.\nt = 2: 45 − 20 = 25.\nt = 3: 45 − 45 = 0.\nThe height reaches zero at t = 3, so the ball lands after 3 seconds. The drops between rows are 5, 15 and 25, which shows the ball speeding up as it falls."
+  "text": "Work out the height second by second.\nt = 0: 45 meters.\nt = 1: 45 − 5 = 40.\nt = 2: 45 − 20 = 25.\nt = 3: 45 − 45 = 0.\nThe height reaches zero at t = 3, so the ball lands after 3 seconds. The drops between rows are 5, 15 and 25, which shows the ball speeding up as it falls."
  },
  "A1-14#12": {
   "title": "Table of the jet",
-  "text": "Compute the height of the water at each second.\nt = 0: 0.\nt = 1: 20 − 5 = 15.\nt = 2: 40 − 20 = 20.\nt = 3: 60 − 45 = 15.\nt = 4: 80 − 80 = 0.\nThe water leaves the spout at height 0, rises to 20 metres, and is back at height 0 when t = 4 seconds."
+  "text": "Compute the height of the water at each second.\nt = 0: 0.\nt = 1: 20 − 5 = 15.\nt = 2: 40 − 20 = 20.\nt = 3: 60 − 45 = 15.\nt = 4: 80 − 80 = 0.\nThe water leaves the spout at height 0, rises to 20 meters, and is back at height 0 when t = 4 seconds."
  },
  "A1-14#13": {
   "title": "Factor and split",
@@ -3437,7 +3437,7 @@
  },
  "A1-14#14": {
   "title": "Table around the peak",
-  "text": "List the heights each second: at t = 0, 1, 2, 3, 4 the height is 0, 15, 20, 15, 0 metres. The list reads the same forwards and backwards, and its largest entry is in the middle. Check half a second either side: t = 1.5 and t = 2.5 both give 18.75, which is lower. The peak is 20 meters, at t = 2."
+  "text": "List the heights each second: at t = 0, 1, 2, 3, 4 the height is 0, 15, 20, 15, 0 meters. The list reads the same forwards and backwards, and its largest entry is in the middle. Check half a second either side: t = 1.5 and t = 2.5 both give 18.75, which is lower. The peak is 20 meters, at t = 2."
  },
  "CALC-1#1": {
   "title": "Walking toward a door",
@@ -4005,7 +4005,7 @@
  },
  "CALC-12#11": {
   "title": "Use the average flow rate",
-  "text": "The rate 4t rises steadily from 0 litres per minute at the start to 20 litres per minute at t = 5. For a rate that changes in a straight line, the average is halfway between the start and end values: (0 + 20)/2 = 10 litres per minute. Ten litres per minute for 5 minutes is 50 litres. A tap running at a constant 10 would have delivered the same amount."
+  "text": "The rate 4t rises steadily from 0 liters per minute at the start to 20 liters per minute at t = 5. For a rate that changes in a straight line, the average is halfway between the start and end values: (0 + 20)/2 = 10 liters per minute. Ten liters per minute for 5 minutes is 50 liters. A tap running at a constant 10 would have delivered the same amount."
  },
  "CALC-13#1": {
   "title": "Spot a derivative you just made",
@@ -4021,7 +4021,7 @@
  },
  "CALC-13#4": {
   "title": "The mistake in numbers",
-  "text": "Try ∫₀¹ 2x(x² + 1)³ dx three ways. Correct, with new limits: u⁴/4 from u = 1 to u = 2 is 16/4 − 1/4 = 15/4. Correct, switching back: (x² + 1)⁴/4 from x = 0 to x = 1 is also 15/4. Wrong, mixing them: u⁴/4 from 0 to 1 is only 1/4.\nThe limits 0 and 1 are x-values. Using them on a formula written in u is like reading a distance in miles off a kilometre scale."
+  "text": "Try ∫₀¹ 2x(x² + 1)³ dx three ways. Correct, with new limits: u⁴/4 from u = 1 to u = 2 is 16/4 − 1/4 = 15/4. Correct, switching back: (x² + 1)⁴/4 from x = 0 to x = 1 is also 15/4. Wrong, mixing them: u⁴/4 from 0 to 1 is only 1/4.\nThe limits 0 and 1 are x-values. Using them on a formula written in u is like reading a distance in miles off a kilometer scale."
  },
  "CALC-13#5": {
   "title": "Subtract one area from another",
@@ -4109,7 +4109,7 @@
  },
  "GEO-1#3": {
   "title": "Fold the number line",
-  "text": "Mark −3 and 11 on a paper strip. Fold the strip so the two marks land on each other. The crease is the midpoint, and it falls at 4. Each mark travelled the same distance to the crease, 7 units, so the full gap is 7 + 7 = 14. That matches the formulas: 11 − (−3) = 14 for the distance and (−3 + 11) ÷ 2 = 4 for the midpoint."
+  "text": "Mark −3 and 11 on a paper strip. Fold the strip so the two marks land on each other. The crease is the midpoint, and it falls at 4. Each mark traveled the same distance to the crease, 7 units, so the full gap is 7 + 7 = 14. That matches the formulas: 11 − (−3) = 14 for the distance and (−3 + 11) ÷ 2 = 4 for the midpoint."
  },
  "GEO-1#4": {
   "title": "Use ruler positions",
@@ -4137,7 +4137,7 @@
  },
  "GEO-2#1": {
   "title": "Read angles on a clock",
-  "text": "Look at the hands of a clock. They are two rays that meet at the centre, so the centre is the vertex. At 3:00 the hands make a square corner, a right angle of 90°. At 1:00 they are only 30° apart, which is acute. At 4:00 they are 120° apart, which is obtuse. If the hand tips are A and C and the centre is B, the angle is named ABC, with the centre letter in the middle."
+  "text": "Look at the hands of a clock. They are two rays that meet at the center, so the center is the vertex. At 3:00 the hands make a square corner, a right angle of 90°. At 1:00 they are only 30° apart, which is acute. At 4:00 they are 120° apart, which is obtuse. If the hand tips are A and C and the center is B, the angle is named ABC, with the center letter in the middle."
  },
  "GEO-2#2": {
   "title": "Protractor readings subtract",
@@ -4169,7 +4169,7 @@
  },
  "GEO-2#9": {
   "title": "Use two quarter pizzas",
-  "text": "The straight cut leaves a half pizza, which is two quarter pieces of 90° each. The 40° slice comes out of the first quarter and leaves 90 − 40 = 50° of it. The neighbour is that 50° piece plus the whole second quarter: 50 + 90 = 140°."
+  "text": "The straight cut leaves a half pizza, which is two quarter pieces of 90° each. The 40° slice comes out of the first quarter and leaves 90 − 40 = 50° of it. The neighbor is that 50° piece plus the whole second quarter: 50 + 90 = 140°."
  },
  "GEO-3#1": {
   "title": "Turning off a straight road",
@@ -4296,7 +4296,7 @@
   "text": "If all three angles were equal, each would be 60°. Here 48° is 12 below 60 and 67° is 7 above 60. Together the two known angles are 12 − 7 = 5 below their fair share. The third angle must make up the difference, so it is 5 above 60, which is 65°. Check: 48 + 67 + 65 = 180."
  },
  "GEO-6#5": {
-  "title": "Go through the neighbour angle",
+  "title": "Go through the neighbor angle",
   "text": "The exterior angle and the interior angle beside it sit on a straight line. So the interior angle at that corner is 180 − 130 = 50°. Now the triangle has angles 50°, 55° and the unknown one, and they total 180°. The unknown angle is 180 − 50 − 55 = 75°."
  },
  "GEO-6#6": {
@@ -4313,7 +4313,7 @@
  },
  "GEO-6#9": {
   "title": "Fold the roof in half",
-  "text": "Fold the roof down the middle, from the peak to the centre of the base. The fold cuts the 40° peak into two 20° angles and meets the base at 90°. Each half is a right triangle with angles 90° and 20°, so its third angle is 90 − 20 = 70°. That third angle is a base angle of the roof, so b = 70°."
+  "text": "Fold the roof down the middle, from the peak to the center of the base. The fold cuts the 40° peak into two 20° angles and meets the base at 90°. Each half is a right triangle with angles 90° and 20°, so its third angle is 90 − 20 = 70°. That third angle is a base angle of the roof, so b = 70°."
  },
  "GEO-7#1": {
   "title": "One example of each test",
@@ -4340,8 +4340,8 @@
   "text": "Draw a base of any length. At one end draw a ray at 40°, and at the other end a ray at 75°. The rays meet and form a triangle whose third angle is 180 − 40 − 75 = 65°. Now repeat with a base twice as long. Every ray points the same way as before, so the new triangle is the old picture enlarged by 2. Same shape, different size: similar by AA."
  },
  "GEO-7#7": {
-  "title": "Write a proportion for each side",
-  "text": "Use the known pair 4 and 6 in a proportion for each missing side. For the side matching 10: 6/4 = x/10, so 4x = 60 and x = 15. For the side matching 8: 6/4 = y/8, so 4y = 48 and y = 12. The proportions give 10 → 15 and 8 → 12, the same as multiplying by 1.5."
+  "title": "Count tiles",
+  "text": "Take a square with side 2 and a square with side 3. They are similar, and their sides are in the ratio 2 to 3. Count unit tiles: the small one holds 4 and the big one holds 9. So the areas are in the ratio 4 to 9. Now share out the triangle: its area of 12 is 4 equal parts, so each part is 3. The big triangle has 9 of those parts, and 9 × 3 = 27 square units."
  },
  "GEO-7#8": {
   "title": "Compare the two shadows",
@@ -4384,8 +4384,8 @@
   "text": "Check it from the other direction. If there is a right angle, then 25² − 24² must equal 7². Factor the difference: (25 − 24)(25 + 24) = 1 × 49 = 49, and 7² = 49. They match, so 7² + 24² = 25² and the triangle is a right triangle."
  },
  "GEO-8#9": {
-  "title": "Recognise 5, 12, 13",
-  "text": "The ladder is the hypotenuse, 13 ft, and the foot of the ladder is 5 ft from the wall. The numbers 5 and 13 belong to the whole-number right triangle 5, 12, 13. So the height on the wall is 12 ft. Check: 5² + 12² = 25 + 144 = 169 = 13²."
+  "title": "Scale up a small one",
+  "text": "Start with the smallest 30-60-90 triangle, with sides 1, √3 and 2. It passes the test: 1² + (√3)² = 1 + 3 = 4 = 2². Every 30-60-90 triangle has the same angles, so it is a scaled copy of this one. Here the hypotenuse is 10, which is 5 times 2. Multiply every side by 5: 5, 5√3 and 10."
  },
  "GEO-9#1": {
   "title": "Two triangles, same ratios",
@@ -4436,12 +4436,12 @@
   "text": "Every poodle is a dog, but not every dog is a poodle. In the same way, every square is a rectangle and every square is a rhombus, but most rectangles and rhombuses are not squares. Test a shape with a checklist. A 3 by 5 rectangle has two pairs of parallel sides and four right angles, but its sides are not all equal. So it is a parallelogram and a rectangle, and it is not a rhombus or a square."
  },
  "GEO-10#4": {
-  "title": "Cut from the centre",
-  "text": "Join the centre of the octagon to all 8 corners. This makes 8 triangles, worth 8 × 180 = 1440°. The 8 angles that meet at the centre are not corners of the octagon, and together they make a full turn of 360°. Remove them: 1440 − 360 = 1080°."
+  "title": "Cut from the center",
+  "text": "Join the center of the octagon to all 8 corners. This makes 8 triangles, worth 8 × 180 = 1440°. The 8 angles that meet at the center are not corners of the octagon, and together they make a full turn of 360°. Remove them: 1440 − 360 = 1080°."
  },
  "GEO-10#5": {
   "title": "Six equilateral triangles",
-  "text": "Join the centre of a regular hexagon to its 6 corners. The 6 angles at the centre are 360 ÷ 6 = 60° each, and the two sides from the centre are equal, so every triangle is equilateral with three 60° angles. At each corner of the hexagon two of these triangles meet. The interior angle is 60 + 60 = 120°."
+  "text": "Join the center of a regular hexagon to its 6 corners. The 6 angles at the center are 360 ÷ 6 = 60° each, and the two sides from the center are equal, so every triangle is equilateral with three 60° angles. At each corner of the hexagon two of these triangles meet. The interior angle is 60 + 60 = 120°."
  },
  "GEO-10#6": {
   "title": "Count triangles from one corner",
@@ -4461,7 +4461,7 @@
  },
  "GEO-11#1": {
   "title": "A stage seen from two seats",
-  "text": "Picture a round arena with a stage along part of the wall, covering an 80° arc. From the exact centre, the stage fills 80° of your view. Now sit at the wall on the far side. You are further from the stage, and it fills only 40° of your view. Move to any other seat on that far wall and it still fills 40°. Centre seats see the arc itself, and wall seats see half of it."
+  "text": "Picture a round arena with a stage along part of the wall, covering an 80° arc. From the exact center, the stage fills 80° of your view. Now sit at the wall on the far side. You are further from the stage, and it fills only 40° of your view. Move to any other seat on that far wall and it still fills 40°. Center seats see the arc itself, and wall seats see half of it."
  },
  "GEO-11#2": {
   "title": "A wheel on a flat road",
@@ -4472,20 +4472,20 @@
   "text": "Take a pizza with radius 10 inches. Its crust is 2 × π × 10 = 20π inches long and its area is π × 10² = 100π square inches. Cut a 36° slice. Since 36 ÷ 360 = 1/10, the slice is one tenth of the pizza. It gets one tenth of the crust, 2π inches, and one tenth of the area, 10π square inches. The same fraction works for both."
  },
  "GEO-11#4": {
-  "title": "Go through the centre",
-  "text": "Draw the inscribed angle so one of its sides passes through the centre. Join the centre to the other end of the arc. The central angle on the 110° arc is 110°. The two radii make an isosceles triangle, and the 110° angle is an exterior angle of it, so it equals the two equal base angles together. Each base angle is 110 ÷ 2 = 55°, and one of them is the inscribed angle."
+  "title": "Use the center and four radii",
+  "text": "Join the center to all four corners. That makes four isosceles triangles, because every radius is equal. Call their base angles a, b, c and d. Each appears twice, once at each end of a side, so the four corners total 2a + 2b + 2c + 2d = 360°. Each pair of opposite corners contains one of each letter, so it adds to half of 360°, which is 180°. Angle Y is 180 − 70 = 110°."
  },
  "GEO-11#5": {
   "title": "Two isosceles triangles",
-  "text": "Join the centre to the vertex of the angle. Now there are three equal radii, to the vertex and to each end of the diameter, and they form two isosceles triangles. Call their base angles a and b. The big triangle has angles a, b and a + b at the vertex, so 2a + 2b = 180°. That makes a + b = 90°, and a + b is the inscribed angle."
+  "text": "Join the center to the vertex of the angle. Now there are three equal radii, to the vertex and to each end of the diameter, and they form two isosceles triangles. Call their base angles a and b. The big triangle has angles a, b and a + b at the vertex, so 2a + 2b = 180°. That makes a + b = 90°, and a + b is the inscribed angle."
  },
  "GEO-11#6": {
   "title": "Spot the 5, 12, 13 triangle",
-  "text": "The radius meets the tangent at 90°, so the line to the centre, 13, is the hypotenuse and the radius, 5, is a leg. A hypotenuse of 13 with a leg of 5 is the whole-number right triangle 5, 12, 13. The tangent is the other leg, so t = 12. Quick check without squaring 13: (13 − 5)(13 + 5) = 8 × 18 = 144 = 12²."
+  "text": "The radius meets the tangent at 90°, so the line to the center, 13, is the hypotenuse and the radius, 5, is a leg. A hypotenuse of 13 with a leg of 5 is the whole-number right triangle 5, 12, 13. The tangent is the other leg, so t = 12. Quick check without squaring 13: (13 − 5)(13 + 5) = 8 × 18 = 144 = 12²."
  },
  "GEO-11#7": {
-  "title": "Take a fraction of the circumference",
-  "text": "Stay in degrees. The angle 60° is 60 ÷ 360 = 1/6 of a full turn. The whole circumference is 2 × π × 9 = 18π. One sixth of that is 18π ÷ 6 = 3π. The fraction method and the radian method agree: s = 3π."
+  "title": "Spot the 3, 4, 5 family",
+  "text": "The half chord is 8 and the radius is 10. Divide both by 2 and you get 4 and 5, two sides of the 3, 4, 5 right triangle, with 5 as the hypotenuse. The missing leg is 3, so double it back: d = 6. You can also factor instead of squaring: (10 − 8)(10 + 8) = 2 × 18 = 36, and √36 = 6."
  },
  "GEO-11#8": {
   "title": "Treat the slice like a triangle",
@@ -4493,7 +4493,7 @@
  },
  "GEO-11#9": {
   "title": "Why equal, then test x",
-  "text": "Join the centre O to P, A and B. Triangles OAP and OBP both have a right angle where the radius meets the tangent, they share the side OP, and OA = OB because both are radii. They are congruent by HL, so PA = PB. Now test x = 5 in the expression: 3 × 5 + 2 = 17, which matches the other tangent. So x = 5."
+  "text": "Join the center O to P, A and B. Triangles OAP and OBP both have a right angle where the radius meets the tangent, they share the side OP, and OA = OB because both are radii. They are congruent by HL, so PA = PB. Now test x = 5 in the expression: 3 × 5 + 2 = 17, which matches the other tangent. So x = 5."
  },
  "GEO-12#1": {
   "title": "Count squares on a grid",
@@ -4560,8 +4560,8 @@
   "text": "Stand the box on its 4 by 3 base. The four upright faces unfold into one long band. Its length is the distance around the base, 4 + 3 + 4 + 3 = 14, and its width is the height, 5, so the band has area 70. The top and bottom are 12 each, which adds 24. SA = 70 + 24 = 94 square units."
  },
  "GEO-13#8": {
-  "title": "Change to decimetres first",
-  "text": "One litre is a cube 10 cm on each side, which is 1 decimetre each way. Change the tank to decimetres: 50 cm = 5 dm, 30 cm = 3 dm, 40 cm = 4 dm. Then V = 5 × 3 × 4 = 60 cubic decimetres, which is 60 L straight away. Each litre is 1000 cm³, so that is 60,000 cm³."
+  "title": "Change to decimeters first",
+  "text": "One liter is a cube 10 cm on each side, which is 1 decimeter each way. Change the tank to decimeters: 50 cm = 5 dm, 30 cm = 3 dm, 40 cm = 4 dm. Then V = 5 × 3 × 4 = 60 cubic decimeters, which is 60 L straight away. Each liter is 1000 cm³, so that is 60,000 cm³."
  },
  "GEO-13#9": {
   "title": "Stack copies of the small box",
@@ -4761,7 +4761,7 @@
  },
  "PC-4#4": {
   "title": "The 0 ÷ 0 signal",
-  "text": "Plug the forbidden value into both parts.\nFor (x² − 1) ÷ (x − 1) at x = 1 you get 0 ÷ 0. Two zeros mean a shared factor, and a shared factor means a hole. Nearby, x = 1.01 gives 2.01, so the hole sits at height 2.\nFor 3 ÷ (x − 1) at x = 1 you get 3 ÷ 0. Only the bottom is zero, so that one is an asymptote."
+  "text": "Plug the forbidden value into both parts.\nFor (x² − 1) ÷ (x − 1) at x = 1 you get 0 ÷ 0. Two zeros mean a shared factor. Here it cancels completely, so x = 1 is a hole. Nearby, x = 1.01 gives 2.01, so the hole sits at height 2.\nFor 3 ÷ (x − 1) at x = 1 you get 3 ÷ 0. Only the bottom is zero, so that one is an asymptote."
  },
  "PC-4#5": {
   "title": "Watch values near 6",
@@ -4885,7 +4885,7 @@
  },
  "PC-6#11": {
   "title": "Write both as powers of ten",
-  "text": "Think of the shaking at magnitude 4 as 10 to the power 4 units, and at magnitude 7 as 10 to the power 7 units.\nThat is 10,000 against 10,000,000.\nDivide the larger by the smaller: 10,000,000 ÷ 10,000 = 1000.\nThe magnitude 7 quake is 1000 times stronger, the same as three steps of times 10."
+  "text": "Think of the shaking at magnitude 4 as 10 to the power 4 units, and at magnitude 7 as 10 to the power 7 units.\nThat is 10,000 against 10,000,000.\nDivide the larger by the smaller: 10,000,000 ÷ 10,000 = 1000.\nThe ground shakes 1000 times more in the magnitude 7 quake, the same as three steps of times 10."
  },
  "PC-6#12": {
   "title": "Add ten per factor of ten",
@@ -5716,8 +5716,8 @@
   "text": "Put weights at 1, 2 and 9 on a number line. The mean, 4, is where the line balances: the distances on the left, 3 and 2, add to 5, and the distance on the right is 5. For the median, think of people lined up by height. The person standing in the middle of the line is the median, however tall the people at the ends are. Here that is 2."
  },
  "SAT-13#2": {
-  "title": "A billionaire walks in",
-  "text": "Five people in a cafe each earn about 50 thousand dollars a year, so the mean and the median are both about 50 thousand. A billionaire walks in. The mean income in the room is now over 100 million dollars, although nobody there earns anything like that. Line the six up by income and the middle is still about 50 thousand. One person changed the mean completely and left the median almost untouched."
+  "title": "A billion-dollar earner walks in",
+  "text": "Five people in a cafe each earn about 50 thousand dollars a year, so the mean and the median are both about 50 thousand. Someone who earns a billion dollars a year walks in. The mean income in the room is now over 100 million dollars, although nobody there earns anything like that. Line the six up by income and the middle is still about 50 thousand. One person changed the mean completely and left the median almost untouched."
  },
  "SAT-13#3": {
   "title": "Two small data sets",
@@ -5725,7 +5725,7 @@
  },
  "SAT-13#4": {
   "title": "Two archers, same aim",
-  "text": "Two archers both centre their arrows on the bullseye, so on average each is on target. The first archer's arrows land in a tight cluster. The second archer's arrows are scattered all over the target. The averages match, but the scatter does not. Standard deviation is a number for that scatter: small for the tight cluster, large for the scattered one."
+  "text": "Two archers both center their arrows on the bullseye, so on average each is on target. The first archer's arrows land in a tight cluster. The second archer's arrows are scattered all over the target. The averages match, but the scatter does not. Standard deviation is a number for that scatter: small for the tight cluster, large for the scattered one."
  },
  "SAT-13#5": {
   "title": "Check the balance, cross off pairs",
@@ -5781,7 +5781,7 @@
  },
  "SAT-14#8": {
   "title": "Imagine many draws",
-  "text": "Draw a marble, note its colour, put it back and repeat 800 times. Each of the 8 marbles comes out about 100 times. The 5 red marbles together come out about 500 times, so red shows up in about 500 of 800 draws, which is 5/8. The other 300 or so draws are blue, 3/8 of them, and 5/8 + 3/8 = 1 as it should."
+  "text": "Draw a marble, note its color, put it back and repeat 800 times. Each of the 8 marbles comes out about 100 times. The 5 red marbles together come out about 500 times, so red shows up in about 500 of 800 draws, which is 5/8. The other 300 or so draws are blue, 3/8 of them, and 5/8 + 3/8 = 1 as it should."
  },
  "SAT-14#9": {
   "title": "Tasting a pot of soup",
@@ -6065,7 +6065,7 @@
  },
  "STAT-3#8": {
   "title": "Bracket it with the empirical rule",
-  "text": "Estimate before using the table. Below 600 (one σ up) is 50% + 34% = 84%. Below 700 (two σ up) is 50% + 47.5% = 97.5%. Since 650 lies between 600 and 700, the answer must be between 0.84 and 0.975. The curve is taller near 600 than near 700, so more than half of that 13.5% band lies below 650, putting the answer above 0.91. The table value 0.9332 fits."
+  "text": "Estimate before using the table. Below 600 (one σ up) is 50% + 34% = 84%. Below 700 (two σ up) is 50% + 47.5% = 97.5%. Since 650 lies between 600 and 700, the answer must be between 0.84 and 0.975. The curve is taller near 600 than near 700, so more than half of that 13.5% band lies below 650, putting the answer above about 0.907. The table value 0.9332 fits."
  },
  "STAT-3#9": {
   "title": "Middle equals one minus two tails",
@@ -6137,7 +6137,7 @@
  },
  "STAT-5#3": {
   "title": "One school, three plans",
-  "text": "A school has 4 grades and 40 homerooms, and you want 80 students. Stratified: draw 20 at random from each grade, so freshmen and seniors are both sure to be heard. Cluster: draw 4 homerooms at random and survey all 20 students in each, with only four rooms to visit. Systematic: stand at the entrance, pick a random start from 1 to 15, then stop every 15th student who walks in. Same school, same sample size, three different ways of choosing."
+  "text": "A school has 4 grades and 40 homerooms, and you want 80 students. Stratified: draw 20 at random from each grade, so freshmen and seniors are both sure to be heard. Cluster: draw 4 homerooms at random and survey all 20 students in each, with only four rooms to visit. Systematic: stand at the entrance, pick a random start from 1 to 10, then stop every 10th of the 800 students who walk in. Same school, same sample size, three different ways of choosing."
  },
  "STAT-5#4": {
   "title": "Four ways a gym poll goes wrong",
@@ -6177,7 +6177,7 @@
  },
  "STAT-6#1": {
   "title": "Does music help plants grow?",
-  "text": "Two ways to ask whether music helps plants. Observe: survey 200 gardeners, and those who play music report taller plants. But gardeners who play music may also water more carefully or own sunnier windows. Experiment: take 40 identical seedlings, flip a coin for each, and play music only to the heads group, with the same soil, light and water for all. If the music group grows taller now, the coin left nothing else to explain it."
+  "text": "Two ways to ask whether music helps plants. Observe: survey 200 gardeners, and those who play music report taller plants. But gardeners who play music may also water more carefully or own sunnier windows. Experiment: take 40 identical seedlings, flip a coin for each, and play music only to the heads group, with the same soil, light and water for all. If the music group grows taller now, the coin left only chance or the music to explain it, and with enough plants chance becomes unlikely."
  },
  "STAT-6#2": {
   "title": "Draw the grid",
@@ -6213,7 +6213,7 @@
  },
  "STAT-6#10": {
   "title": "See what blocking prevents",
-  "text": "Suppose sun adds 10 cm of growth and fertilizer A adds 2 cm over B. With plain randomization, chance might put 13 sunny plants in group A and 7 in group B. Then A looks about 3 cm better from sunlight alone, and the real 2 cm effect is buried. Splitting each bench 10 and 10 makes that impossible: both fertilizers get exactly 10 sunny and 10 shady plants, so the sun cancels out of the comparison. That is a randomized block design."
+  "text": "Suppose sun adds 10 cm of growth and fertilizer A adds 2 cm over B. With plain randomization, chance might put 13 sunny plants in group A and 7 in group B. Then A looks about 3 cm better from sunlight alone, and that extra 3 cm is mixed in with the real 2 cm effect. Splitting each bench 10 and 10 makes that impossible: both fertilizers get exactly 10 sunny and 10 shady plants, so the sun cancels out of the comparison. That is a randomized block design."
  },
  "STAT-6#11": {
   "title": "Put numbers on the placebo effect",
@@ -6417,7 +6417,7 @@
  },
  "STAT-11#3": {
   "title": "Watch t* shrink as n grows",
-  "text": "Compare 95% critical values. With 5 measurements, df = 4 and t* = 2.776. With 16, df = 15 and t* = 2.131. With 30, df = 29 and t* = 2.045. With 1,000, t* is 1.962, nearly the normal value 1.960. Five measurements give a shaky estimate of the spread: s could easily be half or double the true σ, so the interval is stretched by 2.776 to stay honest. With a thousand measurements, s is almost exactly σ and no extra stretch is needed."
+  "text": "Compare 95% critical values. With 5 measurements, df = 4 and t* = 2.776. With 16, df = 15 and t* = 2.131. With 30, df = 29 and t* = 2.045. With 1,000, t* is 1.962, nearly the normal value 1.960. Five measurements give a shaky estimate of the spread: s can easily miss the true σ by 30% or more, so the interval is stretched by 2.776 to stay honest. With a thousand measurements, s is almost exactly σ and no extra stretch is needed."
  },
  "STAT-11#4": {
   "title": "One hundred classes, one hundred intervals",
@@ -6461,7 +6461,7 @@
  },
  "STAT-12#3": {
   "title": "A thousand fair coins",
-  "text": "You flip a coin 100 times and get 60 heads. Is that strange for a fair coin? Imagine 1,000 people who each flip a coin known to be fair 100 times. Most get between 45 and 55 heads. About 23 of them get 60 or more, and about 23 get 40 or fewer. So roughly 46 in 1,000 see a result at least as lopsided as yours, in either direction. That fraction, 0.046, is the two-sided p-value."
+  "text": "You flip a coin 100 times and get 60 heads. Is that strange for a fair coin? Imagine 1,000 people who each flip a coin known to be fair 100 times. Most get between 45 and 55 heads. The normal curve predicts that about 23 of them get 60 or more, and about 23 get 40 or fewer. So roughly 46 in 1,000 see a result at least as lopsided as yours, in either direction. That fraction, 0.046, is the two-sided p-value."
  },
  "STAT-12#4": {
   "title": "Two studies, two verdicts",
@@ -6525,7 +6525,7 @@
  },
  "STAT-13#8": {
   "title": "How big a gain is needed?",
-  "text": "Set the bar before comparing. With 7 degrees of freedom, a one-sided test at α = 0.05 has critical value 1.895. The standard error of the mean gain is 4 ÷ √8 ≈ 1.41 points, so the mean gain must exceed 1.895 × 1.41 ≈ 2.68 points to count as convincing. The observed mean gain is 3.0, above the bar. That agrees with the p-value 0.036 < 0.05: reject H0, tutoring appears to help."
+  "text": "Set the bar before comparing. With 7 degrees of freedom, a one-sided test at α = 0.05 has critical value 1.895. The standard error of the mean gain is 4 ÷ √8 ≈ 1.41 points, so the mean gain must exceed 1.895 × 1.41 ≈ 2.68 points to count as convincing. The observed mean gain is 3.0, above the bar. That agrees with the p-value 0.036 < 0.05: reject H0, scores rose after tutoring."
  },
  "STAT-13#9": {
   "title": "Check each face against chance wobble",
@@ -6661,7 +6661,7 @@
  },
  "TRIG-3#1": {
   "title": "Read the ratios as rates",
-  "text": "Think of walking up a straight ramp tilted at angle θ. The sine tells you how much height you gain for each metre walked along the ramp. The cosine tells you how much ground you cover for each metre walked. The tangent tells you how much height you gain for each metre of ground. On a ramp with sin θ = 0.6, walking 10 m lifts you 6 m."
+  "text": "Think of walking up a straight ramp tilted at angle θ. The sine tells you how much height you gain for each meter walked along the ramp. The cosine tells you how much ground you cover for each meter walked. The tangent tells you how much height you gain for each meter of ground. On a ramp with sin θ = 0.6, walking 10 m lifts you 6 m."
  },
  "TRIG-3#2": {
   "title": "A ladder shows all three cases",

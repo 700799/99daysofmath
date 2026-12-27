@@ -10,8 +10,8 @@
   "choices": [
     {
       "id": "A",
-      "label": "$\\overline{AB}$",
-      "correct": true
+      "label": "$\\overrightarrow{AB}$",
+      "correct": false
     },
     {
       "id": "B",
@@ -20,8 +20,8 @@
     },
     {
       "id": "C",
-      "label": "$\\overrightarrow{AB}$",
-      "correct": false
+      "label": "$\\overline{AB}$",
+      "correct": true
     },
     {
       "id": "D",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "C",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "The street stretch has two ends. Which symbol shows a piece with two endpoints?",

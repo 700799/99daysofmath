@@ -1,10 +1,46 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, boxNet, composite, flow, prism, rightTriangle, shapeBox, triHeight } from '../slideArt';
-import { circleAnglesFig, gridShapes, polygonFig, sectorFig, tangentFig } from './geoArt';
+import type { SlideArt } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, arcPath, art, boxNet, circle, composite, dot, flow, line, path, polygon, prism, rightMark, rightTriangle, shapeBox, text, triHeight } from '../slideArt';
+import { circleAnglesFig, gridShapes, polar, polygonFig, sectorFig, tangentFig } from './geoArt';
 
 // Geometry slide decks, units 8-14: the Pythagorean theorem, right-triangle
 // trigonometry, polygons, circles, area, surface area and volume, and
 // transformations on the coordinate plane.
+
+/** Quadrilateral WXYZ on a circle: W = 70° stands on a 140° arc, Y = 110° on the other 220°. */
+function cyclicFig(): SlideArt {
+  const cx = 200, cy = 142, R = 86;
+  const at = { W: 180, X: 70, Y: 10, Z: -70 };
+  const P = Object.fromEntries(Object.entries(at).map(([n, a]) => [n, polar(cx, cy, a, R)])) as Record<string, [number, number]>;
+  let b = text(200, 22, 'Opposite angles share the whole circle', { size: 12, fill: VIO });
+  b += circle(cx, cy, R, INK, 'none', 2);
+  b += path(arcPath(cx, cy, R, -70, 70), SKY, 4.5) + path(arcPath(cx, cy, R, 70, 290), ROSE, 4.5);
+  b += polygon([P.W, P.X, P.Y, P.Z], AMB, `${AMB}18`, 2.4);
+  for (const [n, a] of Object.entries(at)) {
+    const [lx, ly] = polar(cx, cy, a, R + 15);
+    b += dot(P[n][0], P[n][1], 4, INK) + text(lx, ly + 5, n, { size: 13 });
+  }
+  b += text(P.W[0] + 28, P.W[1] + 5, '70°', { size: 13, fill: SKY });
+  b += text(P.Y[0] - 26, P.Y[1] + 9, '110°', { size: 13, fill: ROSE });
+  b += text(312, 118, 'arc 140°', { size: 12, fill: SKY, anchor: 'start' });
+  b += text(118, 78, 'arc 220°', { size: 12, fill: ROSE, anchor: 'end' });
+  return art('Quadrilateral WXYZ with all four corners on a circle, angle W 70 degrees and angle Y 110 degrees', b, 'Arcs: 140° + 220° = 360°. Angles: 70° + 110° = 180°.');
+}
+
+/** A chord of 16 in a circle of radius 10, 6 from the center. */
+function chordFig(): SlideArt {
+  const cx = 200, cy = 140, R = 90;
+  const y = cy - 0.6 * R, half = 0.8 * R;
+  let b = text(200, 22, 'Half chord, distance, radius', { size: 12, fill: VIO });
+  b += circle(cx, cy, R, INK, 'none', 2);
+  b += line(cx - half, y, cx + half, y, AMB, 3);
+  b += line(cx, cy, cx, y, ROSE, 2.4, '6 5') + rightMark(cx, y, 270, 0, 10);
+  b += line(cx, cy, cx + half, y, SKY, 2.4) + dot(cx, cy, 4, INK);
+  b += text(cx - half / 2, y - 8, '8', { size: 13, fill: AMB }) + text(cx + half / 2, y - 8, '8', { size: 13, fill: AMB });
+  b += text(cx - 10, (cy + y) / 2 + 5, 'd = 6', { size: 13, fill: ROSE, anchor: 'end' });
+  b += text(cx + half / 2 + 10, (cy + y) / 2 + 14, '10', { size: 13, fill: SKY, anchor: 'start' });
+  return art('A chord of 16 in a circle of radius 10, with the perpendicular of length 6 from the center cutting it in half', b, 'The radius is the hypotenuse: 6² + 8² = 10².');
+}
 
 export const GEO_SLIDES_U08_14: SlideBank = {
   // ---------------- GEO-8 — Right triangles and the Pythagorean theorem ----------------
@@ -25,7 +61,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The converse: is it a right triangle?',
-      body: 'Run the theorem backwards. If a² + b² = c², the triangle has a right angle. If a² + b² > c² it is acute; if a² + b² < c² it is obtuse.',
+      body: 'Run the theorem backwards, with c as the longest side. If a² + b² = c², the triangle has a right angle. If a² + b² > c² it is acute; if a² + b² < c² it is obtuse.',
       why: 'Fix two sides a and b and swing them open like a pair of scissors. At exactly 90° the third side is c, where c² = a² + b². Open the angle wider and the third side must be longer, so c² is bigger than a² + b² (obtuse). Close it and the third side shrinks (acute).',
       table: { head: ['Compare a² + b² with c²', 'Triangle'], rows: [['equal', 'right'], ['bigger', 'acute'], ['smaller', 'obtuse']] },
     },
@@ -97,15 +133,16 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Picture it first: a ladder',
-      body: 'A ladder, the wall and the ground form a triangle. Sketch it first and decide which side is the hypotenuse before you write any numbers.',
+      head: 'Picture it first: 30-60-90',
+      body: 'An equilateral triangle has sides of 10. Sketch it and cut it in half from the top corner straight down. Each half is a 30-60-90 triangle. Find its three sides.',
       steps: { steps: [
-        { tex: 'c = 13,\\ a = 5,\\ b = h', text: 'The wall stands straight up from level ground, so the angle between them is 90°. The ladder is across from that right angle, so it is the hypotenuse, 13 ft. The foot distance 5 ft is one leg and the wall height h is the other.' },
-        { tex: '5^2 + h^2 = 13^2', text: 'Write the Pythagorean theorem with the ladder alone on the right. It applies because the wall and ground make a right angle.' },
-        { tex: 'h^2 = 169 - 25 = 144', text: 'Subtract 5² from both sides to isolate h². We subtract because the hypotenuse squared is the largest term.' },
-        { tex: 'h = \\sqrt{144} = 12', text: 'Take the positive square root, since a height cannot be negative. The ladder reaches 12 ft up the wall, which is less than the 13 ft ladder, as it should be.' },
-      ], answer: 'h = 12 \\text{ ft}' },
-      art: rightTriangle({ opp: 'wall ?', adj: '5 ft', hyp: '13 ft', shape: { opp: 12, adj: 5 }, title: 'The ladder is the hypotenuse', caption: '13² − 5² = 144, so the wall height is 12 ft.' }),
+        { tex: '60^\\circ,\\ 90^\\circ,\\ 30^\\circ', text: 'The bottom corner keeps its 60° angle. The cut meets the base at 90°, and it splits the top 60° angle into two 30° angles.' },
+        { tex: '\\text{hypotenuse} = 10,\\quad \\text{short leg} = 10 \\div 2 = 5', text: 'The slanted side is a full side of the equilateral triangle, 10. The cut lands in the middle of the base, so the short leg, across from 30°, is half of 10.' },
+        { tex: 'h^2 = 10^2 - 5^2 = 75', text: 'The cut itself is the long leg, across from 60°. Use the Pythagorean theorem and subtract, because 10 is the hypotenuse and h is a leg.' },
+        { tex: 'h = \\sqrt{75} = \\sqrt{25 \\cdot 3} = 5\\sqrt{3}', text: 'Pull the perfect square 25 out of the root to get simplest radical form. The long leg is 5√3, about 8.66, which is shorter than 10.' },
+        { tex: 'x,\\ x\\sqrt{3},\\ 2x', text: 'This is the pattern for every 30-60-90 triangle. Halve the hypotenuse to get the short leg x, then multiply x by √3 to get the long leg.' },
+      ], answer: '5,\\ 5\\sqrt{3},\\ 10' },
+      art: rightTriangle({ opp: '5√3', adj: '5', hyp: '10', angle: '60°', shape: { opp: 1.732, adj: 1 }, title: 'Half of an equilateral triangle', caption: 'Short leg 5 across from 30°; long leg 5√3 across from 60°.' }),
     },
     {
       kind: 'protip',
@@ -192,9 +229,9 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Angle of elevation: a 50 ft tree',
-      body: 'You stand on level ground and look up at the top of a tree. The tree, the ground and your line of sight form a right triangle, and the angle of elevation is at your feet.',
+      body: 'You stand 40 ft from a 50 ft tree on level ground and look up at its top. The tree, the ground and your line of sight form a right triangle, and the angle of elevation θ is where you stand. (Your eye height is ignored here.)',
       steps: { steps: [
-        { tex: '\\text{opp} = 50,\\ \\text{adj} = 40', text: 'The tree is straight up, so it is the side opposite the angle at your eyes, 50 ft. The ground distance touches the angle, so it is the adjacent leg, 40 ft.' },
+        { tex: '\\text{opp} = 50,\\ \\text{adj} = 40', text: 'The tree is straight up, so it is the side opposite the angle where you stand, 50 ft. The ground distance touches the angle, so it is the adjacent leg, 40 ft.' },
         { tex: '\\tan\\theta = \\frac{50}{40} = 1.25', text: 'Both known sides are the opposite and adjacent, so use tangent. Divide 50 by 40 to get 1.25.' },
         { tex: '\\theta = \\tan^{-1}(1.25)', text: 'Use the inverse tangent to turn the ratio into an angle, since the angle is what we want to find.' },
         { tex: '\\theta \\approx 51.3^\\circ', text: 'Calculate in degree mode. The result is a little over 45°, which makes sense because the tree is taller than the distance from it.' },
@@ -216,7 +253,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: angle of depression',
-      body: 'Sketch the cliff, the horizontal line from the top, and the line of sight down to the boat. Then decide which angle is inside the right triangle.',
+      body: 'From the top of a 60 m cliff, the angle of depression to a boat is 25°. How far is the boat from the base? Sketch the cliff, the horizontal line from the top, and the line of sight down. Then decide which angle is inside the right triangle.',
       steps: { steps: [
         { tex: '\\angle \\text{at boat} = 25^\\circ', text: 'The horizontal line at the top is parallel to the sea. A line of sight crossing two parallel lines makes equal alternate angles, so the 25° depression equals the angle of elevation at the boat.' },
         { tex: '\\tan 25^\\circ = \\frac{60}{d}', text: 'The cliff height 60 is opposite the 25° angle and the distance d is adjacent. Opposite and adjacent means tangent.' },
@@ -228,7 +265,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Cosine: adjacent from hypotenuse',
-      body: 'A ramp, the ground and the vertical rise form a right triangle. The ramp is the hypotenuse and the ground distance touches the 12° angle, so it is adjacent.',
+      body: 'A 10 m ramp rises at 12°. How much ground does it cover? The ramp, the ground and the vertical rise form a right triangle. The ramp is the hypotenuse and the ground distance touches the 12° angle, so it is adjacent.',
       steps: { steps: [
         { tex: '\\text{adj and hyp} \\Rightarrow \\cos', text: 'We know the hypotenuse, 10 m, and want the adjacent side. Cosine, CAH, is adjacent over hypotenuse, so it fits.' },
         { tex: '\\cos 12^\\circ = \\frac{x}{10}', text: 'Write the ratio with the angle and the sides in place, using x for the ground distance.' },
@@ -252,7 +289,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: two angles of elevation',
-      body: 'The tower is vertical and the ground is level, so each view forms a right triangle. First find the height from the 100 m view, then use that same height at 45°.',
+      body: 'From 100 m away, the angle of elevation to the top of a tower is 30°. How tall is it, and how far away are you when the angle is 45°? Each view forms a right triangle. First find the height from the 100 m view, then use that same height at 45°.',
       steps: { steps: [
         { tex: '\\tan 30^\\circ = \\frac{h}{100}', text: 'The tower height h is opposite the 30° angle and the 100 m is adjacent. Opposite and adjacent means tangent.' },
         { tex: 'h = 100\\tan 30^\\circ \\approx 57.7', text: 'Multiply both sides by 100 and evaluate tan 30° ≈ 0.5774. The tower is about 57.7 m tall.' },
@@ -294,8 +331,8 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The quadrilateral family',
-      body: 'A parallelogram has two pairs of parallel sides. A rectangle adds right angles; a rhombus adds equal sides; a square has both. A trapezoid has exactly one pair of parallel sides.',
-      why: 'Each shape in the family is defined by the properties of the one above it plus one more. A rectangle is a parallelogram with right angles, so it keeps every parallelogram fact. A square has every property of both a rectangle and a rhombus.',
+      body: 'A parallelogram has two pairs of parallel sides. A rectangle adds right angles; a rhombus adds equal sides; a square has both. A trapezoid has exactly one pair of parallel sides, and its midsegment is the average of those two sides.',
+      why: 'Each shape in the family is defined by the properties of the one above it plus one more. A rectangle is a parallelogram with right angles, so it keeps every parallelogram fact. A square has every property of both a rectangle and a rhombus. Diagonals follow the same pattern: in every parallelogram they bisect each other, in a rectangle they are also equal, and in a rhombus they are also perpendicular.',
       art: flow([{ label: 'parallelogram: opposite sides parallel', color: SKY }, { label: 'rectangle: + 4 right angles', color: AMB }, { label: 'rhombus: + 4 equal sides', color: EMR }, { label: 'square: both', color: ROSE }], { title: 'Each adds a property', horizontal: false, caption: 'A square inherits everything above it.' }),
     },
     {
@@ -344,14 +381,14 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Parallelogram angles',
-      body: 'A parallelogram has two pairs of parallel sides. Use the angle facts that parallel lines force, starting from the one angle you know.',
+      body: 'In parallelogram ABCD, angle A is 65°. Find the other three angles. Use the angle facts that parallel lines force, starting from the one angle you know.',
       steps: { steps: [
         { tex: '\\angle A = 65^\\circ', text: 'Start with the given angle. Call it angle A. We need the other three angles.' },
-        { tex: '\\angle B = 180^\\circ - 65^\\circ = 115^\\circ', text: 'A neighbouring angle sits between the same two parallel lines on the same side of the slanted side. Such angles add to 180°, so subtract 65 from 180.' },
+        { tex: '\\angle B = 180^\\circ - 65^\\circ = 115^\\circ', text: 'A neighboring angle sits between the same two parallel lines on the same side of the slanted side. Such angles add to 180°, so subtract 65 from 180.' },
         { tex: '\\angle C = \\angle A = 65^\\circ', text: 'Opposite angles of a parallelogram are equal. The angle across from A is also 65°.' },
         { tex: '\\angle D = \\angle B = 115^\\circ', text: 'The last angle is across from B, so it equals B. Check: 65 + 115 + 65 + 115 = 360, the sum for any quadrilateral.' },
       ], answer: '65^\\circ,\\ 115^\\circ,\\ 65^\\circ,\\ 115^\\circ' },
-      art: gridShapes([{ pts: [[1, 1], [6, 1], [8, 4], [3, 4]], label: '65° + 115° = 180°' }], { range: { x: [0, 9], y: [0, 5] }, title: 'A parallelogram: 65°, 115°, 65°, 115°', caption: 'Neighbouring angles add to 180°; opposite angles match.' }),
+      art: gridShapes([{ pts: [[1, 1], [6, 1], [8, 4], [3, 4]], label: '65° + 115° = 180°' }], { range: { x: [0, 9], y: [0, 5] }, title: 'A parallelogram: 65°, 115°, 65°, 115°', caption: 'Neighboring angles add to 180°; opposite angles match.' }),
     },
     {
       kind: 'example',
@@ -391,7 +428,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Polygons, wrapped up',
-      body: 'Interior angles sum to (n − 2) × 180°. Exterior angles always sum to 360°. Square, rectangle, rhombus and parallelogram form a family; each adds properties to the one above.',
+      body: 'Interior angles sum to (n − 2) × 180°. The exterior angles of a convex polygon always sum to 360°. Square, rectangle, rhombus and parallelogram form a family; each adds properties to the one above.',
       table: { head: ['Polygon', 'Angle sum'], rows: [['triangle', '180°'], ['quadrilateral', '360°'], ['pentagon', '540°'], ['hexagon', '720°']] },
     },
   ],
@@ -408,7 +445,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
       kind: 'concept',
       head: 'Central and inscribed angles',
       body: 'A central angle has its vertex at the center and equals its arc. An inscribed angle has its vertex on the circle and is HALF its arc.',
-      why: 'Draw a radius to each end of the arc and one more to the inscribed angle\'s vertex. The two radii make an isosceles triangle, so its base angles are equal. The central angle is an exterior angle of that triangle, so it equals the two base angles together, which is double the inscribed angle.',
+      why: 'Start with the case where one side of the inscribed angle runs through the center. The radii to its vertex and to the far end of the arc make an isosceles triangle with equal base angles. The central angle is an exterior angle of that triangle, so it is both base angles together: double the inscribed angle. Every other position splits into two of these.',
       formula: { tex: '\\text{inscribed} = \\tfrac{1}{2}\\,\\text{arc}', note: 'The central angle equals the arc.', parts: [{ sym: '\\text{inscribed}', means: 'vertex on the circle', tone: 'accent' }, { sym: '\\tfrac{1}{2}', means: 'half the intercepted arc', tone: 'ok' }] },
     },
     {
@@ -428,13 +465,16 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Inscribed angle on a 110° arc',
-      body: 'The vertex of an inscribed angle sits on the circle, and the arc it cuts off is called the intercepted arc. Which fact links the two?',
+      head: 'Four corners on a circle: angle W = 70°',
+      body: 'Quadrilateral WXYZ has all four corners on a circle, and angle W is 70°. Find the opposite angle, Y, by following the arcs.',
       steps: { steps: [
-        { tex: '\\text{inscribed} = \\tfrac{1}{2}\\,\\text{arc}', text: 'Use the inscribed angle theorem. The angle with its vertex on the circle is half of the arc it cuts off, because the matching central angle equals the arc and is double the inscribed one.' },
-        { tex: '\\tfrac{1}{2} \\times 110^\\circ', text: 'Put in the intercepted arc of 110°. It is the arc between the two sides of the angle, not the rest of the circle.' },
-        { tex: '= 55^\\circ', text: 'Halve 110 to get 55. Check: the central angle on that arc would be 110°, double the inscribed angle.' },
-      ], answer: '55^\\circ' },
+        { tex: '\\text{arc } XYZ = 2 \\times 70^\\circ = 140^\\circ', text: 'Angle W has its vertex on the circle, so it is an inscribed angle. It is half of the arc it cuts off, from X through Y to Z, so that arc is double 70°.' },
+        { tex: '\\text{arc } ZWX = 360^\\circ - 140^\\circ = 220^\\circ', text: 'The rest of the circle is the arc from Z through W to X. The two arcs together make one full turn, 360°, so subtract.' },
+        { tex: '\\angle Y = \\tfrac{1}{2} \\times 220^\\circ = 110^\\circ', text: 'Angle Y is also inscribed, and it cuts off that other arc. Use the inscribed angle theorem again and take half of 220°.' },
+        { tex: '70^\\circ + 110^\\circ = 180^\\circ', text: 'The two opposite angles add to 180°. This always happens, because their arcs make the whole 360° and each angle is half of its arc.' },
+      ], answer: '\\angle Y = 110^\\circ' },
+      formula: { tex: '\\angle W + \\angle Y = 180^\\circ', note: 'Only when all four corners are on the circle.', parts: [{ sym: '\\angle W', means: 'half of the arc XYZ', tone: 'accent' }, { sym: '\\angle Y', means: 'half of the rest of the circle', tone: 'ok' }] },
+      art: cyclicFig(),
     },
     {
       kind: 'example',
@@ -460,20 +500,22 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Another way: arc length with radians',
-      body: 'Instead of taking a fraction of the circumference, change the angle to radians. Radians measure an angle by the arc it cuts on a circle of radius 1.',
+      head: 'Another way to get a right triangle: a chord',
+      body: 'A chord 16 units long is drawn in a circle of radius 10. How far is the chord from the center? There is no tangent this time, so make your own right angle.',
       steps: { steps: [
-        { tex: '60^\\circ \\times \\tfrac{\\pi}{180} = \\tfrac{\\pi}{3}', text: 'Convert degrees to radians by multiplying by π/180, because 180° equals π radians. Sixty over 180 is one third, so 60° is π/3.' },
-        { tex: 's = r\\theta', text: 'Use the radian arc length formula. It works because a radian is defined so that the arc equals the radius times the angle, and θ must be in radians.' },
-        { tex: 's = 9 \\cdot \\tfrac{\\pi}{3}', text: 'Put in the radius 9 and the angle π/3. We use the radius given in the sector figure.' },
-        { tex: 's = 3\\pi', text: 'Simplify 9 times π/3 to get 3π. The fraction method gives the same answer: 1/6 of 18π is 3π.' },
-      ], answer: 's = 3\\pi' },
-      formula: { tex: 's = r\\theta = 9 \\cdot \\tfrac{\\pi}{3} = 3\\pi', note: 'θ must be in radians.', parts: [{ sym: 'r', means: 'the radius, 9', tone: 'accent' }, { sym: '\\theta', means: '60° written as π/3 radians', tone: 'ok' }] },
+        { tex: '\\text{distance} \\perp \\text{chord}', text: 'Distance to a line is measured straight across, at 90°. So draw the perpendicular from the center to the chord, and call its length d.' },
+        { tex: '16 \\div 2 = 8', text: 'A perpendicular from the center cuts a chord exactly in half. The two ends of the chord are the same distance from the center, so the picture is symmetric.' },
+        { tex: 'd^2 + 8^2 = 10^2', text: 'Draw the radius to one end of the chord. It is across from the right angle, so it is the hypotenuse, 10, and the legs are d and the half chord, 8.' },
+        { tex: 'd^2 = 100 - 64 = 36', text: 'Subtract 8² from both sides to get d² alone. We subtract because d is a leg, not the hypotenuse.' },
+        { tex: 'd = \\sqrt{36} = 6', text: 'Take the positive square root. The chord is 6 units from the center, less than the radius of 10, as it must be.' },
+      ], answer: 'd = 6' },
+      formula: { tex: 'd^2 + \\left(\\tfrac{\\text{chord}}{2}\\right)^2 = r^2', note: 'Half the chord, not the whole chord.', parts: [{ sym: 'd', means: 'distance from the center to the chord', tone: 'accent' }, { sym: 'r', means: 'the radius, which is the hypotenuse', tone: 'ok' }] },
+      art: chordFig(),
     },
     {
       kind: 'example',
       head: 'Picture it first: a slice of pizza',
-      body: 'Sketch the pizza as a circle cut into 8 equal slices like spokes. One slice is a sector, a fraction of the whole circle.',
+      body: 'A pizza 12 inches across is cut into 8 equal slices. What is the area of one slice? Sketch the circle with the cuts like spokes. One slice is a sector, a fraction of the whole circle.',
       steps: { steps: [
         { tex: '\\tfrac{360^\\circ}{8} = 45^\\circ', text: 'Eight equal slices share one full turn of 360°, so each slice has a central angle of 45°.' },
         { tex: '\\tfrac{45}{360} = \\tfrac{1}{8}', text: 'The slice covers 45/360 of the circle, which simplifies to 1/8. A sector area is the same fraction of the whole circle area.' },
@@ -485,7 +527,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Two tangents from one point',
-      body: 'Two tangent segments are drawn from one outside point to the circle. Which fact tells you their lengths are related?',
+      body: 'Two tangent segments, PA = 3x + 2 and PB = 17, are drawn from one outside point P to the circle. Which fact relates their lengths, and what is x?',
       steps: { steps: [
         { tex: 'PA = PB', text: 'Tangent segments from the same outside point are equal. Joining the center to the point and to each contact point gives two right triangles with a shared hypotenuse and equal radii, so they match.' },
         { tex: '3x + 2 = 17', text: 'Set the two expressions equal, since the two segments have the same length.' },
@@ -509,7 +551,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: inscribed angles on the same arc',
-      body: 'Both angles have their vertices on the circle and cut off the same arc. Use the inscribed angle theorem to relate them.',
+      body: 'Two inscribed angles, 2x + 10 and 50 degrees, cut off the same arc. Use the inscribed angle theorem to relate them, then find x and the arc.',
       steps: { steps: [
         { tex: '2x + 10 = 50', text: 'Each inscribed angle is half of the same arc, so the two angles are equal. That gives an equation.' },
         { tex: '2x = 40', text: 'Subtract 10 from both sides to get the x-term by itself.' },
@@ -520,7 +562,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Circles, wrapped up',
-      body: 'A central angle equals its arc; an inscribed angle is half. An angle in a semicircle is 90°. A radius meets a tangent at 90°, and tangents from one point are equal. Arcs and sectors are θ/360 of the circle.',
+      body: 'A central angle equals its arc; an inscribed angle is half. An angle in a semicircle is 90°. A radius meets a tangent at 90°, and tangents from one point are equal. The perpendicular from the center halves a chord. Opposite angles of a quadrilateral with all corners on the circle add to 180°. Arcs and sectors are θ/360 of the circle.',
       table: { head: ['Angle', 'Relation to arc'], rows: [['central', 'equal'], ['inscribed', 'half'], ['in a semicircle', '90°']] },
     },
   ],
@@ -591,7 +633,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Perimeter of the L-shape',
-      body: 'Perimeter is the distance around the outside edge of the shape. Walk the boundary once and add every outside edge.',
+      body: 'Find the perimeter of the same L-shape, 12 wide and 8 tall with a 6 by 4 corner missing. Walk the boundary once and add every outside edge.',
       steps: { steps: [
         { tex: '6,\\ 4,\\ 6,\\ 4,\\ 12,\\ 8', text: 'List the six outside edges in order as you walk around. The dashed cut line used for splitting the shape is inside the shape, so it is not on the list.' },
         { tex: 'P = 6 + 4 + 6 + 4 + 12 + 8', text: 'Add all the edge lengths together. Perimeter is a sum of lengths, not a product.' },
@@ -603,7 +645,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: a window',
-      body: 'Sketch the window as a rectangle with a half circle sitting on one side, 4 ft wide. Find the area of each piece, then add them.',
+      body: 'A window is a rectangle 4 ft wide and 3 ft tall with a half circle on top. Sketch it first. Find the area of each piece, then add them.',
       steps: { steps: [
         { tex: 'A_{\\text{rect}} = 4 \\times 3 = 12', text: 'The rectangular part is 4 ft wide and 3 ft tall, so use length times width. That gives 12 square feet.' },
         { tex: 'r = 4 \\div 2 = 2', text: 'The half circle sits on the 4 ft top, so that 4 is its diameter. The radius is half of the diameter, 2 ft.' },
@@ -620,7 +662,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
         { tex: 'A = bh', text: 'Use the parallelogram formula, base times height. It works because a triangle cut off one end and slid to the other makes a rectangle of the same base and height.' },
         { tex: 'h = 5,\\ \\text{not } 6', text: 'The height must be perpendicular to the base. The slanted side is tilted, so it is longer than the height and must not be used.' },
         { tex: 'A = 10 \\times 5', text: 'Multiply the base 10 by the perpendicular height 5, the two measurements the formula asks for.' },
-        { tex: 'A = 50', text: 'The area is 50 square units, the same as a 10 by 5 rectangle. It is less than 60 because the tilt wastes some space.' },
+        { tex: 'A = 50', text: 'The area is 50 square units, the same as a 10 by 5 rectangle. It is less than 10 × 6 = 60 because the true height, 5, is shorter than the slanted side, 6.' },
       ], answer: 'A = 50' },
       art: shapeBox('base 10', 'height 5', { wUnits: 10, hUnits: 5, inside: '10 × 5 = 50', title: 'Same area as a 10 × 5 rectangle', caption: 'Slide the triangle off one end onto the other.' }),
     },
@@ -639,7 +681,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: a square with a circle cut out',
-      body: 'The area left is the whole square minus the circle. Find each area, subtract, and then convert to a decimal.',
+      body: 'A circle of radius 4 is cut out of a 10 by 10 square. The area left is the whole square minus the circle. Find each area, subtract, and then convert to a decimal.',
       steps: { steps: [
         { tex: 'A_{\\text{square}} = 10^2 = 100', text: 'A square has area side times side, so the 10 by 10 square has area 100.' },
         { tex: 'A_{\\text{circle}} = \\pi(4)^2 = 16\\pi', text: 'Use πr² with radius 4, squared to 16. Leave it as 16π for an exact answer.' },
@@ -733,7 +775,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: a fish tank',
-      body: 'Picture the tank bottom covered with a layer of water 1 cm deep, then 40 of those layers stacked up. That is volume as base times height.',
+      body: 'A fish tank is 50 cm by 30 cm by 40 cm tall. How many liters does it hold? Picture the tank bottom covered with a layer of water 1 cm deep, then 40 of those layers stacked up. That is volume as base times height.',
       steps: { steps: [
         { tex: 'B = 50 \\times 30 = 1500', text: 'The bottom is a rectangle 50 by 30, so a single layer has area 1,500 square centimeters.' },
         { tex: 'V = Bh = 1500 \\times 40', text: 'The tank is a box, which is a prism, so volume is base area times height. The height is 40 cm, the same as 40 layers.' },
@@ -769,7 +811,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: a cone in a cylinder',
-      body: 'The space around the cone is what is left of the cylinder when the cone is removed. Find both volumes, then subtract.',
+      body: 'A cone fits exactly inside a cylinder of radius 5 and height 12. How much space is around it? That space is what is left of the cylinder when the cone is removed. Find both volumes, then subtract.',
       steps: { steps: [
         { tex: 'V_{\\text{cyl}} = \\pi(5)^2(12)', text: 'A cone that fits exactly shares the base and height of the cylinder. Use the cylinder volume πr²h with radius 5 and height 12.' },
         { tex: 'V_{\\text{cyl}} = 25\\pi \\times 12 = 300\\pi', text: 'Square the radius to get 25, then multiply by 12 for the height. This gives 300π.' },
@@ -804,7 +846,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
       kind: 'concept',
       head: 'Rigid moves keep size',
       body: 'Translations, reflections and rotations keep lengths and angles, so the image is congruent. A dilation keeps angles but scales lengths, so the image is only similar.',
-      why: 'A slide, a flip and a turn move the whole shape without bending or stretching it, like moving a cut-out on a table. Every distance between two points stays the same, so the corresponding sides and angles match. A dilation multiplies every distance by k, so the shape grows but keeps its angles.',
+      why: 'A slide, a flip or a turn moves the whole shape without bending or stretching it, like moving a cut-out on a table. Every distance between two points stays the same, so the corresponding sides and angles match. A dilation multiplies every distance by k, so the size changes but the angles stay. If a flip lands a shape exactly on itself, the mirror is a line of symmetry: a regular polygon with n sides has n of them.',
       art: gridShapes([{ pts: [[-4, 1], [-1, 1], [-4, 4]], label: 'A' }, { pts: [[4, 1], [1, 1], [4, 4]], label: "A'" }], { range: { x: [-5, 5], y: [-1, 5] }, mirror: { x: 0 }, title: 'Reflect over the y-axis', caption: '(x, y) → (−x, y): same size, flipped.' }),
     },
     {
@@ -839,7 +881,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Dilate by 2 from the origin',
-      body: 'A dilation with center at the origin and scale factor 2 moves each point to twice as far away on the same ray. The rule multiplies both coordinates by 2.',
+      body: 'Dilate the triangle with vertices (1, 1), (3, 1) and (1, 2) by 2 from the origin. A scale factor of 2 moves each point to twice as far away on the same ray. The rule multiplies both coordinates by 2.',
       steps: { steps: [
         { tex: '(x, y) \\to (2x, 2y)', text: 'Use the dilation rule with k = 2. Doubling both coordinates puts each point twice as far from the origin along the same line.' },
         { tex: '(1, 1) \\to (2, 2),\\ (3, 1) \\to (6, 2)', text: 'Apply it to the first two vertices by doubling each coordinate. Both coordinates are doubled, not just one.' },
@@ -863,7 +905,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Prove it is a parallelogram',
-      body: 'A parallelogram has both pairs of opposite sides parallel. On a grid, parallel lines have equal slopes, so we compare the slopes of opposite sides.',
+      body: 'Show that (0, 0), (4, 1), (5, 4) and (1, 3), joined in order, form a parallelogram: both pairs of opposite sides must be parallel. On a grid, parallel lines have equal slopes, so we compare the slopes of opposite sides.',
       steps: { steps: [
         { tex: 'm = \\frac{y_2 - y_1}{x_2 - x_1}', text: 'Use the slope formula, rise over run. Equal slopes mean the lines are equally steep and never meet, so the sides are parallel.' },
         { tex: '(0,0) \\to (4,1):\\ m = \\tfrac14,\\quad (1,3) \\to (5,4):\\ m = \\tfrac14', text: 'Find the slopes of one pair of opposite sides. The rise is 1 over a run of 4 for each, so the two slopes are equal and these sides are parallel.' },
@@ -900,7 +942,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: two moves in a row',
-      body: 'Apply the two moves in the order given. The first image is the starting point for the second move.',
+      body: 'Reflect (2, 3) over the y-axis, then translate the image 5 units down. Apply the two moves in the order given. The first image is the starting point for the second move.',
       steps: { steps: [
         { tex: '(x, y) \\to (-x, y)', text: 'Use the rule for reflecting over the y-axis. The y-axis is vertical, so the point flips left to right and only the x-coordinate changes sign.' },
         { tex: '(2, 3) \\to (-2, 3)', text: 'Apply it to the starting point (2, 3). The image is at (−2, 3), the same height but the opposite side of the y-axis.' },
@@ -911,7 +953,7 @@ export const GEO_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Transformations, wrapped up',
-      body: 'Translations add, reflections flip a sign or swap, rotations swap and flip, dilations multiply. Rigid moves keep shapes congruent; dilations make them similar. Slope, midpoint and distance prove facts on the grid.',
+      body: 'Translations add, reflections flip a sign or swap, a 90° rotation swaps and flips one sign, dilations multiply. Rigid moves keep shapes congruent; dilations make them similar. Slope, midpoint and distance prove facts on the grid.',
       table: { head: ['Move', 'Keeps size?'], rows: [['translation', 'yes'], ['reflection', 'yes'], ['rotation', 'yes'], ['dilation', 'no: similar']] },
     },
   ],

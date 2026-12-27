@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "Rectangle (but not a square)",
-      "correct": true
+      "label": "Rhombus (but not a square)",
+      "correct": false
     },
     {
       "id": "B",
-      "label": "Rhombus (but not a square)",
-      "correct": false
+      "label": "Rectangle (but not a square)",
+      "correct": true
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "A",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "Find the slope of all four sides first — equal slopes mean parallel, opposite reciprocals mean a right angle.",
@@ -49,13 +49,13 @@
     },
     {
       "level": "reveal",
-      "text": "Now check lengths: $AB = \\sqrt{20}$ but $BC = \\sqrt{5}$. Four right angles with unequal adjacent sides is a rectangle, not a square. Choice A."
+      "text": "Now check lengths: $AB = \\sqrt{20}$ but $BC = \\sqrt{5}$. Four right angles with unequal adjacent sides is a rectangle, not a square. Choice B."
     }
   ],
   "explanation": [
     "Opposite sides have matching slopes ($\\frac{1}{2}$ and $\\frac{1}{2}$; $-2$ and $-2$), so it is a parallelogram.",
     "Adjacent slopes multiply to $\\frac{1}{2} \\times (-2) = -1$, so every corner is a right angle — that makes it a rectangle.",
-    "Lengths: $AB = \\sqrt{4^2 + 2^2} = \\sqrt{20} \\approx 4.5$ while $BC = \\sqrt{1^2 + 2^2} = \\sqrt{5} \\approx 2.2$. The sides are unequal, so it is a rectangle and not a square. Choice A."
+    "Lengths: $AB = \\sqrt{4^2 + 2^2} = \\sqrt{20} \\approx 4.5$ while $BC = \\sqrt{1^2 + 2^2} = \\sqrt{5} \\approx 2.2$. The sides are unequal, so it is a rectangle and not a square. Choice B."
   ],
   "alternativeExplanations": [
     {

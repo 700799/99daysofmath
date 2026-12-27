@@ -35,7 +35,7 @@
       "title": "Why the halving matters so much",
       "steps": [
         "Skipping the halving means using $r = 14$, giving $3.14 \\times 196 \\approx 615$ sq in — four times too big.",
-        "Squaring doubles every mistake: a radius that is twice too large makes an area four times too large. Circle the word \"diameter\" the moment you read it."
+        "Squaring makes the mistake bigger: a radius that is twice too large makes an area four times too large. Circle the word \"diameter\" the moment you read it."
       ]
     }
   ],

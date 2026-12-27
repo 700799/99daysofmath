@@ -10,13 +10,13 @@
   "choices": [
     {
       "id": "A",
-      "label": "$6$, $7$, $8$",
-      "correct": false
+      "label": "$9$, $12$, $15$",
+      "correct": true
     },
     {
       "id": "B",
-      "label": "$9$, $12$, $15$",
-      "correct": true
+      "label": "$6$, $7$, $8$",
+      "correct": false
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
       "correct": false
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "A triangle is right exactly when the squares of its two shorter sides add up to the square of its longest side. Test each set that way.",
@@ -44,13 +44,13 @@
     },
     {
       "level": "reveal",
-      "text": "$81 + 144 = 225 = 15^2$, so the sides $9$, $12$, $15$ make a right triangle, which is choice B."
+      "text": "$81 + 144 = 225 = 15^2$, so the sides $9$, $12$, $15$ make a right triangle, which is choice A."
     }
   ],
   "explanation": [
     "The converse of the Pythagorean Theorem says a triangle is right exactly when the squares of the two shorter sides add to the square of the longest.",
-    "For choice B, $9^2 + 12^2 = 81 + 144 = 225$, and $15^2 = 225$ as well, so this set works.",
-    "The other sets fail the test, since $36 + 49 = 85 \\neq 64$, $16 + 25 = 41 \\neq 36$ and $25 + 36 = 61 \\neq 100$, so the answer is choice B."
+    "For choice A, $9^2 + 12^2 = 81 + 144 = 225$, and $15^2 = 225$ as well, so this set works.",
+    "The other sets fail the test, since $36 + 49 = 85 \\neq 64$, $16 + 25 = 41 \\neq 36$ and $25 + 36 = 61 \\neq 100$, so the answer is choice A."
   ],
   "alternativeExplanations": [
     {

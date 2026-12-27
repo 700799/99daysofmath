@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "GEO.CIRC.1",
   "difficulty": 3,
-  "prompt": "A lawn sprinkler sprays water $15$ ft in every direction across a $140^\\circ$ arc. How many square feet of lawn does it water? Round to the nearest tenth.",
+  "prompt": "A lawn sprinkler sprays water $15$ ft in every direction across a $140^\\circ$ arc. How many square feet of lawn does it water? Use the $\\pi$ key on your calculator and round to the nearest tenth.",
   "answerType": "numeric",
   "primaryAnswer": "274.9",
   "alternativeAnswers": [],

@@ -15,8 +15,8 @@
     },
     {
       "id": "B",
-      "label": "$16$",
-      "correct": true
+      "label": "$7$",
+      "correct": false
     },
     {
       "id": "C",
@@ -25,11 +25,11 @@
     },
     {
       "id": "D",
-      "label": "$7$",
-      "correct": false
+      "label": "$16$",
+      "correct": true
     }
   ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "D",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
   "hint": "A midpoint is equally far from both ends. You know one end and the middle, so think about how far apart they are.",
@@ -44,7 +44,7 @@
     },
     {
       "level": "reveal",
-      "text": "$9 + 7 = 16$, so the other end is anchored at $16$, which is choice B."
+      "text": "$9 + 7 = 16$, so the other end is anchored at $16$, which is choice D."
     }
   ],
   "explanation": [
