@@ -18,7 +18,7 @@ export interface SuperBowlLine {
 }
 
 export const SUPER_BOWLS: SuperBowlLine[] = [
-  { game: 'III', year: 1969, favorite: 'Colts', underdog: 'Jets', spread: 18, total: null, favoriteScore: 7, underdogScore: 16, note: 'The largest spread in Super Bowl history.' },
+  { game: 'III', year: 1969, favorite: 'Colts', underdog: 'Jets', spread: 18, total: null, favoriteScore: 7, underdogScore: 16, note: 'One of the largest spreads in Super Bowl history.' },
   { game: 'XLII', year: 2008, favorite: 'Patriots', underdog: 'Giants', spread: 12, total: 55, favoriteScore: 14, underdogScore: 17 },
   { game: 'LI', year: 2017, favorite: 'Patriots', underdog: 'Falcons', spread: 3, total: 57, favoriteScore: 34, underdogScore: 28, note: 'Decided in overtime.' },
   { game: 'LII', year: 2018, favorite: 'Patriots', underdog: 'Eagles', spread: 4, total: 49, favoriteScore: 33, underdogScore: 41 },

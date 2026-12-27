@@ -248,7 +248,7 @@ function fibTiling(): string {
   sq.forEach(({ x, y, s, side }, i) => {
     out += rect(X(x), Y(y), s * u, s * u, { stroke: i === 5 ? HI : DIM, sw: 2, fill: i === 5 ? '#fbbf2414' : 'none' });
     out += label(X(x + s / 2), Y(y + s / 2) + [4, 4, 5, 5, 7, 9][i], String(s), { size: [12, 12, 14, 16, 22, 28][i], fill: i === 5 ? HI : INK });
-    // start, centre and end of the quarter arc, in unit coordinates
+    // start, center and end of the quarter arc, in unit coordinates
     const [sx, sy, ex, ey] =
       side === 'right' ? [x, y + s, x + s, y] :
       side === 'top' ? [x + s, y + s, x, y] :
@@ -339,7 +339,7 @@ const FIB: MathFigure[] = [
       label(200, 294, 'add the LAST TWO', { size: 16, fill: HI }),
   ),
   draw(
-    'Ratios of neighbouring Fibonacci numbers plotted in turn: 1, 2, 1.5, 1.67, 1.6, 1.625, 1.615, 1.619, 1.618, zig-zagging onto a dashed line at 1.618',
+    'Ratios of neighboring Fibonacci numbers plotted in turn: 1, 2, 1.5, 1.67, 1.6, 1.625, 1.615, 1.619, 1.618, zig-zagging onto a dashed line at 1.618',
     (() => {
       const F = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55];
       const Y = (r: number) => 240 - (r - 1) * 180;
@@ -354,7 +354,7 @@ const FIB: MathFigure[] = [
         pts.map(([x, y], i) => dot(x, y, 5, i >= 6 ? OK : INK)).join('')
       );
     })() +
-      label(200, 32, 'neighbour ratios → 1.618', { size: 16, fill: HI }) +
+      label(200, 32, 'neighbor ratios → 1.618', { size: 16, fill: HI }) +
       label(72, 296, '21÷13 ≈ 1.615', { size: 12, fill: OK }) +
       label(200, 296, '34÷21 ≈ 1.619', { size: 12, fill: OK }) +
       label(328, 296, '55÷34 ≈ 1.618', { size: 12, fill: OK }),
@@ -521,7 +521,7 @@ const CHESS: MathFigure[] = [
   ),
   tex(
     ['\\text{square } 64:\\; 2^{63} \\text{ grains}', '2^{63} = 9{,}223{,}372{,}036{,}854{,}775{,}808', '\\approx 9 \\text{ quintillion}'],
-    'More rice than has ever existed on Earth',
+    'Far more rice than the world grows in a year',
   ),
   draw(
     'Hops along the board every 10 squares: square 1 holds 1 grain, square 11 holds 1,024, square 21 about a million, square 31 about a billion; each hop multiplies by 1,024',
@@ -536,7 +536,7 @@ const CHESS: MathFigure[] = [
       label(200, 292, 'square n holds 2ⁿ⁻¹ grains', { size: 14, fill: INK }),
   ),
   draw(
-    'A ten-step staircase labelled 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, with the top step 2 to the tenth, about 1,000, highlighted',
+    'A ten-step staircase labeled 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, with the top step 2 to the tenth, about 1,000, highlighted',
     label(20, 58, '2, 4, 8, … 1024', { size: 15, fill: INK, anchor: 'start' }) +
       Array.from({ length: 10 }, (_, k) => {
         const i = k + 1;
@@ -621,7 +621,7 @@ const EGYPT: MathFigure[] = [
       label(100, 72, '90°', { size: 13, fill: OK }) + label(300, 72, '90°', { size: 13, fill: OK }) +
       label(100, 262, '90°', { size: 13, fill: OK }) + label(300, 262, '90°', { size: 13, fill: OK }) +
       label(200, 34, 'Great Pyramid base, from above', { size: 14, fill: INK }) +
-      label(200, 300, 'tools: just rope and rocks', { size: 13, fill: DIM }),
+      label(200, 300, 'no steel rulers, no lasers', { size: 13, fill: DIM }),
   ),
   draw(
     'A loop of rope with 12 evenly spaced knots pulled into a triangle with sides of 3, 4 and 5 knot-lengths, with the right angle marked',
@@ -837,7 +837,7 @@ const ARCH: MathFigure[] = [
       label(200, 70, 'weight ≠ volume', { size: 15, fill: NO }),
   ),
   draw(
-    'Bar chart of density in grams per millilitre: gold about 19, silver 10.5, water 1',
+    'Bar chart of density in grams per milliliter: gold about 19, silver 10.5, water 1',
     line(40, 260, 360, 260, DIM, 3) +
       ([
         ['gold', 19, '19 g/mL', HI],

@@ -109,7 +109,7 @@ function clock(cx: number, cy: number, r: number, h: number, m: number, color: s
   return out + dot(cx, cy, 5, color);
 }
 
-/** A horizontal timeline from `a` to `b` with labelled marks above or below. */
+/** A horizontal timeline from `a` to `b` with labeled marks above or below. */
 function timeline(a: number, b: number, marks: { at: number; text: string; up: boolean; hi?: boolean }[], fmt: (n: number) => string, y = 170): string {
   const x = (n: number) => 40 + ((n - a) / (b - a)) * 320;
   let out = line(40, y, 360, y, DIM, 3);
@@ -143,7 +143,7 @@ const hypatia: MathFigure[] = [
   ),
   // 2 Her dad's bet
   draw(
-    "Euclid's first construction: two circles of the same radius through each other's centres, whose crossing point makes an equilateral triangle",
+    "Euclid's first construction: two circles of the same radius through each other's centers, whose crossing point makes an equilateral triangle",
     circle(160, 190, 80, DIM, 'none', 2.5) +
       circle(240, 190, 80, DIM, 'none', 2.5) +
       poly([[160, 190], [240, 190], [200, 120.7]], HI, '#fbbf2422', 3.5) +
@@ -173,7 +173,7 @@ const hypatia: MathFigure[] = [
   ),
   // 4 Why polygons matter
   draw(
-    'Three uses of polygons: a hexagonal pillar seen from above, a sailor measuring the angle up to a star, and a painter’s floor of lines meeting at one point',
+    'Three uses of polygons: a hexagonal pillar seen from above, an astronomer measuring the angle up to a star, and a mosaic floor of hexagon tiles',
     ngon(6, 70, 160, 42, { stroke: HI, fill: '#fbbf2418', rot: 0 }) +
       ngon(6, 70, 160, 22, { stroke: DIM, w: 2, rot: 0 }) +
       line(140, 210, 260, 210, DIM, 3) +
@@ -181,16 +181,16 @@ const hypatia: MathFigure[] = [
       arc(150, 210, 32, 0, 46.5, OK, 3) +
       ngon(5, 244, 108, 10, { stroke: INK, fill: INK, w: 1 }) +
       label(196, 200, 'angle', { size: 12, fill: OK, anchor: 'start' }) +
-      line(275, 220, 390, 220, DIM, 2.5) +
-      line(275, 220, 332, 115, SKY, 2.5) + line(305, 220, 332, 115, SKY, 2) + line(360, 220, 332, 115, SKY, 2) + line(390, 220, 332, 115, SKY, 2.5) +
-      line(297, 180, 368, 180, SKY, 2) + line(312, 152, 352, 152, SKY, 2) +
-      dot(332, 115, 5, HI) +
+      ngon(6, 332, 132, 24, { stroke: SKY, fill: '#60a5fa33', w: 2.5 }) +
+      ngon(6, 311.2, 168, 24, { stroke: SKY, fill: '#fbbf2433', w: 2.5 }) +
+      ngon(6, 352.8, 168, 24, { stroke: SKY, fill: '#34d39933', w: 2.5 }) +
+      ngon(6, 332, 204, 24, { stroke: SKY, fill: '#60a5fa33', w: 2.5 }) +
       label(70, 260, 'builders', { size: 14 }) +
-      label(200, 260, 'sailors', { size: 14 }) +
-      label(332, 260, 'painters', { size: 14 }) +
+      label(200, 260, 'astronomers', { size: 14 }) +
+      label(332, 260, 'mosaic makers', { size: 14 }) +
       label(70, 284, 'pillars', { size: 12, fill: DIM }) +
       label(200, 284, 'star angles', { size: 12, fill: DIM }) +
-      label(332, 284, 'perspective', { size: 12, fill: DIM }) +
+      label(332, 284, 'floor tiles', { size: 12, fill: DIM }) +
       label(200, 44, 'polygons: the LEGO bricks', { size: 17, fill: HI }),
   ),
   // 5 Slicing a cone
@@ -211,20 +211,18 @@ const hypatia: MathFigure[] = [
   ),
   // 6 Famous teacher
   draw(
-    'Arrows from Italy, Greece, Syria and Persia all pointing to Alexandria, where students came to learn',
-    dot(60, 92, 7, INK) + dot(165, 78, 7, INK) + dot(290, 110, 7, INK) + dot(360, 160, 7, INK) +
-      label(60, 74, 'Italy', { size: 14 }) +
-      label(165, 60, 'Greece', { size: 14 }) +
-      label(290, 92, 'Syria', { size: 14 }) +
-      label(360, 142, 'Persia', { size: 14 }) +
-      arrowTo(60, 92, 200, 245, 14, SKY, 2.5) +
-      arrowTo(165, 78, 200, 245, 14, SKY, 2.5) +
-      arrowTo(290, 110, 200, 245, 14, SKY, 2.5) +
-      arrowTo(360, 160, 200, 245, 14, SKY, 2.5) +
+    'Arrows from Constantinople, Syria and Cyrene all pointing to Alexandria, where students came to learn',
+    dot(180, 78, 7, INK) + dot(330, 130, 7, INK) + dot(60, 200, 7, INK) +
+      label(180, 60, 'Constantinople', { size: 14 }) +
+      label(330, 112, 'Syria', { size: 14 }) +
+      label(60, 182, 'Cyrene', { size: 14 }) +
+      arrowTo(180, 78, 200, 245, 14, SKY, 2.5) +
+      arrowTo(330, 130, 200, 245, 14, SKY, 2.5) +
+      arrowTo(60, 200, 200, 245, 14, SKY, 2.5) +
       dot(200, 245, 10, HI) +
       label(200, 280, 'Alexandria', { size: 15, fill: HI }) +
-      label(200, 306, 'age 30: the top teacher', { size: 13, fill: DIM }) +
-      label(200, 26, 'months of travel to her class', { size: 14, fill: DIM }),
+      label(200, 306, 'Synesius came from Cyrene', { size: 13, fill: DIM }) +
+      label(200, 26, 'students travel to her class', { size: 14, fill: DIM }),
   ),
   // 7 Her style
   draw(
@@ -243,24 +241,24 @@ const hypatia: MathFigure[] = [
       label(240, 170, '40°', { size: 15, fill: OK }) +
       label(312, 68, 'star', { size: 14, fill: HI, anchor: 'start' }) +
       label(290, 200, 'horizon', { size: 12, fill: DIM, anchor: 'start' }) +
-      label(170, 304, 'her astrolabe', { size: 14 }) +
+      label(170, 304, 'an astrolabe', { size: 14 }) +
       label(160, 36, 'sight the star, read the angle', { size: 15, fill: HI }),
     'Tools so students could SEE the math',
   ),
   // 8 Dangerous times
   draw(
-    'A timeline from 350 AD to 415 AD: born around 350, top teacher at 30, and 415 AD; 415 minus 350 is 65 years',
+    'A timeline from 350 AD to 415 AD: born around 350, a respected teacher, and killed in 415 AD; 415 minus 350 is 65 years',
     timeline(340, 425, [
       { at: 350, text: 'born', up: true },
-      { at: 380, text: 'teacher, age 30', up: false },
-      { at: 415, text: '415 AD', up: true, hi: true },
+      { at: 380, text: 'respected teacher', up: false },
+      { at: 415, text: 'killed, 415 AD', up: true, hi: true },
     ], (n) => `${n}`) +
-      label(200, 40, 'she stays neutral and keeps teaching', { size: 14, fill: DIM }) +
+      label(200, 40, 'she advises the city’s governor', { size: 14, fill: DIM }) +
       label(200, 296, '415 − 350 = 65 years', { size: 15, fill: HI }),
   ),
   // 9 Her math survives
   draw(
-    'A chain of copies: her work in 415 AD is copied by students, carried to new schools, and reaches today, about 1,600 years later',
+    'What reached us: from 415 AD, letters and histories were copied by hand and carried on until today, about 1,600 years later',
     ['415 AD', 'copied', 'carried', 'today'].map((t, i) => {
       const x = 14 + i * 98;
       return rect(x, 125, 82, 50, i === 3 ? OK : INK, 'none', 2.5, 8) + label(x + 41, 156, t, { size: 14, fill: i === 3 ? OK : INK });
@@ -268,8 +266,8 @@ const hypatia: MathFigure[] = [
       [0, 1, 2].map((i) => arrow(98 + i * 98, 150, 110 + i * 98, 150, HI, 2.5)).join('') +
       line(55, 205, 55, 220, DIM, 2) + line(349, 205, 349, 220, DIM, 2) + line(55, 220, 349, 220, DIM, 2) +
       label(200, 252, '2026 − 415 ≈ 1,600 years', { size: 16, fill: HI }) +
-      label(200, 70, 'polygons and conic sections', { size: 14, fill: DIM }) +
-      label(200, 96, 'her commentaries survive', { size: 15 }),
+      label(200, 70, 'most of what she wrote is lost', { size: 14, fill: DIM }) +
+      label(200, 96, 'letters and histories survive', { size: 15 }),
   ),
   // 10 Why she matters
   draw(
@@ -287,7 +285,7 @@ const hypatia: MathFigure[] = [
   ),
   // 11 Polygon math you can do
   draw(
-    'A regular hexagon split from its centre into 6 identical triangles, each with area 4, total 24',
+    'A regular hexagon split from its center into 6 identical triangles, each with area 4, total 24',
     ngonPts(6, 200, 160, 105, 0).map(([x, y]) => line(200, 160, +f1(x), +f1(y), DIM, 2)).join('') +
       ngon(6, 200, 160, 105, { stroke: HI, w: 3.5, rot: 0 }) +
       ngonPts(6, 200, 160, 62, 30).map(([x, y]) => label(+f1(x), +f1(y + 7), '4', { size: 20, fill: OK })).join('') +
@@ -383,7 +381,7 @@ const mirzakhani: MathFigure[] = [
       label(x, 250, 'gold', { size: 13, fill: DIM }),
     ).join('') +
       label(200, 36, 'International Math Olympiad', { size: 15 }) +
-      label(200, 292, 'first Iranian girl on the team', { size: 14, fill: OK }),
+      label(200, 292, 'among the first girls on Iran’s team', { size: 14, fill: OK }),
   ),
   // 4 Off to Harvard
   draw(
@@ -395,7 +393,7 @@ const mirzakhani: MathFigure[] = [
       ellipse(200, 170, 12, 62, OK, 'none', 2.5, ' stroke-dasharray="6 5"') +
       ellipse(260, 166, 52, 30, SKY, 'none', 2.5) +
       label(200, 80, 'curves on a curved surface', { size: 13, fill: HI }) +
-      label(200, 298, 'giant paper on the office floor', { size: 14, fill: DIM }),
+      label(200, 298, 'giant paper spread on the floor', { size: 14, fill: DIM }),
     'Draw it big',
   ),
   // 5 Her question
@@ -413,11 +411,11 @@ const mirzakhani: MathFigure[] = [
       label(70, 264, 'bends two ways', { size: 12, fill: DIM }) +
       label(200, 264, '1 hole', { size: 12, fill: DIM }) +
       label(330, 264, '2 holes', { size: 12, fill: DIM }) +
-      label(200, 56, 'surface area? how does it bend?', { size: 15, fill: HI }),
+      label(200, 56, 'how many loops? how does it bend?', { size: 15, fill: HI }),
   ),
   // 6 Nets, but curved
   draw(
-    'A cross-shaped net of 6 squares folds into a cube; Maryam asked what the net of a surface that bends everywhere looks like',
+    'A cross-shaped net of 6 squares folds into a cube; in the same way, gluing the matching sides of an eight-sided shape makes a two-holed donut',
     [[60, 60], [60, 100], [60, 140], [60, 180], [20, 100], [100, 100]].map(([x, y]) => rect(x, y, 40, 40, HI, '#fbbf241a', 2.5)).join('') +
       arrow(160, 140, 215, 140, OK, 3) +
       label(188, 124, 'fold', { size: 13, fill: OK }) +
@@ -425,7 +423,7 @@ const mirzakhani: MathFigure[] = [
       label(80, 250, 'flat net', { size: 14 }) +
       label(290, 250, 'cube', { size: 14 }) +
       label(200, 36, '6 squares fold into a cube', { size: 14, fill: DIM }) +
-      label(200, 294, 'a surface that bends everywhere: ?', { size: 14, fill: HI }),
+      label(200, 294, 'glue an 8-sided shape: a two-holed donut', { size: 13, fill: HI }),
   ),
   // 7 Why curves matter
   draw(
@@ -462,8 +460,8 @@ const mirzakhani: MathFigure[] = [
       label(200, 34, 'count the closed loops', { size: 16, fill: HI }) +
       label(100, 270, 'tube loop', { size: 14, fill: OK }) +
       label(300, 270, 'hole loop', { size: 14, fill: HI }) +
-      label(200, 302, 'her proof: how that count grows', { size: 13, fill: DIM }),
-    'A theorem nobody had cracked before',
+      label(200, 302, 'how fast does that count grow?', { size: 13, fill: DIM }),
+    'Loops on a curved surface were one of her favorite tools',
   ),
   // 9 Fields Medal, 2014
   draw(
@@ -485,16 +483,16 @@ const mirzakhani: MathFigure[] = [
     ).join('') +
       arrow(126, 150, 142, 150, OK, 2.5) + arrow(256, 150, 272, 150, OK, 2.5) +
       label(200, 50, 'slow, finer drawing finds the curve', { size: 15, fill: DIM }) +
-      label(200, 286, 'the beauty comes with time', { size: 15, fill: HI }),
+      label(200, 286, 'patience shows the beauty', { size: 15, fill: HI }),
   ),
   // 11 Why she matters
   draw(
-    'A rising path from age 13, failing a math test, to age 14 loving a puzzle, age 17 Olympiad gold, and age 37 the Fields Medal',
+    'A rising path from struggling with math in middle school, to loving puzzles a year later, age 17 Olympiad gold, and age 37 the Fields Medal',
     line(72, 250, 83, 214, OK, 3) + line(83, 214, 115, 164, OK, 3) + line(115, 164, 328, 82, OK, 3) +
       dot(72, 250, 8, NO) + dot(83, 214, 7, INK) + dot(115, 164, 7, INK) + dot(328, 82, 10, HI) +
       line(328, 82, 375, 64, OK, 2.5, '6 6') +
-      label(30, 280, '13: failed a test', { size: 13, fill: NO, anchor: 'start' }) +
-      label(98, 222, '14: loved a puzzle', { size: 13, anchor: 'start' }) +
+      label(30, 280, 'middle school: a hard start', { size: 13, fill: NO, anchor: 'start' }) +
+      label(98, 222, 'next year: loved puzzles', { size: 13, anchor: 'start' }) +
       label(130, 170, '17: Olympiad gold', { size: 13, anchor: 'start' }) +
       label(318, 66, '37: Fields Medal', { size: 13, fill: HI, anchor: 'end' }) +
       label(200, 36, 'math belongs to everyone', { size: 15, fill: DIM }),
@@ -524,7 +522,7 @@ const mirzakhani: MathFigure[] = [
   ),
   // 13 Pro tip: go slow on purpose
   draw(
-    'A tiny box sketch where nothing can be seen beside a big box drawing with every edge labelled 4, 3 and 2',
+    'A tiny box sketch where nothing can be seen beside a big box drawing with every edge labeled 4, 3 and 2',
     box(40, 150, 24, 18, 10, DIM) +
       label(62, 205, 'too small', { size: 12, fill: NO }) +
       box(170, 120, 140, 105, 40, HI, '#fbbf241a') +
@@ -563,7 +561,7 @@ const mirzakhani: MathFigure[] = [
   // learned
   tex(
     ['\\text{surface area} = \\text{sum of every face}', '\\text{cube: } 6 \\times 2^2 = 24', '\\text{box: } 2(80) + 2(30) + 2(24) = 268', '\\text{sphere: } 4\\pi r^2'],
-    'Nets and surface area work for any shape, even curvy ones',
+    'Surface area works for any shape, even curvy ones',
   ),
 ];
 
@@ -576,7 +574,7 @@ const honeycomb: MathFigure[] = [
     hexGrid(30, 52, 26, 8, 5, HI, 2.5, '#fbbf2414') +
       ngon(6, 30 + 3 * 45.03 + 22.5, 52 + 2 * 39, 26, { stroke: OK, w: 4.5, fill: '#34d39944' }) +
       label(200, 266, 'every cell: 6 walls', { size: 16, fill: OK }) +
-      label(200, 298, 'built for ≈ 100 million years', { size: 14, fill: DIM }),
+      label(200, 298, 'built for millions of years', { size: 14, fill: DIM }),
   ),
   // 2 Why not squares?
   draw(
@@ -606,12 +604,12 @@ const honeycomb: MathFigure[] = [
   ),
   // 4 Bees know math
   draw(
-    'A broken timeline: bees found hexagons by trial and error about 100 million years ago; mathematicians proved hexagons are best in 1999',
+    'A broken timeline: bees found hexagons by trial and error millions of years ago; mathematicians proved hexagons are best in 1999',
     line(40, 170, 180, 170, DIM, 3) + line(212, 170, 360, 170, DIM, 3) +
       line(176, 182, 188, 158, DIM, 2.5) + line(206, 182, 218, 158, DIM, 2.5) +
       dot(60, 170, 9, HI) + dot(340, 170, 9, OK) +
       ngon(6, 60, 110, 18, { stroke: HI }) +
-      label(40, 214, '≈ 100 million years ago', { size: 13, anchor: 'start' }) +
+      label(40, 214, 'millions of years ago', { size: 13, anchor: 'start' }) +
       label(40, 238, 'bees: trial and error', { size: 12, fill: DIM, anchor: 'start' }) +
       label(360, 140, '1999: proved', { size: 14, fill: OK, anchor: 'end' }) +
       label(360, 116, 'mathematicians', { size: 12, fill: DIM, anchor: 'end' }) +
@@ -619,12 +617,12 @@ const honeycomb: MathFigure[] = [
   ),
   // 5 Compare the perimeters
   draw(
-    'Bar chart of wall needed to enclose area 10: triangle about 15, square 12.6, hexagon about 11.8',
+    'Bar chart of wall needed to enclose area 10: triangle about 14.4, square 12.6, hexagon about 11.8',
     ngon(3, 50, 95, 22, { stroke: INK }) + ngon(4, 50, 165, 22, { stroke: INK, rot: -45 }) + ngon(6, 50, 235, 22, { stroke: OK }) +
-      rect(90, 76, 270, 38, NO, '#f472b644', 2, 4) +
+      rect(90, 76, 259, 38, NO, '#f472b644', 2, 4) +
       rect(90, 146, 227, 38, SKY, '#60a5fa44', 2, 4) +
       rect(90, 216, 212, 38, OK, '#34d39955', 2, 4) +
-      label(366, 101, '15', { size: 15, fill: NO, anchor: 'start' }) +
+      label(357, 101, '14.4', { size: 15, fill: NO, anchor: 'start' }) +
       label(325, 171, '12.6', { size: 15, fill: SKY, anchor: 'start' }) +
       label(310, 241, '11.8', { size: 15, fill: OK, anchor: 'start' }) +
       label(200, 40, 'each shape encloses area 10', { size: 15 }) +
@@ -691,7 +689,7 @@ const honeycomb: MathFigure[] = [
   ),
   // learned
   tex(
-    ['3 \\times 120^\\circ = 360^\\circ \\;\\text{(no gaps)}', '\\text{area } 10:\\; 15 > 12.6 > 11.8', '\\text{hexagon} = \\text{least wall}'],
+    ['3 \\times 120^\\circ = 360^\\circ \\;\\text{(no gaps)}', '\\text{area } 10:\\; 14.4 > 12.6 > 11.8', '\\text{hexagon} = \\text{least wall}'],
     'Shape choice matters: hexagons pack space most efficiently',
   ),
 ];
@@ -701,11 +699,11 @@ const honeycomb: MathFigure[] = [
 const banneker: MathFigure[] = [
   // 1 Maryland, 1731
   draw(
-    'Fifty-two squares for the weeks of one year, with only 6 highlighted: all the school Banneker ever had',
+    'Fifty-two squares for the weeks of one year, with only a few highlighted: Banneker had very little school',
     Array.from({ length: 52 }, (_, i) => rect(31 + (i % 13) * 26, 100 + Math.floor(i / 13) * 26, 22, 22, i < 6 ? HI : DIM, i < 6 ? HI : 'none', 1.5, 3)).join('') +
       label(200, 44, 'born 1731, Maryland', { size: 17, fill: HI }) +
       label(200, 236, 'one year = 52 weeks', { size: 13, fill: DIM }) +
-      label(200, 280, 'his whole schooling: 6 weeks', { size: 16, fill: HI }),
+      label(200, 280, 'he had very little school', { size: 16, fill: HI }),
   ),
   // 2 He teaches himself
   draw(
@@ -729,13 +727,13 @@ const banneker: MathFigure[] = [
   ),
   // 3 The wooden clock
   draw(
-    'A clock face beside two meshing gears; he carved the clock at age 22 in 1753 and it ran for 40 years, to 1793',
+    'A clock face beside two meshing gears; he carved the clock at age 22 in 1753 and it ran for about 40 years',
     clock(110, 165, 80, 10, 10, HI) +
       gear(275, 130, 45, 18) +
       gear(325, 180, 30, 12, DIM) +
       label(200, 36, 'carved from wood, age 22', { size: 15, fill: HI }) +
       label(300, 245, 'every gear drawn', { size: 12, fill: DIM }) +
-      label(200, 292, '1753 → 1793: 40 years', { size: 16, fill: OK }),
+      label(200, 292, '1753: it runs about 40 years', { size: 16, fill: OK }),
   ),
   // 4 Stars on the ceiling
   draw(
@@ -749,12 +747,12 @@ const banneker: MathFigure[] = [
       label(48, 262, 'Sun', { size: 15, fill: HI }) +
       label(230, 132, 'Moon', { size: 14 }) +
       label(340, 214, 'Earth', { size: 14, fill: SKY }) +
-      label(200, 40, 'predict the exact moment', { size: 16, fill: HI }) +
+      label(200, 40, 'predict an eclipse by arithmetic', { size: 16, fill: HI }) +
       label(200, 292, 'Sun, Moon, Earth in one line', { size: 14, fill: DIM }),
   ),
   // 5 The almanac
   draw(
-    'An almanac table of four days with sunrise times 6.35, 6.33, 6.32, 6.30 hours and high-tide times as decimals',
+    'A made-up almanac table of four days with sunrise times 6.35, 6.33, 6.32, 6.30 hours and high-tide times as decimals',
     rect(60, 62, 280, 180, DIM, '#ece9ff0d', 2, 6) +
       line(60, 96, 340, 96, DIM, 2) + line(140, 62, 140, 242, DIM, 1.5) + line(240, 62, 240, 242, DIM, 1.5) +
       label(100, 85, 'day', { size: 13, fill: DIM }) +
@@ -763,8 +761,8 @@ const banneker: MathFigure[] = [
       [['Mon', '6.35', '2.15'], ['Tue', '6.33', '2.98'], ['Wed', '6.32', '3.80'], ['Thu', '6.30', '4.63']].map(([d, s, t], i) =>
         label(100, 128 + i * 34, d, { size: 15 }) + label(190, 128 + i * 34, s, { size: 15, fill: HI }) + label(290, 128 + i * 34, t, { size: 15, fill: SKY }),
       ).join('') +
-      label(200, 40, 'a page of his almanac (hours)', { size: 14, fill: DIM }) +
-      label(200, 286, 'thousands of decimals, by hand', { size: 15, fill: HI }),
+      label(200, 40, 'an almanac page, made up (hours)', { size: 14, fill: DIM }) +
+      label(200, 286, 'thousands of results, by hand', { size: 15, fill: HI }),
   ),
   // 6 Why decimals matter
   draw(
@@ -893,7 +891,7 @@ const banneker: MathFigure[] = [
       label(272, 166, 'catches up', { size: 12, fill: HI }) +
       label(56, 38, 'skill', { size: 12, fill: DIM }) +
       label(368, 292, 'time', { size: 12, fill: DIM, anchor: 'end' }) +
-      label(56, 292, 'him: 6 weeks + a candle', { size: 12, fill: OK, anchor: 'start' }),
+      label(56, 292, 'him: little school + a candle', { size: 12, fill: OK, anchor: 'start' }),
     'Curiosity plus steady practice',
   ),
   // learned
