@@ -13,7 +13,7 @@
     "2/3",
     "2 : 3"
   ],
-  "acceptanceMode": "normalized",
+  "acceptanceMode": "exact",
   "hint": "A ratio is in lowest terms when no number bigger than $1$ divides both parts. Look for the largest number that goes into both.",
   "hints": [
     {

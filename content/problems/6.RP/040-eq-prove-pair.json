@@ -5,72 +5,72 @@
   "orderInUnit": 10,
   "standard": "6.RP.A.1",
   "difficulty": 3,
-  "prompt": "A constant-speed car covers $\\frac{120 \\text{ mi}}{2 \\text{ hr}}$. Which pair gives an equivalent rate?",
+  "prompt": "At a pet hotel, $\\frac{3}{7}$ of the pets are dogs and the rest are cats. What is the ratio of **dogs to cats**?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "$180$ mi in $4$ hr",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "$300$ mi in $5$ hr",
-      "correct": true
-    },
-    {
-      "id": "C",
-      "label": "$240$ mi in $3$ hr",
-      "correct": false
-    },
-    {
-      "id": "D",
-      "label": "$90$ mi in $2$ hr",
-      "correct": false
-    }
-  ],
   "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "A constant speed means every trip has the same miles per hour. Find the car's speed for one hour, then test the choices against it.",
+  "hint": "The fraction $\\frac{3}{7}$ compares dogs with **all** the pets. The question wants dogs compared with only the cats.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Start with an easier question: how far does this car go in just $1$ hour? Every correct pair must agree with that distance."
+      "text": "Picture a small hotel with exactly $7$ pets. How many of them would be dogs, and how many would be left?"
     },
     {
       "level": "nudge",
-      "text": "A constant speed means every trip has the same miles per hour. Find the car's speed for one hour, then test the choices against it."
+      "text": "The fraction $\\frac{3}{7}$ compares dogs with **all** the pets. The question wants dogs compared with only the cats."
     },
     {
       "level": "guide",
-      "text": "The car's speed is $120 \\div 2 = 60$ miles per hour. Divide miles by hours in each choice and look for another $60$."
+      "text": "Out of every $7$ pets, $3$ are dogs, so the cats are the other $7 - 3$. Write dogs first and cats second."
     },
     {
       "level": "reveal",
-      "text": "$300 \\div 5 = 60$, so the equivalent rate is $300$ miles in $5$ hours, choice B."
+      "text": "There are $7 - 3 = 4$ cats for every $3$ dogs, so dogs to cats is $3 : 4$, choice B."
     }
   ],
   "explanation": [
-    "Equivalent rates have the same unit rate, so first find the car's: $120 \\div 2 = 60$ miles per hour.",
-    "Check choice B the same way: $300 \\div 5 = 60$ miles per hour, which matches.",
-    "The other choices give $45$, $80$ and $45$ miles per hour, so they are different speeds.",
-    "The pair with an equivalent rate is $300$ miles in $5$ hours, choice B."
+    "The fraction $\\frac{3}{7}$ is part-to-whole: $3$ of every $7$ pets are dogs.",
+    "Take the dogs away from the whole to find the other part: $7 - 3 = 4$ of every $7$ pets are cats.",
+    "Dogs to cats compares the two parts, with dogs first: $3 : 4$.",
+    "Choice A compares dogs with all the pets and choice C is cats to dogs, so the answer is choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Scale the given rate",
+      "title": "Draw a bar of seven boxes",
       "steps": [
-        "Halve the given pair to get $60$ miles in $1$ hour, then build each time in the choices from it.",
-        "At this speed the car covers $240$ miles in $4$ hours, $300$ miles in $5$ hours, $180$ miles in $3$ hours and $120$ miles in $2$ hours.",
-        "Only choice B, $300$ miles in $5$ hours, agrees with that list, so B is the equivalent rate."
+        "Draw a bar with $7$ equal boxes for all the pets and shade $3$ of them for dogs.",
+        "The $4$ boxes that are not shaded are the cats.",
+        "Shaded to unshaded is $3 : 4$, so the answer is choice B."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "equivalent"
+    "ratio",
+    "part-whole"
   ],
-  "estimatedSeconds": 75
+  "estimatedSeconds": 75,
+  "choices": [
+    {
+      "id": "A",
+      "label": "$3 : 7$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$3 : 4$",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "$4 : 3$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$7 : 3$",
+      "correct": false
+    }
+  ]
 }

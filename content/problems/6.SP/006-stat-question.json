@@ -3,84 +3,75 @@
   "domain": "6.SP",
   "unit": 2,
   "orderInUnit": 1,
-  "standard": "6.SP.A.1",
+  "standard": "6.SP.B.5.d",
   "difficulty": 3,
-  "prompt": "A teacher wants data about her class. Which question is a **statistical question** (one that **anticipates variability**)?",
+  "prompt": "Five friends read these numbers of pages last night: $12, 13, 14, 15, 96$. Which center best describes a **typical** friend, and why?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "How old is Ms. Lee?",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "What is the school's start time?",
-      "correct": false
-    },
-    {
-      "id": "C",
-      "label": "How many minutes does each student spend on homework per night?",
-      "correct": true
-    },
-    {
-      "id": "D",
-      "label": "How many days are in February this year?",
-      "correct": false
-    }
-  ],
-  "primaryAnswer": "C",
+  "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "A statistical question expects many different answers (variability). A question with a single factual answer is not statistical.",
+  "hint": "One value is far from the rest. Think about which center would be pulled toward it.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🔁 Another angle",
+      "text": "Cover up the $96$ for a moment. About how many pages did the other four friends read?"
+    },
+    {
+      "level": "nudge",
+      "text": "One value is far from the rest. Think about which center would be pulled toward it."
+    },
+    {
+      "level": "guide",
+      "text": "The mean is $150 \\div 5 = 30$ pages, and the median is the middle value, $14$. Which of those is close to what most of the friends read?"
+    },
+    {
+      "level": "reveal",
+      "text": "The median, $14$, is close to four of the five friends, while the $96$ pulls the mean up to $30$, so the answer is choice B."
+    }
+  ],
   "explanation": [
-    "A **statistical question** anticipates **variability** in the answers — different respondents give different numbers/responses.",
-    "A: \"How old is Ms. Lee?\" → one answer. Not statistical.",
-    "B: \"What is the school's start time?\" → one answer. Not statistical.",
-    "C: \"How many minutes does each student spend on homework?\" → expect many different answers across students. **Statistical.**",
-    "D: \"How many days are in February this year?\" → one answer. Not statistical."
+    "The value $96$ is an outlier, because it is far from the other four.",
+    "The mean uses every value, so the outlier pulls it up: $150 \\div 5 = 30$ pages. Nobody read close to $30$ pages.",
+    "The median is the middle value, $14$, and it stays with the group.",
+    "The median is the better description of a typical friend, for the reason in choice B."
   ],
   "alternativeExplanations": [
     {
-      "title": "Quick test",
+      "title": "Measure the misses",
       "steps": [
-        "Imagine asking the question to $30$ different students.",
-        "If you expect the **same answer** from all $30$ → NOT a statistical question.",
-        "If you expect **different answers** that vary across the group → statistical."
-      ]
-    },
-    {
-      "title": "Statistical-question patterns",
-      "steps": [
-        "Often phrased about a **group** (\"each student\", \"the class\", \"students in $6$th grade\").",
-        "Often involves measurable traits that differ from person to person: height, time, score, preference.",
-        "A question about a **single** person/object with a fixed property is NOT statistical."
+        "The median, $14$, is within $2$ pages of four of the five values.",
+        "The mean, $30$, is at least $15$ pages away from every value.",
+        "The center that is close to most of the data is the median, and the outlier is what spoiled the mean, so the answer is choice B."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "statistical-questions",
-    "MAP-practice"
+    "mean",
+    "median",
+    "outlier"
   ],
   "estimatedSeconds": 80,
-  "hints": [
+  "choices": [
     {
-      "level": "nudge",
-      "title": "🪜 Try a simpler one",
-      "text": "Ask: \"would different students give different answers to this?\" If yes → statistical. If everyone gives the same answer → not."
+      "id": "A",
+      "label": "The mean, because it is the larger number",
+      "correct": false
     },
     {
-      "level": "nudge",
-      "text": "A statistical question expects many different answers (variability). A question with a single factual answer is not statistical."
+      "id": "B",
+      "label": "The median, because the $96$ pulls the mean up",
+      "correct": true
     },
     {
-      "level": "guide",
-      "text": "Ms. Lee's age, the school's start time and the days in February each have just one answer. Check which remaining choice asks about every student and would give a spread of numbers."
+      "id": "C",
+      "label": "The mean, because it is not changed by the $96$",
+      "correct": false
     },
     {
-      "level": "reveal",
-      "text": "The answer is C: homework minutes differ from student to student, so that question anticipates variability."
+      "id": "D",
+      "label": "The median, because it uses every value in the total",
+      "correct": false
     }
   ]
 }

@@ -14,7 +14,7 @@ const PROBLEMS: Problem[] = JSON.parse(fs.readFileSync(PROBLEMS_PATH, 'utf-8'));
 
 const EXPECTED_BY_DOMAIN: Record<string, { count: number; units: number }> = {
   '5.F': { count: 160, units: 16 },
-  '6.RP': { count: 100, units: 10 },
+  '6.RP': { count: 110, units: 11 },
   '6.NS': { count: 100, units: 10 },
   '6.EE': { count: 100, units: 10 },
   '6.G': { count: 100, units: 10 },
@@ -25,13 +25,13 @@ const EXPECTED_BY_DOMAIN: Record<string, { count: number; units: number }> = {
   TRIG: { count: 140, units: 14 },
   PC: { count: 140, units: 14 },
   SAT: { count: 180, units: 18 },
-  CALC: { count: 140, units: 14 },
+  CALC: { count: 170, units: 17 },
   STAT: { count: 140, units: 14 },
 };
 
 describe('problems bank — structure', () => {
-  it('contains exactly 1940 problems', () => {
-    expect(PROBLEMS).toHaveLength(1940);
+  it('contains exactly 1980 problems', () => {
+    expect(PROBLEMS).toHaveLength(1980);
   });
 
   it('every id is globally unique', () => {

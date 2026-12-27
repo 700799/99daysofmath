@@ -22,7 +22,7 @@
     },
     {
       "level": "guide",
-      "text": "Where one interval ends, the next one begins, with no numbers left out in between. Think about what that does to neighbouring bars."
+      "text": "Where one interval ends, the next one begins, with no numbers left out in between. Think about what that does to neighboring bars."
     },
     {
       "level": "reveal",
@@ -31,7 +31,7 @@
   ],
   "explanation": [
     "A histogram groups numerical data into intervals that cover the number line one after another.",
-    "Each interval starts where the previous one ends, so neighbouring bars share an edge.",
+    "Each interval starts where the previous one ends, so neighboring bars share an edge.",
     "The bars are therefore drawn without gaps, and the statement is true."
   ],
   "alternativeExplanations": [

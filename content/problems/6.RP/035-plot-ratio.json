@@ -3,56 +3,52 @@
   "domain": "6.RP",
   "unit": 4,
   "orderInUnit": 5,
-  "standard": "6.RP.A.3.a",
+  "standard": "6.RP.A.1",
   "difficulty": 2,
-  "prompt": "A ratio of $1 : 2$ is plotted on the coordinate plane. The pairs are $(1, 2), (2, 4), (3, 6)$. What is the next pair?",
+  "prompt": "A zoo has $9$ lions and $6$ tigers. What is the ratio of **lions to all of these cats**, in simplest form?",
   "answerType": "short-text",
-  "primaryAnswer": "(4, 8)",
+  "primaryAnswer": "3:5",
   "alternativeAnswers": [
-    "(4,8)",
-    "4, 8",
-    "4,8"
+    "3 to 5",
+    "3 : 5",
+    "3/5"
   ],
-  "acceptanceMode": "normalized",
-  "hint": "Look at how each pair changes into the next one. What happens to the first number, and what happens to the second?",
+  "acceptanceMode": "exact",
+  "hint": "Read the second part of the ratio with care. It asks about all of the cats, not only the tigers.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Look at how each pair changes into the next one. What happens to the first number, and what happens to the second?"
+      "text": "Read the second part of the ratio with care. It asks about all of the cats, not only the tigers."
     },
     {
       "level": "guide",
-      "text": "The first number goes up by $1$ each time and the second is always double the first. The next first number is $4$, so double it."
+      "text": "There are $9 + 6 = 15$ cats in all, so lions to all cats is $9 : 15$. Both numbers can be divided by $3$."
     },
     {
       "level": "reveal",
-      "text": "$4 \\times 2 = 8$, so the next pair is $(4, 8)$."
+      "text": "$9 \\div 3 = 3$ and $15 \\div 3 = 5$, so lions to all the cats is $3 : 5$."
     }
   ],
   "explanation": [
-    "A ratio of $1 : 2$ means the second number in each pair is $2$ times the first.",
-    "The first numbers are $1, 2, 3$, so the next first number is $4$.",
-    "Double it to keep the ratio $1 : 2$, which gives $4 \\times 2 = 8$.",
-    "The next pair on the graph is $(4, 8)$."
+    "The words \"all of these cats\" mean the whole, so add the two parts: $9 + 6 = 15$ cats.",
+    "Lions are named first, so write $9 : 15$.",
+    "Divide both parts by their greatest common factor, $3$: $9 \\div 3 = 3$ and $15 \\div 3 = 5$.",
+    "The simplest ratio of lions to all the cats is $3 : 5$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Follow the steps on the graph",
+      "title": "Make three matching groups",
       "steps": [
-        "Look at how the points move: from $(1, 2)$ to $(2, 4)$ is $1$ to the right and $2$ up.",
-        "The same move takes $(2, 4)$ to $(3, 6)$, so the points climb like equal stairs.",
-        "One more stair from $(3, 6)$ lands on $(3 + 1, 6 + 2)$, which is $(4, 8)$."
+        "Split the cats into $3$ matching groups. Each group gets $9 \\div 3 = 3$ lions and $6 \\div 3 = 2$ tigers.",
+        "One group holds $3 + 2 = 5$ cats altogether.",
+        "In each group $3$ of the $5$ cats are lions, so the ratio is $3 : 5$."
       ]
     }
   ],
   "tags": [
     "ratio",
-    "graph"
+    "part-whole",
+    "simplify"
   ],
-  "estimatedSeconds": 45,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 1 : 2",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"113.33333333333333\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"76.66666666666666\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">1</text><rect x=\"133.33333333333331\" y=\"30\" width=\"226.66666666666666\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"246.66666666666663\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">2</text></svg>"
-  }
+  "estimatedSeconds": 45
 }

@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "6.RP.A.3.b",
   "difficulty": 2,
-  "prompt": "A bike goes $5$ miles in $20$ minutes. How many minutes for $15$ miles?",
+  "prompt": "A bike goes $5$ miles in $20$ minutes. At this speed, how many minutes does it take to go $15$ miles?",
   "answerType": "numeric",
   "primaryAnswer": "60",
   "alternativeAnswers": [

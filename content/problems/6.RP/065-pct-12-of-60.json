@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "6.RP.A.3.c",
   "difficulty": 2,
-  "prompt": "$12$ is what percent of $60$?",
+  "prompt": "A hat that costs \\$$30$ is on sale for \\$$24$. What **percent off** is the sale?",
   "answerType": "short-text",
   "primaryAnswer": "20%",
   "alternativeAnswers": [
@@ -13,48 +13,41 @@
     "20 %"
   ],
   "acceptanceMode": "exact",
-  "hint": "\"What percent\" asks you to compare a part with a whole. Decide which number is the part and which is the whole.",
+  "hint": "\"Percent off\" describes the money taken off, not the sale price. How many dollars came off?",
   "hints": [
     {
       "level": "nudge",
-      "text": "\"What percent\" asks you to compare a part with a whole. Decide which number is the part and which is the whole."
+      "text": "\"Percent off\" describes the money taken off, not the sale price. How many dollars came off?"
     },
     {
       "level": "guide",
-      "text": "The part is $12$ and the whole is $60$, so write $\\frac{12}{60}$. Simplify it by dividing both numbers by $12$, then change it to a percent."
+      "text": "The price dropped by $30 - 24 = 6$ dollars. Write that drop over the original price, $\\frac{6}{30}$, and turn it into a percent."
     },
     {
       "level": "reveal",
-      "text": "$\\frac{12}{60} = \\frac{1}{5} = 0.20$, so the number $12$ is $20\\%$ of $60$."
+      "text": "$\\frac{6}{30} = \\frac{1}{5} = 20\\%$, so the hat is $20\\%$ off."
     }
   ],
   "explanation": [
-    "A percent compares a part to its whole, so write the fraction $\\frac{12}{60}$.",
-    "Divide top and bottom by $12$ to simplify it to $\\frac{1}{5}$.",
-    "One fifth as a decimal is $1 \\div 5 = 0.20$, and multiplying by $100$ gives $20$.",
-    "The answer is that $12$ is $20\\%$ of $60$."
+    "Find the amount taken off by subtracting: $30 - 24 = 6$ dollars.",
+    "A percent off is always measured from the original price, so write $\\frac{6}{30}$.",
+    "Divide the top and bottom by $6$ to simplify it to $\\frac{1}{5}$.",
+    "One fifth is $\\frac{20}{100}$, so the sale is $20\\%$ off."
   ],
   "alternativeExplanations": [
     {
-      "title": "Simplify the fraction first",
-      "steps": [
-        "Write the part over the whole, $\\frac{12}{60}$, and divide both numbers by $12$ to get $\\frac{1}{5}$.",
-        "Change the bottom to $100$ by multiplying top and bottom by $20$: $\\frac{1}{5} = \\frac{20}{100}$.",
-        "Twenty out of one hundred is $20\\%$, so $12$ is $20\\%$ of $60$."
-      ]
-    },
-    {
       "title": "Count 10% blocks",
       "steps": [
-        "Ten percent of $60$ is $6$, which is found by dividing $60$ by $10$.",
-        "The part $12$ is two of those blocks, because $6 + 6 = 12$.",
-        "Two blocks of $10\\%$ make $20\\%$, so $12$ is $20\\%$ of $60$."
+        "Ten percent of the original $30$ dollars is $3$ dollars.",
+        "The price fell by $6$ dollars, which is two blocks of $3$ dollars.",
+        "Two blocks of $10\\%$ make $20\\%$, so the hat is $20\\%$ off."
       ]
     }
   ],
   "tags": [
     "percent",
-    "find-percent"
+    "discount",
+    "percent-change"
   ],
   "estimatedSeconds": 55
 }

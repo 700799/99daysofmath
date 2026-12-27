@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "6.RP.A.3.a",
   "difficulty": 2,
-  "prompt": "A recipe makes $12$ cookies with $3$ cups of flour. How many cups of flour to make $4$ cookies?",
+  "prompt": "A recipe makes $12$ cookies with $3$ cups of flour. How many cups of flour do you need to make $4$ cookies?",
   "answerType": "numeric",
   "primaryAnswer": "1",
   "alternativeAnswers": [

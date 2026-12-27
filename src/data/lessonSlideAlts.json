@@ -2068,16 +2068,16 @@
   "text": "Find 10% of 80 first: 8. Then 25% is two and a half of those blocks. Two blocks are 16. Half a block is 4. Add them: 16 + 4 = 20.\nThis matches one quarter of 80, because 25 is two and a half tens."
  },
  "6.RP-7#5": {
-  "title": "Split 250 into pieces",
-  "text": "Break 250 into 200 and 50. Ten percent of 200 is 20, and ten percent of 50 is 5. Add the two results: 20 + 5 = 25. Taking 10% of each piece and adding gives the same total as taking 10% of the whole number."
+  "title": "Count 10% blocks",
+  "text": "Ten percent of the original 60 dollars is 6 dollars. The price fell by 12 dollars, and 12 is two blocks of 6. Two blocks of 10% make 20%, so the game is 20% off.\nA price that goes UP works the same way. From 20 dollars to 25 dollars the change is 5, and 5 out of the original 20 is one quarter, so that is a 25% increase."
  },
  "6.RP-7#6": {
   "title": "A quarter minus a tenth",
   "text": "Fifteen percent is also 25% take away 10%, and both are benchmark percents. A quarter of 60 is 60 ÷ 4 = 15. A tenth of 60 is 6. Subtract the tenth from the quarter: 15 − 6 = 9. Different chunks give the same answer as 10% plus 5%."
  },
  "6.RP-7#7": {
-  "title": "Start from half of 100",
-  "text": "Half of 100 is 50, and 86 is 14 less than 100. Taking half of something 14 smaller gives an answer 7 smaller, because half of 14 is 7. So half of 86 is 50 − 7 = 43.\nCheck by doubling: 43 + 43 = 86."
+  "title": "Write an equation",
+  "text": "Call the missing number n. \"12 is 30% of n\" becomes 0.30 × n = 12. Divide both sides by 0.30 to undo the multiplying: n = 12 ÷ 0.30 = 40.\nThe same move undoes a raise. If a wage is 22 dollars after a 10% raise, then 22 is 110% of the old wage, so the old wage was 22 ÷ 1.10 = 20 dollars."
  },
  "6.RP-7#8": {
   "title": "Discount on every ten dollars",
@@ -2560,8 +2560,8 @@
   "text": "Put 2, 4, 6 and 8 on a number line. The median must have two values on each side, so it lies between 4 and 6.\nThe only whole number between them is 5. It is 1 step above 4 and 1 step below 6, so it is exactly halfway. Two values are below it and two are above. The median is 5."
  },
  "6.SP-8#6": {
-  "title": "Step inward until you meet",
-  "text": "The middle two values are 3 and 7. Put a finger on each and move both inward one step at a time. The fingers go to 4 and 6, and then both land on 5.\nThey moved the same distance, 2 steps each, so 5 is exactly halfway between 3 and 7. The median is 5."
+  "title": "Cut the list into four groups",
+  "text": "Split the eight sorted values into four groups of two: 1, 2 then 4, 6 then 7, 10 then 12, 15. The quartiles are the cuts between the groups.\nThe first cut is halfway between 2 and 4, so Q1 = 3. The last cut is halfway between 10 and 12, so Q3 = 11. The IQR is the distance between those cuts, 11 − 3 = 8."
  },
  "6.SP-8#7": {
   "title": "Move two blocks across",
@@ -2572,8 +2572,8 @@
   "text": "Pretend for a moment that all four values are 5. The mean would be 5. The real last value is 100, which is 95 more.\nShare that extra among the four values: 95 ÷ 4 = 23.75. The mean is 5 + 23.75 = 28.75.\nFor the median, cross off one 5 and the 100. The pair 5, 5 is left, so the median is 5. Report 5."
  },
  "6.SP-8#9": {
-  "title": "Measure how far each center misses",
-  "text": "See how close each center is to the actual values. The median, 5, is exactly equal to three of the four values.\nThe mean, 28.75, is 23.75 away from each 5 and 71.25 away from the 100. It is not close to a single value in the data.\nThe center that matches most of the data is the median, 5."
+  "title": "Use the balance point",
+  "text": "The mean, 5, is the balance point, so the distances below it and above it must match. Below: 1 is 4 away and 3 is 2 away, a total of 6. Above: 7 is 2 away and 9 is 4 away, also a total of 6.\nAll the distances add to 6 + 6 = 12. Shared among 4 values, that is 12 ÷ 4 = 3, so the MAD is 3."
  },
  "6.SP-8#10": {
   "title": "Use the position formula",

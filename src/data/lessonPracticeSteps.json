@@ -633,14 +633,16 @@
   "So there are 350 cm in 3.5 meters."
  ],
  "6.RP-7#0": [
-  "10% is one tenth, and there is a quick shortcut for dividing by 10.",
-  "Move the decimal point one place to the left: 250 becomes 25.0.",
-  "One tenth of 250 is 25, so 10% of 250 is 25."
+  "The percent is missing, so compare the part with the whole. The number after \"of\" is the whole.",
+  "Write the part over the whole: 8/40.",
+  "Simplify by dividing the top and bottom by 8: 8/40 = 1/5.",
+  "One fifth is 20 out of 100, so 8 is 20% of 40."
  ],
  "6.RP-7#1": [
-  "Think about what everyday fraction 50% stands for.",
-  "50% is one half, so divide the number by 2.",
-  "Halving gives 86 ÷ 2 = 43, so 50% of 86 is equal to 43."
+  "Here the part is known and the whole is missing, so the answer must be bigger than 6.",
+  "10% is one tenth, so 6 is one of ten equal pieces of the whole.",
+  "Ten pieces of 6 make 6 × 10 = 60.",
+  "So 6 is 10% of 60. Check: 60 ÷ 10 = 6."
  ],
  "6.RP-8#0": [
   "Speed in mph means how many miles the car goes in one hour.",

@@ -1,0 +1,52 @@
+{
+  "id": "6.RP.102",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 2,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 1,
+  "prompt": "A ferry travels $96$ kilometers in $4$ hours at a steady speed. What is its speed in **kilometers per hour**?",
+  "answerType": "numeric",
+  "primaryAnswer": "24",
+  "alternativeAnswers": [
+    "24 km/h",
+    "24 kilometers per hour"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Kilometers per hour means the distance covered in one hour. How do you share the trip equally among the hours?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Kilometers per hour means the distance covered in one hour. How do you share the trip equally among the hours?"
+    },
+    {
+      "level": "guide",
+      "text": "The rate is missing, so use $r = d \\div t$. The distance is $96$ kilometers and the time is $4$ hours."
+    },
+    {
+      "level": "reveal",
+      "text": "$96 \\div 4 = 24$, so the ferry travels at $24$ kilometers per hour."
+    }
+  ],
+  "explanation": [
+    "The missing number is the rate, so use $r = d \\div t$.",
+    "Put in the distance and the time: $r = 96 \\div 4$.",
+    "Split $96$ into $80 + 16$: $80 \\div 4 = 20$ and $16 \\div 4 = 4$, which makes $24$.",
+    "The ferry's speed is $24$ kilometers per hour, and $24 \\times 4 = 96$ checks."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Halve the trip twice",
+      "steps": [
+        "In half the time, $2$ hours, the ferry covers half the distance, $48$ kilometers.",
+        "Halve again: in $1$ hour it covers $24$ kilometers.",
+        "The distance for one hour is the speed, $24$ kilometers per hour."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time"
+  ],
+  "estimatedSeconds": 30
+}

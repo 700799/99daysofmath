@@ -11,7 +11,17 @@
   "alternativeAnswers": [
     "Q1, Q3",
     "Q_1 and Q_3",
-    "q1 and q3"
+    "Q_1, Q_3",
+    "Q3 and Q1",
+    "Q1 to Q3",
+    "lower and upper",
+    "lower and upper quartiles",
+    "lower quartile and upper quartile",
+    "the lower quartile and the upper quartile",
+    "first and third",
+    "first and third quartiles",
+    "first quartile and third quartile",
+    "1st and 3rd"
   ],
   "acceptanceMode": "exact",
   "hint": "Quartiles cut the sorted data into four equal parts, each holding about $25\\%$ of the values.",

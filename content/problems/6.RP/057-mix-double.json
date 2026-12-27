@@ -3,62 +3,54 @@
   "domain": "6.RP",
   "unit": 6,
   "orderInUnit": 9,
-  "standard": "6.RP.A.3",
+  "standard": "6.RP.A.3.d",
   "difficulty": 3,
-  "prompt": "A car uses $5$ gallons per $150$ miles. How many gallons for a $480$-mile trip?",
+  "prompt": "A drink jug holds $2$ gallons. How many **cups** is that? ($1$ gal $= 4$ qt and $1$ qt $= 4$ cups)",
   "answerType": "numeric",
-  "primaryAnswer": "16",
+  "primaryAnswer": "32",
   "alternativeAnswers": [
-    "16 gallons"
+    "32 cups"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The car burns gas at a steady rate. Find how far it travels on **one** gallon, then see how many gallons the trip needs.",
+  "hint": "No single fact goes straight from gallons to cups. Which unit do both of the facts mention?",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Find something smaller first: how many miles does the car travel on just $1$ gallon?"
+      "text": "Do only the first change: how many quarts are in the jug?"
     },
     {
       "level": "nudge",
-      "text": "The car burns gas at a steady rate. Find how far it travels on **one** gallon, then see how many gallons the trip needs."
+      "text": "No single fact goes straight from gallons to cups. Which unit do both of the facts mention?"
     },
     {
       "level": "guide",
-      "text": "The car goes $150 \\div 5 = 30$ miles on each gallon. Divide the $480$-mile trip into $30$-mile pieces: find $480 \\div 30$."
+      "text": "Go through quarts. The jug holds $2 \\times 4 = 8$ quarts, and each quart is $4$ cups."
     },
     {
       "level": "reveal",
-      "text": "$480 \\div 30 = 16$, so the trip uses $16$ gallons."
+      "text": "$8 \\times 4 = 32$, so the jug holds $32$ cups."
     }
   ],
   "explanation": [
-    "Find the unit rate first: $150 \\div 5 = 30$ miles for every gallon.",
-    "Each gallon covers $30$ miles, so the number of gallons is the trip length divided by $30$.",
-    "Divide: $480 \\div 30 = 16$, which you can check with $16 \\times 30 = 480$.",
-    "The $480$-mile trip needs $16$ gallons of gas."
+    "Use the first fact to change gallons to quarts: $2 \\times 4 = 8$ quarts.",
+    "Use the second fact to change quarts to cups: each quart is $4$ cups, so multiply by $4$ again.",
+    "That gives $8 \\times 4 = 32$ cups.",
+    "Both steps go to a smaller unit, so the number grows each time, and the jug holds $32$ cups."
   ],
   "alternativeExplanations": [
     {
-      "title": "Scale the ratio",
+      "title": "Find cups in one gallon",
       "steps": [
-        "Triple the pair $5$ gallons for $150$ miles to get $15$ gallons for $450$ miles.",
-        "The trip is $480 - 450 = 30$ miles longer, and $30$ miles is one fifth of $150$, so it takes $1$ more gallon.",
-        "The whole trip needs $15 + 1 = 16$ gallons of gas."
-      ]
-    },
-    {
-      "title": "Estimate, then check",
-      "steps": [
-        "Since $500$ miles would be a little over three lots of $150$ miles, expect a bit more than $15$ gallons.",
-        "Test $16$ gallons: each gallon covers $150 \\div 5 = 30$ miles, and $16 \\times 30 = 480$ miles.",
-        "That matches the trip exactly, so the answer is $16$ gallons."
+        "One gallon is $4$ quarts, and each quart is $4$ cups, so one gallon is $4 \\times 4 = 16$ cups.",
+        "The jug holds two gallons, which is two groups of $16$ cups.",
+        "Two groups of $16$ make $32$ cups."
       ]
     }
   ],
   "tags": [
-    "rate",
-    "word"
+    "conversion",
+    "multi-step"
   ],
   "estimatedSeconds": 75
 }

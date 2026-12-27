@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "6.SP.B.4",
   "difficulty": 2,
-  "prompt": "A histogram groups data into bins. If bin $0-9$ has $4$ values and bin $10-19$ has $7$ values, which bin has more?",
+  "prompt": "A histogram groups data into bins. If the bin $0$-$9$ has $4$ values and the bin $10$-$19$ has $7$ values, which bin has more values?",
   "answerType": "short-text",
   "primaryAnswer": "10-19",
   "alternativeAnswers": [

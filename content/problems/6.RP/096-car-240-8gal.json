@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "6.RP.A.2",
   "difficulty": 3,
-  "prompt": "A car drives $240$ miles on $8$ gallons of gas. How far can it go on $15$ gallons at the same rate?",
+  "prompt": "A car drives $240$ miles on $8$ gallons of gas. How many miles can it go on $15$ gallons at the same rate?",
   "answerType": "numeric",
   "primaryAnswer": "450",
   "alternativeAnswers": [

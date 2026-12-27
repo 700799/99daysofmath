@@ -11,7 +11,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Find the "typical" number',
       body: 'Today you will learn three ways to describe the center of a bunch of numbers: mean, median, and mode. Each one answers "what\'s typical?" in its own way. By the end, you\'ll compute all three without breaking a sweat.',
-      art: flow([{ label: 'Mean: add, then divide' }, { label: 'Median: sort, take the middle' }, { label: 'Mode: the one seen most' }], { title: 'Three ways to say "typical"', caption: 'Three different centres, three different moves. The data decides which one tells the truth.' }),
+      art: flow([{ label: 'Mean: add, then divide' }, { label: 'Median: sort, take the middle' }, { label: 'Mode: the one seen most' }], { title: 'Three ways to say "typical"', caption: 'Three different centers, three different moves. The data decides which one tells the truth.' }),
     },
     {
       kind: 'concept',
@@ -34,7 +34,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Mode: the most popular',
       body: 'The MODE is the value that shows up MOST OFTEN. No adding, no dividing — just look for the repeat champion. A data set can even have two modes, or none at all if nothing repeats.',
       why: 'The mean and median need numbers you can add or put in order, but the mode only needs counting. That is why it still works for favorite colors or shoe sizes. The tallest tally is the most common value, and a tie for tallest gives two modes.',
-      formula: { tex: '\\text{mode} = \\text{the value that appears most often}', note: 'The only centre that can be a word rather than a number.', parts: [{ sym: '\\text{most often}', means: 'count each value, take the biggest count', tone: 'accent' }, { sym: '\\text{ties}', means: 'two values can tie, and then both are modes', tone: 'warn' }] },
+      formula: { tex: '\\text{mode} = \\text{the value that appears most often}', note: 'The only center that can be a word rather than a number.', parts: [{ sym: '\\text{most often}', means: 'count each value, take the biggest count', tone: 'accent' }, { sym: '\\text{ties}', means: 'two values can tie, and then both are modes', tone: 'warn' }] },
       art: dotPlot([2, 4, 6, 9], [1, 3, 1, 1], { mark: 1, unit: 'the tallest stack is the mode', title: 'Mode = the tallest stack', caption: 'Four appears three times — more than anything else — so the mode is 4.' }),
     },
     {
@@ -116,12 +116,12 @@ export const SP_SLIDES: SlideBank = {
         { tex: '-2 + 0 + 2 = 0', text: 'The pulls are equal and opposite, so they cancel and the beam balances. A guess that balances is the mean.' },
       ], answer: '\\text{mean} = 6' },
     },
-    { kind: 'protip', head: 'Cross off from both ends', body: 'To find a median fast, sort the list and cross off one number from EACH end, over and over. The last number standing is your median. It works every time and you can\'t lose count.' },
+    { kind: 'protip', head: 'Cross off from both ends', body: 'To find a median fast, sort the list and cross off one number from EACH end, over and over. If one number is left, it is your median. If two are left, the median is halfway between them.' },
     {
       kind: 'trap',
       head: 'Trap: skipping the sort',
       body: 'The #1 median mistake is grabbing the middle of the UNSORTED list. The median of 3, 7, 5 is 5 — not 7. Always sort from smallest to biggest first, then find the middle.',
-      art: sortedRow([8, 2, 5, 9, 4], { middle: 2, label: 'unsorted: 5 is NOT the median here', title: 'Unsorted, the middle lies', caption: 'The middle SLOT only holds the middle VALUE once the list is in order.' }),
+      art: sortedRow([3, 7, 5], { middle: 1, alt: 'The unsorted values 3, 7, 5 in a row', label: '7 is NOT the median: sorted, it is 5', title: 'Unsorted, the middle lies', caption: 'The middle SLOT only holds the middle VALUE once the list is in order.' }),
     },
     {
       kind: 'challenge',
@@ -146,7 +146,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Pick the RIGHT average',
       body: 'You know how to find the mean and the median. Today you will learn WHEN to use each one. One weird value can make the mean tell a fib — and you\'ll learn to catch it.',
-      art: balancePoint([2, 3, 4, 20], 7.25, { lo: 0, hi: 22, median: 3.5, title: 'One outlier, two very different centres', note: 'The mean got dragged right; the median stayed put.', caption: 'Same four numbers. The mean says 7.25, the median says 3.5 — only one of them is typical.' }),
+      art: balancePoint([2, 3, 4, 20], 7.25, { lo: 0, hi: 22, median: 3.5, title: 'One outlier, two very different centers', note: 'The mean got dragged right; the median stayed put.', caption: 'Same four numbers. The mean says 7.25, the median says 3.5 — only one of them is typical.' }),
     },
     {
       kind: 'concept',
@@ -176,7 +176,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Lopsided data? Choose median',
       body: 'When data is very lopsided — a few huge values or a few tiny ones — the median usually describes "typical" better. When data is balanced with no outliers, the mean works great. Look at the data BEFORE you pick.',
       why: 'A typical value should look like most of the data. In lopsided data the mean is dragged toward the long tail and ends up in a spot where few values live, while the median stays in the crowd. In balanced data nothing drags it, so the mean and median agree.',
-      formula: { tex: '\\text{mean} \\ne \\text{median} \\implies \\text{skewed}', note: 'A gap between the two centres is the data telling you it is lopsided.', parts: [{ sym: '\\text{mean}', means: 'gets dragged toward the far-off value', tone: 'bad' }, { sym: '\\text{median}', means: 'only counts positions, so it holds still', tone: 'ok' }] },
+      formula: { tex: '\\text{mean far from median} \\implies \\text{likely skewed}', note: 'A big gap between the two centers is a sign that the data is lopsided.', parts: [{ sym: '\\text{mean}', means: 'gets dragged toward the far-off value', tone: 'bad' }, { sym: '\\text{median}', means: 'only counts positions, so it holds still', tone: 'ok' }] },
     },
     {
       kind: 'example',
@@ -251,7 +251,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: trusting the mean blindly',
       body: 'One huge or tiny value can make the mean totally misleading — like saying the "typical" salary is 74 thousand when most people earn near 32. Don\'t report a mean without checking for outliers. If the mean doesn\'t look like ANY of the data, something pulled it.',
-      art: flow([{ label: 'Scan for a far-off value', color: ROSE }, { label: 'Found one? Use the median', color: EMR }, { label: 'None? The mean is fine', color: SKY }], { title: 'Look before you average', caption: 'A five-second scan for outliers decides which centre you should report.' }),
+      art: flow([{ label: 'Scan for a far-off value', color: ROSE }, { label: 'Found one? Use the median', color: EMR }, { label: 'None? The mean is fine', color: SKY }], { title: 'Look before you average', caption: 'A five-second scan for outliers decides which center you should report.' }),
     },
     {
       kind: 'challenge',
@@ -268,7 +268,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'summary',
       head: 'Match the center to the data',
       body: 'The mean uses every value, so outliers drag it around. The median is the middle and stands firm. Lopsided data or outliers → median. Balanced data → mean. Always peek at the data before you pick!',
-      compare: { cols: [{ title: 'Use the mean', tex: '\\text{symmetric data}', lines: ['No far-off values', 'Uses every number'], tone: 'ok' }, { title: 'Use the median', tex: '\\text{skewed data}', lines: ['An outlier is present', 'Describes a typical case'], tone: 'accent' }], note: 'A five-second scan for outliers decides which centre you report.' },
+      compare: { cols: [{ title: 'Use the mean', tex: '\\text{symmetric data}', lines: ['No far-off values', 'Uses every number'], tone: 'ok' }, { title: 'Use the median', tex: '\\text{skewed data}', lines: ['An outlier is present', 'Describes a typical case'], tone: 'accent' }], note: 'A five-second scan for outliers decides which center you report.' },
     },
   ],
   '6.SP-3': [
@@ -276,7 +276,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Measure the spread',
       body: 'Center tells you what\'s typical — SPREAD tells you how scattered the data is. Today you will measure spread three ways: range, IQR, and MAD. Two classes can have the same average but totally different spreads!',
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 0, 1, 2, 1, 0, 1], { unit: 'range = 7 − 1 = 6', title: 'Spread is how far apart they sit', caption: 'Centre tells you where the data lives. Spread tells you how spread out the neighbourhood is.' }),
+      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 0, 1, 2, 1, 0, 1], { unit: 'range = 7 − 1 = 6', title: 'Spread is how far apart they sit', caption: 'Center tells you where the data lives. Spread tells you how spread out the neighborhood is.' }),
     },
     {
       kind: 'concept',
@@ -289,7 +289,7 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'IQR: spread of the middle half',
-      body: 'Sort the data and find the quartiles: the lower quartile (Q1) is the middle of the bottom half, and the upper quartile (Q3) is the middle of the top half. IQR = Q3 − Q1. It measures how spread out the MIDDLE HALF of the data is, so outliers can\'t fool it.',
+      body: 'Sort the data and find the quartiles: the lower quartile (Q1) is the middle of the bottom half, and the upper quartile (Q3) is the middle of the top half. IQR = Q3 − Q1. It measures how spread out the MIDDLE HALF of the data is, so outliers can\'t fool it. If the count is odd, leave the median itself out of both halves.',
       why: 'Cutting the sorted data at the median and then cutting each half at its own middle makes four groups with equal numbers of values. The box covers the middle two groups, so it holds half the data. Extreme values live in the outer two groups, so they cannot stretch the IQR.',
       formula: { tex: '\\text{IQR} = Q_3 - Q_1', note: 'The width of the box — how spread out the typical half is.', parts: [{ sym: 'Q_1', means: 'the quarter mark, with 25% of data below it', tone: 'accent' }, { sym: 'Q_3', means: 'the three-quarter mark, 75% of data below it', tone: 'ok' }] },
       art: boxPlot([1, 4, 8, 12, 15], 0, 16, { step: 2, title: 'The box IS the middle half', caption: 'Q1 to Q3 holds the middle 50% of the data. Its width, 12 − 4 = 8, is the IQR.' }),
@@ -298,7 +298,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'MAD: average distance from the mean',
       body: 'MAD stands for Mean Absolute Deviation — a fancy name for a simple idea. Find the mean, measure how far each value sits from it (distances are always positive), then average those distances. A big MAD means values wander far from the mean.',
-      why: 'If you averaged the plain differences from the mean, the negatives from values below it would cancel the positives from values above it, and you would always get exactly 0. Absolute value turns every difference into a positive distance, so they add up instead of cancelling.',
+      why: 'If you averaged the plain differences from the mean, the negatives from values below it would cancel the positives from values above it, and you would always get exactly 0. Absolute value turns every difference into a positive distance, so they add up instead of canceling.',
       formula: { tex: '\\text{MAD} = \\dfrac{\\sum |x - \\text{mean}|}{n}', note: 'Ask every value the same question: how far from home are you?', parts: [{ sym: '|x - \\text{mean}|', means: 'one value distance from the mean, unsigned', tone: 'accent' }, { sym: 'n', means: 'how many distances you are averaging', tone: 'ok' }] },
       art: balancePoint([2, 4, 6], 4, { lo: 0, hi: 8, title: 'How far is each value from the mean?', note: 'Distances 2, 0, 2 → average 4 ÷ 3 ≈ 1.3', caption: 'MAD asks each value the same question: how far are you from the balance point?' }),
     },
@@ -379,13 +379,13 @@ export const SP_SLIDES: SlideBank = {
       kind: 'protip',
       head: 'Same center, different spread',
       body: 'The sets 4, 5, 6 and 0, 5, 10 BOTH have mean 5 — but the first has range 2 and the second has range 10. Spread is the story the center can\'t tell. Report both and you\'ve painted the full picture.',
-      art: dotPlot([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], { unit: 'mean 5, range 2; 0, 5, 10 has mean 5, range 10', title: 'Same centre, tighter cluster', caption: 'The set 4, 5, 6 shares its mean with the wide set 0, 5, 10, but nobody here lives far from home.' }),
+      art: dotPlot([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], { unit: 'mean 5, range 2; 0, 5, 10 has mean 5, range 10', title: 'Same center, tighter cluster', caption: 'The set 4, 5, 6 shares its mean with the wide set 0, 5, 10, but nobody here lives far from home.' }),
     },
     {
       kind: 'trap',
       head: 'Trap: mixing up center and spread',
       body: 'Center and spread answer DIFFERENT questions. "What\'s typical?" wants a center (mean or median). "How scattered is it?" wants a spread (range, IQR, or MAD). Read the question twice before deciding which one it\'s asking for.',
-      compare: { cols: [{ title: 'Centre', tex: '\\text{mean, median}', lines: ['Where the data sits', 'One typical value'], tone: 'accent' }, { title: 'Spread', tex: '\\text{range, IQR, MAD}', lines: ['How scattered it is', 'A width, not a location'], tone: 'warn' }], note: 'Two data sets can share a centre and still look nothing alike.' },
+      compare: { cols: [{ title: 'Center', tex: '\\text{mean, median}', lines: ['Where the data sits', 'One typical value'], tone: 'accent' }, { title: 'Spread', tex: '\\text{range, IQR, MAD}', lines: ['How scattered it is', 'A width, not a location'], tone: 'warn' }], note: 'Two data sets can share a center and still look nothing alike.' },
     },
     {
       kind: 'challenge',
@@ -402,7 +402,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'summary',
       head: 'Three rulers for scatter',
       body: 'Range = max − min: quick but sensitive to extremes. IQR = Q3 − Q1: the spread of the middle half, tough against outliers. MAD = the average distance from the mean. Spread plus center tells the whole data story!',
-      table: { head: ['ruler', 'what it measures', 'affected by outliers?'], rows: [['range', 'the whole width', 'very much'], ['IQR', 'the middle half', 'not at all'], ['MAD', 'average distance', 'somewhat']], mark: 1, note: 'Pick the ruler that matches how much you trust the extremes.' },
+      table: { head: ['ruler', 'what it measures', 'affected by outliers?'], rows: [['range', 'the whole width', 'very much'], ['IQR', 'the middle half', 'hardly at all'], ['MAD', 'average distance', 'somewhat']], mark: 1, note: 'Pick the ruler that matches how much you trust the extremes.' },
     },
   ],
   '6.SP-4': [
@@ -417,7 +417,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Dot plot: one dot per value',
       body: 'A DOT PLOT stacks a dot above the number line for EACH data value. Three dots above 5 means the value 5 showed up three times. Tall stacks show the popular values instantly.',
       why: 'A dot plot gives every data value its own dot, so nothing is combined or lost. Counting dots therefore counts values, and a stack is just a tally drawn upright. Because it sits on a number line, the leftmost and rightmost dots also show the smallest and largest values.',
-      formula: { tex: '\\text{total values} = \\text{total dots}', note: 'Nothing is summarised away — every data point is still visible.', parts: [{ sym: '\\text{one dot}', means: 'exactly one value from the data set', tone: 'accent' }, { sym: '\\text{stack height}', means: 'how many times that value occurred', tone: 'ok' }] },
+      formula: { tex: '\\text{total values} = \\text{total dots}', note: 'Nothing is summarized away — every data point is still visible.', parts: [{ sym: '\\text{one dot}', means: 'exactly one value from the data set', tone: 'accent' }, { sym: '\\text{stack height}', means: 'how many times that value occurred', tone: 'ok' }] },
       art: dotPlot([1, 2, 3, 4, 5], [1, 2, 4, 2, 1], { unit: '10 values in total', title: 'Count the dots, not the height', caption: 'Ten dots means ten values. Every single data point is still visible.' }),
     },
     {
@@ -472,7 +472,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Do histogram bars touch?',
       body: 'Do the bars of a histogram touch each other, or are there gaps between them? Look at what the ranges 0–9 and 10–19 have in common.',
       steps: { steps: [
-        { tex: '0\\text{–}9,\\ 10\\text{–}19', text: 'List two neighbouring intervals. A histogram cuts the number line into equal ranges that sit one right after another.' },
+        { tex: '0\\text{–}9,\\ 10\\text{–}19', text: 'List two neighboring intervals. A histogram cuts the number line into equal ranges that sit one right after another.' },
         { tex: '9 \\to 10', text: 'The first range ends at 9 and the next begins at 10. No whole number is left out between them, so there is no gap in the data.' },
         { tex: '\\text{no gap in ranges} \\Rightarrow \\text{no gap in bars}', text: 'Bars are drawn over their ranges, so ranges that connect give bars that stand shoulder to shoulder.' },
       ], answer: '\\text{yes, the bars touch}' },
@@ -539,21 +539,21 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Tell the data\'s story',
       body: 'Numbers alone don\'t explain much — today you will DESCRIBE a distribution in words. You\'ll cover its center, its spread, and its shape, and call out anything unusual. It\'s like being a sports announcer for data.',
-      art: flow([{ label: 'Centre: what is typical?' }, { label: 'Spread: how scattered?' }, { label: 'Shape: what does it look like?' }], { title: 'The three-part description', caption: 'A real answer names all three. One number alone is never a description.' }),
+      art: flow([{ label: 'Center: what is typical?' }, { label: 'Spread: how scattered?' }, { label: 'Shape: what does it look like?' }], { title: 'The three-part description', caption: 'A real answer names all three. One number alone is never a description.' }),
     },
     {
       kind: 'concept',
       head: 'The big three: center, spread, shape',
       body: 'A good description hits three things. CENTER: what\'s a typical value? SPREAD: are the values bunched tight or scattered wide? SHAPE: is the data symmetric, or does it lean with a long tail on one side?',
       why: 'One number cannot say everything, because two classes can share a center and still look nothing alike. Spread tells how far values wander from the center, and shape tells where they pile up and which way they trail off. Together, the three let a listener picture the data without seeing it.',
-      formula: { tex: '\\text{description} = \\text{centre} + \\text{spread} + \\text{shape}', note: 'One number is never a description. A real answer names all three.', parts: [{ sym: '\\text{centre}', means: 'what counts as typical for this data', tone: 'accent' }, { sym: '\\text{spread}', means: 'how scattered the values are', tone: 'ok' }, { sym: '\\text{shape}', means: 'symmetric, skewed, clustered or gappy', tone: 'warn' }] },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 2, 4, 5, 4, 2, 1], { unit: 'centre 4 · range 6 · symmetric', title: 'One plot, all three answers', caption: 'Read the peak for centre, the ends for spread, and the mirror image for shape.' }),
+      formula: { tex: '\\text{description} = \\text{center} + \\text{spread} + \\text{shape}', note: 'One number is never a description. A real answer names all three.', parts: [{ sym: '\\text{center}', means: 'what counts as typical for this data', tone: 'accent' }, { sym: '\\text{spread}', means: 'how scattered the values are', tone: 'ok' }, { sym: '\\text{shape}', means: 'symmetric, skewed, clustered or gappy', tone: 'warn' }] },
+      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 2, 4, 5, 4, 2, 1], { unit: 'center 4 · range 6 · symmetric', title: 'One plot, all three answers', caption: 'Read the peak for center, the ends for spread, and the mirror image for shape.' }),
     },
     {
       kind: 'concept',
       head: 'Name the shape',
       body: 'If most values bunch up on the LEFT with a long tail stretching right, the data is SKEWED RIGHT. Tail stretching left? Skewed LEFT. If both sides mirror each other like a butterfly, it\'s SYMMETRIC. The tail names the skew — not the bump.',
-      why: 'The tail is the thin stretch of values trailing off to one side, so it shows which direction the data is being pulled. This matches how the mean behaves, since the mean is dragged toward the tail. A tail pointing right means the mean sits to the right of the median.',
+      why: 'The tail is the thin stretch of values trailing off to one side, so it shows which direction the data is being pulled. This matches how the mean behaves, since the mean is dragged toward the tail. A tail pointing right usually means the mean sits to the right of the median.',
       formula: { tex: '\\text{skew direction} = \\text{where the TAIL points}', note: 'Not where the pile is — where the long thin tail stretches away to.', parts: [{ sym: '\\text{tail right}', means: 'called skewed right, pile sits on the left', tone: 'accent' }, { sym: '\\text{tail left}', means: 'called skewed left, pile sits on the right', tone: 'ok' }] },
       art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 1, 2, 5, 2, 1, 1], { unit: 'symmetric: both sides match', title: 'Symmetric — a mirror down the middle', caption: 'Fold this plot at 4 and the two halves land on each other.' }),
     },
@@ -562,7 +562,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Spot outliers and clusters',
       body: 'An OUTLIER is a lone value sitting far from the crowd. A CLUSTER is a bunch of values huddled together. Both are worth mentioning — they often reveal the most interesting part of the story.',
       why: 'Values packed close together hint at a shared cause, like most students studying the same amount. A lone value far from everyone hints that something different happened, such as a special case or a typo. These matter because they change which center and spread you can trust.',
-      formula: { tex: '\\text{outlier} \\approx \\text{far from every neighbour}', note: 'A cluster huddles together; an outlier stands well away from all of them.', parts: [{ sym: '\\text{cluster}', means: 'a group of values packed close together', tone: 'accent' }, { sym: '\\text{gap}', means: 'empty space separating an outlier from the rest', tone: 'warn' }] },
+      formula: { tex: '\\text{outlier} \\approx \\text{far from every neighbor}', note: 'A cluster huddles together; an outlier stands well away from all of them.', parts: [{ sym: '\\text{cluster}', means: 'a group of values packed close together', tone: 'accent' }, { sym: '\\text{gap}', means: 'empty space separating an outlier from the rest', tone: 'warn' }] },
       art: dotPlot([1, 2, 3, 4, 5, 6, 12], [2, 3, 2, 0, 0, 0, 1], { mark: 6, unit: 'a cluster at the left, one outlier far right', title: 'Clusters huddle, outliers wander', caption: 'Seven values huddle from 1 to 3, and one lonely 12 sits well away from them.' }),
     },
     {
@@ -597,7 +597,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'What completes the description?',
       body: 'A classmate describes data with just a center: "the typical score is 80." What big piece is missing from a good description?',
       steps: { steps: [
-        { tex: '\\text{centre} = 80', text: 'Notice what the classmate gave: one center. That tells where the data sits but nothing about how far the values wander from it.' },
+        { tex: '\\text{center} = 80', text: 'Notice what the classmate gave: one center. That tells where the data sits but nothing about how far the values wander from it.' },
         { tex: '78\\text{–}82 \\ \\text{vs} \\ 40\\text{–}100', text: 'Two classes could both have a center of 80, one with scores from 78 to 82 and one from 40 to 100. They are very different classes.' },
         { tex: '\\text{how scattered?}', text: 'The missing information is how scattered the scores are. That is what separates the tight class from the wide one.' },
       ], answer: '\\text{the spread}' },
@@ -610,8 +610,8 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{median} = 8', text: 'Center: the list is sorted with seven values, so the median is the 4th value, which is 8. It has three scores on each side.' },
         { tex: '10 - 7 = 3', text: 'Spread: subtract the smallest score from the biggest to get the range. All the scores fit inside a width of just 3 points.' },
         { tex: '\\text{balanced, no outliers}', text: 'Shape: the scores trail off evenly on both sides of 8, and none sits far from the rest, so the shape is roughly symmetric.' },
-        { tex: '\\text{centre} + \\text{spread} + \\text{shape}', text: 'Put the three parts into one sentence, so a reader can picture the data without seeing the numbers.' },
-      ], answer: '\\text{centered at 8, within 3 points, symmetric}' },
+        { tex: '\\text{center} + \\text{spread} + \\text{shape}', text: 'Put the three parts into one sentence, so a reader can picture the data without seeing the numbers.' },
+      ], answer: '\\text{center 8, range 3, roughly symmetric}' },
     },
     {
       kind: 'example',
@@ -632,7 +632,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\tfrac{20+25+25+30+90}{5} = 38', text: 'Find the mean: the total is 190 and dividing by five gives 38. The mean uses every value, so the 90 pulls it.' },
         { tex: '\\text{median} = 25', text: 'Find the median: the 3rd of the five sorted values is 25. The median only counts positions, so the 90 does not pull it.' },
         { tex: '38 > 25', text: 'Compare them. The mean is well above the median, so something heavy out to the right is dragging the mean up.' },
-        { tex: '\\text{mean} > \\text{median} \\Rightarrow \\text{skewed right}', text: 'A mean that sits above the median means the tail stretches toward bigger values, so the data is skewed right.' },
+        { tex: '\\text{mean} > \\text{median} \\Rightarrow \\text{skewed right}', text: 'A mean well above the median usually means a tail stretching toward bigger values. Here that tail is the 90, so the data is skewed right.' },
       ], answer: '\\text{skewed right}' },
     },
     { kind: 'protip', head: 'Run the checklist', body: 'Before you finish a description, run the checklist: Center? Spread? Shape? Then add a bonus line for outliers or clusters if you spot any. Four quick checks and your description is complete every time.' },
@@ -640,7 +640,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: reporting only the average',
       body: '"The mean is 80" is NOT a description — it\'s one number. Two classes can both average 80 while one has everyone at 78–82 and the other swings from 40 to 100. Always include center AND spread, or you\'ve told half the story.',
-      compare: { cols: [{ title: 'Only the mean', tex: '\\text{"about }4\\text{"}', lines: ['Hides the two clumps', 'Describes nobody'], tone: 'bad' }, { title: 'All three parts', tex: '\\text{centre, spread, shape}', lines: ['Names the gap', 'Describes the real data'], tone: 'ok' }], note: 'An average alone can describe a data set that contains no such value.' },
+      compare: { cols: [{ title: 'Only the mean', tex: '\\text{"about }4\\text{"}', lines: ['Hides the two clumps', 'Describes nobody'], tone: 'bad' }, { title: 'All three parts', tex: '\\text{center, spread, shape}', lines: ['Names the gap', 'Describes the real data'], tone: 'ok' }], note: 'An average alone can describe a data set that contains no such value.' },
       art: dotPlot([1, 2, 3, 4, 5, 6, 7], [4, 0, 0, 0, 0, 0, 4], { unit: 'mean is 4, but nothing is actually near 4', title: 'The mean can describe nobody', caption: 'Both clumps sit far from the mean. Report the spread and shape too, or you hide the whole story.' }),
     },
     {
@@ -649,7 +649,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'Summarize 4, 4, 5, 6, 6, 6, 20. Give the median, range and mode, then say what the 20 does to the shape.',
       steps: { steps: [
         { tex: 'n = 7', text: 'Count the values first. The list is already sorted and has seven values, an odd count, so one value sits alone in the middle.' },
-        { tex: '\\text{median} = 6', text: 'The middle slot is the 4th value, which is 6. It has three values below it and three above it, so it is the median.' },
+        { tex: '\\text{median} = 6', text: 'The middle slot is the 4th value, which is 6. Three values come before it in the list and three come after it, so it is the median.' },
         { tex: '20 - 4 = 16', text: 'Subtract the smallest value from the largest to get the range. It is 16, but most of the data sits in a much narrower stretch.' },
         { tex: '\\text{mode} = 6', text: 'Tally the values. The 6 appears three times, more than any other value, so it is the mode and matches the median.' },
         { tex: '20 \\text{ is far to the right}', text: 'The lone 20 is an outlier far from the others, which makes a long tail to the right, so the shape is skewed right.' },
@@ -662,7 +662,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Pull out the key numbers',
       body: 'Today you become a data detective. Given any data set, you will pull out its key numbers: the count (n), a center, and a spread. Three quick finds and any pile of numbers is summarized.',
-      art: flow([{ label: 'Count: how many values (n)?' }, { label: 'Centre: mean, median or mode' }, { label: 'Spread: range or IQR' }], { title: 'The harvest, in order', caption: 'Count, centre, spread. Do them in that order and nothing gets missed.' }),
+      art: flow([{ label: 'Count: how many values (n)?' }, { label: 'Center: mean, median or mode' }, { label: 'Spread: range or IQR' }], { title: 'The harvest, in order', caption: 'Count, center, spread. Do them in that order and nothing gets missed.' }),
     },
     {
       kind: 'concept',
@@ -677,7 +677,7 @@ export const SP_SLIDES: SlideBank = {
       head: 'Step 2: find a center',
       body: 'Next, find the typical value. Use the MEAN (add all, divide by n) when the data is balanced, or the MEDIAN (sort, take the middle) when there are outliers. The mode is a nice bonus — the value that appears most often.',
       why: 'A center is one value that stands in for the whole data set. The mean balances every value, so it suits data with nothing far off. The median only counts positions, so an outlier cannot drag it. The mode counts repeats, so it works even for data that are words.',
-      formula: { tex: '\\text{mean} = \\dfrac{\\text{sum}}{n} \\qquad \\text{median} = \\text{middle}', note: 'Two centres, and the shape of the data picks which one to report.', parts: [{ sym: '\\text{mean}', means: 'uses every value, moved by outliers', tone: 'accent' }, { sym: '\\text{median}', means: 'uses position only, resists outliers', tone: 'ok' }] },
+      formula: { tex: '\\text{mean} = \\dfrac{\\text{sum}}{n} \\qquad \\text{median} = \\text{middle}', note: 'Two centers, and the shape of the data picks which one to report.', parts: [{ sym: '\\text{mean}', means: 'uses every value, moved by outliers', tone: 'accent' }, { sym: '\\text{median}', means: 'uses position only, resists outliers', tone: 'ok' }] },
       art: balancePoint([3, 5, 5, 7], 5, { lo: 1, hi: 9, median: 5, title: 'Mean 5, median 5 — they agree', caption: 'When mean and median land together, the data is fairly symmetric.' }),
     },
     {
@@ -750,7 +750,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{mean} = \\tfrac{20}{4} = 5', text: 'Find a center. The values add to 20, and dividing by the four values gives a mean of 5, which uses every value.' },
         { tex: '\\text{median} = \\tfrac{5+5}{2} = 5', text: 'Check with the median. The two middle values are both 5, so their average is 5. Mean and median agree, so the data is balanced.' },
         { tex: '\\text{range} = 7 - 3 = 4', text: 'Finish with a spread. The largest value minus the smallest value shows the data stretches across 4 units.' },
-      ], answer: 'n = 4,\\ \\text{centre } 5,\\ \\text{range } 4' },
+      ], answer: 'n = 4,\\ \\text{center } 5,\\ \\text{range } 4' },
       art: sortedRow([3, 5, 5, 7], { middle: [1, 2], label: 'median = 5', title: 'n = 4 · mean 5 · median 5 · mode 5 · range 4', caption: 'Even count, so the median is the average of the two middle values: (5 + 5) ÷ 2 = 5.' }),
     },
     {
@@ -769,7 +769,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: answering the wrong question',
       body: 'Kids often compute a center when the question wanted a spread — or the reverse. "What\'s typical?" = center. "How much do the values vary?" = spread. Underline the question word BEFORE you start calculating.',
-      compare: { cols: [{ title: 'Asked for centre', tex: '\\text{mean, median, mode}', lines: ['A typical value', 'Where data sits'], tone: 'accent' }, { title: 'Asked for spread', tex: '\\text{range, IQR}', lines: ['A width', 'How scattered it is'], tone: 'warn' }], note: 'Reread the question before you report a number.' },
+      compare: { cols: [{ title: 'Asked for center', tex: '\\text{mean, median, mode}', lines: ['A typical value', 'Where data sits'], tone: 'accent' }, { title: 'Asked for spread', tex: '\\text{range, IQR}', lines: ['A width', 'How scattered it is'], tone: 'warn' }], note: 'Reread the question before you report a number.' },
     },
     {
       kind: 'challenge',
@@ -795,10 +795,10 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Statistical = answers VARY',
-      body: 'A statistical question expects MANY different answers. "How tall are the kids in 6th grade?" — every kid has a different height, so the answers vary. Questions like that need data collection to answer.',
+      body: 'A statistical question expects MANY different answers. "How tall are the kids in 6th grade?" — heights differ from kid to kid, so the answers vary. Questions like that need data collection to answer.',
       why: 'When members of a group give different answers, one reply can never settle the question, so you must collect many and look at all of them. That collection is a data set. The variation is also what makes centers and spreads worth measuring, since identical answers would need neither.',
       formula: { tex: '\\text{statistical} \\iff \\text{the answers differ}', note: 'Not about whether numbers appear — about whether the answers spread out.', parts: [{ sym: '\\text{vary}', means: 'different people give different answers', tone: 'accent' }, { sym: '\\text{data set}', means: 'what you get when answers vary: many values', tone: 'ok' }] },
-      art: dotPlot([58, 60, 62, 64, 66], [1, 3, 4, 3, 1], { unit: 'heights in inches, all different', title: '"How tall are students here?"', caption: 'Ask a whole class and you collect a spread of answers. That spread is what makes it statistical.' }),
+      art: dotPlot([58, 60, 62, 64, 66], [1, 3, 4, 3, 1], { unit: 'heights in inches, spread out', title: '"How tall are students here?"', caption: 'Ask a whole class and you collect a spread of answers. That spread is what makes it statistical.' }),
     },
     {
       kind: 'concept',
@@ -911,8 +911,8 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Mean & median, level 2',
-      body: 'Today you will master the two big centers: compute the mean, find the median even with an EVEN number of values, and choose the right one for the situation. This is the center toolkit, fully loaded.',
-      art: balancePoint([5, 5, 5, 100], 28.75, { lo: 0, hi: 104, median: 5, title: 'When the two centres disagree', note: 'Mean 28.75, median 5 — the median is the honest one.', caption: 'Three people scored 5 and one scored 100. The mean describes nobody in this group.' }),
+      body: 'Today you will master the two big centers: compute the mean, find the median even with an EVEN number of values, and choose the right one for the situation. Then you will use them to find quartiles and MAD, which measure spread.',
+      art: balancePoint([5, 5, 5, 100], 28.75, { lo: 0, hi: 104, median: 5, title: 'When the two centers disagree', note: 'Mean 28.75, median 5 — the median is the honest one.', caption: 'Three people scored 5 and one scored 100. The mean describes nobody in this group.' }),
     },
     {
       kind: 'concept',
@@ -961,15 +961,15 @@ export const SP_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Median of 1, 3, 7, 9',
-      body: 'Find the median of 1, 3, 7, 9. The list is sorted and has four values, so decide which values share the middle.',
+      head: 'Quartiles: medians of the halves',
+      body: 'Find Q1, Q3 and the IQR of 1, 2, 4, 6, 7, 10, 12, 15. A quartile is just a median, taken on one half of the sorted data.',
       steps: { steps: [
-        { tex: 'n = 4', text: 'Count the values. There are four, an even count, so the median will be the average of two middle values.' },
-        { tex: '3 \\text{ and } 7', text: 'Pick the middle two, which are in the 2nd and 3rd slots. The 1 and 9 on the ends are not involved at all.' },
-        { tex: '3 + 7 = 10', text: 'Add the middle two values. This total is the first half of averaging them to find the point between them.' },
-        { tex: '10 \\div 2 = 5', text: 'Divide by 2. The median is 5, a number that is not even in the list, because the true middle falls between two values.' },
-      ], answer: '\\text{median} = 5' },
-      art: sortedRow([1, 3, 7, 9], { middle: [1, 2], label: '(3 + 7) ÷ 2 = 5', title: 'The median need not be in the list' }),
+        { tex: '1,\\ 2,\\ 4,\\ 6 \\mid 7,\\ 10,\\ 12,\\ 15', text: 'The list is sorted and has eight values, so split it into two halves of four. With an odd count, leave the median out of both halves.' },
+        { tex: 'Q_1 = \\tfrac{2+4}{2} = 3', text: 'Q1 is the median of the lower half. Four values is an even count, so average the middle two, 2 and 4.' },
+        { tex: 'Q_3 = \\tfrac{10+12}{2} = 11', text: 'Q3 is the median of the upper half. Find it the same way by averaging its middle two, 10 and 12.' },
+        { tex: '11 - 3 = 8', text: 'The IQR is Q3 minus Q1. It is the width of the stretch that holds the middle half of the data.' },
+      ], answer: 'Q_1 = 3,\\ Q_3 = 11,\\ \\text{IQR} = 8' },
+      art: boxPlot([1, 3, 6.5, 11, 15], 0, 16, { step: 2, title: 'Q1 = 3, median 6.5, Q3 = 11', alt: 'A box plot with minimum 1, Q1 3, median 6.5, Q3 11 and maximum 15', caption: 'The box runs from Q1 to Q3, so its width is the IQR: 11 − 3 = 8.' }),
     },
     {
       kind: 'example',
@@ -995,14 +995,14 @@ export const SP_SLIDES: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Pick the better center',
-      body: 'Data: 5, 5, 5, 100. Which center describes "typical" better, the mean or the median? Compute both and compare each to the data.',
+      head: 'MAD: average distance from the mean',
+      body: 'Find the MAD (mean absolute deviation) of 1, 3, 7, 9. Once you have the mean, you can measure how far the values sit from it.',
       steps: { steps: [
-        { tex: '\\text{mean} = \\tfrac{115}{4} = 28.75', text: 'Compute the mean: the values add to 115 and we divide by four. The 100 pulls this result up a long way.' },
-        { tex: '\\text{median} = \\tfrac{5+5}{2} = 5', text: 'Compute the median: sorted, the two middle values are both 5, so their average is 5. It only counts positions.' },
-        { tex: '28.75 \\text{ vs } 5,\\ 5,\\ 5,\\ 100', text: 'Compare each center with the data. 28.75 is far from every value, but 5 matches three of the four values exactly.' },
-        { tex: '\\text{outlier} \\Rightarrow \\text{median}', text: 'A center should look like the data. With an outlier like 100 present, the median is the better description of typical.' },
-      ], answer: '\\text{the median, } 5' },
+        { tex: '\\text{mean} = \\tfrac{1+3+7+9}{4} = \\tfrac{20}{4} = 5', text: 'Find the mean first, because every distance is measured from it. The values add to 20, and there are four of them.' },
+        { tex: '|1-5| = 4,\\ |3-5| = 2,\\ |7-5| = 2,\\ |9-5| = 4', text: 'Find how far each value is from 5. Distances are never negative, so use absolute value for the ones below.' },
+        { tex: '4 + 2 + 2 + 4 = 12', text: 'Add the four distances. This total is how far all of the values are from the mean together.' },
+        { tex: '12 \\div 4 = 3', text: 'Divide by the four values to get the average distance. A typical value sits 3 away from the mean.' },
+      ], answer: '\\text{MAD} = 3' },
     },
     {
       kind: 'example',
@@ -1019,8 +1019,8 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: forgetting to sort',
-      body: 'Order is EVERYTHING for the median. The median of 9, 1, 7, 3 is not "the middle of what I see" — sort to 1, 3, 7, 9 first, then average 3 and 7 to get 5. Unsorted data gives a wrong median almost every time.',
-      art: sortedRow([7, 3, 11, 5, 9], { middle: 2, label: '11 is not the median — the list is a mess', title: 'Sort first, always', caption: 'The middle position only gives the middle value after the values are in order.' }),
+      body: 'Order is EVERYTHING for the median. The median of 9, 1, 7, 3 is not "the middle of what I see" — sort to 1, 3, 7, 9 first, then average 3 and 7 to get 5. The middle of an unsorted list is often the wrong number.',
+      art: sortedRow([7, 3, 11, 5, 9], { middle: 2, alt: 'The unsorted values 7, 3, 11, 5, 9 in a row', label: '11 is not the median — the list is a mess', title: 'Sort first, always', caption: 'The middle position only gives the middle value after the values are in order.' }),
     },
     {
       kind: 'trap',
@@ -1043,8 +1043,8 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'The center toolkit',
-      body: 'Mean = sum ÷ count; best for balanced data. Median = middle of the SORTED list; best when outliers lurk. Even count? Average the two middle values. Sort first, scan for outliers, then pick your center!',
-      table: { head: ['centre', 'formula', 'best when'], rows: [['mean', 'sum ÷ n', 'symmetric data'], ['median', 'middle slot', 'skewed or outliers'], ['mode', 'most frequent', 'repeated categories']], mark: 1, note: 'The shape of the data picks the tool, not your preference.' },
+      body: 'Mean = sum ÷ count; best for balanced data. Median = middle of the SORTED list; best when outliers lurk. Even count? Average the two middle values. Quartiles are medians of the two halves, and MAD averages the distances from the mean.',
+      table: { head: ['center', 'formula', 'best when'], rows: [['mean', 'sum ÷ n', 'symmetric data'], ['median', 'middle slot', 'skewed or outliers'], ['mode', 'most frequent', 'repeated categories']], mark: 1, note: 'The shape of the data picks the tool, not your preference.' },
     },
   ],
   '6.SP-9': [
@@ -1177,15 +1177,15 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'The grand data summary',
       body: 'This is the capstone: given any data set, you will compute its mean, its median, and its range, then report a quick summary of shape, center, and spread. Everything you\'ve learned in statistics comes together today.',
-      art: flow([{ label: 'Count the values' }, { label: 'Name a centre' }, { label: 'Name a spread' }, { label: 'Say the shape' }], { title: 'The full summary, in four moves', caption: 'Run these four every time and your description is complete.' }),
+      art: flow([{ label: 'Count the values' }, { label: 'Name a center' }, { label: 'Name a spread' }, { label: 'Say the shape' }], { title: 'The full summary, in four moves', caption: 'Run these four every time and your description is complete.' }),
     },
     {
       kind: 'concept',
       head: 'A summary has three parts',
       body: 'A complete summary describes SHAPE (symmetric or skewed?), CENTER (mean or median), and SPREAD (range = max − min). Think of it as the data\'s ID card: three facts that identify the whole set.',
-      why: 'A summary answers three questions a listener cannot guess: how many values there are, where the typical one is, and how far they reach. With those and a word about shape, someone who never saw the data can still picture it. Leaving one out, such as a center with no spread, leaves a gap.',
-      formula: { tex: '\\text{summary} = n + \\text{centre} + \\text{spread}', note: 'Count, centre, spread. Do them in that order and nothing gets missed.', parts: [{ sym: 'n', means: 'how many values you are describing', tone: 'accent' }, { sym: '\\text{centre}', means: 'the mean or median, whichever fits', tone: 'ok' }, { sym: '\\text{spread}', means: 'the range or IQR, so scatter is named', tone: 'warn' }] },
-      art: dotPlot([10, 20, 30, 40, 50], [1, 1, 1, 1, 1], { unit: 'centre 30 · range 40 · perfectly even', title: 'Centre, spread, shape — all three', caption: 'Five evenly spaced values: the centre sits at 30 and the spread runs the full 40.' }),
+      why: 'A summary answers three questions a listener cannot guess: what shape the values make, where the typical one is, and how far they reach. With those three, someone who never saw the data can still picture it. Leaving one out, such as a center with no spread, leaves a gap.',
+      formula: { tex: '\\text{summary} = \\text{shape} + \\text{center} + \\text{spread}', note: 'Count the values first, then name all three and nothing gets missed.', parts: [{ sym: '\\text{shape}', means: 'symmetric, or skewed with a tail', tone: 'accent' }, { sym: '\\text{center}', means: 'the mean or median, whichever fits', tone: 'ok' }, { sym: '\\text{spread}', means: 'the range or IQR, so scatter is named', tone: 'warn' }] },
+      art: dotPlot([10, 20, 30, 40, 50], [1, 1, 1, 1, 1], { unit: 'center 30 · range 40 · perfectly even', title: 'Center, spread, shape — all three', caption: 'Five evenly spaced values: the center sits at 30 and the spread runs the full 40.' }),
     },
     {
       kind: 'concept',
@@ -1193,7 +1193,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'Center: mean = sum ÷ count, or median = middle of the sorted list. Spread: range = maximum − minimum. Sort the data once and the median, the max, and the min are all sitting right there.',
       why: 'The mean adds in every value and shares the total equally, so it uses all of the data. The range uses only the two ends, which makes it quick but jumpy. Sorting puts the ends and the middle in plain view, so a single sort serves the median, the max and the min.',
       formula: { tex: '\\text{mean} = \\dfrac{\\sum x}{n} \\qquad \\text{range} = \\text{max} - \\text{min}', note: 'One formula for where it sits, one for how far it reaches.', parts: [{ sym: '\\sum x', means: 'every value added into one total', tone: 'accent' }, { sym: '\\text{max} - \\text{min}', means: 'the full width from smallest to largest', tone: 'ok' }] },
-      art: balancePoint([10, 20, 30, 40, 50], 30, { lo: 0, hi: 60, median: 30, title: 'Mean 30, median 30', caption: 'Evenly spread data balances right in the middle, so both centres agree.' }),
+      art: balancePoint([10, 20, 30, 40, 50], 30, { lo: 0, hi: 60, median: 30, title: 'Mean 30, median 30', caption: 'Evenly spread data balances right in the middle, so both centers agree.' }),
     },
     {
       kind: 'concept',
@@ -1201,7 +1201,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'Outliers pull the MEAN but not the median. So for lopsided data or data with an extreme value, report the median as your center. For balanced data, the mean works great. The context picks the center!',
       why: 'A center should look like the data. The mean is dragged toward a far-off value and can land where nothing lives, while the median counts positions and stays among the crowd. In 2, 3, 4, 100 the mean is 27.25, near nothing, but the median 3.5 sits with the data.',
       formula: { tex: '\\text{outlier present} \\implies \\text{use the median}', note: 'Let the shape of the data choose, not habit.', parts: [{ sym: '\\text{symmetric}', means: 'no far-off values, so the mean is honest', tone: 'ok' }, { sym: '\\text{skewed}', means: 'one extreme drags the mean, so use median', tone: 'bad' }] },
-      art: flow([{ label: 'Symmetric, no outliers → mean', color: SKY }, { label: 'Skewed or an outlier → median', color: EMR }, { label: 'Categories repeating → mode', color: VIO }], { title: 'Let the shape choose the centre' }),
+      art: flow([{ label: 'Symmetric, no outliers → mean', color: SKY }, { label: 'Skewed or an outlier → median', color: EMR }, { label: 'Categories repeating → mode', color: VIO }], { title: 'Let the shape choose the center' }),
     },
     {
       kind: 'example',
@@ -1289,8 +1289,8 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: trusting unsorted data',
-      body: 'Unsorted data hides its extremes — in 12, 5, 18, 7, 20 the max and min are buried in the middle of the list. Grab the "first and last" of an unsorted list and your range is wrong; grab its middle and your median is wrong. SORT before finding the median or the range.',
-      art: sortedRow([12, 5, 18, 7, 20], { middle: 2, label: 'sorted it would be 5, 7, 12, 18, 20', title: 'Out of order, the middle means nothing', caption: 'Sorting is not optional bookkeeping — it is what makes the middle position meaningful.' }),
+      body: 'Unsorted data can hide its extremes — in 12, 5, 18, 7, 20 the min, 5, is hiding in second place. Grab the "first and last" and you get 20 − 12 = 8, but the real range is 20 − 5 = 15; grab its middle and your median is wrong. SORT before finding the median or the range.',
+      art: sortedRow([12, 5, 18, 7, 20], { middle: 2, alt: 'The unsorted values 12, 5, 18, 7, 20 in a row', label: 'sorted it would be 5, 7, 12, 18, 20', title: 'Out of order, the middle means nothing', caption: 'Sorting is not optional bookkeeping — it is what makes the middle position meaningful.' }),
     },
     {
       kind: 'challenge',

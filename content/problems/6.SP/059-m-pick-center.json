@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "6.SP.B.5.d",
   "difficulty": 2,
-  "prompt": "A teacher's ages: $30, 31, 32, 33, 65$. Which is a better summary of \"typical age\"?",
+  "prompt": "The ages of five teachers are $30, 31, 32, 33, 65$. Which is a better summary of \"typical age\"?",
   "answerType": "multiple-choice",
   "choices": [
     {

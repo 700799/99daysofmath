@@ -3,64 +3,69 @@
   "domain": "6.SP",
   "unit": 4,
   "orderInUnit": 9,
-  "standard": "6.SP.B.5.d",
+  "standard": "6.SP.B.4",
   "difficulty": 2,
-  "prompt": "A histogram has a tail on the **right** (bigger bin heights on the left). The distribution is:",
+  "prompt": "Which set of data should be shown with a **histogram** and not a bar graph?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "Symmetric",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "Skewed right",
-      "correct": true
-    },
-    {
-      "id": "C",
-      "label": "Skewed left",
-      "correct": false
-    }
-  ],
   "primaryAnswer": "B",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Skew is named for the side where the data trails off thinly, not the side where the bars are tall.",
+  "hint": "A histogram's bars sit on a number line. Which choice has numbers that can be grouped into ranges?",
   "hints": [
     {
       "level": "nudge",
-      "text": "Skew is named for the side where the data trails off thinly, not the side where the bars are tall."
+      "text": "A histogram's bars sit on a number line. Which choice has numbers that can be grouped into ranges?"
     },
     {
       "level": "guide",
-      "text": "This histogram has its tall bars on the left and a long, low tail stretching out to the right. Name the skew after the tail's side."
+      "text": "Favorite colors, kinds of pets and home states are names, not numbers. Look for the choice that measures something."
     },
     {
       "level": "reveal",
-      "text": "The tail is on the right, so the distribution is skewed right (choice B)."
+      "text": "Heights are numbers that can be grouped into ranges such as $0$-$9$ and $10$-$19$ feet, so the answer is choice B."
     }
   ],
   "explanation": [
-    "A symmetric distribution looks about the same on both sides, but here one side has a long tail, so it is skewed.",
-    "The direction of a skew is the direction in which the tail points, not where most of the data sits.",
-    "The tail extends to the right, so the distribution is skewed right, which is choice B."
+    "A bar graph compares separate categories, such as names of colors or kinds of pets.",
+    "A histogram groups numerical data into equal ranges and counts how many values fall in each range.",
+    "Tree heights are numbers, so they can be grouped into ranges like $10$-$19$ feet. The other choices are categories.",
+    "The heights of $60$ trees, choice B, should be shown with a histogram."
   ],
   "alternativeExplanations": [
     {
-      "title": "Build a small example",
+      "title": "Try to put it in order",
       "steps": [
-        "Make data that matches the description, such as $1, 1, 1, 2, 2, 3, 9$, with tall bins at the left.",
-        "Most values crowd between $1$ and $3$, and the single $9$ stretches the picture far out to the right.",
-        "That stretched side is the tail, and a tail on the right is called skewed right, choice B."
+        "Ask whether the labels under the bars have one fixed order, as on a number line.",
+        "Colors, pets and states could be listed in any order, so they need a bar graph.",
+        "Heights go from small to large in one order only, so choice B belongs in a histogram."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
     "histogram",
-    "shape"
+    "bar-graph"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 50,
+  "choices": [
+    {
+      "id": "A",
+      "label": "The favorite colors of $60$ students",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "The heights of $60$ trees",
+      "correct": true
+    },
+    {
+      "id": "C",
+      "label": "The kinds of pets $60$ families own",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "The home states of $60$ players",
+      "correct": false
+    }
+  ]
 }

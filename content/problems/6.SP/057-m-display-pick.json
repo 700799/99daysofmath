@@ -3,64 +3,70 @@
   "domain": "6.SP",
   "unit": 6,
   "orderInUnit": 7,
-  "standard": "6.SP.B.4",
+  "standard": "6.SP.B.5",
   "difficulty": 2,
-  "prompt": "You have $5$ test scores from $5$ students. Which display works well?",
+  "prompt": "Which summary of the data $3, 4, 6, 6, 11$ is correct? ($n$ is the number of values.)",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "Dot plot",
-      "correct": true
-    },
-    {
-      "id": "B",
-      "label": "Histogram with $1$-point bins",
-      "correct": false
-    },
-    {
-      "id": "C",
-      "label": "Pie chart of grade letters",
-      "correct": false
-    }
-  ],
   "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "With only five values, you can afford a display that shows every single score.",
+  "hint": "A summary gives three facts: how many values, a center and a spread. Check them one at a time.",
   "hints": [
     {
       "level": "nudge",
-      "text": "With only five values, you can afford a display that shows every single score."
+      "text": "A summary gives three facts: how many values, a center and a spread. Check them one at a time."
     },
     {
       "level": "guide",
-      "text": "A histogram with $1$-point bins would be mostly empty bars, and a pie chart hides the actual scores. Think about the display that places one mark per score on a number line."
+      "text": "Count the values first, and cross out any choice with the wrong $n$. Then find the total, $3 + 4 + 6 + 6 + 11$, to check the mean."
     },
     {
       "level": "reveal",
-      "text": "A dot plot (choice A) works well for five scores."
+      "text": "There are $5$ values, the mean is $30 \\div 5 = 6$ and the range is $11 - 3 = 8$, so the answer is choice A."
     }
   ],
   "explanation": [
-    "A dot plot puts one dot on a number line for each score, so all $5$ scores can be seen.",
-    "A histogram with $1$-point bins would have many empty bins and only a few bars of height $1$.",
-    "A pie chart of letter grades would hide the actual scores.",
-    "So the dot plot, choice A, is the display that works well."
+    "Count the values, including both $6$s: $n = 5$. That rules out choice B.",
+    "The total is $30$, so the mean is $30 \\div 5 = 6$. That rules out choice D.",
+    "The range is the largest value minus the smallest: $11 - 3 = 8$. That rules out choice C.",
+    "The correct summary is $n = 5$, mean $6$, range $8$, choice A."
   ],
   "alternativeExplanations": [
     {
-      "title": "Try it with real scores",
+      "title": "Check the mean by balancing",
       "steps": [
-        "Suppose the scores are $72, 85, 85, 90, 96$ and picture each display.",
-        "A dot plot shows five dots on a line, so every score and the repeated $85$ can be read directly.",
-        "A histogram needs lots of data to form a shape, and a pie chart of letters would lose the numbers.",
-        "With so few values the dot plot shows everything, so the answer is choice A."
+        "Measure from $6$: the values $3$ and $4$ are $3$ and $2$ below, a total of $5$ below.",
+        "The two $6$s match, and $11$ is $5$ above, so the data balances at a mean of $6$.",
+        "There are $5$ values and they stretch from $3$ to $11$, a range of $8$, so the answer is choice A."
       ]
     }
   ],
   "tags": [
-    "display"
+    "summary",
+    "mean",
+    "range"
   ],
-  "estimatedSeconds": 50
+  "estimatedSeconds": 50,
+  "choices": [
+    {
+      "id": "A",
+      "label": "$n = 5$, mean $6$, range $8$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$n = 4$, mean $6$, range $8$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$n = 5$, mean $6$, range $11$",
+      "correct": false
+    },
+    {
+      "id": "D",
+      "label": "$n = 5$, mean $5$, range $8$",
+      "correct": false
+    }
+  ]
 }

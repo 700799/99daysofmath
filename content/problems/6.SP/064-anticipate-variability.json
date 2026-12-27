@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "6.SP.A.1",
   "difficulty": 3,
-  "prompt": "For each question, decide if it is a **statistical question** (S) or **not** (N). Combine your $4$ answers in order as a string (e.g., $SNSN$):\\n1) How tall am I?\\n2) How tall is each player on the team?\\n3) How tall is the tallest building in Dubai?\\n4) How many minutes does it take students in my class to eat lunch?",
+  "prompt": "For each question, decide if it is a **statistical question** (S) or **not** (N). Then type your $4$ letters in order with no spaces, like $SSNN$. (1) How tall am I? (2) How tall is each player on the team? (3) How tall is the tallest building in Dubai? (4) How many minutes does it take each student in my class to eat lunch?",
   "answerType": "short-text",
   "primaryAnswer": "NSNS",
   "alternativeAnswers": [
@@ -14,7 +14,7 @@
     "N S N S"
   ],
   "acceptanceMode": "normalized",
-  "hint": "Words such as \"each\" or \"students in my class\" signal a group whose answers will vary. A question about one person or one thing has one answer.",
+  "hint": "Words such as \"each player\" or \"each student\" signal a group whose answers will vary. A question about one person or one thing has one answer.",
   "hints": [
     {
       "level": "nudge",
@@ -23,7 +23,7 @@
     },
     {
       "level": "nudge",
-      "text": "Words such as \"each\" or \"students in my class\" signal a group whose answers will vary. A question about one person or one thing has one answer."
+      "text": "Words such as \"each player\" or \"each student\" signal a group whose answers will vary. A question about one person or one thing has one answer."
     },
     {
       "level": "guide",

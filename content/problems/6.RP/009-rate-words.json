@@ -3,49 +3,51 @@
   "domain": "6.RP",
   "unit": 1,
   "orderInUnit": 7,
-  "standard": "6.RP.A.2",
+  "standard": "6.RP.A.1",
   "difficulty": 1,
-  "prompt": "A car travels $120$ km in $2$ hours. What is the rate in **km per hour**?",
-  "answerType": "numeric",
-  "primaryAnswer": "60",
+  "prompt": "A pond has $15$ ducks and $10$ geese. What is the ratio of **ducks to geese** in simplest form?",
+  "answerType": "short-text",
+  "primaryAnswer": "3:2",
   "alternativeAnswers": [
-    "60 km/h",
-    "60kmh"
+    "3 to 2",
+    "3 : 2",
+    "3/2"
   ],
-  "acceptanceMode": "normalized",
-  "hint": "\"Km per hour\" asks how many kilometers the car covers in a single hour. How do you share a distance equally over the hours?",
+  "acceptanceMode": "exact",
+  "hint": "First write the two counts in the order the question names them. Then look for a number that divides both.",
   "hints": [
     {
       "level": "nudge",
-      "text": "\"Km per hour\" asks how many kilometers the car covers in a single hour. How do you share a distance equally over the hours?"
+      "text": "First write the two counts in the order the question names them. Then look for a number that divides both."
     },
     {
       "level": "guide",
-      "text": "The car covers $120$ km in $2$ hours, so split the distance into $2$ equal parts: find $120 \\div 2$."
+      "text": "Ducks to geese is $15 : 10$. Both numbers are in the $5$ times table, so divide each part by $5$."
     },
     {
       "level": "reveal",
-      "text": "$120 \\div 2 = 60$, so the car travels $60$ km per hour."
+      "text": "$15 \\div 5 = 3$ and $10 \\div 5 = 2$, so the simplest ratio of ducks to geese is $3 : 2$."
     }
   ],
   "explanation": [
-    "A rate in km per hour is the distance for each $1$ hour, so the distance is divided by the time.",
-    "Set up $\\frac{120 \\text{ km}}{2 \\text{ hours}}$ and divide top and bottom by $2$ to reach $1$ hour.",
-    "The division gives $120 \\div 2 = 60$ for the top number.",
-    "The car's rate is $60$ km per hour."
+    "Write the counts in the order asked, ducks first: $15 : 10$.",
+    "The greatest number that divides both $15$ and $10$ is $5$.",
+    "Divide both parts by $5$ so the comparison stays the same: $15 \\div 5 = 3$ and $10 \\div 5 = 2$.",
+    "In simplest form the ratio of ducks to geese is $3 : 2$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Halve the trip",
+      "title": "Make equal groups",
       "steps": [
-        "The car needs $2$ hours for $120$ km, and $1$ hour is half of that time.",
-        "At a steady speed, half the time covers half the distance, and half of $120$ is $60$.",
-        "So the car covers $60$ km in one hour, a rate of $60$ km per hour."
+        "Put the birds into $5$ matching groups with nothing left over.",
+        "Each group gets $15 \\div 5 = 3$ ducks and $10 \\div 5 = 2$ geese.",
+        "One group shows the same comparison with the smallest whole numbers, $3 : 2$."
       ]
     }
   ],
   "tags": [
-    "rate"
+    "ratio",
+    "simplify"
   ],
   "estimatedSeconds": 40
 }

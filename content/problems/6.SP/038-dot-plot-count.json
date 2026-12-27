@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "6.SP.B.4",
   "difficulty": 1,
-  "prompt": "A dot plot has $3, 4, 5$ dots at three values. How many data points total?",
+  "prompt": "A dot plot has three stacks of dots, with $3$, $4$ and $5$ dots. How many data points are there in total?",
   "answerType": "numeric",
   "primaryAnswer": "12",
   "alternativeAnswers": [],

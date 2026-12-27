@@ -3,47 +3,49 @@
   "domain": "6.RP",
   "unit": 4,
   "orderInUnit": 7,
-  "standard": "6.RP.A.3.a",
+  "standard": "6.RP.A.1",
   "difficulty": 2,
-  "prompt": "A line through the origin passes through $(3, 12)$. What is the unit rate ($y$ per $1$ $x$)?",
+  "prompt": "A choir has $12$ altos and $18$ sopranos and no other singers. On average, how many **altos** are there in every $5$ singers?",
   "answerType": "numeric",
-  "primaryAnswer": "4",
-  "alternativeAnswers": [],
+  "primaryAnswer": "2",
+  "alternativeAnswers": [
+    "2 altos"
+  ],
   "acceptanceMode": "normalized",
-  "hint": "A straight line through the origin shows a proportional relationship, so $y$ is always the same multiple of $x$. The unit rate is that multiple.",
+  "hint": "\"Every $5$ singers\" means singers of both kinds. You will need the number of singers in the whole choir.",
   "hints": [
     {
       "level": "nudge",
-      "text": "A straight line through the origin shows a proportional relationship, so $y$ is always the same multiple of $x$. The unit rate is that multiple."
+      "text": "\"Every $5$ singers\" means singers of both kinds. You will need the number of singers in the whole choir."
     },
     {
       "level": "guide",
-      "text": "At the point $(3, 12)$, $x$ is $3$ and $y$ is $12$. Divide $y$ by $x$ to see how much $y$ there is for each $1$ of $x$."
+      "text": "The whole choir is $12 + 18 = 30$ singers, so altos to all singers is $12 : 30$. Shrink that ratio until the second number is $5$."
     },
     {
       "level": "reveal",
-      "text": "$12 \\div 3 = 4$, so the unit rate is $4$ units of $y$ for each $1$ of $x$."
+      "text": "Dividing both parts by $6$ turns $12 : 30$ into $2 : 5$, so there are $2$ altos in every $5$ singers."
     }
   ],
   "explanation": [
-    "For a line through the origin, the ratio $\\frac{y}{x}$ is the same at every point, and that ratio is the unit rate.",
-    "Use the point given in the problem to write that ratio: $\\frac{y}{x} = \\frac{12}{3}$.",
-    "Dividing gives $12 \\div 3 = 4$, which means the line also passes through $(1, 4)$.",
-    "The unit rate is $4$ units of $y$ for every $1$ unit of $x$."
+    "The question compares altos with all the singers, so it is a part-to-whole ratio.",
+    "Add the parts to find the whole choir: $12 + 18 = 30$ singers.",
+    "Altos to all singers is $12 : 30$. To make the second number $5$, divide it by $6$, because $30 \\div 6 = 5$.",
+    "Divide the first number by $6$ as well: $12 \\div 6 = 2$. There are $2$ altos in every $5$ singers."
   ],
   "alternativeExplanations": [
     {
-      "title": "Climb in equal steps",
+      "title": "Seat the choir in rows",
       "steps": [
-        "Going from the origin to $(3, 12)$ moves $3$ to the right, so think of it as $3$ equal steps of $1$.",
-        "A straight line rises the same amount on every step, so share the rise of $12$ over $3$ steps: $4$ each.",
-        "Each step of $1$ in $x$ lifts $y$ by $4$, so the unit rate is $4$."
+        "Seat the $30$ singers in rows of $5$, which makes $30 \\div 5 = 6$ rows.",
+        "Share the $12$ altos equally among the $6$ rows.",
+        "Each row gets $12 \\div 6 = 2$ altos, so there are $2$ in every $5$ singers."
       ]
     }
   ],
   "tags": [
-    "graph",
-    "unit-rate"
+    "ratio",
+    "part-whole"
   ],
   "estimatedSeconds": 50
 }

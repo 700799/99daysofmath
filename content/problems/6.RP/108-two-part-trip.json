@@ -1,0 +1,58 @@
+{
+  "id": "6.RP.108",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 8,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 3,
+  "prompt": "A family drives at $50$ miles per hour for $2$ hours. Then they drive at $40$ miles per hour for $1.5$ hours. How many miles do they drive **in total**?",
+  "answerType": "numeric",
+  "primaryAnswer": "160",
+  "alternativeAnswers": [
+    "160 mi",
+    "160 miles"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The speed changes partway through, so one multiplication cannot cover the whole trip. How could you split the problem up?",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Pretend the trip stopped after the first part. How many miles would the family have driven?"
+    },
+    {
+      "level": "nudge",
+      "text": "The speed changes partway through, so one multiplication cannot cover the whole trip. How could you split the problem up?"
+    },
+    {
+      "level": "guide",
+      "text": "Use $d = r \\times t$ for each part: $50 \\times 2$ for the first part and $40 \\times 1.5$ for the second. Then add the two distances."
+    },
+    {
+      "level": "reveal",
+      "text": "$100 + 60 = 160$, so the family drives $160$ miles in total."
+    }
+  ],
+  "explanation": [
+    "The speed is different in each part, so find the two distances separately with $d = r \\times t$.",
+    "The first part is $50 \\times 2 = 100$ miles.",
+    "The second part is $40 \\times 1.5 = 60$ miles, because one hour gives $40$ miles and half an hour gives $20$ more.",
+    "Add the parts of the trip: $100 + 60 = 160$ miles in total."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Follow the clock in half hours",
+      "steps": [
+        "At $50$ miles per hour, each half hour is $25$ miles, and the first part has $4$ half hours: $4 \\times 25 = 100$ miles.",
+        "At $40$ miles per hour, each half hour is $20$ miles, and the second part has $3$ half hours: $3 \\times 20 = 60$ miles.",
+        "Together the trip is $100 + 60 = 160$ miles."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time",
+    "multi-step"
+  ],
+  "estimatedSeconds": 75
+}

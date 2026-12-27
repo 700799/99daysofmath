@@ -3,56 +3,66 @@
   "domain": "6.RP",
   "unit": 3,
   "orderInUnit": 10,
-  "standard": "6.RP.A.3.d",
+  "standard": "6.RP.A.3.a",
   "difficulty": 3,
-  "prompt": "There are $12$ inches in $1$ foot. How many inches in $4.5$ feet?",
+  "prompt": "The rows of a ratio table are plotted as points on a graph. The points $(2, 5)$ and $(4, 10)$ are on a straight line through $(0, 0)$. If the line keeps going, what is $y$ when $x = 6$?",
   "answerType": "numeric",
-  "primaryAnswer": "54",
-  "alternativeAnswers": [
-    "54 in",
-    "54 inches"
-  ],
+  "primaryAnswer": "15",
+  "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "Every foot contains the same number of inches. When you change from a bigger unit to a smaller one, do you expect more or fewer units?",
+  "hint": "Every point on the line is a row of the same ratio table, so $x$ and $y$ always change together by the same multiplier.",
   "hints": [
     {
       "level": "nudge",
-      "title": "🔁 Another angle",
-      "text": "Break the length into a whole number of feet plus half a foot. Half a foot is easy to change into inches by itself."
+      "title": "🪜 Try a simpler one",
+      "text": "Forget the graph for a moment and write a ratio table with the rows $2 \\to 5$ and $4 \\to 10$. How does each row grow into the next?"
     },
     {
       "level": "nudge",
-      "text": "Every foot contains the same number of inches. When you change from a bigger unit to a smaller one, do you expect more or fewer units?"
+      "text": "Every point on the line is a row of the same ratio table, so $x$ and $y$ always change together by the same multiplier."
     },
     {
       "level": "guide",
-      "text": "Each foot is $12$ inches, so multiply the number of feet by $12$: work out $4.5 \\times 12$. It may help to split it into $4 \\times 12$ and $0.5 \\times 12$."
+      "text": "Compare $x = 2$ with $x = 6$: it is $3$ times as big. Multiply the $y$ value $5$ by $3$ as well."
     },
     {
       "level": "reveal",
-      "text": "$48 + 6 = 54$, so there are $54$ inches in $4.5$ feet."
+      "text": "$5 \\times 3 = 15$, so $y$ is $15$ when $x$ is $6$."
     }
   ],
   "explanation": [
-    "The conversion rate is $12$ inches for every $1$ foot, so feet are multiplied by $12$ to get inches.",
-    "Split $4.5$ feet into $4$ feet and half a foot to make the multiplication easy.",
-    "Four feet is $4 \\times 12 = 48$ inches and half a foot is $6$ inches, which add to $54$.",
-    "There are $54$ inches in a length of $4.5$ feet."
+    "Points that come from a ratio table lie on a straight line through $(0, 0)$, and each point is one row of the table.",
+    "Go from the row $2 \\to 5$ to the row with $x = 6$: the $x$ value is multiplied by $3$, because $2 \\times 3 = 6$.",
+    "Both parts of a ratio must use the same multiplier, so $y = 5 \\times 3 = 15$.",
+    "When $x = 6$, the line reaches $y = 15$, at the point $(6, 15)$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Count in half feet",
+      "title": "Go through one",
       "steps": [
-        "Half a foot is $12 \\div 2 = 6$ inches, and that is an easy number to count with.",
-        "There are two half feet in every foot, so $4.5$ feet is $4.5 \\times 2 = 9$ half feet.",
-        "Nine half feet of $6$ inches each make $9 \\times 6 = 54$ inches."
+        "Divide the row $2 \\to 5$ by $2$ to find what goes with $x = 1$: the $y$ value is $2.5$.",
+        "That is the unit rate, so the line climbs $2.5$ for every $1$ step to the right.",
+        "Six steps climb $6 \\times 2.5 = 15$, so $y = 15$."
+      ]
+    },
+    {
+      "title": "Follow the stairs",
+      "steps": [
+        "From $(2, 5)$ to $(4, 10)$ is $2$ to the right and $5$ up.",
+        "The line is straight, so the same move works again from $(4, 10)$.",
+        "That lands on $(4 + 2, 10 + 5) = (6, 15)$, so $y = 15$."
       ]
     }
   ],
   "tags": [
-    "MAP-practice",
-    "conversion",
-    "ratio-table"
+    "ratio",
+    "table",
+    "graph"
   ],
-  "estimatedSeconds": 60
+  "estimatedSeconds": 60,
+  "diagram": {
+    "kind": "inline-svg",
+    "alt": "Coordinate grid with a straight line from (0, 0) through the points (2, 5) and (4, 10)",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 260\" role=\"img\"><line x1=\"40\" y1=\"220\" x2=\"40\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"40\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">0</text><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"80\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><line x1=\"120\" y1=\"220\" x2=\"120\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"120\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><line x1=\"160\" y1=\"220\" x2=\"160\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"160\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"200\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><line x1=\"240\" y1=\"220\" x2=\"240\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"240\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><line x1=\"280\" y1=\"220\" x2=\"280\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"280\" y=\"236\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><line x1=\"40\" y1=\"220\" x2=\"280\" y2=\"220\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"40\" y1=\"200\" x2=\"280\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"204\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">2</text><line x1=\"40\" y1=\"180\" x2=\"280\" y2=\"180\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"184\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">4</text><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"160\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"164\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">6</text><line x1=\"40\" y1=\"140\" x2=\"280\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"144\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">8</text><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"124\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">10</text><line x1=\"40\" y1=\"100\" x2=\"280\" y2=\"100\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"104\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">12</text><line x1=\"40\" y1=\"80\" x2=\"280\" y2=\"80\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"84\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">14</text><line x1=\"40\" y1=\"60\" x2=\"280\" y2=\"60\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"64\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">16</text><line x1=\"40\" y1=\"40\" x2=\"280\" y2=\"40\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"32\" y=\"44\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"end\">18</text><line x1=\"40\" y1=\"220\" x2=\"290\" y2=\"220\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"40\" y1=\"220\" x2=\"40\" y2=\"30\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"298\" y=\"224\" font-family=\"Nunito\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">x</text><text x=\"36\" y=\"24\" font-family=\"Nunito\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">y</text><line x1=\"40\" y1=\"220\" x2=\"200\" y2=\"120\" stroke=\"#0EA5E9\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"170\" r=\"5\" fill=\"#0EA5E9\"/><text x=\"129\" y=\"184\" font-family=\"Nunito\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(2, 5)</text><circle cx=\"200\" cy=\"120\" r=\"5\" fill=\"#0EA5E9\"/><text x=\"209\" y=\"134\" font-family=\"Nunito\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(4, 10)</text></svg>"
+  }
 }

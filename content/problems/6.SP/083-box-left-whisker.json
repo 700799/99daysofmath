@@ -12,7 +12,14 @@
     "Minimum",
     "min",
     "smallest value",
-    "lowest value"
+    "lowest value",
+    "the minimum",
+    "minimum value",
+    "the minimum value",
+    "the smallest value",
+    "the lowest value",
+    "smallest number",
+    "lowest number"
   ],
   "acceptanceMode": "exact",
   "hint": "The whiskers are the lines that stick out from the box toward the two ends of the data.",

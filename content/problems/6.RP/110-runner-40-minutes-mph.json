@@ -1,0 +1,59 @@
+{
+  "id": "6.RP.110",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 10,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 3,
+  "prompt": "Ana runs $6$ miles in $40$ minutes at a steady pace. What is her speed in **miles per hour**?",
+  "answerType": "numeric",
+  "primaryAnswer": "9",
+  "alternativeAnswers": [
+    "9 mph",
+    "9 miles per hour"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Dividing $6$ by $40$ would give miles per minute. The question wants the distance for a full $60$ minutes.",
+  "hints": [
+    {
+      "level": "nudge",
+      "title": "🪜 Try a simpler one",
+      "text": "Find an easier piece first: how many miles does Ana run in $20$ minutes?"
+    },
+    {
+      "level": "nudge",
+      "text": "Dividing $6$ by $40$ would give miles per minute. The question wants the distance for a full $60$ minutes."
+    },
+    {
+      "level": "guide",
+      "text": "In $20$ minutes Ana runs half as far, $3$ miles. An hour is three blocks of $20$ minutes, so multiply by $3$."
+    },
+    {
+      "level": "reveal",
+      "text": "$3 \\times 3 = 9$, so Ana runs at $9$ miles per hour."
+    }
+  ],
+  "explanation": [
+    "Miles per hour means the distance in $60$ minutes, so scale the run from $40$ minutes to $60$ minutes.",
+    "Halve the pair first: $20$ minutes is $3$ miles.",
+    "An hour is $3$ blocks of $20$ minutes, so in an hour Ana runs $3 \\times 3 = 9$ miles.",
+    "Her speed is $9$ miles per hour, which is more than $6$ because an hour is longer than $40$ minutes."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Use the rate formula",
+      "steps": [
+        "Change the time to hours: $40 \\div 60 = \\frac{2}{3}$ hour.",
+        "The rate is distance divided by time, so $r = 6 \\div \\frac{2}{3}$.",
+        "Dividing by $\\frac{2}{3}$ is multiplying by $\\frac{3}{2}$: $6 \\times \\frac{3}{2} = 9$ miles per hour."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time",
+    "conversion",
+    "multi-step"
+  ],
+  "estimatedSeconds": 75
+}

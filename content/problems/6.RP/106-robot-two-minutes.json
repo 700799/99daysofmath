@@ -1,0 +1,53 @@
+{
+  "id": "6.RP.106",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 6,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 2,
+  "prompt": "A toy robot rolls at $3$ meters per **second**. How many meters does it roll in $2$ **minutes**?",
+  "answerType": "numeric",
+  "primaryAnswer": "360",
+  "alternativeAnswers": [
+    "360 m",
+    "360 meters"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Multiplying $3$ by $2$ would mean only $2$ seconds of rolling. Which unit does the time need to be in?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Multiplying $3$ by $2$ would mean only $2$ seconds of rolling. Which unit does the time need to be in?"
+    },
+    {
+      "level": "guide",
+      "text": "Change minutes to seconds first: $2$ minutes is $2 \\times 60 = 120$ seconds. Then multiply the rate by that time."
+    },
+    {
+      "level": "reveal",
+      "text": "$3 \\times 120 = 360$, so the robot rolls $360$ meters."
+    }
+  ],
+  "explanation": [
+    "The rate is meters per second, so the time must be in seconds.",
+    "Each minute is $60$ seconds, so $2$ minutes is $2 \\times 60 = 120$ seconds.",
+    "Use $d = r \\times t$ with matching units: $3 \\times 120 = 360$.",
+    "The robot rolls $360$ meters in $2$ minutes."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Find meters per minute",
+      "steps": [
+        "Change the speed instead: $3$ meters each second for $60$ seconds is $3 \\times 60 = 180$ meters per minute.",
+        "Now the rate and the time both use minutes.",
+        "Two minutes at $180$ meters per minute is $2 \\times 180 = 360$ meters."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time",
+    "conversion"
+  ],
+  "estimatedSeconds": 45
+}

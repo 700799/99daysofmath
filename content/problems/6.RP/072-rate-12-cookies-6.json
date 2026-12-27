@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "6.RP.A.2",
   "difficulty": 1,
-  "prompt": "$12$ cookies cost \\$$6$. What is the cost **per cookie**?",
+  "prompt": "$12$ cookies cost \\$$6$. What is the cost **per cookie**, in dollars?",
   "answerType": "numeric",
   "primaryAnswer": "0.50",
   "alternativeAnswers": [

@@ -1,0 +1,71 @@
+{
+  "id": "6.RP.104",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 4,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 2,
+  "prompt": "A car drives $210$ miles at $70$ miles per hour. Which expression gives the **time** in hours?",
+  "answerType": "multiple-choice",
+  "primaryAnswer": "C",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
+  "hint": "Decide which of the three is missing: distance, rate or time. Then think about how it is connected to the other two.",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Decide which of the three is missing: distance, rate or time. Then think about how it is connected to the other two."
+    },
+    {
+      "level": "guide",
+      "text": "Rate times time makes distance, so $70 \\times t = 210$. What operation undoes the multiplying by $70$?"
+    },
+    {
+      "level": "reveal",
+      "text": "Dividing undoes multiplying, so the time is distance divided by rate, $210 \\div 70$, choice C."
+    }
+  ],
+  "explanation": [
+    "The three are linked by $d = r \\times t$, which here is $210 = 70 \\times t$.",
+    "To find $t$, undo the multiplication by dividing the distance by the rate.",
+    "That is $210 \\div 70$, which counts how many $70$-mile hours fit into the trip. It gives $3$ hours.",
+    "Multiplying or subtracting gives a number of hours that is far too big, so the answer is choice C."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Check the size of the answer",
+      "steps": [
+        "After one hour the car has gone $70$ miles, and after three hours it has gone $210$ miles, so the time is $3$ hours.",
+        "Work out each choice: A is $14{,}700$, B is one third, C is $3$ and D is $140$.",
+        "Only choice C gives $3$, so the expression is $210 \\div 70$."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time"
+  ],
+  "estimatedSeconds": 45,
+  "choices": [
+    {
+      "id": "A",
+      "label": "$210 \\times 70$",
+      "correct": false
+    },
+    {
+      "id": "B",
+      "label": "$70 \\div 210$",
+      "correct": false
+    },
+    {
+      "id": "C",
+      "label": "$210 \\div 70$",
+      "correct": true
+    },
+    {
+      "id": "D",
+      "label": "$210 - 70$",
+      "correct": false
+    }
+  ]
+}

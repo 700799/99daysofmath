@@ -3,50 +3,50 @@
   "domain": "6.RP",
   "unit": 2,
   "orderInUnit": 2,
-  "standard": "6.RP.A.3.c",
+  "standard": "6.RP.A.2",
   "difficulty": 2,
-  "prompt": "Lia scored $18$ out of $24$ on a quiz. What percent did she get correct?",
+  "prompt": "A hose puts $45$ gallons of water into a pool in $6$ minutes. How many **gallons per minute** is that?",
   "answerType": "numeric",
-  "primaryAnswer": "75",
+  "primaryAnswer": "7.5",
   "alternativeAnswers": [
-    "75%",
-    "75 %"
+    "7 1/2",
+    "15/2",
+    "7.5 gallons"
   ],
   "acceptanceMode": "normalized",
-  "hint": "A percent is a score rewritten as \"out of $100$\". Start by writing Lia's score as a fraction of the whole quiz.",
+  "hint": "The word \"per\" means \"for each one\". You want the water for a single minute, so which number do you share out?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The word \"per\" means \"for each one\". You want the water for a single minute, so which number do you share out?"
+    },
+    {
+      "level": "guide",
+      "text": "Share the $45$ gallons equally among the $6$ minutes: work out $45 \\div 6$. The answer will not be a whole number."
+    },
+    {
+      "level": "reveal",
+      "text": "$45 \\div 6 = 7.5$, so the hose puts in $7.5$ gallons per minute."
+    }
+  ],
   "explanation": [
-    "The part she got right over the whole quiz is the fraction $\\frac{18}{24}$.",
-    "Simplify by dividing both numbers by their common factor $6$, which gives $\\frac{3}{4}$.",
-    "Change the fraction to a decimal, $3 \\div 4 = 0.75$, then multiply by $100$ because percent means per hundred.",
-    "Lia answered $75\\%$ of the quiz correctly."
+    "A unit rate is the amount for exactly one, here the gallons for $1$ minute.",
+    "The word after \"per\" is minute, so divide the gallons by the minutes: $45 \\div 6$.",
+    "Since $6 \\times 7 = 42$, each minute gets $7$ gallons and $3$ gallons are left to share.",
+    "Three gallons shared by $6$ minutes is $0.5$ gallon each, so the rate is $7 + 0.5 = 7.5$ gallons per minute."
   ],
   "alternativeExplanations": [
     {
-      "title": "Simplify, then scale to 100",
+      "title": "Shrink the pair in steps",
       "steps": [
-        "Divide the top and bottom of $\\frac{18}{24}$ by $6$ to get the simpler fraction $\\frac{3}{4}$.",
-        "A percent needs a bottom number of $100$, and $4 \\times 25 = 100$, so multiply the top by $25$ too: $\\frac{3}{4} = \\frac{75}{100}$.",
-        "Seventy-five out of one hundred is $75\\%$, so Lia got $75\\%$ correct."
+        "Write the pair as $45$ gallons in $6$ minutes and divide both numbers by $3$ to get $15$ gallons in $2$ minutes.",
+        "Halve both numbers to reach one minute: $7.5$ gallons in $1$ minute.",
+        "The amount for one minute is the unit rate, $7.5$ gallons per minute."
       ]
     }
   ],
   "tags": [
-    "CA",
-    "percent"
+    "unit-rate"
   ],
-  "estimatedSeconds": 60,
-  "hints": [
-    {
-      "level": "nudge",
-      "text": "A percent is a score rewritten as \"out of $100$\". Start by writing Lia's score as a fraction of the whole quiz."
-    },
-    {
-      "level": "guide",
-      "text": "Write $\\frac{18}{24}$ and simplify it by dividing top and bottom by $6$. Then change that simpler fraction into a percent."
-    },
-    {
-      "level": "reveal",
-      "text": "$\\frac{18}{24} = \\frac{3}{4} = 0.75$, so Lia got $75\\%$ of the quiz correct."
-    }
-  ]
+  "estimatedSeconds": 60
 }

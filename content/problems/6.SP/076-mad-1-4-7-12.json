@@ -35,10 +35,12 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Think of it as average distance",
+      "title": "Use the balance point",
       "steps": [
-        "Each value's distance from the mean: $5, 2, 1, 6$.",
-        "Average: $3.5$ — the typical distance from the mean."
+        "The mean is $24 \\div 4 = 6$, and the mean is the balance point of the data.",
+        "Below the mean, $1$ and $4$ are $5$ and $2$ away, a total of $7$.",
+        "Above the mean, $7$ and $12$ are $1$ and $6$ away, which also totals $7$, as it must at a balance point.",
+        "The distances total $7 + 7 = 14$, and $14 \\div 4 = 3.5$, so the MAD is $3.5$."
       ]
     }
   ],

@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "6.RP.A.2",
   "difficulty": 2,
-  "prompt": "$5$ lb of apples costs \\$$7.50$. What is the cost **per pound**?",
+  "prompt": "$5$ lb of apples costs \\$$7.50$. What is the cost **per pound**, in dollars?",
   "answerType": "numeric",
   "primaryAnswer": "1.50",
   "alternativeAnswers": [

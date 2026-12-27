@@ -1,0 +1,53 @@
+{
+  "id": "6.RP.103",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 3,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 2,
+  "prompt": "A hiker walks at $4$ miles per hour. How many **hours** does it take to walk $14$ miles?",
+  "answerType": "numeric",
+  "primaryAnswer": "3.5",
+  "alternativeAnswers": [
+    "3 1/2",
+    "7/2",
+    "3.5 hours"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "Each hour uses up the same number of miles. How many of those hours fit into the whole walk?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "Each hour uses up the same number of miles. How many of those hours fit into the whole walk?"
+    },
+    {
+      "level": "guide",
+      "text": "The time is missing, so use $t = d \\div r$. The distance is $14$ miles and the rate is $4$ miles per hour."
+    },
+    {
+      "level": "reveal",
+      "text": "$14 \\div 4 = 3.5$, so the walk takes $3.5$ hours."
+    }
+  ],
+  "explanation": [
+    "The missing number is the time, so use $t = d \\div r$.",
+    "Put in the distance and the rate: $t = 14 \\div 4$.",
+    "Three full hours cover $12$ miles, and the last $2$ miles are half of an hour's walk.",
+    "The walk takes $3.5$ hours, and $4 \\times 3.5 = 14$ checks."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Count the miles by the hour",
+      "steps": [
+        "After $1$, $2$ and $3$ hours the hiker has walked $4$, $8$ and $12$ miles.",
+        "There are $14 - 12 = 2$ miles left, which is half of the $4$ miles walked in an hour.",
+        "Half the miles take half an hour, so the total is $3 + 0.5 = 3.5$ hours."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time"
+  ],
+  "estimatedSeconds": 45
+}

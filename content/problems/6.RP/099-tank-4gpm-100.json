@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "6.RP.A.2",
   "difficulty": 3,
-  "prompt": "A pump fills a tank at $4$ gallons per minute. How long to fill a $100$-gallon tank?",
+  "prompt": "A pump fills a tank at $4$ gallons per minute. How many minutes does it take to fill a $100$-gallon tank?",
   "answerType": "numeric",
   "primaryAnswer": "25",
   "alternativeAnswers": [

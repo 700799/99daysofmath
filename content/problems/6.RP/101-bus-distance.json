@@ -1,0 +1,52 @@
+{
+  "id": "6.RP.101",
+  "domain": "6.RP",
+  "unit": 11,
+  "orderInUnit": 1,
+  "standard": "6.RP.A.3.b",
+  "difficulty": 1,
+  "prompt": "A bus travels at $45$ miles per hour for $3$ hours. How many miles does it travel?",
+  "answerType": "numeric",
+  "primaryAnswer": "135",
+  "alternativeAnswers": [
+    "135 mi",
+    "135 miles"
+  ],
+  "acceptanceMode": "normalized",
+  "hint": "The speed tells you how far the bus goes in **one** hour. What happens to the distance in each new hour?",
+  "hints": [
+    {
+      "level": "nudge",
+      "text": "The speed tells you how far the bus goes in **one** hour. What happens to the distance in each new hour?"
+    },
+    {
+      "level": "guide",
+      "text": "You know the rate and the time, and the distance is missing. Use $d = r \\times t$ with $r = 45$ and $t = 3$."
+    },
+    {
+      "level": "reveal",
+      "text": "$45 \\times 3 = 135$, so the bus travels $135$ miles."
+    }
+  ],
+  "explanation": [
+    "The missing number is the distance, so use $d = r \\times t$.",
+    "The speed is per hour and the time is in hours, so the units match.",
+    "Multiply the rate by the time: $45 \\times 3 = 135$.",
+    "The bus travels $135$ miles."
+  ],
+  "alternativeExplanations": [
+    {
+      "title": "Add one hour at a time",
+      "steps": [
+        "After $1$ hour the bus has gone $45$ miles.",
+        "After $2$ hours it has gone $45 + 45 = 90$ miles.",
+        "After $3$ hours it has gone $90 + 45 = 135$ miles."
+      ]
+    }
+  ],
+  "tags": [
+    "speed",
+    "distance-rate-time"
+  ],
+  "estimatedSeconds": 30
+}

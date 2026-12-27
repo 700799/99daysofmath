@@ -5,54 +5,48 @@
   "orderInUnit": 2,
   "standard": "6.RP.A.1",
   "difficulty": 1,
-  "prompt": "Write a ratio equivalent to $2 : 5$ by multiplying both sides by $3$.",
+  "prompt": "A drawer has $3$ forks and $8$ spoons and nothing else. What is the ratio of **forks to everything in the drawer**?",
   "answerType": "short-text",
-  "primaryAnswer": "6:15",
+  "primaryAnswer": "3:11",
   "alternativeAnswers": [
-    "6 to 15",
-    "6/15",
-    "6 : 15"
+    "3 to 11",
+    "3 : 11",
+    "3/11"
   ],
   "acceptanceMode": "normalized",
-  "hint": "An equivalent ratio keeps the comparison the same by changing **both** numbers in the same way. The question tells you which number to multiply by.",
+  "hint": "\"Everything in the drawer\" is the whole. The story does not give that number, so how can you find it?",
   "hints": [
     {
       "level": "nudge",
-      "text": "An equivalent ratio keeps the comparison the same by changing **both** numbers in the same way. The question tells you which number to multiply by."
+      "text": "\"Everything in the drawer\" is the whole. The story does not give that number, so how can you find it?"
     },
     {
       "level": "guide",
-      "text": "Multiply the first part and the second part by $3$: work out $2 \\times 3$ and $5 \\times 3$, and keep them in the same order."
+      "text": "Add the two groups to get the whole: $3 + 8$. Then write the number of forks first and the whole second."
     },
     {
       "level": "reveal",
-      "text": "$2 \\times 3 = 6$ and $5 \\times 3 = 15$, so the equivalent ratio is $6 : 15$."
+      "text": "The whole is $3 + 8 = 11$, so forks to everything is $3 : 11$."
     }
   ],
   "explanation": [
-    "Multiplying both parts of a ratio by the same number gives an equivalent ratio.",
-    "Multiply the first part by $3$ to get $2 \\times 3 = 6$.",
-    "Multiply the second part by the same $3$ to get $5 \\times 3 = 15$.",
-    "The equivalent ratio is $6 : 15$, which simplifies back to $2 : 5$."
+    "This is a part-to-whole ratio, so the second number must count everything in the drawer.",
+    "Add the parts to find the whole: $3 + 8 = 11$ pieces.",
+    "Forks are named first, so the ratio is $3 : 11$. It cannot be simplified, because $3$ and $11$ share no factor except $1$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Draw three copies",
+      "title": "Draw a bar",
       "steps": [
-        "Picture one group with $2$ red counters and $5$ blue counters, which shows the ratio $2 : 5$.",
-        "Multiplying by $3$ means laying out three of these groups, giving $2 + 2 + 2 = 6$ red and $5 + 5 + 5 = 15$ blue.",
-        "Every group still has $2$ red for $5$ blue, so the equivalent ratio is $6 : 15$."
+        "Draw a bar with one box for each piece: $3$ boxes marked F and $8$ boxes marked S.",
+        "The whole bar is $11$ boxes long, and $3$ of those boxes are forks.",
+        "Forks compared with the whole bar is $3 : 11$."
       ]
     }
   ],
   "tags": [
-    "equivalent",
-    "ratio"
+    "ratio",
+    "part-whole"
   ],
-  "estimatedSeconds": 35,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Tape diagram for ratio 2 : 5",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 80\" role=\"img\"><rect x=\"20\" y=\"30\" width=\"97.14285714285714\" height=\"36\" fill=\"#0EA5E9\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"68.57142857142857\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">2</text><rect x=\"117.14285714285714\" y=\"30\" width=\"242.85714285714286\" height=\"36\" fill=\"#10B981\" opacity=\"0.7\" stroke=\"#0f172a\" stroke-width=\"1\"/><text x=\"238.57142857142856\" y=\"53\" font-family=\"Nunito\" font-size=\"14\" font-weight=\"700\" fill=\"white\" text-anchor=\"middle\">5</text></svg>"
-  }
+  "estimatedSeconds": 35
 }

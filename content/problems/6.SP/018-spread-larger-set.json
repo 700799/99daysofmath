@@ -3,64 +3,60 @@
   "domain": "6.SP",
   "unit": 2,
   "orderInUnit": 8,
-  "standard": "6.SP.B.5.c",
+  "standard": "6.SP.B.5.d",
   "difficulty": 2,
-  "prompt": "Which set has greater **range**: $\\{5, 7, 9\\}$ or $\\{2, 5, 9, 14\\}$?",
+  "prompt": "For which data set is the **mean** a good description of a typical value?",
   "answerType": "multiple-choice",
-  "choices": [
-    {
-      "id": "A",
-      "label": "$\\{5, 7, 9\\}$",
-      "correct": false
-    },
-    {
-      "id": "B",
-      "label": "$\\{2, 5, 9, 14\\}$",
-      "correct": true
-    }
-  ],
-  "primaryAnswer": "B",
+  "primaryAnswer": "A",
   "alternativeAnswers": [],
   "acceptanceMode": "exact",
-  "hint": "Find the range of each set separately, then see which range is the bigger number.",
+  "hint": "The mean works well when nothing is pulling it to one side. Scan each set for a value far from the rest.",
   "hints": [
     {
       "level": "nudge",
-      "text": "Find the range of each set separately, then see which range is the bigger number."
+      "text": "The mean works well when nothing is pulling it to one side. Scan each set for a value far from the rest."
     },
     {
       "level": "guide",
-      "text": "For the first set subtract $9 - 5$. For the second set subtract $14 - 2$. Compare the two differences."
+      "text": "The two sets share their first four values, so look at the last value in each. Which set is still evenly spread?"
     },
     {
       "level": "reveal",
-      "text": "The ranges are $4$ and $12$, so $\\{2, 5, 9, 14\\}$ (choice B) has the greater range."
+      "text": "Set A has no outlier and its mean is $12$, right in the middle, so the answer is choice A."
     }
   ],
   "explanation": [
-    "The range of a set is its largest value minus its smallest value.",
-    "For the first set, $\\{5, 7, 9\\}$, the range is $9 - 5 = 4$.",
-    "For the second set, $\\{2, 5, 9, 14\\}$, the range is $14 - 2 = 12$.",
-    "Since $12 > 4$, the set $\\{2, 5, 9, 14\\}$ has the greater range, which is choice B."
+    "The mean uses every value, so one far-off value can pull it away from the rest.",
+    "In choice A the mean is $60 \\div 5 = 12$, which is also the median, so it sits in the middle of the data.",
+    "In choice B the $94$ is an outlier. The mean is $140 \\div 5 = 28$, which is far from every value in the set.",
+    "The mean describes a typical value only for choice A."
   ],
   "alternativeExplanations": [
     {
-      "title": "Compare stretches on a line",
+      "title": "Compare mean with median",
       "steps": [
-        "Picture both sets on one number line: the first runs from $5$ to $9$ and the second runs from $2$ to $14$.",
-        "The second set starts $3$ units to the left of $5$ and ends $5$ units to the right of $9$.",
-        "It covers the whole stretch of the first set and more, so $\\{2, 5, 9, 14\\}$ has the greater range, choice B."
+        "Both sets have the same middle value, so the median is $12$ for each.",
+        "The means are $12$ for choice A and $28$ for choice B.",
+        "A mean that matches the median is not being pulled, so choice A is the set where the mean works well."
       ]
     }
   ],
   "tags": [
-    "range",
-    "compare"
+    "mean",
+    "median",
+    "outlier"
   ],
   "estimatedSeconds": 55,
-  "diagram": {
-    "kind": "inline-svg",
-    "alt": "Dot plot of dataset",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 130\" role=\"img\"><line x1=\"20\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"30\" y1=\"96\" x2=\"30\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"30\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><line x1=\"90\" y1=\"96\" x2=\"90\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"90\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><line x1=\"150\" y1=\"96\" x2=\"150\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"150\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><line x1=\"210\" y1=\"96\" x2=\"210\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"210\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><line x1=\"270\" y1=\"96\" x2=\"270\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"270\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">8</text><line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"330\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">9</text><line x1=\"390\" y1=\"96\" x2=\"390\" y2=\"104\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"390\" y=\"120\" font-family=\"Nunito\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">10</text><circle cx=\"90\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"210\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/><circle cx=\"330\" cy=\"86\" r=\"5\" fill=\"#0EA5E9\"/></svg>"
-  }
+  "choices": [
+    {
+      "id": "A",
+      "label": "$\\{10, 11, 12, 13, 14\\}$",
+      "correct": true
+    },
+    {
+      "id": "B",
+      "label": "$\\{10, 11, 12, 13, 94\\}$",
+      "correct": false
+    }
+  ]
 }
