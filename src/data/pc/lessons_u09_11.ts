@@ -79,9 +79,10 @@ export const PC_LESSONS_U09_11: Lesson[] = [
     objective: 'Read amplitude, period, and midline.',
     concept: [
       'A sine graph is a WAVE: it rises, falls, and repeats forever — like a jump rope you keep shaking, or the trace on a heartbeat monitor.',
-      'AMPLITUDE is how far the wave swings from the middle — HALF the distance from peak to trough. It is the number multiplying the sine.',
+      'AMPLITUDE is how far the wave swings from the middle — HALF the distance from peak to trough. It is the size of the number multiplying the sine, so −4 sin(x) also has amplitude 4.',
       'The MIDLINE is the calm level the wave wiggles around, set by the number added at the end. In y = a·sin(x) + k, the midline is y = k.',
       'PERIOD is how far one full wave takes: 360° divided by the number in front of x. A PHASE SHIFT slides the whole wave sideways: y = sin(x − c) slides it c degrees RIGHT.',
+      'A COSINE graph is the same wave started a quarter turn early: it begins at its peak, because cos 0° = 1. Amplitude, midline and period are read in exactly the same way.',
     ],
     examples: [
       {
@@ -150,8 +151,8 @@ export const PC_LESSONS_U09_11: Lesson[] = [
     concept: [
       'The PYTHAGOREAN IDENTITY says sin²θ + cos²θ = 1 for EVERY angle. It IS the Pythagorean theorem drawn on the unit circle: the across leg is cos θ, the up leg is sin θ, and the slanted side is the radius 1.',
       'Rearranged, it becomes a simplifying tool: cos²θ = 1 − sin²θ and sin²θ = 1 − cos²θ. Whenever you see 1 minus a square, swap in the other square.',
-      'TANGENT is just sine over cosine: tan θ = sin θ ÷ cos θ. It is the SLOPE of the line from the centre out to the point — rise over run.',
-      'A basic trig equation usually has TWO answers in one turn (0° to 360°), like a rotating platform passing the same height once going up and once coming down. For sine, the partner is 180° − θ; for tangent, it is θ + 180°.',
+      'TANGENT is just sine over cosine: tan θ = sin θ ÷ cos θ. It is the SLOPE of the line from the centre out to the point — rise over run. At 90° and 270° cosine is 0, so tangent has no value there.',
+      'A basic trig equation usually has TWO answers in one turn (0° to 360°), like a rotating platform passing the same height once going up and once coming down. For sine, the partner is 180° − θ; for cosine, it is 360° − θ; for tangent, it is θ + 180°. The very top and bottom values, 1 and −1, are reached only once per turn by sine and cosine.',
     ],
     examples: [
       {

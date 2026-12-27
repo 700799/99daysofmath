@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "A1.LIN.A.1",
   "difficulty": 1,
-  "prompt": "A wheelchair ramp rises $2$ ft over a run of $8$ ft. What is its slope? Write it as a fraction.",
+  "prompt": "A skateboard ramp rises $2$ ft over a run of $8$ ft. What is its slope? Write it as a fraction.",
   "answerType": "numeric",
   "primaryAnswer": "1/4",
   "alternativeAnswers": [

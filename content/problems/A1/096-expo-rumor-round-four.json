@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "A1.EXPO.A.1",
   "difficulty": 2,
-  "prompt": "A rumor spreads in rounds: each person tells exactly 3 new people. In round 4, the number of new people who hear it is $3^4$. How many people is that?",
+  "prompt": "One person starts a rumor. They tell 3 people in round 1. After that, everyone who has just heard it tells exactly 3 new people. In round 4, the number of new people who hear it is $3^4$. How many people is that?",
   "answerType": "numeric",
   "primaryAnswer": "81",
   "alternativeAnswers": [],

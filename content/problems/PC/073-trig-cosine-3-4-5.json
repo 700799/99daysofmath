@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "PC.TRIG.A.1",
   "difficulty": 1,
-  "prompt": "For the same angle, the opposite side is $3$, the adjacent side is $4$, and the hypotenuse is $5$. What is the cosine of that angle, as a decimal?",
+  "prompt": "For an angle in a right triangle, the opposite side is $3$, the adjacent side is $4$, and the hypotenuse is $5$. What is the cosine of that angle, as a decimal?",
   "answerType": "numeric",
   "primaryAnswer": "0.8",
   "alternativeAnswers": [],

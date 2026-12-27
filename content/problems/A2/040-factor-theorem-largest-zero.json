@@ -52,7 +52,7 @@
     {
       "title": "Use the sum and the product",
       "steps": [
-        "For this cubic the three zeros add to $7$ and multiply to $8$.",
+        "If the zeros are $r$, $s$ and $t$, expanding $(x - r)(x - s)(x - t)$ gives $x^2$ coefficient $-(r + s + t)$ and constant $-rst$. So here the zeros add to $7$ and multiply to $8$.",
         "One zero is $1$, so the other two add to $6$ and multiply to $8$.",
         "The numbers $2$ and $4$ do both, so the largest break-even value is $4$."
       ]

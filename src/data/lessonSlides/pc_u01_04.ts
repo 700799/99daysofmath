@@ -23,25 +23,27 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'Meet the parent functions',
-      body: 'A few basic shapes do all the work: the line y = x, the parabola y = x², the V of y = |x|, and the curve y = √x. Every other graph in the family is one of these, moved. Learn the four plain shapes and the rest is just moving.',
-      why: 'Each parent is just a rule that turns x into a height. For y = x the height equals x, for y = x² it is x times x, for y = |x| it is the distance from zero, and for y = √x it is the number that squares to x. Different rules make different shapes, and every other graph in the family is one of these rules slightly changed.',
+      body: 'A few basic shapes do all the work: the line y = x, the parabola y = x², the V of y = |x|, and the curve y = √x. Every other graph in the family is one of these, slid, stretched or flipped. Learn the four plain shapes first.',
+      why: 'Each parent is just a rule that turns x into a height. For y = x the height equals x, for y = x² it is x times x, for y = |x| it is the distance from zero, and for y = √x it is the number, 0 or positive, that squares to x. That last rule only works when x is 0 or more, so its curve starts at (0, 0) and goes right. Different rules make different shapes, and every other graph in the family is one of these rules slightly changed.',
       art: (() => {
         const ax = axes({ x: [-3, 3], y: [-3, 5] }, { ticks: { x: [-2, 0, 2], y: [-2, 0, 2, 4] }, grid: true, pad: 30 });
         return art(
-          'The line y = x, the parabola y = x squared and the V of y = the absolute value of x drawn on one grid',
+          'The line y = x, the parabola y = x squared, the V of y = the absolute value of x and the curve y = the square root of x drawn on one grid',
           ax.body +
             ax.curve((x) => x, SKY, 2.6) +
             ax.curve((x) => x * x, AMB, 2.6) +
             ax.curve((x) => Math.abs(x), EMR, 2.6) +
-            text(ax.X(2.5), ax.Y(1.4), 'y = x', { size: 12, fill: SKY }) +
+            ax.curve((x) => Math.sqrt(x), VIO, 2.6) +
+            text(ax.X(2.7), ax.Y(0.95), 'y = √x', { size: 12, fill: VIO }) +
+            text(ax.X(-2.2), ax.Y(-1.4), 'y = x', { size: 12, fill: SKY }) +
             text(ax.X(-1.5), ax.Y(3.6), 'y = x²', { size: 12, fill: AMB }) +
             text(ax.X(2.3), ax.Y(3.4), 'y = |x|', { size: 12, fill: EMR }) +
-            text(W / 2, 18, 'three parents, three shapes', { size: 12, op: 0.7 }),
-          'Learn these three shapes and every transformation is just moving one of them.',
+            text(W / 2, 18, 'four parents, four shapes', { size: 12, op: 0.7 }),
+          'Learn these four shapes. For x above 0 the line and the V lie on top of each other.',
         );
       })(),
     },
-    { kind: 'concept', head: 'The graph is a sticker on a window', body: 'Picture the parent graph printed on a clear sticker. You can peel it up and press it down somewhere else, or stretch it taller, or flip it over. The shape never changes — only where it sits and how tall it is.', why: 'Moving a graph only changes the coordinates of its points, not how the points sit relative to each other. If you add 3 to every height, every point rises by the same 3 together, so the distances between points stay exactly the same. That is why a transformed graph is the same shape in a new place, never a bent or squashed version.' },
+    { kind: 'concept', head: 'The graph is a sticker on a window', body: 'Picture the parent graph printed on a clear sticker. You can peel it up and press it down somewhere else, or stretch it taller, or flip it over. Sliding and flipping keep the shape exactly the same. Stretching keeps the same family but makes it taller or flatter.', why: 'Sliding a graph changes the coordinates of its points, not how the points sit relative to each other. If you add 3 to every height, every point rises by the same 3 together, so the distances between points stay exactly the same. A stretch is different: tripling every height moves a high point farther than a low one, so the graph really does get taller.' },
     {
       kind: 'concept',
       head: 'Outside moves it up and down',
@@ -71,7 +73,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       })(),
       formula: {
         tex: 'f(x) \\ \\longrightarrow\\ a\\,f(x - h) + k',
-        note: 'The shape never changes — only where it sits and how tall it is.',
+        note: 'h and k only move the sticker. a makes it taller or flatter, and a minus sign flips it.',
         parts: [
           { sym: 'f', means: 'the parent shape — the sticker itself', tone: 'accent' },
           { sym: 'h,\\,k', means: 'where you stick it on the window', tone: 'ok' },
@@ -343,7 +345,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       kind: 'concept',
       head: 'Order changes the answer',
       body: 'f(g(x)) and g(f(x)) use the same two machines but in opposite orders, and they usually give different answers. Putting on socks then shoes is not the same as shoes then socks. Always read which function is on the inside.',
-      why: 'Take f(x) = 3x + 1 and g(x) = 2x + 1, the pair behind the numbers above. Running g first gives f(g(x)) = 3(2x + 1) + 1 = 6x + 4, but running f first gives g(f(x)) = 2(3x + 1) + 1 = 6x + 3. The extra +1 gets multiplied by a different number depending on the order, so the two answers differ.',
+      why: 'Take f(x) = 3x + 1 and g(x) = 2x + 1, the pair used in the two boxes. Running g first gives f(g(x)) = 3(2x + 1) + 1 = 6x + 4, but running f first gives g(f(x)) = 2(3x + 1) + 1 = 6x + 3. The extra +1 gets multiplied by a different number depending on the order, so the two answers differ.',
       compare: {
         cols: [
           { title: 'f(g(2))', tex: 'g \\text{ first}', lines: ['g(2) = 5', 'f(5) = 16'], tone: 'accent' },
@@ -355,8 +357,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'An inverse is the UNDO machine',
-      body: 'The inverse f⁻¹ takes an output and hands you back the original input. To find its rule, swap x and y and then solve for y. If f adds 9, then f⁻¹ subtracts 9 — the two machines cancel each other out.',
-      why: 'If f turns an input x into an output y, the inverse has to turn that same y back into x, so it is the steps of f done in reverse. Swapping x and y in the equation is exactly that role reversal. Check: f(x) = x + 9 sends 5 to 14, and the inverse subtracts 9 to send 14 back to 5.',
+      body: 'The inverse f⁻¹ takes an output and hands you back the original input. To find its rule, swap x and y and then solve for y. If f adds 9, then f⁻¹ subtracts 9 — the two machines cancel each other out. A function can only be undone if it never gives the same output twice.',
+      why: 'If f turns an input x into an output y, the inverse has to turn that same y back into x, so it is the steps of f done in reverse. Swapping x and y in the equation is exactly that role reversal. Check: f(x) = x + 9 sends 5 to 14, and the inverse subtracts 9 to send 14 back to 5. A rule like y = x² sends both 3 and −3 to 9, so 9 has no single way home. Keep only x ≥ 0 and the inverse is √x.',
       art: machine('y', 'f⁻¹', 'x', { title: 'the undo machine', caption: 'The inverse runs the same steps backwards, in the opposite order.' }),
       formula: {
         tex: 'f^{-1}(f(x)) = x',
@@ -429,7 +431,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
           { tex: '\\text{price} \\to \\text{discount} \\to \\text{tax}', text: 'Treat each step as a machine and run them in the order the store does. The discount comes first, and the tax is charged on whatever is left.' },
           { tex: '80 \\cdot 0.75 = 60', text: 'Taking 25% off means you keep 75%, so multiply by 0.75. That makes the price $60.' },
           { tex: '60 \\cdot 1.10 = 66', text: 'Adding 10% tax means paying 110% of the price, so multiply by 1.10. The tax is $6, so the total is $66.' },
-          { tex: '0.75 \\cdot 1.10 = 0.825', text: 'As a check, the two machines combine to one factor of 0.825, and 80 × 0.825 = 66. Tax on the smaller price is smaller, so the order matters.' },
+          { tex: '0.75 \\cdot 1.10 = 0.825', text: 'As a check, the two machines combine to one factor of 0.825, and 80 × 0.825 = 66. Multiplying works in either order, so these two machines would give $66 the other way round too. A flat step such as adding $5 is different, and there the order does matter.' },
         ],
         answer: '\\$66',
       },
@@ -723,7 +725,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       steps: {
         steps: [
           { tex: '12 - 2x', text: 'The base shrinks to 12 − 2x because a square of side x is cut from both ends of each 12-inch edge. That is two cuts, 2x in total.' },
-          { tex: 'V(x) = x \\cdot (12 - 2x)^{2}', text: 'Volume is length times width times height. The base is (12 − 2x) by (12 − 2x), which squares, and the height is x, the folded-up side.' },
+          { tex: 'V(x) = x \\cdot (12 - 2x)^{2}', text: 'Volume is length times width times height. The base is (12 − 2x) by (12 − 2x), which squares, and the height is x, the folded-up side. For a real box, x must be between 0 and 6 inches.' },
           { tex: '12 - 2(2) = 8,\\ \\ 8^{2} = 64', text: 'Put in x = 2. First the bracket: 2 times 2 is 4, and 12 − 4 is 8. Then square it, since the exponent applies to the whole bracket: 64.' },
           { tex: 'V(2) = 2 \\cdot 64 = 128', text: 'Multiply by the height x = 2, which gives 128. The units are inches times inches times inches, so the volume is in cubic inches.' },
         ],
@@ -815,7 +817,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
         b += text(ax.X(2.6), ax.Y(3.4), 'x = 1', { size: 12, fill: ROSE });
         b += text(W / 2, 18, 'the graph never touches it', { size: 12, op: 0.7 });
         return art('A hyperbola with a dashed vertical asymptote at x equals 1 that it never crosses', b,
-          'At x = 1 the bottom is zero, so the graph shoots off to infinity on both sides.');
+          'At x = 1 the bottom is zero, so the graph dives down on the left of the line and shoots up on the right.');
       })(),
       formula: {
         tex: 'q(x) = 0 \\ \\Rightarrow\\ \\text{vertical asymptote}',
@@ -826,7 +828,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       kind: 'concept',
       head: 'Horizontal asymptote: compare degrees',
       body: 'Look far to the right and the graph often flattens toward a level line. If the bottom degree is bigger, that line is y = 0. If the degrees tie, divide the leading coefficients. If the top degree is bigger, there is no horizontal asymptote.',
-      why: 'For huge x only the highest powers matter. Try (3x) ÷ (2x + 1) at x = 1000: that is 3000 ÷ 2001, about 1.5, which is the ratio of the leading numbers 3 and 2. If the bottom grows faster the fraction shrinks toward 0, and if the top grows faster the fraction keeps growing, so there is no level line.',
+      why: 'For huge x only the highest powers matter. Try (3x) ÷ (2x + 1) at x = 1000: that is 3000 ÷ 2001, about 1.5, which is the ratio of the leading numbers 3 and 2. If the bottom grows faster the fraction shrinks toward 0, and if the top grows faster the fraction keeps growing in size, so there is no level line. This is only about the far ends: unlike a vertical asymptote, the graph may cross a horizontal one in the middle.',
       compare: {
         cols: [
           { title: 'Bottom wins', tex: '\\deg q > \\deg p', lines: ['y = 0', 'Fades to the axis'], tone: 'accent' },
@@ -847,7 +849,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'A hole is one missing dot',
-      body: 'If the SAME factor appears on top and bottom, it cancels. That x-value is still forbidden, but the graph does not run away there — it is a normal curve with one dot lifted out. That is a HOLE, and it is easy to miss.',
+      body: 'If the SAME factor appears on top and bottom, it cancels. That x-value is still forbidden, but the graph does not run away there — it is a normal curve with one dot lifted out. That is a HOLE, and it is easy to miss. The factor must cancel completely: if a copy is still on the bottom, you still get an asymptote.',
       why: 'Take (x − 2)(x + 3) ÷ (x − 2). For any x other than 2 the matching brackets cancel, leaving x + 3. At x = 2 you would be dividing by zero, so that one point is missing. Its neighbors, like x = 1.99 giving 4.99, still sit on the line y = x + 3, so you see a line with a single gap at (2, 5).',
       art: funcGraph([{ f: (x) => x + 3 }], { range: { x: [-5, 4], y: [-3, 7] }, points: [{ x: 2, y: 5, label: 'hole at x = 2', hollow: true, color: ROSE }], title: 'A cancelled factor leaves a gap', caption: 'The curve is a perfectly ordinary line with exactly one point missing.' }),
       compare: {

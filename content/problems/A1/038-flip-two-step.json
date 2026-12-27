@@ -5,7 +5,7 @@
   "orderInUnit": 8,
   "standard": "A1.INEQ.A.1",
   "difficulty": 3,
-  "prompt": "Solve the inequality $5 - 2x \\le 11$. Write your answer like \"x >= -3\".",
+  "prompt": "Solve the inequality $5 - 2x \\le 11$. Type it with $x$ first, in a form like \"x < 8\" (that is only an example, not the answer).",
   "answerType": "short-text",
   "primaryAnswer": "x >= -3",
   "alternativeAnswers": [

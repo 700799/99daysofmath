@@ -5,7 +5,7 @@
   "orderInUnit": 4,
   "standard": "PC.TRIG.C.1",
   "difficulty": 2,
-  "prompt": "Two friends stand $100$ m apart on a flat field and both look up at a drone. From friend $A$ the angle to the drone is $30^\\circ$; from friend $B$ it is $60^\\circ$. That makes the angle at the drone $90^\\circ$. How many meters is the drone from friend $B$?",
+  "prompt": "Two friends stand $100$ m apart on a flat field. A drone hovers above the straight line between them. From friend $A$ the angle of elevation to the drone is $30^\\circ$; from friend $B$ it is $60^\\circ$. That makes the angle at the drone $90^\\circ$. How many meters is the drone from friend $B$?",
   "answerType": "numeric",
   "primaryAnswer": "50",
   "alternativeAnswers": [],
@@ -33,19 +33,19 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Draw it in words first",
+      "title": "Spot the 30-60-90 triangle",
       "steps": [
-        "Sketch a flat line with friend A on the left and friend B on the right, 100 m apart.",
-        "Draw both sight lines up to the drone. The steeper 60° line belongs to friend B, so friend B is CLOSER.",
-        "Closer means the answer must be less than 100 m, and 50 m passes that sanity check."
+        "The angles are 30°, 60° and 90°, so this is half of an equilateral triangle.",
+        "The long side is the 100 m gap, because it is across from the 90° angle at the drone.",
+        "The side from B to the drone is across from the 30° angle, and that side is always half the long side: 100 ÷ 2 = 50 m."
       ]
     },
     {
-      "title": "Which side goes with which angle",
+      "title": "Use cosine from friend B",
       "steps": [
-        "Big angle, big side across from it. Order the angles: 30° < 60° < 90°.",
-        "So the shortest side is across from 30°, which is exactly the B-to-drone distance you want.",
-        "The 100 m side is across the biggest angle, and 50 is the smallest of the three — the sizes line up."
+        "The angle at the drone is 90°, so the 100 m gap is the hypotenuse and SOH-CAH-TOA works.",
+        "The side from B to the drone touches the 60° angle at B, so it is the adjacent side: $\\cos 60^\\circ = \\frac{x}{100}$.",
+        "Since $\\cos 60^\\circ = \\frac{1}{2}$, the distance is $x = 100 \\times \\frac{1}{2} = 50$ m."
       ]
     }
   ],
@@ -56,7 +56,7 @@
   "estimatedSeconds": 60,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30\" y1=\"201\" x2=\"330\" y2=\"201\" stroke=\"currentColor\" stroke-width=\"2.5\" opacity=\"0.5\"/><polygon points=\"80,195 295,70.9 295,195\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M 281 195 L 281 181 L 295 181\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M 110 195 A 30 30 0 0 0 106 180\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.5\"/><text x=\"116.8\" y=\"190.7\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">30°</text><text x=\"305\" y=\"137.9\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"start\">?</text><text x=\"179.5\" y=\"124.1\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">100 m</text><text x=\"68\" y=\"200\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">A</text><text x=\"297\" y=\"60.9\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">drone</text><text x=\"307\" y=\"211\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">B</text></svg>",
-    "alt": "A right triangle with opposite ?, hypotenuse 100 m"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30\" y1=\"201\" x2=\"330\" y2=\"201\" stroke=\"currentColor\" stroke-width=\"2.5\" opacity=\"0.5\"/><polygon points=\"60,195 300,195 240,91.1\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M 227.9 98.1 L 234.9 110.2 L 247 103.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M 90 195 A 30 30 0 0 0 86 180\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.5\"/><path d=\"M 274 195 A 26 26 0 0 1 287 172.5\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.5\"/><text x=\"97\" y=\"190.7\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"start\">30°</text><text x=\"268\" y=\"183\" font-size=\"14\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"end\">60°</text><text x=\"286\" y=\"142\" font-size=\"14\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"start\">?</text><text x=\"180\" y=\"221\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">100 m</text><text x=\"47\" y=\"200\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">A</text><text x=\"313\" y=\"200\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">B</text><text x=\"240\" y=\"80\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.8\">drone</text></svg>",
+    "alt": "Triangle with friends A and B 100 m apart on the ground and the drone above: 30° at A, 60° at B, 90° at the drone, side from B to the drone marked ?"
   }
 }

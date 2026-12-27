@@ -5,7 +5,7 @@
   "orderInUnit": 7,
   "standard": "A1.POLY.A.1",
   "difficulty": 2,
-  "prompt": "Multiply: $2x(3x + 4)$.",
+  "prompt": "Multiply: $2x(3x + 4)$. Write your answer without parentheses.",
   "answerType": "expression",
   "primaryAnswer": "6x^2 + 8x",
   "alternativeAnswers": [

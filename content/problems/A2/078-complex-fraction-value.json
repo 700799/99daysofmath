@@ -5,56 +5,55 @@
   "orderInUnit": 8,
   "standard": "A2.RAT.D",
   "difficulty": 3,
-  "prompt": "The complex fraction $\\dfrac{\\frac{1}{2} + \\frac{1}{x}}{\\frac{1}{4} - \\frac{1}{x^2}}$ simplifies to $\\dfrac{2x}{x - 2}$ for every allowed $x$. Use the simplified form, or the original, to find its value when $x = 6$.",
+  "prompt": "For every allowed $x$, the complex fraction $\\dfrac{\\frac{1}{2} + \\frac{1}{x}}{\\frac{1}{4} - \\frac{1}{x^2}}$ simplifies to $\\dfrac{kx}{x - 2}$ for some number $k$. What is $k$?",
   "answerType": "numeric",
-  "primaryAnswer": "3",
+  "primaryAnswer": "2",
   "alternativeAnswers": [
-    "3.0",
-    "3/1",
-    "6/2"
+    "k = 2",
+    "2.0"
   ],
   "acceptanceMode": "normalized",
-  "hint": "The main fraction bar means division, so find one number for the top and one for the bottom, or use the simplified form.",
+  "hint": "The main fraction bar means division. Look for one expression that clears all four small fractions at once.",
   "hints": [
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Try a smaller one: $\\dfrac{1/2}{1/4}$ means $\\dfrac{1}{2} \\div \\dfrac{1}{4} = \\dfrac{1}{2} \\times 4 = 2$. A complex fraction is its top divided by its bottom, however long the pieces are."
+      "text": "Try a smaller one: $\\dfrac{1/2}{1/6}$. The LCD of the small fractions is $6$, and multiplying top and bottom by $6$ gives $\\dfrac{3}{1} = 3$. Clear the small fractions in the real problem the same way."
     },
     {
       "level": "nudge",
-      "text": "The main fraction bar means division, so find one number for the top and one for the bottom, or use the simplified form."
+      "text": "The main fraction bar means division. Look for one expression that clears all four small fractions at once."
     },
     {
       "level": "guide",
-      "text": "With $x = 6$ the simplified form is $\\dfrac{2 \\times 6}{6 - 2}$. In the original, the top is $\\dfrac{1}{2} + \\dfrac{1}{6}$ and the bottom is $\\dfrac{1}{4} - \\dfrac{1}{36}$."
+      "text": "The small bottoms are $2$, $x$, $4$ and $x^2$, so their LCD is $4x^2$. Multiply the top and the bottom by $4x^2$, then factor both and cancel."
     },
     {
       "level": "reveal",
-      "text": "The simplified form gives $\\dfrac{12}{4} = 3$, so the value is $3$."
+      "text": "The result is $\\dfrac{2x(x + 2)}{(x - 2)(x + 2)} = \\dfrac{2x}{x - 2}$, so the number is $k = 2$."
     }
   ],
   "explanation": [
-    "Multiply the top and bottom of the complex fraction by the LCD $4x^2$ to get $\\dfrac{2x^2 + 4x}{x^2 - 4}$.",
-    "Factor to get $\\dfrac{2x(x + 2)}{(x - 2)(x + 2)}$ and cancel $x + 2$, which confirms the form $\\dfrac{2x}{x - 2}$.",
-    "Substitute $x = 6$ into the simplified form to get $\\dfrac{12}{4}$.",
-    "So the value of the complex fraction at $x = 6$ is $3$."
+    "The small fractions have bottoms $2$, $x$, $4$ and $x^2$, so the LCD that clears them all is $4x^2$.",
+    "Multiply the top by $4x^2$ to get $2x^2 + 4x$, and multiply the bottom by $4x^2$ to get $x^2 - 4$.",
+    "Factor both parts: $\\dfrac{2x^2 + 4x}{x^2 - 4} = \\dfrac{2x(x + 2)}{(x - 2)(x + 2)}$, and cancel the shared factor $x + 2$.",
+    "What is left is $\\dfrac{2x}{x - 2}$, and matching it with $\\dfrac{kx}{x - 2}$ gives $k = 2$."
   ],
   "alternativeExplanations": [
     {
-      "title": "Substitute into the original",
+      "title": "Combine, then divide",
       "steps": [
-        "With $x = 6$ the top of the complex fraction is $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$.",
-        "The bottom of the complex fraction is $\\dfrac{1}{4} - \\dfrac{1}{36} = \\dfrac{9}{36} - \\dfrac{1}{36} = \\dfrac{8}{36} = \\dfrac{2}{9}$.",
-        "Dividing the top by the bottom gives $\\dfrac{2}{3} \\div \\dfrac{2}{9} = \\dfrac{2}{3} \\times \\dfrac{9}{2} = 3$."
+        "Write the top as one fraction, $\\dfrac{1}{2} + \\dfrac{1}{x} = \\dfrac{x + 2}{2x}$, and the bottom as one fraction, $\\dfrac{1}{4} - \\dfrac{1}{x^2} = \\dfrac{x^2 - 4}{4x^2}$.",
+        "Dividing means multiplying by the reciprocal: $\\dfrac{x + 2}{2x} \\cdot \\dfrac{4x^2}{(x - 2)(x + 2)} = \\dfrac{2x}{x - 2}$.",
+        "The number multiplying $x$ on top is $2$, so $k = 2$."
       ]
     },
     {
-      "title": "Combine, then divide",
+      "title": "Test a value of x",
       "steps": [
-        "The top is $\\dfrac{x + 2}{2x}$ and the bottom is $\\dfrac{x^2 - 4}{4x^2}$ when each is written as one fraction.",
-        "Dividing means multiplying by the reciprocal: $\\dfrac{x + 2}{2x} \\cdot \\dfrac{4x^2}{(x - 2)(x + 2)} = \\dfrac{2x}{x - 2}$.",
-        "At $x = 6$ the simplified form has the value $\\dfrac{12}{4} = 3$."
+        "The two forms agree for every allowed $x$, so pick $x = 6$. The top is $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{2}{3}$ and the bottom is $\\dfrac{1}{4} - \\dfrac{1}{36} = \\dfrac{2}{9}$.",
+        "Dividing the top by the bottom gives the value $\\dfrac{2}{3} \\times \\dfrac{9}{2} = 3$.",
+        "The simplified form at $x = 6$ is $\\dfrac{6k}{4}$, so $\\dfrac{6k}{4} = 3$ and $k = 2$."
       ]
     }
   ],
@@ -64,6 +63,6 @@
     "simplify"
   ],
   "estimatedSeconds": 120,
-  "learningObjective": "Simplify and evaluate a complex fraction.",
+  "learningObjective": "Simplify a complex fraction.",
   "topic": "Complex fractions"
 }

@@ -8,13 +8,8 @@
   "prompt": "For $x \\ne 0$, simplify $\\dfrac{3x}{4} \\cdot \\dfrac{8}{9x}$. Give your answer as a fraction in simplest form.",
   "answerType": "fraction",
   "primaryAnswer": "2/3",
-  "alternativeAnswers": [
-    "24/36",
-    "6/9",
-    "4/6",
-    "8/12"
-  ],
-  "acceptanceMode": "normalized",
+  "alternativeAnswers": [],
+  "acceptanceMode": "exact",
   "hint": "Multiply the tops together and the bottoms together, and cancel factors that appear in both.",
   "hints": [
     {

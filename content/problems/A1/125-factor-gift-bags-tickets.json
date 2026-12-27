@@ -5,46 +5,46 @@
   "orderInUnit": 5,
   "standard": "A1.POLY.A.2",
   "difficulty": 2,
-  "prompt": "You have $6x + 12$ raffle tickets to split into identical gift bags with none left over. What is the GREATEST number of bags you can make?",
+  "prompt": "You have $6x$ red raffle tickets and $12$ blue ones to split into identical gift bags with none left over. What is the GREATEST number of bags that is sure to work, whatever whole number $x$ is?",
   "answerType": "numeric",
   "primaryAnswer": "6",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The number of bags must divide BOTH terms: $6x$ and $12$.",
+  "hint": "Identical bags must share out the red tickets evenly and the blue tickets evenly. So the number of bags has to divide both terms, $6x$ and $12$.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The number of bags must divide BOTH terms: $6x$ and $12$."
+      "text": "Identical bags must share out the red tickets evenly and the blue tickets evenly. So the number of bags has to divide both terms, $6x$ and $12$."
     },
     {
       "level": "guide",
-      "text": "The greatest number that divides $6$ and $12$ is the GCF."
+      "text": "Since $x$ could be any whole number, look for the greatest number that divides both $6$ and $12$. That is the greatest common factor of $6x + 12$."
     },
     {
       "level": "reveal",
-      "text": "GCF of $6x$ and $12$ is $6$: you can make $6$ bags, each holding $x + 2$ tickets."
+      "text": "The greatest common factor of $6x$ and $12$ is $6$, so you can make $6$ bags, each with $x$ red and $2$ blue tickets."
     }
   ],
   "explanation": [
-    "Identical bags with nothing left over means the number of bags must divide each term evenly.",
-    "The largest number that divides both $6x$ and $12$ is their greatest common factor, which is $6$.",
-    "Factoring gives $6x + 12 = 6(x + 2)$, so the greatest number of bags is $6$, each holding $x + 2$ tickets."
+    "Identical bags with nothing left over means the number of bags must divide the red tickets, $6x$, and the blue tickets, $12$.",
+    "We do not know $x$, so only the $6$ in $6x$ is certain to be there. The largest number that divides both $6x$ and $12$ for every $x$ is their greatest common factor, $6$.",
+    "Factoring gives $6x + 12 = 6(x + 2)$, so the answer is $6$ bags, and each one holds $x$ red and $2$ blue tickets."
   ],
   "alternativeExplanations": [
     {
       "title": "Test bag counts",
       "steps": [
-        "Test some bag counts: $12$ bags fails, because $12$ divides the $12$ but does not divide $6x$ evenly for every $x$.",
-        "Six bags works, since $6x \\div 6 = x$ and $12 \\div 6 = 2$, so each bag gets $x + 2$ tickets.",
-        "No number larger than $6$ divides both terms, so the greatest number of bags is $6$."
+        "Try $12$ bags. The blue tickets split evenly, but if $x = 1$ there are only $6$ red tickets, so $12$ bags is not sure to work.",
+        "Try $6$ bags. Each bag gets $6x \\div 6 = x$ red tickets and $12 \\div 6 = 2$ blue tickets, whatever $x$ is.",
+        "When $x = 1$ there are only $6$ red tickets, so no number of bags above $6$ can work every time. The answer is $6$."
       ]
     },
     {
       "title": "See it with a real x",
       "steps": [
-        "See it with a real value by supposing $x = 5$, which gives $30 + 12 = 42$ tickets.",
-        "With $6$ bags each one holds $42 \\div 6 = 7$ tickets, which is exactly $x + 2$.",
-        "The plan of $6$ bags with $x + 2$ tickets each works, so the answer is $6$."
+        "Suppose $x = 5$, so there are $30$ red tickets and $12$ blue tickets.",
+        "The factors of $12$ are $1, 2, 3, 4, 6$ and $12$, and the largest of these that also divides $30$ is $6$.",
+        "With $6$ bags, each one holds $30 \\div 6 = 5$ red and $12 \\div 6 = 2$ blue tickets, which matches $x$ red and $2$ blue. The answer is $6$."
       ]
     }
   ],

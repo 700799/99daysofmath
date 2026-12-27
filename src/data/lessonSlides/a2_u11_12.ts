@@ -100,7 +100,7 @@ const matrixSizeFig = (() => {
   b += text(340, 130, 'row 2,', { size: 11, fill: ROSE }) + text(340, 146, 'column 3', { size: 11, fill: ROSE });
   b += text(200, 196, 'size 2 × 3', { size: 16, fill: EMR });
   b += text(200, 222, 'rows first, then columns', { size: 12, op: 0.8 });
-  return art('A matrix with rows 2, 5, negative 1 and 0, 3, 4. The rows and columns are labelled, the entry 4 in row 2 and column 3 is circled, and the size is given as 2 by 3', b, 'Two rows and three columns: a 2 × 3 matrix.');
+  return art('A matrix with rows 2, 5, negative 1 and 0, 3, 4. The rows and columns are labeled, the entry 4 in row 2 and column 3 is circled, and the size is given as 2 by 3', b, 'Two rows and three columns: a 2 × 3 matrix.');
 })();
 
 /** The two diagonals of a 2 × 2 matrix and the determinant ad − bc. */
@@ -267,7 +267,7 @@ const jumpsFig = (() => {
   });
   b += text(200, 232, 'a₅ = 3 + 4 × 4 = 19', { size: 13, fill: EMR });
   b += text(200, 66, '4 jumps take you from term 1 to term 5', { size: 11, op: 0.8 });
-  return art('A number line with dots at 3, 7, 11, 15 and 19, labelled a1 to a5. Four equal arcs marked +4 join neighbours, and below is a5 = 3 + 4 times 4 = 19', b, 'Five terms, but only four jumps between them.');
+  return art('A number line with dots at 3, 7, 11, 15 and 19, labeled a1 to a5. Four equal arcs marked +4 join neighbors, and below is a5 = 3 + 4 times 4 = 19', b, 'Five terms, but only four jumps between them.');
 })();
 
 /** Bars 2, 6, 18, 54. */
@@ -327,7 +327,7 @@ const farTermFig = (() => {
   b += text(67, 80, '+3', { size: 11, fill: AMB }) + text(101, 80, '+3', { size: 11, fill: AMB });
   b += brace(50, 350, 168, '19 steps of +3 = 57', AMB);
   b += text(200, 228, 'a₂₀ = 5 + 57 = 62', { size: 14, fill: EMR });
-  return art('A number line that starts at 5, 8 and 11, labelled a1, a2 and a3, then skips ahead to 62, labelled a20. A brace under the line reads 19 steps of +3 = 57, and below is a20 = 5 + 57 = 62', b, 'Count the gaps, not the terms: 20 terms have 19 gaps.');
+  return art('A number line that starts at 5, 8 and 11, labeled a1, a2 and a3, then skips ahead to 62, labeled a20. A brace under the line reads 19 steps of +3 = 57, and below is a20 = 5 + 57 = 62', b, 'Count the gaps, not the terms: 20 terms have 19 gaps.');
 })();
 
 /** The parts of a sigma expression. */

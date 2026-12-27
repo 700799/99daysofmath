@@ -5,7 +5,7 @@
   "orderInUnit": 2,
   "standard": "A1.LIN.A.1",
   "difficulty": 1,
-  "prompt": "Your phone battery drops from $80\\%$ to $56\\%$ in $2$ hours. How many percent does it drop per hour?",
+  "prompt": "Your phone battery drops from $80\\%$ to $56\\%$ in $2$ hours. How many percent does it drop per hour? Give just the number, without a % sign.",
   "answerType": "numeric",
   "primaryAnswer": "12",
   "alternativeAnswers": [],

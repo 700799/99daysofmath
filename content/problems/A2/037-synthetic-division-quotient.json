@@ -10,7 +10,6 @@
   "primaryAnswer": "3",
   "alternativeAnswers": [
     "b = 3",
-    "3x",
     "3.0"
   ],
   "acceptanceMode": "normalized",

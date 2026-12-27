@@ -10,9 +10,9 @@ export const A2_LESSONS_U09_10: Lesson[] = [
     objective: 'Write, graph and use functions of the form y = a·b^x for growth, decay, interest and half-life.',
     concept: [
       'An EXPONENTIAL FUNCTION has the form y = a·b^x, with the input x in the exponent. The number a is the starting value (the output at x = 0, because b^0 = 1). The number b is the FACTOR: each time x goes up by 1, the output is multiplied by b. A linear function adds the same amount each step; an exponential function multiplies by the same amount each step.',
-      'If b > 1 the function GROWS. If 0 < b < 1 it DECAYS. Either way the graph passes through (0, a) and gets closer and closer to the line y = 0 without touching it. That line is the horizontal ASYMPTOTE. Adding a constant k to the function moves the asymptote to y = k.',
+      'Take a positive starting value a. If b > 1 the function GROWS. If 0 < b < 1 it DECAYS. Either way the graph passes through (0, a) and gets closer and closer to the line y = 0 without touching it. That line is the horizontal ASYMPTOTE. Adding a constant k to the function moves the asymptote to y = k.',
       'A PERCENT CHANGE is a multiplier. Growing by a rate r (as a decimal) means multiplying by 1 + r. Shrinking by r means multiplying by 1 − r. So 8% growth is ×1.08 and a 15% loss is ×0.85. After x periods the amount is a·(1 ± r)^x.',
-      'COMPOUND INTEREST adds interest to the balance n times a year: A = P(1 + r/n)^(nt). As n grows without end, the yearly factor (1 + 1/n)^n approaches the number e ≈ 2.718, and the formula becomes CONTINUOUS growth: A = P·e^(rt).',
+      'COMPOUND INTEREST adds interest to the balance n times a year: A = P(1 + r/n)^(nt). At a rate of 100% the yearly factor is (1 + 1/n)^n. As n grows without end, it approaches the number e ≈ 2.718, and the formula becomes CONTINUOUS growth: A = P·e^(rt).',
       'A quantity with HALF-LIFE h is multiplied by ½ every h units of time: A = A₀·(½)^(t/h). A quantity with DOUBLING TIME d is multiplied by 2 every d units: A = A₀·2^(t/d). The exponent counts how many halvings or doublings have happened.',
     ],
     examples: [
@@ -39,7 +39,7 @@ export const A2_LESSONS_U09_10: Lesson[] = [
       'To solve an EXPONENTIAL equation, write both sides with the same base and set the exponents equal, or take the log of both sides and bring the exponent down. To solve a LOG equation, combine the logs into one and rewrite it in exponential form. Then CHECK each answer: any value that makes a log input zero or negative must be rejected.',
     ],
     examples: [
-      { q: 'Evaluate log₂ 32 and log₃ (1/9).', steps: ['log₂ 32 asks: 2 to what power gives 32? Since 2⁵ = 32, the answer is 5.', 'log₃ (1/9) asks: 3 to what power gives 1/9? Since 3² = 9, a reciprocal needs a negative exponent.', '3^(−2) = 1/9, so log₃ (1/9) = −2.'], answer: '5 and −2' },
+      { q: 'Evaluate log₂ 32 and log₅ (1/25).', steps: ['log₂ 32 asks: 2 to what power gives 32? Since 2⁵ = 32, the answer is 5.', 'log₅ (1/25) asks: 5 to what power gives 1/25? Since 5² = 25, a reciprocal needs a negative exponent.', '5^(−2) = 1/25, so log₅ (1/25) = −2.'], answer: '5 and −2' },
       { q: 'Evaluate log₆ 4 + log₆ 9 without a calculator.', steps: ['A sum of logs with the same base is the log of the product: log₆ (4 × 9).', 'The product is 36, so the expression is log₆ 36.', '6² = 36, so log₆ 36 = 2.'], answer: '2' },
       { q: 'Solve log₂ x + log₂ (x − 2) = 3.', steps: ['Combine with the product property: log₂ [x(x − 2)] = 3.', 'Rewrite in exponential form: x(x − 2) = 2³ = 8, so x² − 2x − 8 = 0.', 'Factor: (x − 4)(x + 2) = 0, so x = 4 or x = −2.', 'Check the domain: x = −2 makes log₂ x undefined, so reject it. x = 4 gives 2 + 1 = 3, which works.'], answer: 'x = 4' },
     ],

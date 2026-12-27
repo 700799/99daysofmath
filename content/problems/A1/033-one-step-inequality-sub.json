@@ -5,7 +5,7 @@
   "orderInUnit": 3,
   "standard": "A1.INEQ.A.1",
   "difficulty": 1,
-  "prompt": "Solve the inequality $x - 3 \\ge 2$. Write your answer like \"x >= 5\".",
+  "prompt": "Solve the inequality $x - 3 \\ge 2$. Type it with $x$ first, in a form like \"x < 12\" (that is only an example, not the answer).",
   "answerType": "short-text",
   "primaryAnswer": "x >= 5",
   "alternativeAnswers": [

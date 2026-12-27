@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "A1.FUN.A.1",
   "difficulty": 3,
-  "prompt": "Your quiz score is $f(q) = 4q$ points, and the quiz has at most $10$ questions ($q$ can be $0$ to $10$). What is the LARGEST output in the range?",
+  "prompt": "Your quiz score for $q$ correct answers is $f(q) = 4q$ points. The quiz has $10$ questions, so $q$ can be any whole number from $0$ to $10$. What is the LARGEST output in the range?",
   "answerType": "numeric",
   "primaryAnswer": "40",
   "alternativeAnswers": [],
@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Check the ends: $q = 0$ gives $0$ points and $q = 10$ gives $40$ points. The range is everything the machine CAN output between those."
+      "text": "Shrink the quiz to $3$ questions. The inputs $0, 1, 2, 3$ give the outputs $0, 4, 8, 12$, so the largest output is $12$. Which input made it?"
     },
     {
       "level": "guide",

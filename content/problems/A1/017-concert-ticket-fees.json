@@ -10,11 +10,11 @@
   "primaryAnswer": "45",
   "alternativeAnswers": [],
   "acceptanceMode": "normalized",
-  "hint": "The fee was added after the two tickets were counted. Remove the last thing that was done first.",
+  "hint": "The fee was added after the two tickets were counted. Undo the most recent step before you undo the earlier one.",
   "hints": [
     {
       "level": "nudge",
-      "text": "The fee was added after the two tickets were counted. Remove the last thing that was done first."
+      "text": "The fee was added after the two tickets were counted. Undo the most recent step before you undo the earlier one."
     },
     {
       "level": "guide",

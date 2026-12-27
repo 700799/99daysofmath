@@ -9,11 +9,11 @@ export const PC_LESSONS_U01_04: Lesson[] = [
     domain: 'PC', unit: 1, title: 'Functions & transformations',
     objective: 'Slide, stretch, and flip parent graphs.',
     concept: [
-      'A graph is a STICKER on a window: you can slide it, stretch it, or flip it, but its shape stays the same.',
-      'The PARENT FUNCTIONS are the plain stickers: the line y = x, the parabola y = x², the V of y = |x|, and the curve y = √x.',
+      'A graph is a STICKER on a window: slides and flips keep its shape exactly, and a stretch makes it taller or flatter.',
+      'The PARENT FUNCTIONS are the plain stickers: the line y = x, the parabola y = x², the V of y = |x|, and the curve y = √x (which needs x to be 0 or more).',
       'OUTSIDE the function moves it up and down: f(x) + k slides the graph UP k units.',
       'INSIDE the function moves it left and right: f(x − h) slides the graph RIGHT h units — minus moves RIGHT, the sneaky one.',
-      'A number in front STRETCHES: a·f(x) multiplies every height by a, so the graph gets taller and skinnier.',
+      'A number in front STRETCHES: a·f(x) multiplies every height by a. If a is bigger than 1 the graph gets taller, and if a is between 0 and 1 it gets flatter.',
       'A minus in front FLIPS: −f(x) turns the whole sticker upside down over the x-axis.',
     ],
     examples: [
@@ -41,6 +41,7 @@ export const PC_LESSONS_U01_04: Lesson[] = [
       'ORDER MATTERS: f(g(x)) is usually NOT the same as g(f(x)).',
       'An INVERSE is the UNDO machine: swap x and y, then solve for y.',
       'Undo the steps in REVERSE order — socks then shoes, so shoes off then socks off.',
+      'Only a function that never repeats an output can be fully undone. y = x² sends both 3 and −3 to 9, so it has an inverse only if you keep just one half, such as x ≥ 0. Then the inverse is √x.',
     ],
     examples: [
       { q: 'f(x) = x + 4, g(x) = 3x. Find f(g(2)).', steps: ['Inside first: g(2) = 3 × 2 = 6.', 'Then f(6) = 6 + 4 = 10.'], answer: '10' },
@@ -93,8 +94,8 @@ export const PC_LESSONS_U01_04: Lesson[] = [
       'A RATIONAL FUNCTION is just one polynomial sitting on top of another, like a big fraction.',
       'ZEROS come from the TOP: a fraction equals zero only when its numerator equals zero.',
       'VERTICAL ASYMPTOTES come from the BOTTOM: you can never divide by zero, so the graph RUNS AWAY from that line.',
-      'For a HORIZONTAL ASYMPTOTE, compare degrees: bottom bigger → y = 0; degrees tied → divide the leading coefficients; top bigger → no horizontal asymptote.',
-      'A HOLE appears where a factor cancels from both top and bottom — one single missing dot, not a runaway line.',
+      'For a HORIZONTAL ASYMPTOTE, compare degrees: bottom bigger → y = 0; degrees tied → divide the leading coefficients; top bigger → no horizontal asymptote. This describes the far ends only, so the graph may cross that line in the middle.',
+      'A HOLE appears where a factor of the bottom cancels completely with the top — one single missing dot, not a runaway line. The x-value is still not allowed.',
       'Always CANCEL first, then decide which bad x-values are holes and which are asymptotes.',
     ],
     examples: [

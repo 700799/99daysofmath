@@ -36,7 +36,7 @@
   ],
   "explanation": [
     "The daily numbers are $3, 9, 27, \\dots$, a geometric sequence with $a_1 = 3$ and $r = 3$.",
-    "The sum of six terms is $S_6 = \\frac{3(3^6 - 1)}{3 - 1}$, and $3^6 = 729$.",
+    "The sum of six terms is $S_6 = \\frac{3(3^6 - 1)}{3 - 1}$, and $3^6 = 729$. Writing it as $\\frac{3(1 - 3^6)}{1 - 3}$ gives the same value, because both signs flip.",
     "This simplifies to $\\frac{3 \\times 728}{2} = 3 \\times 364 = 1092$, so $1092$ people have shared it."
   ],
   "alternativeExplanations": [

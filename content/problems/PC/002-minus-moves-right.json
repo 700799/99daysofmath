@@ -26,8 +26,8 @@
     }
   ],
   "explanation": [
-    "In $f(x - h)$, the graph slides sideways by $h$.",
-    "Here $h = 6$, and a MINUS inside moves the graph RIGHT.",
+    "A number inside with $x$ changes the input, so $f(x - h)$ slides the graph sideways by $h$.",
+    "Here $h = 6$. Now $x$ must be $6$ larger than before to give the same height, so every point moves RIGHT.",
     "So the parabola slides RIGHT $6$ units."
   ],
   "alternativeExplanations": [

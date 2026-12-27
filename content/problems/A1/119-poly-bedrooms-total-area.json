@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "A1.POLY.A.1",
   "difficulty": 3,
-  "prompt": "One bedroom has floor area $x^2 + 6x$ square feet, and a second bedroom has $2x^2 + 3x$ square feet. Write the total floor area of both bedrooms.",
+  "prompt": "One bedroom has floor area $x^2 + 6x$ square feet, and a second bedroom has $2x^2 + 3x$ square feet. Write the total floor area of both bedrooms in simplest form.",
   "answerType": "expression",
   "primaryAnswer": "3x^2 + 9x",
   "alternativeAnswers": [
@@ -54,7 +54,7 @@
       "steps": [
         "Check with $x = 10$: room one is $100 + 60 = 160$ square feet and room two is $200 + 30 = 230$ square feet, for a total of $390$.",
         "With the same value of $x$, the answer formula gives $3(100) + 9(10) = 300 + 90 = 390$.",
-        "The totals match, so $3x^2 + 9x$ is the correct sum."
+        "The totals match, which supports the sum $3x^2 + 9x$."
       ]
     }
   ],

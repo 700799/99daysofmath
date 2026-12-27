@@ -37,15 +37,15 @@
       "steps": [
         "Test the corner against Pythagoras first: 3² + 5² = 34, but 7² = 49.",
         "The far side came out LONGER than a right angle would allow, so the corner must be wider than 90°.",
-        "Only an obtuse answer makes sense, and 120° is obtuse — the computation just confirms your prediction."
+        "The gap tells you the cosine: $\\frac{34 - 49}{2 \\times 3 \\times 5} = \\frac{-15}{30} = -\\frac{1}{2}$. That is negative, as predicted, and the angle is $120^\\circ$."
       ]
     },
     {
-      "title": "Read the cosine backwards",
+      "title": "Extend a side to make right triangles",
       "steps": [
-        "You end up needing the angle whose cosine is −1/2.",
-        "Cosine is positive for sharp angles and negative for wide ones, so the answer is past 90°.",
-        "From the special-angle list, cos 60° = 1/2 and cos 120° = −1/2. The answer is 120°."
+        "Extend the side of $3$ past the wanted corner and drop a height $h$ from the far end of the side of $5$. Let $x$ be the extra length along the line.",
+        "Pythagoras gives $x^2 + h^2 = 25$ and $(3 + x)^2 + h^2 = 49$. Subtracting the first from the second leaves $9 + 6x = 24$, so $x = 2.5$.",
+        "In the small right triangle, $\\cos(\\text{outside angle}) = \\frac{2.5}{5} = \\frac{1}{2}$, so the outside angle is $60^\\circ$ and the angle inside is $180 - 60 = 120$ degrees."
       ]
     }
   ],

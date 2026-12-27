@@ -9,7 +9,6 @@
   "answerType": "numeric",
   "primaryAnswer": "7",
   "alternativeAnswers": [
-    "7i",
     "b = 7"
   ],
   "acceptanceMode": "normalized",

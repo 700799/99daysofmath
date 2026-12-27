@@ -37,15 +37,15 @@
       "steps": [
         "If the turn made a right angle, the distance home would be √281 ≈ 16.8 km.",
         "A 120° corner is WIDER than a right angle, so the two ends swing farther apart.",
-        "That is why the answer 19 is bigger than 16.8 — a wide corner always stretches the far side."
+        "That is why the answer $19$ is bigger than $16.8$. It must also be less than $5 + 16 = 21$ km, the length of the whole trip, and it is."
       ]
     },
     {
-      "title": "Check it against the limits",
+      "title": "Drop a line and use Pythagoras",
       "steps": [
-        "If the boat had turned all the way around (180°), it would sit 16 − 5 = 11 km away.",
-        "If it had never turned at all (0°), it would be 5 + 16 = 21 km away.",
-        "The real answer must land between 11 and 21, and 19 does — close to 21 because 120° is a gentle bend."
+        "Extend the $5$ km leg past the turning point. The $16$ km leg makes an angle of $180 - 120 = 60$ degrees with that extended line.",
+        "Split the $16$ km leg into two parts: $16\\cos 60^\\circ = 8$ km along the line, and $16\\sin 60^\\circ \\approx 13.86$ km away from it.",
+        "From start to finish the boat is $5 + 8 = 13$ km along and $13.86$ km across, so the distance squared is $169 + 192 = 361$, and the distance is $19$ km."
       ]
     }
   ],
@@ -56,7 +56,7 @@
   "estimatedSeconds": 60,
   "diagram": {
     "kind": "inline-svg",
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"55,200 305,200 260,152\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"43\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">start</text><text x=\"317\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">finish</text><text x=\"260\" y=\"142\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">turn</text><text x=\"306.4\" y=\"178.5\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">5 km</text><text x=\"133.8\" y=\"177.2\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">16 km</text><text x=\"164.6\" y=\"214.3\" font-size=\"14\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">?</text><path d=\"M 238.6 157 A 22 22 0 0 0 275 168.1\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.2\"/><text x=\"247.8\" y=\"197.2\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"middle\">120°</text></svg>",
-    "alt": "Triangle start, finish, turn with a = 5 km, b = 16 km, C = 120°, c = ?"
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 250\" role=\"img\" font-family=\"Nunito, ui-rounded, system-ui, sans-serif\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"55,200 305,200 260,152\" fill=\"#F59E0B22\" stroke=\"#F59E0B\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"43\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">finish</text><text x=\"317\" y=\"216\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">start</text><text x=\"260\" y=\"142\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\" opacity=\"0.85\">turn</text><text x=\"306.4\" y=\"178.5\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">5 km</text><text x=\"133.8\" y=\"177.2\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\" text-anchor=\"middle\">16 km</text><text x=\"164.6\" y=\"214.3\" font-size=\"14\" font-weight=\"700\" fill=\"#F43F5E\" text-anchor=\"middle\">?</text><path d=\"M 238.6 157 A 22 22 0 0 0 275 168.1\" fill=\"none\" stroke=\"#0EA5E9\" stroke-width=\"2.2\"/><text x=\"247.8\" y=\"197.2\" font-size=\"13\" font-weight=\"700\" fill=\"#0EA5E9\" text-anchor=\"middle\">120°</text></svg>",
+    "alt": "Triangle finish, start, turn with a = 5 km, b = 16 km, C = 120°, c = ?"
   }
 }

@@ -5,14 +5,12 @@
   "orderInUnit": 9,
   "standard": "A2.PROB.G.1",
   "difficulty": 3,
-  "prompt": "A bowl holds $6$ red apples and $4$ green apples. Two apples are taken at random, both at once. What is the probability that both are red? Give your answer as a fraction in lowest terms.",
+  "prompt": "A bowl holds $6$ red apples and $4$ green apples. Two apples are taken at random, both at once. What is the probability that both are red? Give your answer as a fraction.",
   "answerType": "fraction",
   "primaryAnswer": "1/3",
   "alternativeAnswers": [
     "15/45",
-    "30/90",
-    "0.333",
-    "0.3333"
+    "30/90"
   ],
   "acceptanceMode": "normalized",
   "hint": "Every pair of apples is equally likely, so compare the number of red pairs with the number of all pairs.",

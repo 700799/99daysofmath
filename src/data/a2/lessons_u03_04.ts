@@ -10,7 +10,7 @@ export const A2_LESSONS_U03_04: Lesson[] = [
     concept: [
       'No real number has a negative square, so x² = −1 has no real solution. The IMAGINARY UNIT i is a new number defined by i² = −1. With it, the square root of any negative number can be written: √(−9) = √9 × √(−1) = 3i.',
       'The powers of i repeat in a cycle of four: i¹ = i, i² = −1, i³ = −i, i⁴ = 1, and then the pattern starts again. To simplify a power of i, divide the exponent by 4 and keep only the remainder.',
-      'A COMPLEX NUMBER has the form a + bi, with a real part a and an imaginary part b. Add and subtract by combining real parts and imaginary parts separately. Multiply like two binomials, then replace i² with −1. On the COMPLEX PLANE, a + bi is the point a units across and b units up.',
+      'A COMPLEX NUMBER has the form a + bi, with a real part a and an imaginary part b. Add and subtract by combining real parts and imaginary parts separately. Multiply like two binomials, then replace i² with −1. On the COMPLEX PLANE, a + bi is the point a units across and b units up. Its distance from 0 is √(a² + b²), by the Pythagorean theorem.',
       'The CONJUGATE of a + bi is a − bi. Their product is a² + b², a real number. To divide by a complex number, multiply the top and the bottom by the conjugate of the bottom.',
       'Completing the square on ax² + bx + c = 0 gives the QUADRATIC FORMULA x = (−b ± √(b² − 4ac)) ÷ (2a). The DISCRIMINANT D = b² − 4ac tells the story before you solve: D > 0 means two real solutions, D = 0 means one real solution, and D < 0 means two complex solutions that are conjugates of each other.',
     ],
@@ -43,7 +43,7 @@ export const A2_LESSONS_U03_04: Lesson[] = [
       { q: 'Is x − 3 a factor of P(x) = x³ − 4x² + x + 6?', steps: ['By the factor theorem, x − 3 is a factor exactly when P(3) = 0.', 'P(3) = 27 − 36 + 3 + 6.', 'That is 0, so x − 3 is a factor. Dividing gives P(x) = (x − 3)(x² − x − 2).'], answer: 'Yes, because P(3) = 0' },
     ],
     practice: [
-      { q: 'Expand (3x − 5)². What is the coefficient of x in the result?', answers: ['-30', '−30', '-30x', '−30x'], steps: ['Use the pattern for the square of a difference, a² − 2ab + b².', 'Here a is 3x and b is 5 in that pattern.', 'The middle term is −2 × 3x × 5, which equals −30x.', 'So the coefficient of x in the result is −30.'] },
+      { q: 'Expand (2x − 7)². What is the coefficient of x in the result?', answers: ['-28', '−28'], steps: ['Use the pattern for the square of a difference, a² − 2ab + b².', 'Here a is 2x and b is 7 in that pattern.', 'The middle term is −2 × 2x × 7, which equals −28x.', 'So the coefficient of x in the result is −28.'] },
       { q: 'What is the remainder when x³ − 2x² + 4x − 1 is divided by x − 2?', answers: ['7', 'remainder 7', 'r = 7', 'r=7'], steps: ['The remainder theorem says the remainder equals P(2) for this divisor.', 'Substitute 2 for x in the polynomial to get the sum 8 − 8 + 8 − 1.', 'The first two numbers cancel and leave 8 − 1 behind.', 'So the remainder of this division is exactly 7.'] },
     ],
     watchOut: '(a + b)² is not a² + b². The two middle pieces, 2ab, are missing. In synthetic division, dividing by x + 3 means using −3, and every missing power needs a 0 in its place, so x³ − 8 is entered as 1, 0, 0, −8.',

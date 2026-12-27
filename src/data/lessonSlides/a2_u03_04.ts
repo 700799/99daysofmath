@@ -116,7 +116,7 @@ const discFig = (() => {
   b += text(80, 56, 'D > 0', { size: 15, fill: SKY }) + text(200, 56, 'D = 0', { size: 15, fill: EMR }) + text(320, 56, 'D < 0', { size: 15, fill: VIO });
   b += text(80, 214, 'crosses twice', { size: 11 }) + text(200, 214, 'touches once', { size: 11 }) + text(320, 214, 'never touches', { size: 11 });
   b += text(80, 234, '2 real', { size: 12, fill: SKY }) + text(200, 234, '1 real', { size: 12, fill: EMR }) + text(320, 234, '2 complex', { size: 12, fill: VIO });
-  return art('Three parabolas side by side. The first crosses the x-axis twice and is labelled D greater than 0. The second touches it once, D equals 0. The third floats above it, D less than 0', b, 'Each x-intercept is a real solution. No intercepts means the solutions are complex.');
+  return art('Three parabolas side by side. The first crosses the x-axis twice and is labeled D greater than 0. The second touches it once, D equals 0. The third floats above it, D less than 0', b, 'Each x-intercept is a real solution. No intercepts means the solutions are complex.');
 })();
 
 /** 2x² − 3x − 2 with its two real roots. */
@@ -230,7 +230,7 @@ const anatomyFig = (() => {
   b += arrow(120, 204, 280, 204, INK, 2);
   b += text(200, 196, 'highest power first', { size: 11, op: 0.75 });
   b += text(200, 234, 'degree = 3', { size: 14, fill: EMR });
-  return art('The polynomial 4 x cubed minus 2 x squared plus 7x minus 5 with each term in its own box, labelled power 3, power 2, power 1 and power 0. The first term has the leading coefficient 4 and the degree is 3', b, 'The degree is the highest power. The leading coefficient sits in front of it.');
+  return art('The polynomial 4 x cubed minus 2 x squared plus 7x minus 5 with each term in its own box, labeled power 3, power 2, power 1 and power 0. The first term has the leading coefficient 4 and the degree is 3', b, 'The degree is the highest power. The leading coefficient sits in front of it.');
 })();
 
 /** Like terms lined up in columns for a subtraction. */
@@ -373,7 +373,7 @@ const boxFig = (() => {
   b += text(196, 95, 'base area = ?', { size: 12, fill: EMR });
   b += text(200, 44, 'V = x³ + 6x² + 11x + 6', { size: 13 });
   b += text(200, 234, 'base area = V ÷ (x + 1)', { size: 13, fill: VIO });
-  return art('A box drawn in three dimensions. Its height is labelled x plus 1, its volume is x cubed plus 6 x squared plus 11x plus 6, and its base area is unknown', b, 'Dividing the volume by the height gives the area of the base.');
+  return art('A box drawn in three dimensions. Its height is labeled x plus 1, its volume is x cubed plus 6 x squared plus 11x plus 6, and its base area is unknown', b, 'Dividing the volume by the height gives the area of the base.');
 })();
 
 /** (x + 3)² with the two 3x strips that x² + 9 leaves out. */
@@ -444,7 +444,7 @@ const U3: LessonSlide[] = [
     },
     table: {
       head: ['Exponent ÷ 4 leaves', 'Power of i equals', 'Example'],
-      rows: [['remainder 1', 'i', 'i⁵ = i'], ['remainder 2', '−1', 'i¹⁰ = −1'], ['remainder 3', '−i', 'i²³ = −i'], ['remainder 0', '1', 'i¹² = 1']],
+      rows: [['remainder 1', 'i', 'i⁵ = i'], ['remainder 2', '−1', 'i⁶ = −1'], ['remainder 3', '−i', 'i²³ = −i'], ['remainder 0', '1', 'i¹² = 1']],
       mark: 2,
       note: 'Only the remainder matters, because every full group of four multiplies to 1.',
     },
@@ -466,7 +466,7 @@ const U3: LessonSlide[] = [
       ],
     },
     art: planeFig,
-    alt: { title: 'Like a street address', text: 'In a city laid out as a grid, an address such as 3 blocks east and 2 blocks north names one corner. You cannot trade east blocks for north blocks. A complex number works the same way. The real part says how far east to go and the imaginary part says how far north, and together they name exactly one point.' },
+    alt: { title: 'Like a street address', text: 'In a city laid out as a grid, an address such as 3 blocks east and 2 blocks north names one corner. You cannot trade east blocks for north blocks. A complex number works the same way. The real part says how far east to go and the imaginary part says how far north, and together they name exactly one point. The straight-line distance from 0 to that point comes from the Pythagorean theorem: for 3 + 2i it is √(3² + 2²) = √13.' },
   },
   {
     kind: 'example',
@@ -698,7 +698,7 @@ const U4: LessonSlide[] = [
       note: 'A constant such as 9 is a polynomial of degree 0.',
     },
     art: anatomyFig,
-    alt: { title: 'Like place value', text: 'A whole number such as 4275 is really 4 thousands plus 2 hundreds plus 7 tens plus 5 ones, written from the biggest place to the smallest. A polynomial in standard form does the same thing with powers of x in place of powers of ten. The degree plays the part of the number of digits.' },
+    alt: { title: 'Like place value', text: 'A whole number such as 4275 is really 4 thousands plus 2 hundreds plus 7 tens plus 5 ones, written from the biggest place to the smallest. A polynomial in standard form does the same thing with powers of x in place of powers of ten. The degree says how big the leading place is, the way thousands does in 4275.' },
   },
   {
     kind: 'example',

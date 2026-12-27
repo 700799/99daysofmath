@@ -5,7 +5,7 @@
   "orderInUnit": 6,
   "standard": "A1.POLY.A.2",
   "difficulty": 2,
-  "prompt": "A rectangular banner has area $x^2 + 7x + 12$ square feet. One side measures $(x + 3)$ feet. What is the length of the other side?",
+  "prompt": "A rectangular banner has area $x^2 + 7x + 12$ square feet. One side measures $(x + 3)$ feet. Factor to find the length of the other side, and write it as an expression in $x$.",
   "answerType": "expression",
   "primaryAnswer": "x + 4",
   "alternativeAnswers": [

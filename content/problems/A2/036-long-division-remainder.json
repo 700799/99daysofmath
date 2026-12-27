@@ -38,7 +38,7 @@
     {
       "title": "Substitute the zero of the divisor",
       "steps": [
-        "The divisor $2x + 3$ is zero when $x = -\\dfrac{3}{2}$, and the remainder equals the dividend at that value.",
+        "The dividend is $(2x + 3) \\times \\text{quotient} + \\text{remainder}$. At $x = -\\dfrac{3}{2}$ the divisor $2x + 3$ is zero, so only the remainder is left.",
         "Substituting that value into the dividend gives $6 \\times \\dfrac{9}{4} + 7 \\times \\left(-\\dfrac{3}{2}\\right) - 1 = 13.5 - 10.5 - 1$.",
         "That equals $2$, so the remainder is $2$."
       ]

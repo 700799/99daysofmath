@@ -5,7 +5,7 @@
   "orderInUnit": 5,
   "standard": "A1.POLY.A.1",
   "difficulty": 2,
-  "prompt": "Your phone case business brings in revenue of $3x^2 + 5x$ dollars and pays costs of $x^2 + 2x$ dollars. Write the profit: revenue minus cost.",
+  "prompt": "Your phone case business brings in revenue of $3x^2 + 5x$ dollars and pays costs of $x^2 + 2x$ dollars. Write the profit (revenue minus cost) in simplest form.",
   "answerType": "expression",
   "primaryAnswer": "2x^2 + 3x",
   "alternativeAnswers": [
@@ -49,7 +49,7 @@
       "steps": [
         "Try a sales number such as $x = 10$: revenue is $3(100) + 50 = 350$ dollars and cost is $100 + 20 = 120$ dollars.",
         "The profit for that case is $350 - 120 = 230$ dollars.",
-        "The formula $2x^2 + 3x$ gives $200 + 30 = 230$ as well, so it is correct."
+        "The formula $2x^2 + 3x$ gives $200 + 30 = 230$ as well, which supports the answer."
       ]
     }
   ],

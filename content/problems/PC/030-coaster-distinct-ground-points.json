@@ -5,7 +5,7 @@
   "orderInUnit": 10,
   "standard": "PC.POLY.A.1",
   "difficulty": 3,
-  "prompt": "A roller-coaster track is modeled by $h(x) = x(x - 4)^2(x - 9)$. At how many DIFFERENT $x$-values does the track touch or cross the ground?",
+  "prompt": "A roller-coaster track is modeled by $h(x) = -x(x - 4)^2(x - 9)$. At how many DIFFERENT $x$-values does the track touch or cross the ground?",
   "answerType": "numeric",
   "primaryAnswer": "3",
   "alternativeAnswers": [],
@@ -23,7 +23,7 @@
     },
     {
       "level": "guide",
-      "text": "The factors give $x = 0$, then $x = 4$ (from the squared factor, so it appears twice), and $x = 9$. Count the different values."
+      "text": "The minus sign adds no zeros. The factors give $x = 0$, then $x = 4$ (from the squared factor, so it appears twice), and $x = 9$. Count the different values."
     },
     {
       "level": "reveal",
@@ -31,7 +31,7 @@
     }
   ],
   "explanation": [
-    "Setting each factor to zero gives $x = 0$, $x = 4$, and $x = 9$.",
+    "The minus sign in front can never be zero, so set each factor to zero: $x = 0$, $x = 4$, and $x = 9$.",
     "The factor $(x - 4)$ appears twice, but $4$ is still one single spot on the track.",
     "So the track touches or crosses the ground at $3$ different $x$-values."
   ],
@@ -39,9 +39,9 @@
     {
       "title": "Walk the track",
       "steps": [
-        "At $x = 0$ the ride starts on the ground and crosses.",
+        "At $x = 0$ the track crosses the ground and starts to climb.",
         "At $x = 4$ it dips down, just kisses the ground, and bounces back up — one spot, not two.",
-        "At $x = 9$ it crosses again. Three spots total."
+        "At $x = 9$ it crosses the ground again on the way down. That is $3$ spots in total."
       ]
     }
   ],

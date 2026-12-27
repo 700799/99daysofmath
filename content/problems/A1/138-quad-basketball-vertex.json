@@ -19,7 +19,7 @@
     {
       "level": "nudge",
       "title": "🪜 Try a simpler one",
-      "text": "Read the vertex form: in $h = 9 - (t - 2)^2$, the squared part is never negative, so the biggest $h$ happens when it equals $0$."
+      "text": "Try $h = 5 - (t - 1)^2$ first. At $t = 1$ the square is $0$, so $h = 5$. At $t = 0$ or $t = 2$ the square is $1$, so $h$ is only $4$. The highest point comes when the square is $0$."
     },
     {
       "level": "guide",

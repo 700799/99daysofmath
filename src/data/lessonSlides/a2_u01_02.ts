@@ -138,7 +138,7 @@ const inverseFig = (() => {
   b += text(340, 100, 'swap x and y', { size: 12, fill: AMB });
   b += text(340, 120, '(2, 4) to (4, 2)', { size: 11, op: 0.8 });
   b += text(340, 200, 'x² uses x ≥ 0', { size: 11, op: 0.8 });
-  return art('The right half of the parabola y equals x squared and the curve y equals the square root of x, drawn as mirror images in the dashed line y equals x. The point 2, 4 on one reflects to the point 4, 2 on the other', b, 'Squaring (for x ≥ 0) and taking the square root are inverses.');
+  return art('The right half of the parabola y equals x squared and the curve y equals the square root of x, drawn as mirror images in the dashed line y equals x. The point 2, 4 on one reflects to the point 4, 2 on the other', b, 'Squaring (for x ≥ 0) and taking the square root are inverses. Without x ≥ 0, x² has no inverse function: 2 and −2 share the output 4.');
 })();
 
 /** √(x + 4) − 1 with its domain and range marked on the axes. */
@@ -316,7 +316,7 @@ const upDownFig = (() => {
   b += text(110, 50, 'a > 0', { size: 13, fill: SKY }) + text(290, 50, 'a < 0', { size: 13, fill: AMB });
   b += text(110, 216, 'minimum at (h, k)', { size: 11, fill: ROSE }) + text(290, 216, 'maximum at (h, k)', { size: 11, fill: ROSE });
   b += text(200, 244, 'dashed line: axis of symmetry x = h', { size: 11, op: 0.8 });
-  return art('Two parabolas. The left one opens upward with its vertex at the bottom, labelled a greater than 0 and minimum at h, k. The right one opens downward with its vertex at the top, labelled a less than 0 and maximum at h, k. A dashed vertical line through each vertex is the axis of symmetry', b, 'The vertex is the lowest point when a is positive and the highest when a is negative.');
+  return art('Two parabolas. The left one opens upward with its vertex at the bottom, labeled a greater than 0 and minimum at h, k. The right one opens downward with its vertex at the top, labeled a less than 0 and maximum at h, k. A dashed vertical line through each vertex is the axis of symmetry', b, 'The vertex is the lowest point when a is positive and the highest when a is negative.');
 })();
 
 /** The area model for x² + 2px: a square, two strips and the missing corner. */

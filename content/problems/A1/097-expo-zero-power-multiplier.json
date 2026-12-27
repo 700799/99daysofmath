@@ -43,7 +43,7 @@
       "title": "Use the quotient rule",
       "steps": [
         "Use the quotient rule: $4^2 \\div 4^2 = 4^{2-2} = 4^0$, because dividing powers subtracts the exponents.",
-        "Work out the same division with numbers: $16 \\div 16 = 1$, since any number divided by itself is $1$.",
+        "Work out the same division with numbers: $16 \\div 16 = 1$, since any nonzero number divided by itself is $1$.",
         "Both lines describe one calculation, so $4^0 = 1$."
       ]
     }

@@ -25,13 +25,13 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'Lines add, exponentials multiply',
-      body: 'A line grows by ADDING the same amount every step: 5, 10, 15, 20. An exponential grows by MULTIPLYING by the same number every step: 5, 10, 20, 40. That one difference is why exponentials start slow and then explode.',
+      body: 'A line grows by ADDING the same amount every step: 5, 10, 15, 20. An exponential grows by MULTIPLYING by the same number every step: 5, 10, 20, 40. That one difference is why a growing exponential starts slowly and then takes off.',
       compare: {
         cols: [
-          { title: 'Line: +5 each step', tex: 'y = 5x', lines: ['5, 10, 15, 20, 25', 'Same size step every time', 'A straight climb'], tone: 'accent' },
+          { title: 'Line: +5 each step', tex: 'y = 5 + 5x', lines: ['5, 10, 15, 20, 25', 'Same size step every time', 'A straight climb'], tone: 'accent' },
           { title: 'Exponential: ×2 each step', tex: 'y = 5 \\cdot 2^{x}', lines: ['5, 10, 20, 40, 80', 'Each step is bigger', 'A curve that takes off'], tone: 'ok' },
         ],
-        note: 'Both start at 5. By step 5 the line is at 25 and the exponential is at 160.',
+        note: 'Both start at 5 when x = 0. By step 5 the line is at 30 and the exponential is at 160.',
       },
       art: bars(
         [
@@ -45,7 +45,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'a is the start, b is the factor',
-      body: 'Every exponential is y = a · b^x, and each letter has one job. The number a is the START — what you have before any steps, at x = 0. The base b is the GROWTH FACTOR: what you multiply by at each step.',
+      body: 'Every exponential is y = a · b^x, and each letter has one job. The number a is the START — what you have before any steps, at x = 0. The base b is the GROWTH FACTOR: what you multiply by at each step. It must be positive, and it cannot be 1.',
       formula: {
         tex: 'y = 200 \\cdot 1.5^{x}',
         note: 'Read it left to right: begin at 200, multiply by 1.5 for every step x.',
@@ -90,7 +90,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
           'Green multiplies by 1.6 and takes off; rose multiplies by 0.6 and fades.',
         );
       })(),
-      why: 'Multiplying by a number bigger than 1 makes a quantity larger, and multiplying by a number between 0 and 1 makes it smaller: 100 × 2 = 200 but 100 × 0.8 = 80. Because the very same multiplication repeats at every step, the direction never flips. The amount keeps growing or keeps shrinking, forever.',
+      why: 'Multiplying by a number bigger than 1 makes a quantity larger, and multiplying by a number between 0 and 1 makes it smaller: 100 × 2 = 200 but 100 × 0.8 = 80. Because the very same multiplication repeats at every step, the direction never flips. A positive amount keeps growing or keeps shrinking, forever. A factor of exactly 1 would change nothing, so b = 1 is left out.',
     },
     {
       kind: 'concept',
@@ -339,7 +339,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
           { sym: 'x', means: 'the ANSWER — and it is always an exponent', tone: 'ok' },
         ],
       },
-      why: 'Exponentials and logs are one relationship written two ways: 2³ = 8 and log₂ 8 = 3 describe the very same fact. The log simply points at the exponent instead of at the answer. So whenever you see a log, the real question is a missing-exponent question, such as "2 multiplied by itself how many times makes 8?"',
+      why: 'Exponentials and logs are one relationship written two ways: 2³ = 8 and log₂ 8 = 3 describe the very same fact. The log simply points at the exponent instead of at the answer. So whenever you see a log, the real question is a missing-exponent question, such as "how many 2s multiply to make 8?" A positive base raised to any power is always positive, so you can only take the log of a positive number.',
     },
     {
       kind: 'concept',
@@ -358,7 +358,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
         b += ax.curve((x) => x, ROSE, 1.8, '5 4');
         b += text(ax.X(2.5), ax.Y(4.4), '2ˣ', { size: 13, fill: AMB });
         b += text(ax.X(4.2), ax.Y(1.1), 'log₂ x', { size: 13, fill: SKY });
-        b += text(ax.X(0.6), ax.Y(-1.7), 'y = x', { size: 11, fill: ROSE });
+        b += text(ax.X(4.5), ax.Y(3.7), 'y = x', { size: 11, fill: ROSE });
         return art('An exponential curve and a logarithm curve mirrored across the dashed line y equals x', b,
           'Fold the page along y = x and the two curves land on each other — that is what "undo" looks like.');
       })(),
@@ -371,7 +371,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
       art: funcGraph([{ f: (x) => Math.log2(x), label: 'y = log₂ x' }], { range: { x: [-1, 9], y: [-3, 4] }, points: [{ x: 2, y: 1, label: 'log 2 = 1' }, { x: 4, y: 2, label: 'log 4 = 2', color: SKY }, { x: 8, y: 3, label: 'log 8 = 3', color: VIO }], title: 'Doubling inside adds one outside', caption: 'Every time the input doubles, the log climbs by exactly one. Multiplication becomes addition.' }),
       formula: {
         tex: '\\log(AB) = \\log A + \\log B',
-        note: 'A hard multiplication inside turns into an easy addition outside. Division subtracts instead.',
+        note: 'True for positive A and B. A multiplication inside turns into an addition outside, and division subtracts instead.',
       },
       why: 'Multiplying powers of the same base adds their exponents: 2³ · 2⁴ = (2·2·2)(2·2·2·2) = 2⁷. A log reports exponents, so the log of a product is the sum of the logs, 3 + 4 = 7. Check: log₂ 8 + log₂ 16 = 3 + 4 = 7, and 8 × 16 = 128 = 2⁷.',
     },
@@ -392,7 +392,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
       steps: {
         steps: [
           { tex: '\\log_{2} 32 = x \\iff 2^{x} = 32', text: 'Turn the log into its question form. A log is an exponent, so log base 2 of 32 asks which power of 2 equals 32.' },
-          { tex: '2,\\ 4,\\ 8,\\ 16,\\ 32', text: 'Start at 2 and keep doubling until you land on 32. Writing the list out beats guessing, and it shows how many doublings it takes.' },
+          { tex: '2,\\ 4,\\ 8,\\ 16,\\ 32', text: 'Start at 2 and keep doubling until you land on 32. Writing the list out beats guessing, and each number in it uses one more factor of 2.' },
           { tex: '2^{5} = 32', text: 'Count the numbers in your list: five. Each one is one more factor of 2, so the exponent is the count of 2s multiplied.' },
         ],
         answer: '\\log_{2} 32 = 5',
@@ -434,7 +434,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'example',
       head: 'Use the product rule',
-      body: 'You are told log 2 = 0.301 and log 5 = 0.699. Find log 10 without a calculator.',
+      body: 'You are told log 2 = 0.301 and log 5 = 0.699, rounded to three places. Find log 10 without a calculator.',
       steps: {
         steps: [
           { tex: '10 = 2 \\cdot 5', text: 'Split 10 into factors whose logs you already know. The problem gave you log 2 and log 5, so 2 times 5 is the clue.' },
@@ -476,7 +476,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: climb the scale one step',
-      body: 'On the Richter scale, how much stronger is a magnitude 7 quake than a magnitude 4? Walk up the scale one step at a time.',
+      body: 'On the Richter scale, how many times more does the ground shake in a magnitude 7 quake than in a magnitude 4? Walk up the scale one step at a time.',
       art: numberLine(4, 7, [
           { at: 4, label: '×1', color: SKY },
           { at: 5, label: '×10', color: AMB },
@@ -489,7 +489,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
           { tex: '\\times 10,\\ \\times 100,\\ \\times 1000', text: 'Each whole step up multiplies the shaking by 10. After one step it is 10 times, after two 10 × 10 = 100, after three 100 × 10 = 1000.' },
           { tex: '10^{3} = 1000', text: 'Three steps of times 10 is 10 to the third power. The number of steps becomes the exponent on 10, which is how a log scale works.' },
         ],
-        answer: '1000 \\text{ times stronger}',
+        answer: '1000 \\text{ times more shaking}',
       },
     },
     {
@@ -567,7 +567,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
       body: 'If you can write both sides as powers of the SAME base, the exponents must be equal. 2^x = 32 becomes 2^x = 2⁵, so x = 5 immediately. Hunt for a shared base before you reach for anything fancier.',
       formula: {
         tex: 'b^{m} = b^{n} \\ \\Rightarrow\\ m = n',
-        note: 'If the bases already match, the exponents have no choice but to match too.',
+        note: 'If the bases already match, the exponents must match too. This works for any positive base except 1.',
       },
       art: (() => {
         const ax = axes({ x: [0, 6], y: [0, 70] }, { ticks: { x: [1, 2, 3, 4, 5], y: [16, 32, 48, 64] }, grid: true, pad: 30 });
@@ -599,7 +599,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'Take the log to pull the exponent down',
-      body: 'When the bases refuse to match, take the log of both sides. The power rule lets the exponent slide down in front, where it becomes an ordinary number you can divide by. That is the log\'s superpower: it reaches up and grabs the exponent.',
+      body: 'When the bases refuse to match, take the log of both sides. The power rule lets the exponent slide down in front, where it is multiplied by an ordinary number. Divide by that number and x is alone. That is the log\'s superpower: it reaches up and grabs the exponent.',
       art: flow([{ label: 'Free the power first', color: SKY }, { label: 'Take the log of both sides', color: AMB }, { label: 'The exponent slides out front', color: EMR }, { label: 'Divide to finish', color: VIO }], { title: 'Four moves for any exponent' }),
       formula: {
         tex: 'b^{x} = N \\ \\Rightarrow\\ x = \\dfrac{\\log N}{\\log b}',
@@ -681,7 +681,12 @@ export const PC_SLIDES_U05_08: SlideBank = {
       kind: 'example',
       head: 'When will savings double?',
       body: 'Your savings double every 7 years and you have $2000. When do you reach $16,000?',
-      art: funcGraph([{ f: (x) => 100 * Math.pow(1.07, x), label: 'balance' }], { range: { x: [0, 14], y: [0, 260] }, hAsymptote: { at: 200, label: 'double' }, points: [{ x: 10, y: 197, label: '10 years' }], xLabel: 'years', yLabel: '$', title: '7% growth doubles in about 10 years', caption: 'Curved, not straight — each year earns interest on the interest before it.' }),
+      art: numberLine(0, 21, [
+          { at: 0, label: '$2000', color: SKY },
+          { at: 7, label: '$4000', color: AMB },
+          { at: 14, label: '$8000', color: AMB },
+          { at: 21, label: '$16,000', color: EMR },
+        ], { step: 7, title: 'years, one doubling every 7', caption: 'Three hops of ×2 at seven years each: 21 years.' }),
       steps: {
         steps: [
           { tex: '16{,}000 \\div 2000 = 8', text: 'Divide the target by the start to see how many times bigger the money must get. The ratio 8 does not depend on the dollar amounts.' },
@@ -725,7 +730,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
         ], { step: 4, title: 'hours, half gone every 4', caption: 'Four halvings at four hours each — sixteen hours.' }),
       steps: {
         steps: [
-          { tex: '400 \\div 25 = 16', text: 'Divide the start by the target to see how much must disappear. The dose must shrink to one sixteenth of its size.' },
+          { tex: '400 \\div 25 = 16', text: 'Divide the start by the target to see how many times smaller the dose must get. It must shrink to one sixteenth of its size.' },
           { tex: '16 = 2^{4}', text: 'Each halving cuts the amount by a factor of 2, so 16 is 2 × 2 × 2 × 2. That means four halvings are needed.' },
           { tex: '400 \\to 200 \\to 100 \\to 50 \\to 25', text: 'Check by halving one step at a time. You count four halvings, matching 16 = 2⁴.' },
           { tex: '4 \\cdot 4 = 16', text: 'Each halving takes 4 hours, so four halvings take 4 × 4 = 16 hours.' },
@@ -824,14 +829,14 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'SOH-CAH-TOA is the whole toolkit',
-      body: 'Sine = Opposite ÷ Hypotenuse. Cosine = Adjacent ÷ Hypotenuse. Tangent = Opposite ÷ Adjacent. Three ratios, and every right-triangle problem is one of them in disguise.',
+      body: 'Sine = Opposite ÷ Hypotenuse. Cosine = Adjacent ÷ Hypotenuse. Tangent = Opposite ÷ Adjacent. Whenever a right-triangle problem links two sides and an angle, one of these three ratios fits it.',
       why: 'A bigger or smaller right triangle with the same angle has the same shape, so its side ratios do not change. A 3-4-5 and a 6-8-10 both give opposite over hypotenuse of 0.6. Sine, cosine and tangent are names for those shape-fixed ratios, which is why one angle always gives one answer.',
     },
     {
       kind: 'concept',
       head: 'Triangles worth memorizing',
       body: 'The 3-4-5 triangle and its double, the 6-8-10, show up everywhere. The 45-45-90 has two equal legs, so its tangent is exactly 1. The 30-60-90 has its short leg exactly HALF the hypotenuse, so sin 30° = 1/2.',
-      art: rightTriangle({ opp: '1', adj: '√3', hyp: '2', angle: '30°', names: false, title: 'The 30-60-90 triangle', caption: 'Sides in the ratio 1 : √3 : 2. Recognise it and the ratios need no calculator.' }),
+      art: rightTriangle({ opp: '1', adj: '√3', hyp: '2', angle: '30°', shape: { opp: 1, adj: 1.732 }, names: false, title: 'The 30-60-90 triangle', caption: 'Sides in the ratio 1 : √3 : 2. Recognise it and the ratios need no calculator.' }),
       compare: {
         cols: [
           { title: '45-45-90', tex: '1 : 1 : \\sqrt{2}', lines: ['Two equal legs', 'Half a square'], tone: 'accent' },

@@ -5,7 +5,7 @@
   "orderInUnit": 9,
   "standard": "A2.FUN.C.2",
   "difficulty": 3,
-  "prompt": "Let $f(x) = \\dfrac{3x + 2}{4}$. Find $f^{-1}(1)$. Give your answer as a fraction in simplest form.",
+  "prompt": "Let $f(x) = \\dfrac{3x + 2}{4}$. Find $f^{-1}(1)$. Give your answer as a fraction.",
   "answerType": "fraction",
   "primaryAnswer": "2/3",
   "alternativeAnswers": [

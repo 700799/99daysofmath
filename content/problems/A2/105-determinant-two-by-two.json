@@ -34,11 +34,11 @@
   ],
   "alternativeExplanations": [
     {
-      "title": "Area of a parallelogram",
+      "title": "Check with the inverse pattern",
       "steps": [
-        "The determinant is the area of the parallelogram whose sides are the columns $(5, 3)$ and $(2, 4)$.",
-        "That parallelogram fits in a $7$ by $7$ box of area $49$, with corner pieces of total area $12 + 15 + 8 = 35$ left over.",
-        "The area is $49 - 35 = 14$, which matches the determinant $14$."
+        "Swap the main diagonal and change the other two signs to get $\\begin{bmatrix} 4 & -2 \\\\ -3 & 5 \\end{bmatrix}$, the matrix used to build the inverse.",
+        "Multiplying the original matrix by it gives the determinant in both main diagonal places and $0$ in the other two.",
+        "Row $1$ times column $1$ is $5(4) + 2(-3) = 14$, and row $2$ times column $2$ is $3(-2) + 4(5) = 14$, so the determinant is $14$."
       ]
     }
   ],

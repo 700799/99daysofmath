@@ -55,7 +55,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
           { title: 'Q2 · sine +', tex: '(-,\\,+)', lines: ['left and up'], tone: 'accent' },
           { title: 'Q3 · tan +', tex: '(-,\\,-)', lines: ['left and down'], tone: 'warn' },
         ],
-        note: 'The signs are just the signs of the coordinates — nothing new to memorize.',
+        note: 'Q4 is (+, −), right and down, so only cosine is positive there. The signs are just the signs of the coordinates.',
       },
     },
     {
@@ -168,7 +168,12 @@ export const PC_SLIDES_U09_11: SlideBank = {
         answer: '\\text{Quadrant 4: cos positive, sin negative}',
       },
     },
-    { kind: 'protip', head: 'Sketch the circle before you answer', body: 'A five-second doodle beats memorising a table. Draw a circle, mark right, top, left and bottom, then put your angle roughly where it belongs. You can now SEE whether the across value is negative and whether the height is above or below the middle.' },
+    { kind: 'protip', head: 'Sketch the circle before you answer', body: 'A five-second doodle beats memorising a table. Draw a circle, mark right, top, left and bottom, then put your angle roughly where it belongs. You can now SEE whether the across value is negative and whether the height is above or below the middle. The table holds the exact values worth knowing.',
+      table: {
+        head: ['angle', 'cos (across)', 'sin (up)'],
+        rows: [['0°', '1', '0'], ['30°', '√3/2 ≈ 0.866', '1/2'], ['45°', '√2/2 ≈ 0.707', '√2/2 ≈ 0.707'], ['60°', '1/2', '√3/2 ≈ 0.866'], ['90°', '0', '1']],
+        note: 'As the angle opens from 0° to 90°, the across value shrinks and the up value grows. 30° and 60° swap their pair.',
+      } },
     {
       kind: 'trap',
       head: 'Trap: cosine is not the height',
@@ -219,24 +224,25 @@ export const PC_SLIDES_U09_11: SlideBank = {
     {
       kind: 'concept',
       head: 'A sine graph is a wave',
-      body: 'Plot sine as the angle grows and you get a smooth wave that rises, falls, and repeats forever. Picture shaking one end of a jump rope, or the trace crawling across a heartbeat monitor. Nothing is ever new — the same shape keeps coming back.',
-      why: 'Plot the height of the tip as the hand turns. It climbs to 1 at the top, falls through 0 to −1 at the bottom, and climbs again. After a full turn 2π the hand is back where it started, so every height repeats and the graph must repeat too.',
+      body: 'Plot sine as the angle grows and you get a smooth wave that rises, falls, and repeats forever. Picture shaking one end of a jump rope, or the trace crawling across a heartbeat monitor. The cosine graph is the same wave, but it starts at its peak because cos 0° = 1.',
+      why: 'Plot the height of the tip as the hand turns. It climbs to 1 at the top, falls through 0 to −1 at the bottom, and climbs again. After a full turn 2π the hand is back where it started, so every height repeats and the graph must repeat too. Cosine is the across distance of the same tip. It begins at 1, so its wave is the sine wave slid a quarter turn to the left, with the same amplitude and period.',
       art: (() => {
         const ax = axes({ x: [0, 6.6], y: [-1.6, 1.6] }, { ticks: { y: [-1, 0, 1] }, grid: true, pad: 26 });
-        let b = ax.body + ax.curve((x) => Math.sin(x), AMB, 3);
+        let b = ax.body + ax.curve((x) => Math.sin(x), AMB, 3) + ax.curve((x) => Math.cos(x), SKY, 2.2, '5 4');
+        b += text(ax.X(2.45), ax.Y(0.82), 'sin', { size: 12, fill: AMB }) + text(ax.X(1.05), ax.Y(0.2), 'cos', { size: 12, fill: SKY });
         b += line(ax.X(0), ax.Y(1), ax.X(6.6), ax.Y(1), EMR, 1.8, '5 4');
         b += line(ax.X(0), ax.Y(-1), ax.X(6.6), ax.Y(-1), EMR, 1.8, '5 4');
         b += text(ax.X(1.6), ax.Y(1.35), 'max 1', { size: 12, fill: EMR });
         b += text(ax.X(4.7), ax.Y(-1.3), 'min −1', { size: 12, fill: EMR });
         b += text(W / 2, 16, 'one full wave = 2π', { size: 12, op: 0.7 });
-        return art('One period of a sine wave between dashed lines at plus one and minus one', b,
+        return art('One period of a sine wave and a dashed cosine wave between lines at plus one and minus one', b,
           'It rises, falls, and comes back — then does exactly the same thing again, for ever.');
       })(),
     },
     {
       kind: 'concept',
       head: 'Amplitude: how far it swings',
-      body: 'AMPLITUDE is how far the wave swings away from the middle. It is HALF the distance from the peak down to the trough, and in y = a·sin(x) + k it is simply the number a. Bigger a means a taller wave, not a longer one.',
+      body: 'AMPLITUDE is how far the wave swings away from the middle. It is HALF the distance from the peak down to the trough, and in y = a·sin(x) + k it is simply the number a (without its minus sign, if it has one). Bigger a means a taller wave, not a longer one.',
       why: 'Sine alone runs between −1 and 1, so the middle sits at 0 and the top is 1 above it. Multiplying every output by a scales each distance from the middle by a. A peak 1 above the middle becomes a above the middle, so a is the amplitude, and the total height is 2a.',
       formula: {
         tex: 'A = \\dfrac{\\text{max} - \\text{min}}{2}',
@@ -342,7 +348,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
         answer: '180^{\\circ}',
       },
 
-      art: funcGraph([{ f: (x) => Math.sin(2 * x), label: 'sin 2x: two waves' }, { f: (x) => Math.sin(x), label: 'sin x: one wave', color: SKY }], { range: { x: [0, 6.5], y: [-2, 2] }, xTickText: (v) => (v === 0 ? '0' : v === 3 ? 'π' : v === 6 ? '2π' : ''), title: 'The inside number squeezes it', caption: 'Doubling the input fits two complete waves where one used to go.' }),
+      art: funcGraph([{ f: (x) => Math.sin((2 * x * Math.PI) / 3), label: 'sin 2x: two waves' }, { f: (x) => Math.sin((x * Math.PI) / 3), label: 'sin x: one wave', color: SKY }], { range: { x: [0, 6.2], y: [-2, 2] }, xTickText: (v) => (v === 0 ? '0' : v === 3 ? 'π' : v === 6 ? '2π' : ''), title: 'The inside number squeezes it', caption: 'Doubling the input fits two complete waves where one used to go.' }),
       formula: {
         tex: '\\text{period} = \\dfrac{2\\pi}{B}',
         note: 'A bigger B squeezes more waves into the same space, so each one is shorter.',
@@ -411,7 +417,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
       kind: 'trap',
       head: 'Trap: amplitude is not the full height',
       body: 'Daylight runs from 16 hours down to 8 hours, so the amplitude is NOT 8. Amplitude is half the peak-to-trough gap: (16 − 8) ÷ 2 = 4 hours, around a midline of 12. Take the gap, then halve it — always.',
-      art: funcGraph([{ f: (x) => 2 * Math.sin(x), label: 'amplitude 2, height 4' }], { range: { x: [0, 6.5], y: [-3, 3] }, xTickText: (v) => (v === 0 ? '0' : v === 3 ? 'π' : v === 6 ? '2π' : ''), points: [{ x: 1.57, y: 2, label: 'top: 2' }, { x: 4.71, y: -2, label: 'bottom: −2', color: SKY }], title: 'Top to bottom is DOUBLE the amplitude', caption: 'The full swing here is 4, so the amplitude is 2. Halve the height to get it.' }),
+      art: funcGraph([{ f: (x) => 2 * Math.sin((x * Math.PI) / 3), label: 'amplitude 2, height 4' }], { range: { x: [0, 6.2], y: [-3, 3] }, xTickText: (v) => (v === 0 ? '0' : v === 3 ? 'π' : v === 6 ? '2π' : ''), points: [{ x: 1.5, y: 2, label: 'top: 2' }, { x: 4.5, y: -2, label: 'bottom: −2', color: SKY }], title: 'Top to bottom is DOUBLE the amplitude', caption: 'The full swing here is 4, so the amplitude is 2. Halve the height to get it.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: 'A = \\text{max} - \\text{min}', lines: ['Counts the whole swing', 'Twice too big'], tone: 'bad' },
@@ -433,7 +439,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: build the daylight model',
-      body: 'A town has 16 hours of daylight at midsummer and 8 at midwinter, on a 360-day cycle. Build a sine model of the hours of daylight.',
+      body: 'A town has 16 hours of daylight at midsummer and 8 at midwinter, on a cycle we round to 360 days. Build a sine model of the hours of daylight. Let x count the days, with one degree for each day, starting in spring when the day is 12 hours long.',
       steps: {
         steps: [
           { tex: 'k = \\dfrac{16 + 8}{2} = 12', text: 'The midline is the average of the highest and lowest values, which is the typical day length the year rocks about. Add 16 and 8, then halve to get 12 hours.' },
@@ -494,7 +500,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
       kind: 'concept',
       head: 'Tangent is sine over cosine',
       body: 'The identity tan θ = sin θ ÷ cos θ means tangent is height up divided by shadow across. That is rise over run, so tan θ is the SLOPE of the line from the centre out to the point. At 45° you rise 1 for every 1 you run, so tan 45° = 1.',
-      why: 'Slope is rise over run. The radius from the centre to the tip rises sin θ and runs cos θ, so its slope is sin θ ÷ cos θ, and that ratio is what we call tan θ. At 45° the rise and run are equal, so the slope is 1.',
+      why: 'Slope is rise over run. The radius from the centre to the tip rises sin θ and runs cos θ, so its slope is sin θ ÷ cos θ, and that ratio is what we call tan θ. At 45° the rise and run are equal, so the slope is 1. At 90° the run is 0, and you cannot divide by 0, so tan 90° does not exist.',
       formula: {
         tex: '\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}',
         note: 'Up divided by across — which is exactly the slope of the radius.',
@@ -504,8 +510,8 @@ export const PC_SLIDES_U09_11: SlideBank = {
     {
       kind: 'concept',
       head: 'Two answers in one turn',
-      body: 'A rotating platform passes each height twice per turn: once climbing and once falling. Trig equations behave the same way, so expect TWO answers between 0° and 360°. For sine the partner is 180° − θ; for tangent the partner is θ + 180°.',
-      why: 'Sine is the height of the tip, and a tip going round once passes each height between the top and bottom twice, once on the way up and once on the way down. The two spots are mirror images across the vertical axis, which gives 180° − θ. For example, 30° and 150° both have height 0.5.',
+      body: 'A rotating platform passes each height twice per turn: once climbing and once falling. Trig equations behave the same way, so expect TWO answers between 0° and 360°. For sine the partner is 180° − θ; for cosine it is 360° − θ; for tangent it is θ + 180°.',
+      why: 'Sine is the height of the tip, and a tip going round once passes each height between the top and bottom twice, once on the way up and once on the way down. The two spots are mirror images across the vertical axis, which gives 180° − θ. For example, 30° and 150° both have height 0.5. Only the very top (sine 1) and very bottom (sine −1) are reached once.',
       art: (() => {
         const ax = axes({ x: [0, 6.6], y: [-1.4, 1.4] }, { ticks: { y: [-1, 0, 1] }, grid: true, pad: 26 });
         let b = ax.body + ax.curve((x) => Math.sin(x), AMB, 3);
@@ -520,7 +526,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
     {
       kind: 'example',
       head: 'Check the identity with numbers',
-      body: 'Does sin²θ + cos²θ = 1 really hold for every angle? Test it on one angle where you know the exact values.',
+      body: 'The triangle picture showed why sin²θ + cos²θ = 1 holds for every angle. Now test it on one angle where you know the values.',
       steps: {
         steps: [
           { tex: '\\theta = 30^{\\circ}', text: 'Pick a friendly angle whose sine and cosine you know exactly. A test with easy numbers is simple to do by hand and shows the pattern.' },
@@ -582,7 +588,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
           { tex: '\\tan 45^{\\circ} = \\dfrac{\\sin 45^{\\circ}}{\\cos 45^{\\circ}}', text: 'Start from the definition, tangent is sine divided by cosine. It is the up value divided by the across value, the slope of the hand.' },
           { tex: '\\text{up} = \\text{across at } 45^{\\circ}', text: 'At 45° the hand is exactly halfway between pointing right and pointing up. So by symmetry it has gone as far up as it has gone across.' },
           { tex: '\\sin 45^{\\circ} = \\cos 45^{\\circ} = \\dfrac{\\sqrt2}{2} \\approx 0.707', text: 'The two legs are equal and the hypotenuse is 1, so each leg squared is 1/2. The leg is √(1/2) = √2/2, about 0.707.' },
-          { tex: '\\dfrac{\\sqrt2/2}{\\sqrt2/2} = 1', text: 'Dividing any nonzero number by itself gives 1. So the ugly square roots cancel and nothing is left.' },
+          { tex: '\\dfrac{\\sqrt2/2}{\\sqrt2/2} = 1', text: 'Dividing any nonzero number by itself gives 1. So the square roots cancel and the answer is exactly 1.' },
         ],
         answer: '\\tan 45^{\\circ} = 1',
       },
@@ -617,7 +623,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
         answer: '30^{\\circ}\\ \\text{and}\\ 150^{\\circ}',
       },
 
-      art: funcGraph([{ f: (x) => Math.sin(x), label: 'sin' }, { f: (x) => Math.cos(x), label: 'cos', color: SKY }], { range: { x: [0, 6.5], y: [-2, 2] }, xTickText: (v) => (v === 0 ? '0' : v === 3 ? 'π' : v === 6 ? '2π' : ''), title: 'Sine and cosine, a quarter turn apart', caption: 'Cosine is sine that started early. Their squares still add to 1 at every single point.' }),
+      art: funcGraph([{ f: (x) => Math.sin((x * Math.PI) / 6), label: 'y = sin θ' }, { f: () => 0.5, color: SKY, dash: '6 4' }], { range: { x: [0, 12], y: [-2, 2] }, xTickText: (v) => (v % 4 === 0 ? `${v * 30}°` : ''), xLabel: 'θ', points: [{ x: 1, y: 0.5, label: '30°' }, { x: 5, y: 0.5, label: '150°' }], title: 'The line y = 0.5 crosses the wave twice', caption: 'One crossing on the way up, one on the way down, and none in the lower half.' }),
     },
     {
       kind: 'example',
@@ -633,7 +639,7 @@ export const PC_SLIDES_U09_11: SlideBank = {
         answer: '30^{\\circ}\\ \\text{and}\\ 150^{\\circ}',
       },
     },
-    { kind: 'protip', head: 'Verify by plugging in a friendly angle', body: 'Not sure whether your simplifying step is legal? Test it at 30° or 45°, where you know the exact values. If both sides of your work give the same number, you are almost certainly right. If they disagree, you just caught your own mistake for free.' },
+    { kind: 'protip', head: 'Verify by plugging in a friendly angle', body: 'Not sure whether your simplifying step is legal? Test it at 30° and again at 60°, where you know the values. If both sides of your work agree both times, you are very likely right. Do not use only 45°, because sine and cosine are equal there and that can hide a mix-up. If they disagree, you just caught your own mistake for free.' },
     {
       kind: 'trap',
       head: 'Trap: stopping after one answer',

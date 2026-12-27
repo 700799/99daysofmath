@@ -48,8 +48,8 @@
     {
       "title": "⚠️ Dodge the trap",
       "steps": [
-        "Rushing to move terms across before tidying loses the −5: mixing 5x − 1 − 2x is where this one goes wrong.",
-        "Clean your own side first: 5(x − 1) − 2x = 3x − 5. Only THEN cross the river: 3x − 5 = 2x + 7 gives x = 12."
+        "The trap is writing 5(x − 1) as 5x − 1. The 5 must multiply the 1 as well, so the bracket opens to 5x − 5.",
+        "Tidy the left side with the correct −5: 5x − 5 − 2x = 3x − 5. Then 3x − 5 = 2x + 7 gives x = 12."
       ]
     }
   ],
