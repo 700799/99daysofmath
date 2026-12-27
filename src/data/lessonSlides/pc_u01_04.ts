@@ -1,5 +1,34 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, W, arrow, art, axes, dot, flow, funcGraph, line, machine, text } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, arrow, art, axes, boxLabel, circle, dot, funcGraph, line, path, rect, text } from '../slideArt';
+
+/** A number going through machines in a row: value, rule, value, rule, value. `back` draws it right to left. */
+function chainRow(y: number, vals: string[], rules: string[], back = false): string {
+  const vw = 48, rw = 86, gap = 18;
+  const total = vals.length * vw + rules.length * rw + (vals.length + rules.length - 1) * gap;
+  let left = (W - total) / 2;
+  let b = '';
+  const at = (w: number) => {
+    const x = back ? W - left - w : left;
+    left += w;
+    return x;
+  };
+  vals.forEach((v, i) => {
+    const col = i === 0 ? SKY : i === vals.length - 1 ? EMR : INK;
+    const x = at(vw);
+    b += rect(x, y - 20, vw, 40, col, col === INK ? 'none' : `${col}1e`, 2.2, 10) + boxLabel(x + vw / 2, y, v, vw - 6, { size: 17, fill: col });
+    if (i === rules.length) return;
+    const step = () => {
+      const x1 = back ? W - left - 2 : left + 2;
+      b += arrow(x1, y, back ? x1 - gap + 4 : x1 + gap - 4, y, INK, 2.2);
+      left += gap;
+    };
+    step();
+    const r = at(rw);
+    b += rect(r, y - 27, rw, 54, AMB, `${AMB}1e`, 2.6, 12) + boxLabel(r + rw / 2, y, rules[i], rw - 8, { size: 17, fill: AMB });
+    step();
+  });
+  return b;
+}
 
 // Precalculus slide decks, units 1-4.
 
@@ -12,7 +41,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       body: 'Today you will take a basic shape like y = x² and move it around the screen. Every shift, stretch, and flip follows one simple rule. Once you see it, you can graph a whole family without plotting points.',
       formula: {
         tex: 'y = a \\, f(x - h) + k',
-        note: 'One parent shape, four dials. Every graph this unit is this rule with numbers in it.',
+        note: 'One parent shape, three dials: h, k and a. Every graph in this unit is this rule with numbers in it.',
         parts: [
           { sym: 'h', means: 'slides it LEFT or RIGHT (inside the function)', tone: 'accent' },
           { sym: 'k', means: 'slides it UP or DOWN (outside the function)', tone: 'ok' },
@@ -24,7 +53,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
       kind: 'concept',
       head: 'Meet the parent functions',
       body: 'A few basic shapes do all the work: the line y = x, the parabola y = x², the V of y = |x|, and the curve y = √x. Every other graph in the family is one of these, slid, stretched or flipped. Learn the four plain shapes first.',
-      why: 'Each parent is just a rule that turns x into a height. For y = x the height equals x, for y = x² it is x times x, for y = |x| it is the distance from zero, and for y = √x it is the number, 0 or positive, that squares to x. That last rule only works when x is 0 or more, so its curve starts at (0, 0) and goes right. Different rules make different shapes, and every other graph in the family is one of these rules slightly changed.',
+      why: 'Each parent is a rule that turns x into a height. For y = x the height equals x. For y = x² it is x times x. For y = |x| it is the distance from zero. For y = √x it is the number, 0 or positive, that squares to x, so that curve starts at zero and only goes right. Different rules make different shapes.',
       art: (() => {
         const ax = axes({ x: [-3, 3], y: [-3, 5] }, { ticks: { x: [-2, 0, 2], y: [-2, 0, 2, 4] }, grid: true, pad: 30 });
         return art(
@@ -43,7 +72,26 @@ export const PC_SLIDES_U01_04: SlideBank = {
         );
       })(),
     },
-    { kind: 'concept', head: 'The graph is a sticker on a window', body: 'Picture the parent graph printed on a clear sticker. You can peel it up and press it down somewhere else, or stretch it taller, or flip it over. Sliding and flipping keep the shape exactly the same. Stretching keeps the same family but makes it taller or flatter.', why: 'Sliding a graph changes the coordinates of its points, not how the points sit relative to each other. If you add 3 to every height, every point rises by the same 3 together, so the distances between points stay exactly the same. A stretch is different: tripling every height moves a high point farther than a low one, so the graph really does get taller.' },
+    { kind: 'concept', head: 'The graph is a sticker on a window', body: 'Picture the parent graph printed on a clear sticker. You can peel it up and press it down somewhere else, or stretch it taller, or flip it over. Sliding and flipping keep the shape exactly the same. Stretching keeps the same family but makes it taller or flatter.', why: 'Sliding a graph changes the coordinates of its points, not how the points sit relative to each other. If you add 3 to every height, every point rises by the same 3 together, so the distances between points stay exactly the same. A stretch is different: tripling every height moves a high point farther than a low one, so the graph really does get taller.',
+      art: (() => {
+        const U = (cx: number, y0: number, k: number, half: number, col: string, dash?: string) => {
+          let d = '';
+          for (let i = 0; i <= 24; i++) {
+            const t = -half + (2 * half * i) / 24;
+            d += `${i ? 'L' : 'M'} ${(cx + t).toFixed(1)} ${(y0 - k * t * t).toFixed(1)} `;
+          }
+          return path(d, col, dash ? 2.2 : 3, 'none', dash);
+        };
+        let b = text(W / 2, 26, 'dashed: the parent y = x²', { size: 13 });
+        for (const x of [136, 264]) b += line(x, 46, x, 238, INK, 1, undefined, 0.25);
+        b += U(52, 170, 0.07, 34, INK, '5 4') + U(86, 134, 0.07, 34, SKY) + arrow(55, 167, 82, 138, SKY, 2.2);
+        b += U(200, 170, 0.07, 34, INK, '5 4') + U(200, 170, 0.21, 22, EMR);
+        b += U(330, 134, 0.07, 34, INK, '5 4') + U(330, 134, -0.07, 34, ROSE);
+        b += text(68, 206, 'slide', { size: 15, fill: SKY }) + text(200, 206, 'stretch', { size: 15, fill: EMR }) + text(330, 238, 'flip', { size: 15, fill: ROSE });
+        b += text(68, 226, 'same shape', { size: 12 }) + text(200, 226, 'taller', { size: 12 });
+        return art('Three small pictures of the parabola y = x squared: slid up and to the right, stretched taller, and flipped upside down, each beside its dashed parent', b, 'One sticker, three things you can do to it.');
+      })(),
+    },
     {
       kind: 'concept',
       head: 'Outside moves it up and down',
@@ -66,8 +114,9 @@ export const PC_SLIDES_U01_04: SlideBank = {
             arrow(ax.X(0), ax.Y(0.2), ax.X(0), ax.Y(2.8), EMR, 2.4) +
             dot(ax.X(0), ax.Y(0), 4.5, SKY) +
             dot(ax.X(0), ax.Y(3), 4.5, AMB) +
-            text(ax.X(1.1), ax.Y(3.2), '+3', { size: 13, fill: EMR }) +
-            text(ax.X(-1.9), ax.Y(6.4), 'y = x² + 3', { size: 12, fill: AMB }),
+            text(ax.X(0.12), ax.Y(1.5), '+3', { size: 15, fill: EMR, anchor: 'start' }) +
+            text(ax.X(-0.95), ax.Y(5.2), 'y = x² + 3', { size: 13, fill: AMB }) +
+            text(ax.X(1.85), ax.Y(1.6), 'y = x²', { size: 13, anchor: 'start' }),
           'Add outside and the whole sticker slides straight up.',
         );
       })(),
@@ -96,8 +145,9 @@ export const PC_SLIDES_U01_04: SlideBank = {
       art: (() => {
         const ax = axes({ x: [-5, 5], y: [-1, 7] }, { ticks: { x: [-4, -2, 0, 2, 4], y: [0, 2, 4, 6] }, grid: true, pad: 30 });
         return art(
-          'A parabola shifted two units left and the same parabola shifted two units right',
+          'A dashed parent parabola at zero, the same parabola shifted two units left and the same parabola shifted two units right',
           ax.body +
+            ax.curve((x) => x * x, INK, 2, '4 5') +
             ax.curve((x) => (x + 2) * (x + 2), ROSE, 2.8) +
             ax.curve((x) => (x - 2) * (x - 2), EMR, 2.8) +
             dot(ax.X(-2), ax.Y(0), 4.5, ROSE) +
@@ -105,7 +155,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
             text(ax.X(-3.4), ax.Y(5.4), '(x + 2)²', { size: 12, fill: ROSE }) +
             text(ax.X(3.4), ax.Y(5.4), '(x − 2)²', { size: 12, fill: EMR }) +
             text(W / 2, 18, 'the sign inside is a liar', { size: 12, op: 0.7 }),
-          'Plus inside goes left, minus inside goes right — the opposite of what it looks like.',
+          'Dashed is the parent y = x². Plus inside goes left, minus inside goes right.',
         );
       })(),
     },
@@ -206,14 +256,19 @@ export const PC_SLIDES_U01_04: SlideBank = {
         answer: '\\text{flipped over the } x\\text{-axis}',
       },
       art: (() => {
-        const ax = axes({ x: [-3, 3], y: [-6, 6] }, { ticks: { x: [-2, 0, 2], y: [-4, 0, 4] }, grid: true, pad: 30 });
+        const ax = axes({ x: [-3, 3], y: [-6, 6] }, { ticks: { x: [], y: [-4, 0, 4] }, grid: true, pad: 30 });
         return art(
-          'A parabola opening upward and its mirror image opening downward',
+          'A parabola opening upward and its mirror image opening downward, with the point (2, 4) landing on (2, −4)',
           ax.body +
             ax.curve((x) => x * x, AMB, 2.8) +
             ax.curve((x) => -x * x, ROSE, 2.8) +
-            text(ax.X(1.9), ax.Y(4.6), 'y = x²', { size: 12, fill: AMB }) +
-            text(ax.X(1.9), ax.Y(-4.6), 'y = −x²', { size: 12, fill: ROSE }) +
+            text(ax.X(1.25), ax.Y(4.6), 'y = x²', { size: 13, fill: AMB }) +
+            text(ax.X(1.25), ax.Y(-5), 'y = −x²', { size: 13, fill: ROSE }) +
+            line(ax.X(2), ax.Y(4), ax.X(2), ax.Y(-4), SKY, 2, '5 4') +
+            dot(ax.X(2), ax.Y(4), 4.5, SKY) +
+            dot(ax.X(2), ax.Y(-4), 4.5, SKY) +
+            text(ax.X(2.12), ax.Y(3.2), '(2, 4)', { size: 12, fill: SKY, anchor: 'start' }) +
+            text(ax.X(2.12), ax.Y(-3.8), '(2, −4)', { size: 12, fill: SKY, anchor: 'start' }) +
             text(W / 2, 18, 'a minus out front flips it', { size: 12, op: 0.7 }),
           'The minus reflects every point across the x-axis — smile becomes frown.',
         );
@@ -271,8 +326,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
       body: 'Students see y = (x − 5)² and slide the graph LEFT, because the sign says minus. It actually slides RIGHT 5. Check it by asking where the squared part equals zero: x − 5 = 0 means x = 5, over on the right side.',
       compare: {
         cols: [
-          { title: 'Looks like', tex: 'y = (x - 4)^{2}', lines: ['"minus, so left 4"', 'Wrong'], tone: 'bad' },
-          { title: 'Actually', tex: 'x - 4 = 0 \\Rightarrow x = 4', lines: ['Vertex at x = 4', 'Right 4'], tone: 'ok' },
+          { title: 'Looks like', tex: 'y = (x - 5)^{2}', lines: ['"minus, so left 5"', 'Wrong'], tone: 'bad' },
+          { title: 'Actually', tex: 'x - 5 = 0', lines: ['Vertex at x = 5', 'Right 5'], tone: 'ok' },
         ],
         note: 'Never read the sign. Solve for what makes the bracket zero — that is always the new x.',
       },
@@ -313,19 +368,24 @@ export const PC_SLIDES_U01_04: SlideBank = {
       kind: 'objective',
       head: 'Machines in a row, and how to undo them',
       body: 'Today you feed a number through two functions, one after the other. Then you learn to run the whole thing backwards. By the end you can chase a number forward through a chain and drag it back home.',
-      art: machine('x', 'f(x)', 'y', { title: 'a function is a machine', caption: 'One input goes in, the rule acts, one output comes out.' }),
+      art: art(
+        'Forward: 2 goes through add 3 to become 5, then through times 2 to become 10. Backward: 10 is divided by 2 to become 5, then 3 is subtracted to get 2 again',
+        text(W / 2, 40, 'forward', { size: 14, fill: VIO }) + chainRow(84, ['2', '5', '10'], ['+ 3', '× 2']) +
+          text(W / 2, 152, 'backward', { size: 14, fill: VIO }) + chainRow(196, ['10', '5', '2'], ['÷ 2', '− 3'], true),
+        'Two machines take 2 to 10. Undo them in reverse order and you are back at 2.',
+      ),
     },
     {
       kind: 'concept',
       head: 'A function is a machine',
-      body: 'A function takes a number in, does a job, and drops a new number out. The rule f(x) = x + 4 is a machine that adds 4 to whatever you feed it. Nothing mysterious — put a number in the hopper, catch what falls out.',
+      body: 'A function takes a number in, does a job, and drops a new number out. The rule f(x) = x + 4 is a machine that adds 4 to whatever you feed it. Put a number in, catch what falls out.',
       why: 'A function must give exactly one output for each input, or it would not be a reliable machine. With f(x) = x + 4, putting in 3 always gives 7 and never anything else. That reliability is what lets us chain machines together and run them backwards later.',
       formula: {
-        tex: 'f(x) = 3x + 1',
-        note: 'Whatever lands in the brackets is what x becomes — a number, a letter, another machine.',
+        tex: 'f(x) = x + 4',
+        note: 'Whatever sits in the brackets takes the place of x: f(3) = 3 + 4 = 7.',
         parts: [
           { sym: 'x', means: 'the input — what you feed it', tone: 'accent' },
-          { sym: 'f', means: 'the rule — triple it, then add one', tone: 'warn' },
+          { sym: 'f', means: 'the rule — add four', tone: 'warn' },
           { sym: 'f(x)', means: 'the output — what falls out the other end', tone: 'ok' },
         ],
       },
@@ -333,9 +393,15 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'Composition = two machines in a row',
-      body: 'In f(g(x)), the output of machine g becomes the input of machine f. The INSIDE machine always runs FIRST, just like nested boxes: you open the small box before the big one. Work inside-out, every single time.',
-      why: 'The output of g is just a number, and f is ready to accept any number, so g\'s answer can be dropped straight into f. But f cannot start until it has its input, which is g\'s answer. So g must finish first. Check with g(x) = x + 1 and f(x) = 2x: g(3) = 4, then f(4) = 8.',
-      art: machine('x', 'g then f', 'f(g(x))', { title: 'two machines bolted together', caption: 'The output of the first becomes the input of the second.' }),
+      body: 'In f(g(x)), the output of machine g becomes the input of machine f. The INSIDE machine always runs FIRST. Here g(x) = x + 1 and f(x) = 2x, so f(g(3)) runs g on 3, then f on the result.',
+      why: 'The output of g is just a number, and f is ready to accept any number, so g\'s answer can be dropped straight into f. But f cannot start until it has its input, which is g\'s answer. So g must finish first, even though f is written first. It is like brackets in arithmetic: the inside gets worked out before anything outside can use it.',
+      art: art(
+        'Machine g adds 1 and turns 3 into 4, then machine f doubles the 4 to give 8',
+        text(W / 2, 48, 'f(g(3)) = 8', { size: 18, fill: VIO }) + chainRow(136, ['3', '4', '8'], ['+ 1', '× 2']) +
+          text(133, 94, 'g runs first', { size: 13, fill: AMB }) + text(267, 94, 'then f', { size: 13, fill: AMB }) +
+          text(W / 2, 196, 'out of g, into f', { size: 13 }) + arrow(W / 2, 182, W / 2, 162, INK, 2),
+        'The output of the first becomes the input of the second.',
+      ),
       formula: {
         tex: 'f(g(x)) \\quad \\text{— innermost first}',
         note: 'Work from the inside out, exactly like brackets in arithmetic.',
@@ -344,8 +410,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'Order changes the answer',
-      body: 'f(g(x)) and g(f(x)) use the same two machines but in opposite orders, and they usually give different answers. Putting on socks then shoes is not the same as shoes then socks. Always read which function is on the inside.',
-      why: 'Take f(x) = 3x + 1 and g(x) = 2x + 1, the pair used in the two boxes. Running g first gives f(g(x)) = 3(2x + 1) + 1 = 6x + 4, but running f first gives g(f(x)) = 2(3x + 1) + 1 = 6x + 3. The extra +1 gets multiplied by a different number depending on the order, so the two answers differ.',
+      body: 'Take f(x) = 3x + 1 and g(x) = 2x + 1. Start both chains with 2. Putting g inside gives 16, but putting f inside gives 15. Always read which function is on the inside.',
+      why: 'Each machine here multiplies and then adds 1. Whatever the first machine adds gets multiplied by the second one. When g goes first, its extra 1 is tripled by f, so it counts as 3. When f goes first, its extra 1 is only doubled by g, so it counts as 2. That is the difference between 16 and 15.',
       compare: {
         cols: [
           { title: 'f(g(2))', tex: 'g \\text{ first}', lines: ['g(2) = 5', 'f(5) = 16'], tone: 'accent' },
@@ -357,9 +423,14 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'An inverse is the UNDO machine',
-      body: 'The inverse f⁻¹ takes an output and hands you back the original input. To find its rule, swap x and y and then solve for y. If f adds 9, then f⁻¹ subtracts 9 — the two machines cancel each other out. A function can only be undone if it never gives the same output twice.',
-      why: 'If f turns an input x into an output y, the inverse has to turn that same y back into x, so it is the steps of f done in reverse. Swapping x and y in the equation is exactly that role reversal. Check: f(x) = x + 9 sends 5 to 14, and the inverse subtracts 9 to send 14 back to 5. A rule like y = x² sends both 3 and −3 to 9, so 9 has no single way home. Keep only x ≥ 0 and the inverse is √x.',
-      art: machine('y', 'f⁻¹', 'x', { title: 'the undo machine', caption: 'The inverse runs the same steps backwards, in the opposite order.' }),
+      body: 'The inverse f⁻¹ takes an output and hands you back the original input. To find its rule, swap x and y and then solve for y. If f adds 9, then f⁻¹ subtracts 9.',
+      why: 'If f turns x into y, the inverse has to turn that same y back into x. Swapping the letters says exactly that: the old output is the new input. This only works if f never gives the same output twice. The rule y = x² sends both 3 and −3 to 9, so 9 has no single way home. Keep only x ≥ 0 and the inverse is √x.',
+      art: art(
+        'Machine f adds 9 and turns 5 into 14. The inverse machine subtracts 9 and turns 14 back into 5',
+        text(W / 2, 40, 'f goes forward', { size: 14, fill: VIO }) + chainRow(84, ['5', '14'], ['+ 9']) +
+          text(W / 2, 152, 'f⁻¹ comes back', { size: 14, fill: VIO }) + chainRow(196, ['14', '5'], ['− 9'], true),
+        'Out with f, home with the inverse.',
+      ),
       formula: {
         tex: 'f^{-1}(f(x)) = x',
         note: 'Send a number through and straight back and you land exactly where you started.',
@@ -382,7 +453,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'example',
       head: 'Flip the order: g(f(2))',
-      body: 'Use the same machines, f(x) = x + 4 and g(x) = 3x, but in the opposite order. Find g(f(2)) and compare it with the last answer.',
+      body: 'Use the same machines, f(x) = x + 4 and g(x) = 3x, but in the opposite order. Find g(f(2)) and compare it with f(g(2)) = 10.',
       steps: {
         steps: [
           { tex: 'g(f(2))\\ \\to\\ f(2)\\ \\text{first}', text: 'Now f is the inside machine, because f(2) sits in the brackets of g. So f runs first this time.' },
@@ -420,7 +491,11 @@ export const PC_SLIDES_U01_04: SlideBank = {
         ],
         answer: '10',
       },
-      art: machine('2', '+3 → ×2', '10', { title: 'the chain, drawn', caption: 'Drawing the boxes makes the order impossible to get wrong.' }),
+      art: art(
+        'A chain of boxes: 2, then add 3, then 5, then times 2, then 10',
+        text(W / 2, 56, 'read it left to right', { size: 14, fill: VIO }) + chainRow(136, ['2', '5', '10'], ['+ 3', '× 2']),
+        'Drawing the boxes makes the order hard to get wrong.',
+      ),
     },
     {
       kind: 'example',
@@ -533,27 +608,42 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'objective',
       head: 'Read a polynomial like a map',
-      body: 'Today you look at a polynomial and predict its graph without plotting a single point. Two things tell the story: the degree and the factors. One decides where the arms point, the other decides where the graph meets the x-axis.',
-      art: flow([{ label: 'Degree sets the end behaviour', color: SKY }, { label: 'Factors give the zeros', color: AMB }, { label: 'Multiplicity says bounce or cross', color: EMR }], { title: 'What a polynomial graph tells you' }),
+      body: 'Today you look at a polynomial and predict its graph without plotting a single point. The degree tells you where the two far ends, called arms, point. The factors tell you where the graph meets the x-axis.',
+      art: (() => {
+        const ax = axes({ x: [-3.2, 2.8], y: [-6, 6] }, { pad: 34 });
+        return art(
+          'The curve y = (x + 2)(x − 1) squared: its left arm points down, its right arm points up, it crosses the x-axis at −2 and bounces off it at 1',
+          text(W / 2, 18, 'y = (x + 2)(x − 1)²', { size: 14, fill: VIO }) +
+            ax.body +
+            ax.curve((x) => (x + 2) * (x - 1) * (x - 1), AMB, 3) +
+            dot(ax.X(-2), ax.Y(0), 5.5, SKY) +
+            dot(ax.X(1), ax.Y(0), 5.5, EMR) +
+            text(ax.X(-1.85), ax.Y(-1.2), 'crosses at −2', { size: 13, fill: SKY, anchor: 'start' }) +
+            text(ax.X(1.1), ax.Y(-1.2), 'bounces at 1', { size: 13, fill: EMR }) +
+            text(ax.X(1.05), ax.Y(5), 'right arm up', { size: 13, fill: ROSE }) +
+            text(ax.X(-2.3), ax.Y(-5), 'left arm down', { size: 13, fill: ROSE, anchor: 'start' }),
+          'You will read all of this straight from the rule.',
+        );
+      })(),
     },
     {
       kind: 'concept',
       head: 'Degree and leading coefficient',
-      body: 'The DEGREE is the biggest exponent on x. The LEADING COEFFICIENT is the number sitting in front of that biggest term. For 4x³ − 2x + 7 the degree is 3 and the leading coefficient is 4. Those two numbers run the whole show.',
+      body: 'The DEGREE is the biggest exponent on x. The LEADING COEFFICIENT is the number sitting in front of that biggest term. For 4x³ − 2x + 7 the degree is 3 and the leading coefficient is 4. Those two numbers decide where the ends of the graph go.',
       why: 'For huge x the highest power swamps everything else. In 4x³ − 2x + 7 at x = 100, the 4x³ term is 4,000,000 while the −2x term is only −200 and the 7 is just 7. So the biggest power and the number in front of it decide the far-away behavior, and the smaller terms hardly matter there.',
       formula: {
-        tex: 'p(x) = 2x^{3} - 5x + 1',
-        note: 'Two numbers decide the whole shape before you plot a single point.',
+        tex: 'p(x) = 4x^{3} - 2x + 7',
+        note: 'Find the term with the biggest power. Both numbers come from it.',
         parts: [
           { sym: '3', means: 'the DEGREE — the highest power', tone: 'accent' },
-          { sym: '2', means: 'the LEADING COEFFICIENT — in front of that power', tone: 'ok' },
+          { sym: '4', means: 'the LEADING COEFFICIENT — in front of that power', tone: 'ok' },
         ],
       },
     },
     {
       kind: 'concept',
       head: 'End behavior: where the arms point',
-      body: 'The two far ends of a polynomial graph are its ARMS. An EVEN degree makes both arms point the same way; an ODD degree makes them point opposite ways. A positive leading coefficient throws the right arm UP, a negative one throws it DOWN.',
+      body: 'The far ends of the graph are its ARMS. An EVEN degree makes both point the same way. An ODD degree makes them point opposite ways. A positive leading coefficient sends the right arm UP, a negative one sends it DOWN.',
       why: 'At the far ends the leading term dominates. An even power gives a positive answer for big positive and big negative x, since (−10)⁴ = 10,000, so both arms match. An odd power keeps the sign, since (−10)³ = −1,000, so the arms split. A negative leading coefficient just flips every one of those signs.',
       compare: {
         cols: [
@@ -569,8 +659,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
           ax.body +
             ax.curve((x) => x * x, AMB, 2.8) +
             ax.curve((x) => x * x * x, SKY, 2.8) +
-            text(ax.X(-1.45), ax.Y(3.6), 'x² even', { size: 12, fill: AMB }) +
-            text(ax.X(1.5), ax.Y(-3.4), 'x³ odd', { size: 12, fill: SKY }),
+            text(ax.X(-1.35), ax.Y(3.4), 'x² even', { size: 13, fill: AMB }) +
+            text(ax.X(-1.35), ax.Y(-3.4), 'x³ odd', { size: 13, fill: SKY, anchor: 'start' }),
           'Even degree: the arms agree. Odd degree: they disagree.',
         );
       })(),
@@ -578,15 +668,15 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'Zeros hide inside the factors',
-      body: 'A product is zero only when one of its pieces is zero. So set each factor equal to zero to find the x-intercepts. Watch the sign flip: the factor (x − 5) hides the zero +5, and (x + 2) hides the zero −2.',
-      why: 'Multiplying by 0 gives 0, and a product of nonzero numbers is never 0. So (x − 5)(x + 2) can only be 0 if one bracket is 0. The bracket x − 5 is 0 when x = 5, because 5 − 5 = 0. That is why the sign in the bracket is the opposite of the zero.',
-      art: funcGraph([{ f: (x) => (x + 2) * (x - 1) }], { range: { x: [-4, 3], y: [-5, 6] }, zeros: [{ at: -2, label: 'x = −2' }, { at: 1, label: 'x = 1' }], title: '(x + 2)(x − 1) crosses twice', caption: 'Each factor set to zero gives one crossing. The factors ARE the zeros.' }),
+      body: 'A product is zero only when one of its pieces is zero. So set each factor equal to zero to find where the graph meets the x-axis. Watch the sign flip: (x + 2) hides the zero −2, and (x − 1) hides the zero 1.',
+      why: 'Multiplying by 0 gives 0, and a product of nonzero numbers is never 0. So (x + 2)(x − 1) can only be 0 if one bracket is 0. The bracket x + 2 is 0 when x = −2, because −2 + 2 = 0. That is why the sign in the bracket is the opposite of the zero.',
+      art: funcGraph([{ f: (x) => (x + 2) * (x - 1) }], { range: { x: [-4, 3], y: [-5, 6] }, zeros: [{ at: -2, label: 'x = −2' }, { at: 1, label: 'x = 1' }], title: '(x + 2)(x − 1) crosses twice', caption: 'Each factor set to zero gives one crossing.' }),
       formula: {
-        tex: 'p(x) = (x - 2)(x + 3)',
+        tex: 'p(x) = (x + 2)(x - 1)',
         note: 'A product is zero only when one of its factors is zero — so set each bracket to 0.',
         parts: [
-          { sym: 'x - 2', means: 'zero when x = 2 — the graph crosses at 2', tone: 'ok' },
-          { sym: 'x + 3', means: 'zero when x = −3 — it crosses at −3', tone: 'accent' },
+          { sym: 'x + 2', means: 'zero when x = −2 — the graph crosses at −2', tone: 'ok' },
+          { sym: 'x - 1', means: 'zero when x = 1 — it crosses at 1', tone: 'accent' },
         ],
       },
     },
@@ -602,15 +692,15 @@ export const PC_SLIDES_U01_04: SlideBank = {
         ],
       },
       art: (() => {
-        const ax = axes({ x: [-1, 3], y: [-3, 4] }, { ticks: { x: [0, 1, 2], y: [-2, 0, 2] }, grid: true, pad: 30 });
+        const ax = axes({ x: [-1, 3], y: [-2, 4] }, { ticks: { x: [0, 1, 2], y: [-2, 0, 2] }, grid: true, pad: 30 });
         return art(
           'One curve crossing the x-axis at 1 and another touching it at 1 and turning back',
           ax.body +
-            ax.curve((x) => 2 * (x - 1), SKY, 2.8) +
-            ax.curve((x) => 2 * (x - 1) * (x - 1), ROSE, 2.8) +
+            ax.curve((x) => x - 1, SKY, 2.8) +
+            ax.curve((x) => (x - 1) * (x - 1), ROSE, 2.8) +
             dot(ax.X(1), ax.Y(0), 5, VIO) +
-            text(ax.X(2.3), ax.Y(2.7), 'crosses', { size: 12, fill: SKY }) +
-            text(ax.X(0.0), ax.Y(2.7), 'bounces', { size: 12, fill: ROSE }),
+            text(ax.X(1.75), ax.Y(-1.4), 'x − 1 crosses', { size: 13, fill: SKY }) +
+            text(ax.X(1.05), ax.Y(3.1), '(x − 1)² bounces', { size: 13, fill: ROSE }),
           'Both are zero at x = 1 — the power decides whether it goes through or turns around.',
         );
       })(),
@@ -626,7 +716,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
           { tex: '\\text{leading coefficient} = 4', text: 'The leading coefficient is the number in front of that biggest term. It is 4, and it is positive, so it does not flip anything.' },
           { tex: '\\text{odd degree},\\ a > 0', text: 'An odd degree means the arms point opposite ways, and a positive leading coefficient makes the right arm point up. So the left arm points down.' },
         ],
-        answer: '\\text{degree } 3,\\ \\text{leading coefficient } 4',
+        answer: '\\text{degree } 3,\\ \\text{leading coefficient } 4;\\ \\text{left arm down, right arm up}',
       },
     },
     {
@@ -703,6 +793,21 @@ export const PC_SLIDES_U01_04: SlideBank = {
         ],
         answer: '\\text{bounce at } 3,\\ \\text{cross at } -1',
       },
+      art: (() => {
+        const ax = axes({ x: [-2.4, 5], y: [-6, 12] }, { pad: 30 });
+        return art(
+          'The curve y = (x − 3) squared times (x + 1) passing through the x-axis at −1 and touching it at 3 before turning back up',
+          ax.body +
+            ax.curve((x) => (x - 3) * (x - 3) * (x + 1), AMB, 3) +
+            dot(ax.X(-1), ax.Y(0), 5.5, SKY) +
+            dot(ax.X(3), ax.Y(0), 5.5, ROSE) +
+            text(ax.X(-1.15), ax.Y(2), 'crosses', { size: 13, fill: SKY, anchor: 'end' }) +
+            text(ax.X(-0.85), ax.Y(-1.7), '−1', { size: 14, fill: SKY, anchor: 'start' }) +
+            text(ax.X(3), ax.Y(-1.6), '3', { size: 14, fill: ROSE }) +
+            text(ax.X(3), ax.Y(4.4), 'bounces', { size: 13, fill: ROSE }),
+          'Power 1 goes through the axis at −1. Power 2 turns back at 3.',
+        );
+      })(),
     },
     {
       kind: 'example',
@@ -747,8 +852,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
       body: 'The polynomial x(x − 4)²(x − 9) looks like it has four zeros because it has four factors. But (x − 4) appears twice and still marks only ONE spot on the axis. Count DIFFERENT x-values: 0, 4, and 9 — that is three.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '(x-2)^{2} \\to x = 2, 2', lines: ['Counts two zeros', 'Two dots on the axis'], tone: 'bad' },
-          { title: 'Right', tex: '(x-2)^{2} \\to x = 2', lines: ['One place on the graph', 'Multiplicity 2'], tone: 'ok' },
+          { title: 'Wrong', tex: '0,\\ 4,\\ 4,\\ 9', lines: ['Counts 4 twice', 'Says four spots'], tone: 'bad' },
+          { title: 'Right', tex: '0,\\ 4,\\ 9', lines: ['Three spots', 'It bounces at 4'], tone: 'ok' },
         ],
         note: 'A repeated factor is ONE x-intercept that behaves differently, not two intercepts.',
       },
@@ -788,8 +893,24 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'objective',
       head: 'Fractions of polynomials',
-      body: 'Today you graph functions that are one polynomial divided by another. These graphs have invisible lines they run away from and single missing dots. You will learn to spot both by looking at the top and the bottom separately.',
-      art: flow([{ label: 'Cancel shared factors first', color: SKY }, { label: 'Bottom zero: asymptote or hole', color: AMB }, { label: 'Compare degrees for the level', color: EMR }], { title: 'Reading a rational function' }),
+      body: 'Today you graph functions that are one polynomial divided by another. These graphs can have dashed guide lines, called asymptotes, and single missing dots, called holes. You will find both from the top and the bottom of the fraction.',
+      art: (() => {
+        const ax = axes({ x: [-6, 8], y: [-5, 7] }, { pad: 30 });
+        return art(
+          'A curve in two pieces with a dashed vertical asymptote, a dashed horizontal asymptote, one hole and one zero, each labeled',
+          ax.body +
+            line(ax.X(2), ax.Y(-5), ax.X(2), ax.Y(7), SKY, 2.2, '6 4') +
+            line(ax.X(-6), ax.Y(1), ax.X(8), ax.Y(1), EMR, 2.2, '6 4') +
+            ax.curve((x) => x / (x - 2), AMB, 3) +
+            circle(ax.X(-2), ax.Y(0.5), 5, ROSE, 'none', 2.6) +
+            dot(ax.X(0), ax.Y(0), 5, VIO) +
+            text(ax.X(2.3), ax.Y(-3.6), 'vertical asymptote', { size: 13, fill: SKY, anchor: 'start' }) +
+            text(ax.X(-6), ax.Y(1.7), 'horizontal asymptote', { size: 13, fill: EMR, anchor: 'start' }) +
+            text(ax.X(-2.6), ax.Y(-1.3), 'hole', { size: 13, fill: ROSE }) +
+            text(ax.X(-0.3), ax.Y(-1.3), 'zero', { size: 13, fill: VIO, anchor: 'end' }),
+          'Four things to find on a graph like this one.',
+        );
+      })(),
     },
     {
       kind: 'concept',
@@ -808,56 +929,58 @@ export const PC_SLIDES_U01_04: SlideBank = {
     {
       kind: 'concept',
       head: 'The line the graph runs away from',
-      body: 'You can never divide by zero. So wherever the bottom equals zero, the graph refuses to exist and instead shoots off toward infinity beside that spot. That invisible line is a VERTICAL ASYMPTOTE — the graph gets close forever and never touches.',
+      body: 'You can never divide by zero. So where the bottom is zero and the top is not, there is no point on the graph. Beside that spot the curve shoots far up or far down. The dashed line there is a VERTICAL ASYMPTOTE.',
       why: 'Look at 1 ÷ (x − 1) just to the right of x = 1. At x = 1.1 it gives 10, at x = 1.01 it gives 100, and at x = 1.001 it gives 1000. Dividing by a smaller and smaller number gives a bigger and bigger answer, and exactly at 0 there is no answer at all. So the graph shoots up beside the line without ever reaching it.',
       art: (() => {
         const ax = axes({ x: [-4, 4], y: [-5, 5] }, { ticks: { x: [-2, 0, 2], y: [-4, 0, 4] }, grid: true, pad: 30 });
         let b = ax.body + ax.curve((x) => 1 / (x - 1), AMB, 2.8);
         b += line(ax.X(1), ax.Y(-5), ax.X(1), ax.Y(5), ROSE, 2.4, '6 4');
-        b += text(ax.X(2.6), ax.Y(3.4), 'x = 1', { size: 12, fill: ROSE });
+        b += text(ax.X(1.15), ax.Y(-3.6), 'x = 1', { size: 14, fill: ROSE, anchor: 'start' });
+        b += text(ax.X(-3.9), ax.Y(1.2), 'y = 1/(x − 1)', { size: 13, fill: AMB, anchor: 'start' });
         b += text(W / 2, 18, 'the graph never touches it', { size: 12, op: 0.7 });
         return art('A hyperbola with a dashed vertical asymptote at x equals 1 that it never crosses', b,
           'At x = 1 the bottom is zero, so the graph dives down on the left of the line and shoots up on the right.');
       })(),
       formula: {
-        tex: 'q(x) = 0 \\ \\Rightarrow\\ \\text{vertical asymptote}',
-        note: 'Dividing by zero is the one thing arithmetic forbids — so the graph refuses to be there.',
+        tex: 'q(x) = 0,\\ p(x) \\ne 0 \\ \\Rightarrow\\ \\text{vertical asymptote}',
+        note: 'Bottom zero, top not zero: the graph breaks there.',
       },
     },
     {
       kind: 'concept',
       head: 'Horizontal asymptote: compare degrees',
-      body: 'Look far to the right and the graph often flattens toward a level line. If the bottom degree is bigger, that line is y = 0. If the degrees tie, divide the leading coefficients. If the top degree is bigger, there is no horizontal asymptote.',
-      why: 'For huge x only the highest powers matter. Try (3x) ÷ (2x + 1) at x = 1000: that is 3000 ÷ 2001, about 1.5, which is the ratio of the leading numbers 3 and 2. If the bottom grows faster the fraction shrinks toward 0, and if the top grows faster the fraction keeps growing in size, so there is no level line. This is only about the far ends: unlike a vertical asymptote, the graph may cross a horizontal one in the middle.',
+      body: 'Far to the right, many of these graphs flatten toward a level line. If the bottom degree is bigger, that line is y = 0. If the degrees tie, divide the leading coefficients. If the top degree is bigger, there is no such line.',
+      why: 'For huge x only the highest powers matter. Try (3x) ÷ (2x + 1) at x = 1000: that is 3000 ÷ 2001, about 1.5, which is the leading numbers 3 ÷ 2. If the bottom grows faster, the fraction shrinks toward 0. If the top grows faster, it keeps growing and never levels off. This is only about the far ends: the graph may cross a horizontal asymptote in the middle.',
       compare: {
         cols: [
           { title: 'Bottom wins', tex: '\\deg q > \\deg p', lines: ['y = 0', 'Fades to the axis'], tone: 'accent' },
           { title: 'A tie', tex: '\\deg q = \\deg p', lines: ['y = ratio of leads', 'Levels off'], tone: 'ok' },
           { title: 'Top wins', tex: '\\deg p > \\deg q', lines: ['No horizontal one', 'Runs away'], tone: 'warn' },
         ],
-        note: 'Three cases, and you settle them by comparing two exponents — no plotting needed.',
+        note: '"deg" is short for degree. p is the top of the fraction and q is the bottom.',
       },
       art: (() => {
-        const ax = axes({ x: [0.4, 9], y: [-0.4, 3.4] }, { ticks: { x: [2, 4, 6, 8], y: [0, 1, 2, 3] }, grid: true, pad: 30 });
+        const ax = axes({ x: [0, 9], y: [-0.4, 3.4] }, { ticks: { x: [2, 4, 6, 8], y: [0, 1, 2, 3] }, grid: true, pad: 30 });
         let b = ax.body + ax.curve((x) => (3 * x) / (2 * x + 1), AMB, 2.8);
-        b += line(ax.X(0.4), ax.Y(1.5), ax.X(9), ax.Y(1.5), EMR, 2.2, '6 4');
-        b += text(ax.X(6.4), ax.Y(2.2), 'y = 3/2', { size: 12, fill: EMR });
-        return art('A curve levelling off toward a dashed horizontal line at one and a half', b,
-          'Top and bottom tie in degree, so the graph settles on the ratio of the leading numbers.');
+        b += line(ax.X(0), ax.Y(1.5), ax.X(9), ax.Y(1.5), EMR, 2.2, '6 4');
+        b += text(ax.X(6.4), ax.Y(1.72), 'y = 3/2', { size: 14, fill: EMR });
+        b += text(ax.X(4.6), ax.Y(0.8), 'y = 3x/(2x + 1)', { size: 14, fill: AMB });
+        return art('A curve leveling off toward a dashed horizontal line at one and a half', b,
+          'The degrees tie at 1, so the graph settles on 3 ÷ 2.');
       })(),
     },
     {
       kind: 'concept',
       head: 'A hole is one missing dot',
-      body: 'If the SAME factor appears on top and bottom, it cancels. That x-value is still forbidden, but the graph does not run away there — it is a normal curve with one dot lifted out. That is a HOLE, and it is easy to miss. The factor must cancel completely: if a copy is still on the bottom, you still get an asymptote.',
-      why: 'Take (x − 2)(x + 3) ÷ (x − 2). For any x other than 2 the matching brackets cancel, leaving x + 3. At x = 2 you would be dividing by zero, so that one point is missing. Its neighbors, like x = 1.99 giving 4.99, still sit on the line y = x + 3, so you see a line with a single gap at (2, 5).',
-      art: funcGraph([{ f: (x) => x + 3 }], { range: { x: [-5, 4], y: [-3, 7] }, points: [{ x: 2, y: 5, label: 'hole at x = 2', hollow: true, color: ROSE }], title: 'A cancelled factor leaves a gap', caption: 'The curve is a perfectly ordinary line with exactly one point missing.' }),
+      body: 'If the SAME factor appears on top and bottom, it cancels. That x-value is still forbidden, but the graph does not run away there. It is a normal curve with one dot lifted out, called a HOLE.',
+      why: 'Take (x − 2)(x + 3) ÷ (x − 2). For any x other than 2 the matching brackets cancel, leaving x + 3. At x = 2 you would be dividing by zero, so that one point is missing. Its neighbors, like x = 1.99 giving 4.99, still sit on the line y = x + 3, so you see a line with a single gap at (2, 5). The factor has to cancel completely: a copy left on the bottom still makes an asymptote.',
+      art: funcGraph([{ f: (x) => x + 3 }], { range: { x: [-5, 4], y: [-3, 7] }, points: [{ x: 2, y: 5, hollow: true, color: ROSE }], title: 'y = (x − 2)(x + 3) ÷ (x − 2)', caption: 'The line y = x + 3 with one point missing, at x = 2.' }),
       compare: {
         cols: [
-          { title: 'Hole', tex: '\\dfrac{(x-2)(x+1)}{x-2}', lines: ['Factor cancels', 'One dot missing'], tone: 'warn' },
-          { title: 'Asymptote', tex: '\\dfrac{x+1}{x-2}', lines: ['Nothing cancels', 'Graph flies off'], tone: 'bad' },
+          { title: 'Hole', tex: '\\dfrac{(x-2)(x+3)}{x-2}', lines: ['Factor cancels', 'One dot missing'], tone: 'warn' },
+          { title: 'Asymptote', tex: '\\dfrac{x+3}{x-2}', lines: ['Nothing cancels', 'Graph flies off'], tone: 'bad' },
         ],
-        note: 'Cancel FIRST. What survives on the bottom makes asymptotes; what cancelled leaves a hole.',
+        note: 'Cancel FIRST. What survives on the bottom makes asymptotes; what canceled leaves a hole.',
       },
     },
     {
@@ -900,12 +1023,25 @@ export const PC_SLIDES_U01_04: SlideBank = {
       steps: {
         steps: [
           { tex: '\\dfrac{x - 2}{x + 5} = 0', text: 'The graph meets the x-axis where the output is 0. So we set the whole fraction equal to 0.' },
-          { tex: 'x - 2 = 0', text: 'A fraction is zero only when its top is zero, since any 0 ÷ something is 0. So we only need to set the top equal to 0.' },
+          { tex: 'x - 2 = 0', text: 'Zero divided by any nonzero number is 0, and nothing else divides to give 0. So a fraction is zero only when its top is zero.' },
           { tex: 'x = 2', text: 'Add 2 to both sides to solve. So the candidate zero is x = 2.' },
           { tex: 'f(2) = \\dfrac{0}{7} = 0', text: 'Check the bottom is not also zero. At x = 2 it is 2 + 5 = 7, so we get 0 ÷ 7 = 0, which is valid. Zero shared among 7 is still zero.' },
         ],
         answer: 'x = 2',
       },
+      art: (() => {
+        const ax = axes({ x: [-13, 8], y: [-6, 8] }, { ticks: { x: [-10, 2] }, pad: 30 });
+        return art(
+          'The two-piece curve y = (x − 2) divided by (x + 5), meeting the x-axis at 2, with a dashed vertical asymptote at −5',
+          ax.body +
+            line(ax.X(-5), ax.Y(-6), ax.X(-5), ax.Y(8), SKY, 2.2, '6 4') +
+            ax.curve((x) => (x - 2) / (x + 5), AMB, 3) +
+            dot(ax.X(2), ax.Y(0), 5.5, ROSE) +
+            text(ax.X(2), ax.Y(1.9), 'top is 0 here', { size: 13, fill: ROSE, anchor: 'start' }) +
+            text(ax.X(-4.6), ax.Y(6), 'bottom is 0', { size: 13, fill: SKY, anchor: 'start' }),
+          'The top controls where it meets the axis. The bottom controls where it breaks.',
+        );
+      })(),
     },
     {
       kind: 'example',
@@ -988,17 +1124,17 @@ export const PC_SLIDES_U01_04: SlideBank = {
       body: 'Factor the top and the bottom first, then cancel anything that matches. Only the leftover bottom factors make vertical asymptotes. Skipping the cancel step is how people end up counting a hole as a runaway line.',
       formula: {
         tex: '\\dfrac{(x-2)(x+3)}{(x-2)(x-5)} = \\dfrac{x+3}{x-5}',
-        note: 'The cancelled (x − 2) still forbids x = 2 — but it leaves a hole, not an asymptote.',
+        note: 'The canceled (x − 2) still forbids x = 2 — but it leaves a hole, not an asymptote.',
       },
     },
     {
       kind: 'trap',
       head: 'Trap: calling a hole an asymptote',
-      body: 'In f(x) = (x + 2) ÷ [(x − 1)(x + 2)(x − 7)] it looks like three vertical asymptotes. But (x + 2) cancels, so x = −2 is only a hole. The real asymptotes are x = 1 and x = 7 — just two of them.',
+      body: 'This fraction has three factors on the bottom, so it looks like three vertical asymptotes. But (x + 2) is on top too, so it cancels and x = −2 is only a hole. The asymptotes are x = 1 and x = 7.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '\\text{bottom} = 0 \\Rightarrow \\text{asymptote}', lines: ['Counts before cancelling', 'Invents a wall'], tone: 'bad' },
-          { title: 'Right', tex: '\\text{cancel, then look}', lines: ['Survivors → asymptotes', 'Cancelled → holes'], tone: 'ok' },
+          { title: 'The fraction', tex: '\\dfrac{x+2}{(x-1)(x+2)(x-7)}', lines: ['Not three asymptotes', 'One factor will cancel'], tone: 'bad' },
+          { title: 'Cancel first', tex: '\\dfrac{1}{(x-1)(x-7)}', lines: ['Asymptotes: 1 and 7', 'Hole: −2'], tone: 'ok' },
         ],
       },
     },
@@ -1010,8 +1146,8 @@ export const PC_SLIDES_U01_04: SlideBank = {
         steps: [
           { tex: '(x - 3)(x - 6) = 0', text: 'Forbidden x-values make the bottom zero, because we cannot divide by 0. Set the bottom equal to 0.' },
           { tex: 'x = 3 \\ \\text{or}\\ x = 6', text: 'Each bracket gives one forbidden value: x − 3 = 0 gives 3, and x − 6 = 0 gives 6.' },
-          { tex: '\\dfrac{(x - 3)(x + 1)}{(x - 3)(x - 6)} = \\dfrac{x + 1}{x - 6}', text: 'Cancel the matching factor (x − 3) from top and bottom. The cancelled factor leaves a hole, and only what is left on the bottom can make an asymptote.' },
-          { tex: 'x = 3:\\ \\text{hole at } \\left(3,\\,-\\tfrac43\\right)', text: 'The 3 cancelled, so it is a hole. Put x = 3 into the simplified rule to find its height: (3 + 1) ÷ (3 − 6) = −4/3.' },
+          { tex: '\\dfrac{(x - 3)(x + 1)}{(x - 3)(x - 6)} = \\dfrac{x + 1}{x - 6}', text: 'Cancel the matching factor (x − 3) from top and bottom. The canceled factor leaves a hole, and only what is left on the bottom can make an asymptote.' },
+          { tex: 'x = 3:\\ \\text{hole at } \\left(3,\\,-\\tfrac43\\right)', text: 'The 3 canceled, so it is a hole. Put x = 3 into the simplified rule to find its height: (3 + 1) ÷ (3 − 6) = −4/3.' },
           { tex: 'x = 6:\\ \\text{vertical asymptote}', text: 'The factor (x − 6) did not cancel, and the top at x = 6 is 7, not 0. So x = 6 is a real vertical asymptote.' },
         ],
         answer: 'x = 3\\ \\text{(hole)},\\ x = 6\\ \\text{(vertical asymptote)}',
@@ -1025,7 +1161,7 @@ export const PC_SLIDES_U01_04: SlideBank = {
         tex: 'r(x) = \\dfrac{p(x)}{q(x)}',
         parts: [
           { sym: 'p = 0', means: 'x-intercepts — where the graph touches the axis', tone: 'ok' },
-          { sym: 'q = 0', means: 'vertical asymptotes (or holes, if it cancelled)', tone: 'bad' },
+          { sym: 'q = 0', means: 'vertical asymptotes (or holes, if it canceled)', tone: 'bad' },
           { sym: '\\deg', means: 'compare the degrees for the horizontal asymptote', tone: 'accent' },
         ],
       },

@@ -34,8 +34,9 @@
     {
       "title": "As stairs going down",
       "steps": [
-        "Picture a staircase: every 1 hour across (run), the battery steps 12 down (rise = −12).",
-        "Slope = rise over run = −24 over 2 = −12 per hour."
+        "Picture the battery level as stairs going down: $2$ hours across and $80 - 56 = 24$ percent down.",
+        "The slope is rise over run: $\\frac{-24}{2} = -12$. The minus sign says the level is falling.",
+        "The question asks how much it drops, and the word \"drop\" already says the level goes down. So the answer is $12$ percent per hour."
       ]
     }
   ],

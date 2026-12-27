@@ -1,5 +1,6 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, flow, funcGraph, rightTriangle, triangle, unitCircle } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, dot, flow, line, rightTriangle, text, triangle } from '../slideArt';
+import { angleCircle, angleFig, polyFig, span, ssaFig, triPts, twinPoints, waveGraph } from './geoArt';
 import { qcos, qsin, quarterTicks } from './trig_u01_07';
 
 // Trigonometry slide decks, units 8-14: shifted graphs, tangent and the
@@ -15,33 +16,35 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
       kind: 'objective',
       head: 'Slide the wave anywhere',
       body: 'y = sin(x − π/2) is the sine wave slid π/2 to the right. Shifts left, right, up and down follow simple rules. Today you will apply them and write an equation from a graph.',
-      art: funcGraph([{ f: (u) => qsin(u - 1), label: 'y = sin(x − π/2)', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-1.5, 1.5] }, xTickText: quarterTicks, title: 'Shifted π/2 to the right', caption: 'Every point slides the same distance.' }),
+      art: waveGraph([{ f: (u) => qsin(u - 1), label: 'y = sin(x − π/2)', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Shifted π/2 to the right', alt: 'The wave y = sin x and the same wave moved right by pi over 2', caption: 'Every point slides the same distance.', points: [{ x: 1, y: 1, color: AMB }, { x: 2, y: 1 }], extra: (ax) => line(ax.X(1) + 9, ax.Y(1), ax.X(2) - 9, ax.Y(1), VIO, 2.4) + line(ax.X(2) - 16, ax.Y(1) - 5, ax.X(2) - 9, ax.Y(1), VIO, 2.4) + line(ax.X(2) - 16, ax.Y(1) + 5, ax.X(2) - 9, ax.Y(1), VIO, 2.4) }),
     },
     {
       kind: 'concept',
       head: 'The full form',
-      body: 'In y = A sin(B(x − C)) + D, the C slides the wave horizontally (the phase shift) and D slides it vertically.',
+      body: 'Four numbers control the wave. A sets the height and B sets the period. C slides the wave left or right, which is called the phase shift. D slides it up or down.',
+      art: waveGraph([{ f: (u) => 2 * qsin(u - 1) + 1, label: 'y = 2 sin(x − π/2) + 1', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 5], y: [-1.6, 3.5] }, xTickText: quarterTicks, title: 'C moves it right, D moves it up', alt: 'The plain sine wave and y = 2 sin(x minus pi over 2) + 1. The starting point moves from the origin right by pi over 2 and up by 1.', caption: 'The start of the cycle moves from (0, 0) to (π/2, 1).', points: [{ x: 0, y: 0, color: AMB }, { x: 1, y: 1 }], extra: (ax) => span(ax.X(1), ax.Y(0), ax.X(1), ax.Y(1) + 7, 'D = 1', EMR, 'right') + span(ax.X(0), ax.Y(-1.35), ax.X(1), ax.Y(-1.35), '', VIO, 'above') + text(ax.X(1) + 8, ax.Y(-1.35) + 5, 'C = π/2', { size: 13, fill: VIO, anchor: 'start' }) }),
       formula: { tex: 'y = A\\sin\\big(B(x - C)\\big) + D', note: 'C right, D up.', parts: [{ sym: 'C', means: 'phase shift: right if positive', tone: 'accent' }, { sym: 'D', means: 'vertical shift: the midline', tone: 'ok' }] },
       why: 'Shifting a graph means every point moves the same way. Adding D to the output lifts every height by D, so the midline rises by D. Replacing x by x − C means the new graph at x = C does what the old graph did at 0, so the whole picture slides C to the right.',
     },
     {
       kind: 'concept',
       head: 'The sign inside flips',
-      body: 'x − π/2 shifts RIGHT, and x + π/2 shifts LEFT. Ask: what x makes the inside zero? That is where the cycle now starts.',
-      compare: { cols: [{ title: 'Minus inside', tex: '\\sin(x - \\tfrac{\\pi}{2})', lines: ['Right π/2'], tone: 'accent' }, { title: 'Plus inside', tex: '\\sin(x + \\tfrac{\\pi}{2})', lines: ['Left π/2'], tone: 'ok' }] },
+      body: 'A minus inside shifts the wave right. A plus inside shifts it left. Ask which x makes the inside zero. That is where the cycle now starts.',
+      art: waveGraph([{ f: (u) => qsin(u - 1), label: 'sin(x − π/2)', color: ROSE }, { f: (u) => qsin(u + 1), label: 'sin(x + π/2)', color: EMR }, { f: qsin, label: 'sin x', color: AMB, dash: '6 4' }], { range: { x: [-1, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Where does each cycle start?', alt: 'Three sine waves whose cycles start at minus pi over 2, 0 and pi over 2', caption: 'Starts: green at −π/2, gold at 0, red at π/2.', points: [{ x: -1, y: 0, color: EMR }, { x: 0, y: 0, color: AMB }, { x: 1, y: 0 }] }),
       why: 'The wave sin(x − π/2) reaches the value sin 0 only when x − π/2 = 0, which needs x = π/2. Everything happens π/2 later than before, so the graph moves right. A plus sign makes the inside reach zero earlier, at x = −π/2, so the graph moves left.',
     },
     {
       kind: 'concept',
       head: 'Factor out B first',
-      body: 'For sin(2x − π), factor the 2: sin(2(x − π/2)). The shift is π/2, not π, because B squeezes the shift too.',
+      body: 'In sin(2x − π), the shift is not π. Factor the 2 out of the inside first. Then the shift is the number subtracted from x, which is π/2.',
+      art: waveGraph([{ f: (u) => qsin(2 * u - 2), label: 'y = sin(2x − π)', color: ROSE }, { f: (u) => qsin(2 * u), label: 'y = sin(2x)', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'The shift is π/2, not π', alt: 'The waves y = sin 2x and y = sin(2x minus pi). The second starts its cycle at pi over 2.', caption: 'At x = π/2 the inside 2x − π is 0, so the cycle starts there.', points: [{ x: 0, y: 0, color: AMB }, { x: 1, y: 0 }] }),
       formula: { tex: '\\sin(2x - \\pi) = \\sin\\big(2(x - \\tfrac{\\pi}{2})\\big)', note: 'Shift = π ÷ 2.', parts: [{ sym: '2', means: 'B, factored out of the inside', tone: 'accent' }, { sym: '\\tfrac{\\pi}{2}', means: 'the true phase shift', tone: 'ok' }] },
       why: 'B multiplies the whole inside, so it multiplies the shift too. In sin(2x − π) the inside is zero when 2x = π, so x = π/2, not π. Factoring to 2(x − π/2) shows this at a glance, because the shift is the value x must have for the inside to be zero.',
     },
     {
       kind: 'example',
       head: 'Describe y = 3 cos(x + π) − 1',
-      body: 'Compare this equation with the full form y = A cos(B(x − C)) + D. Which number is the amplitude, which sets the period, and which two numbers slide the graph?',
+      body: 'Match this equation with the general form, with cosine in place of sine. Which number is the amplitude, which sets the period, and which two slide the graph?',
       steps: { steps: [
         { tex: 'y = A\\cos\\big(B(x - C)\\big) + D', text: 'Line the equation up with the full form. Each number in the formula changes the plain cosine wave in exactly one way, so we match them one at a time.' },
         { tex: 'A = 3,\\ B = 1', text: 'The 3 in front is A, so the wave is stretched to reach 3 above and 3 below its middle. No number multiplies x, so B = 1 and the period stays 2π.' },
@@ -68,8 +71,8 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: 'D = 1,\\ \\text{midline } y = 1', text: 'The +1 is added after the sine is found, so every point moves up 1. The middle of the wave moves from y = 0 up to y = 1.' },
         { tex: 'y_{\\max} = 1 + 2 = 3', text: 'The top of the wave is the midline plus the amplitude, 1 + 2 = 3. It happens when sin x = 1, the biggest value sine can take.' },
         { tex: 'y_{\\min} = 1 - 2 = -1', text: 'The bottom is the midline minus the amplitude, 1 − 2 = −1. It happens when sin x = −1, so the wave runs from −1 to 3, as the graph shows.' },
-      ], answer: '\\text{midline } y = 1,\\ \\text{from } -1 \\text{ to } 3' },
-      art: funcGraph([{ f: (u) => 2 * qsin(u) + 1, label: 'y = 2 sin x + 1', color: VIO }], { range: { x: [0, 4], y: [-1.5, 3.5] }, hAsymptote: { at: 1, label: 'midline y = 1' }, xTickText: quarterTicks, title: 'Amplitude 2, midline 1', caption: 'Max 3, min −1.' }),
+      ], answer: '\\text{midline } y = 1,\\ \\text{from } {-1} \\text{ to } 3' },
+      art: waveGraph([{ f: (u) => 2 * qsin(u) + 1, label: 'y = 2 sin x + 1', color: VIO }], { range: { x: [0, 4], y: [-1.5, 3.5] }, midline: { at: 1, label: 'midline ?' }, xTickText: quarterTicks, title: 'Stretched by 2, lifted by 1', alt: 'The wave y = 2 sin x + 1 with a dashed line through its middle', caption: 'How high does it go? How low?' }),
     },
     {
       kind: 'example',
@@ -81,7 +84,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\sin\\left(0 + \\tfrac{\\pi}{2}\\right) = 1 = \\cos 0', text: 'Test one point. At x = 0 the shifted sine gives sin(π/2) = 1, and cos 0 = 1, so the two curves agree there, as they should.' },
         { tex: '\\cos x = \\sin\\left(x + \\tfrac{\\pi}{2}\\right)', text: 'The same shift works at every point because both waves repeat the same pattern. So cosine is sine slid left by π/2, and either can describe a wave.' },
       ], answer: '\\cos x = \\sin\\left(x + \\tfrac{\\pi}{2}\\right)' },
-      art: funcGraph([{ f: (u) => qsin(u + 1), label: 'y = sin(x + π/2)', color: EMR }, { f: qcos, label: 'y = cos x', color: SKY, dash: '3 5' }], { range: { x: [0, 4], y: [-1.5, 1.5] }, xTickText: quarterTicks, title: 'They are the same curve', caption: 'cos x = sin(x + π/2).' }),
+      art: waveGraph([{ f: (u) => qsin(u + 1), label: 'y = sin(x + π/2)', color: EMR }, { f: qcos, label: 'y = cos x', color: SKY, dash: '3 5' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'They are the same curve', alt: 'The waves y = sin(x + pi over 2) and y = cos x lying exactly on top of each other', caption: 'cos x = sin(x + π/2).' }),
     },
     {
       kind: 'example',
@@ -116,7 +119,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Factor B before reading the shift',
-      body: 'sin(2x − π) is NOT shifted π. Factoring gives sin(2(x − π/2)), a shift of π/2. Skipping the factoring doubles the shift.',
+      body: 'In sin(2x − π) the shift is not π. Factoring gives sin(2(x − π/2)), so the shift is π/2. If you skip the factoring, your shift is twice as big as it should be.',
       compare: { cols: [{ title: 'Read directly', lines: ['Shift π: wrong'], tone: 'bad' }, { title: 'Factored', lines: ['Shift π/2: right'], tone: 'ok' }] },
     },
     {
@@ -134,7 +137,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Transformations, wrapped up',
-      body: 'In y = A sin(B(x − C)) + D: A stretches, B sets the period 2π/B, C shifts right, D shifts up. Factor B out before reading C, and remember the sign inside flips.',
+      body: 'A stretches the wave, B sets the period, C shifts it sideways and D shifts it up. Factor B out before you read C. A minus sign inside means right, and a plus means left.',
       table: { head: ['Part', 'Effect'], rows: [['A', 'amplitude (negative flips)'], ['B', 'period 2π/B'], ['C', 'phase shift'], ['D', 'midline']] },
     },
   ],
@@ -144,27 +147,28 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'A graph that runs off the page',
-      body: 'Tangent is sine over cosine, so wherever cosine is zero, tangent blows up. Its graph has vertical asymptotes at π/2 and 3π/2. Today you will evaluate and graph tan, cot, sec and csc.',
-      art: funcGraph([{ f: qtan, label: 'y = tan x', color: VIO }], { range: { x: [0, 4], y: [-4, 4] }, vAsymptotes: [{ at: 1, label: 'π/2' }, { at: 3, label: '3π/2' }], xTickText: quarterTicks, title: 'Asymptotes where cos x = 0', caption: 'Tangent repeats every π.' }),
+      body: 'Tangent is sine divided by cosine. Where cosine is zero, you cannot divide, and the graph shoots off the page. Those vertical lines are called asymptotes. Today you will meet tangent and three more functions.',
+      art: waveGraph([{ f: qtan, label: 'y = tan x', color: VIO }], { range: { x: [0, 4], y: [-4, 4] }, yTicks: [-4, -2, 2, 4], xTickText: quarterTicks, vAsymptotes: [1, 3], title: 'Red lines: where cos x = 0', alt: 'The graph of tangent from 0 to 2 pi with vertical asymptotes at pi over 2 and 3 pi over 2', caption: 'The curve gets close to each red line but never touches it.' }),
     },
     {
       kind: 'concept',
       head: 'The six trig functions',
-      body: 'Tangent is sine over cosine. The reciprocal functions flip the main three: cosecant = 1/sin, secant = 1/cos, cotangent = 1/tan.',
+      body: 'Sine, cosine and tangent each have a partner that is the same fraction upside down. They are cosecant (csc), secant (sec) and cotangent (cot).',
       table: { head: ['Function', 'Definition'], rows: [['tan x', 'sin x / cos x'], ['csc x', '1 / sin x'], ['sec x', '1 / cos x'], ['cot x', 'cos x / sin x']] },
       why: 'Sine, cosine and tangent are the basic right-triangle ratios, and the other three just turn a ratio upside down. Tangent is sine over cosine because (opposite ÷ hypotenuse) ÷ (adjacent ÷ hypotenuse) cancels the hypotenuse and leaves opposite ÷ adjacent.',
     },
     {
       kind: 'concept',
       head: 'Asymptotes come from zeros',
-      body: 'A function with a denominator is undefined where the denominator is zero. tan and sec break where cos x = 0; cot and csc break where sin x = 0.',
+      body: 'You cannot divide by zero. Tangent and secant both divide by cosine, so they break where cos x = 0. Cotangent and cosecant divide by sine, so they break where sin x = 0.',
+      art: waveGraph([{ f: qtan, label: 'y = tan x', color: VIO }, { f: qcos, label: 'y = cos x', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-4, 4] }, yTicks: [-4, -2, 2, 4], xTickText: quarterTicks, vAsymptotes: [1, 3], points: [{ x: 1, y: 0, color: SKY }, { x: 3, y: 0, color: SKY }], title: 'Tangent breaks where cosine is 0', alt: 'Tangent and cosine on the same axes. The asymptotes of tangent stand where cosine crosses zero.', caption: 'Blue dots: cos x = 0. Red lines: tangent breaks.' }),
       formula: { tex: '\\tan x = \\frac{\\sin x}{\\cos x}', note: 'Undefined when cos x = 0.', parts: [{ sym: '\\sin x', means: 'zeros of tan', tone: 'accent' }, { sym: '\\cos x', means: 'asymptotes of tan', tone: 'bad' }] },
       why: 'Dividing by zero has no answer, but dividing by a very small number gives a very large one. As cos x slides toward 0, tan x = sin x ÷ cos x is about 1 divided by something tiny, so it grows without limit. The graph climbs toward a vertical line that it never touches.',
     },
     {
       kind: 'concept',
       head: 'The period of tangent is π',
-      body: 'Tangent repeats every π, not 2π: it climbs from −∞ to ∞ between each pair of asymptotes. y = tan(Bx) has period π/B.',
+      body: 'Tangent repeats every π, not every 2π. Between each pair of asymptotes it climbs from far below to far above. A number B multiplying x squeezes the graph, so the period becomes π/B.',
       formula: { tex: '\\text{period of } \\tan(Bx) = \\frac{\\pi}{B}', note: 'Half the period of sine.', parts: [{ sym: '\\pi', means: 'tangent\'s natural period', tone: 'accent' }, { sym: 'B', means: 'squeezes the graph horizontally', tone: 'ok' }] },
       why: 'Turning half a circle sends the point (x, y) to (−x, −y). Both signs flip, so the ratio y ÷ x is unchanged, which means tangent repeats after π, half of sine\'s period. Squeezing the graph by B divides that period, giving π ÷ B.',
     },
@@ -193,14 +197,14 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'The cosecant graph',
-      body: 'csc x = 1/sin x. Use what you know about the sine wave to predict where the cosecant graph touches it, where it blows up, and what shape it has.',
+      body: 'Cosecant is 1 divided by sine. Use the sine wave to predict the cosecant graph. Where do they touch, and where does cosecant shoot off?',
       steps: { steps: [
         { tex: '\\csc x = \\frac{1}{\\sin x}', text: 'Start with the definition. Every csc value is 1 divided by a sine value, so the sine graph tells us almost everything about the csc graph.' },
         { tex: '\\sin x = \\pm 1 \\Rightarrow \\csc x = \\pm 1', text: 'At the peaks and valleys of sine the value is 1 or −1, and 1 divided by ±1 is ±1. So the two graphs touch exactly at those points.' },
         { tex: '\\sin x \\to 0 \\Rightarrow |\\csc x| \\to \\infty', text: 'When sine shrinks toward 0, dividing 1 by a tiny number gives a huge number. So cosecant shoots off toward infinity near the zeros of sine.' },
         { tex: 'x = 0,\\ \\pi,\\ 2\\pi', text: 'At those zeros of sine we would divide by 0, which is not allowed, so cosecant has vertical asymptotes there. Between them it forms U shapes that open up where sine is positive and down where it is negative.' },
-      ], answer: '\\text{asymptotes at } x = 0,\\ \\pi,\\ 2\\pi;\\ \\text{touches } \\sin x \\text{ at } \\pm 1' },
-      art: funcGraph([{ f: (u) => 1 / qsin(u), label: 'y = csc x', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-4, 4] }, vAsymptotes: [{ at: 2, label: 'π' }], xTickText: quarterTicks, title: 'csc hugs sin at its peaks', caption: 'The U shapes touch the sine wave at ±1.' }),
+      ], answer: '\\text{asymptotes: } 0,\\ \\pi,\\ 2\\pi;\\ \\text{they touch at } {\\pm 1}' },
+      art: waveGraph([{ f: (u) => (Math.abs(qsin(u)) < 1e-9 ? NaN : 1 / qsin(u)), label: 'y = csc x', color: VIO }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-4, 4] }, yTicks: [-4, -2, 2, 4], xTickText: quarterTicks, vAsymptotes: [0, 2, 4], points: [{ x: 1, y: 1, color: EMR }, { x: 3, y: -1, color: EMR }], title: 'Cosecant touches sine at its peak and trough', alt: 'Sine and cosecant on the same axes. They touch at the peak and the trough, and cosecant has asymptotes at 0, pi and 2 pi.', caption: 'Green dots: they touch. Red lines: sin x = 0.' }),
     },
     {
       kind: 'example',
@@ -212,7 +216,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\tan 135^\\circ = \\frac{y}{x}', text: 'Recall that tangent is sine over cosine. On the unit circle y is the sine and x is the cosine, so tan θ = y ÷ x.' },
         { tex: '\\frac{\\sqrt2/2}{-\\sqrt2/2} = -1', text: 'The two numbers have the same size and opposite signs, so they divide to −1. The negative matches tangent being negative in Quadrant II.' },
       ], answer: '-1' },
-      art: unitCircle(135, { label: '135°', point: '(−√2/2, √2/2)', caption: 'tan = y ÷ x = −1.' }),
+      art: angleCircle(135, { label: '135°', point: '(−√2/2, √2/2)', caption: 'tan = y ÷ x = −1.' }),
     },
     {
       kind: 'example',
@@ -265,7 +269,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Tangent and reciprocals, wrapped up',
-      body: 'tan = sin/cos with period π and asymptotes where cos = 0. csc = 1/sin, sec = 1/cos, cot = cos/sin. A reciprocal keeps its partner\'s sign and blows up at its partner\'s zeros.',
+      body: 'Tangent is sine over cosine and repeats every π. Cosecant, secant and cotangent flip sine, cosine and tangent. Each one has an asymptote wherever its denominator is zero.',
       table: { head: ['Function', 'Asymptotes where'], rows: [['tan, sec', 'cos x = 0'], ['cot, csc', 'sin x = 0']] },
     },
   ],
@@ -275,27 +279,28 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'From a value back to an angle',
-      body: 'sin 30° = 1/2, so arcsin(1/2) = 30°. But 150° also has sine 1/2 — so the inverse must pick one. Today you will evaluate arcsin, arccos and arctan within their restricted ranges.',
-      art: unitCircle(30, { label: '30°', point: 'y = 1/2', legs: true, caption: 'arcsin(1/2) picks the angle in Quadrant I.' }),
+      body: 'Which angle has sine 1/2? Both 30° and 150° do. The inverse, arcsin, must give just one answer, so it has a rule for choosing. Today you will learn the rules for arcsin, arccos and arctan.',
+      art: twinPoints({ axis: 'y', ref: 30, refLabel: '30°', points: ['30°', '150°'], level: '1/2', colors: [EMR, INK], title: 'Two angles at height 1/2', alt: 'The unit circle with the points at 30 and 150 degrees, both at height one half', caption: 'arcsin(1/2) picks the green one, 30°.' }),
     },
     {
       kind: 'concept',
       head: 'Why the range is restricted',
-      body: 'Sine repeats, so many angles share each value. To turn arcsin into a function, we keep only the piece from −π/2 to π/2, where sine takes each value exactly once.',
-      art: funcGraph([{ f: qsin, color: AMB, dash: '6 4' }, { f: (u) => (u >= -1 && u <= 1 ? qsin(u) : NaN), label: 'kept: −π/2 to π/2', color: ROSE }], { range: { x: [-2, 4], y: [-1.5, 1.5] }, xTickText: quarterTicks, title: 'One piece of sine, used once', caption: 'On this piece every value appears exactly once.' }),
+      body: 'Sine repeats, so many angles share each value. A function may give only one answer. So arcsin uses only the piece from −π/2 to π/2, where sine takes each value exactly once.',
+      art: waveGraph([{ f: qsin, label: 'sine', color: AMB, dash: '6 4' }, { f: (u) => (u >= -1 && u <= 1 ? qsin(u) : NaN), label: 'the piece we keep', color: ROSE }], { range: { x: [-2, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'One climb of sine', alt: 'The sine wave with the piece from minus pi over 2 to pi over 2 highlighted', caption: 'On the red piece every height appears exactly once.', points: [{ x: -1, y: -1 }, { x: 1, y: 1 }] }),
       why: 'A function may give only one answer per input. Sine gives 1/2 at 30°, 150°, 390° and infinitely many more, so the angle whose sine is 1/2 has no single answer until we agree on one slice. We take −90° to 90° because sine climbs steadily through every value there and never repeats.',
     },
     {
       kind: 'concept',
       head: 'The three ranges',
-      body: 'Each inverse returns an angle only from its own range. arccos uses 0 to π so it covers both positive and negative cosines.',
+      body: 'Each inverse answers only with angles from its own range. Arcsin and arctan use the right half of the circle. Arccos uses the top half, so that it covers negative cosines too.',
       table: { head: ['Function', 'Range (answers)'], rows: [['arcsin', '−π/2 to π/2'], ['arccos', '0 to π'], ['arctan', 'between −π/2 and π/2']] },
       why: 'Each range is a piece of the circle where the needed coordinate takes every value from −1 to 1 exactly once. Sine is the height, and it does that on the right half. Cosine is the x-position, and it does that on the top half. Arctan also uses the right half but leaves out the two ends, where tangent is undefined.',
     },
     {
       kind: 'concept',
       head: 'Inverse undoes, inside the range',
-      body: 'arcsin(sin(x)) = x only when x is already in arcsin\'s range. Outside it, the answer is the matching angle inside the range.',
+      body: 'Arcsin undoes sine only if the angle is already in the range of arcsin. If it is not, you get the angle inside the range that has the same sine.',
+      art: twinPoints({ axis: 'y', ref: 30, refLabel: '30°', points: ['30°', '150°'], level: '1/2', colors: [EMR, ROSE], title: 'arcsin(sin 150°) = 30°', alt: 'The unit circle with 30 and 150 degrees at the same height, one half', caption: 'sin 150° = 1/2, and arcsin(1/2) is 30°, not 150°.' }),
       formula: { tex: '\\sin^{-1}(\\sin x) = x \\quad \\text{for } -\\tfrac{\\pi}{2} \\le x \\le \\tfrac{\\pi}{2}', note: 'Check the range before cancelling.', parts: [{ sym: '\\sin^{-1}', means: 'arcsin: returns an angle', tone: 'accent' }, { sym: '-\\tfrac{\\pi}{2} \\le x \\le \\tfrac{\\pi}{2}', means: 'where the cancelling is allowed', tone: 'ok' }] },
       why: 'Inverse functions undo each other only when the original gave a unique answer. sin 150° = 1/2, but arcsin(1/2) is 30°, so arcsin(sin 150°) = 30°, not 150°. Cancelling works for 30° because 30° already sits inside the kept piece of sine.',
     },
@@ -303,6 +308,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
       kind: 'example',
       head: 'arcsin(√3/2)',
       body: 'We want the angle between −π/2 and π/2 whose sine is √3/2. Which special angle gives that sine, and is it allowed?',
+      art: twinPoints({ axis: 'y', ref: 60, refLabel: '60°', points: ['?', ''], level: '√3/2', colors: [EMR, INK], title: 'Which angle has height √3/2?', alt: 'The unit circle with two points at height square root of 3 over 2', caption: 'Arcsin answers from the right half of the circle.' }),
       steps: { steps: [
         { tex: '\\sin\\theta = \\tfrac{\\sqrt3}{2}', text: 'Read arcsin as a question: which angle has sine equal to √3/2? Turning it into an equation lets us check candidates with known values.' },
         { tex: '\\sin\\tfrac{\\pi}{3} = \\tfrac{\\sqrt3}{2}', text: 'From the 30-60-90 triangle, the side opposite 60° (that is π/3) is √3/2 of the hypotenuse, so π/3 is a match.' },
@@ -329,7 +335,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\tan(-\\theta) = -\\tan\\theta', text: 'Tangent is odd: a negative angle flips the sign of y while x stays the same. So tan(−π/4) = −1.' },
         { tex: '-\\tfrac{\\pi}{2} < -\\tfrac{\\pi}{4} < \\tfrac{\\pi}{2}', text: 'Check the range. Arctan answers only between −π/2 and π/2, and −π/4 is inside, in Quadrant IV where tangent is negative.' },
       ], answer: '-\\tfrac{\\pi}{4}' },
-      art: unitCircle(-45, { label: '−π/4', point: 'tan = −1', caption: 'A negative answer, in Quadrant IV.' }),
+      art: angleCircle(-45, { label: '?', point: 'y ÷ x = −1', caption: 'Right half of the circle, below the axis.' }),
     },
     {
       kind: 'example',
@@ -376,8 +382,8 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'arccos never gives a negative angle',
-      body: 'arccos(−1/2) is 2π/3, not −π/3. Arccos answers always lie between 0 and π, even for negative inputs.',
-      compare: { cols: [{ title: 'Outside the range', tex: '-\\tfrac{\\pi}{3}', lines: ['Not between 0 and π'], tone: 'bad' }, { title: 'In the range', tex: '\\tfrac{2\\pi}{3}', lines: ['Quadrant II'], tone: 'ok' }] },
+      body: 'Arccos answers always lie between 0 and π, the top half of the circle. So arccos(−1/2) is 2π/3. A negative angle such as −2π/3 has the same cosine, but arccos never picks it.',
+      art: twinPoints({ axis: 'x', ref: 120, refLabel: '', points: ['2π/3', '−2π/3'], level: '−1/2', colors: [EMR, ROSE], noRef: true, title: 'Two angles with cosine −1/2', alt: 'The unit circle with the points at 2 pi over 3 and minus 2 pi over 3, both with x equal to minus one half', caption: 'Arccos picks from the top half: 2π/3.' }),
     },
     {
       kind: 'challenge',
@@ -403,20 +409,20 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Equations true for every angle',
-      body: 'sin²θ + cos²θ = 1 for every angle — it is Pythagoras on the unit circle. Identities like it let you simplify expressions and find missing values. Today you will use the main ones.',
-      art: unitCircle(40, { label: 'θ', legs: true, caption: 'Legs cos θ and sin θ, hypotenuse 1: cos²θ + sin²θ = 1.' }),
+      body: 'An identity is an equation that is true for every angle. The main one is the Pythagorean theorem on the unit circle. Today you will use identities to simplify expressions and find missing values.',
+      art: angleCircle(40, { label: 'θ', legs: ['cos θ', 'sin θ'], radius: '1', caption: 'Legs cos θ and sin θ, hypotenuse 1: cos²θ + sin²θ = 1.' }),
     },
     {
       kind: 'concept',
       head: 'The Pythagorean identities',
-      body: 'Divide sin²θ + cos²θ = 1 by cos²θ or by sin²θ to get two more. All three are the same fact in different clothes.',
+      body: 'The first identity comes from the unit circle. Divide every term by cos²θ to get the second. Divide every term by sin²θ to get the third.',
       table: { head: ['Identity', 'Comes from'], rows: [['sin²θ + cos²θ = 1', 'the unit circle'], ['1 + tan²θ = sec²θ', '÷ cos²θ'], ['1 + cot²θ = csc²θ', '÷ sin²θ']] },
       why: 'On the unit circle the point at angle θ is (cos θ, sin θ), and it sits 1 unit from the center, so Pythagoras on its legs gives cos²θ + sin²θ = 1. Dividing every term by cos²θ turns sin²θ ÷ cos²θ into tan²θ and 1 ÷ cos²θ into sec²θ, which gives 1 + tan²θ = sec²θ.',
     },
     {
       kind: 'concept',
       head: 'Quotient and reciprocal identities',
-      body: 'tan θ = sin θ / cos θ, and the reciprocals are csc = 1/sin, sec = 1/cos, cot = 1/tan. Rewriting everything in sin and cos is the universal first move.',
+      body: 'Tangent is sine over cosine, and cotangent is cosine over sine. The other two are flips: secant is 1 over cosine and cosecant is 1 over sine. When stuck, rewrite everything in sine and cosine.',
       formula: { tex: '\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}, \\quad \\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}', note: 'Everything can be written in sin and cos.', parts: [{ sym: '\\tan\\theta', means: 'sine over cosine', tone: 'accent' }, { sym: '\\cot\\theta', means: 'cosine over sine', tone: 'ok' }] },
       why: 'The point (cos θ, sin θ) on the unit circle has slope rise over run, which is sin θ ÷ cos θ, and that is tangent. Reciprocals are just upside-down fractions. Because everything reduces to sine and cosine, rewriting in those two lets terms cancel and combine.',
     },
@@ -424,6 +430,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
       kind: 'concept',
       head: 'Find a value from another',
       body: 'If you know sin θ and the quadrant, the Pythagorean identity gives cos θ. The quadrant decides the sign of the square root.',
+      art: twinPoints({ axis: 'y', ref: 36.87, refLabel: '', points: ['x = 4/5', 'x = −4/5'], level: '3/5', noRef: true, title: 'One height, two points', alt: 'The unit circle with two points at height three fifths, one at x = 4/5 and one at x = −4/5', caption: 'The quadrant tells you which point it is.' }),
       formula: { tex: '\\cos\\theta = \\pm\\sqrt{1 - \\sin^2\\theta}', note: 'The quadrant picks + or −.', parts: [{ sym: '1 - \\sin^2\\theta', means: 'from sin² + cos² = 1', tone: 'accent' }, { sym: '\\pm', means: 'chosen by the quadrant', tone: 'ok' }] },
       why: 'The point (cos θ, sin θ) lies on a circle of radius 1. Knowing the height sin θ leaves two possible x-positions, one right and one left of the y-axis, equal in size. That is the ± in the root, and the quadrant tells you which side the point is on.',
     },
@@ -431,6 +438,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
       kind: 'example',
       head: 'sin θ = 3/5, θ in Quadrant II: find cos θ',
       body: 'You know the sine and which quadrant the angle is in, and you want the cosine. Which identity connects them, and how do you pick the sign?',
+      art: twinPoints({ axis: 'y', ref: 36.87, refLabel: '', points: ['', 'cos θ = ?'], level: '3/5', noRef: true, colors: [INK, ROSE], title: 'Height 3/5, on the left side', alt: 'The unit circle with a point at height three fifths in Quadrant II', caption: 'Quadrant II is the upper left.' }),
       steps: { steps: [
         { tex: '\\sin^2\\theta + \\cos^2\\theta = 1', text: 'Start from the Pythagorean identity. It ties sine and cosine together for every angle, so knowing one lets you find the other.' },
         { tex: '\\cos^2\\theta = 1 - \\left(\\tfrac35\\right)^2 = 1 - \\tfrac{9}{25} = \\tfrac{16}{25}', text: 'Put in sin θ = 3/5 and subtract. Square the whole fraction first, so (3/5)² is 9/25, and write 1 as 25/25 so the fractions can be subtracted.' },
@@ -487,14 +495,14 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: checking with a number',
-      body: 'Is (sin θ + cos θ)² = 1? An identity must be true for every angle, so try one angle and see.',
+      body: 'Is (sin θ + cos θ)² = 1 an identity? An identity must be true for every angle, so try one angle and see.',
       steps: { steps: [
         { tex: '\\theta = 45^\\circ', text: 'Pick an easy angle. An identity claims to work for every angle, so a single angle where it fails is enough to kill it.' },
         { tex: '\\sin 45^\\circ = \\cos 45^\\circ = \\tfrac{\\sqrt2}{2}', text: 'At 45° the point on the unit circle has equal coordinates, both √2/2, because the legs of a 45-45-90 triangle are equal.' },
         { tex: '\\left(\\tfrac{\\sqrt2}{2} + \\tfrac{\\sqrt2}{2}\\right)^2 = (\\sqrt2)^2', text: 'Add inside the parentheses first. Two halves of √2 make √2, so the whole bracket is √2 before it is squared.' },
         { tex: '(\\sqrt2)^2 = 2 \\ne 1', text: 'Squaring a square root gives the number inside, which is 2. Since 2 is not 1, the claim fails, so it is not an identity.' },
       ], answer: '\\text{Not an identity: at } 45^\\circ \\text{ it equals } 2' },
-      art: unitCircle(45, { label: '45°', point: '(√2/2, √2/2)', caption: 'At 45°, (sin + cos)² = 2, so the claim fails.' }),
+      art: angleCircle(45, { label: '45°', point: '(√2/2, √2/2)', caption: 'At 45° both coordinates are √2/2.' }),
     },
     {
       kind: 'protip',
@@ -505,7 +513,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'sin²θ is not sin(θ²)',
-      body: 'sin²θ means (sin θ)², the sine squared. It is NOT the sine of θ squared. And sin(A + B) is not sin A + sin B.',
+      body: 'The notation sin²θ means (sin θ)²: find the sine, then square it. It does not mean the sine of θ squared.',
       compare: { cols: [{ title: 'Means', tex: '\\sin^2\\theta = (\\sin\\theta)^2', lines: ['Square the sine'], tone: 'ok' }, { title: 'Does not mean', tex: '\\sin(\\theta^2)', lines: ['Sine of a square'], tone: 'bad' }] },
     },
     {
@@ -523,7 +531,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Identities, wrapped up',
-      body: 'sin²θ + cos²θ = 1, and dividing it gives 1 + tan²θ = sec²θ and 1 + cot²θ = csc²θ. Rewrite in sin and cos to simplify; use the quadrant to choose the sign of a root.',
+      body: 'Start from the Pythagorean identity. Divide it by cos²θ or sin²θ to get the other two. To simplify, rewrite in sine and cosine. Use the quadrant to choose the sign of a root.',
       formula: { tex: '\\sin^2\\theta + \\cos^2\\theta = 1', note: 'The identity everything else comes from.', parts: [{ sym: '\\sin^2\\theta', means: 'the vertical leg squared', tone: 'accent' }, { sym: '1', means: 'the radius of the unit circle, squared', tone: 'ok' }] },
     },
   ],
@@ -533,28 +541,28 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Build new exact values',
-      body: '75° is 45° + 30°, two angles you know. The sum formulas combine them: sin 75° = (√6 + √2)/4. Today you will use sum, difference and double-angle formulas.',
-      art: unitCircle(75, { label: '75°', point: '45° + 30°', caption: 'An angle built from two special angles.' }),
+      body: 'We know exact values for 45° and 30°. Put them together and you get 75°. Today you will use the sum, difference and double-angle formulas to find exact values for new angles.',
+      art: angleFig(75, { label: '45° + 30° = 75°', split: { at: 45, a: '45°', b: '30°' }, title: 'Build 75° from two known angles', alt: 'An angle of 75 degrees split into 45 degrees and 30 degrees', caption: 'Both pieces have exact sines and cosines.' }),
     },
     {
       kind: 'concept',
       head: 'Sum and difference formulas',
-      body: 'The sine formula keeps the sign and mixes sin and cos. The cosine formula pairs like with like and flips the sign.',
-      formula: { tex: '\\begin{gathered} \\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B \\\\ \\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B \\end{gathered}', note: 'Cosine flips the sign.', parts: [{ sym: '\\pm', means: 'sine keeps the same sign', tone: 'accent' }, { sym: '\\mp', means: 'cosine uses the opposite sign', tone: 'warn' }] },
+      body: 'Use these when an angle is the sum or difference of two you know. Sine mixes the two functions and keeps the sign. Cosine pairs cos with cos and sin with sin, and flips the sign.',
+      formula: { tex: '\\begin{gathered} \\sin(A \\pm B) = \\sin A\\cos B \\\\ {} \\pm \\cos A\\sin B \\\\[6pt] \\cos(A \\pm B) = \\cos A\\cos B \\\\ {} \\mp \\sin A\\sin B \\end{gathered}', parts: [{ sym: '\\pm', means: 'sine keeps the same sign', tone: 'accent' }, { sym: '\\mp', means: 'cosine uses the opposite sign', tone: 'warn' }] },
       why: 'Take a point at angle B, which is (cos B, sin B), and turn it a further A. Its new x-coordinate is cos A times the old x, minus sin A times the old y, which is cos A cos B − sin A sin B. That minus is why cosine flips the sign, while the new height gets a plus.',
     },
     {
       kind: 'concept',
       head: 'Double-angle formulas',
-      body: 'Set B = A in the sum formulas and you get the double angles. Cosine has three versions — pick the one that fits.',
+      body: 'Doubling an angle is adding it to itself. So put the same angle in twice, and the sum formulas become these. Cosine has three versions. Pick the one that uses what you know.',
       table: { head: ['Formula', 'Value'], rows: [['sin 2A', '2 sin A cos A'], ['cos 2A', 'cos²A − sin²A'], ['cos 2A', '2cos²A − 1'], ['cos 2A', '1 − 2sin²A']] },
       why: 'Putting B = A in sin(A + B) gives sin A cos A twice, which is 2 sin A cos A. In cos(A + B) it gives cos²A − sin²A. Since sin²A = 1 − cos²A, swapping gives 2cos²A − 1, and swapping cos²A = 1 − sin²A gives 1 − 2sin²A. All are the same number.',
     },
     {
       kind: 'concept',
-      head: 'Why the sum is not the sum',
-      body: 'sin(30° + 60°) = sin 90° = 1, but sin 30° + sin 60° ≈ 1.37. Sine does not distribute — that is why we need the formulas.',
-      compare: { cols: [{ title: 'Real value', tex: '\\sin 90^\\circ = 1', lines: ['Using the formula'], tone: 'ok' }, { title: 'Wrong shortcut', tex: '\\tfrac12 + \\tfrac{\\sqrt3}{2} \\approx 1.37', lines: ['Bigger than 1: impossible'], tone: 'bad' }] },
+      head: 'You cannot add the sines',
+      body: 'The sine of 30° + 60° is sin 90°, which is 1. But adding the two sines gives about 1.37. That cannot be right, because no sine is bigger than 1. So we need the formulas.',
+      compare: { cols: [{ title: 'Real value', tex: '\\sin 90^\\circ = 1', lines: ['The true answer'], tone: 'ok' }, { title: 'Wrong shortcut', tex: '\\tfrac12 + \\tfrac{\\sqrt3}{2} \\approx 1.37', lines: ['Bigger than 1: impossible'], tone: 'bad' }] },
       why: 'A function is a rule, not a number you can spread over a sum. Sine curves bend, so its heights do not add. Notice that the wrong shortcut gives 1.37, yet no sine value is ever above 1, so it cannot be right.',
     },
     {
@@ -590,7 +598,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\sin 2\\theta = 2\\sin\\theta\\cos\\theta', text: 'Use the double-angle formula, which is the sum formula with both angles equal to θ. The 2 appears because the two terms are equal.' },
         { tex: '2\\cdot\\tfrac35\\cdot\\tfrac45 = \\tfrac{24}{25}', text: 'Multiply: 2 · 3 · 4 = 24 on top and 5 · 5 = 25 on the bottom. The result is less than 1, as a sine must be.' },
       ], answer: '\\tfrac{24}{25}' },
-      art: rightTriangle({ opp: '3', adj: '4', hyp: '5', angle: 'θ', shape: { opp: 3, adj: 4 }, title: 'sin θ = 3/5, cos θ = 4/5', caption: 'sin 2θ = 2 · (3/5) · (4/5) = 24/25.' }),
+      art: rightTriangle({ opp: '3', adj: '?', hyp: '5', angle: 'θ', shape: { opp: 3, adj: 4 }, title: 'sin θ = 3/5', caption: 'The missing side gives cos θ.' }),
     },
     {
       kind: 'example',
@@ -627,7 +635,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta', text: 'Choose the double-angle form that uses both values, since we now know both. It is the square of the cosine minus the square of the sine.' },
         { tex: '\\tfrac{16}{25} - \\tfrac{9}{25} = \\tfrac{7}{25}', text: 'Square each ratio: (4/5)² = 16/25 and (3/5)² = 9/25. They share the denominator 25, so subtract the tops, 16 − 9 = 7.' },
       ], answer: '\\cos 2\\theta = \\tfrac{7}{25}' },
-      art: unitCircle(36.87, { label: 'θ', legs: true, caption: 'tan θ = 3/4 puts θ about 36.9°.' }),
+      art: rightTriangle({ opp: '3', adj: '4', hyp: '?', angle: 'θ', shape: { opp: 3, adj: 4 }, title: 'tan θ = 3/4', caption: 'Rise 3 for every 4 across.' }),
     },
     {
       kind: 'protip',
@@ -638,7 +646,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'sin 2A is not 2 sin A',
-      body: 'sin 60° = √3/2 ≈ 0.87, but 2 sin 30° = 1. Doubling the angle does not double the sine.',
+      body: 'Try 30°. Double the angle: sin 60° ≈ 0.87. Double the sine: 2 sin 30° = 1. They are different, so doubling the angle does not double the sine.',
       compare: { cols: [{ title: 'Wrong', tex: '\\sin 2A = 2\\sin A', lines: ['Treats sine as linear'], tone: 'bad' }, { title: 'Right', tex: '\\sin 2A = 2\\sin A\\cos A', lines: ['Needs the cosine too'], tone: 'ok' }] },
     },
     {
@@ -656,7 +664,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Sum and double-angle formulas, wrapped up',
-      body: 'sin(A ± B) keeps the sign; cos(A ± B) flips it. sin 2A = 2 sin A cos A, and cos 2A has three forms. Break unknown angles into 30°, 45° and 60° to get exact values.',
+      body: 'Sine of a sum keeps the sign. Cosine of a sum flips it. Double-angle formulas are the sum formulas with the same angle twice. To get exact values, split an angle into 30°, 45° and 60°.',
       table: { head: ['Angle', 'Built from'], rows: [['75°', '45° + 30°'], ['15°', '45° − 30°'], ['105°', '60° + 45°']] },
     },
   ],
@@ -666,34 +674,35 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Where the wave hits a level',
-      body: 'Solving sin x = 1/2 means finding where the sine wave crosses the line y = 1/2. In one turn that happens twice: at π/6 and 5π/6. Today you will solve trig equations on [0, 2π) and write all solutions.',
-      art: funcGraph([{ f: qsin, label: 'y = sin x', color: AMB }, { f: () => 0.5, label: 'y = 1/2', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-1.5, 1.5] }, points: [{ x: 1 / 3, y: 0.5, label: 'π/6', color: ROSE }, { x: 5 / 3, y: 0.5, label: '5π/6', color: ROSE }], xTickText: quarterTicks, title: 'Two crossings in one turn', caption: 'Each crossing is a solution.' }),
+      body: 'Solving sin x = 1/2 means finding where the sine wave crosses the height 1/2. In one full turn that happens twice. Today you will find all the crossings in one turn, and then all of them everywhere.',
+      art: waveGraph([{ f: qsin, label: 'y = sin x', color: AMB }, { f: () => 0.5, label: 'y = 1/2', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Two crossings in one turn', alt: 'The sine wave crossing the line y = 1/2 at pi over 6 and 5 pi over 6', caption: 'Each crossing is a solution.', extra: (ax) => dot(ax.X(1 / 3), ax.Y(0.5), 6, ROSE) + dot(ax.X(5 / 3), ax.Y(0.5), 6, ROSE) + line(ax.X(1 / 3), ax.Y(0.5), ax.X(1 / 3), ax.Y(0), ROSE, 1.8, '3 4') + line(ax.X(5 / 3), ax.Y(0.5), ax.X(5 / 3), ax.Y(0), ROSE, 1.8, '3 4') + text(ax.X(1 / 3), ax.Y(0) + 17, 'π/6', { size: 13, fill: ROSE }) + text(ax.X(5 / 3), ax.Y(0) + 17, '5π/6', { size: 13, fill: ROSE }) }),
     },
     {
       kind: 'concept',
       head: 'Isolate, then find the angles',
-      body: 'Get the trig function alone, like solving for x. Then find the reference angle and every quadrant where the function has the right sign.',
-      art: flow([{ label: 'Isolate sin, cos, or tan', color: SKY }, { label: 'Find the reference angle', color: AMB }, { label: 'Place it in each quadrant with the right sign', color: EMR }], { title: 'The solving routine', horizontal: false, caption: 'Algebra first, unit circle second.' }),
+      body: 'First get the trig function alone, just like solving for x. Then find the reference angle. Then place it in every quadrant where the function has the right sign.',
+      art: twinPoints({ axis: 'y', ref: 30, refLabel: 'π/6', points: ['π/6', '5π/6'], level: 'y = 1/2', title: 'sin x = 1/2', alt: 'The unit circle with points at pi over 6 and 5 pi over 6, both at height one half', caption: 'Same reference angle, two quadrants with positive sine.' }),
       why: 'Trig equations are solved with ordinary algebra until the function stands alone, because the unit circle can then answer which angles have that value. A value between −1 and 1 occurs at two points on the circle that mirror each other, which is why you place the reference angle in two quadrants.',
     },
     {
       kind: 'concept',
       head: 'General solutions',
-      body: 'Because sine and cosine repeat every 2π, add 2πk to each solution to describe them all. Tangent repeats every π, so add πk.',
+      body: 'Sine and cosine repeat every full turn. So add any number of full turns, 2πk, to each solution. Tangent repeats every half turn, so for tangent add πk.',
       formula: { tex: 'x = \\tfrac{\\pi}{6} + 2\\pi k \\ \\text{ or } \\ x = \\tfrac{5\\pi}{6} + 2\\pi k', note: 'k is any integer.', parts: [{ sym: '2\\pi k', means: 'any number of full turns', tone: 'accent' }, { sym: 'k', means: 'any whole number, positive or negative', tone: 'ok' }] },
       why: 'Turning a full circle returns you to the same point, so adding 2π never changes sine or cosine. Tangent is the ratio y ÷ x, and a half-turn flips both signs without changing that ratio, so it repeats after π. The k counts how many turns, forward or backward, to reach every solution.',
     },
     {
       kind: 'concept',
       head: 'Factoring works here too',
-      body: 'Equations like 2sin²x − sin x = 0 factor: sin x (2 sin x − 1) = 0. Then each factor gives its own set of angles.',
+      body: 'Both terms of 2sin²x − sin x = 0 contain sin x, so factor it out. If a product is zero, one of the factors must be zero. Each factor gives its own angles.',
       formula: { tex: '\\sin x\\,(2\\sin x - 1) = 0', note: 'Zero-product rule, then the unit circle.', parts: [{ sym: '\\sin x = 0', means: 'x = 0 or π', tone: 'accent' }, { sym: '2\\sin x - 1 = 0', means: 'x = π/6 or 5π/6', tone: 'ok' }] },
       why: 'If A · B = 0 then A = 0 or B = 0, because two nonzero numbers never multiply to zero. That is why factoring splits one hard equation into easy ones. Dividing by sin x would silently throw away the case sin x = 0, and those angles are solutions too.',
     },
     {
       kind: 'example',
       head: 'Solve 2 cos x − √3 = 0 on [0, 2π)',
-      body: 'Solve 2 cos x − √3 = 0 for x in [0, 2π). First get the cosine alone, then find every angle with that cosine.',
+      body: 'Solve for every x from 0 up to, but not including, 2π. That is what [0, 2π) means. First get the cosine alone, then find every angle with that cosine.',
+      art: twinPoints({ axis: 'x', ref: 30, refLabel: 'π/6', points: ['?', '?'], level: '√3/2', title: 'Two points with cosine √3/2', alt: 'The unit circle with two points where x is the square root of 3 over 2, one above and one below the x-axis', caption: 'Cosine is the distance across.' }),
       steps: { steps: [
         { tex: '2\\cos x = \\sqrt3', text: 'Add √3 to both sides to move it across. Doing the same thing to both sides keeps the equation balanced.' },
         { tex: '\\cos x = \\tfrac{\\sqrt3}{2}', text: 'Divide both sides by 2 so cosine stands alone. Now the problem is a plain question: which angles have cosine √3/2?' },
@@ -716,14 +725,15 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Factor: 2sin²x − sin x = 0',
-      body: 'Solve 2sin²x − sin x = 0 on [0, 2π). Both terms contain sin x, so factor instead of dividing.',
+      body: 'Solve 2sin²x − sin x = 0 for x from 0 up to 2π. Both terms contain sin x, so factor it out instead of dividing.',
+      art: waveGraph([{ f: qsin, label: 'y = sin x', color: AMB }, { f: () => 0.5, label: 'y = 1/2', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Where is sin x equal to 0 or 1/2?', alt: 'The sine wave with dots where it equals 0, at 0 and pi, and where it equals one half, at pi over 6 and 5 pi over 6', caption: 'Green: sin x = 0. Red: sin x = 1/2. Four solutions.', points: [{ x: 0, y: 0, color: EMR }, { x: 2, y: 0, color: EMR }, { x: 1 / 3, y: 0.5 }, { x: 5 / 3, y: 0.5 }] }),
       steps: { steps: [
         { tex: '2\\sin^2 x - \\sin x = \\sin x\\,(2\\sin x - 1)', text: 'Factor out the common factor sin x. Expand to check: sin x · 2 sin x is 2sin²x, and sin x · (−1) is −sin x.' },
         { tex: '\\sin x = 0 \\ \\text{ or } \\ 2\\sin x - 1 = 0', text: 'Use the zero-product rule. If two things multiply to 0, at least one of them is 0, so we solve each factor on its own.' },
         { tex: 'x = 0,\\ \\pi', text: 'Sine is the y-coordinate, which is 0 on the x-axis, at the angles 0 and π. The angle 2π is not included in [0, 2π).' },
         { tex: '\\sin x = \\tfrac12 \\Rightarrow x = \\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6}', text: 'The second factor gives 2 sin x = 1, so sin x = 1/2. The reference angle is π/6, and sine is positive in Quadrants I and II, so π − π/6 = 5π/6 also works.' },
       ], answer: 'x = 0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6},\\ \\pi' },
-      table: { head: ['Factor', 'Solutions'], rows: [['sin x = 0', '0, π'], ['sin x = 1/2', 'π/6, 5π/6']], note: 'Never divide by sin x — you would lose 0 and π.' },
+      table: { head: ['Factor', 'Solutions'], rows: [['sin x = 0', '0, π'], ['sin x = 1/2', 'π/6, 5π/6']], note: 'Never divide by sin x. You would lose 0 and π.' },
     },
     {
       kind: 'example',
@@ -735,7 +745,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: 'x = \\tfrac{\\pi}{6} \\approx 0.52', text: 'The first crossing is just after the start, where cosine has fallen a little from 1 to 0.87. It is the reference angle π/6.' },
         { tex: 'x = 2\\pi - \\tfrac{\\pi}{6} = \\tfrac{11\\pi}{6}', text: 'The cosine wave is symmetric, so it climbs back to 0.87 just before 2π, as far from the end as π/6 is from the start.' },
       ], answer: 'x = \\tfrac{\\pi}{6},\\ \\tfrac{11\\pi}{6}' },
-      art: funcGraph([{ f: qcos, label: 'y = cos x', color: SKY }, { f: () => Math.sqrt(3) / 2, label: 'y = √3/2', color: ROSE, dash: '6 4' }], { range: { x: [0, 4], y: [-1.5, 2.5] }, points: [{ x: 1 / 3, y: Math.sqrt(3) / 2, label: 'π/6', color: VIO }, { x: 11 / 3, y: Math.sqrt(3) / 2, label: '11π/6', color: VIO }], xTickText: quarterTicks, title: 'Crossings of cos x and √3/2', caption: 'One near the start, one near the end of the turn.' }),
+      art: waveGraph([{ f: qcos, label: 'y = cos x', color: SKY }, { f: () => Math.sqrt(3) / 2, label: 'y = √3/2', color: ROSE, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Crossings of cos x and √3/2', alt: 'The cosine wave crossing the line y = square root of 3 over 2 at pi over 6 and 11 pi over 6', caption: 'π/6 near the start, 11π/6 near the end of the turn.', points: [{ x: 1 / 3, y: Math.sqrt(3) / 2, color: VIO }, { x: 11 / 3, y: Math.sqrt(3) / 2, color: VIO }] }),
     },
     {
       kind: 'example',
@@ -788,7 +798,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Solving trig equations, wrapped up',
-      body: 'Isolate the function, find the reference angle, and place it in every quadrant with the right sign. Add 2πk (πk for tangent) for all solutions. Factor; never divide by a trig function.',
+      body: 'Get the function alone, find the reference angle, and place it in every quadrant with the right sign. Add 2πk for all solutions, or πk for tangent. Factor instead of dividing.',
       table: { head: ['Equation', 'Solutions on [0, 2π)'], rows: [['sin x = 1/2', 'π/6, 5π/6'], ['cos x = √3/2', 'π/6, 11π/6'], ['tan x = −1', '3π/4, 7π/4']] },
     },
   ],
@@ -798,34 +808,37 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Triangles without a right angle',
-      body: 'SOH-CAH-TOA needs a right angle. The Law of Sines and Law of Cosines work on ANY triangle. Today you will solve oblique triangles, handle the ambiguous case, and find area.',
+      body: 'SOH-CAH-TOA needs a right angle. The Law of Sines and the Law of Cosines work in any triangle. Today you will use them to find missing sides and angles, and learn which law to pick.',
       art: triangle({ A: 'A', B: 'B', C: 'C', a: 'a', b: 'b', c: 'c', title: 'Side a sits across from angle A', caption: 'Each side is named for the angle opposite it.' }),
     },
     {
       kind: 'concept',
       head: 'The Law of Sines',
       body: 'Each side divided by the sine of its opposite angle gives the same number. Use it when you know an angle and its opposite side.',
+      art: polyFig([[60, 208], [330, 208], [190, 62]], { names: ['A', 'B', 'C'], sides: ['', 'a', 'b'], sideColors: [INK, EMR, VIO], extra: line(190, 62, 190, 208, ROSE, 2.6, '6 5') + text(198, 150, 'h', { size: 15, fill: ROSE, anchor: 'start' }), title: 'One height, shared by two right triangles', alt: 'Triangle ABC with a dashed height h from C to side AB', caption: 'h = b sin A and h = a sin B, so the two are equal.' }),
       formula: { tex: '\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}', note: 'Needs a side-angle partner pair.', parts: [{ sym: 'a', means: 'the side across from angle A', tone: 'accent' }, { sym: '\\sin A', means: 'its opposite angle\'s sine', tone: 'ok' }] },
-      why: 'Drop a height h from one corner. In the two right triangles it equals b sin A and also a sin B. Setting those equal gives a ÷ sin A = b ÷ sin B. So bigger angles sit across bigger sides, and the same ratio holds for all three pairs.',
+      why: 'Drop a height h from corner C. In the left right triangle, h = b sin A. In the right one, h = a sin B. It is the same height, so b sin A = a sin B. Divide both sides by sin A and by sin B, and you get a ÷ sin A = b ÷ sin B. The same works for the third pair.',
     },
     {
       kind: 'concept',
       head: 'The Law of Cosines',
-      body: 'It is Pythagoras with a correction term. Use it for two sides and the angle between them (SAS), or for three sides (SSS).',
-      formula: { tex: 'c^2 = a^2 + b^2 - 2ab\\cos C', note: 'When C = 90°, the last term vanishes.', parts: [{ sym: 'a^2 + b^2', means: 'Pythagoras', tone: 'accent' }, { sym: '-2ab\\cos C', means: 'the correction for a non-right angle', tone: 'warn' }] },
+      body: 'It is the Pythagorean theorem with a correction for the angle. Use it when you know two sides and the angle between them (SAS), or all three sides (SSS).',
+      art: polyFig(triPts(50, 62, 210), { names: ['C', 'A', 'B'], angles: ['C', '', ''], angleColors: [ROSE], sides: ['b', 'c', 'a'], sideColors: [SKY, VIO, EMR], title: 'Two sides and the angle between them', alt: 'A triangle with sides a and b meeting at angle C, and side c across from it', caption: 'Know a, b and C? Then you can find c.' }),
+      formula: { tex: 'c^2 = a^2 + b^2 - 2ab\\cos C', note: 'When C = 90°, the last term vanishes.', parts: [{ sym: 'a^2 + b^2', means: 'the Pythagorean part', tone: 'accent' }, { sym: '-2ab\\cos C', means: 'the correction for a non-right angle', tone: 'warn' }] },
       why: 'Drop a height onto side a. It splits a into b cos C and a − b cos C, and the height is b sin C. Pythagoras then gives c² = (b sin C)² + (a − b cos C)², which simplifies to the law. At C = 90° the cosine is 0, and an obtuse C makes cos C negative, so c grows.',
     },
     {
       kind: 'concept',
       head: 'Which law to use',
-      body: 'Have a matching side and angle? Law of Sines. Have SAS or SSS with no matching pair? Law of Cosines.',
-      table: { head: ['You know', 'Use'], rows: [['AAS or ASA', 'Law of Sines'], ['SSA', 'Law of Sines (check the ambiguous case)'], ['SAS', 'Law of Cosines'], ['SSS', 'Law of Cosines']] },
+      body: 'S is a known side and A is a known angle. If you know a side and the angle across from it, use the Law of Sines. If you do not, use the Law of Cosines.',
+      table: { head: ['You know', 'Use'], rows: [['AAS, ASA', 'Law of Sines'], ['SSA', 'Law of Sines, carefully'], ['SAS', 'Law of Cosines'], ['SSS', 'Law of Cosines']] },
       why: 'Each law needs a certain pattern of known parts. The Law of Sines is a proportion with four quantities, so you need a matching side-angle pair plus one more value. With SAS or SSS there is no matching pair, so it would leave two unknowns in one equation, while the Law of Cosines has only one unknown.',
     },
     {
       kind: 'example',
       head: 'Law of Sines: A = 40°, B = 60°, a = 10',
       body: 'We know angle A, its opposite side a, and angle B. Which law fits, and which side can we find?',
+      art: polyFig(triPts(40, 60, 250), { angles: ['40°', '60°', ''], names: ['A', 'B', 'C'], sides: ['', '10', 'b = ?'], sideColors: [INK, EMR, VIO], title: 'Side 10 is across from 40°', alt: 'Triangle ABC with angle A 40 degrees, angle B 60 degrees, side a = 10 and side b unknown', caption: 'Side b is across from 60°.' }),
       steps: { steps: [
         { tex: '\\frac{a}{\\sin A} = \\frac{b}{\\sin B}', text: 'We know a side and the angle across from it (a and A), so the Law of Sines applies. It says each side over the sine of its opposite angle is the same.' },
         { tex: '\\frac{10}{\\sin 40^\\circ} = \\frac{b}{\\sin 60^\\circ}', text: 'Put in the values: a = 10 with A = 40°, and B = 60° is opposite the unknown side b. Match each side with its own opposite angle.' },
@@ -848,14 +861,14 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Three sides: find the largest angle',
-      body: 'Sides 5, 7, 10. The largest angle faces the longest side. Use the Law of Cosines, solved for the cosine of that angle.',
+      body: 'A triangle has sides 5, 7 and 10. The largest angle is across from the longest side. Call it C and find it with the Law of Cosines.',
       steps: { steps: [
-        { tex: '\\text{largest angle } C \\text{ is across from } c = 10', text: 'The longest side always faces the largest angle, so C is across from 10. Starting here is safe, because the Law of Cosines handles obtuse angles correctly.' },
+        { tex: 'C \\text{ is across from } 10', text: 'The longest side always faces the largest angle, so C is across from 10. Starting here is safe, because the Law of Cosines handles obtuse angles correctly.' },
         { tex: '10^2 = 5^2 + 7^2 - 2(5)(7)\\cos C', text: 'Write the Law of Cosines with c = 10, the side across from C. The other two sides, 5 and 7, are the ones touching angle C.' },
         { tex: '\\cos C = \\frac{5^2 + 7^2 - 10^2}{2(5)(7)} = \\frac{-26}{70}', text: 'Rearrange to get cos C alone: 70 cos C = 25 + 49 − 100 = −26. Then divide by 70, which gives −26/70 ≈ −0.371.' },
         { tex: 'C = \\cos^{-1}(-0.371) \\approx 111.8^\\circ', text: 'A negative cosine means an obtuse angle. Inverse cosine returns an angle between 0° and 180°, which is the right range for a triangle.' },
       ], answer: 'C \\approx 111.8^\\circ' },
-      art: triangle({ A: 'A', B: 'B', C: 'C ≈ 112°', a: '7', b: '5', c: '10', shape: [[60, 200], [340, 200], [166, 109]], title: 'The longest side faces the largest angle', caption: 'A negative cosine means an obtuse angle.' }),
+      art: polyFig([[60, 190], [340, 190], [166, 99]], { names: ['A', 'B', ''], angles: ['', '', 'C = ?'], sides: ['10', '7', '5'], sideColors: [SKY, EMR, VIO], title: 'The largest angle faces the longest side', alt: 'A triangle with sides 5, 7 and 10, with angle C across from the side of 10', caption: 'Sides 5 and 7 meet at C.' }),
     },
     {
       kind: 'example',
@@ -894,7 +907,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
         { tex: '= 36900 - 12312 \\approx 24588', text: 'Multiply 36000 × 0.3420 = 12312, then subtract it from 36900 to get about 24,588.' },
         { tex: 'AB = \\sqrt{24588} \\approx 157\\ \\text{m}', text: 'Take the square root to get a length. Since 157² = 24,649 is a little above 24,588, the answer is just under 157, about 157 m across the lake.' },
       ], answer: 'AB \\approx 157\\ \\text{m}' },
-      art: triangle({ A: 'A', B: 'B', C: 'C 70°', a: '150', b: '120', c: '? ≈ 157', shape: [[90, 200], [290, 200], [157, 62]], title: 'SAS: Law of Cosines', caption: 'You can measure across without crossing the water.' }),
+      art: polyFig([[90, 200], [290, 200], [157, 62]], { names: ['A', 'B', 'C'], angles: ['', '', '70°'], sides: ['AB = ?', '150 m', '120 m'], sideColors: [SKY, EMR, VIO], title: 'Two sides and the angle between them', alt: 'A triangle with sides of 120 and 150 meters meeting at a 70 degree angle at C', caption: 'You can measure across without crossing the water.' }),
     },
     {
       kind: 'protip',
@@ -905,8 +918,9 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'SSA can give zero, one, or two triangles',
-      body: 'Law of Sines on SSA gives sin B. If sin B > 1 there is no triangle; if both B and 180° − B work, there are two. Always check.',
-      compare: { cols: [{ title: 'sin B > 1', lines: ['No triangle'], tone: 'bad' }, { title: 'Both angles fit', lines: ['Two triangles'], tone: 'accent' }] },
+      body: 'SSA means you know two sides and an angle that is not between them. The side across from the angle may reach the base in two places, one, or none. So always check for a second triangle.',
+      art: ssaFig({ title: 'SSA: the side of 6 can land in two places', angle: '30°', b: '10', a: '6', two: ['first', 'second'], caption: 'Same three facts, two different triangles.' }),
+      compare: { cols: [{ title: 'sin B > 1', lines: ['No triangle'], tone: 'bad' }, { title: 'B and 180° − B both fit', lines: ['Two triangles'], tone: 'accent' }] },
     },
     {
       kind: 'challenge',
@@ -922,7 +936,7 @@ export const TRIG_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Laws of Sines and Cosines, wrapped up',
-      body: 'Law of Sines for a matching side-angle pair (watch SSA). Law of Cosines for SAS or SSS. Area of any triangle is ½ab sin C. Name each side for the angle across from it.',
+      body: 'Know a side and the angle across from it? Use the Law of Sines. Know two sides and the angle between, or all three sides? Use the Law of Cosines. With SSA, check for two triangles.',
       table: { head: ['Law', 'Formula'], rows: [['Sines', 'a/sin A = b/sin B'], ['Cosines', 'c² = a² + b² − 2ab cos C'], ['Area', '½ab sin C']] },
     },
   ],

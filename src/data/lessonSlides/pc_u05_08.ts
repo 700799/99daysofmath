@@ -1,5 +1,15 @@
-import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, W, art, axes, bars, dot, flow, funcGraph, line, numberLine, rightTriangle, text } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, arcPath, arrow, art, axes, bars, brace, dot, flow, line, numberLine, path, polygon, rect, rightMark, rightTriangle, text } from '../slideArt';
+
+/** Extra labels laid over a ready-made figure. */
+const add = (a: SlideArt, extra: string): SlideArt => ({ ...a, svg: a.svg.replace('</svg>', `${extra}</svg>`) });
+
+/** A run of equal blocks, one per unit of a logarithm: a log drawn as a length. */
+function unitBar(x: number, y: number, n: number, u: number, col: string): string {
+  let b = '';
+  for (let i = 0; i < n; i++) b += rect(x + i * u + 1, y, u - 2, 34, col, `${col}33`, 2, 4);
+  return b;
+}
 
 // PC Units 5-8 — Exponential functions, Logarithms, Solving exponential & log
 // equations, Right-triangle trigonometry. 17 slides per deck, ~3 short
@@ -33,13 +43,14 @@ export const PC_SLIDES_U05_08: SlideBank = {
         ],
         note: 'Both start at 5 when x = 0. By step 5 the line is at 30 and the exponential is at 160.',
       },
-      art: bars(
+      art: add(bars(
         [
           { name: 'adds 5', vals: [5, 10, 15, 20, 25, 30], color: SKY },
           { name: 'doubles', vals: [5, 10, 20, 40, 80, 160], color: AMB },
         ],
         { labels: ['0', '1', '2', '3', '4', '5'], title: 'same start, wildly different finish', caption: 'Adding keeps the steps equal; multiplying makes every step bigger than the last.' },
-      ),
+      ), [5, 10, 15, 20, 25, 30].map((v, i) => text(59 + i * 55, 206 - (148 * v) / 160 - 5, String(v), { size: 12, fill: SKY })).join('') +
+        [5, 10, 20, 40, 80, 160].map((v, i) => text(v === 160 ? 330 : 84 + i * 55, v === 160 ? 72 : 206 - (148 * v) / 160 - 5, String(v), { size: 12, fill: AMB })).join('')),
       why: 'Adding the same amount means every step is the same size, so a line climbs at a constant slope. Multiplying means every step is a percent of what you already have, so a bigger amount makes a bigger step. Check: from 40, the line adds 5 to reach 45, but doubling adds 40 to reach 80. Growth that feeds on itself is what makes the curve take off.',
     },
     {
@@ -101,7 +112,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
         note: 'Plus for growth, minus for decay — the 1 is the 100% you already have.',
       },
       table: {
-        head: ['change', 'the sum', 'factor b'],
+        head: ['change', 'the work', 'factor b'],
         rows: [
           ['up 8%', '100% + 8% = 108%', '1.08'],
           ['up 50%', '100% + 50% = 150%', '1.50'],
@@ -157,6 +168,15 @@ export const PC_SLIDES_U05_08: SlideBank = {
         mark: 4,
         note: 'Doubling four times is the same as multiplying by 2⁴ = 16 once.',
       },
+      art: add(
+        bars([{ name: 'bacteria', vals: [50, 100, 200, 400, 800], color: EMR }], {
+          labels: ['0', '1', '2', '3', '4'],
+          alt: 'Bars for hours 0 to 4 with heights 50, 100, 200, 400 and 800, each twice as tall as the one before',
+          caption: 'Hours along the bottom. Each bar is twice as tall as the one before.',
+        }),
+        [50, 100, 200, 400, 800].map((v, i) => text(v === 800 ? 292 : 59 + i * 66, v === 800 ? 72 : 206 - (148 * v) / 800 - 6, String(v), { size: 13, fill: EMR })).join('') +
+          [0, 1, 2, 3].map((i) => text(92 + i * 66, 246, '×2', { size: 14, fill: ROSE })).join(''),
+      ),
       steps: {
         steps: [
           { tex: 'y = 50 \\cdot 2^{4}', text: 'Fill in y = a · b^x. The start a is 50, the factor b is 2 because doubling means times 2, and x is 4 hours.' },
@@ -271,7 +291,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: multiplying by the exponent',
-      body: 'In y = 4 · 2³, the answer is not 4 × 3 = 12. The exponent is an instruction to multiply 2 by itself three times, giving 8, and only THEN do you multiply by the start: 4 × 8 = 32. Powers are built before the front number joins in.',
+      body: 'In y = 4 · 2³, the answer is not 4 × 2 × 3 = 24. The exponent says to multiply three 2s together, which gives 8. Only THEN do you multiply by the start: 4 × 8 = 32.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '4 \\cdot 2 \\cdot 3 = 24', lines: ['Treats 3 as a multiplier', 'Ignores what a power means'], tone: 'bad' },
@@ -323,13 +343,29 @@ export const PC_SLIDES_U05_08: SlideBank = {
       kind: 'objective',
       head: 'Logarithms: the question machine',
       body: 'Today you will read a logarithm as a QUESTION: what power do I raise the base to? You will evaluate logs by counting, use the three log rules, and decode real scales like Richter and decibels. Logs stop being scary once you hear the question.',
-      art: flow([{ label: 'A log asks for the exponent', color: SKY }, { label: 'Multiply inside, add outside', color: AMB }, { label: 'Powers slide out front', color: EMR }], { title: 'What a logarithm is for' }),
+      art: art(
+        'Three boxes holding 2, multiplied together to make 8, with a brace saying three 2s, so log base 2 of 8 is 3',
+        text(W / 2, 40, 'How many 2s multiply to make 8?', { size: 16, fill: VIO }) +
+          [0, 1, 2].map((i) => rect(42 + i * 76, 72, 52, 52, AMB, `${AMB}22`, 2.8, 10) + text(68 + i * 76, 106, '2', { size: 24, fill: AMB }) + (i < 2 ? text(106 + i * 76, 105, '×', { size: 20 }) : '')).join('') +
+          text(276, 106, '=', { size: 24 }) + text(326, 108, '8', { size: 32, fill: SKY }) +
+          brace(42, 246, 146, 'three of them', EMR, 14) +
+          text(W / 2, 220, 'log₂ 8 = 3', { size: 26, fill: EMR }),
+        'The log is the count. It is the exponent in 2³ = 8.',
+      ),
     },
     {
       kind: 'concept',
       head: 'A log asks for the exponent',
-      body: 'Read log base 2 of 8 out loud as "2 to WHAT power gives 8?" The answer is 3, because 2³ = 8. The answer to a log is always an exponent — nothing more mysterious than that.',
-      art: funcGraph([{ f: (x) => Math.log2(x) }], { range: { x: [-1, 9], y: [-4, 4] }, vAsymptotes: [{ at: 0, label: 'never reaches 0' }], points: [{ x: 8, y: 3, label: 'log₂ 8 = 3' }], title: 'The output IS the exponent', caption: 'Ask "2 to what power gives 8?" The graph answers 3.' }),
+      body: 'Read log₂ 8, "log base 2 of 8", as the question "2 to WHAT power gives 8?" The answer is 3, because 2³ = 8. The answer to a log is always an exponent.',
+      art: (() => {
+        const ax = axes({ x: [0, 9], y: [-1, 4] }, { ticks: { x: [2, 4, 8], y: [1, 2, 3] }, grid: true, pad: 34 });
+        let b = text(W / 2, 20, 'y = log₂ x', { size: 15, fill: AMB }) + ax.body + ax.curve((x) => Math.log2(x), AMB, 3);
+        b += line(ax.X(8), ax.Y(0), ax.X(8), ax.Y(3), SKY, 2.4, '6 4') + line(ax.X(8), ax.Y(3), ax.X(0), ax.Y(3), EMR, 2.4, '6 4');
+        b += dot(ax.X(8), ax.Y(3), 5.5, ROSE);
+        b += text(ax.X(7.85), ax.Y(1.2), 'start at 8', { size: 13, fill: SKY, anchor: 'end' });
+        b += text(ax.X(2.6), ax.Y(3.25), 'read off 3', { size: 13, fill: EMR });
+        return art('The curve y = log base 2 of x, with a dashed line going up from 8 to the curve and across to 3', b, 'Go up from 8, then across. The graph answers 3, because 2³ = 8.');
+      })(),
       formula: {
         tex: '\\log_{b} N = x \\iff b^{x} = N',
         note: 'Read the left side as a question: "b to WHAT power gives N?"',
@@ -367,23 +403,38 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiply inside becomes add outside',
-      body: 'The product rule says log(A × B) = log A + log B. A hard multiplication inside the log turns into an easy addition outside it. The division version subtracts instead: log(A ÷ B) = log A − log B.',
-      art: funcGraph([{ f: (x) => Math.log2(x), label: 'y = log₂ x' }], { range: { x: [-1, 9], y: [-3, 4] }, points: [{ x: 2, y: 1, label: 'log 2 = 1' }, { x: 4, y: 2, label: 'log 4 = 2', color: SKY }, { x: 8, y: 3, label: 'log 8 = 3', color: VIO }], title: 'Doubling inside adds one outside', caption: 'Every time the input doubles, the log climbs by exactly one. Multiplication becomes addition.' }),
+      body: 'The product rule turns a multiplication inside a log into an addition outside it. Since 8 × 16 = 128, the log of 128 is the log of 8 plus the log of 16. Dividing works the same way, but subtracts.',
+      art: art(
+        'A bar of 7 blocks for log base 2 of 128 above a bar of 3 blocks for log base 2 of 8 joined to a bar of 4 blocks for log base 2 of 16. Both rows are the same length',
+        text(W / 2, 44, 'log₂ 128 = 7', { size: 16, fill: EMR }) + unitBar(39, 58, 7, 46, EMR) +
+          unitBar(39, 132, 3, 46, SKY) + unitBar(177, 132, 4, 46, AMB) +
+          text(108, 188, 'log₂ 8 = 3', { size: 15, fill: SKY }) + text(269, 188, 'log₂ 16 = 4', { size: 15, fill: AMB }) + text(177, 188, '+', { size: 18 }) +
+          text(W / 2, 232, 'each block is one factor of 2', { size: 13 }),
+        '8 × 16 = 128, and 3 + 4 = 7. The same factors of 2, counted once each.',
+      ),
       formula: {
-        tex: '\\log(AB) = \\log A + \\log B',
-        note: 'True for positive A and B. A multiplication inside turns into an addition outside, and division subtracts instead.',
+        tex: '\\begin{gathered} \\log(AB) = \\log A + \\log B \\\\ \\log(A \\div B) = \\log A - \\log B \\end{gathered}',
+        note: 'True for positive A and B, in any base.',
       },
-      why: 'Multiplying powers of the same base adds their exponents: 2³ · 2⁴ = (2·2·2)(2·2·2·2) = 2⁷. A log reports exponents, so the log of a product is the sum of the logs, 3 + 4 = 7. Check: log₂ 8 + log₂ 16 = 3 + 4 = 7, and 8 × 16 = 128 = 2⁷.',
+      why: '8 is three 2s multiplied, and 16 is four 2s multiplied. Multiply 8 by 16 and all seven 2s are there, so 128 = 2⁷. A log just counts those 2s, so the counts add: 3 + 4 = 7.',
     },
     {
       kind: 'concept',
       head: 'An exponent slides out front',
-      body: 'The power rule says log(Aⁿ) = n × log A. An exponent stuck inside the log slides out and becomes a plain multiplier. That turns a monster like log₂(8³) into a friendly 3 × log₂ 8.',
+      body: 'An exponent stuck inside the log slides out and becomes a plain multiplier. So log₂(8³) is just 3 × log₂ 8, which is 3 × 3 = 9.',
       formula: {
         tex: '\\log(A^{n}) = n \\log A',
-        note: 'An exponent stuck inside the log slides out and becomes a plain multiplier.',
+        note: 'The power rule, for positive A: n copies of A inside give n copies of log A outside.',
       },
-      why: 'Raising to a power is repeated multiplication, and the product rule turns each multiplication into an addition. So log(A³) = log(A · A · A) = log A + log A + log A = 3 log A. Check: log₂(4³) = log₂ 64 = 6, and 3 × log₂ 4 = 3 × 2 = 6.',
+      art: art(
+        'Three groups of 3 blocks, each group labeled log base 2 of 8, making 9 blocks in all for log base 2 of 8 cubed',
+        text(W / 2, 44, '8³ = 8 × 8 × 8', { size: 18, fill: VIO }) +
+          unitBar(38, 84, 3, 36, SKY) + unitBar(146, 84, 3, 36, AMB) + unitBar(254, 84, 3, 36, SKY) +
+          text(92, 140, 'log₂ 8 = 3', { size: 14, fill: SKY }) + text(200, 140, 'log₂ 8 = 3', { size: 14, fill: AMB }) + text(308, 140, 'log₂ 8 = 3', { size: 14, fill: SKY }) +
+          brace(38, 362, 164, 'log₂ (8³) = 3 × 3 = 9', EMR, 14),
+        'Three 8s inside give three equal pieces outside.',
+      ),
+      why: 'Raising to a power is repeated multiplication, and the product rule turns each multiplication into an addition. The log of A · A · A is log A + log A + log A, and that is 3 copies of log A. Check: 4³ = 64 and log₂ 64 = 6, which matches 3 × log₂ 4 = 6.',
     },
     {
       kind: 'example',
@@ -517,7 +568,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: log(A + B) is not log A + log B',
-      body: 'Only MULTIPLYING inside a log becomes adding outside. Adding inside a log stays stubbornly stuck — there is no rule to split it. Check with numbers: log 100 = 2, but log 10 + log 90 is nowhere near 2.',
+      body: 'Only MULTIPLYING inside a log becomes adding outside. Adding inside a log cannot be split. Check with numbers: 10 + 90 is 100, and log 100 = 2. But log 10 + log 90 is about 2.95.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\log(10 + 90) = \\log 10 + \\log 90', lines: ['2 ≠ 1 + 1.954', 'No such rule'], tone: 'bad' },
@@ -558,54 +609,64 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'objective',
       head: 'Solve for the hidden exponent',
-      body: 'Today you will solve equations where the unknown is stuck up in an exponent or trapped inside a log. You will use the same-base trick, take logs of both sides, and rewrite logs as powers. You will also learn to throw out answers that break the log.',
-      art: flow([{ label: 'Free the power', color: SKY }, { label: 'Match bases or take a log', color: AMB }, { label: 'Check the answer is legal', color: EMR }], { title: 'Exponential equations' }),
+      body: 'Today you will solve equations where the unknown is stuck up in an exponent or trapped inside a log. You will match bases, take logs, rewrite logs as powers, and throw out answers that break the log.',
+      art: art(
+        'The equation 2 to the power x equals 32, with the x in a dashed box up in the exponent and an arrow saying find this',
+        text(120, 160, '2', { size: 78, fill: AMB }) +
+          `<rect x="146" y="66" width="46" height="46" rx="8" fill="${ROSE}22" stroke="${ROSE}" stroke-width="2.6" stroke-dasharray="6 4"/>` +
+          text(169, 98, 'x', { size: 28, fill: ROSE }) +
+          text(222, 158, '=', { size: 46 }) + text(302, 160, '32', { size: 62, fill: SKY }) +
+          arrow(246, 48, 200, 72, ROSE, 2.6) + text(254, 48, 'find this', { size: 16, fill: ROSE, anchor: 'start' }) +
+          text(120, 200, 'the base', { size: 15, fill: AMB }) + text(302, 200, 'the result', { size: 15, fill: SKY }),
+        'Two 2s make 4, three make 8. How many make 32?',
+      ),
     },
     {
       kind: 'concept',
       head: 'Same base, matching exponents',
-      body: 'If you can write both sides as powers of the SAME base, the exponents must be equal. 2^x = 32 becomes 2^x = 2⁵, so x = 5 immediately. Hunt for a shared base before you reach for anything fancier.',
+      body: 'If you can write both sides as powers of the SAME base, the exponents must be equal. For example, 2^x = 16 becomes 2^x = 2⁴, so x = 4. Look for a shared base before you try anything fancier.',
       formula: {
         tex: 'b^{m} = b^{n} \\ \\Rightarrow\\ m = n',
         note: 'If the bases already match, the exponents must match too. This works for any positive base except 1.',
       },
       art: (() => {
-        const ax = axes({ x: [0, 6], y: [0, 70] }, { ticks: { x: [1, 2, 3, 4, 5], y: [16, 32, 48, 64] }, grid: true, pad: 30 });
+        const ax = axes({ x: [0, 5], y: [0, 34] }, { ticks: { x: [1, 2, 3, 4, 5], y: [8, 16, 24, 32] }, grid: true, pad: 30 });
         let b = ax.body + ax.curve((x) => Math.pow(2, x), AMB, 2.8);
-        b += line(ax.X(0), ax.Y(32), ax.X(6), ax.Y(32), SKY, 2.2, '6 4');
-        b += line(ax.X(5), ax.Y(0), ax.X(5), ax.Y(32), EMR, 2.2, '6 4');
-        b += dot(ax.X(5), ax.Y(32), 5, ROSE);
-        b += text(ax.X(1.6), ax.Y(38), 'y = 32', { size: 12, fill: SKY });
-        b += text(ax.X(4.2), ax.Y(12), 'x = 5', { size: 12, fill: EMR });
-        return art('A doubling curve crossed by a horizontal line at 32, meeting it above x equals 5', b,
-          'Solving 2ˣ = 32 is asking where the curve crosses that line.');
+        b += line(ax.X(0), ax.Y(16), ax.X(5), ax.Y(16), SKY, 2.2, '6 4');
+        b += line(ax.X(4), ax.Y(0), ax.X(4), ax.Y(16), EMR, 2.2, '6 4');
+        b += dot(ax.X(4), ax.Y(16), 5.5, ROSE);
+        b += text(ax.X(1.5), ax.Y(18), 'y = 16', { size: 14, fill: SKY });
+        b += text(ax.X(4.1), ax.Y(5), 'x = 4', { size: 14, fill: EMR, anchor: 'start' });
+        b += text(ax.X(4.35), ax.Y(28), 'y = 2ˣ', { size: 14, fill: AMB, anchor: 'end' });
+        return art('The curve y = 2 to the x crossed by a horizontal line at 16, meeting it above x equals 4', b,
+          'Solving 2ˣ = 16 asks where the curve meets that line. It happens only once.');
       })(),
       why: 'Picture 2 raised to a power as a machine with one input. Different inputs give different outputs, because 2^x keeps climbing and never repeats a value. So if 2^m and 2^n are the same number, the machine must have been fed the same input, which means m = n.',
     },
     {
       kind: 'concept',
       head: 'Free the power first',
-      body: 'A power buried under a multiplier cannot be compared yet. In 3 · 2^x = 96, divide both sides by 3 to get 2^x = 32, and only then match bases. Peel away everything around the power before you touch the exponent.',
+      body: 'A power buried under a multiplier cannot be compared yet. In 3 · 2^x = 24, divide both sides by 3 to get 2^x = 8, and only then match bases. Peel away everything around the power before you touch the exponent.',
       steps: {
         steps: [
-          { tex: '3 \\cdot 2^{x} = 96', text: 'Look at what surrounds the power. The 2^x is being multiplied by 3, so it is not alone, and you cannot match bases until it is.' },
-          { tex: '2^{x} = 96 \\div 3 = 32', text: 'Divide both sides by 3. Doing the same thing to both sides keeps the equation true, and 96 ÷ 3 is 32.' },
-          { tex: '2^{x} = 2^{5}', text: 'Write 32 as 2^5, since five doublings from 1 reach 32. Now both sides are powers of 2, so the bases match and the exponents must match too.' },
+          { tex: '3 \\cdot 2^{x} = 24', text: 'Look at what surrounds the power. The 2^x is being multiplied by 3, so it is not alone, and you cannot match bases until it is.' },
+          { tex: '2^{x} = 24 \\div 3 = 8', text: 'Divide both sides by 3. Doing the same thing to both sides keeps the equation true, and 24 ÷ 3 is 8.' },
+          { tex: '2^{x} = 2^{3}', text: 'Write 8 as 2^3, since 2 × 2 × 2 is 8. Now both sides are powers of 2, so the bases match and the exponents must match too.' },
         ],
-        answer: 'x = 5',
+        answer: 'x = 3',
       },
       why: 'Matching bases only works when each side is a pure power. A multiplier out front changes the value, so 3 · 2^x and 2^x cannot be compared directly. Dividing both sides by 3 treats each side the same way, so the equation stays balanced, and it leaves 2^x alone, like unwrapping a gift before you look inside.',
     },
     {
       kind: 'concept',
       head: 'Take the log to pull the exponent down',
-      body: 'When the bases refuse to match, take the log of both sides. The power rule lets the exponent slide down in front, where it is multiplied by an ordinary number. Divide by that number and x is alone. That is the log\'s superpower: it reaches up and grabs the exponent.',
-      art: flow([{ label: 'Free the power first', color: SKY }, { label: 'Take the log of both sides', color: AMB }, { label: 'The exponent slides out front', color: EMR }, { label: 'Divide to finish', color: VIO }], { title: 'Four moves for any exponent' }),
+      body: '10 is not a whole-number power of 2, so in 2^x = 10 the bases will not match. Take the log of both sides instead. The exponent slides down in front, and dividing by log 2 leaves x alone.',
+      art: flow([{ label: '2^x = 10', color: SKY }, { label: 'log(2^x) = log 10', color: AMB }, { label: 'x · log 2 = log 10', color: EMR }, { label: 'x = log 10 ÷ log 2 ≈ 3.32', color: VIO }], { title: 'Take logs, bring x down, divide', alt: 'Four lines: 2 to the x equals 10, then log of 2 to the x equals log 10, then x times log 2 equals log 10, then x equals log 10 divided by log 2, about 3.32' }),
       formula: {
         tex: 'b^{x} = N \\ \\Rightarrow\\ x = \\dfrac{\\log N}{\\log b}',
-        note: 'When the bases refuse to match, a log reaches up and grabs the exponent.',
+        note: 'Log of the result, divided by log of the base.',
       },
-      why: 'Taking the log of both sides is allowed because equal numbers always have equal logs. The power rule then turns log(b^x) into x · log b, so the exponent comes down beside the log and can be divided away. Check: 2^x = 10 gives x = log 10 ÷ log 2 = 1 ÷ 0.301 ≈ 3.32, and 2^3.32 is about 10.',
+      why: 'Taking the log of both sides is allowed because equal numbers always have equal logs. The power rule then turns log(b^x) into x · log b, so the exponent comes down beside the log and can be divided away. Check the size: 2³ is 8 and 2⁴ is 16, so an answer of about 3.32 for 10 makes sense.',
     },
     {
       kind: 'concept',
@@ -624,7 +685,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'example',
       head: 'Start simple: 2^x = 32',
-      body: 'Make the bases match, then compare the exponents.',
+      body: 'Solve 2^x = 32. Make the bases match, then compare the exponents.',
       steps: {
         steps: [
           { tex: '2^{x} = 32', text: 'You want x, and it sits in the exponent. Try to rewrite 32 as a power of the same base, 2, so the two sides can be compared.' },
@@ -681,12 +742,12 @@ export const PC_SLIDES_U05_08: SlideBank = {
       kind: 'example',
       head: 'When will savings double?',
       body: 'Your savings double every 7 years and you have $2000. When do you reach $16,000?',
-      art: numberLine(0, 21, [
+      art: add(numberLine(0, 21, [
           { at: 0, label: '$2000', color: SKY },
           { at: 7, label: '$4000', color: AMB },
           { at: 14, label: '$8000', color: AMB },
           { at: 21, label: '$16,000', color: EMR },
-        ], { step: 7, title: 'years, one doubling every 7', caption: 'Three hops of ×2 at seven years each: 21 years.' }),
+        ], { step: 7, title: 'years, one doubling every 7', caption: 'Three hops of ×2 at seven years each: 21 years.' }), [93, 200, 307].map((x) => text(x, 134, '×2', { size: 14, fill: ROSE })).join('')),
       steps: {
         steps: [
           { tex: '16{,}000 \\div 2000 = 8', text: 'Divide the target by the start to see how many times bigger the money must get. The ratio 8 does not depend on the dollar amounts.' },
@@ -764,13 +825,13 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: answers that break the log',
-      body: 'Solving a log equation can hand you an answer that makes the inside of a log zero or negative. No power of a positive base ever lands on a negative number, so such an answer is fake. Always put your answers back into the ORIGINAL equation and throw out the impossible ones.',
+      body: 'Solving can hand you an answer that makes the inside of a log zero or negative. No power of a positive base is ever zero or negative, so that answer is fake. Put every answer back into the ORIGINAL equation.',
       compare: {
         cols: [
           { title: 'x = 8', tex: '\\log_{2}(8) \\ \\checkmark', lines: ['Inside is positive', 'A real answer'], tone: 'ok' },
           { title: 'x = −2', tex: '\\log_{2}(-2)\\ ?', lines: ['No power of 2 is negative', 'Throw it out'], tone: 'bad' },
         ],
-        note: 'Algebra will happily hand you an answer the log cannot accept. Always substitute back.',
+        note: 'Say solving gave x = 8 and x = −2. Only 8 survives the check.',
       },
     },
     {
@@ -809,7 +870,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
       kind: 'objective',
       head: 'Right triangles, three ratios',
       body: 'Today you will label a right triangle from an angle\'s point of view and use SOH-CAH-TOA. You will find missing sides, work backward to find missing angles, and read angles of elevation. Ladders, ramps, and kites are all the same triangle.',
-      art: rightTriangle({ opp: 'opposite', adj: 'adjacent', hyp: 'hypotenuse', angle: 'θ', shape: { opp: 3, adj: 4 }, names: true, caption: 'Every name is read FROM the angle you care about.' }),
+      art: rightTriangle({ opp: 'opposite', adj: 'adjacent', hyp: 'hypotenuse', angle: 'θ', shape: { opp: 3, adj: 4 }, caption: 'Every name is read FROM the angle you care about.' }),
     },
     {
       kind: 'concept',
@@ -829,14 +890,27 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'SOH-CAH-TOA is the whole toolkit',
-      body: 'Sine = Opposite ÷ Hypotenuse. Cosine = Adjacent ÷ Hypotenuse. Tangent = Opposite ÷ Adjacent. Whenever a right-triangle problem links two sides and an angle, one of these three ratios fits it.',
+      body: 'Sine is Opposite over Hypotenuse. Cosine is Adjacent over Hypotenuse. Tangent is Opposite over Adjacent. The first letters spell SOH-CAH-TOA. The same angle gives the same ratio in a small triangle and in a big one.',
+      art: (() => {
+        const T = (x: number, y: number, s: number, l: [string, string, string]) =>
+          polygon([[x, y], [x + 4 * s, y], [x + 4 * s, y - 3 * s]], AMB, `${AMB}18`, 2.8) +
+          rightMark(x + 4 * s, y, 180, 90, 9) +
+          path(arcPath(x, y, 24, 0, 36.87), ROSE, 2.4) + text(x + 34, y - 8, 'θ', { size: 14, fill: ROSE }) +
+          text(x + 2 * s, y + 19, l[1], { size: 15, fill: EMR }) + text(x + 4 * s + 9, y - 1.5 * s + 5, l[0], { size: 15, fill: SKY, anchor: 'start' }) + text(x + 2 * s - 10, y - 1.5 * s - 8, l[2], { size: 15, fill: VIO, anchor: 'end' });
+        return art(
+          'A 3-4-5 right triangle beside a 6-8-10 right triangle with the same angle. Opposite over hypotenuse is 0.6 in both',
+          T(24, 184, 23, ['3', '4', '5']) + T(166, 184, 46, ['6', '8', '10']) +
+            text(70, 236, '3 ÷ 5 = 0.6', { size: 15, fill: ROSE }) + text(262, 236, '6 ÷ 10 = 0.6', { size: 15, fill: ROSE }),
+          'Twice the size, same angle, same sine.',
+        );
+      })(),
       why: 'A bigger or smaller right triangle with the same angle has the same shape, so its side ratios do not change. A 3-4-5 and a 6-8-10 both give opposite over hypotenuse of 0.6. Sine, cosine and tangent are names for those shape-fixed ratios, which is why one angle always gives one answer.',
     },
     {
       kind: 'concept',
       head: 'Triangles worth memorizing',
       body: 'The 3-4-5 triangle and its double, the 6-8-10, show up everywhere. The 45-45-90 has two equal legs, so its tangent is exactly 1. The 30-60-90 has its short leg exactly HALF the hypotenuse, so sin 30° = 1/2.',
-      art: rightTriangle({ opp: '1', adj: '√3', hyp: '2', angle: '30°', shape: { opp: 1, adj: 1.732 }, names: false, title: 'The 30-60-90 triangle', caption: 'Sides in the ratio 1 : √3 : 2. Recognise it and the ratios need no calculator.' }),
+      art: rightTriangle({ opp: '1', adj: '√3', hyp: '2', angle: '30°', shape: { opp: 1, adj: 1.732 }, names: false, title: 'The 30-60-90 triangle', caption: 'Sides in the ratio 1 : √3 : 2. Recognize it and you need no calculator.' }),
       compare: {
         cols: [
           { title: '45-45-90', tex: '1 : 1 : \\sqrt{2}', lines: ['Two equal legs', 'Half a square'], tone: 'accent' },
@@ -849,7 +923,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'concept',
       head: 'Inverse trig finds the angle',
-      body: 'Sine takes an angle and gives you a ratio; INVERSE sine goes backward, taking a ratio and giving you the angle. If tan = 1, the angle is 45°. If sin = 1/2, the angle is 30°.',
+      body: 'Sine takes an angle and gives you a ratio; INVERSE sine goes backward, taking a ratio and giving you the angle. Here opposite over hypotenuse is 3 ÷ 5 = 0.6, and the angle whose sine is 0.6 is about 37°.',
       art: rightTriangle({ opp: '3', adj: '4', hyp: '5', angle: '?', names: false, title: 'Sides known, angle wanted', caption: 'When you have the sides and want the angle, inverse trig runs the ratio backwards.' }),
       formula: {
         tex: '\\sin\\theta = 0.6 \\ \\Rightarrow\\ \\theta = \\sin^{-1}(0.6)',
@@ -881,9 +955,9 @@ export const PC_SLIDES_U05_08: SlideBank = {
           { tex: '\\text{opp} = 3,\\ \\text{adj} = 4,\\ \\text{hyp} = 5', text: 'Label the sides from the angle θ. The 3 is across from it, the 4 touches it, and the 5 is across from the right angle.' },
           { tex: '\\sin\\theta = \\tfrac{\\text{opp}}{\\text{hyp}} = \\tfrac{3}{5} = 0.6', text: 'Use SOH: sine is opposite over hypotenuse. Put in 3 and 5 to get 3/5, which is 0.6 as a decimal.' },
           { tex: '\\cos\\theta = \\tfrac{\\text{adj}}{\\text{hyp}} = \\tfrac{4}{5} = 0.8', text: 'Use CAH: cosine is adjacent over hypotenuse. Put in 4 and 5 to get 4/5, which is 0.8 as a decimal.' },
-          { tex: '0.6^{2} + 0.8^{2} = 0.36 + 0.64 = 1', text: 'Check with the Pythagorean identity. The squares of sine and cosine must add to 1, and they do, so both ratios are right.' },
+          { tex: '0.6^{2} + 0.8^{2} = 0.36 + 0.64 = 1', text: 'Check with the Pythagorean theorem. Dividing 3² + 4² = 5² by 25 says the squares of the two ratios must add to 1, and they do.' },
         ],
-        answer: '0.6 \\text{ and } 0.8',
+        answer: '\\sin\\theta = 0.6,\\ \\cos\\theta = 0.8',
       },
     },
     {
@@ -987,7 +1061,7 @@ export const PC_SLIDES_U05_08: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: opposite and adjacent swap',
-      body: 'Move to the OTHER angle in the same triangle and the opposite and adjacent sides trade places — only the hypotenuse stays put. In a 3-4-5, one angle has sine 0.6 while the other has sine 0.8. Relabel for the new angle before you divide anything.',
+      body: 'Move to the OTHER angle and the opposite and adjacent sides trade names. From A, the side across is 3. From B, the side across is 4. Relabel for the new angle before you divide anything.',
       compare: {
         cols: [
           { title: 'From angle A', tex: '\\tan A = \\tfrac{3}{4}', lines: ['3 is opposite A', '4 touches A'], tone: 'accent' },
@@ -995,6 +1069,16 @@ export const PC_SLIDES_U05_08: SlideBank = {
         ],
         note: 'Only the hypotenuse keeps its name. Mark your angle before you name anything else.',
       },
+      art: art(
+        'A 3-4-5 right triangle with angle A at the bottom left and angle B at the top. Side 3 is across from A and side 4 is across from B',
+        polygon([[80, 200], [288, 200], [288, 44]], INK, `${AMB}14`, 2.6) + rightMark(288, 200, 180, 90, 12) +
+          line(288, 200, 288, 44, SKY, 4) + line(80, 200, 288, 200, AMB, 4) +
+          path(arcPath(80, 200, 34, 0, 36.87), SKY, 3) + path(arcPath(288, 44, 30, 216.87, 270), AMB, 3) +
+          text(66, 206, 'A', { size: 20, fill: SKY, anchor: 'end' }) + text(288, 32, 'B', { size: 20, fill: AMB }) +
+          text(300, 120, '3', { size: 18, fill: SKY, anchor: 'start' }) + text(300, 140, 'opposite A', { size: 13, fill: SKY, anchor: 'start' }) +
+          text(184, 224, '4', { size: 18, fill: AMB }) + text(184, 243, 'opposite B', { size: 13, fill: AMB }) + text(168, 110, '5', { size: 18, anchor: 'end' }),
+        'Each side matches the color of the angle it is across from.',
+      ),
     },
     {
       kind: 'challenge',
@@ -1015,8 +1099,8 @@ export const PC_SLIDES_U05_08: SlideBank = {
       head: 'Label, choose, compute',
       body: 'Pick your angle and label opposite, adjacent, and hypotenuse from its point of view. Then choose the ratio from SOH-CAH-TOA that uses the sides you have. To go from a ratio back to an angle, use inverse trig — and remember sin 30° = 1/2 and tan 45° = 1.',
       formula: {
-        tex: '\\theta \\to \\text{label} \\to \\text{SOH-CAH-TOA} \\to \\text{solve}',
-        note: 'Four moves, same order every time — the labelling is where the marks are won or lost.',
+        tex: '\\text{label} \\to \\text{choose} \\to \\text{solve}',
+        note: 'Same order every time. Most mistakes come from skipping the labels.',
       },
     },
   ],

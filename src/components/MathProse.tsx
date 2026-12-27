@@ -12,12 +12,18 @@ import { Fragment, type ReactNode } from 'react';
 
 // ── exponents and subscripts ────────────────────────────────────────────────
 
-const SCRIPT = /\^\(((?:[^()]|\([^()]*\))*)\)|\^([−-]?(?:\d+(?:\.\d+)?|[A-Za-z]))|(?<=[A-Za-z])_\(([^()]*)\)|(?<=[A-Za-z])_([A-Za-z]|\d+)(?![A-Za-z])/g;
+const SCRIPT = /\^\(((?:[^()]|\([^()]*\))*)\)|\^([−-]?(?:\d+(?:\.\d+)?|[A-Za-z]))|(?<=[A-Za-zα-ωΑ-Ω₀\u0302\u0304])_\(([^()]*)\)|(?<=[A-Za-zα-ωΑ-Ω₀\u0302\u0304])_([A-Za-z]|\d+)(?![A-Za-z])/g;
 /** "Type x^7 as x^7": there the caret is what the student has to press. */
 const TYPED = /\b(?:type|typed|typing|keyboard|caret)\b/i;
 
+const MARKED = /[A-Za-z][\u0302\u0304\u0305]/;
+
 /** "b^(m+n)" and "log_b x" with a true superscript and subscript. */
 export function withScripts(text: string, key = 's'): ReactNode[] {
+  if (MARKED.test(text)) {
+    // x̄ and p̂: letter and mark must come from one font, or the bar lands beside it.
+    return text.split(/([A-Za-z][\u0302\u0304\u0305])/).flatMap((t, i): ReactNode[] => (i % 2 ? [<span key={`${key}-m${i}`} className="marked">{t}</span>] : t ? withScripts(t, `${key}-m${i}`) : []));
+  }
   if (!/[\^_]/.test(text) || TYPED.test(text)) return [text];
   const out: ReactNode[] = [];
   let last = 0;
@@ -63,11 +69,12 @@ function kindOf(token: string): Kind {
   if (NAMES.test(t) || /^∫[₀-₉⁰¹²³⁴-⁹ₐᵇ⁻₋]*$/.test(t)) return 'name';
   if (t === 'a' || t === 'A' || t === 'I') return 'article';
   if (UNITS.has(t)) return 'unit';
+  if (t === 'IQR' || /^P\([a-z]+$/.test(token)) return 'operand'; // "P(not A)"
   if (!t) return 'operand'; // a lone bracket or bar
   // dy/dx, f′, x̄, ŷ, p̂₁, nCr: names of one letter with a mark on it.
   if (/^(?:d\d?[a-zA-Z]\/d[a-z]²?|[A-Za-z]{1,2}[′″]?[A-Za-z]?[′″]?(?:\([^)]*\))?|[A-Za-z][\u0300-\u036f][₀-ₜ]*|[ŷŝâ]|[a-zA-Z0-9]C[a-zA-Z0-9]|[a-z\d]!)$/u.test(t) && /[′″\u0300-\u036f/ŷŝâ!]|^.C.$/.test(t)) return 'operand';
   // Any run of three or more letters that is not a function name is a word.
-  const letters = t.replace(/(?:arc)?(?:sin|cos|tan|sec|csc|cot|log|ln|exp)(?=[⁻₀-₉(_√²³]|\b)/g, '').replace(/sqrt/g, '');
+  const letters = t.replace(/(?:arc)?(?:sin|cos|tan|sec|csc|cot|log|ln|exp)(?=[⁻₀-₉(_√²³]|\b)/g, '').replace(/sqrt|IQR/g, '');
   if (/[A-Za-z]{3,}/.test(letters)) return 'word';
   if (/^[A-Za-z]{1,2}$/.test(t)) return ENGLISH.has(t.toLowerCase()) ? 'word' : 'operand';
   if (/^[−-]?[$]?[\d.,/%°½⅓¼¾⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚]+$/.test(t)) return 'operand';
@@ -117,7 +124,9 @@ export function findExpressions(text: string): Span[] {
         (cur.body === 'of' && n.kind === 'operand');
       // "∫ 2x dx" and "du = 2x dx": the dx belongs to what it follows or precedes.
       const differential = (n.kind === 'dx' && (cur.kind !== 'word' || cur.body === '=')) || (cur.kind === 'dx' && n.kind === 'op');
-      const ok = inside || ofLink || differential
+      // "4 sin(x)": a number times a function.
+      const times = cur.kind === 'operand' && /^(?:sin|cos|tan|sec|csc|cot|log|ln)[²³]?\(/.test(n.body);
+      const ok = inside || ofLink || differential || times
         ? true
         : cur.kind === 'op'
           ? n.kind === 'operand' || n.kind === 'name' || n.kind === 'article' || /^[([√]/.test(n.body)
@@ -186,11 +195,13 @@ function labelsOnTop(svg: string): string {
     }
     return tag;
   });
-  return labels ? body.replace(/<\/svg>\s*$/, `${labels}</svg>`) : svg;
+  return labels && /<\/svg>\s*$/.test(body) ? body.replace(/<\/svg>\s*$/, () => `${labels}</svg>`) : svg;
 }
 
 /** Keep a short expression on one line: "x =" must not end a line without its value. */
-function unbroken(text: string): string {
+function unbroken(raw: string): string {
+  // A point stays whole too: "(h, k)", "(−1, 1)".
+  const text = raw.replace(/\(([^\s(),]{1,6}), ([^\s(),]{1,6})\)/g, '($1,\u00a0$2)');
   let out = '';
   let last = 0;
   for (const s of findExpressions(text)) {

@@ -268,7 +268,7 @@ sup, sub { font-size: .72em; line-height: 0; }
 .v-compare .overflow-x-auto { font-size: 32px !important; overflow: visible !important; margin-top: 12px !important; }
 .v-compare li { font-size: 26px !important; line-height: 1.35 !important; margin-top: 10px !important; }
 .v-compare p, .v-table p { font-size: 26px !important; margin-top: 18px !important; color: rgb(var(--ink)) !important; }
-.v-table table, .v-table table * { font-size: 30px !important; }
+.v-table table, .v-table table *:not(sup, sub, .katex *) { font-size: 30px !important; }
 .v-table th, .v-table td { padding: 9px 14px !important; }
 .v-table th { font-size: 26px !important; }
 
@@ -303,8 +303,26 @@ const MIN_TEXT = 18;
 
 /** Runs in the page: fit columns, reveal steps, and report anything too small. */
 const PAGE_JS = `
-window.__fit = (sec) => {
+/* A formula wider than its box: shrink that formula alone, not the whole screen. */
+window.__fitTex = (sec) => {
   let worst = 1;
+  sec.querySelectorAll('.overflow-x-auto').forEach((box) => {
+    if (!box.getClientRects().length || box.querySelector('table')) return;
+    box.style.removeProperty('font-size');
+    const px = parseFloat(getComputedStyle(box).fontSize);
+    const over = () => {
+      const r = box.getBoundingClientRect();
+      return [...box.querySelectorAll('.katex .base')].some((e) => { const q = e.getBoundingClientRect(); return q.right > r.right + 1 || q.left < r.left - 1; });
+    };
+    let k = 1;
+    while (over() && k > 0.4) { k -= 0.03; box.style.setProperty('font-size', px * k + 'px', 'important'); }
+    if (k < 1) worst = Math.min(worst, k * px / 30);
+  });
+  return worst;
+};
+window.__fit = (sec) => {
+  /* Formulas may go down to 24px (0.8 of 30); smaller than that is reported as too dense. */
+  let worst = Math.min(1, window.__fitTex(sec));
   sec.querySelectorAll('.v-col').forEach((col) => {
     const fit = col.querySelector('.v-fit');
     if (!fit) return;

@@ -1,22 +1,133 @@
-import type { SlideBank } from './types';
-import { doubleLine, signGrid, AMB, EMR, ROSE, SKY, VIO, areaModel, bars, flow, fractionBar, lineGraph, machine, numberLine, tape } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import { doubleLine, signGrid, AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, bars, brace, flow, fractionBar, funcGraph, line, lineGraph, numberLine, rect, tape, text } from '../slideArt';
 
 // A1 Units 9–11 — systems of equations, exponent rules, exponential vs.
 // linear growth. 14–18 slides per deck: objective → concepts → examples
 // (with "Another way" alternates and real-world hooks) → pro tip → traps →
 // challenge → summary. Plain text + unicode superscripts only.
+
+const soft = (c: string) => `${c}33`;
+const title = (s: string) => text(W / 2, 28, s, { size: 13, fill: VIO });
+
+/** Bars with the value written on top of each one; `hot` is the bar the text is about. */
+function valueBars(vals: number[], labels: string[], o: { title: string; caption: string; alt: string; hot?: number; color?: string; show?: string[]; axis?: string }): SlideArt {
+  const base = 206, top = 66, step = 330 / vals.length, w = Math.min(44, step - 12), max = Math.max(...vals);
+  let b = title(o.title) + line(30, base, W - 30, base, INK, 1.8, undefined, 0.6);
+  vals.forEach((v, i) => {
+    const x = 35 + step * (i + 0.5), h = Math.max(2, ((base - top) * v) / max);
+    const c = i === o.hot ? EMR : (o.color ?? AMB);
+    b += rect(x - w / 2, base - h, w, h, c, soft(c), 2.2, 3);
+    b += text(x, base - h - 8, o.show?.[i] ?? String(v), { size: 14, fill: c }) + text(x, base + 18, labels[i], { size: 12, op: 0.8 });
+  });
+  if (o.axis) b += text(W / 2, base + 40, o.axis, { size: 12, op: 0.8 });
+  return art(o.alt, b, o.caption);
+}
+
+/** A row of boxes with the same move written on every arrow between them. */
+function chain(y: number, vals: string[], move: string, color: string): string {
+  const w = 58, gap = (W - 48 - w * vals.length) / (vals.length - 1);
+  return vals.map((v, i) => {
+    const x = 24 + i * (w + gap);
+    return rect(x, y, w, 42, color, soft(color), 2.2, 8) + text(x + w / 2, y + 27, v, { size: 17, fill: color }) +
+      (i ? arrow(x - gap + 4, y + 21, x - 4, y + 21, INK, 2) + text(x - gap / 2, y + 11, move, { size: 13, fill: ROSE }) : '');
+  }).join('');
+}
+
+/** "This turns into that" rows: an expression, an arrow, the result. */
+function rules(rows: [string, string, string, string][], o: { title: string; caption: string; alt: string }): SlideArt {
+  let b = title(o.title);
+  rows.forEach(([from, to, says, c], i) => {
+    const y = 46 + i * 52;
+    b += rect(22, y, 118, 40, c, soft(c), 2.2, 8) + text(81, y + 26, from, { size: 16, fill: c });
+    b += arrow(146, y + 20, 172, y + 20, INK, 2) + text(208, y + 26, to, { size: 18, fill: c });
+    b += text(246, y + 25, says, { size: 13, anchor: 'start' });
+  });
+  return art(o.alt, b, o.caption);
+}
+
+/** The two rules, and y in one of them traded for the 2x it equals. */
+const swapFig = (() => {
+  const t = (x: number, y: number, s: string, c = INK) => text(x, y, s, { size: 22, fill: c });
+  let b = title('Put 2x where y was');
+  b += t(112, 80, 'y', AMB) + t(146, 80, '=') + rect(168, 56, 48, 34, SKY, soft(SKY), 2.4, 7) + t(192, 80, '2x', SKY);
+  b += text(300, 78, 'y is the same as 2x', { size: 12, op: 0.8 });
+  b += rect(90, 116, 44, 34, AMB, soft(AMB), 2.4, 7) + t(112, 141, 'y', AMB) + t(146, 141, '=') + t(204, 141, '6 − x');
+  b += arrow(174, 94, 138, 118, SKY, 2.6);
+  b += line(70, 168, 330, 168, INK, 1.2, undefined, 0.4);
+  b += rect(88, 184, 48, 34, SKY, soft(SKY), 2.4, 7) + t(112, 208, '2x', SKY) + t(152, 208, '=') + t(204, 208, '6 − x') + text(300, 206, 'only x is left', { size: 13, fill: EMR });
+  return art('Two rules, y = 2x and y = 6 − x. An arrow carries 2x from the first rule into the place of y in the second, giving 2x = 6 − x', b, 'Solve 2x = 6 − x: x = 2, and then y = 2 × 2 = 4.');
+})();
+
+/** 3x + 2y = 16 over 3x − 2y = 8, added down the columns. */
+const stackFig = (() => {
+  const t = (x: number, y: number, s: string, c = INK) => text(x, y, s, { size: 20, fill: c });
+  let b = title('Add straight down each column');
+  b += rect(168, 48, 64, 132, ROSE, `${ROSE}1f`, 1.8, 8);
+  b += t(120, 80, '3x', SKY) + t(200, 80, '+ 2y', ROSE) + t(256, 80, '=') + t(300, 80, '16');
+  b += t(68, 122, '+') + t(120, 122, '3x', SKY) + t(200, 122, '− 2y', ROSE) + t(256, 122, '=') + t(300, 122, '8');
+  b += line(56, 138, 330, 138, INK, 2);
+  b += t(120, 168, '6x', SKY) + t(200, 168, '0', ROSE) + t(256, 168, '=') + t(300, 168, '24');
+  b += text(200, 200, '+2y and −2y cancel', { size: 13, fill: ROSE }) + text(200, 228, 'so 6x = 24 and x = 4', { size: 15, fill: EMR });
+  return art('3x + 2y = 16 written above 3x − 2y = 8 and added column by column: 6x, then 0 for the y column, equals 24', b, 'The y column adds to zero, so only x is left.');
+})();
+
+/** x⁵ over x² with the two matching pairs struck out. */
+const cancelFig = (() => {
+  let b = title('Each bottom x cancels one top x');
+  const box = (x: number, y: number, c: string, gone: boolean) =>
+    rect(x, y, 42, 42, c, gone ? 'none' : soft(c), 2.2, 6) + text(x + 21, y + 27, 'x', { size: 17, fill: c }) + (gone ? line(x + 5, y + 37, x + 37, y + 5, ROSE, 3) : '');
+  b += text(84, 87, 'top: x⁵', { size: 14, anchor: 'end' }) + text(84, 153, 'bottom: x²', { size: 14, anchor: 'end' });
+  for (let i = 0; i < 5; i++) b += box(100 + i * 50, 60, i < 2 ? ROSE : EMR, i < 2);
+  b += line(94, 114, 348, 114, INK, 2.4);
+  for (let i = 0; i < 2; i++) b += box(100 + i * 50, 126, ROSE, true);
+  b += brace(200, 342, 134, '3 copies left: x³', EMR, 14);
+  b += text(W / 2, 208, '5 − 2 = 3', { size: 17, fill: EMR });
+  return art('Five x boxes over two x boxes. Two pairs are crossed out, and three x boxes are left on top', b, 'Canceling in pairs is why dividing subtracts the exponents.');
+})();
+
+/** Adding 5 each week against doubling each day. */
+const addMultiplyFig = (() => {
+  let b = title('Same amount added, or same factor?');
+  b += text(24, 62, 'linear: allowance in dollars', { size: 13, fill: SKY, anchor: 'start' }) + chain(72, ['5', '10', '15', '20'], '+5', SKY);
+  b += text(24, 152, 'exponential: pennies', { size: 13, fill: AMB, anchor: 'start' }) + chain(162, ['1', '2', '4', '8'], '×2', AMB);
+  b += text(W / 2, 236, 'Subtract neighbors: 5. Divide neighbors: 2.', { size: 12 });
+  return art('Two rows of boxes: 5, 10, 15, 20 with plus 5 on each arrow, and 1, 2, 4, 8 with times 2 on each arrow', b, 'The top row always adds 5. The bottom row always doubles.');
+})();
+
+/** y = 5 · 2ˣ as a start and three doublings. */
+const startFactorFig = (() => {
+  let b = title('y = 5 · 2ˣ, one hour at a time') + chain(88, ['5', '10', '20', '40'], '×2', AMB);
+  const gap = (W - 48 - 58 * 4) / 3;
+  ['x = 0', 'x = 1', 'x = 2', 'x = 3'].forEach((s, i) => { b += text(24 + i * (58 + gap) + 29, 150, s, { size: 12, op: 0.8 }); });
+  b += text(24, 192, 'start: a = 5', { size: 15, fill: AMB, anchor: 'start' }) + text(W - 24, 192, 'factor: b = 2', { size: 15, fill: ROSE, anchor: 'end' });
+  return art('Boxes 5, 10, 20, 40 for x = 0, 1, 2, 3, with times 2 on each arrow. The start a is 5 and the factor b is 2', b, 'After 3 hours there have been 3 doublings: 5 · 2³ = 40.');
+})();
+
+/** Up 10% and down 20%, drawn to scale against 100%. */
+const percentFig = (() => {
+  const u = 2.3, x0 = 30;
+  let b = title('What do you end with?');
+  b += text(x0, 62, 'up 10%', { size: 13, anchor: 'start' }) + rect(x0, 70, 100 * u, 40, SKY, soft(SKY), 2.2, 4) + text(x0 + 50 * u, 95, '100% kept', { size: 14, fill: SKY });
+  b += rect(x0 + 100 * u, 70, 10 * u, 40, EMR, `${EMR}88`, 2.2, 4) + text(x0 + 105 * u, 62, '+10%', { size: 12, fill: EMR });
+  b += text(342, 96, '× 1.10', { size: 17, fill: EMR });
+  b += text(x0, 152, 'down 20%', { size: 13, anchor: 'start' }) + rect(x0, 160, 80 * u, 40, SKY, soft(SKY), 2.2, 4) + text(x0 + 40 * u, 185, '80% kept', { size: 14, fill: SKY });
+  b += rect(x0 + 80 * u, 160, 20 * u, 40, ROSE, 'none', 2.2, 4) + line(x0 + 80 * u + 6, 194, x0 + 100 * u - 6, 166, ROSE, 2.4) + text(x0 + 90 * u, 152, '−20%', { size: 12, fill: ROSE });
+  b += text(342, 186, '× 0.80', { size: 17, fill: SKY });
+  return art('Two bars. The first keeps 100% and adds 10%, labeled times 1.10. The second keeps 80% and crosses out 20%, labeled times 0.80', b, 'Up 10% ends at 110%. Down 20% ends at 80%.');
+})();
+
 export const A1_SLIDES_U09_11: SlideBank = {
   'A1-9': [
     {
       kind: 'objective',
       head: 'Two rules, one answer',
-      body: 'Today you solve SYSTEMS — two equations that must both be true at once. You will swap in what y equals (substitution) and stack equations to cancel (elimination). By the end, phone-plan puzzles will be easy money.',
-      art: lineGraph([{ m: 1, b: 1, label: 'y = x + 1' }, { m: -1, b: 7, label: 'y = 7 − x' }], { range: { x: [0, 8], y: [0, 9] }, showIntercept: false, points: [{ x: 3, y: 4, label: 'the answer: (3, 4)' }], title: 'Two lines, one crossing point', caption: 'The solution of a system is the single point that sits on BOTH lines at once.' }),
+      body: 'A system is two equations that must both be true at once. You will solve one in two ways: swap in what y equals (substitution), or stack the equations so a letter cancels (elimination).',
+      art: lineGraph([{ m: 1, b: 1, label: 'y = x + 1' }, { m: -1, b: 7, label: 'y = 7 − x' }], { range: { x: [0, 8], y: [0, 9] }, showIntercept: false, points: [{ x: 3, y: 4, label: '(3, 4)' }], title: 'Two lines, one crossing point', caption: 'The solution is (3, 4), the one point that sits on both lines.' }),
     },
     {
       kind: 'concept',
       head: 'A system is a crossing point',
-      body: 'Each equation is a rule, and each rule draws a line. The solution is the one point where the lines CROSS — the only x and y that make BOTH rules happy. Think of two roads meeting at a single intersection.',
+      body: 'Each equation draws a line. The solution is the point where the lines cross. That is the only x and y that make BOTH equations true, like the one spot where two roads meet.',
       formula: { tex: '\\begin{cases} y = 2x \\\\ y = 6 - x \\end{cases}', note: 'The solution is the one point that satisfies BOTH rules at once.', parts: [{ sym: '\\text{both}', means: 'the answer must work in each equation', tone: 'accent' }, { sym: '(x,\\ y)', means: 'a system answer is a point, not a single number', tone: 'ok' }] },
       art: lineGraph([{ m: 2, b: 0, label: 'y = 2x' }, { m: -1, b: 6, label: 'y = 6 − x' }], { range: { x: [0, 7], y: [0, 9] }, showIntercept: false, points: [{ x: 2, y: 4, label: '(2, 4)' }], title: 'Where they meet is the solution', caption: 'Check it: 2 × 2 = 4, and 6 − 2 = 4. The point satisfies both rules.' }),
       why: 'Every point on a line is a pair (x, y) that makes that line\'s equation true. A point that sits on both lines therefore makes both equations true at the same time. Two lines with different slopes meet exactly once, so there is one answer. Parallel lines never meet, so they have no solution, and two equations for the same line share every point. Check (2, 4): 4 = 2 · 2 and 4 = 6 − 2.',
@@ -24,39 +135,39 @@ export const A1_SLIDES_U09_11: SlideBank = {
     {
       kind: 'concept',
       head: 'Substitution: swap in what y equals',
-      body: 'If one rule says y = x + 1, then y and x + 1 are the same thing wearing different outfits. Swap x + 1 in for y in the other rule. Now there is only one letter left, and you know how to solve that.',
+      body: 'If one rule says y = 2x, then y and 2x are the same number. So write 2x in place of y in the other rule. Now only one letter is left, and you know how to solve that.',
       formula: { tex: 'y = 2x \\implies 2x = 6 - x', note: 'Trade y for what it equals and two letters become one.', parts: [{ sym: 'y = 2x', means: 'one rule already tells you what y is', tone: 'accent' }, { sym: '\\text{swap it in}', means: 'the other equation now holds only x', tone: 'ok' }] },
-      art: flow([{ label: 'One rule says y = something' }, { label: 'Drop that something in for y' }, { label: 'Now one equation, one letter' }, { label: 'Solve, then go back for y' }], { title: 'Substitution, in four moves', caption: 'Trading y for what it equals turns a two-letter problem into a one-letter one.' }),
+      art: swapFig,
       why: 'If y and 2x are equal, then writing 2x where y stood cannot change whether a statement is true, just like calling someone by their nickname instead of their name. That is why the swap is allowed. Check: at the answer x = 2, y = 4, and 2x = 4 and 6 − x = 4 agree.',
     },
     {
       kind: 'concept',
       head: 'Elimination: stack and cancel',
-      body: 'Write one equation on top of the other, lined up. If one has +y and the other has −y, adding straight down makes the y terms vanish. Cancel a letter, and a scary system becomes a one-letter equation.',
+      body: 'Write one equation above the other, lined up. If one has +2y and the other has −2y, adding straight down makes the y terms vanish. What is left has only one letter.',
       formula: { tex: '(3x + 2y) + (3x - 2y) = 6x', note: 'Line them up so one column adds to zero, and that letter disappears.', parts: [{ sym: '+2y,\\ -2y', means: 'equal and opposite, so they cancel on adding', tone: 'accent' }, { sym: '6x', means: 'what is left: one equation, one letter', tone: 'ok' }] },
-      art: flow([{ label: 'Stack the two equations', color: SKY }, { label: 'Add or subtract them', color: AMB }, { label: 'One letter cancels out', color: EMR }, { label: 'Solve, then back-substitute', color: VIO }], { title: 'Elimination, in four moves', caption: 'Line them up so one column adds to zero, and that letter disappears.' }),
+      art: stackFig,
       why: 'If A = B and C = D, then A + C = B + D, because you are adding equal amounts to equal amounts, so adding two equations is always legal. Opposite terms like +2y and −2y add to zero, so that letter drops out. Tiny check: 2 = 2 and 3 = 3 add to 5 = 5, which is still true.',
     },
     {
       kind: 'concept',
       head: 'Word problems hide two rules',
-      body: 'Story problems usually give you a TOTAL rule and a COMPARE rule. "12 pets" is a total: c + d = 12. "4 more cats than dogs" is a compare: c = d + 4. Write both rules first, then pick your weapon.',
+      body: 'A story usually gives a TOTAL rule and a COMPARE rule. "12 pets" is a total: c + d = 12. "4 more cats than dogs" is a compare: c = d + 4. Write both rules first, then solve.',
       formula: { tex: '\\text{two unknowns} \\implies \\text{two equations}', note: 'Two mysteries need two facts. Find both before you solve.', parts: [{ sym: '\\text{unknowns}', means: 'name each one with its own letter', tone: 'accent' }, { sym: '\\text{equations}', means: 'one per fact the story gives you', tone: 'ok' }] },
-      art: lineGraph([{ m: 0.1, b: 20, label: 'plan A' }, { m: 0.3, b: 10, label: 'plan B' }], { range: { x: [0, 100], y: [0, 45] }, showIntercept: false, xLabel: 'texts', yLabel: '$', points: [{ x: 50, y: 25, label: 'even at 50' }], title: 'Two plans, one break-even', caption: 'Each plan is a rule. The crossing point is where the two costs are finally equal.' }),
+      art: lineGraph([{ m: -1, b: 12, label: 'c + d = 12' }, { m: 1, b: -4, label: 'c = d + 4' }], { range: { x: [0, 13], y: [0, 15] }, showIntercept: false, xLabel: 'cats', yLabel: 'dogs', points: [{ x: 8, y: 4, label: '(8, 4)' }], title: 'Two rules, one pair of numbers', alt: 'The lines c + d = 12 and c = d + 4 on a grid of cats across and dogs up, crossing at 8 cats and 4 dogs', caption: '8 cats and 4 dogs is the only pair that fits both rules.' }),
       why: 'One equation with two unknowns has endless answers: c + d = 12 fits (1, 11), (2, 10), (3, 9), and so on. A second fact is needed to pick just one of them. The compare rule c = d + 4 allows only (8, 4), the one pair that sums to 12 and has 4 more cats.',
     },
     {
       kind: 'example',
       head: 'A negative answer: x + y = 1 and x − y = 7',
       body: 'Two equations share the same x and y. Can you add them so one letter cancels, and what happens when the answer for y turns out negative?',
-      art: lineGraph([{ m: -1, b: 1, label: 'x + y = 1' }, { m: 1, b: -7, label: 'x − y = 7' }], { range: { x: [-2, 7], y: [-8, 4] }, showIntercept: false, points: [{ x: 4, y: -3, label: '(4, −3)' }], title: 'They cross below the axis', caption: 'A solution can sit in any quadrant. Here y comes out negative.' }),
+      art: funcGraph([{ f: (x) => 1 - x, label: 'x + y = 1' }, { f: (x) => x - 7, label: 'x − y = 7' }], { range: { x: [-2, 8], y: [-8, 4] }, points: [{ x: 4, y: -3, label: '(4, −3)' }], title: 'They cross below the axis', alt: 'The lines x + y = 1 and x − y = 7 crossing at the point 4, negative 3', caption: 'A solution can sit in any quadrant. Here y comes out negative.' }),
       steps: { steps: [{ tex: '(x + y) + (x - y) = 1 + 7', text: 'Add the two equations straight down. Adding equal amounts to both sides keeps the equations true, and the +y and −y are opposites, so they add to zero and y disappears.' }, { tex: '2x = 8', text: 'Combine what is left. The x-terms give x + x = 2x, and the right sides give 1 + 7 = 8. Now there is one equation with one letter.' }, { tex: 'x = 4', text: 'Divide both sides by 2. Dividing both sides by the same number keeps the equation balanced and leaves x alone on the left.' }, { tex: '4 + y = 1 \\implies y = -3', text: 'Put x = 4 back into the first equation, then subtract 4 from both sides. The answer for y is negative, which is fine; a solution can be in any quadrant.' }, { tex: '4 - (-3) = 7 \\checkmark', text: 'Check in the other equation. Subtracting a negative adds, so 4 − (−3) = 7, which matches. The point works in both equations.' }], answer: '(4,\\ -3)' },
     },
     {
       kind: 'example',
       head: 'Negative coefficients cancel too',
       body: 'Solve 3x − 2y = 12 and 3x + 2y = 6. The −2y and +2y are opposites, so which operation makes y vanish?',
-      art: signGrid({ title: 'Opposites cancel on adding', mark: '−+', caption: 'A negative term and its positive twin add to zero. That is what elimination is hunting for.' }),
+      art: lineGraph([{ m: 1.5, b: -6, label: '3x − 2y = 12' }, { m: -1.5, b: 3, label: '3x + 2y = 6' }], { range: { x: [-1, 7], y: [-7, 5] }, showIntercept: false, points: [{ x: 3, y: -1.5, label: '(3, −1.5)' }], title: 'The lines cross at (3, −1.5)', alt: 'The lines 3x − 2y = 12 and 3x + 2y = 6 crossing at the point 3, negative 1.5', caption: 'Adding the equations finds this crossing point without a graph.' }),
       steps: { steps: [{ tex: '(3x - 2y) + (3x + 2y) = 12 + 6', text: 'Add the two equations. Adding equal amounts to both sides is legal, and −2y + 2y = 0, so the y-terms cancel exactly.' }, { tex: '6x = 18', text: 'Collect what remains. 3x + 3x makes 6x on the left, and 12 + 6 makes 18 on the right.' }, { tex: 'x = 3', text: 'Divide both sides by 6. Dividing by the same number on both sides keeps the equation true and isolates x.' }, { tex: '9 - 2y = 12 \\implies -2y = 3', text: 'Put x = 3 into the first equation: 3 · 3 is 9. Then subtract 9 from both sides, which is allowed because both sides lose the same amount.' }, { tex: 'y = -1.5', text: 'Divide both sides by −2. A positive 3 divided by a negative 2 is negative, so y = −1.5. Check in the second equation: 9 + 2(−1.5) = 6.' }], answer: '(3,\\ -1.5)' },
     },
     {
@@ -120,9 +231,9 @@ export const A1_SLIDES_U09_11: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: solving for x and stopping',
-      body: 'In the pets problem, 2d = 8 gives d = 4 — but the question asked for CATS. Cats are d + 4 = 8, not 4. Always reread the question after you solve: the letter you found may not be the number they want.',
-      compare: { cols: [{ title: 'Half done', tex: 'x = 2', lines: ['Found one letter', 'Not an answer yet'], tone: 'bad' }, { title: 'Finished', tex: '(2,\\ 4)', lines: ['Both letters found', 'A crossing point'], tone: 'ok' }], note: 'A system asks where two lines meet, so the answer is a point.' },
-      art: flow([{ label: 'You found x', color: SKY }, { label: 'A system wants a POINT', color: ROSE }, { label: 'Go back and find y too', color: EMR }], { title: 'Half an answer is no answer' }),
+      body: '12 pets, and 4 more cats than dogs. How many cats? Swapping gives 2d + 4 = 12, so d = 4. But 4 is the number of DOGS. Cats are d + 4 = 8. Reread the question after you solve.',
+      compare: { cols: [{ title: 'Half done', tex: 'd = 4', lines: ['Found one letter', 'Not what was asked'], tone: 'bad' }, { title: 'Finished', tex: 'c = 4 + 4 = 8', lines: ['Both letters found', '8 cats, 4 dogs'], tone: 'ok' }], note: 'A system has two unknowns, so find both before you answer.' },
+      art: tape([{ label: 'dogs: 4', boxes: 4, color: SKY }, { label: 'cats: 8', boxes: 8, color: EMR }], { total: 'the question asked for cats: 8', title: 'You found the dogs first', alt: 'A bar of 4 boxes for dogs above a bar of 8 boxes for cats', caption: 'Solving found d = 4. One more step gives the cats.' }),
     },
     {
       kind: 'challenge',
@@ -143,7 +254,7 @@ export const A1_SLIDES_U09_11: SlideBank = {
       kind: 'objective',
       head: 'Exponents: count the copies',
       body: 'Today you master the exponent rules. An exponent just counts copies being multiplied, and every rule — product, quotient, power, zero, negative — falls out of counting those copies. No memorizing without meaning.',
-      art: flow([{ label: 'x³ means x · x · x' }, { label: 'Multiplying? Add the counts' }, { label: 'Dividing? Cancel the copies' }, { label: 'Power of a power? Multiply' }], { title: 'Every rule is just counting copies', caption: 'You never need to memorize these. Unroll the copies and the rule appears.' }),
+      art: rules([['x³ · x⁴', 'x⁷', 'multiply: add', SKY], ['x⁵ ÷ x²', 'x³', 'divide: subtract', AMB], ['(x²)³', 'x⁶', 'power of a power', EMR], ['x⁻²', '1/x²', 'negative: one over', VIO]], { title: 'Every rule is counting copies', alt: 'Four rules: x cubed times x to the fourth is x to the seventh, x to the fifth divided by x squared is x cubed, x squared cubed is x to the sixth, and x to the negative 2 is 1 over x squared', caption: 'x³ means x · x · x: three copies of x.' }),
     },
     {
       kind: 'concept',
@@ -158,7 +269,7 @@ export const A1_SLIDES_U09_11: SlideBank = {
       head: 'Dividing powers CANCELS copies',
       body: 'x⁵ ÷ x² puts 5 copies upstairs and 2 downstairs. Each bottom copy cancels one top copy, and 3 survive: x³. Same base? Subtract the exponents.',
       formula: { tex: '\\dfrac{x^a}{x^b} = x^{a-b}', note: 'Every copy on the bottom kills one on the top.', parts: [{ sym: 'x^b', means: 'the copies below, each canceling one above', tone: 'accent' }, { sym: 'a - b', means: 'how many copies survive the canceling', tone: 'ok' }] },
-      art: tape([{ label: 'top: x⁵', boxes: 5, each: 'x', color: SKY }, { label: 'bottom: x²', boxes: 2, each: 'x', color: ROSE }], { total: 'two pairs cancel, leaving x³', title: 'Each bottom copy kills a top one', caption: 'Canceling in pairs is why dividing subtracts the exponents.' }),
+      art: cancelFig,
       why: 'x⁵ ÷ x² is a fraction with five x\'s on top and two on the bottom. Any nonzero number divided by itself is 1, so each bottom x cancels one top x, and 5 − 2 = 3 are left. Check: 2⁵ ÷ 2² = 32 ÷ 4 = 8, and 2³ = 8.',
     },
     {
@@ -172,9 +283,9 @@ export const A1_SLIDES_U09_11: SlideBank = {
     {
       kind: 'concept',
       head: 'Zero and negative exponents',
-      body: 'x⁰ = 1: zero copies of multiplying leaves the do-nothing number. A negative exponent flips the power under 1: 2⁻³ = 1 ÷ 2³ = 1/8. Negative exponents make SMALL numbers, not negative ones.',
+      body: 'x⁰ = 1, because zero multiplications leave you at 1. A negative exponent puts the power under 1: 2⁻³ = 1 ÷ 2³ = 1/8. Negative exponents make SMALL numbers, not negative ones.',
       formula: { tex: 'x^0 = 1 \\qquad x^{-n} = \\dfrac{1}{x^n}', note: 'Each step down the staircase divides by the base once more.', parts: [{ sym: 'x^0', means: 'one step below x, so it lands on 1', tone: 'accent' }, { sym: 'x^{-n}', means: 'flips to a fraction; it never turns negative', tone: 'warn' }] },
-      art: numberLine(-3, 3, [{ at: 3, label: '8', color: EMR }, { at: 2, label: '4', color: EMR }, { at: 1, label: '2', color: EMR }, { at: 0, label: '1', color: VIO }, { at: -1, label: '½', color: SKY }, { at: -2, label: '¼', color: SKY }], { title: 'Powers of 2, walking down', caption: 'Each step left halves the value. That is why 2⁰ = 1 and 2⁻¹ = ½.' }),
+      art: numberLine(-3, 3, [{ at: 3, label: '8', color: EMR }, { at: 2, label: '4', color: EMR }, { at: 1, label: '2', color: EMR }, { at: 0, label: '1', color: VIO }, { at: -1, label: '½', color: SKY }, { at: -2, label: '¼', color: SKY }, { at: -3, label: '⅛', color: SKY }], { title: 'Exponent below, value of 2ˣ above', caption: 'Each step left halves the value. That is why 2⁰ = 1 and 2⁻¹ = ½.' }),
       why: 'We want the product rule to keep working for every exponent. Since 2³ · 2⁰ should equal 2³⁺⁰ = 2³, the 2⁰ must multiply by 1 and change nothing. In the same way 2³ · 2⁻³ must equal 2⁰ = 1, so 2⁻³ is the number that multiplies 8 to make 1, which is 1/8.',
     },
     {
@@ -182,20 +293,20 @@ export const A1_SLIDES_U09_11: SlideBank = {
       head: 'Trap: (−2)² is not the same as −2²',
       body: 'Parentheses decide what gets raised. (−2)² means (−2)(−2) = 4, but −2² means −(2 × 2) = −4.\nWith an odd exponent the two happen to agree: (−2)³ and −2³ are both −8. Look for the parentheses every time.',
       art: signGrid({ mark: '−−', title: 'An even count of negatives gives +', caption: 'Pair the negatives off. An even number cancels to positive; an odd one leaves a minus behind.' }),
-      compare: { cols: [{ title: '(−2)²', tex: '(-2)(-2) = 4', lines: ['The minus IS the base', 'Two negatives cancel'], tone: 'ok' }, { title: '−2²', tex: '-(2 \\cdot 2) = -4', lines: ['The minus sits outside', 'It survives to the end'], tone: 'bad' }], note: 'Parentheses are what decide whether the minus is part of the base.' },
+      compare: { cols: [{ title: '(−2)²', tex: '(-2)(-2) = 4', lines: ['The minus is in the base', 'Two negatives cancel'], tone: 'ok' }, { title: '−2²', tex: '-(2 \\cdot 2) = -4', lines: ['The minus sits outside', 'It survives to the end'], tone: 'bad' }], note: 'Parentheses are what decide whether the minus is part of the base.' },
     },
     {
       kind: 'example',
       head: 'Negative base: (−3)² and (−3)³',
       body: 'Work out (−3)² and (−3)³. The minus sign is inside the brackets, so how does it behave as you multiply?',
       art: flow([{ label: '(−3)(−3) = +9', color: EMR }, { label: 'now × (−3) again', color: AMB }, { label: '= −27', color: ROSE }], { title: 'Each extra negative flips the sign', caption: 'Two negatives cancel to a plus. A third has no partner, so the answer flips back to negative.' }),
-      steps: { steps: [{ tex: '(-3)^2 = (-3)(-3)', text: 'The brackets make the −3 the base, so the exponent 2 means write it as a factor twice. The minus sign is multiplied along with the 3.' }, { tex: '(-3)(-3) = 9', text: 'Multiply the two numbers: 3 · 3 is 9. A negative times a negative is positive, so the answer is 9.' }, { tex: '(-3)^3 = 9 \\times (-3)', text: 'For the cube, take the answer for the square and multiply by one more −3. That keeps the same factors in the same order.' }, { tex: '9 \\times (-3) = -27', text: 'A positive times a negative is negative, and 9 · 3 is 27. The third minus sign has no partner to cancel with, so the answer stays negative.' }], answer: '9 \\text{ and } -27' },
+      steps: { steps: [{ tex: '(-3)^2 = (-3)(-3)', text: 'The brackets make the −3 the base, so the exponent 2 means write it as a factor twice. The minus sign is multiplied along with the 3.' }, { tex: '(-3)(-3) = 9', text: 'Multiply the two numbers: 3 · 3 is 9. A negative times a negative is positive, so the answer is 9.' }, { tex: '(-3)^3 = 9 \\times (-3)', text: 'For the cube, take the answer for the square and multiply by one more −3. That keeps the same factors in the same order.' }, { tex: '9 \\times (-3) = -27', text: 'A positive times a negative is negative, and 9 · 3 is 27. The third minus sign has no partner to cancel with, so the answer stays negative.' }], answer: '9 \\text{ and } {-27}' },
     },
     {
       kind: 'example',
       head: 'Negative exponent: 2⁻³',
       body: 'Find 2⁻³. A negative exponent looks scary, so what does the minus sign in the exponent actually tell you to do?',
-      art: bars([{ name: 'value of 2ˣ', vals: [8, 4, 2, 1, 0.5, 0.25], color: AMB }], { labels: ['x=3', '2', '1', '0', '−1', '−2'], title: 'Each step left halves it', caption: 'Walk down the exponent and the value halves every time. It shrinks toward zero and never turns negative.' }),
+      art: valueBars([8, 4, 2, 1, 0.5, 0.25, 0.125], ['3', '2', '1', '0', '−1', '−2', '−3'], { title: 'The value of 2ˣ halves at each step', hot: 6, show: ['8', '4', '2', '1', '1/2', '1/4', '1/8'], axis: 'exponent x', alt: 'Bars for 2 to the x as x goes 3, 2, 1, 0, −1, −2, −3. Their values are 8, 4, 2, 1, one half, one fourth and one eighth', caption: 'Keep halving and you reach 1/8. It never turns negative.' }),
       steps: { steps: [{ tex: '2^{-3} = \\dfrac{1}{2^3}', text: 'A negative exponent means take the reciprocal of the power. This rule keeps the product rule working: 2³ · 2⁻³ = 2⁰ = 1, so 2⁻³ must be 1 over 2³.' }, { tex: '2^3 = 2 \\cdot 2 \\cdot 2 = 8', text: 'Work out the power on the bottom first. Three copies of 2 multiply to 8.' }, { tex: '\\dfrac{1}{2^3} = \\dfrac{1}{8}', text: 'Put 8 in the fraction. The answer is one eighth, a small positive number.' }, { tex: '0 < \\tfrac18 < 1', text: 'Sanity check the sign. A negative exponent flips the power under 1 and does not make the answer negative, so −8 would be wrong.' }], answer: '\\tfrac{1}{8}' },
     },
     {
@@ -274,30 +385,30 @@ export const A1_SLIDES_U09_11: SlideBank = {
       kind: 'summary',
       head: 'You count copies like a pro',
       body: 'Multiply powers: add exponents. Divide: subtract. Power of a power: multiply. Any nonzero number to the 0 is 1, and a negative exponent flips the power under 1. When in doubt, unroll the copies and count them.',
-      art: flow([{ label: 'Multiply → add exponents', color: SKY }, { label: 'Divide → subtract', color: AMB }, { label: 'Power of a power → multiply', color: EMR }, { label: 'Negative → flip it over', color: VIO }], { title: 'Four rules, all from counting' }),
+      art: rules([['xᵃ · xᵇ', 'xᵃ⁺ᵇ', 'multiply: add', SKY], ['xᵃ ÷ xᵇ', 'xᵃ⁻ᵇ', 'divide: subtract', AMB], ['(xᵃ)ᵇ', 'xᵃᵇ', 'power of a power', EMR], ['x⁻ᵃ', '1/xᵃ', 'negative: one over', VIO]], { title: 'Four rules, all from counting', alt: 'Four rules: multiplying powers adds the exponents, dividing subtracts them, a power of a power multiplies them, and a negative exponent means one over the power', caption: 'And x⁰ = 1 for any x that is not zero.' }),
     },
   ],
   'A1-11': [
     {
       kind: 'objective',
       head: 'Adding vs. multiplying growth',
-      body: 'Today you learn to tell LINEAR growth from EXPONENTIAL growth. One adds the same amount each step; the other multiplies by the same factor. You will also write the rocket formula y = a · bˣ and read percents as factors.',
+      body: 'LINEAR growth adds the same amount each step. EXPONENTIAL growth multiplies by the same factor each step. You will tell them apart, write the formula y = a · bˣ, and turn percents into factors.',
       art: bars([{ name: 'adds 100', vals: [100, 200, 300, 400, 500], color: SKY }, { name: 'doubles', vals: [100, 200, 400, 800, 1600], color: AMB }], { labels: ['0', '1', '2', '3', '4'], title: 'Same start, very different finish', caption: 'Both begin at 100. By step four the doubling one is more than three times as big and pulling away.' }),
     },
     {
       kind: 'concept',
       head: 'Linear adds, exponential multiplies',
-      body: 'A $5-a-week allowance ADDS the same amount every week — that is linear, a straight ramp. A penny that DOUBLES every day MULTIPLIES by 2 each step — that is exponential, a curve that starts flat and then explodes.',
+      body: 'A $5-a-week allowance adds the same amount every week. That is linear, and its graph is a straight line. A penny that doubles every day multiplies by 2 each step. That is exponential, and its graph curves up.',
       formula: { tex: 'y = mx + b \\quad \\text{vs} \\quad y = a \\cdot b^x', note: 'One grows by the same amount each step; the other by the same factor.', parts: [{ sym: 'mx + b', means: 'adds m every step: a straight line', tone: 'accent' }, { sym: 'a \\cdot b^x', means: 'multiplies by b every step: a curve', tone: 'ok' }] },
-      art: flow([{ label: 'Same amount each step → linear', color: SKY }, { label: 'Same FACTOR each step → exponential', color: AMB }, { label: 'Subtract neighbors to test for linear', color: EMR }, { label: 'Divide neighbors to test for exponential', color: VIO }], { title: 'Two kinds of growth, two tests' }),
+      art: addMultiplyFig,
       why: 'Adding the same amount each step makes equal gaps between neighbors, which is a straight line. Multiplying by the same factor makes equal ratios instead, and the amount gained keeps growing because it is a share of a bigger total. Doubling 3, 6, 12, 24 gains 3, then 6, then 12.',
     },
     {
       kind: 'concept',
       head: 'The formula: start times factor',
-      body: 'Exponential rules look like y = a · bˣ. The a is your START, and b is the FACTOR you multiply by each step. Bacteria starting at 5 and doubling hourly: y = 5 · 2ˣ.',
+      body: 'Exponential rules look like y = a · bˣ. The a is where you START. The b is the FACTOR you multiply by each step. Bacteria that start at 5 and double every hour follow y = 5 · 2ˣ.',
       formula: { tex: 'y = a \\cdot b^x', note: 'Begin at a, then multiply by b once for every step.', parts: [{ sym: 'a', means: 'the starting amount, before any growth', tone: 'accent' }, { sym: 'b', means: 'the factor you multiply by each step', tone: 'ok' }, { sym: 'x', means: 'how many steps of growth have happened', tone: 'warn' }] },
-      art: machine('x', 'y = 200 · 1.5ˣ', 'y', { title: 'Start, then multiply x times', caption: 'The 200 is where you begin. The 1.5 is what you multiply by, once per step.' }),
+      art: startFactorFig,
       why: 'After one step you have a · b. After two steps you have a · b · b, which is a · b². After x steps you have multiplied by b exactly x times. At x = 0 the power b⁰ is 1, so you still have just a. Check: 5 · 2³ = 5 · 8 = 40.',
     },
     {
@@ -305,30 +416,30 @@ export const A1_SLIDES_U09_11: SlideBank = {
       head: 'Turn a percent into a factor',
       body: 'Up 10% means keep 100% and gain 10%: multiply by 1.10. Down 20% means keep only 80%: multiply by 0.80. The factor is the percent you END with, written as a decimal.',
       formula: { tex: '\\begin{gathered} \\text{up } p\\% \\to 1 + \\tfrac{p}{100} \\\\ \\text{down } p\\% \\to 1 - \\tfrac{p}{100} \\end{gathered}', note: 'A drop of 20% keeps 80%, so the factor is what REMAINS.', parts: [{ sym: '1 + \\tfrac{p}{100}', means: 'growth: you keep everything and add more', tone: 'ok' }, { sym: '1 - \\tfrac{p}{100}', means: 'decay: the share that survives the drop', tone: 'accent' }] },
-      art: flow([{ label: 'Up 20% → × 1.20', color: EMR }, { label: 'Down 20% → × 0.80', color: SKY }, { label: 'Never × 0.20 for a 20% drop', color: ROSE }], { title: 'Percent to multiplier', caption: 'Down 20% keeps 80%, so the factor is 0.80 — what remains, not what was lost.' }),
+      art: percentFig,
       why: 'Up 10% means you keep all of the original, which is 100%, and you add 10% more, so you have 110% = 1.10 times the original. Down 20% means you lose 20% of the 100%, which leaves 80% = 0.80. Check with $100: it becomes $110 going up 10%, and $80 going down 20%.',
     },
     {
       kind: 'example',
       head: 'Decay: a phone worth $600 losing 20% a year',
       body: 'A phone worth $600 loses 20% of its value each year. What is it worth after two years, and what factor do you multiply by?',
-      art: bars([{ name: 'value in $', vals: [600, 480, 384, 307], color: ROSE }], { labels: ['now', '1 yr', '2 yr', '3 yr'], title: 'Each year keeps 80% of the last', caption: 'Decay shrinks toward zero without ever crossing it — the factor is between 0 and 1.' }),
+      art: valueBars([600, 480, 384], ['now', 'year 1', 'year 2'], { title: 'Each year keeps 80% of the last', hot: 2, color: SKY, show: ['$600', '$480', '$384'], alt: 'Three bars falling from $600 to $480 to $384', caption: 'Each bar is 80% as tall as the one before it.' }),
       steps: { steps: [{ tex: '1 - 0.20 = 0.80', text: 'Turn the percent into a factor. Losing 20% means you keep 80%, so multiply by 0.80, not by minus 0.20 and not by 0.20.' }, { tex: '600 \\times 0.80 = 480', text: 'Apply the factor for year 1. Keeping 80% of $600 leaves $480, so the phone lost $120.' }, { tex: '480 \\times 0.80 = 384', text: 'Apply the same factor to the new value for year 2. It is 80% of $480, and 480 times 0.8 is 384.' }, { tex: '600 \\times 0.80^2 = 600 \\times 0.64 = 384', text: 'Check with a power. Two years means 0.80 squared, which is 0.64, and 600 times 0.64 is 384, the same answer. The value falls but never goes negative.' }], answer: '\\$384' },
     },
     {
       kind: 'concept',
       head: 'A negative exponent runs the clock backwards',
-      body: 'In y = a · bˣ, a negative x asks what the value was BEFORE you started counting. With b = 2, x = −3 means divide by 2 three times. The result is smaller than the start, but still positive.',
-      art: bars([{ name: 'value', vals: [1, 2, 4, 8, 16], color: AMB }], { labels: ['x=−2', 'x=−1', 'x=0', 'x=1', 'x=2'], title: 'Negative x sits left of the start', caption: 'Going left divides instead of multiplying, so the bars shrink but never flip below the axis.' }),
+      body: 'In y = a · bˣ, a negative x asks what the value was BEFORE you started. Take y = 80 · 2ˣ at x = −3: divide 80 by 2 three times to get 10. Smaller than the start, but still positive.',
+      art: valueBars([10, 20, 40, 80, 160], ['x = −3', 'x = −2', 'x = −1', 'x = 0', 'x = 1'], { title: 'y = 80 · 2ˣ, before and after the start', hot: 3, alt: 'Bars for y = 80 times 2 to the x: 10, 20, 40, 80 and 160 as x goes from −3 to 1. The start, 80, is highlighted', caption: 'The start is 80. Each step left halves it.' }),
       formula: { tex: 'b^{-n} = \\dfrac{1}{b^n}', note: 'A negative exponent divides; it never makes the value negative.', parts: [{ sym: '-n', means: 'how many times to divide rather than multiply', tone: 'accent' }, { sym: '> 0', means: 'the result stays positive, just smaller', tone: 'ok' }] },
       why: 'Going from x = 0 to x = 1 multiplies by b. So going back from x = 0 to x = −1 must undo that, which means dividing by b. For y = 80 · 2ˣ the values going left are 80, 40, 20, 10. Each is half the last, so they get smaller but never reach zero or turn negative.',
     },
     {
       kind: 'concept',
       head: 'The multiplier always wins eventually',
-      body: 'A linear pattern takes the same step forever. An exponential pattern takes a bigger step every round, because it grows a piece of everything it already has. Early on the adder may lead — but the multiplier always blasts past.',
+      body: 'A linear pattern takes the same step forever. An exponential pattern takes a bigger step every round, because it grows a share of all it already has. The adder may lead early, but the multiplier passes it.',
       formula: { tex: 'b^x \\ \\text{overtakes} \\ mx + c \\ \\text{for large } x', note: 'Adding may lead at first. Multiplying is patient, then unstoppable.', parts: [{ sym: 'b > 1', means: 'any factor above one eventually runs away', tone: 'accent' }, { sym: '\\text{large } x', means: 'given enough steps, the curve always wins', tone: 'ok' }] },
-      art: bars([{ name: '+100 a day', vals: [10, 310, 410, 510, 610, 710], color: SKY }, { name: 'doubles daily', vals: [10, 80, 160, 320, 640, 1280], color: AMB }], { labels: ['day 0', 'day 3', 'day 4', 'day 5', 'day 6', 'day 7'], title: 'Slow start, then runaway', caption: 'Both start at 10. Adding leads through day 5, then doubling passes it on day 6 and keeps going.' }),
+      art: bars([{ name: '+100 a day', vals: [10, 110, 210, 310, 410, 510, 610, 710] }, { name: 'doubles daily', vals: [10, 20, 40, 80, 160, 320, 640, 1280] }], { labels: ['0', '1', '2', '3', '4', '5', '6', '7'], title: 'Days 0 to 7: slow start, then runaway', alt: 'Paired bars for days 0 to 7. Adding 100 a day leads through day 5, and doubling passes it on day 6', caption: 'Both start at 10. Doubling passes on day 6: 640 against 610.' }),
       why: 'A linear pattern gains the same fixed amount every step. An exponential pattern gains a fixed percent of a total that keeps growing, so its gain per step keeps rising. Once its gain per step beats the fixed step, the gap shrinks every round and eventually flips. Check: doubling from 10 gains 320 on the 6th step, but +100 can only ever gain 100.',
     },
     {
@@ -341,13 +452,14 @@ export const A1_SLIDES_U09_11: SlideBank = {
       kind: 'example',
       head: 'Bacteria on the clock',
       body: 'A dish starts with 5 bacteria and doubles every hour, so y = 5 · 2ˣ. How many are there after 3 hours?',
+      art: valueBars([5, 10, 20, 40], ['0', '1', '2', '3'], { title: 'Doubling every hour from 5', hot: 3, axis: 'hours', alt: 'Bars of 5, 10, 20 and 40 bacteria at hours 0, 1, 2 and 3', caption: 'Three hours means three doublings.' }),
       steps: { steps: [{ tex: 'a = 5,\\ b = 2,\\ x = 3', text: 'Read the formula. The start a is 5, the factor b is 2 because the count doubles, and x is 3 hours, so three doublings happen.' }, { tex: '2^3 = 2 \\cdot 2 \\cdot 2 = 8', text: 'Do the exponent first. Order of operations puts powers before multiplication, and the three doublings multiply the count by 8.' }, { tex: 'y = 5 \\times 8 = 40', text: 'Multiply the start by the growth factor. The 5 multiplies once, after the power is done.' }, { tex: '5 \\to 10 \\to 20 \\to 40', text: 'Check by doubling one hour at a time. The same answer, 40, comes out.' }], answer: '40 \\text{ bacteria}' },
     },
     {
       kind: 'example',
       head: 'Your phone loses value',
       body: 'A $500 phone loses 20% of its value each year. What is it worth after 2 years?',
-      art: bars([{ name: 'value in $', vals: [500, 400, 320, 256], color: ROSE }], { labels: ['new', '1 yr', '2 yr', '3 yr'], title: 'Keeping 80% each year', caption: 'Decay shrinks by a factor, so the drops get smaller every year rather than staying equal.' }),
+      art: valueBars([500, 400, 320], ['new', 'year 1', 'year 2'], { title: 'Keeping 80% each year', hot: 2, color: SKY, show: ['$500', '$400', '$320'], alt: 'Three bars falling from $500 to $400 to $320', caption: 'The first drop is $100. The second is only $80.' }),
       steps: { steps: [{ tex: '1 - 0.20 = 0.80', text: 'Turn the percent into a factor. Losing 20% means you keep 80%, so each year you multiply by 0.80, not by 0.20.' }, { tex: '500 \\times 0.80 = 400', text: 'Apply the factor for year 1. Keeping 80% of $500 leaves $400, and the phone lost $100.' }, { tex: '400 \\times 0.80 = 320', text: 'Apply the same factor to the new value for year 2. It is 80% of $400, not of $500, which is the key to decay.' }, { tex: '400 - 320 = 80', text: 'Compare the losses. The phone lost $100 in year 1 but only $80 in year 2, because 20% of a smaller value is smaller.' }], answer: '\\$320' },
     },
     {
@@ -393,7 +505,7 @@ export const A1_SLIDES_U09_11: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: down 20% is NOT ×0.20',
-      body: 'A $500 phone losing 20% a year is worth 500 × 0.80 = $400 after one year. Multiplying by 0.20 gives $100 — that is the part it LOST, not what it is worth. The factor is what you keep.',
+      body: 'A $500 phone that loses 20% is worth 500 × 0.80 = $400 after one year. Multiplying by 0.20 gives $100, which is the part it LOST. The factor is what you keep.',
       compare: { cols: [{ title: 'Correct', tex: '\\times 0.80', lines: ['Keeps 80%', 'A 20% drop'], tone: 'ok' }, { title: 'Wrong', tex: '\\times 0.20', lines: ['Keeps only 20%', 'An 80% drop'], tone: 'bad' }], note: 'The factor is what survives, not what was taken away.' },
       art: fractionBar(10, 8, { label: 'down 20% keeps 8 of 10', second: { parts: 10, shaded: 2, label: '×0.20 would keep only 2 of 10' }, title: 'Keeping 80% vs. keeping 20%', caption: 'A 20% drop leaves most of it behind. Multiplying by 0.20 throws away four-fifths.' }),
     },
@@ -413,7 +525,7 @@ export const A1_SLIDES_U09_11: SlideBank = {
     {
       kind: 'summary',
       head: 'You see growth in two speeds',
-      body: 'Linear adds the same amount; exponential multiplies by the same factor. The rule is y = a · bˣ — start times factor — and a percent change hides the factor: up 10% is ×1.10, down 20% is ×0.80. Adders move steadily; multipliers take over the world.',
+      body: 'Linear adds the same amount. Exponential multiplies by the same factor: y = a · bˣ, start times factor. A percent change hides the factor: up 10% is ×1.10, down 20% is ×0.80.',
       art: bars([{ name: 'adds', vals: [10, 20, 30, 40], color: SKY }, { name: 'doubles', vals: [10, 20, 40, 80], color: AMB }], { labels: ['0', '1', '2', '3'], title: 'Straight line vs runaway curve' }),
     },
   ],

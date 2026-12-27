@@ -76,8 +76,8 @@ const transformFig = funcGraph(
   ],
   {
     range: { x: [-1, 10], y: [-1, 5] },
-    points: [{ x: 0, y: 0, color: SKY }, { x: 4, y: 1, label: '(4, 1)', color: AMB }],
-    title: 'Right 4 and up 1',
+    points: [{ x: 0, y: 0, color: SKY }, { x: 4, y: 1, color: AMB }],
+    title: 'The start moves from (0, 0) to (4, 1)',
     alt: 'The dashed graph of y equals the square root of x starting at the origin, and a solid copy of it starting at (4, 1), which is the graph of y equals the square root of x minus 4, plus 1',
     caption: 'Here h = 4 and k = 1, so the starting point moves from (0, 0) to (4, 1).',
   },
@@ -259,7 +259,7 @@ const holesFig = (() => {
   b += line(30, 140, 370, 140, INK, 2);
   for (let v = -5; v <= 3; v++) b += line(X(v), 134, X(v), 146, INK, 1.4) + text(X(v), 166, String(v).replace('-', '−'), { size: 11, op: 0.7 });
   b += line(X(-3), 132, X(-3), 118, ROSE, 1.6) + line(X(-2), 132, X(-2), 98, ROSE, 1.6);
-  b += circle(X(-3), 140, 6, ROSE, '#fff', 2.6) + circle(X(-2), 140, 6, ROSE, '#fff', 2.6);
+  b += circle(X(-3), 140, 6, ROSE, 'rgb(var(--art-ground, var(--surface)))', 2.6) + circle(X(-2), 140, 6, ROSE, 'rgb(var(--art-ground, var(--surface)))', 2.6);
   b += text(X(-3) - 4, 112, 'x ≠ −3', { size: 12, fill: ROSE, anchor: 'end' }) + text(X(-2) + 4, 92, 'x ≠ −2', { size: 12, fill: ROSE, anchor: 'start' });
   b += text(200, 204, 'bottom: (x + 2)(x + 3)', { size: 13 });
   b += text(200, 230, 'zero at x = −2 and at x = −3', { size: 11, op: 0.75 });
@@ -301,15 +301,15 @@ const lcdFig = (() => {
 const hyperFig = funcGraph(
   [
     { f: (x) => 1 / x, label: 'y = 1/x', color: SKY, dash: '6 5' },
-    { f: (x) => 1 / (x - 2) + 1, label: 'y = 1/(x−2)+1', color: AMB },
+    { f: (x) => 1 / (x - 2) + 1, label: 'y = 1/(x − 2) + 1', color: AMB },
   ],
   {
-    range: { x: [-4, 7], y: [-4, 5] },
+    range: { x: [-5, 9], y: [-4, 6] },
     vAsymptotes: [{ at: 2 }],
-    hAsymptote: { at: 1, label: 'y = 1' },
-    points: [{ x: 3, y: 2, label: '(3, 2)' }, { x: 1, y: 0 }],
+    hAsymptote: { at: 1 },
+    points: [],
     title: 'Same shape, moved right 2 and up 1',
-    alt: 'The dashed graph of y equals 1 over x with its two branches, and a solid copy moved right 2 and up 1. The copy has a dashed vertical asymptote at x equals 2 and a dashed horizontal asymptote at y equals 1, and passes through (3, 2) and (1, 0)',
+    alt: 'The dashed graph of y equals 1 over x with its two branches, and a solid copy moved right 2 and up 1. The copy has a dashed vertical asymptote at x equals 2 and a dashed horizontal asymptote at y equals 1',
     caption: 'The red dashed lines are the asymptotes x = 2 and y = 1. The curve never touches them.',
   },
 );
@@ -394,7 +394,7 @@ const A2_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The square-root function and its domain',
-    body: 'The function f(x) = √x gives the number that is 0 or more and squares to x. So √9 = 3, not −3. No real number squares to a negative number, so the inputs must be 0 or more. For any square-root function, find the DOMAIN by setting the inside ≥ 0.',
+    body: 'The output of √x is the number, 0 or more, that squares to x. So √9 = 3, not −3. No real number squares to a negative, so the inside must be 0 or more. That gives the DOMAIN.',
     why: 'A real number times itself is never negative: a positive times a positive is positive, and a negative times a negative is also positive. So nothing on the number line squares to −4, and √(−4) has no real value. The graph can only exist where the inside is at least 0.',
     formula: {
       tex: 'f(x) = \\sqrt{x}, \\qquad x \\ge 0',
@@ -410,7 +410,7 @@ const A2_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Moving the graph: y = a√(x − h) + k',
-    body: 'Unit 1 showed how h and k slide a graph. The same rules work here. The starting point moves from (0, 0) to (h, k). The number a stretches the curve up and down, and a negative a flips it over. The domain becomes x ≥ h.',
+    body: 'The rules for sliding a graph work here too. The starting point moves from (0, 0) to (h, k), so the domain becomes x ≥ h. The number a stretches the curve, and a negative a flips it over.',
     why: 'Replacing x with x − h means the inside reaches 0 when x = h, not when x = 0, so every point happens h units later, to the right. Adding k afterward raises every output by k. The starting point is where the inside is 0, and there the output is exactly k.',
     formula: {
       tex: 'y = a\\sqrt{x - h} + k',
@@ -427,7 +427,7 @@ const A2_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The cube-root function',
-    body: 'The cube root ∛x is the number whose cube is x. Since (−2)³ = −8, we get ∛(−8) = −2. Negative inputs are fine, so the domain is all real numbers. The graph is an S shape through (−8, −2), (0, 0) and (8, 2).',
+    body: 'The cube root ∛x is the number whose cube is x. Since (−2)³ = −8, we get ∛(−8) = −2. Negative inputs are fine, so the domain is all real numbers. The graph is an S shape through (−8, −2), (0, 0) and (8, 2).',
     why: 'Cubing keeps the sign of a number, because a negative times a negative times a negative is negative. So every real number, positive or negative, is the cube of exactly one real number. That is why the cube root never runs out of inputs, while the square root stops at 0.',
     compare: {
       cols: [
@@ -442,7 +442,7 @@ const A2_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Solving a radical equation',
-    body: 'Get the radical alone on one side. Then raise both sides to the matching power: square a square root, cube a cube root. Solve the equation that is left. Squaring can add a false answer, called an EXTRANEOUS SOLUTION, so check every answer in the original equation.',
+    body: 'Get the radical alone on one side. Raise both sides to the matching power: square a square root, cube a cube root. Then solve. Squaring can add a false answer, called an EXTRANEOUS SOLUTION, so check in the original.',
     why: 'Squaring is safe in one direction only. If two numbers are equal, their squares are equal. But 3 and −3 are different and their squares are the same. So the squared equation is true for the real solutions and also for any x that makes one side the opposite of the other. Checking removes those.',
     formula: {
       tex: '\\left(\\sqrt{A}\\right)^{2} = A \\qquad \\left(\\sqrt[3]{A}\\right)^{3} = A',
@@ -463,11 +463,11 @@ const A2_7: LessonSlide[] = [
     steps: {
       steps: [
         { tex: 'x + 1 \\ge 0 \\;\\Rightarrow\\; x \\ge -1', text: 'The inside of a square root must be 0 or more, and solving that gives the domain.' },
-        { tex: 'f(-1) = 2\\sqrt{0} - 3 = -3', text: 'The graph starts where the inside equals 0, so the starting point is (−1, −3).' },
-        { tex: 'f(0) = -1 \\qquad f(3) = 1 \\qquad f(8) = 3', text: 'Choose inputs that make the inside a perfect square, so that every output is a whole number.' },
+        { tex: 'f(-1) = 2\\sqrt{0} - 3 = -3', text: 'The graph starts where the inside equals 0, so the starting point is (−1, −3).' },
+        { tex: '(0, -1) \\quad (3, 1) \\quad (8, 3)', text: 'Choose inputs that make the inside a perfect square, so that every output is a whole number.' },
         { tex: 'y \\ge -3', text: 'The root part is never negative, so the outputs can never drop below the starting height of −3.' },
       ],
-      answer: '\\text{starts at } (-1,\\,-3), \\quad x \\ge -1, \\quad y \\ge -3',
+      answer: '\\text{start } (-1,\\,-3), \\ \\ {x \\ge -1}, \\ \\ {y \\ge -3}',
     },
     art: stretchFig,
     alt: { title: 'Transform the parent points', text: 'Start from the parent points (0, 0), (1, 1), (4, 2) and (9, 3). Double each y because a = 2, giving heights 0, 2, 4 and 6. Then move every point left 1 and down 3. The points land on (−1, −3), (0, −1), (3, 1) and (8, 3), the same four points as the table gave.' },
@@ -612,7 +612,7 @@ const A2_7: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Radical functions and equations: the short version',
-    body: 'y = a√(x − h) + k starts at (h, k) and needs x ≥ h. The cube root accepts every real number.\nTo solve: isolate the radical, raise both sides to the matching power, solve, then check in the original equation.\nA root and its power are inverses, and their graphs mirror each other in the line y = x.',
+    body: 'y = a√(x − h) + k starts at (h, k) and needs x ≥ h. The cube root accepts every real number.\nTo solve: isolate the radical, raise both sides to the matching power, solve, then check in the original equation.',
     art: parentsFig,
   },
 ];
@@ -623,7 +623,7 @@ const A2_8: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Rational expressions and equations',
-    body: 'A RATIONAL EXPRESSION is a fraction with polynomials on the top and bottom, such as 12/x. In this unit you simplify these fractions and add, subtract, multiply and divide them. Then you solve equations that contain them, graph y = 1/x, and solve shared-work problems.',
+    body: 'A RATIONAL EXPRESSION is a fraction with polynomials on the top and bottom, such as 12/x. You will simplify, combine and graph these fractions, solve equations that contain them, and use them for shared work.',
     art: shareFig,
   },
   {
@@ -680,7 +680,7 @@ const A2_8: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The graph of y = 1/x and its asymptotes',
-    body: 'The graph of y = 1/x has two branches. Near x = 0 the outputs get huge, and far from 0 they get close to 0. The lines x = 0 and y = 0 are ASYMPTOTES: the curve gets closer and closer but never touches. The graph of y = 1/(x − h) + k has asymptotes x = h and y = k.',
+    body: 'The graph of y = 1/x has two branches. It hugs the lines x = 0 and y = 0 but never touches them. Those lines are its ASYMPTOTES. Moving the graph right 2 and up 1 moves them to x = 2 and y = 1.',
     why: 'There is no output at x = 0 because division by zero is undefined, so the curve cannot cross that vertical line. And 1 divided by any number is never 0, so the curve cannot touch y = 0 either. Replacing x with x − h and adding k slides the whole picture, asymptotes included.',
     formula: {
       tex: 'y = \\frac{1}{x - h} + k',
@@ -815,7 +815,7 @@ const A2_8: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: canceling terms',
-    body: 'In (x + 3)/(x + 5) it is tempting to cross out the two x’s and write 3/5. That is wrong. The x is ADDED to 3 and to 5, so it is a term, not a factor. Only something that multiplies the whole top and the whole bottom can cancel.',
+    body: 'In (x + 3)/(x + 5) it is tempting to cross out the two x’s and write 3/5. That is wrong. The x is ADDED, so it is a term, not a factor. Only a factor of the whole top and the whole bottom can cancel.',
     art: termsFig,
     compare: {
       cols: [
@@ -853,7 +853,7 @@ const A2_8: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Rational expressions and equations: the short version',
-    body: 'Factor first. Cancel common factors, never terms, and keep the excluded values of the original bottom.\nMultiply straight across, divide by flipping, and add or subtract over the LCD.\nTo solve an equation, multiply every term by the LCD, then reject any answer that makes a bottom zero.\ny = 1/(x − h) + k has asymptotes x = h and y = k. In work problems, rates add.',
+    body: 'Factor first. Cancel factors, never terms, and keep the excluded values of the original bottom.\nDivide by flipping. Add or subtract over a common bottom.\nTo solve an equation, multiply every term by the LCD, then reject any answer that makes a bottom zero.',
   },
 ];
 

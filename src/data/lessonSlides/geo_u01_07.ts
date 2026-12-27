@@ -1,6 +1,6 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, flow, numberLine, triangle } from '../slideArt';
-import { angleFig, crossingFig, exteriorFig, parallelFig, segmentFig, twinTriangles } from './geoArt';
+import { AMB, EMR, ROSE, SKY, flow, numberLine } from '../slideArt';
+import { anglePairsFig, angleFig, crossingFig, exteriorFig, lineRaySegment, midsegmentFig, parallelFig, polyFig, rhombusFig, segmentFig, squaresInRectangles, ssaFig, tooShortFig, triPts, twinTriangles } from './geoArt';
 
 // Geometry slide decks, units 1-7: points and segments, angles, parallel lines,
 // reasoning and proof, congruence, triangle properties, and similarity.
@@ -17,7 +17,8 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Point, line, plane',
-      body: 'A point is a location with no size. A line runs forever both ways. A plane is a flat surface with no edges. Points on the same line are collinear. Ray AB starts at A and runs through B forever; segment AB stops at both ends.',
+      body: 'A point is a location with no size. A line runs forever both ways. A ray starts at one point and runs forever one way. A segment stops at both ends. A plane is a flat surface that never ends. Points on one line are collinear.',
+      art: lineRaySegment(),
       compare: {
         cols: [
           { title: 'Line AB', tex: '\\overleftrightarrow{AB}', lines: ['Endless both ways'], tone: 'accent' },
@@ -25,29 +26,30 @@ export const GEO_SLIDES_U01_07: SlideBank = {
           { title: 'Segment AB', tex: '\\overline{AB}', lines: ['Just the piece from A to B'], tone: 'warn' },
         ],
       },
-      why: 'The difference is how many ends each shape has. A line has no ends, so you can never reach a stopping point. A ray has one end, so you can only walk off forever in one direction. A segment has two ends, and that is why only a segment has a length you can measure. Two rays that share an endpoint and point opposite ways, like BA and BC when B is between A and C, are opposite rays: together they make a whole line.',
+      why: 'The difference is how many ends each shape has. A line has no ends, so you can never reach a stopping point. A ray has one end, so you can only walk off forever in one direction. A segment has two ends, and that is why only a segment has a length you can measure. Two rays that start at the same point and head opposite ways are called opposite rays. Together they make a whole line.',
     },
     {
       kind: 'concept',
       head: 'Segment addition',
       body: 'If B lies between A and C, the two short pieces add up to the long one. Distances along a straight path stack like mile markers.',
       formula: { tex: 'AB + BC = AC', note: 'Only when B is between A and C.', parts: [{ sym: 'AB,\\ BC', means: 'the two short pieces', tone: 'accent' }, { sym: 'AC', means: 'the whole segment', tone: 'ok' }] },
-      why: 'Walk from A to B, then from B to C. Because B is on the straight path, you cover exactly the ground from A to C with no gap and no overlap. With numbers, 12 + 7 = 19 matches a path that is 19 long. If B stood off to the side, the two legs would be a detour and the sum would be too big.',
+      why: 'Walk from A to B, then from B to C. Because B is on the straight path, you cover exactly the ground from A to C with no gap and no overlap. With AB = 12 and BC = 7, the walk is 12 + 7 = 19. If B stood off to the side, going through B would be a detour, and the sum would be bigger than AC.',
     },
     {
       kind: 'concept',
       head: 'Distance and midpoint on a line',
-      body: 'On a number line, the distance between a and b is |b − a|. The midpoint is their average, (a + b)/2 — the point exactly halfway.',
+      body: 'On a number line, the distance between a and b is |b − a|. The midpoint is the point exactly halfway. It is their average, (a + b)/2.',
       formula: { tex: 'd = |b - a|, \\qquad M = \\frac{a + b}{2}', note: 'Distance subtracts; midpoint averages.', parts: [{ sym: '|b - a|', means: 'how far apart, always positive', tone: 'accent' }, { sym: '\\tfrac{a + b}{2}', means: 'the halfway point', tone: 'ok' }] },
-      art: numberLine(-4, 12, [{ at: -3, label: 'M = −3', color: SKY }, { at: 4, label: 'midpoint 4', color: ROSE }, { at: 11, label: 'N = 11', color: SKY }], { step: 2, span: { from: -3, to: 11, label: 'MN = 14' }, title: 'Halfway between −3 and 11', caption: '(−3 + 11) ÷ 2 = 4, and each half is 7 long.' }),
+      art: numberLine(-4, 12, [{ at: -3, label: 'P = −3', color: SKY }, { at: 4, label: 'midpoint 4', color: ROSE }, { at: 11, label: 'Q = 11', color: SKY }], { step: 2, span: { from: -3, to: 11, label: 'PQ = 14' }, title: 'Halfway between −3 and 11', alt: 'A number line with P at −3, Q at 11 and the midpoint at 4. The distance PQ is 14.', caption: '(−3 + 11) ÷ 2 = 4, and each half is 7 long.' }),
       why: 'A number line is a ruler, so subtracting counts the steps between two marks: from −3 to 11 is 3 steps to reach 0 and 11 more, 14 in all. The absolute value keeps the answer positive whichever point you name first. The average lands halfway because (a + b)/2 equals a plus half the gap, and half the gap is exactly the halfway walk.',
     },
     {
       kind: 'example',
       head: 'Add the pieces: AB = 12, BC = 7',
       body: 'B is between A and C, and you know the two short pieces. How long is the whole segment AC?',
+      art: segmentFig([{ at: 0, label: 'A' }, { at: 12, label: 'B' }, { at: 19, label: 'C' }], [{ from: 0, to: 12, label: '12' }, { from: 12, to: 19, label: '7', color: ROSE }, { from: 0, to: 19, label: 'AC = ?', color: EMR }], { row: [0, 0, 1], title: 'Two pieces, one whole', caption: 'AC covers both pieces.' }),
       steps: { steps: [
-        { tex: 'AC = AB + BC', text: 'B lies between A and C, so the two short pieces lay end to end along the line. That is the Segment Addition Postulate, and it says the parts add to the whole.' },
+        { tex: 'AC = AB + BC', text: 'B lies between A and C, so the two short pieces lie end to end along the line. That is the Segment Addition Postulate, and it says the parts add to the whole.' },
         { tex: 'AC = 12 + 7', text: 'Substitute the given lengths, AB = 12 and BC = 7, in place of the letters. Now the line is just arithmetic with numbers.' },
         { tex: 'AC = 19', text: 'Add 12 and 7 to get 19. The whole trip is longer than either piece, which is a good check that the answer is sensible.' },
       ], answer: 'AC = 19' },
@@ -66,7 +68,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Find a missing piece: AC = 30, AB = 18',
       body: 'B is between A and C. You know the whole and one part. How long is the other part, BC?',
-      art: segmentFig([{ at: 0, label: 'A' }, { at: 18, label: 'B' }, { at: 30, label: 'C' }], [{ from: 0, to: 18, label: 'AB = 18' }, { from: 18, to: 30, label: 'BC = 30 − 18 = 12', color: ROSE }], { title: 'Whole minus part', caption: 'The missing piece is what is left of the whole.' }),
+      art: segmentFig([{ at: 0, label: 'A' }, { at: 18, label: 'B' }, { at: 30, label: 'C' }], [{ from: 0, to: 18, label: 'AB = 18' }, { from: 18, to: 30, label: 'BC = ?', color: ROSE }, { from: 0, to: 30, label: 'AC = 30', color: EMR }], { row: [0, 0, 1], title: 'Whole minus part', caption: 'The missing piece is what is left of the whole.' }),
       steps: { steps: [
         { tex: 'AB + BC = AC', text: 'B is between A and C, so the Segment Addition Postulate applies: the two pieces add up to the whole segment.' },
         { tex: '18 + BC = 30', text: 'Put in the known lengths, AB = 18 and AC = 30. Only BC is still unknown, so this is a one-step equation.' },
@@ -103,7 +105,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Picture it first: trail markers',
       body: 'X, Y and Z stand in order on a straight trail. XY = 2.4 km and XZ = 6.1 km. Sketch them in order first, then decide which pieces add.',
-      art: segmentFig([{ at: 0, label: 'X' }, { at: 2.4, label: 'Y' }, { at: 6.1, label: 'Z' }], [{ from: 0, to: 2.4, label: '2.4 km' }, { from: 2.4, to: 6.1, label: 'YZ = 3.7 km', color: ROSE }], { title: 'Sketch in order, then subtract', caption: 'Drawing the order first tells you which pieces add.' }),
+      art: segmentFig([{ at: 0, label: 'X' }, { at: 2.4, label: 'Y' }, { at: 6.1, label: 'Z' }], [{ from: 0, to: 2.4, label: '2.4 km' }, { from: 2.4, to: 6.1, label: 'YZ = ?', color: ROSE }, { from: 0, to: 6.1, label: 'XZ = 6.1 km', color: EMR }], { row: [0, 0, 1], title: 'Sketch in order, then subtract', caption: 'Drawing the order first tells you which pieces add.' }),
       steps: { steps: [
         { tex: 'XY + YZ = XZ', text: 'The markers are in the order X, Y, Z, so Y is between X and Z. That is exactly the condition for the Segment Addition Postulate, and the sketch shows it.' },
         { tex: '2.4 + YZ = 6.1', text: 'Substitute the known distances. Only the gap from Y to Z is unknown.' },
@@ -162,22 +164,23 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Angle addition',
-      body: 'If ray BD lies inside angle ABC, the two smaller angles add up to the big one. Angles at a shared vertex stack like slices of pizza. A ray that makes the two smaller angles equal is an angle bisector.',
-      formula: { tex: '\\angle ABD + \\angle DBC = \\angle ABC', note: 'The parts add to the whole.', parts: [{ sym: '\\angle ABD', means: 'the first slice', tone: 'accent' }, { sym: '\\angle ABC', means: 'the whole angle', tone: 'ok' }] },
-      art: angleFig(73, { label: '25° + 48° = 73°', split: { at: 25, a: '25°', b: '48°' }, title: 'Two slices make the whole', caption: 'Ray BD splits angle ABC into two parts.' }),
-      why: 'Angle size is the amount of turning from one ray to the other. Ray BD is partway through that turn, so turning from BA to BD and then from BD to BC is the same total turning as going straight from BA to BC. The pieces cannot overlap or leave a gap, so they add exactly, just like 25° + 48° = 73°.',
+      body: 'Ray BD lies inside angle ABC and cuts it in two. The two smaller angles add up to the big one, like slices of pizza. If the two slices are equal, ray BD is an angle bisector.',
+      formula: { tex: '\\angle ABD + \\angle DBC = \\angle ABC', note: 'Here 48° + 25° = 73°.', parts: [{ sym: '\\angle ABD', means: 'the slice from A to D', tone: 'warn' }, { sym: '\\angle DBC', means: 'the slice from D to C', tone: 'ok' }, { sym: '\\angle ABC', means: 'the whole angle', tone: 'accent' }] },
+      art: angleFig(73, { label: '48° + 25° = 73°', split: { at: 25, a: '25°', b: '48°' }, names: ['A', 'B', 'C'], inner: 'D', title: 'Two slices make the whole', alt: 'Angle ABC of 73 degrees split by ray BD into 48 degrees and 25 degrees', caption: 'Ray BD splits angle ABC into two parts.' }),
+      why: 'Angle size is the amount of turning from one ray to the other. Ray BD is partway through that turn, so turning from BA to BD and then from BD to BC is the same total turning as going straight from BA to BC. The pieces cannot overlap or leave a gap, so they add exactly, just like 48° + 25° = 73°.',
     },
     {
       kind: 'concept',
       head: 'Complementary and supplementary',
-      body: 'Complementary angles add to 90° — a Corner. Supplementary angles add to 180° — a Straight line. Two angles side by side on a line, a linear pair, are always supplementary.',
-      compare: { cols: [{ title: 'Complementary', tex: 'a + b = 90^\\circ', lines: ['Makes a right angle'], tone: 'accent' }, { title: 'Supplementary', tex: 'a + b = 180^\\circ', lines: ['Makes a straight line'], tone: 'ok' }] },
+      body: 'Complementary angles add to 90° and fill a corner. Supplementary angles add to 180° and make a straight line. Two angles side by side on a line are a linear pair, so they are always supplementary.',
+      art: anglePairsFig(),
       why: 'A straight line is a half turn, which is 180°. If a ray leaves the line anywhere, it splits that half turn into two angles, so the two must add to 180°. That is why every linear pair is supplementary. A right angle is half of a straight angle, so two angles that fill a corner add to 90°.',
     },
     {
       kind: 'example',
       head: 'A complement: 37°',
       body: 'Find the angle that, together with 37°, makes a right angle. Write an equation from the definition, then solve it.',
+      art: angleFig(90, { label: '37° + x = 90°', split: { at: 37, a: '37°', b: 'x' }, title: 'Fill the corner', alt: 'A right angle split into a 37 degree angle and an unknown angle x', caption: 'x is the rest of the corner.' }),
       steps: { steps: [
         { tex: 'x + 37 = 90', text: 'Complementary angles are defined as two angles whose measures add to 90°. Call the unknown angle x and write that sum.' },
         { tex: 'x = 90 - 37', text: 'Subtract 37 from both sides. This undoes the addition and leaves x alone.' },
@@ -252,7 +255,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'trap',
       head: 'Vertical angles are equal, not supplementary',
       body: 'When lines cross, the OPPOSITE angles are equal. It is the NEIGHBORS that add to 180°. Mixing them up gives 115° when the answer is 65°.',
-      compare: { cols: [{ title: 'Opposite', lines: ['Equal: 65° and 65°'], tone: 'ok' }, { title: 'Side by side', lines: ['Add to 180°: 65° and 115°'], tone: 'accent' }] },
+      art: crossingFig(65, { title: 'Same color, same size', caption: 'Opposite angles match. Neighbors share a straight line.' }),
       why: 'Two opposite angles share the same neighbor. If that neighbor is 115°, each of them is 180° − 115° = 65°, so they have to match. Neighbors share a straight line, so they add to 180°. Ask which angles touch along a line before choosing a rule.',
     },
     {
@@ -280,35 +283,36 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Only two angle sizes',
-      body: 'When a line cuts across two parallel lines, eight angles appear — but only two sizes, like 68° and 112°. Today you will name the angle pairs and find any angle from one.',
+      body: 'A line that crosses two parallel lines is called a transversal. It makes eight angles, but only two sizes, like 68° and 112°. Today you will name the angle pairs and find any angle from one.',
       art: parallelFig(68, { title: 'Two sizes, adding to 180°', caption: 'Every acute angle is 68°; every obtuse angle is 112°.' }),
     },
     {
       kind: 'concept',
       head: 'Corresponding angles are equal',
-      body: 'Corresponding angles sit in the same seat at each crossing — upper right with upper right. When the lines are parallel, they are equal.',
-      formula: { tex: '\\text{corresponding angles} \\Rightarrow \\text{equal}', note: 'Same position at each crossing.', parts: [{ sym: '\\text{corresponding}', means: 'same seat in each cluster of four', tone: 'accent' }, { sym: '\\text{equal}', means: 'only when the lines are parallel', tone: 'ok' }] },
-      why: 'Parallel lines point in exactly the same direction. Slide the top crossing straight down the transversal until it sits on the lower line, with no turning. Because the two lines have the same slant, the whole cluster of four angles lands exactly on the lower cluster, so each angle matches the one in the same seat.',
+      body: 'Corresponding angles sit in the same seat at each crossing, like upper right and upper right. When the lines are parallel, they are equal. The pair makes an F, which may be flipped or turned.',
+      art: parallelFig(68, { trace: true, pairOnly: true, title: 'The F shape: equal angles', caption: 'Upper right at both crossings: 68° and 68°.' }),
+      why: 'Parallel lines point in exactly the same direction. Slide the top crossing straight down the transversal until it sits on the lower crossing, with no turning. Because the two lines have the same slant, the whole cluster of four angles lands exactly on the lower cluster, so each angle matches the one in the same seat.',
     },
     {
       kind: 'concept',
       head: 'Alternate interior angles: the Z',
       body: 'Alternate interior angles sit between the parallel lines, on opposite sides of the transversal. Trace a Z through them. They are equal. Alternate exterior angles, outside the lines on opposite sides, are equal too.',
-      art: parallelFig(55, { mode: 'alt', title: 'The Z shape: equal angles', caption: 'Between the lines, on opposite sides: 55° and 55°.' }),
-      why: 'This follows from the rule you already know. One alternate interior angle is vertical to a corresponding angle of the other one, and vertical angles are equal. Corresponding angles are equal too, so the chain gives alternate interior = vertical partner = corresponding partner. Two equalities in a row mean the Z angles match.',
+      art: parallelFig(55, { mode: 'alt', trace: true, title: 'The Z shape: equal angles', caption: 'Between the lines, on opposite sides: 55° and 55°.' }),
+      why: 'This follows from the rule for corresponding angles. Look at the top angle in the Z. The angle straight across its crossing is a vertical angle, so it is the same size. That vertical angle is in the same seat as the bottom angle of the Z, so those two are corresponding and equal. All three match, so the two Z angles are equal.',
     },
     {
       kind: 'concept',
       head: 'Co-interior angles: the C',
-      body: 'Co-interior angles sit between the parallels on the SAME side of the transversal. Trace a C through them. They add to 180°.',
-      formula: { tex: 'a + b = 180^\\circ', note: 'Same side, between the lines.', parts: [{ sym: 'a', means: 'the acute co-interior angle', tone: 'accent' }, { sym: 'b', means: 'its partner: 180° minus a', tone: 'ok' }] },
-      art: parallelFig(75, { mode: 'co', title: 'The C shape: 75° + 105° = 180°', caption: 'Between the lines, on the same side.' }),
+      body: 'Co-interior angles sit between the parallel lines on the same side of the transversal. Trace a C through them (here it opens to the right). They are not equal. They add to 180°.',
+      formula: { tex: 'a + b = 180^\\circ', note: 'Same side, between the lines.', parts: [{ sym: 'a', means: 'one co-interior angle, here 75°', tone: 'accent' }, { sym: 'b', means: 'its partner, here 105°', tone: 'ok' }] },
+      art: parallelFig(75, { mode: 'co', trace: true, title: 'The C shape: 75° + 105° = 180°', caption: 'Between the lines, on the same side.' }),
       why: 'Take one co-interior angle and the angle next to it on the transversal. They form a linear pair, so they add to 180°. That neighbor equals the other co-interior angle, because they are alternate interior angles on parallel lines. Swap it in and the two C angles add to 180°, as in 75° + 105°.',
     },
     {
       kind: 'example',
       head: 'Corresponding: one angle is 68°',
-      body: 'Two parallel lines are cut by a transversal and one angle is 68°. What is the angle in the same position at the other crossing?',
+      body: 'Lines l and m are parallel, and a transversal makes a 68° angle with line l. What is the angle in the same position at line m?',
+      art: parallelFig(68, { names: true, question: true, pairOnly: true, title: 'Same seat at both crossings', caption: 'Lines l and m are parallel, as the arrows show.' }),
       steps: { steps: [
         { tex: 'l \\parallel m', text: 'First check that the two lines are marked parallel. Every angle rule in this unit depends on it, so it is the first thing to confirm.' },
         { tex: '\\text{same seat at each crossing}', text: 'The angle you want sits in the same position at the other crossing, for example upper right at both. That makes the two angles a corresponding pair.' },
@@ -384,7 +388,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'The rules need parallel lines',
-      body: 'Every rule in this unit fails if the lines are not parallel. If there are no arrow marks and the problem does not say parallel, equal angles are something to prove, not assume.',
+      body: 'The rules for corresponding, alternate and co-interior angles fail if the lines are not parallel. Look for arrow marks, or the word "parallel". Without them, equal angles are something to prove, not assume.',
       compare: { cols: [{ title: 'Marked parallel', lines: ['Corresponding angles equal'], tone: 'ok' }, { title: 'Not marked', lines: ['Only vertical angles and linear pairs still work'], tone: 'bad' }] },
       why: 'The equal-angle rules come from both lines having the same direction. If the lines lean toward each other, the angle at one crossing is different from the angle at the other, so the pairs are not equal and the rules give wrong answers. This also gives a test: if corresponding or alternate angles do turn out equal, or co-interior angles add to 180°, the lines must be parallel. That is how a carpenter proves two rafters are parallel.',
     },
@@ -415,7 +419,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'objective',
       head: 'If, then — and what follows',
       body: '"If a figure is a square, then it is a rectangle" is true. Flip it and it is false. Today you will write related statements, break claims with counterexamples, and justify proof steps.',
-      art: flow([{ label: 'Original: if square, then rectangle', color: EMR }, { label: 'Converse: if rectangle, then square', color: ROSE }, { label: 'Contrapositive: if not rectangle, then not square', color: SKY }], { title: 'One statement, three relatives', horizontal: false, caption: 'Only the contrapositive is guaranteed to match the original.' }),
+      art: squaresInRectangles({ title: 'If it is a square, then it is a rectangle', caption: 'Every square is a rectangle, but not every rectangle is a square.' }),
     },
     {
       kind: 'concept',
@@ -427,9 +431,9 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'concept',
       head: 'Converse, inverse, contrapositive',
-      body: 'The converse swaps the parts. The inverse negates both. The contrapositive swaps AND negates — and it is the only one always true when the original is.',
-      table: { head: ['Name', 'Form', 'Always true?'], rows: [['original', 'p → q', '—'], ['converse', 'q → p', 'no'], ['inverse', 'not p → not q', 'no'], ['contrapositive', 'not q → not p', 'yes']], mark: 3 },
-      why: 'If p always leads to q, then a world where q is missing cannot have p either, or p would have produced q. That is the contrapositive, so it must be true. The converse and inverse are different claims. "Every square is a rectangle" does not mean every rectangle is a square, as a 2 × 5 rectangle shows.',
+      body: 'The converse swaps the two parts. The inverse says "not" to both parts. The contrapositive swaps them and says "not" to both. Only the contrapositive must be true whenever the original is.',
+      table: { head: ['Name', 'If...', 'then...', 'Must be true?'], rows: [['original', 'p', 'q', 'given'], ['converse', 'q', 'p', 'no'], ['inverse', 'not p', 'not q', 'no'], ['contrapositive', 'not q', 'not p', 'yes']], mark: 3 },
+      why: 'If p always leads to q, then a case with no q cannot have p, because p would have brought q with it. That is the contrapositive, so it must be true. The converse and inverse are different claims. "Every square is a rectangle" does not mean every rectangle is a square. A rectangle 2 by 5 shows why.',
     },
     {
       kind: 'concept',
@@ -448,7 +452,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
         { tex: 'q \\Rightarrow p', text: 'The converse swaps the two parts. It starts from the wet ground and claims rain, so it reads "If the ground is wet, then it is raining."' },
         { tex: '\\text{sprinkler: wet ground, no rain}', text: 'Test it with a counterexample. A sprinkler can wet the ground when it is not raining, so the hypothesis is true while the conclusion is false.' },
         { tex: '\\text{converse is false}', text: 'One counterexample is enough to show the converse is false, even though the original statement is true.' },
-      ], answer: '\\text{false: "wet ground } \\Rightarrow \\text{ rain"}' },
+      ], answer: '\\text{false: “wet ground } \\Rightarrow \\text{ rain”}' },
     },
     {
       kind: 'example',
@@ -465,7 +469,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'A counterexample',
       body: 'Claim: "Every quadrilateral with four equal sides is a square." Is it true? Look for one case that fits the "if" but breaks the "then".',
-      art: flow([{ label: 'Meets the hypothesis: 4 equal sides', color: EMR }, { label: 'Breaks the conclusion: no right angles', color: ROSE }, { label: 'So the claim is false', color: SKY }], { title: 'What a counterexample must do', caption: 'Fit the "if" part, break the "then" part.' }),
+      art: rhombusFig(),
       steps: { steps: [
         { tex: 'p:\\ \\text{4 equal sides}, \\quad q:\\ \\text{square}', text: 'Split the claim into its hypothesis and conclusion. A counterexample must make p true and q false at the same time.' },
         { tex: '\\text{rhombus with angles } 60^\\circ \\text{ and } 120^\\circ', text: 'Try a tilted rhombus, a diamond shape. Pushing a square sideways keeps all four sides equal but changes the angles.' },
@@ -547,39 +551,40 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Same shape, same size',
-      body: 'Two triangles with all three sides matching must be identical — that is SSS. You do not need all six parts. Today you will pick the right shortcut and finish with CPCTC.',
-      art: twinTriangles({ ticks: [1, 2, 3], title: 'SSS: three pairs of sides', caption: 'Matching tick marks show which sides are equal.' }),
+      body: 'If all three sides of two triangles match, the triangles must be identical. You do not need to check all six parts. Today you will pick the right shortcut, such as SSS, and use it to prove that other parts match.',
+      art: twinTriangles({ ticks: [1, 2, 3], title: 'SSS: three pairs of sides', alt: 'Two identical triangles with one, two and three tick marks on their matching sides', caption: 'Matching tick marks show which sides are equal.' }),
     },
     {
       kind: 'concept',
       head: 'Five shortcuts that work',
-      body: 'SSS, SAS, ASA and AAS prove triangles congruent. HL works only for right triangles: hypotenuse and one leg. In SAS the angle must sit BETWEEN the two sides.',
-      table: { head: ['Shortcut', 'You need'], rows: [['SSS', 'three sides'], ['SAS', 'two sides and the angle between'], ['ASA', 'two angles and the side between'], ['AAS', 'two angles and a side not between'], ['HL', 'right triangles: hypotenuse and leg']] },
+      body: 'S means a pair of equal sides and A means a pair of equal angles. SSS, SAS, ASA and AAS prove triangles congruent, which means identical in shape and size. HL works only for right triangles.',
+      table: { head: ['Shortcut', 'You need'], rows: [['SSS', 'three sides'], ['SAS', 'two sides, angle between'], ['ASA', 'two angles, side between'], ['AAS', 'two angles, another side'], ['HL', 'hypotenuse and a leg']] },
       why: 'Each shortcut gives just enough information to force one shape. Three side lengths lock a triangle because it cannot flex, unlike a four-sided frame. Two sides and the angle between them fix the opening, so the third side is forced. Two angles force the third angle (the angles total 180°), so ASA and AAS are really the same fact.',
     },
     {
       kind: 'concept',
       head: 'SAS: the angle must be included',
       body: 'For SAS, the marked angle has to be the one formed by the two marked sides. An angle elsewhere gives SSA, which does not prove anything.',
-      art: twinTriangles({ ticks: [1, 0, 2], arcs: [1, 0, 0], title: 'SAS: the angle between the sides', caption: 'The arc sits where the two ticked sides meet.' }),
+      art: twinTriangles({ ticks: [1, 0, 2], arcs: [1, 0, 0], title: 'SAS: the angle between the sides', alt: 'Two triangles with two pairs of equal sides and the angle where those sides meet marked equal', caption: 'The arc sits where the two ticked sides meet.' }),
       why: 'Think of two sticks hinged at the angle. Once the angle between them is fixed, the gap that closes the triangle is fixed too, so the triangle is unique. If the angle is not between the sticks, you can swing the third side to either of two places and get two different triangles, so nothing is proved.',
     },
     {
       kind: 'concept',
-      head: 'CPCTC',
-      body: 'Once triangles are proved congruent, every matching part is equal. "Corresponding Parts of Congruent Triangles are Congruent" — CPCTC — is the reason you write.',
-      formula: { tex: '\\triangle ABC \\cong \\triangle DEF \\Rightarrow \\overline{AB} \\cong \\overline{DE}', note: 'The order of letters tells you which parts match.', parts: [{ sym: '\\triangle ABC \\cong \\triangle DEF', means: 'A matches D, B matches E, C matches F', tone: 'accent' }, { sym: '\\overline{AB} \\cong \\overline{DE}', means: 'a matching part, by CPCTC', tone: 'ok' }] },
+      head: 'CPCTC: after the proof',
+      body: 'Once two triangles are proved congruent, every matching part is equal. The reason has a long name, "Corresponding Parts of Congruent Triangles are Congruent", so we write CPCTC.',
+      art: twinTriangles({ ticks: [1, 2, 3], arcs: [1, 2, 3], names: ['A', 'B', 'C'], names2: ['D', 'E', 'F'], title: 'Triangle ABC ≅ triangle DEF', alt: 'Congruent triangles ABC and DEF with all three pairs of sides and all three pairs of angles marked equal', caption: 'A matches D, B matches E, C matches F.' }),
+      formula: { tex: '\\triangle ABC \\cong \\triangle DEF \\;\\Rightarrow\\; \\overline{AB} \\cong \\overline{DE}', note: 'The order of the letters tells you which parts match.', parts: [{ sym: '\\cong', means: 'is congruent to: same shape and same size', tone: 'accent' }, { sym: '\\overline{AB},\\ \\overline{DE}', means: 'the first two letters of each name, so they match', tone: 'ok' }] },
       why: 'Congruent means you could pick one triangle up and lay it exactly on the other with nothing hanging over. If it fits perfectly, each side and angle lands on its partner, so every matching pair is equal. The shortcut proves the fit, and CPCTC collects the benefits.',
     },
     {
       kind: 'example',
       head: 'Three sides marked: which shortcut?',
       body: 'Two triangles have all three pairs of sides marked equal and no angles marked. Which congruence shortcut applies?',
-      formula: { tex: '\\text{S} + \\text{S} + \\text{S} \\Rightarrow \\text{SSS}', note: 'Three sides fix the triangle.', parts: [{ sym: '\\text{S}', means: 'one pair of equal sides', tone: 'accent' }, { sym: '\\text{SSS}', means: 'enough to prove congruence', tone: 'ok' }] },
+      art: twinTriangles({ ticks: [1, 2, 3], names: ['A', 'B', 'C'], names2: ['D', 'E', 'F'], title: 'Every side has a partner', alt: 'Triangles ABC and DEF with all three pairs of sides marked equal and no angles marked', caption: 'Three pairs of tick marks, no angle marks.' }),
       steps: { steps: [
         { tex: '\\text{tick marks: 3 pairs of sides}', text: 'Read the marks. Matching tick marks mean those two sides are equal, and here every one of the three sides has a partner.' },
         { tex: '\\text{angles marked: none}', text: 'Check for angle marks too. There are none, so this cannot be SAS, ASA or AAS, which all need an angle.' },
-        { tex: 'S + S + S', text: 'Three pairs of equal sides spell SSS. Three side lengths lock a triangle in place because it cannot flex.' },
+        { tex: '\\text{side, side, side}', text: 'Three pairs of equal sides spell SSS. Three side lengths lock a triangle in place because it cannot flex.' },
         { tex: '\\triangle ABC \\cong \\triangle DEF \\text{ by SSS}', text: 'Write the congruence with the letters in matching order, and give SSS as the reason. No angle information is needed.' },
       ], answer: '\\text{SSS}' },
     },
@@ -587,11 +592,11 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Two angles and the side between',
       body: 'Two angles are marked equal, and the side joining them is marked equal too. Which shortcut does that spell?',
-      art: twinTriangles({ ticks: [1, 0, 0], arcs: [1, 2, 0], title: 'ASA: the side between the angles', caption: 'The ticked side joins the two marked angles.' }),
+      art: twinTriangles({ ticks: [1, 0, 0], arcs: [1, 2, 0], names: ['A', 'B', 'C'], names2: ['D', 'E', 'F'], title: 'The side between the angles', alt: 'Triangles ABC and DEF with angles A and D equal, angles B and E equal, and the sides between them equal', caption: 'The ticked side joins the two marked angles.' }),
       steps: { steps: [
         { tex: '\\angle A \\cong \\angle D,\\ \\angle B \\cong \\angle E', text: 'Two pairs of angles are marked equal, so you have two A parts to work with.' },
         { tex: '\\overline{AB} \\cong \\overline{DE}', text: 'The marked side runs from the vertex of one marked angle to the vertex of the other. That means the side is between the two angles.' },
-        { tex: 'A + S + A', text: 'Reading around the triangle, the marks go angle, side, angle. That pattern is ASA.' },
+        { tex: '\\text{angle, side, angle}', text: 'Reading around the triangle, the marks go angle, side, angle. That pattern is ASA.' },
         { tex: '\\triangle ABC \\cong \\triangle DEF \\text{ by ASA}', text: 'If the side were not between the angles, it would be AAS. Both work, so naming the right one just keeps your reasons accurate.' },
       ], answer: '\\text{ASA}' },
     },
@@ -599,7 +604,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Right triangles: hypotenuse and leg',
       body: 'Two right triangles have equal hypotenuses and one pair of equal legs. Which shortcut is that, and why is it allowed?',
-      art: twinTriangles({ right: true, ticks: [1, 2, 0], title: 'HL: hypotenuse and a leg', caption: 'The square corner makes HL allowed.' }),
+      art: twinTriangles({ right: true, ticks: [1, 2, 0], names: ['C', 'A', 'B'], names2: ['F', 'D', 'E'], title: 'HL: hypotenuse and a leg', alt: 'Two right triangles with equal hypotenuses and one pair of equal legs', caption: 'The square corner makes HL allowed.' }),
       steps: { steps: [
         { tex: '\\angle C = \\angle F = 90^\\circ', text: 'First confirm both triangles are right triangles. HL is only allowed when there is a right angle in each.' },
         { tex: '\\text{hypotenuse} = \\text{hypotenuse}', text: 'The hypotenuse is the side opposite the right angle, and the marks show one pair of them are equal.' },
@@ -623,6 +628,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Use CPCTC to find a length',
       body: 'Triangle ABC ≅ triangle DEF, with AB = 3x + 1 and DE = 13. Find x using the matching sides.',
+      formula: { tex: 'AB = DE \\;\\Rightarrow\\; 3x + 1 = 13', note: 'Matching sides have equal lengths.', parts: [{ sym: '3x + 1', means: 'the length AB', tone: 'accent' }, { sym: '13', means: 'the matching length DE', tone: 'ok' }] },
       steps: { steps: [
         { tex: '\\triangle ABC \\cong \\triangle DEF', text: 'The letter order tells you the matches: A goes with D and B goes with E. So side AB matches side DE.' },
         { tex: 'AB = DE', text: 'By CPCTC, corresponding parts of congruent triangles are congruent, so the matching sides have equal lengths.' },
@@ -635,6 +641,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a kite',
       body: 'A kite ABCD has AB = AD and CB = CD. Draw the diagonal AC first, and see which triangles it makes and what they share.',
+      art: polyFig([[60, 132], [170, 206], [340, 132], [170, 58]], { names: ['A', 'B', 'C', 'D'], ticks: [1, 2, 2, 1], extra: `<line x1="60" y1="132" x2="340" y2="132" stroke="${ROSE}" stroke-width="3"/>`, title: 'The diagonal belongs to both triangles', alt: 'Kite ABCD with AB equal to AD and CB equal to CD, and the diagonal AC drawn', caption: 'AC is a side of the top triangle and of the bottom one.' }),
       steps: { steps: [
         { tex: 'AB = AD,\\ CB = CD', text: 'These are given by the kite. Two pairs of sides are equal, so two of the three parts for a shortcut are done.' },
         { tex: '\\triangle ABC \\text{ and } \\triangle ADC', text: 'The diagonal AC cuts the kite into two triangles. Both triangles contain AC, so it is the side they share.' },
@@ -651,9 +658,10 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'SSA and AAA do not work',
-      body: 'Two sides and an angle NOT between them can make two different triangles. Three equal angles can make triangles of different sizes. Neither proves congruence.',
+      body: 'Two sides and an angle that is not between them can make two different triangles. Three equal angles can make triangles of different sizes. Neither one proves congruence.',
+      art: ssaFig({ title: 'SSA: one set of marks, two triangles', angle: '30°', b: '10', a: '6', two: ['small', 'large'], caption: 'Same angle, same two sides, but the side of 6 can land in two places.' }),
       compare: { cols: [{ title: 'Not a shortcut', lines: ['SSA', 'AAA'], tone: 'bad' }, { title: 'Real shortcuts', lines: ['SSS, SAS, ASA', 'AAS, HL'], tone: 'ok' }] },
-      why: 'With SSA, the third side can swing to two different places, giving a tall and a short triangle that both fit the marks. With AAA, a small triangle and a big copy of it have the same angles but different sizes. Marks that leave a choice cannot prove congruence.',
+      why: 'With SSA, the side that is not next to the angle can swing to two different places. That gives a small and a large triangle that both fit the marks. With AAA, a small triangle and a big copy of it have the same angles but different sizes. If the marks leave a choice, they cannot prove congruence.',
     },
     {
       kind: 'challenge',
@@ -680,27 +688,29 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Rules every triangle obeys',
-      body: 'Every triangle\'s angles add to 180°, and an outside angle equals the two far inside ones. Today you will use those, plus isosceles, triangle inequality and midsegment facts.',
-      art: exteriorFig(55, 75, { title: 'Exterior = the two far interiors', caption: '55° + 75° = 130°.' }),
+      body: 'Every triangle\'s three inside angles add to 180°. Extend one side, and the outside angle equals the two far inside angles together. Today you will use facts like these to find missing angles and sides.',
+      art: exteriorFig(55, 75, { title: 'Exterior angle = the two far angles added', caption: '55° + 75° = 130°.' }),
     },
     {
       kind: 'concept',
       head: 'Angle sum and exterior angle',
-      body: 'The three interior angles add to 180°. An exterior angle equals the sum of the two interior angles that are not next to it.',
+      body: 'The three interior angles add to 180°. Extend a side to make an exterior angle. It equals the sum of the two interior angles that are not next to it.',
+      art: exteriorFig(55, 75, { title: 'The outside angle at B is 130°', caption: 'It skips B and adds A and C: 55° + 75° = 130°.' }),
       formula: { tex: 'A + B + C = 180^\\circ, \\quad \\text{ext} = A + C', note: 'The exterior skips its neighbor.', parts: [{ sym: 'A + B + C', means: 'the three interior angles', tone: 'accent' }, { sym: '\\text{ext}', means: 'the outside angle at B', tone: 'ok' }] },
       why: 'Draw a line through one corner parallel to the opposite side. The alternate interior angles are equal, so the two bottom angles reappear next to the top angle, and together the three fill a straight line, 180°. For the exterior angle, it and its neighbor make 180° too, so the exterior equals 180° minus the neighbor, which is the other two angles.',
     },
     {
       kind: 'concept',
       head: 'Isosceles and the triangle inequality',
-      body: 'In an isosceles triangle, the angles opposite the equal sides are equal. And any two sides must add to MORE than the third, or the triangle cannot close.',
-      art: triangle({ A: 'b', B: 'b', C: '40°', shape: [[110, 210], [290, 210], [200, 60]], a: 'equal', b: 'equal', title: 'Equal sides, equal base angles', caption: 'Base angles: (180 − 40) ÷ 2 = 70° each.' }),
+      body: 'An isosceles triangle has two equal sides. The angles across from them are equal too. Also, in any triangle, two sides must add to more than the third, or the triangle cannot close.',
+      art: polyFig([[110, 214], [290, 214], [200, 48]], { angles: ['b', 'b', '40°'], ticks: [0, 1, 1], title: 'Equal sides, equal base angles', alt: 'An isosceles triangle with a 40 degree angle at the top, two equal sides, and two equal base angles marked b', caption: 'Base angles: (180 − 40) ÷ 2 = 70° each.' }),
       why: 'An isosceles triangle is a mirror image of itself: fold it along the line from the peak to the middle of the base and the two halves match, including the base angles. For the inequality, the straight path between two points is the shortest. If two sides together are shorter than the third, they cannot reach across.',
     },
     {
       kind: 'concept',
       head: 'The midsegment',
       body: 'A segment joining the midpoints of two sides is parallel to the third side and exactly half as long.',
+      art: midsegmentFig('third side: 18', 'midsegment: 9'),
       formula: { tex: '\\text{midsegment} = \\tfrac{1}{2}\\,\\text{third side}', note: 'Parallel to it, too.', parts: [{ sym: '\\text{midsegment}', means: 'joins two midpoints', tone: 'accent' }, { sym: '\\tfrac{1}{2}', means: 'half the side it is parallel to', tone: 'ok' }] },
       why: 'The small triangle cut off at the top shares the top angle with the whole triangle, and its two sides are exactly half as long as the big triangle\'s two sides. So it is a half-size copy of the big triangle (SAS similarity). That means every side is half as long, including the midsegment, and the matching angles make it parallel.',
     },
@@ -708,7 +718,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Third angle: 48° and 67°',
       body: 'Two angles of a triangle are 48° and 67°. Find the third angle using the angle sum.',
-      art: triangle({ A: '48°', B: '67°', C: '65°', title: '48° + 67° + 65° = 180°', caption: 'Whatever the shape, the three angles total 180°.' }),
+      art: polyFig(triPts(48, 67), { angles: ['48°', '67°', 'x'], title: 'The three angles total 180°', alt: 'A triangle with angles of 48 and 67 degrees at the base and an unknown angle x at the top', caption: 'x is what is left of 180°.' }),
       steps: { steps: [
         { tex: '48 + 67 + x = 180', text: 'By the Triangle Angle Sum Theorem, the three interior angles of any triangle add to 180°. Call the unknown angle x.' },
         { tex: '115 + x = 180', text: 'Add the two known angles first: 48 + 67 = 115. This leaves one unknown on the left.' },
@@ -731,6 +741,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Can 4, 6 and 11 make a triangle?',
       body: 'Can sides of length 4, 6 and 11 form a triangle? Use the Triangle Inequality on the two shortest sides.',
+      art: tooShortFig(),
       formula: { tex: '4 + 6 = 10 < 11', note: 'The two short sides must add to more than the long one.', parts: [{ sym: '4 + 6', means: 'the two shortest sides', tone: 'accent' }, { sym: '< 11', means: 'too short to reach: no triangle', tone: 'bad' }] },
       steps: { steps: [
         { tex: '11 \\text{ is the longest side}', text: 'The Triangle Inequality Theorem says any two sides must add to more than the third. The longest side is the hardest to reach, so test it first.' },
@@ -784,8 +795,8 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'The exterior angle skips its neighbor',
-      body: 'An exterior angle equals the two FAR interior angles. The interior angle right beside it is its supplement. Adding the wrong pair gives the wrong answer.',
-      compare: { cols: [{ title: 'Wrong pair', lines: ['Uses the neighboring angle'], tone: 'bad' }, { title: 'Right pair', lines: ['Uses the two far angles'], tone: 'ok' }] },
+      body: 'An exterior angle equals the sum of the two far interior angles. The interior angle right beside it is not one of them. That neighbor and the exterior angle add to 180° instead.',
+      art: exteriorFig(40, 80, { title: 'The outside angle at B is 120°', caption: 'Far angles: 40° + 80° = 120°. The neighbor at B is 60°.' }),
       why: 'The neighbor lies on a straight line with the exterior angle, so the two add to 180° rather than being equal. The exterior angle is only equal to the sum of the other two angles, the ones it does not touch.',
     },
     {
@@ -814,17 +825,17 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'objective',
       head: 'Same shape, different size',
       body: 'Two triangles with the same angles are similar: one is a scaled copy of the other. If the scale factor is 1.5, every side is 1.5 times as long. Today you will prove similarity and find missing sides.',
-      art: twinTriangles({ scale: 1.5, arcs: [1, 2, 0], sides: ['4', '', ''], sides2: ['6', '', ''], title: 'AA: two matching angles', caption: 'Same angles, sides scaled by 1.5.' }),
+      art: twinTriangles({ scale: 1.5, arcs: [1, 2, 0], sides: ['4', '', ''], sides2: ['6', '', ''], title: 'Same angles, bigger sides', alt: 'A small and a large triangle with the same angles. Matching sides are 4 and 6.', caption: 'Every side is multiplied by 1.5, so 4 becomes 6.' }),
     },
     {
       kind: 'concept',
       head: 'Three ways to prove similarity',
-      body: 'AA: two pairs of equal angles. SSS similarity: all three side ratios equal. SAS similarity: two side ratios equal and the angle between them equal.',
+      body: 'AA: two pairs of equal angles. SSS similarity: all three pairs of sides have the same ratio. SAS similarity: two pairs of sides have the same ratio, and the angles between them are equal.',
       compare: {
         cols: [
           { title: 'AA test', lines: ['Two pairs of equal angles'], tone: 'accent' },
-          { title: 'SSS ~', lines: ['All side ratios equal'], tone: 'ok' },
-          { title: 'SAS ~', lines: ['Two ratios, included angle'], tone: 'warn' },
+          { title: 'SSS test', lines: ['All side ratios equal'], tone: 'ok' },
+          { title: 'SAS test', lines: ['Two equal ratios and the angle between'], tone: 'warn' },
         ],
       },
       why: 'Two angles are enough because the third is forced: the angles of a triangle always total 180°. Matching angles mean the same shape, the way a photo and its enlargement match. The side tests work because equal ratios mean every side was stretched by the same factor, which keeps the shape and changes only the size.',
@@ -840,6 +851,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'concept',
       head: 'Set up one proportion',
       body: 'To find a missing side, write one proportion with matching sides in the same positions. Then cross-multiply.',
+      art: twinTriangles({ scale: 1.5, shape: [[0, 0], [10, 0], [2.6, -3.04]], sides: ['10', '', '4'], sides2: ['x', '', '6'], title: 'Match the sides first', alt: 'A small triangle with sides 4 and 10 beside a larger similar triangle with matching sides 6 and x', caption: '4 matches 6, and 10 matches x.' }),
       formula: { tex: '\\frac{6}{4} = \\frac{x}{10} \\;\\Rightarrow\\; x = 15', note: 'Big over small on both sides.', parts: [{ sym: '6/4', means: 'a known pair of matching sides', tone: 'accent' }, { sym: 'x/10', means: 'the unknown and its partner', tone: 'ok' }] },
       why: 'A proportion says two ratios are equal because both equal the scale factor. To cross-multiply, multiply both sides by 4 and by 10. The 4 cancels on the left and the 10 on the right, leaving 6 × 10 = x × 4. That is why the products across the equals sign match.',
     },
@@ -847,6 +859,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Scale factor: sides 4 and 6',
       body: 'A small triangle has a side of 4 and the matching side on the big triangle is 6. What is the scale factor?',
+      art: twinTriangles({ scale: 1.5, sides: ['4', '', ''], sides2: ['6', '', ''], title: 'Old side 4, new side 6', alt: 'A small triangle with a side of 4 beside a larger similar triangle with the matching side 6', caption: 'How many times as long is the new side?' }),
       steps: { steps: [
         { tex: 'k = \\frac{\\text{new}}{\\text{old}}', text: 'The scale factor is the new side divided by the old side it matches. The big triangle is the new one, and the small triangle is the old one.' },
         { tex: 'k = \\frac{6}{4}', text: 'Substitute the matching sides: 6 from the big triangle on top and 4 from the small triangle on the bottom.' },
@@ -857,8 +870,8 @@ export const GEO_SLIDES_U01_07: SlideBank = {
     {
       kind: 'example',
       head: 'Find a missing side',
-      body: 'The small triangle has a side of 10 matching the unknown side x on the big one. Sides 4 and 6 are known to match. Find x with a proportion.',
-      art: twinTriangles({ scale: 1.5, sides: ['10', '', ''], sides2: ['x', '', ''], title: 'Scale the matching side by 1.5', caption: 'The side of 10 grows to 15 in the bigger triangle.' }),
+      body: 'Two similar triangles. Sides 4 and 6 match. The side of 10 on the small one matches the unknown side x on the big one. Find x with a proportion.',
+      art: twinTriangles({ scale: 1.5, shape: [[0, 0], [10, 0], [2.6, -3.04]], sides: ['10', '', '4'], sides2: ['x', '', '6'], title: 'Small triangle, big triangle', alt: 'A small triangle with sides 4 and 10 beside a larger similar triangle with matching sides 6 and x', caption: 'Big over small: 6/4 and x/10.' }),
       steps: { steps: [
         { tex: '\\frac{6}{4} = \\frac{x}{10}', text: 'Corresponding sides of similar triangles are proportional. Put big over small on both sides, so each ratio compares matching sides in the same position.' },
         { tex: '6 \\times 10 = 4 \\times x', text: 'Cross-multiply. Multiplying both sides by 4 and by 10 clears the fractions and gives equal cross products.' },
@@ -871,7 +884,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Prove it: AA',
       body: 'Two triangles each have a 40° angle and a 75° angle. Show they are similar and find the third angle in each.',
-      art: twinTriangles({ scale: 1.3, arcs: [1, 2, 0], title: 'Two equal angles: AA similarity', caption: 'The third angles must match too.' }),
+      art: twinTriangles({ scale: 1.3, arcs: [1, 2, 0], title: 'Two equal angles: AA similarity', alt: 'Two triangles of different sizes with two pairs of equal angles marked', caption: 'The third angles must match too.' }),
       steps: { steps: [
         { tex: '40^\\circ = 40^\\circ', text: 'The first triangle has a 40° angle and so does the second. That is one pair of equal angles.' },
         { tex: '75^\\circ = 75^\\circ', text: 'Both triangles also have a 75° angle, which is a second pair of equal angles.' },
@@ -946,7 +959,7 @@ export const GEO_SLIDES_U01_07: SlideBank = {
       kind: 'summary',
       head: 'Similarity, wrapped up',
       body: 'Similar triangles have equal angles and proportional sides. Prove it with AA, SSS similarity or SAS similarity. Find k as new over old, and solve one consistent proportion. Areas scale by k².',
-      table: { head: ['Test', 'Needs'], rows: [['AA', 'two pairs of equal angles'], ['SSS ~', 'all side ratios equal'], ['SAS ~', 'two ratios and the included angle']] },
+      table: { head: ['Test', 'Needs'], rows: [['AA', 'two pairs of equal angles'], ['SSS', 'all side ratios equal'], ['SAS', 'two ratios, angle between']] },
     },
   ],
 };

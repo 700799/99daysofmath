@@ -272,3 +272,10 @@ ol.steps,
 :root:not(.dark) .slide-art svg text[fill='#10B981'] { fill: #047857; }
 :root:not(.dark) .slide-art svg text[fill='#F43F5E'] { fill: #be123c; }
 :root:not(.dark) .slide-art svg text[fill='#8B5CF6'] { fill: #6d28d9; }
+/* On the dark card the drawing colours need a lighter shade as text. */
+.dark .slide-art svg text[fill='#8B5CF6'] { fill: #b9a3ff; }
+.dark .slide-art svg text[fill='#F43F5E'] { fill: #ff8095; }
+.dark .slide-art svg text[fill='#0EA5E9'] { fill: #5cc8fb; }
+
+/* A letter with a bar or hat: one font for both, so the mark sits on top. */
+.marked { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif; white-space: nowrap; }

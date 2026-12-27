@@ -1,11 +1,197 @@
-import type { SlideBank } from './types';
+import type { SlideArt, SlideBank } from './types';
 import {
-  AMB, EMR, ROSE, SKY, VIO,
-  areaModel, balance, bars, flow, lineGraph, numberLine, plotGrid, tape,
+  AMB, EMR, INK, ROSE, SKY, VIO, W,
+  areaModel, arrow, art, axes, balance, circle, dot, draws, fades, flow, head, line, numberLine,
+  path, rect, text,
+  type Axes, type Range,
 } from '../slideArt';
 
 // SAT Math slide decks, units 1-6: linear equations, linear functions, lines in
 // two variables, systems, inequalities, and equivalent expressions.
+
+// ── figures the SAT decks share ────────────────────────────────────────────
+// Graphs here place every label by hand, so no line runs through its own name.
+
+type Pt = { x: number; y: number; s?: string; c?: string; dx?: number; dy?: number; a?: 'start' | 'middle' | 'end' };
+
+/** A graph with chosen ticks: curves first, then points and labels set by hand. */
+export function graph(
+  range: Range,
+  o: {
+    title: string; caption: string; alt: string; xt: number[]; yt: number[]; xLabel?: string; yLabel?: string;
+    curves: { f: (x: number) => number; c: string; dash?: string }[];
+    pts?: Pt[]; labels?: Pt[]; under?: (ax: Axes) => string; over?: (ax: Axes) => string;
+  },
+): SlideArt {
+  const ax = axes(range, { ticks: { x: o.xt, y: o.yt }, grid: true, pad: 40, xLabel: o.xLabel ?? 'x', yLabel: o.yLabel ?? 'y' });
+  let b = text(W / 2, 18, o.title, { size: 13, fill: VIO }) + ax.body + (o.under?.(ax) ?? '');
+  o.curves.forEach((k, i) => { b += draws(ax.curve(k.f, k.c, 2.8, k.dash), 900, 0.1 * i); });
+  b += o.over?.(ax) ?? '';
+  for (const p of o.pts ?? []) {
+    b += fades(dot(ax.X(p.x), ax.Y(p.y), 5.5, p.c ?? VIO), 0.3);
+    if (p.s) b += text(ax.X(p.x) + (p.dx ?? 0), ax.Y(p.y) + (p.dy ?? -12), p.s, { size: 12.5, fill: p.c ?? VIO, anchor: p.a });
+  }
+  for (const p of o.labels ?? []) b += text(ax.X(p.x) + (p.dx ?? 0), ax.Y(p.y) + (p.dy ?? 0), p.s ?? '', { size: 12.5, fill: p.c, anchor: p.a });
+  return art(o.alt, b, o.caption);
+}
+
+/** The rise and run between two points of a graph, drawn as a step. */
+export const step = (x1: number, y1: number, x2: number, y2: number, run: string, rise: string) => (ax: Axes): string => {
+  const down = y2 < y1;
+  return (
+    line(ax.X(x1), ax.Y(y1), ax.X(x2), ax.Y(y1), EMR, 2.4, '6 5') +
+    line(ax.X(x2), ax.Y(y1), ax.X(x2), ax.Y(y2), ROSE, 2.4, '6 5') +
+    text((ax.X(x1) + ax.X(x2)) / 2, ax.Y(y1) + (down ? -9 : 17), run, { size: 12.5, fill: EMR }) +
+    text(ax.X(x2) + 8, (ax.Y(y1) + ax.Y(y2)) / 2 + 4, rise, { size: 12.5, fill: ROSE, anchor: 'start' })
+  );
+};
+
+/** Two or three small graphs side by side, one case in each. */
+export function panels(
+  range: Range,
+  cases: { name: string; sub: string; c: string; curves: { f: (x: number) => number; c: string; dash?: string }[]; dots?: [number, number][] }[],
+  o: { title: string; caption: string; alt: string },
+): SlideArt {
+  const gap = 12, pw = (W - 24 - gap * (cases.length - 1)) / cases.length, top = 40, ph = 142;
+  let b = text(W / 2, 20, o.title, { size: 13, fill: VIO });
+  cases.forEach((k, i) => {
+    const x0 = 12 + i * (pw + gap);
+    const X = (v: number) => x0 + ((v - range.x[0]) / (range.x[1] - range.x[0])) * pw;
+    const Y = (v: number) => top + ph - ((v - range.y[0]) / (range.y[1] - range.y[0])) * ph;
+    b += rect(x0, top, pw, ph, k.c, `${k.c}12`, 1.6, 8);
+    if (range.y[0] < 0) b += line(x0 + 4, Y(0), x0 + pw - 4, Y(0), INK, 1.4, undefined, 0.6);
+    b += line(X(0), top + 4, X(0), top + ph - 4, INK, 1.4, undefined, 0.6);
+    for (const q of k.curves) {
+      let d = '';
+      for (let j = 0; j <= 120; j++) {
+        const x = range.x[0] + ((range.x[1] - range.x[0]) * (j + 2)) / 124, y = q.f(x);
+        if (y < range.y[0] + 0.1 || y > range.y[1] - 0.1) { d += ' '; continue; }
+        d += `${d === '' || d.endsWith(' ') ? 'M' : 'L'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
+      }
+      b += path(d, q.c, 2.8, 'none', q.dash);
+    }
+    for (const [x, y] of k.dots ?? []) b += dot(X(x), Y(y), 5, VIO);
+    b += text(x0 + pw / 2, top + ph + 22, k.name, { size: 14, fill: k.c }) + text(x0 + pw / 2, top + ph + 41, k.sub, { size: 12 });
+  });
+  return art(o.alt, b, o.caption);
+}
+
+/** One bar of equal boxes in colored groups, each group named under its own brace. */
+export function row(
+  groups: { n: number; each: string; label: string; c: string }[],
+  o: { title: string; whole: string; caption: string; alt: string },
+): SlideArt {
+  const n = groups.reduce((a, g) => a + g.n, 0), bw = Math.min(56, 352 / n), x0 = (W - n * bw) / 2, y = 104;
+  let b = text(W / 2, 26, o.title, { size: 13, fill: VIO });
+  b += line(x0, 80, x0 + n * bw - 3, 80, INK, 1.8) + line(x0, 75, x0, 86, INK, 1.8) + line(x0 + n * bw - 3, 75, x0 + n * bw - 3, 86, INK, 1.8);
+  b += text(W / 2, 68, o.whole, { size: 14 });
+  let k = 0;
+  for (const g of groups) {
+    const a = x0 + k * bw, z = a + g.n * bw - 3;
+    for (let j = 0; j < g.n; j++) {
+      b += rect(a + j * bw, y, bw - 3, 50, g.c, `${g.c}33`, 2.2, 5) + text(a + j * bw + (bw - 3) / 2, y + 30, g.each, { size: 14, fill: g.c });
+    }
+    b += line(a + 2, 168, z - 2, 168, g.c, 1.8) + line(a + 2, 162, a + 2, 173, g.c, 1.8) + line(z - 2, 162, z - 2, 173, g.c, 1.8);
+    b += text((a + z) / 2, 192, g.label, { size: 13, fill: g.c });
+    k += g.n;
+  }
+  return art(o.alt, b, o.caption);
+}
+
+/** Bars with the value written on top of each one. */
+export function valueBars(
+  items: { name: string; v: number; s: string; c?: string }[],
+  o: { title: string; caption: string; alt: string; level?: number },
+): SlideArt {
+  const base = 206, top = 66, n = items.length, gw = 320 / n, bw = Math.min(54, gw * 0.62);
+  const max = Math.max(...items.map((i) => i.v)), hgt = (v: number) => ((base - top) * v) / max;
+  let b = text(W / 2, 26, o.title, { size: 13, fill: VIO }) + line(34, base, W - 34, base, INK, 1.8, undefined, 0.6);
+  items.forEach((it, i) => {
+    const c = it.c ?? SKY, cx = 40 + gw * (i + 0.5);
+    b += rect(cx - bw / 2, base - hgt(it.v), bw, hgt(it.v), c, `${c}44`, 2.2, 3);
+    b += text(cx, base - hgt(it.v) - 9, it.s, { size: 14, fill: c }) + text(cx, base + 20, it.name, { size: 13 });
+  });
+  if (o.level) {
+    const y = base - hgt(o.level);
+    b += line(34, y, W - 34, y, INK, 1.8, '6 5', 0.8);
+  }
+  return art(o.alt, b, o.caption);
+}
+
+/** An inequality on a number line: an open or closed circle and an arrow. */
+export function ray(
+  lo: number, hi: number, at: number,
+  o: { open: boolean; label: string; note: string; title: string; caption: string; alt: string },
+): SlideArt {
+  const y = 140, X = (v: number) => 34 + ((v - lo) / (hi - lo)) * 316;
+  let b = text(W / 2, 32, o.title, { size: 13, fill: VIO });
+  b += arrow(X(at) - 9, y, 14, y, INK, 2);
+  for (let v = lo; v <= hi; v++) b += (v === at ? '' : line(X(v), y - 5, X(v), y + 5, INK, 1.5, undefined, 0.6)) + text(X(v), y + 25, String(v).replace('-', '−'), { size: 12, fill: v === at ? ROSE : INK });
+  b += draws(line(X(at) + 9, y, W - 18, y, EMR, 5), 300) + head(X(at), y, W - 12, y, EMR, 4, 11);
+  // the axis stops at the circle's edge, so an open circle really is empty
+  b += o.open ? circle(X(at), y, 8, ROSE, 'none', 3) : dot(X(at), y, 8, ROSE);
+  b += text((X(at) + 386) / 2, y - 24, o.label, { size: 18, fill: EMR }) + text(X(at), y + 50, o.note, { size: 12.5, fill: ROSE });
+  return art(o.alt, b, o.caption);
+}
+
+// ── figures only this file needs ───────────────────────────────────────────
+
+/** One solution, none, or all of them: each side of the equation as a line. */
+const threeEndings = (title: string, caption: string): SlideArt =>
+  panels({ x: [-3, 3], y: [-3, 3] }, [
+    { name: 'one', sub: 'they cross once', c: EMR, curves: [{ f: (x) => x + 0.5, c: SKY }, { f: (x) => -0.7 * x + 0.5, c: AMB }], dots: [[0, 0.5]] },
+    { name: 'none', sub: 'parallel', c: ROSE, curves: [{ f: (x) => x + 1, c: SKY }, { f: (x) => x - 1, c: AMB }] },
+    { name: 'infinitely many', sub: 'the same line', c: SKY, curves: [{ f: (x) => x, c: SKY }, { f: (x) => x, c: AMB, dash: '7 9' }] },
+  ], { title, caption, alt: 'Three small graphs: two lines crossing at one point, two parallel lines that never meet, and two lines lying on top of each other' });
+
+/** One line, with the feature each form of its equation shows. */
+function threeForms(): SlideArt {
+  const X = (v: number) => 30 + v * 28, Y = (v: number) => 204 - v * 24;
+  let b = text(W / 2, 20, 'One line, three equations', { size: 13, fill: VIO });
+  b += arrow(14, Y(0), 196, Y(0), INK, 1.8) + arrow(X(0), 222, X(0), 42, INK, 1.8);
+  b += draws(line(X(-0.3), Y(6.45), X(4.6), Y(-0.9), INK, 2.8), 260);
+  b += dot(X(0), Y(6), 6, SKY) + text(X(0) + 11, Y(6) - 3, '(0, 6)', { size: 12.5, fill: SKY, anchor: 'start' });
+  b += dot(X(2), Y(3), 6, AMB) + text(X(2) + 11, Y(3) - 3, '(2, 3)', { size: 12.5, fill: AMB, anchor: 'start' });
+  b += dot(X(4), Y(0), 6, EMR) + text(X(4) + 8, Y(0) - 10, '(4, 0)', { size: 12.5, fill: EMR, anchor: 'start' });
+  const form = (y: number, eq: string, note: string, c: string) =>
+    rect(208, y, 184, 54, c, `${c}18`, 2, 8) + text(300, y + 23, eq, { size: 15, fill: c }) + text(300, y + 43, note, { size: 12 });
+  b += form(44, 'y = −1.5x + 6', 'slope −1.5, starts at 6', SKY);
+  b += form(108, '3x + 2y = 12', 'y = 0 gives x = 4', EMR);
+  b += form(172, 'y − 3 = −1.5(x − 2)', 'built from (2, 3)', AMB);
+  return art('The line through (0, 6), (2, 3) and (4, 0), beside its equation written three ways', b, 'Each form puts a different fact in plain sight.');
+}
+
+/** Dividing and powers of powers, counted out in factors of x. */
+function powerBoxes(): SlideArt {
+  let b = text(W / 2, 22, 'Count the factors of x', { size: 13, fill: VIO });
+  const boxes = (x: number, y: number, n: number, c: string, gone = 0) => {
+    let r = '';
+    for (let i = 0; i < n; i++) {
+      const q = x + i * 32;
+      r += rect(q, y, 28, 30, c, i < gone ? 'none' : `${c}33`, 2, 5) + text(q + 14, y + 20, 'x', { size: 14, fill: c });
+      if (i < gone) r += line(q + 4, y + 26, q + 24, y + 4, ROSE, 2.6);
+    }
+    return r;
+  };
+  b += text(16, 80, 'x⁵ ÷ x²', { size: 15, fill: SKY, anchor: 'start' }) + boxes(104, 44, 5, SKY, 2) + boxes(104, 86, 2, SKY, 2);
+  b += line(100, 80, 264, 80, INK, 2) + text(284, 85, 'x³ is left', { size: 14, fill: SKY, anchor: 'start' });
+  b += text(16, 180, '(x²)³', { size: 15, fill: AMB, anchor: 'start' });
+  for (let i = 0; i < 3; i++) b += boxes(92 + i * 74, 160, 2, AMB) + text(122 + i * 74, 212, 'x²', { size: 13, fill: AMB });
+  b += text(316, 180, 'x⁶ in all', { size: 14, fill: AMB, anchor: 'start' });
+  return art('x to the fifth over x squared: two factors on top cancel the two below, leaving three. Below it, three groups of two x factors make six', b, 'Dividing cancels factors. A power of a power copies the group.');
+}
+
+/** The half-plane above y = x + 1, shaded, with (0, 0) tested. */
+const halfPlane = (): SlideArt =>
+  graph({ x: [-4, 4], y: [-3, 6] }, {
+    title: 'y > x + 1 is the shaded side', caption: '(0, 0) fails the test, so its side stays unshaded.',
+    alt: 'The dashed line y = x + 1 with the region above it shaded; the test point (0, 0) sits below the line in the unshaded part',
+    xt: [-4, -2, 2, 4], yt: [-2, 4, 6],
+    curves: [{ f: (x) => x + 1, c: SKY, dash: '7 6' }],
+    under: (ax) => `<polygon points="${ax.X(-4)},${ax.Y(-3)} ${ax.X(4)},${ax.Y(5)} ${ax.X(4)},${ax.Y(6)} ${ax.X(-4)},${ax.Y(6)}" fill="${EMR}33"/>`,
+    pts: [{ x: 0, y: 0, s: '(0, 0)', c: ROSE, dx: 9, dy: 19, a: 'start' }],
+    labels: [{ x: -2.4, y: 3.2, s: 'y > x + 1', c: EMR }, { x: 2.4, y: -1.9, s: 'y < x + 1', c: ROSE }, { x: 2.35, y: 3.2, s: 'y = x + 1', c: SKY, dx: 8, dy: 12, a: 'start' }],
+  });
 
 export const SAT_SLIDES_U01_06: SlideBank = {
   // ---------------- SAT-1 — Linear equations in one variable ----------------
@@ -14,7 +200,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'objective',
       head: 'One equation, three possible endings',
       body: 'Most SAT equations have one answer, like x = 5 for 3x + 7 = 22. But some have NONE, and some are true for EVERY number. By the end you will solve fast and spot which ending you are in before you start.',
-      art: balance('3x + 7', '22', { title: 'Keep both sides level', note: 'x = 5', caption: 'Whatever you do to one pan, do to the other, and the scale stays balanced.' }),
+      art: balance('3x + 7', '22', { title: 'Keep both sides level', note: 'balanced when x = 5', caption: 'Whatever you do to one pan, do to the other, and the scale stays balanced.' }),
     },
     {
       kind: 'concept',
@@ -28,6 +214,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'concept',
       head: 'Count the solutions before you solve',
       body: 'Tidy both sides into ax + b and cx + d. Now compare the pieces. The COEFFICIENTS decide whether x survives; the CONSTANTS decide what is left if it does not.',
+      art: threeEndings('Each side of the equation is a line', 'A solution is an x where the two sides meet.'),
       compare: {
         cols: [
           { title: 'One solution', tex: '3x + 1 = 2x + 5', lines: ['Coefficients differ', 'x survives: x = 4'], tone: 'ok' },
@@ -75,8 +262,15 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'example',
       head: 'No solution: 2(3x + 1) = 6x + 5',
       body: 'How many solutions does this have? Distribute, then compare what is left on each side. The graph of each side is a line, which shows the same story.',
-      art: lineGraph([{ m: 6, b: 2, label: 'y = 6x + 2', color: SKY }, { m: 6, b: 5, label: 'y = 6x + 5', color: ROSE }], { range: { x: [-2, 2], y: [-8, 12] }, title: 'Parallel lines never cross', caption: 'Same slope, different intercepts: the two sides can never be equal.' }),
-      steps: { steps: [{ tex: '2(3x + 1) = 6x + 2', text: 'Distribute the 2 to both terms in the parentheses, since multiplication spreads over addition. 2 times 3x is 6x and 2 times 1 is 2.' }, { tex: '6x + 2 = 6x + 5', text: 'Rewrite the equation with the simplified left side. Both sides now have the same x-term, 6x, but different constants.' }, { tex: '2 = 5', text: 'Subtract 6x from both sides. The x-terms cancel and leave 2 = 5, which is false no matter what x is.' }, { tex: '\\text{no value of } x \\text{ works}', text: 'A false statement means no x can make the equation true. This matches the graph: y = 6x + 2 and y = 6x + 5 are parallel, so they never meet. A test-day shortcut: after distributing, same x-coefficient and different constants means no solution, with no further work.' }], answer: '\\text{No solution}' },
+      art: graph({ x: [-2, 2], y: [-9, 12] }, {
+        title: 'Parallel lines never meet', caption: 'Same slope, different starts: the two sides are never equal.',
+        alt: 'The parallel lines y = 6x + 5 and y = 6x + 2, crossing the y-axis at 5 and at 2',
+        xt: [-2, 1, 2], yt: [-6, 12],
+        curves: [{ f: (x) => 6 * x + 5, c: ROSE }, { f: (x) => 6 * x + 2, c: SKY }],
+        pts: [{ x: 0, y: 5, s: '5', c: ROSE, dx: -11, dy: -5, a: 'end' }, { x: 0, y: 2, s: '2', c: SKY, dx: 11, dy: 9, a: 'start' }],
+        labels: [{ x: -0.35, y: 9.6, s: 'y = 6x + 5', c: ROSE, a: 'end' }, { x: 1.05, y: 4.4, s: 'y = 6x + 2', c: SKY, a: 'start' }],
+      }),
+      steps: { steps: [{ tex: '2(3x + 1) = 6x + 2', text: 'Distribute the 2 to both terms in the parentheses, since multiplication spreads over addition. 2 times 3x is 6x and 2 times 1 is 2.' }, { tex: '6x + 2 = 6x + 5', text: 'Rewrite the equation with the simplified left side. Both sides now have the same x-term, 6x, but different constants.' }, { tex: '2 = 5', text: 'Subtract 6x from both sides. The x-terms cancel and leave 2 = 5, which is false no matter what x is.' }, { tex: '\\text{no value of } x \\text{ works}', text: 'A false statement means no x can make the equation true. The graph agrees: the two lines are parallel, so they never meet. Shortcut: same x-coefficient with different constants means no solution.' }], answer: '\\text{No solution}' },
     },
     {
       kind: 'example',
@@ -124,14 +318,27 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'objective',
       head: 'Every line is a start plus a rate',
       body: 'A taxi charges $5 to get in and $3 per mile: C = 3m + 5. The 5 is where the line starts and the 3 is how fast it climbs. SAT questions ask you to read those two numbers as real things.',
-      art: lineGraph([{ m: 3, b: 5, label: 'C = 3m + 5', color: SKY }], { range: { x: [0, 6], y: [0, 25] }, showIntercept: true, slopeFrom: 2, xLabel: 'miles', yLabel: 'cost', title: 'Start at 5, climb 3 per mile', caption: 'The intercept is the flat fee; the slope is the price per mile.' }),
+      art: graph({ x: [0, 6], y: [0, 25] }, {
+        title: 'Start at 5, climb 3 per mile', caption: 'The start is the flat fee; the slope is the price per mile.',
+        alt: 'The line C = 3m + 5 starting at 5 on the cost axis, with a step showing a rise of 3 for a run of 1',
+        xt: [1, 2, 3, 4, 5, 6], yt: [10, 15, 20, 25], xLabel: 'miles', yLabel: 'cost ($)',
+        curves: [{ f: (x) => 3 * x + 5, c: SKY }], over: step(3, 14, 4, 17, '1 mile', '$3 more'),
+        pts: [{ x: 0, y: 5, s: 'start: $5', c: VIO, dx: 12, dy: 16, a: 'start' }],
+        labels: [{ x: 4.3, y: 21, s: 'C = 3m + 5', c: SKY, a: 'end' }],
+      }),
     },
     {
       kind: 'concept',
       head: 'Slope is rise over run',
       body: 'Take any two points on a line. Slope is how much y changes divided by how much x changes. Between (2, 5) and (6, 17), y rises 12 while x runs 4, so the slope is 3.',
       formula: { tex: 'm = \\frac{y_2 - y_1}{x_2 - x_1}', note: 'Change in y over change in x — in the same order on top and bottom.', parts: [{ sym: 'y_2 - y_1', means: 'the rise: how far up or down', tone: 'accent' }, { sym: 'x_2 - x_1', means: 'the run: how far across', tone: 'ok' }] },
-      art: plotGrid([{ x: 2, y: 5, label: '(2, 5)', color: SKY }, { x: 6, y: 17, label: '(6, 17)', color: ROSE }], { join: true, range: { x: [0, 8], y: [0, 20] }, title: 'Rise 12, run 4', caption: 'Twelve up for four across is three up for each one across.' }),
+      art: graph({ x: [0, 8], y: [0, 20] }, {
+        title: 'Up 12 for 4 across', caption: 'Twelve up for four across is three up for each one across.',
+        alt: 'The points (2, 5) and (6, 17) joined by a line, with a dashed step showing a run of 4 and a rise of 12',
+        xt: [2, 4, 6, 8], yt: [5, 10, 15, 20],
+        curves: [{ f: (x) => 3 * x - 1, c: AMB }], over: step(2, 5, 6, 17, 'run 4', 'rise 12'),
+        pts: [{ x: 2, y: 5, s: '(2, 5)', c: SKY, dx: -10, dy: -6, a: 'end' }, { x: 6, y: 17, s: '(6, 17)', c: SKY, dx: -11, dy: -5, a: 'end' }],
+      }),
       why: 'On a straight line the climb for each step across is the same everywhere, so any two points give the same ratio. From (2, 5) to (6, 17), the line goes 12 up over 4 across. Cut that into four equal steps across and each one climbs 3, so the slope is 3 up for every 1 across.',
     },
     {
@@ -149,7 +356,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'concept',
       head: 'A constant rate makes a steady table',
-      body: 'In a linear function every step of 1 in x adds the same amount to y. Read down a table: if the jumps are all equal, it is linear, and the jump IS the slope.',
+      body: 'In a linear function every step of 1 in x adds the same amount to y. Read down a table: if the jumps are all equal, it is linear, and the jump is the slope.',
       table: { head: ['Hours', 'Cost ($)', 'Jump'], rows: [['0', '40', '—'], ['1', '105', '+65'], ['2', '170', '+65'], ['3', '235', '+65']], note: 'Equal jumps of 65: linear, with slope 65.' },
       why: 'If y = mx + b, then moving from x to x + 1 changes y by m(x + 1) + b − (mx + b), and everything cancels except m. So the jump is the same size from every starting point. If the jumps change, like 1, 4, 9, the rate itself is changing, so the graph bends and is not a line.',
     },
@@ -183,14 +390,27 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a draining tank',
       body: 'A tank holds 500 liters and drains 20 liters a minute. When is it empty? Sketch it first, then write the line and find where it meets the t-axis.',
-      art: lineGraph([{ m: -20, b: 500, label: 'V = 500 − 20t', color: SKY }], { range: { x: [0, 30], y: [0, 650] }, points: [{ x: 25, y: 0, label: 'empty', color: ROSE }], title: 'Falling 20 liters a minute', caption: 'A negative slope is a draining rate. Empty is where the line meets the axis.' }),
+      art: graph({ x: [0, 30], y: [0, 600] }, {
+        title: 'Falling 20 liters a minute', caption: 'A falling line has a negative slope. The tank is empty where V = 0.',
+        alt: 'A line falling from 500 liters at time 0 to 0 liters at 25 minutes',
+        xt: [5, 10, 15, 20, 25, 30], yt: [100, 200, 300, 400, 500, 600], xLabel: 'min', yLabel: 'V (liters)',
+        curves: [{ f: (x) => 500 - 20 * x, c: SKY }],
+        pts: [{ x: 0, y: 500, s: 'full: 500', c: VIO, dx: 12, dy: -5, a: 'start' }, { x: 25, y: 0, s: 'empty', c: ROSE, dx: 4, dy: -12 }],
+        labels: [{ x: 13, y: 290, s: 'V = 500 − 20t', c: SKY, a: 'start' }],
+      }),
       steps: { steps: [{ tex: 'V = 500 - 20t', text: 'Write the line. It starts at 500 liters, which is the intercept, and loses 20 liters each minute, so the slope is −20. The slope is negative because the amount is falling.' }, { tex: '0 = 500 - 20t', text: 'Empty means V = 0, so put 0 in for V. This is the point where the line meets the horizontal axis.' }, { tex: '20t = 500', text: 'Add 20t to both sides so the t-term becomes positive. Adding the same amount to both sides keeps the equation balanced.' }, { tex: 't = \\tfrac{500}{20} = 25', text: 'Divide both sides by 20. It matches the picture, where the line hits zero at t = 25. Check: 25 minutes times 20 liters is 500 liters, the whole tank.' }], answer: 't = 25 \\text{ minutes}' },
     },
     {
       kind: 'example',
       head: 'A negative slope: (−1, 4) and (3, −8)',
       body: 'Find the slope through these points. Be careful with the negatives: the line should fall, so expect a negative answer.',
-      art: plotGrid([{ x: -1, y: 4, label: '(−1, 4)', color: SKY }, { x: 3, y: -8, label: '(3, −8)', color: ROSE }], { join: true, range: { x: [-3, 5], y: [-10, 6] }, title: 'Down 12, across 4', caption: 'Falling left to right means a negative slope.' }),
+      art: graph({ x: [-3, 6], y: [-10, 6] }, {
+        title: 'Down 12 for 4 across', caption: 'Falling left to right means a negative slope.',
+        alt: 'The points (−1, 4) and (3, −8) joined by a falling line, with a dashed step showing a run of 4 and a fall of 12',
+        xt: [-2, 2, 6], yt: [-8, -4],
+        curves: [{ f: (x) => -3 * x + 1, c: AMB }], over: step(-1, 4, 3, -8, 'run 4', 'down 12'),
+        pts: [{ x: -1, y: 4, s: '(−1, 4)', c: SKY, dx: -10, dy: 6, a: 'end' }, { x: 3, y: -8, s: '(3, −8)', c: SKY, dx: 11, dy: 5, a: 'start' }],
+      }),
       steps: { steps: [{ tex: 'm = \\frac{y_2 - y_1}{x_2 - x_1}', text: 'Use the slope formula. Call (−1, 4) the first point and (3, −8) the second, and keep that order on top and bottom.' }, { tex: '-8 - 4 = -12', text: 'Find the rise, second y minus first y. The answer is negative because the line goes DOWN as you move right.' }, { tex: '3 - (-1) = 3 + 1 = 4', text: 'Find the run in the same order. Subtracting a negative number is the same as adding its positive, so the run is 4, not 2.' }, { tex: '\\tfrac{-12}{4} = -3', text: 'Divide the rise by the run. A negative divided by a positive is negative, matching the falling line: down 3 for each 1 across.' }], answer: 'm = -3' },
     },
     {
@@ -203,20 +423,27 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'trap',
       head: 'Keep the order the same',
-      body: 'If you subtract the second point from the first on top, do it on the bottom too. Mixing the orders flips the sign of the slope, and the wrong sign is often one of the choices.',
+      body: 'If you do second minus first on top, do second minus first on the bottom too. Mixing the orders flips the sign of the slope, and the wrong sign is often one of the choices.',
       compare: {
         cols: [
           { title: 'Mixed order', tex: '\\frac{17 - 5}{2 - 6} = -3', lines: ['Top and bottom disagree'], tone: 'bad' },
           { title: 'Same order', tex: '\\frac{17 - 5}{6 - 2} = 3', lines: ['Second minus first, both times'], tone: 'ok' },
         ],
       },
-      why: 'Swapping the order on top only makes 5 − 17 = −12 instead of 12, while the bottom stays 4, so the slope flips from 3 to −3. A quick sign check catches it: the line from (2, 5) to (6, 17) climbs as you move right, so its slope must be positive.',
+      why: 'Swapping the order on the bottom only makes it 2 − 6 = −4 instead of 4, while the top stays 12, so the slope flips from 3 to −3. A quick sign check catches it: the line from (2, 5) to (6, 17) climbs as you move right, so its slope must be positive.',
     },
     {
       kind: 'challenge',
       head: 'Extra credit: when do two plans cost the same?',
       body: 'Plan A costs 20 + 5x dollars and Plan B costs 35 + 2x for x months. Where do the lines cross, and which plan wins after that? Set the costs equal.',
-      art: lineGraph([{ m: 5, b: 20, label: 'A = 20 + 5x', color: SKY }, { m: 2, b: 35, label: 'B = 35 + 2x', color: ROSE }], { range: { x: [0, 10], y: [0, 75] }, points: [{ x: 5, y: 45, label: '(5, 45)', color: VIO }], xLabel: 'months', title: 'The plans cross at month 5', caption: 'Before the crossing A is cheaper; after it, B is.' }),
+      art: graph({ x: [0, 10], y: [0, 75] }, {
+        title: 'The plans cross at month 5', caption: 'Before the crossing A is cheaper; after it, B is.',
+        alt: 'The lines A = 20 + 5x and B = 35 + 2x crossing at (5, 45)',
+        xt: [2, 4, 6, 8, 10], yt: [20, 40, 60], xLabel: 'months', yLabel: 'cost ($)',
+        curves: [{ f: (x) => 5 * x + 20, c: SKY }, { f: (x) => 2 * x + 35, c: ROSE }],
+        pts: [{ x: 5, y: 45, s: '(5, 45)', c: VIO, dx: 0, dy: 24 }],
+        labels: [{ x: 7.3, y: 60, s: 'A = 20 + 5x', c: SKY, dy: -4, a: 'end' }, { x: 7.4, y: 42, s: 'B = 35 + 2x', c: ROSE, a: 'start', dy: 4 }],
+      }),
       steps: { steps: [{ tex: '20 + 5x = 35 + 2x', text: 'Set the two costs equal. The month where the costs are the same is the crossing point of the two lines.' }, { tex: '3x + 20 = 35', text: 'Subtract 2x from both sides to gather the x-terms on one side. 5x − 2x leaves 3x and the right side keeps just 35.' }, { tex: '3x = 15', text: 'Subtract 20 from both sides to leave only the x-term. 35 − 20 is 15.' }, { tex: 'x = 5', text: 'Divide both sides by 3. The plans cost the same at month 5.' }, { tex: '20 + 5(5) = 45 = 35 + 2(5)', text: 'Check by pricing both plans at month 5. Both come to 45 dollars, so the crossing is (5, 45). After that, B is cheaper because its slope, 2, is smaller than A\'s slope, 5. On test day, Desmos shows the crossing directly.' }], answer: 'x = 5 \\text{ months}' },
     },
     {
@@ -232,13 +459,21 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'objective',
       head: 'One line, three ways to write it',
-      body: 'The equation 3x + 2y = 12 and the equation y = −1.5x + 6 draw the very same line. Each form makes one thing easy to see. You will learn to switch between them and pick the form that answers the question.',
-      art: lineGraph([{ m: -1.5, b: 6, label: 'y = −1.5x + 6', color: SKY }], { range: { x: [-1, 6], y: [-2, 8] }, points: [{ x: 0, y: 6, label: '(0, 6)', color: AMB }, { x: 4, y: 0, label: '(4, 0)', color: ROSE }], title: 'Same line, any form', caption: 'Both equations pass through (0, 6) and (4, 0).' }),
+      body: '3x + 2y = 12 and y = −1.5x + 6 draw the very same line. Each form makes one thing easy to see. You will learn to switch between them and pick the form that answers the question.',
+      art: graph({ x: [-1, 6], y: [-2, 8] }, {
+        title: 'Same line, either equation', caption: 'Both equations pass through (0, 6) and (4, 0).',
+        alt: 'A falling line through (0, 6) and (4, 0), labeled with both of its equations',
+        xt: [2, 4, 6], yt: [2, 4, 6, 8],
+        curves: [{ f: (x) => -1.5 * x + 6, c: SKY }],
+        pts: [{ x: 0, y: 6, s: '(0, 6)', c: AMB, dx: 12, dy: -5, a: 'start' }, { x: 4, y: 0, s: '(4, 0)', c: ROSE, dx: 10, dy: -9, a: 'start' }],
+        labels: [{ x: 2.2, y: 4.6, s: 'y = −1.5x + 6', c: SKY, a: 'start' }, { x: 2.2, y: 3.7, s: '3x + 2y = 12', c: SKY, a: 'start' }],
+      }),
     },
     {
       kind: 'concept',
       head: 'Three forms, three jobs',
       body: 'Slope-intercept shows the slope and starting value. Standard form is how totals are written. Point-slope builds a line from any point you know.',
+      art: threeForms(),
       compare: {
         cols: [
           { title: 'Slope-intercept', tex: 'y = mx + b', lines: ['Read slope and intercept'], tone: 'accent' },
@@ -246,21 +481,38 @@ export const SAT_SLIDES_U01_06: SlideBank = {
           { title: 'Point-slope', tex: 'y - y_1 = m(x - x_1)', lines: ['Build from a point'], tone: 'warn' },
         ],
       },
-      why: 'All three are the same line, just rearranged with legal algebra. Solving for y shows the slope and starting value. Ax + By = C is what you get when you add up two kinds of cost. Point-slope is the slope formula (y − y₁)/(x − x₁) = m with both sides multiplied by (x − x₁), so it builds a line from any one point.',
+      why: 'All three are the same line, just rearranged with legal algebra. Solving for y shows the slope and starting value. Ax + By = C is what you get when you add up two kinds of cost. Point-slope is the slope formula m = (y − y₁)/(x − x₁) with both sides multiplied by (x − x₁), so it builds a line from any one point.',
     },
     {
       kind: 'concept',
       head: 'Intercepts: cover one letter',
       body: 'To find where 4x + 5y = 20 hits an axis, cover a variable. With x = 0, 5y = 20, so the y-intercept is (0, 4). With y = 0, 4x = 20, so the x-intercept is (5, 0).',
       formula: { tex: 'Ax + By = C \\;\\Rightarrow\\; \\left(\\tfrac{C}{A},\\,0\\right),\\ \\left(0,\\,\\tfrac{C}{B}\\right)', note: 'Divide C by the coefficient you did NOT cover.', parts: [{ sym: 'C/A', means: 'where the line crosses the x-axis', tone: 'accent' }, { sym: 'C/B', means: 'where the line crosses the y-axis', tone: 'ok' }] },
-      art: plotGrid([{ x: 0, y: 4, label: '(0, 4)', color: SKY }, { x: 5, y: 0, label: '(5, 0)', color: ROSE }], { join: true, range: { x: [-1, 7], y: [-1, 6] }, title: 'Two intercepts draw the line', caption: 'Two points are all a line needs.' }),
+      art: graph({ x: [-1, 7], y: [-1, 6] }, {
+        title: '4x + 5y = 20', caption: 'Two points are all a line needs.',
+        alt: 'The line 4x + 5y = 20 crossing the y-axis at (0, 4) and the x-axis at (5, 0)',
+        xt: [1, 2, 3, 4, 5, 6], yt: [1, 2, 3, 4, 5],
+        curves: [{ f: (x) => 4 - 0.8 * x, c: AMB }],
+        pts: [{ x: 0, y: 4, s: '(0, 4)', c: SKY, dx: 12, dy: -6, a: 'start' }, { x: 5, y: 0, s: '(5, 0)', c: ROSE, dx: 6, dy: -13, a: 'start' }],
+      }),
       why: 'A point on the y-axis has x = 0, and a point on the x-axis has y = 0. Putting 0 in for one variable kills its term, so the equation shrinks to one easy step: 5y = 20 gives y = 4, and 4x = 20 gives x = 5. That gives two points, and two points are all a line needs.',
     },
     {
       kind: 'concept',
       head: 'Parallel and perpendicular',
-      body: 'Parallel lines have the SAME slope, like y = 2x + 1 and y = 2x − 3. Perpendicular slopes multiply to −1: flip the fraction and change the sign.',
-      art: lineGraph([{ m: 2, b: 1, label: 'y = 2x + 1', color: SKY }, { m: 2, b: -3, label: 'y = 2x − 3', color: EMR }], { range: { x: [-3, 4], y: [-8, 8] }, title: 'Same slope, never meet', caption: 'Parallel lines rise at exactly the same rate.' }),
+      body: 'Parallel lines have the SAME slope, like y = 2x + 1 and y = 2x − 3. Perpendicular slopes multiply to −1: flip the fraction and change the sign. So 2 becomes −1/2.',
+      art: graph({ x: [-7.5, 7.5], y: [-4, 4] }, {
+        title: 'Same slope, or a square corner', caption: 'The blue and green lines never meet. The red one crosses both at 90°.',
+        alt: 'Two parallel lines of slope 2 and a third line of slope negative one half crossing both at right angles',
+        xt: [-6, -3, 6], yt: [3],
+        curves: [{ f: (x) => 2 * x + 1, c: SKY }, { f: (x) => 2 * x - 3, c: EMR }, { f: (x) => -0.5 * x + 1, c: ROSE }],
+        over: (ax) => {
+          const u = 0.3, p = (x: number, y: number) => `${ax.X(x).toFixed(1)} ${ax.Y(y).toFixed(1)}`;
+          const mark = (x: number, y: number) => path(`M ${p(x + u, y + 2 * u)} L ${p(x + 3 * u, y + u)} L ${p(x + 2 * u, y - u)}`, INK, 1.8);
+          return mark(0, 1) + mark(1.6, 0.2);
+        },
+        labels: [{ x: -2.1, y: -2.8, s: 'y = 2x + 1', c: SKY, a: 'end' }, { x: 3.1, y: 2.4, s: 'y = 2x − 3', c: EMR, a: 'start', dx: 4 }, { x: -7.2, y: 3.4, s: 'slope −1/2', c: ROSE, a: 'start', dy: 24 }],
+      }),
       formula: { tex: 'm_1 \\cdot m_2 = -1', note: 'Perpendicular slopes are negative reciprocals, like 2/3 and −3/2.', parts: [{ sym: 'm_1', means: 'the slope of the first line', tone: 'accent' }, { sym: '-1', means: 'the product of perpendicular slopes', tone: 'ok' }] },
       why: 'Equal slopes mean two lines climb at the same rate, so the gap between them never changes and they never meet. For perpendicular lines, turn a triangle with rise 2 and run 3 a quarter turn: rise and run trade places and one direction reverses, giving slope −3/2. The product (2/3)(−3/2) = −1 confirms it.',
     },
@@ -287,7 +539,13 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'example',
       head: 'Picture it first: ticket sales',
       body: 'Adult tickets are $12, child tickets $8, and the sales total was $480. Write the equation, then sketch it by finding where it meets the axes.',
-      art: plotGrid([{ x: 40, y: 0, label: '(40, 0)', color: SKY }, { x: 0, y: 60, label: '(0, 60)', color: ROSE }], { join: true, range: { x: [0, 50], y: [0, 75] }, xLabel: 'adults', title: 'Every mix that makes $480', caption: 'Standard form is how a total of two kinds of things is written.' }),
+      art: graph({ x: [0, 50], y: [0, 75] }, {
+        title: 'Every mix that makes $480', caption: '20 adults and 30 children is one point on the line.',
+        alt: 'A line from 60 child tickets on the vertical axis to 40 adult tickets on the horizontal axis, with the mix (20, 30) marked',
+        xt: [10, 20, 30, 40, 50], yt: [15, 30, 45, 60], xLabel: 'adults', yLabel: 'children',
+        curves: [{ f: (x) => (x <= 40 ? 60 - 1.5 * x : NaN), c: AMB }],
+        pts: [{ x: 0, y: 60, s: '(0, 60)', c: ROSE, dx: 12, dy: -5, a: 'start' }, { x: 20, y: 30, s: '(20, 30)', c: VIO, dx: 10, dy: -8, a: 'start' }, { x: 40, y: 0, s: '(40, 0)', c: SKY, dx: 4, dy: -13 }],
+      }),
       steps: { steps: [{ tex: '12a + 8c = 480', text: 'Add up the money. 12 dollars for each of a adult tickets plus 8 dollars for each of c child tickets makes 480. That is standard form, the usual way to write a total.' }, { tex: 'a = 0:\\; 8c = 480,\\; c = 60', text: 'Find one end of the line by covering a. If no adults came, all 480 dollars came from children, so 480 ÷ 8 gives 60 child tickets. That is the point (0, 60).' }, { tex: 'c = 0:\\; 12a = 480,\\; a = 40', text: 'Cover c to find the other end. If no children came, 480 ÷ 12 gives 40 adult tickets, the point (40, 0).' }, { tex: 'a = 20:\\; 240 + 8c = 480,\\; c = 30', text: 'Every whole-number point on the line between them is a valid mix. For example, 20 adults bring in 240 dollars, leaving 240 for children, which is 30 tickets. Check: 12(20) + 8(30) = 480.' }], answer: '12a + 8c = 480' },
     },
     {
@@ -343,7 +601,14 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'objective',
       head: 'Where two lines cross',
       body: 'A system is two equations that must BOTH be true. On a graph, y = 2x + 1 and y = −3x + 16 cross at one point, (3, 7). That point is the solution. You will find it without drawing.',
-      art: lineGraph([{ m: 2, b: 1, label: 'y = 2x + 1', color: SKY }, { m: -3, b: 16, label: 'y = −3x + 16', color: ROSE }], { range: { x: [0, 6], y: [0, 18] }, points: [{ x: 3, y: 7, label: '(3, 7)', color: VIO }], title: 'The solution is the crossing', caption: 'Only one point sits on both lines.' }),
+      art: graph({ x: [0, 6], y: [0, 18] }, {
+        title: 'The solution is the crossing', caption: 'Only one point sits on both lines.',
+        alt: 'The lines y = 2x + 1 and y = −3x + 16 crossing at the point (3, 7)',
+        xt: [1, 2, 3, 4, 5, 6], yt: [5, 10, 15],
+        curves: [{ f: (x) => 2 * x + 1, c: SKY }, { f: (x) => -3 * x + 16, c: ROSE }],
+        pts: [{ x: 3, y: 7, s: '(3, 7)', c: VIO, dx: 0, dy: 26 }],
+        labels: [{ x: 4.4, y: 11.4, s: 'y = 2x + 1', c: SKY, a: 'end' }, { x: 1.15, y: 13.3, s: 'y = −3x + 16', c: ROSE, a: 'start' }],
+      }),
     },
     {
       kind: 'concept',
@@ -363,6 +628,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'concept',
       head: 'Count solutions from the slopes',
       body: 'Put both equations in y = mx + b form. Different slopes cross exactly once. Same slope with different intercepts never meet. Identical lines meet everywhere.',
+      art: threeEndings('Compare the slopes, then the starts', 'A solution is a point on both lines.'),
       compare: {
         cols: [
           { title: 'One solution', lines: ['Different slopes', 'The lines cross once'], tone: 'ok' },
@@ -388,14 +654,28 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'example',
       head: 'Another way: graph it',
       body: 'Solve x + y = 10 and x − y = 4 by graphing. Rewrite both as y = mx + b so they are easy to draw, then read the crossing.',
-      art: lineGraph([{ m: -1, b: 10, label: 'y = −x + 10', color: SKY }, { m: 1, b: -4, label: 'y = x − 4', color: EMR }], { range: { x: [0, 11], y: [-6, 13] }, points: [{ x: 7, y: 3, label: '(7, 3)', color: VIO }], title: 'The crossing is (7, 3)', caption: 'On test day, Desmos draws both lines and names the crossing for you.' }),
+      art: graph({ x: [0, 11], y: [-6, 12] }, {
+        title: 'The crossing is (7, 3)', caption: 'On test day, Desmos draws both lines and names the crossing.',
+        alt: 'The lines y = −x + 10 and y = x − 4 crossing at the point (7, 3)',
+        xt: [2, 4, 6, 8, 10], yt: [-4, 5, 10],
+        curves: [{ f: (x) => -x + 10, c: SKY }, { f: (x) => x - 4, c: EMR }],
+        pts: [{ x: 7, y: 3, s: '(7, 3)', c: VIO, dx: 0, dy: -13 }],
+        labels: [{ x: 2.6, y: 8.2, s: 'y = −x + 10', c: SKY, a: 'start' }, { x: 1.6, y: -3.9, s: 'y = x − 4', c: EMR, a: 'start' }],
+      }),
       steps: { steps: [{ tex: 'y = -x + 10', text: 'Subtract x from both sides of the first equation. The line has slope −1 and y-intercept 10.' }, { tex: 'y = x - 4', text: 'Rewrite the second equation: x − y = 4 becomes −y = −x + 4, and multiplying by −1 flips every sign to give y = x − 4. It has slope 1 and y-intercept −4.' }, { tex: '\\text{crossing at } (7, 3)', text: 'The lines cross where both equations are true, so the crossing point is the solution. Read it off the graph.' }, { tex: '7 + 3 = 10,\\quad 7 - 3 = 4', text: 'Check the point in both original equations. Both hold. On test day, Desmos draws both lines and names the crossing for you, or adding the equations gives 2x = 14 directly.' }], answer: '(7,\\,3)' },
     },
     {
       kind: 'example',
       head: 'No solution: y = 3x + 2 and 6x − 2y = 5',
       body: 'How many solutions does this system have? Put the second equation in y = mx + b form and compare slopes and intercepts.',
-      art: lineGraph([{ m: 3, b: 2, label: 'y = 3x + 2', color: SKY }, { m: 3, b: -2.5, label: 'y = 3x − 2.5', color: ROSE }], { range: { x: [-2, 3], y: [-8, 10] }, title: 'Same slope, different starts', caption: 'Parallel lines: no point lies on both.' }),
+      art: graph({ x: [-3, 3], y: [-9, 9] }, {
+        title: 'Same slope, different starts', caption: 'Parallel lines: no point lies on both.',
+        alt: 'The parallel lines y = 3x + 2 and y = 3x − 2.5, crossing the y-axis at 2 and at −2.5',
+        xt: [-3, -2, 2, 3], yt: [-6, 6],
+        curves: [{ f: (x) => 3 * x + 2, c: SKY }, { f: (x) => 3 * x - 2.5, c: ROSE }],
+        pts: [{ x: 0, y: 2, s: '2', c: SKY, dx: -11, dy: -5, a: 'end' }, { x: 0, y: -2.5, s: '−2.5', c: ROSE, dx: 11, dy: 12, a: 'start' }],
+        labels: [{ x: 1.5, y: 7.2, s: 'y = 3x + 2', c: SKY, a: 'end' }, { x: 0.75, y: -5, s: 'y = 3x − 2.5', c: ROSE, a: 'start' }],
+      }),
       formula: { tex: 'm_1 = m_2,\\quad b_1 \\neq b_2', note: 'Equal slopes with unequal intercepts: no solution.', parts: [{ sym: 'm_1 = m_2', means: 'the lines rise at the same rate', tone: 'accent' }, { sym: 'b_1 \\neq b_2', means: 'they start at different heights, so never meet', tone: 'bad' }] },
       steps: { steps: [{ tex: '-2y = -6x + 5', text: 'Subtract 6x from both sides of the second equation to start isolating y.' }, { tex: 'y = 3x - \\tfrac{5}{2}', text: 'Divide every term by −2. Both signs flip, so −6x ÷ −2 is 3x and 5 ÷ −2 is −2.5.' }, { tex: 'm = 3 \\text{ for both},\\; b = 2 \\text{ and } -2.5', text: 'Compare. The slopes are equal, so the lines tilt the same way, but the intercepts differ, so they start at different heights.' }, { tex: '\\text{parallel} \\Rightarrow \\text{no solution}', text: 'Parallel lines never meet, so no point lies on both. Test-day shortcut: scale the first equation to match 6x − 2y, which gives 6x − 2y = −4. That cannot also equal 5.' }], answer: '\\text{No solution}' },
     },
@@ -403,7 +683,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'example',
       head: 'Picture it first: pens and notebooks',
       body: 'Pens cost $2, notebooks cost $5, and Ana buys 9 items for $30. How many of each? Draw a bar of 9 items and think about swapping pens for notebooks.',
-      art: tape([{ label: 'pens', boxes: 5, each: '$2', color: SKY }, { label: 'notebooks', boxes: 4, each: '$5', color: AMB }], { title: '9 items, $30 in all', total: '5 × $2 + 4 × $5 = $30', caption: 'Five pens and four notebooks fill both totals.' }),
+      art: row([{ n: 5, each: '$2', label: '5 pens: $10', c: SKY }, { n: 4, each: '$5', label: '4 notebooks: $20', c: AMB }], { title: 'Every item is one box', whole: '9 items, $30 in all', caption: 'Turn a $2 box into a $5 box and the total goes up $3.', alt: 'A bar of nine boxes: five pens at 2 dollars each and four notebooks at 5 dollars each, 30 dollars in all' }),
       steps: { steps: [{ tex: 'p + n = 9,\\quad 2p + 5n = 30', text: 'Write the two facts as equations: the number of items is 9 and the money spent is 30. Both must be true at once.' }, { tex: '9 \\cdot 2 = 18', text: 'Imagine all 9 items are pens, which costs 18 dollars. The real total is 12 dollars more than that.' }, { tex: '5 - 2 = 3', text: 'Swapping one pen for a notebook raises the total by 5 − 2 = 3 dollars, because the notebook costs 3 more than the pen it replaces.' }, { tex: '\\tfrac{12}{3} = 4 \\text{ notebooks},\\; 9 - 4 = 5 \\text{ pens}', text: 'Divide the 12 dollars of extra money by 3 dollars per swap to get 4 notebooks, leaving 5 pens.' }, { tex: '5(2) + 4(5) = 10 + 20 = 30', text: 'Check both facts. 5 + 4 is 9 items, and the cost is 30 dollars. Algebra alternative: write p = 9 − n, substitute to get 18 + 3n = 30, and solve.' }], answer: '5 \\text{ pens}, 4 \\text{ notebooks}' },
     },
     {
@@ -422,14 +702,14 @@ export const SAT_SLIDES_U01_06: SlideBank = {
     {
       kind: 'trap',
       head: 'Subtract EVERY term',
-      body: 'When you subtract one equation from another, the constant on the right gets subtracted too. So does every term hiding behind a minus sign. Dropping one flips a sign in your answer.',
+      body: 'Take x + 2y = 9 away from 3x + 2y = 17. The 2y cancels and leaves 2x, but the 9 on the right must be subtracted too. Skip it and the answer is wrong.',
       compare: {
         cols: [
-          { title: 'Forgot a term', tex: '2x = 17', lines: ['Did not subtract the 9'], tone: 'bad' },
+          { title: 'Forgot a term', tex: '2x = 17', lines: ['The 9 was left out'], tone: 'bad' },
           { title: 'Every term', tex: '2x = 17 - 9 = 8', lines: ['Both sides, every piece'], tone: 'ok' },
         ],
       },
-      why: 'Subtracting equations means subtracting the whole left side and the whole right side, so each term gets the minus sign, including terms that already have a minus (−(−y) becomes +y). If you skip the 9 on the right, you have changed the equation into a different, false one.',
+      why: 'Subtracting an equation means subtracting its whole left side and its whole right side, so every term changes sign. Subtracting a −y, for example, adds y. Here 17 − 9 = 8, so x = 4. If you skip the 9 you get 2x = 17, a different equation that is false.',
     },
     {
       kind: 'challenge',
@@ -451,14 +731,14 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'objective',
       head: 'Not one answer, but a whole range',
       body: 'An inequality like x > 5 is true for a whole stretch of numbers. SAT questions turn phrases like "at most" and "at least" into inequalities. You will solve them, graph them, and test points.',
-      art: numberLine(0, 10, [{ at: 5, label: '5', color: ROSE }], { span: { from: 5, to: 10, label: 'x > 5' }, title: 'Every number past 5', caption: 'An open circle at 5, because 5 itself does not count.' }),
+      art: ray(0, 10, 5, { open: true, label: 'x > 5', note: 'not included', title: 'Every number past 5', caption: 'The open circle says 5 itself does not count.', alt: 'A number line from 0 to 10 with an open circle at 5 and an arrow running to the right' }),
     },
     {
       kind: 'concept',
       head: 'Solve it like an equation — with one rule',
       body: 'Add, subtract, multiply, and divide just as with an equation. The one extra rule: multiply or divide by a NEGATIVE and the inequality sign flips.',
       formula: { tex: '-2x \\le 8 \\;\\Rightarrow\\; x \\ge -4', note: 'Dividing by −2 flips ≤ to ≥.', parts: [{ sym: '\\div(-2)', means: 'dividing by a negative reverses the order', tone: 'bad' }, { sym: '\\ge', means: 'the flipped sign', tone: 'ok' }] },
-      art: numberLine(-8, 2, [{ at: -4, label: '−4', color: ROSE }, { at: 0, label: '0' }], { span: { from: -4, to: 2, label: 'x ≥ −4' }, title: 'Flipped: −4 and everything above', caption: 'A closed circle, because −4 is included.' }),
+      art: ray(-8, 2, -4, { open: false, label: 'x ≥ −4', note: 'included', title: '−4 and everything above it', caption: 'The filled circle says −4 itself counts.', alt: 'A number line from −8 to 2 with a filled circle at −4 and an arrow running to the right' }),
       why: 'An inequality tells you which number is bigger. Adding or subtracting the same amount slides both numbers along the number line together, so their order stays the same. Multiplying by a negative mirrors the line: 2 < 5, but −2 > −5. That reversal is exactly why the sign must flip.',
     },
     {
@@ -472,7 +752,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'concept',
       head: 'On a graph, shade a side',
       body: 'The line y = x + 1 splits the plane in two. For y > x + 1, points ABOVE the line work; for y < x + 1, points below. A strict inequality draws the line dashed.',
-      art: lineGraph([{ m: 1, b: 1, label: 'y = x + 1', color: SKY, dash: '6 5' }], { range: { x: [-3, 4], y: [-3, 6] }, points: [{ x: -2, y: 4, label: 'above', color: EMR }, { x: 3, y: -1, label: 'below', color: ROSE }], title: 'Above or below the boundary', caption: 'A test point tells you which side to shade.' }),
+      art: halfPlane(),
       why: 'The line y = x + 1 holds every point where y equals x + 1. Move straight up from it and y gets bigger for the same x, so those points satisfy y > x + 1. Test (0, 0): is 0 > 1? No, so (0, 0), which is below the line, is not in the solution. A strict inequality leaves out the line itself, which is why it is dashed.',
     },
     {
@@ -529,7 +809,7 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       compare: {
         cols: [
           { title: 'Forgot to flip', tex: '-3x > 12 \\Rightarrow x > -4', lines: ['Kept the old direction'], tone: 'bad' },
-          { title: 'Flipped', tex: '-3x > 12 \\Rightarrow x < -4', lines: ['Test x = −5: 15 > 12 ✓'], tone: 'ok' },
+          { title: 'Flipped', tex: '-3x > 12 \\Rightarrow x < -4', lines: ['x = −5 gives 15 > 12'], tone: 'ok' },
         ],
       },
       why: 'Take x = −5 in −3x > 12: −3(−5) is 15, which is greater than 12, so −5 is a solution. But −5 is not greater than −4, so the unflipped answer x > −4 would wrongly exclude it. Dividing by a negative mirrors the number line, so bigger numbers become smaller and the sign must reverse.',
@@ -554,12 +834,13 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'objective',
       head: 'Same value, different outfit',
       body: 'Many SAT questions ask which expression is EQUIVALENT to another. x³ · x⁴ and x⁷ are the same thing written two ways. You will learn the exponent rules and factoring moves that rewrite expressions.',
-      art: tape([{ label: 'x³', boxes: 3, each: 'x', color: SKY }, { label: 'x⁴', boxes: 4, each: 'x', color: AMB }], { title: 'Count the factors of x', total: 'x³ · x⁴ = x⁷', caption: 'Three x factors next to four makes seven in a row.' }),
+      art: row([{ n: 3, each: 'x', label: 'x³', c: SKY }, { n: 4, each: 'x', label: 'x⁴', c: AMB }], { title: 'Count the factors of x', whole: 'x⁷', caption: 'Three x factors next to four makes seven in a row.', alt: 'Seven boxes in a row, each holding an x: the first three are x cubed, the next four are x to the fourth, and all together they are x to the seventh' }),
     },
     {
       kind: 'concept',
       head: 'Three rules for the same base',
       body: 'When the bases match, exponents follow simple arithmetic. Multiplying adds them. Dividing subtracts them. Raising a power to a power multiplies them.',
+      art: powerBoxes(),
       compare: {
         cols: [
           { title: 'Multiply', tex: 'x^a \\cdot x^b = x^{a+b}', lines: ['Add the exponents'], tone: 'accent' },
@@ -573,14 +854,14 @@ export const SAT_SLIDES_U01_06: SlideBank = {
       kind: 'concept',
       head: 'Zero and negative exponents',
       body: 'Each step down in the exponent divides by the base again. So 2⁰ = 1, and 2⁻¹ is one half. A negative exponent means "take the reciprocal."',
-      art: bars([{ name: '2ⁿ', vals: [8, 4, 2, 1, 0.5], color: SKY }], { labels: ['2³', '2²', '2¹', '2⁰', '2⁻¹'], title: 'Halving every step down', caption: 'The pattern does not stop at 1 — it keeps halving.' }),
+      art: valueBars([{ name: '2³', v: 8, s: '8' }, { name: '2²', v: 4, s: '4' }, { name: '2¹', v: 2, s: '2' }, { name: '2⁰', v: 1, s: '1', c: EMR }, { name: '2⁻¹', v: 0.5, s: '1/2', c: ROSE }], { title: 'Halving every step down', caption: 'The pattern does not stop at 1. It keeps halving.', alt: 'Five bars with heights 8, 4, 2, 1 and one half, labeled 2 cubed down to 2 to the negative 1' }),
       formula: { tex: 'x^{-n} = \\frac{1}{x^n}, \\quad x^0 = 1', note: 'Negative means reciprocal; zero gives one.', parts: [{ sym: 'x^{-n}', means: 'move it under a fraction bar', tone: 'accent' }, { sym: 'x^0', means: 'any nonzero base to the zero is 1', tone: 'ok' }] },
       why: 'Look at the pattern 8, 4, 2, 1, then 1/2: each step down in the exponent divides by 2 again, and that pattern forces 2⁰ = 1 and 2⁻¹ = 1/2. Another check: x² ÷ x² is 1 because anything divided by itself is 1, while the subtract rule says x²⁻² = x⁰, so x⁰ must equal 1.',
     },
     {
       kind: 'concept',
       head: 'Fractional exponents are roots',
-      body: 'The bottom of a fractional exponent is a root and the top is a power. So x to the 1/2 is the square root of x, and 8 to the 2/3 is the cube root of 8, squared: 4.',
+      body: 'The bottom of a fractional exponent is a root and the top is a power. So x^(1/2) is the square root of x. And 8^(2/3) is the cube root of 8, squared: 2² = 4.',
       formula: { tex: 'x^{\\frac{m}{n}} = \\sqrt[n]{x^m}', note: 'Denominator is the root, numerator is the power.', parts: [{ sym: 'n', means: 'the root: 2 is square root, 3 is cube root', tone: 'accent' }, { sym: 'm', means: 'the power the result is raised to', tone: 'ok' }] },
       why: 'The exponent rules have to keep working. If x^(1/2) times itself follows the add rule, it gives x^(1/2 + 1/2) = x¹, so x^(1/2) is a number whose square is x, which is the square root. In the same way x^(1/3) cubed is x, so it is a cube root, and the top number m just raises the root to a power. To simplify a root like √50, pull out the largest perfect square: √50 = √25 · √2 = 5√2.',
     },

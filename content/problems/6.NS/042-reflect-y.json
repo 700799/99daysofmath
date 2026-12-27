@@ -50,18 +50,18 @@
     {
       "title": "Visualize on the plane",
       "steps": [
-        "$(5, -3)$ sits in Quadrant IV (right, below).",
-        "Mirroring across the $x$-axis flips it **up** into Quadrant I: $(5, 3)$.",
-        "Mirroring across the $y$-axis flips it **left** into Quadrant II: $(-5, 3)$.",
-        "You moved through three quadrants — IV → I → II."
+        "The point $(5, -3)$ is $5$ steps right and $3$ steps below the x-axis.",
+        "The x-axis is a flat mirror, so the point jumps to $3$ steps above it and stays $5$ steps right: $(5, 3)$.",
+        "The y-axis is an upright mirror, so the point jumps to $5$ steps left of it and stays $3$ steps up: $(-5, 3)$.",
+        "The final coordinates are $(-5, 3)$."
       ]
     },
     {
       "title": "Shortcut: both axes at once",
       "steps": [
-        "Reflecting across BOTH axes (in either order) is the same as **negating both coordinates**.",
-        "$(x, y) \\to (-x, -y)$ — equivalent to a $180°$ rotation about the origin.",
-        "Apply to $(5, -3)$: $(-5, 3)$. Same answer, fewer steps."
+        "The first mirror changes only the sign of y, and the second mirror changes only the sign of x.",
+        "After both mirrors, each coordinate has changed sign exactly once: $(x, y) \\to (-x, -y)$.",
+        "For $(5, -3)$, the opposite of $5$ is $-5$ and the opposite of $-3$ is $3$, so the final point is $(-5, 3)$."
       ]
     }
   ]

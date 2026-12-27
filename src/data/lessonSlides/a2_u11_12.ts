@@ -131,22 +131,15 @@ const addPairsFig = (() => {
   return art('Two stacked additions. The first adds x + y + z = 6 and x + 2y − z = 2 to give 2x + 3y = 8. The second adds 2x − y + z = 3 and x + 2y − z = 2 to give 3x + y = 5. Arrows lead to a box of two equations and then to the solution x = 1, y = 2, z = 3', b, 'The third equation has −z, so adding it to either of the others removes z.');
 })();
 
-const lineParabolaFig = funcGraph(
-  [
-    { f: (x) => x * x - 2 * x - 3, label: 'y = x² − 2x − 3' },
-    { f: (x) => x + 1, label: 'y = x + 1', color: SKY },
-  ],
-  {
-    range: { x: [-3, 6], y: [-5, 8] },
-    points: [
-      { x: -1, y: 0, label: '(−1, 0)', color: ROSE },
-      { x: 4, y: 5, label: '(4, 5)', color: ROSE },
-    ],
-    title: 'The line cuts the parabola twice',
-    alt: 'The parabola y = x squared minus 2x minus 3 and the line y = x + 1 on one grid, crossing at the marked points (negative 1, 0) and (4, 5)',
-    caption: 'The two solutions of x² − 3x − 4 = 0 are the x-coordinates of the crossing points.',
-  },
-);
+const lineParabolaFig = (() => {
+  const ax = axes({ x: [-3, 7], y: [-5, 8] }, { ticks: { x: [2, 6], y: [-4, 4, 8] }, grid: true, pad: 40, xLabel: 'x', yLabel: 'y' });
+  let b = title('The line cuts the parabola twice') + ax.body;
+  b += ax.curve((x) => x * x - 2 * x - 3, AMB, 2.8) + ax.curve((x) => x + 1, SKY, 2.8);
+  b += dot(ax.X(-1), ax.Y(0), 6, ROSE) + dot(ax.X(4), ax.Y(5), 6, ROSE);
+  b += text(ax.X(-1) - 10, ax.Y(0) - 14, '(−1, 0)', { size: 13, fill: ROSE, anchor: 'end' }) + text(ax.X(4) + 12, ax.Y(5) + 16, '(4, 5)', { size: 13, fill: ROSE, anchor: 'start' });
+  b += text(ax.X(1.4), ax.Y(2.4) - 24, 'y = x + 1', { size: 13, fill: SKY, anchor: 'middle' }) + text(ax.X(3.1), ax.Y(-3), 'y = x² − 2x − 3', { size: 13, fill: AMB, anchor: 'start' });
+  return art('The parabola y = x squared minus 2x minus 3 and the line y = x + 1 on one grid, crossing at the marked points (negative 1, 0) and (4, 5)', b, 'The two solutions of x² − 3x − 4 = 0 are the x-coordinates of the crossing points.');
+})();
 
 /** 2A + B laid out as matrices. */
 const scaleAddFig = (() => {
@@ -431,13 +424,13 @@ const U11: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Systems and matrices',
-    body: 'A system is a set of equations that must all be true at once. You will solve systems with three unknowns, find where a line meets a parabola, and learn matrices, which store a whole system in a grid of numbers. By the end, a matrix inverse will solve a system in one multiplication.',
+    body: 'A system is a set of equations that must all be true at once. You will solve systems with three unknowns, find where a line meets a parabola, and store a whole system in a grid of numbers called a MATRIX.',
     art: sysToMatFig,
   },
   {
     kind: 'concept',
     head: 'Three unknowns: remove one letter at a time',
-    body: 'A system with x, y and z needs three equations. Pick one letter and eliminate it twice, using two different pairs of equations. That leaves two equations in two letters, which you already know how to solve. Then substitute back to find the letter you removed.',
+    body: 'A system with x, y and z needs three equations. Eliminate one letter twice, using two different pairs of equations. That leaves two equations in two letters. Solve them, then substitute back to find the third letter.',
     why: 'Adding two true equations gives another true equation, so any combination you build is still satisfied by the solution. Choosing the combination so that one letter cancels shrinks the problem without changing its answer. Each equation is a flat plane in space, and three planes usually meet in exactly one point.',
     art: elimLadderFig,
     alt: { title: 'Substitute instead of eliminating', text: 'Solve one equation for a single letter, for example z = 6 − x − y. Replace z with that expression in the other two equations. They now contain only x and y, so you have a two by two system again. This is slower when no letter has a coefficient of 1, but it uses nothing except substitution.' },
@@ -445,7 +438,7 @@ const U11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A line and a parabola can meet 2, 1 or 0 times',
-    body: 'When both equations say "y =", set the two right sides equal. That gives one quadratic equation in x. Each real solution is the x-coordinate of a meeting point. Put each x back into the line to get its y.',
+    body: 'When both rules are solved for y, set the right sides equal. That gives one quadratic equation in x. Each real solution is the x of a meeting point. Put each x back into the line to get its y.',
     why: 'A point lies on both graphs only when its coordinates satisfy both equations. Setting the two expressions for y equal asks exactly that question. The result is a quadratic, and a quadratic has two, one or no real solutions, which matches a line that crosses, touches or misses the curve.',
     formula: {
       tex: 'x^{2} + bx + c = mx + k',
@@ -461,13 +454,13 @@ const U11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A matrix is a grid of numbers',
-    body: 'A matrix with 2 rows and 3 columns has size 2 × 3. Rows come first. Add two matrices of the same size by adding the entries in matching positions. Multiply by a plain number, called a SCALAR, by multiplying every entry. To multiply two matrices, each new entry is a row of the first times a column of the second.',
+    body: 'A matrix with 2 rows and 3 columns has size 2 × 3. Rows come first. You can add matrices of the same size, or multiply a whole matrix by a plain number, called a SCALAR. Each entry has its own row and column.',
     why: 'Adding and scaling work entry by entry because each entry is a separate quantity, like the sales of one item on one day. Multiplication uses rows times columns because that is exactly what a system does: the row 4, 3 times the column x, y gives 4x + 3y, the left side of an equation.',
     compare: {
       cols: [
-        { title: 'Add', tex: `${M([[1, 2], [3, 4]])} + ${M([[5, 0], [1, 2]])} = ${M([[6, 2], [4, 6]])}`, lines: ['Same size only', 'Match the positions'], tone: 'accent' },
-        { title: 'Scalar multiple', tex: `3${M([[1, 2], [3, 4]])} = ${M([[3, 6], [9, 12]])}`, lines: ['Every entry is tripled'], tone: 'ok' },
-        { title: 'Row times column', tex: `${M([['a', 'b']])}${M([['p'], ['q']])} = ap + bq`, lines: ['Multiply in pairs', 'Then add'], tone: 'warn' },
+        { title: 'Add', tex: `${M([[1, 2]])} + ${M([[5, 0]])}`, lines: ['Match the positions', 'Gives 6 and 2'], tone: 'accent' },
+        { title: 'Scalar multiple', tex: `3${M([[1, 2]])} = ${M([[3, 6]])}`, lines: ['Every entry is tripled'], tone: 'ok' },
+        { title: 'Row times column', tex: `${M([[4, 3]])}${M([['x'], ['y']])}`, lines: ['Multiply in pairs, then add', 'Gives 4x + 3y'], tone: 'warn' },
       ],
     },
     art: matrixSizeFig,
@@ -476,7 +469,7 @@ const U11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The determinant and the inverse of a 2 × 2 matrix',
-    body: 'The DETERMINANT of a 2 × 2 matrix is ad − bc. The INVERSE, written A⁻¹, is the matrix that undoes A: A times A⁻¹ is the identity matrix, which acts like the number 1. To build it, swap a and d, change the signs of b and c, and divide by the determinant. If the determinant is 0, there is no inverse.',
+    body: 'The DETERMINANT of a 2 × 2 matrix is ad − bc. The INVERSE, A⁻¹, undoes A the way 1/5 undoes 5. To build it, swap a and d, change the signs of b and c, and divide by the determinant, which must not be 0.',
     why: 'Multiply the matrix with rows a, b and c, d by the matrix with rows d, −b and −c, a. The corners come out as ad − bc and the other two entries cancel to 0. Dividing by ad − bc turns those corners into 1, which is the identity. Division by zero is impossible, so a zero determinant blocks the inverse.',
     formula: {
       tex: `A = ${M([['a', 'b'], ['c', 'd']])} \\qquad A^{-1} = \\frac{1}{ad - bc}${M([['d', '-b'], ['-c', 'a']])}`,
@@ -496,10 +489,10 @@ const U11: LessonSlide[] = [
     body: 'Solve x + y + z = 6, 2x − y + z = 3 and x + 2y − z = 2. The third equation has −z, so adding it to either of the others removes z.',
     steps: {
       steps: [
-        { tex: '(x + y + z) + (x + 2y - z) = 6 + 2 \\;\\Rightarrow\\; 2x + 3y = 8', text: 'Add the first and third equations, because +z and −z cancel and leave only x and y.' },
-        { tex: '(2x - y + z) + (x + 2y - z) = 3 + 2 \\;\\Rightarrow\\; 3x + y = 5', text: 'Add the second and third equations to remove z again, giving a second equation in x and y.' },
-        { tex: 'y = 5 - 3x \\;\\Rightarrow\\; 2x + 3(5 - 3x) = 8 \\;\\Rightarrow\\; x = 1', text: 'Solve the smaller system by substitution, since y has coefficient 1 in the second new equation.' },
-        { tex: 'y = 5 - 3(1) = 2, \\qquad z = 6 - 1 - 2 = 3', text: 'Substitute back to find y, then use the first original equation to find z.' },
+        { tex: '2x + 3y = 8', text: 'Add the first and third equations, because +z and −z cancel and leave only x and y.' },
+        { tex: '3x + y = 5', text: 'Add the second and third equations to remove z again, giving a second equation in x and y.' },
+        { tex: '2x + 3(5 - 3x) = 8 \\Rightarrow {x = 1}', text: 'The second new equation gives y = 5 − 3x. Put that into the first: 2x + 15 − 9x = 8, so −7x = −7.' },
+        { tex: 'y = 2, \\quad z = 3', text: 'Substitute back: y = 5 − 3(1) = 2. Then x + y + z = 6 gives z = 6 − 1 − 2 = 3.' },
       ],
       answer: '(x,\\ y,\\ z) = (1,\\ 2,\\ 3)',
     },
@@ -514,8 +507,8 @@ const U11: LessonSlide[] = [
       steps: [
         { tex: 'x^{2} - 2x - 3 = x + 1', text: 'Set the two expressions equal, because the graphs share the same y at a meeting point.' },
         { tex: 'x^{2} - 3x - 4 = 0', text: 'Subtract x and 1 from both sides so the quadratic equals zero and can be factored.' },
-        { tex: '(x - 4)(x + 1) = 0 \\;\\Rightarrow\\; x = 4 \\text{ or } x = -1', text: 'Factor into two brackets, since −4 and 1 multiply to −4 and add to −3.' },
-        { tex: 'y = 4 + 1 = 5, \\qquad y = -1 + 1 = 0', text: 'Put each x into the line, the easier rule, to get the matching y value.' },
+        { tex: '(x - 4)(x + 1) = 0', text: 'Factor, since −4 and 1 multiply to −4 and add to −3. A product is zero when one bracket is zero, so x = 4 or x = −1.' },
+        { tex: '{4 + 1 = 5}, \\quad {-1 + 1 = 0}', text: 'Put each x into the line, the easier rule, to get the matching y value.' },
       ],
       answer: '(4,\\ 5) \\text{ and } (-1,\\ 0)',
     },
@@ -598,7 +591,7 @@ const U11: LessonSlide[] = [
     steps: {
       steps: [
         { tex: `${M([[4, 3], [2, 2]])}${M([['x'], ['y']])} = ${M([[18], [10]])}`, text: 'Write the system as a coefficient matrix times the column of unknowns equals the totals.' },
-        { tex: `A^{-1} = ${M([[1, '-\\tfrac{3}{2}'], [-1, 2]])}`, text: 'Use the inverse found in the last example, since the coefficient matrix is the same A.' },
+        { tex: `A^{-1} = ${M([[1, '-\\tfrac{3}{2}'], [-1, 2]])}`, text: 'The determinant is 4(2) − 3(2) = 2. Swap 4 and 2, change the signs of 3 and 2, and divide each entry by 2.' },
         { tex: `${M([['x'], ['y']])} = A^{-1}B = ${M([['1(18) - \\tfrac{3}{2}(10)'], ['-1(18) + 2(10)']])}`, text: 'Multiply the inverse by the column of totals, taking each row times the column.' },
         { tex: `${M([['x'], ['y']])} = ${M([[3], [2]])}`, text: 'Simplify each entry, then read x from the top and y from the bottom.' },
       ],
@@ -638,11 +631,11 @@ const U11: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: AB is usually not BA',
-    body: 'With numbers, 3 × 5 and 5 × 3 are equal. With matrices the order matters. Swapping the order changes which rows meet which columns, so the product usually changes. Keep the order the problem gives, and put A⁻¹ on the left when you solve AX = B.',
+    body: 'With numbers, 3 × 5 and 5 × 3 are equal. With matrices the order matters. Let A have rows 1, 2 and 3, 4, and let B have rows 0, 1 and 1, 0. Swapping them changes which rows meet which columns, so AB and BA differ.',
     compare: {
       cols: [
-        { title: 'A times B', tex: `${M([[1, 2], [3, 4]])}${M([[0, 1], [1, 0]])} = ${M([[2, 1], [4, 3]])}`, lines: ['The columns of A trade places'], tone: 'accent' },
-        { title: 'B times A', tex: `${M([[0, 1], [1, 0]])}${M([[1, 2], [3, 4]])} = ${M([[3, 4], [1, 2]])}`, lines: ['The rows of A trade places'], tone: 'warn' },
+        { title: 'A times B', tex: `AB = ${M([[2, 1], [4, 3]])}`, lines: ['The columns of A trade places'], tone: 'accent' },
+        { title: 'B times A', tex: `BA = ${M([[3, 4], [1, 2]])}`, lines: ['The rows of A trade places'], tone: 'warn' },
       ],
       note: 'Same two matrices, different order, different answer.',
     },
@@ -665,7 +658,7 @@ const U11: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Systems and matrices on one page',
-    body: 'Three unknowns: eliminate one letter twice, solve the 2 × 2 system, substitute back.\nLine and parabola: set the rules equal and solve the quadratic. Expect 2, 1 or 0 points.\nMatrices: add and scale entry by entry, multiply rows by columns, and keep the order.\nFor a 2 × 2 matrix, det = ad − bc. When it is not 0, X = A⁻¹B solves AX = B.',
+    body: 'With three unknowns, remove one letter twice, solve, then substitute back.\nFor a line and a parabola, set the rules equal.\nWith matrices, multiply rows by columns and keep the order. A 2 × 2 matrix has an inverse only when ad − bc is not 0.',
     table: {
       head: ['Task', 'What to do'],
       rows: [
@@ -685,13 +678,13 @@ const U12: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Sequences and series',
-    body: 'A SEQUENCE is an ordered list of numbers that follows a rule. A SERIES is what you get when you add the terms of a sequence. You will write rules for arithmetic and geometric sequences, read sigma notation, and find sums quickly, including one sum that goes on forever.',
+    body: 'A SEQUENCE is an ordered list of numbers that follows a rule. A SERIES is the sum of the terms of a sequence. You will write rules for two kinds of sequence and find sums quickly, even one that goes on forever.',
     art: twoPatternsFig,
   },
   {
     kind: 'concept',
     head: 'Arithmetic sequences: add the same number each time',
-    body: 'In an ARITHMETIC sequence each term is the one before plus a fixed number d, the common difference. The RECURSIVE rule says how to get the next term from the last one. The EXPLICIT rule jumps straight to term n. For 3, 7, 11, 15 the difference is d = 4.',
+    body: 'In an ARITHMETIC sequence you add the same number d, the common difference, every time. For 3, 7, 11, 15 it is d = 4. A RECURSIVE rule gives the next term from the last one. An EXPLICIT rule jumps straight to term n.',
     why: 'To reach term n from term 1 you take one step for each gap between them, and there are n − 1 gaps, not n. Every step adds d, so the total added is (n − 1) times d. That is why the rule has n − 1 in it, and why the graph of the terms is a straight line with slope d.',
     formula: {
       tex: 'a_n = a_1 + (n - 1)d',
@@ -716,7 +709,7 @@ const U12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Geometric sequences: multiply by the same number each time',
-    body: 'In a GEOMETRIC sequence each term is the one before times a fixed number r, the common ratio. For 2, 6, 18, 54 the ratio is r = 3. Find r by dividing any term by the term before it. The recursive rule is aₙ = r × aₙ₋₁.',
+    body: 'In a GEOMETRIC sequence you multiply by the same number r, the common ratio, every time. For 2, 6, 18, 54 it is r = 3. To find r, divide any term by the one before it.',
     why: 'Going from term 1 to term n takes n − 1 multiplications by r, and repeated multiplication is what an exponent counts. So the terms behave like an exponential function with base r. When r is bigger than 1 the terms grow faster and faster, and when r is between 0 and 1 they shrink toward 0.',
     formula: {
       tex: 'a_n = a_1 \\cdot r^{\\,n-1}',
@@ -733,7 +726,7 @@ const U12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Sigma notation and the arithmetic series',
-    body: 'The Greek letter Σ (sigma) means "add up". The number below is where the counter k starts, the number above is where it stops, and the rule beside it makes each term. For an arithmetic series, pair the first term with the last: every pair has the same total. So the sum is the number of terms times the average of the first and last.',
+    body: 'The Greek letter Σ (sigma) means "add up". To add an arithmetic series, pair the first term with the last, the second with the second to last, and so on. Every pair has the same total, so multiply that total by the number of pairs.',
     why: 'Moving one place in from the left adds d, and moving one place in from the right subtracts d. The two changes cancel, so the second pair has the same total as the first pair, and so does every other pair. There are n ÷ 2 pairs, each worth the first plus the last, which gives the formula.',
     formula: {
       tex: 'S_n = \\sum_{k=1}^{n} a_k = \\frac{n(a_1 + a_n)}{2}',
@@ -750,7 +743,7 @@ const U12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Geometric series: finite and infinite',
-    body: 'To add n terms of a geometric sequence, use Sₙ = a₁(1 − rⁿ) ÷ (1 − r). If the ratio is between −1 and 1, the terms shrink so fast that even infinitely many of them have a finite sum: S = a₁ ÷ (1 − r). If |r| ≥ 1 the infinite sum does not exist.',
+    body: 'Each piece here is half of the one before: 1/2, 1/4, 1/8 and so on. When the ratio is between −1 and 1, the terms shrink so fast that even infinitely many have a finite sum. Otherwise the infinite sum does not exist.',
     why: 'Write the sum S, then multiply it by r. The two lists share every term except the first of S and the last of rS. Subtracting leaves S − rS = a₁ − a₁rⁿ, and dividing by 1 − r gives the formula. When |r| < 1 the power rⁿ gets as close to 0 as you like, so only a₁ ÷ (1 − r) remains.',
     formula: {
       tex: 'S_n = \\frac{a_1(1 - r^{n})}{1 - r} \\qquad S_\\infty = \\frac{a_1}{1 - r}\\ \\ (|r| < 1)',
@@ -891,7 +884,7 @@ const U12: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: the exponent is n − 1, not n',
-    body: 'The first term has had zero steps applied to it, so term n has had n − 1 steps. For 3, 6, 12, … the 5th term is 3 × 2⁴ = 48, not 3 × 2⁵ = 96. Test your rule with n = 1: it must give back the first term.',
+    body: 'The first term has had no steps yet, so term n has had n − 1 steps. For 3, 6, 12, … the 5th term is 3 × 2⁴ = 48, not 3 × 2⁵ = 96. Test your rule with n = 1: it must give 3.',
     compare: {
       cols: [
         { title: 'Correct', tex: 'a_5 = 3 \\cdot 2^{4} = 48', lines: ['n = 1 gives 3', 'Matches the list'], tone: 'ok' },
@@ -918,7 +911,7 @@ const U12: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Sequences and series on one page',
-    body: 'Arithmetic sequences add d at each step. Geometric sequences multiply by r at each step.\nSigma means add the rule for every k from the bottom number to the top number.\nThe explicit rules use n − 1, because the first term has had no steps yet.\nAn infinite geometric series has a sum only when |r| < 1.',
+    body: 'Arithmetic sequences add d at each step. Geometric sequences multiply by r at each step.\nTerm n is n − 1 steps after term 1, so the rules use n − 1.\nAn infinite geometric series has a sum only when |r| < 1.',
     table: {
       head: ['', 'Arithmetic', 'Geometric'],
       rows: [

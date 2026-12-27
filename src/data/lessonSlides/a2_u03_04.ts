@@ -425,13 +425,13 @@ const U3: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'A number whose square is negative',
-    body: 'The parabola y = x² + 1 never touches the x-axis, so x² + 1 = 0 has no real solution. Today you will meet a new number, i, that fixes this. Then you will use the quadratic formula to solve every quadratic equation, and read the discriminant to know what kind of solutions to expect.',
+    body: 'The parabola y = x² + 1 never touches the x-axis, so x² + 1 = 0 has no real solution. You will meet a new number, i, that fixes this. Then one formula will solve every quadratic equation.',
     art: noRealFig,
   },
   {
     kind: 'concept',
     head: 'The imaginary unit i',
-    body: 'The IMAGINARY UNIT i is defined by i² = −1. It lets you write the square root of any negative number: √(−9) = √9 × √(−1) = 3i. The powers of i repeat every four steps: i, −1, −i, 1, and around again. So i²³ = i³ = −i, because 23 leaves remainder 3 when divided by 4.',
+    body: 'The IMAGINARY UNIT i is defined by i² = −1. So √(−9) = √9 × √(−1) = 3i. The powers of i repeat every four steps: i, −1, −i, 1. Since 23 leaves remainder 3 when divided by 4, i²³ = i³ = −i.',
     why: 'Squaring a positive number gives a positive result, and squaring a negative number gives a positive result too, so the real number line has no square root of −1. Mathematicians added one new number and kept every usual rule of arithmetic. Then i⁴ = (i²)² = (−1)² = 1, so after four multiplications the pattern has to start over.',
     formula: {
       tex: r`i^{2} = -1 \qquad \sqrt{-n} = i\sqrt{n}`,
@@ -454,7 +454,7 @@ const U3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Complex numbers and the complex plane',
-    body: 'A COMPLEX NUMBER has the form a + bi. The number a is its real part and b is its imaginary part. Plot a + bi as the point a units across and b units up. The horizontal axis is the real axis and the vertical axis is the imaginary axis. Every real number is also complex, with b = 0.',
+    body: 'A COMPLEX NUMBER has the form a + bi. The number a is its real part and b is its imaginary part. Plot it a units across and b units up. Here 3 + 2i is 3 across and 2 up.',
     why: 'A real number needs one measurement, so it sits on a line. A complex number carries two separate measurements, a real amount and an imaginary amount, and neither can be turned into the other. Two separate measurements are exactly what a flat plane with two axes records, the same way a map needs both an east distance and a north distance.',
     formula: {
       tex: r`z = a + bi`,
@@ -475,7 +475,7 @@ const U3: LessonSlide[] = [
     steps: {
       steps: [
         { tex: r`(3 + 1) + (2 - 5)i = 4 - 3i`, text: 'To add, combine the two real parts and then the two imaginary parts, because they are like terms.' },
-        { tex: r`(3 + 2i) - (1 - 5i) = 3 + 2i - 1 + 5i`, text: 'To subtract, change the sign of both parts of the second number, since the minus applies to all of it.' },
+        { tex: r`z - w = 3 + 2i - 1 + 5i`, text: 'To subtract, change the sign of both parts of the second number, since the minus applies to all of it.' },
         { tex: r`(3 - 1) + (2 + 5)i = 2 + 7i`, text: 'Combine the real parts and the imaginary parts again to write the difference in the form a + bi.' },
       ],
       answer: r`z + w = 4 - 3i \qquad z - w = 2 + 7i`,
@@ -516,7 +516,7 @@ const U3: LessonSlide[] = [
       steps: [
         { tex: r`\frac{5 + 5i}{2 + i} \cdot \frac{2 - i}{2 - i}`, text: 'Multiply by the conjugate over itself, which equals 1 and so does not change the value.' },
         { tex: r`(2 + i)(2 - i) = 4 + 1 = 5`, text: 'Work out the bottom first, where the conjugate pair gives the real number 2 squared plus 1 squared.' },
-        { tex: r`(5 + 5i)(2 - i) = 10 - 5i + 10i - 5i^{2} = 15 + 5i`, text: 'Expand the top as four products and replace i squared with negative 1 to simplify it.' },
+        { tex: r`(5 + 5i)(2 - i) = 15 + 5i`, text: 'Expand the top: 10 − 5i + 10i − 5i². Since i² = −1, the last piece is +5, so the total is 15 + 5i.' },
         { tex: r`\frac{15 + 5i}{5} = 3 + i`, text: 'Divide the real part and the imaginary part by 5 separately, because the bottom is now real.' },
       ],
       answer: r`\frac{5 + 5i}{2 + i} = 3 + i`,
@@ -527,7 +527,7 @@ const U3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The quadratic formula comes from completing the square',
-    body: 'Completing the square solved quadratics one at a time in Unit 2. Do it once with the letters a, b and c and you get a formula that solves them all. For ax² + bx + c = 0 with a ≠ 0, the solutions are x = (−b ± √(b² − 4ac)) ÷ (2a).',
+    body: 'Completing the square solves one quadratic at a time. Do it once with the letters a, b and c, and you get a formula that solves ax² + bx + c = 0 every time, as long as a ≠ 0.',
     why: 'Each line of the derivation is a legal move on an equation: dividing both sides by a, adding the same amount to both sides, and taking square roots of both sides. The letters a, b and c stand for any numbers with a not zero, so the last line is true for every quadratic equation at once. The formula is completing the square done ahead of time.',
     formula: {
       tex: r`x = \frac{-b \pm \sqrt{b^{2} - 4ac}}{2a}`,
@@ -569,7 +569,7 @@ const U3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The discriminant: how many and what kind',
-    body: 'The DISCRIMINANT is D = b² − 4ac, the number under the root in the formula. If D > 0 there are two different real solutions. If D = 0 there is exactly one real solution. If D < 0 there are two complex solutions, and they are conjugates of each other.',
+    body: 'The DISCRIMINANT is D = b² − 4ac, the number under the root. If D > 0 there are two real solutions. If D = 0 there is one. If D < 0 there are two complex solutions, a matching pair a + bi and a − bi.',
     why: 'The formula takes the square root of D. A positive number has two square roots, one positive and one negative, so the plus-or-minus produces two different real answers. Zero has only one square root, so both choices give the same answer. A negative number has only imaginary square roots, so the answers leave the real number line as a matching pair.',
     formula: {
       tex: r`D = b^{2} - 4ac`,
@@ -673,7 +673,7 @@ const U3: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Complex numbers and the quadratic formula',
-    body: 'i² = −1, and the powers of i repeat every four. Add, subtract and multiply a + bi like binomials, and divide by multiplying by the conjugate. The quadratic formula solves every quadratic. The discriminant D = b² − 4ac tells you first: two real, one real, or a complex conjugate pair.',
+    body: 'i² = −1, and the powers of i repeat every four. Combine a + bi like binomials, and divide by using the conjugate. The formula solves every quadratic, and D = b² − 4ac tells you what kind of answers to expect.',
     art: quadFlowFig,
   },
 ];
@@ -684,13 +684,13 @@ const U4: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Arithmetic with whole expressions',
-    body: 'A plot of land is x + 3 meters long and x + 2 meters wide. Its area is a polynomial, x² + 5x + 6. Today you will add, subtract, multiply and divide polynomials, and learn two theorems that connect division to factors.',
+    body: 'A plot of land is x + 3 meters long and x + 2 meters wide. Its area is a polynomial, x² + 5x + 6. You will add, subtract, multiply and divide expressions like this one.',
     art: plotFig,
   },
   {
     kind: 'concept',
     head: 'Degree and standard form',
-    body: 'A POLYNOMIAL is a sum of terms like 4x³ − 2x² + 7x − 5, with whole-number powers of x. STANDARD FORM writes the powers from highest to lowest. The DEGREE is the highest power, here 3. The LEADING COEFFICIENT is the number in front of that power, here 4.',
+    body: 'A POLYNOMIAL is a sum of terms with whole-number powers of x, such as 4x³ − 2x² + 7x − 5. STANDARD FORM puts the highest power first. The DEGREE is that power, 3. The LEADING COEFFICIENT is the number in front of it, 4.',
     why: 'For large values of x the highest power is far bigger than all the other terms put together, so it controls the size and the shape of the polynomial. Writing the terms in falling order puts that most important term first. It also gives every power a fixed position, which keeps like terms lined up when you add, multiply or divide.',
     table: {
       head: ['Polynomial', 'Standard form', 'Degree', 'Leading coefficient'],
@@ -703,12 +703,12 @@ const U4: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Add and subtract: combine like terms',
-    body: 'Subtract (3x³ + 2x² − 5) − (x³ − 4x² + x − 2). LIKE TERMS have the same power of x, and only like terms combine. The minus sign in front of the second bracket reaches every term inside it.',
+    body: 'Find 3x³ + 2x² − 5 minus the bracket (x³ − 4x² + x − 2). LIKE TERMS have the same power of x, and only like terms combine. The minus sign reaches every term in the bracket.',
     steps: {
       steps: [
         { tex: r`3x^{3} + 2x^{2} - 5 - x^{3} + 4x^{2} - x + 2`, text: 'Remove the brackets, changing the sign of every term in the polynomial that is being subtracted.' },
-        { tex: r`(3x^{3} - x^{3}) + (2x^{2} + 4x^{2}) - x + (-5 + 2)`, text: 'Group terms that have the same power of x, because only like terms can be combined.' },
-        { tex: r`2x^{3} + 6x^{2} - x - 3`, text: 'Add the coefficients inside each group and keep the powers of x exactly as they were.' },
+        { tex: r`3x^{3} - x^{3} = 2x^{3}`, text: 'Combine one power at a time: 3x³ − x³ is 2x³, 2x² + 4x² is 6x², −x stands alone, and −5 + 2 is −3.' },
+        { tex: r`2x^{3} + 6x^{2} - x - 3`, text: 'Write the results in order. Only the coefficients were added, so the powers of x stay as they were.' },
       ],
       answer: r`2x^{3} + 6x^{2} - x - 3`,
     },
@@ -718,7 +718,7 @@ const U4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Multiplying, and three special products',
-    body: 'To multiply polynomials, give every term of one a turn with every term of the other, then combine like terms. An area model keeps the pieces in order. Three patterns come up so often that they are worth knowing by heart: the square of a sum, the square of a difference, and a sum times a difference.',
+    body: 'To multiply polynomials, multiply every term of one by every term of the other, then combine like terms. A box keeps the pieces in order. For (a + b)², the two ab strips make the middle term.',
     why: 'Multiplication distributes over addition, so a number times a sum equals the sum of the separate products. Using that rule twice means every term of the first polynomial meets every term of the second exactly once. An area model shows the same fact: the area of a whole rectangle equals the total area of the pieces it is cut into.',
     formula: {
       tex: r`(a + b)^{2} = a^{2} + 2ab + b^{2}`,
@@ -731,9 +731,9 @@ const U4: LessonSlide[] = [
     },
     compare: {
       cols: [
-        { title: 'Square of a sum', tex: r`(a + b)^{2} = a^{2} + 2ab + b^{2}`, lines: ['Middle term is positive'], tone: 'accent' },
-        { title: 'Square of a difference', tex: r`(a - b)^{2} = a^{2} - 2ab + b^{2}`, lines: ['Middle term is negative'], tone: 'warn' },
-        { title: 'Sum times difference', tex: r`(a + b)(a - b) = a^{2} - b^{2}`, lines: ['Middle terms cancel'], tone: 'ok' },
+        { title: 'Sum: (a + b)²', tex: r`a^{2} + 2ab + b^{2}`, lines: ['Middle term is positive'], tone: 'accent' },
+        { title: 'Difference: (a − b)²', tex: r`a^{2} - 2ab + b^{2}`, lines: ['Middle term is negative'], tone: 'warn' },
+        { title: '(a + b)(a − b)', tex: r`a^{2} - b^{2}`, lines: ['Middle terms cancel'], tone: 'ok' },
       ],
       note: 'In all three, a and b can be any terms, such as 2x and 5.',
     },
@@ -746,9 +746,9 @@ const U4: LessonSlide[] = [
     body: 'Multiply (2x + 3)(x² − 4x + 5). Two terms times three terms makes six products. Put 2x and 3 down the side of a grid and x², −4x and 5 across the top, then fill in each cell.',
     steps: {
       steps: [
-        { tex: r`2x(x^{2} - 4x + 5) = 2x^{3} - 8x^{2} + 10x`, text: 'Multiply 2x by each of the three terms, adding the exponents of x each time to fill the top row.' },
-        { tex: r`3(x^{2} - 4x + 5) = 3x^{2} - 12x + 15`, text: 'Multiply 3 by each of the three terms to fill the bottom row of the grid.' },
-        { tex: r`2x^{3} + (-8 + 3)x^{2} + (10 - 12)x + 15`, text: 'Collect the like terms from the two rows, which sit along the diagonals of the grid.' },
+        { tex: r`2x^{3} - 8x^{2} + 10x`, text: 'Multiply 2x by each of the three terms, adding the exponents of x each time to fill the top row.' },
+        { tex: r`3x^{2} - 12x + 15`, text: 'Multiply 3 by each of the three terms to fill the bottom row of the grid.' },
+        { tex: r`{-8x^{2} + 3x^{2} = -5x^{2}}`, text: 'Collect like terms, which sit along the diagonals. In the same way, 10x − 12x is −2x. The 2x³ and 15 stand alone.' },
       ],
       answer: r`2x^{3} - 5x^{2} - 2x + 15`,
     },
@@ -828,7 +828,7 @@ const U4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The remainder theorem and the factor theorem',
-    body: 'REMAINDER THEOREM: when P(x) is divided by x − c, the remainder is P(c). FACTOR THEOREM: x − c is a factor of P(x) exactly when P(c) = 0. For P(x) = x³ − 3x² − x + 3, P(2) = −3 is a remainder, and P(3) = 0 shows that x − 3 is a factor.',
+    body: 'REMAINDER THEOREM: when P(x) is divided by x − c, the remainder is P(c). FACTOR THEOREM: if P(c) = 0, nothing is left over, so x − c is a factor. Here P(2) = −3 and P(3) = 0.',
     why: 'Dividing by x − c gives P(x) = (x − c) × Q(x) + R, where R is a plain number because its degree must be below 1. Now put x = c. The bracket becomes zero and wipes out the whole first part, leaving P(c) = R. If R is zero, nothing is left over, so x − c divides evenly and is a factor.',
     formula: {
       tex: r`P(x) = (x - c)\,Q(x) + R \;\Longrightarrow\; P(c) = R`,
@@ -881,7 +881,7 @@ const U4: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'The square of a sum is not the sum of the squares',
-    body: 'It is tempting to write (x + 3)² = x² + 9. Check with x = 1: the left side is 4² = 16, but the right side is 1 + 9 = 10. The middle term 2ab = 6x is missing. The correct result is x² + 6x + 9.',
+    body: 'It is tempting to write (x + 3)² = x² + 9. Test x = 1: the left side is 4² = 16, but the right side is 1 + 9 = 10. The two 3x strips are missing. The correct result is x² + 6x + 9.',
     compare: {
       cols: [
         { title: 'Wrong', tex: r`(x + 3)^{2} = x^{2} + 9`, lines: ['Squared each term only', 'x = 1 gives 16 on the left, 10 on the right'], tone: 'bad' },
@@ -908,7 +908,7 @@ const U4: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Polynomial arithmetic and division',
-    body: 'Write polynomials in standard form and combine only like terms. Multiply every term by every term, and know the three special products. Divide with long division, or with synthetic division when the divisor is x − c. The remainder is P(c), and P(c) = 0 means x − c is a factor.',
+    body: 'Combine only like terms. Multiply every term by every term. Divide with long division, or with synthetic division when the divisor is x − c. The remainder is P(c), and P(c) = 0 means x − c is a factor.',
     art: polyFlowFig,
   },
 ];

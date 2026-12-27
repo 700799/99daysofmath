@@ -500,13 +500,13 @@ const SLIDE_STYLE: Record<
   LessonSlide['kind'],
   { badge: string; emoji: string; card: string; badgeCls: string; rule: string; callout: boolean }
 > = {
-  objective: { badge: "Today's goal", emoji: '🎯', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-sky-200 text-accent', rule: 'border-accent/60', callout: false },
-  concept: { badge: 'How it works', emoji: '💡', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-blue-200 text-accent', rule: 'border-accent/60', callout: false },
-  example: { badge: 'Worked example', emoji: '✏️', card: 'bg-ok-soft border-ok/40', badgeCls: 'bg-emerald-200 text-ok', rule: 'border-ok/60', callout: false },
-  protip: { badge: 'Pro tip', emoji: '⭐', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-violet-200 text-accent', rule: 'border-accent/60', callout: true },
-  trap: { badge: 'Trap to avoid', emoji: '⚠️', card: 'bg-warn-soft border-warn/40', badgeCls: 'bg-amber-200 text-warn', rule: 'border-warn/60', callout: true },
+  objective: { badge: "Today's goal", emoji: '🎯', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-accent text-on-accent', rule: 'border-accent/60', callout: false },
+  concept: { badge: 'How it works', emoji: '💡', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-accent text-on-accent', rule: 'border-accent/60', callout: false },
+  example: { badge: 'Worked example', emoji: '✏️', card: 'bg-ok-soft border-ok/40', badgeCls: 'bg-ok text-canvas', rule: 'border-ok/60', callout: false },
+  protip: { badge: 'Pro tip', emoji: '⭐', card: 'bg-accent-soft border-accent/35', badgeCls: 'bg-accent text-on-accent', rule: 'border-accent/60', callout: true },
+  trap: { badge: 'Trap to avoid', emoji: '⚠️', card: 'bg-warn-soft border-warn/40', badgeCls: 'bg-warn text-canvas', rule: 'border-warn/60', callout: true },
   challenge: { badge: 'Extra credit', emoji: '🌟', card: 'bg-warn-soft border-warn/50', badgeCls: 'bg-yellow-300 text-yellow-950', rule: 'border-warn/60', callout: true },
-  summary: { badge: 'Summary', emoji: '🏁', card: 'bg-ok-soft border-ok/40', badgeCls: 'bg-green-200 text-ok', rule: 'border-ok/60', callout: true },
+  summary: { badge: 'Summary', emoji: '🏁', card: 'bg-ok-soft border-ok/40', badgeCls: 'bg-ok text-canvas', rule: 'border-ok/60', callout: true },
 };
 
 /**
@@ -681,7 +681,7 @@ function PracticePage({
             type="button"
             onClick={() => onChange({ ...state, checked: true })}
             disabled={!state.val.trim()}
-            className="shrink-0 px-4 rounded-xl bg-duo-blue hover:bg-duo-green-dark disabled:bg-surface-2 text-white font-display font-extrabold text-sm transition-colors disabled:cursor-not-allowed"
+            className="shrink-0 px-4 rounded-xl bg-duo-blue hover:bg-duo-green-dark disabled:bg-surface-2 disabled:text-ink-muted disabled:ring-1 disabled:ring-line-strong text-white font-display font-extrabold text-sm transition-colors disabled:cursor-not-allowed"
           >
             Check
           </button>

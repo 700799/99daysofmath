@@ -15,7 +15,7 @@ function cells(x: number, y: number, n: number, u: number, h: number, color: str
   let b = '';
   for (let i = 0; i < n; i++) {
     b += rect(x + i * u, y, u - 3, h, color, color, 1.5, 4);
-    if (label) b += text(x + i * u + (u - 3) / 2, y + h / 2 + size * 0.35, label, { size, fill: '#fff' });
+    if (label) b += text(x + i * u + (u - 3) / 2, y + h / 2 + size * 0.35, label, { size, fill: '#0b1020' });
   }
   return b;
 }
@@ -38,7 +38,7 @@ function splitBar(x: number, y: number, w: number, h: number, parts: { frac: num
   for (const p of parts) {
     const pw = w * p.frac;
     b += rect(at, y, pw - 2, h, p.color, p.color, 1.5, 4);
-    b += text(at + (pw - 2) / 2, y + h / 2 + 5, p.label, { size: 13, fill: '#fff' });
+    b += text(at + (pw - 2) / 2, y + h / 2 + 5, p.label, { size: 13, fill: '#0b1020' });
     at += pw;
   }
   return b;
@@ -84,7 +84,7 @@ function vbars(
     const bw = Math.min(64, slot * 0.55);
     const h = (it.v / max) * hmax;
     b += rect(xc - bw / 2, base - h, bw, h, it.color, it.color, 1.5, 4);
-    b += it.inside ? text(xc, base - h + 22, it.top, { size: 14, fill: '#fff' }) : text(xc, base - h - 8, it.top, { size: 14, fill: it.color });
+    b += it.inside ? text(xc, base - h + 22, it.top, { size: 14, fill: '#0b1020' }) : text(xc, base - h - 8, it.top, { size: 14, fill: it.color });
     b += text(xc, base + 20, it.label, { size: 12 });
     if (it.sub) b += text(xc, base + 40, it.sub, { size: 12, fill: it.color });
   });
@@ -302,9 +302,8 @@ const u1Trap: SlideArt = art(
     text(78, 116, 'losses', { size: 13, anchor: 'end' }) +
     cells(88, 98, 8, 16, 28, ROSE) +
     text(232, 116, '8', { size: 14, fill: ROSE }) +
-    text(200, 172, '12 ÷ 8 = 1.5 is above 1', { size: 14, fill: ROSE }) +
-    line(96, 182, 304, 182, ROSE, 1.6, '4 4') +
-    text(200, 215, '12 ÷ 20 = 0.6', { size: 18, fill: EMR }),
+    text(200, 172, 'wrong: 12 ÷ 8 = 1.5, above 1', { size: 14, fill: ROSE }) +
+    text(200, 212, 'right: 12 ÷ 20 = 0.6', { size: 18, fill: EMR }),
   'The bottom of the fraction counts both rows together.',
 );
 
@@ -403,7 +402,7 @@ const u2Comets: SlideArt = (() => {
   'WWWLL'.split('').forEach((c, i) => {
     const x = 80 + i * 60;
     b += dot(x, 84, 23, c === 'W' ? EMR : ROSE);
-    b += text(x, 89, c, { size: 15, fill: '#fff' });
+    b += text(x, 89, c, { size: 15, fill: '#0b1020' });
   });
   b += text(200, 150, '3 + 2 = 5 games', { size: 15 });
   b += text(200, 204, 'p = 3/5 = 0.6', { size: 18, fill: EMR });
@@ -497,9 +496,8 @@ const u2Trap: SlideArt = art(
   ttl('Count every tile for the whole') +
     tiles('LLLW', 112, 44, 44, 4, 38) +
     brace(112, 285, 96, 'whole = 3 + 1 = 4') +
-    text(200, 160, 'win = 1/4', { size: 18, fill: EMR }) +
-    text(200, 210, '1/3 leaves out the win tile', { size: 14, fill: ROSE }) +
-    line(88, 220, 312, 220, ROSE, 1.6, '4 4'),
+    text(200, 160, 'right: win = 1/4', { size: 18, fill: EMR }) +
+    text(200, 210, 'wrong: 1/3 leaves out the win tile', { size: 14, fill: ROSE }),
   'The 3 counts only the losses. The whole needs the win as well.',
 );
 
@@ -1063,7 +1061,7 @@ export const ODDS_SLIDES_U01_02: SlideBank = {
     {
       kind: 'summary',
       head: 'Odds and probability: the short version',
-      body: 'Odds compare part to part. Probability compares part to whole. Odds of a to b for a result give p = a/(a + b), and a probability p gives odds of p to 1 − p. Even odds are 1 to 1, and the favorite is the side above one half.',
+      body: 'Odds compare part to part. Probability compares part to whole. Odds of a to b give p = a/(a + b). A probability p gives odds of p to 1 − p. The favorite is the side above one half.',
       art: u2Summary,
     },
   ],

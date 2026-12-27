@@ -38,8 +38,9 @@
     {
       "title": "On a number line",
       "steps": [
-        "Picture a number line with an OPEN dot at 4 (4 itself is not included).",
-        "Shade everything to the right — those are all the numbers whose \"+5\" beats 9."
+        "Find the boundary first, where $x + 5$ is exactly $9$. That happens at $x = 4$, because $4 + 5 = 9$.",
+        "The sign is $>$, and $9 > 9$ is false, so $4$ does not count. Draw an OPEN dot at $4$.",
+        "A bigger $x$ makes $x + 5$ bigger than $9$, so shade everything to the right of $4$. That is $x > 4$."
       ]
     }
   ],

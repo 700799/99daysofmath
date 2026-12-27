@@ -127,11 +127,11 @@ const pitchArt = ((): SlideArt => {
   b += rect(290, 86, 70, 92, EMR, 'none', 2, 2);
   b += rect(360, 112, 12, 40, INK, 'none', 2.4, 2);
   b += line(200, 46, 200, 218, EMR, 1.4, '5 5', 0.6);
-  const shots: [number, number, string, string][] = [[110, 100, '0.05', SKY], [205, 176, '0.1', SKY], [262, 96, '0.3', AMB], [322, 140, '0.5', ROSE]];
+  const shots: [number, number, string, string][] = [[110, 100, '0.05', SKY], [232, 186, '0.1', SKY], [262, 96, '0.3', AMB], [322, 150, '0.5', ROSE]];
   for (const [x, y, s, col] of shots) {
     b += line(x, y, 360, 132, col, 1.4, '3 4', 0.7);
     b += dot(x, y, 6, col);
-    b += text(x, y - 12, s, { size: 12, fill: col });
+    b += text(x, s === '0.5' || s === '0.1' ? y + 21 : y - 12, s, { size: 13, fill: col });
   }
   b += text(W / 2, 246, '0.05 + 0.1 + 0.3 + 0.5 = 0.95 expected goals', { size: 12 });
   return art('A pitch seen from above with four shots aimed at the goal on the right. Each shot is labelled with its chance of scoring: 0.05 from far out, 0.1, 0.3, and 0.5 from close in. They add to 0.95 expected goals.', b, 'The closer and clearer the shot, the bigger its chance.');
@@ -247,7 +247,7 @@ const normalRuleArt = normalFig({
   shades: [{ from: -2, to: 2, color: SKY }, { from: -1, to: 1, color: AMB }],
   tick: (k) => (k === 0 ? 'μ' : `μ${k > 0 ? '+' : '−'}${Math.abs(k)}σ`),
   labels: [{ at: 0, y: 150, s: '68%', color: AMB, size: 14 }],
-  foot: ['68% within 1σ, 95% within 2σ', '99.7% within 3σ'],
+  foot: ['μ = expected margin, σ = one standard deviation', 'within 1σ: 68%, within 2σ: 95%, within 3σ: 99.7%'],
   alt: 'A bell-shaped normal curve centered on the expected margin μ. The band within one standard deviation holds 68% of games, the band within two holds 95%, and almost all, 99.7%, lie within three.',
 });
 
@@ -298,7 +298,7 @@ const bothScoreArt = ((): SlideArt => {
 
 const runningPctArt = ((): SlideArt => {
   const seq = 'WWWLWWWWLW' + 'LLWLWLLWLL' + 'WLLWLWWLLW' + 'LWLLWLWLWL';
-  const ax = axes({ x: [0, 40], y: [0, 1] }, { ticks: { x: [10, 20, 30, 40], y: [0.5, 1] }, pad: 34, xLabel: 'games', yLabel: 'win %', tickText: (v) => String(v) });
+  const ax = axes({ x: [0, 40], y: [0, 1] }, { ticks: { x: [10, 20, 30, 40], y: [0.5, 1] }, pad: 34, xLabel: 'games', tickText: (v) => String(v) });
   let b = ax.body;
   b += line(ax.X(0), ax.Y(0.5), ax.X(40), ax.Y(0.5), EMR, 1.8, '6 5');
   let wins = 0, d = '';
@@ -306,6 +306,7 @@ const runningPctArt = ((): SlideArt => {
     if (c === 'W') wins++;
     d += `${i ? ' L' : 'M'} ${f(ax.X(i + 1))} ${f(ax.Y(wins / (i + 1)))}`;
   });
+  b += text(W / 2, 20, 'winning percentage so far', { size: 13, fill: VIO });
   b += path(d, AMB, 2.6);
   b += dot(ax.X(10), ax.Y(0.8), 5.5, ROSE);
   b += text(ax.X(10) + 10, ax.Y(0.8) - 8, '8–2 start', { size: 11, fill: ROSE, anchor: 'start' });
@@ -368,15 +369,15 @@ const regressionArt = ((): SlideArt => {
   const X = (v: number) => 60 + v * 300;
   const early = [0.8, 0.65, 0.5, 0.35, 0.2], later = [0.6, 0.55, 0.5, 0.45, 0.4];
   let b = text(W / 2, 26, 'Extremes drift toward the middle', { size: 13, fill: VIO });
-  b += text(W / 2, 62, 'first 20 games', { size: 11, fill: ROSE });
-  b += text(W / 2, 212, 'next 20 games', { size: 11, fill: SKY });
+  b += text(W / 2, 62, 'win % in the first 20 games', { size: 13, fill: ROSE });
+  b += text(W / 2, 236, 'win % in the next 20 games', { size: 13, fill: SKY });
   b += line(X(0.5), 74, X(0.5), 190, EMR, 1.6, '5 4');
   b += line(X(0.1), 86, X(0.9), 86, INK, 1.4, undefined, 0.5) + line(X(0.1), 178, X(0.9), 178, INK, 1.4, undefined, 0.5);
   early.forEach((e, i) => {
     b += arrow(X(e), 94, X(later[i]), 170, INK, 1.6);
     b += dot(X(e), 86, 6, ROSE) + dot(X(later[i]), 178, 6, SKY);
   });
-  for (const t of [0.2, 0.35, 0.5, 0.65, 0.8]) b += text(X(t), 242, String(t), { size: 11, op: 0.75 });
+  for (const t of [0.2, 0.35, 0.5, 0.65, 0.8]) b += line(X(t), 174, X(t), 182, INK, 1.6) + text(X(t), 206, String(t), { size: 13 });
   return art('Five teams shown twice. In the first 20 games their winning percentages are spread from 0.2 to 0.8. Arrows lead to their next 20 games, where the same teams are bunched between 0.4 and 0.6, closer to 0.5.', b, 'The best and the worst both move toward 0.5.');
 })();
 
@@ -433,7 +434,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Models that predict scores',
-    body: 'A model is a simple rule that turns what we know into a chance. In this lesson you add shot chances to get expected goals, use the Poisson model to find the chance of 0, 1 or 2 goals, and use the normal curve for winning margins.',
+    body: 'A model is a simple rule that turns what we know into a chance. In this lesson you add shot chances to get expected goals. Then two models, Poisson and the normal curve, give the chance of a score or a winning margin.',
     art: pitchArt,
   },
   {
@@ -479,14 +480,14 @@ const U9: LessonSlide[] = [
         { tex: R`42 \div 30 = 1.4`, text: 'Divide expected goals by the matches played to get the expected rate for one match.' },
         { tex: R`48 \div 30 = 1.6`, text: 'Divide real goals by the matches played so both numbers are on the same per-match scale.' },
       ],
-      answer: R`+6 \text{ goals, or } 1.6 \text{ against } 1.4 \text{ per match}`,
+      answer: R`\begin{aligned} &{+}6 \text{ goals:} \\ &1.6 \text{ a match, not } 1.4 \end{aligned}`,
     },
     alt: { title: 'Compare per match first', text: 'Find the gap for one match and scale up. The Falcons scored 1.6 a match against 1.4 expected, a gap of 0.2 goals a match. Over 30 matches that gap adds up to 0.2 times 30, which is 6 goals. A small gap per match is often just luck.' },
   },
   {
     kind: 'concept',
     head: 'Goals are rare events: the Poisson model',
-    body: 'Goals come one at a time and not very often. For counts like that, the Poisson model gives the chance of exactly k goals when the average is λ (say "lambda"). The table on a later slide gives the values of e^(−λ) you need.',
+    body: 'Goals come one at a time and not very often. For counts like that, the Poisson model gives the chance of exactly k goals when the average is λ (say "lambda"). With an average of 1.5 goals, 1 goal is the most likely count.',
     formula: {
       tex: R`P(k) = \frac{\lambda^{k}\, e^{-\lambda}}{k!}`,
       note: 'The chance of exactly k goals when the average is λ goals.',
@@ -582,7 +583,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Point spreads and the normal curve',
-    body: 'In high-scoring sports a model gives an expected margin of victory, called the point spread. Real margins scatter around it in a bell shape, the normal curve. The 68–95–99.7 rule says how much lands within 1, 2 and 3 standard deviations.',
+    body: 'The point spread is the expected winning margin. Real margins scatter around it in a bell shape, the normal curve. The standard deviation measures how widely they scatter. About 68% of games land within 1 standard deviation of the spread.',
     formula: {
       tex: R`z = \frac{x - \mu}{\sigma}`,
       note: 'The z-score counts standard deviations from the expected margin.',
@@ -625,7 +626,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Expected goals is not the chance of scoring',
-    body: 'Two shots worth 0.5 each give 1.0 expected goals. That does not mean a goal is certain. The chance of at least one goal is 1 − 0.5 × 0.5 = 0.75. Adding chances counts goals on average; it does not give the chance that something happens.',
+    body: 'Two shots worth 0.5 each give 1.0 expected goals. That does not mean a goal is certain. Both shots miss with chance 0.5 × 0.5 = 0.25. So the chance of at least one goal is 1 − 0.25 = 0.75.',
     art: twoShotTreeArt,
     compare: {
       cols: [
@@ -651,7 +652,7 @@ const U9: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Scoring models in four lines',
-    body: 'Expected goals is the sum of the shot chances. The Poisson model gives the chance of exactly k goals, and P(0) = e^(−λ). Independent teams multiply, so 0–0 is one zero chance times the other. A point spread is an expected margin, and the normal curve with a z-score tells you how often a margin is beaten.',
+    body: 'Expected goals is the sum of the shot chances. The Poisson model gives the chance of exactly k goals. For a 0–0 match, multiply the two chances of zero. For winning margins, use a z-score and the normal curve.',
     compare: {
       cols: [
         { title: 'Low scores', lines: ['Count goals.', 'Use the Poisson model.', 'Needs the average λ.'], tone: 'accent' },
@@ -768,7 +769,7 @@ const U10: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Regression to the mean',
-    body: 'An extreme early result is usually followed by one closer to average. This is called regression to the mean. Nothing causes it: no slump, no pressure. The extreme result had a lot of luck in it, and that much luck is unlikely to come again.',
+    body: 'An extreme early result is usually followed by one closer to average. This is called regression to the mean. It is not a slump. The extreme result had a lot of luck in it, and that much luck rarely comes twice.',
     art: regressionArt,
     why: 'To be far above average you usually need both skill and good luck at once. The skill carries on into the next stretch of games, but the good luck is no more likely than bad luck, so the next result tends to sit lower.',
     alt: { title: 'Look at the worst teams too', text: 'Regression works in both directions. The teams with the worst early records usually improve, even if they change nothing. Their terrible start was partly bad luck. People often give the credit to a new coach or a team talk, when chance alone explains it.' },
@@ -881,7 +882,7 @@ const U10: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Luck versus skill in four lines',
-    body: 'Small samples wobble, so trust big ones. The standard error √(p(1 − p) ÷ n) measures the wobble, and about 2 standard errors each way is the range of luck. Extreme results regress to the mean with no cause. Compare fairly: enough attempts, the same conditions, and totals combined before dividing.',
+    body: 'Small samples wobble, so trust big ones. The standard error measures the wobble. Luck alone usually stays within 2 standard errors. Extreme results drift back toward the mean. Compare players fairly: enough attempts and the same conditions.',
     compare: {
       cols: [
         { title: 'Skill', lines: ['Carries on next time.', 'Shows up in big samples.'], tone: 'accent' },

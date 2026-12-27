@@ -1,5 +1,220 @@
-import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, areaModel, flow, fractionBar, numberLine, plotGrid, tape } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, boxLabel, circle, dot, flow, head, line, numberLine, path, polygon, rect, text } from '../slideArt';
+
+// ── drawings local to this deck ────────────────────────────────────────────
+
+/** Rows of equal boxes. `hot` tints the first few, `ring` circles equal groups, `ghost` adds dashed boxes that are missing. */
+function boxRows(
+  rows: { label: string; boxes: number; color?: string; each?: string; hot?: number; hotColor?: string; ring?: number; ghost?: number; end?: string }[],
+  o: { title?: string; caption?: string; alt: string; note?: string },
+): SlideArt {
+  const most = Math.max(...rows.map((r) => r.boxes + (r.ghost ?? 0)));
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 7.6;
+  const room = W - x0 - 14 - Math.max(...rows.map((r) => (r.end ? r.end.length * 7.6 + 6 : 0)));
+  const GAP = 9;
+  const gaps = Math.max(...rows.map((r) => (r.ring ? Math.ceil((r.boxes + (r.ghost ?? 0)) / r.ring) * GAP : 0)));
+  const bw = Math.min(44, (room - gaps) / most);
+  const step = rows.length > 2 ? 58 : 72;
+  const y0 = 130 - ((rows.length - 1) * step) / 2;
+  let b = o.title ? text(W / 2, 30, o.title, { size: 14, fill: VIO }) : '';
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const col = r.color ?? (i ? SKY : AMB);
+    b += text(x0 - 10, y + 5, r.label, { size: 13, fill: col, anchor: 'end' });
+    const all = r.boxes + (r.ghost ?? 0);
+    const X = (n: number) => x0 + n * bw + (r.ring ? Math.floor(n / r.ring) * GAP : 0);
+    for (let n = 0; n < all; n++) {
+      const c = r.hot !== undefined && n < r.hot ? (r.hotColor ?? ROSE) : col;
+      const x = X(n);
+      b += n < r.boxes
+        ? rect(x + 2, y - 17, bw - 4, 34, c, `${c}44`, 2, 4)
+        : `<g stroke-dasharray="4 4">${rect(x + 2, y - 17, bw - 4, 34, ROSE, 'none', 2, 4)}</g>`;
+      if (r.each && n < r.boxes) b += text(x + bw / 2, y + 5, r.each, { size: 13, fill: c });
+    }
+    if (r.ring) for (let g = 0; g < all / r.ring; g++) b += rect(X(g * r.ring) - 2, y - 23, r.ring * bw + 4, 46, INK, 'none', 1.8, 9);
+    if (r.end) b += text(X(all) + 8, y + 5, r.end, { size: 13, fill: col, anchor: 'start' });
+  });
+  if (o.note) b += text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Bars of one length, each cut into equal parts: the same amount seen in different pieces. */
+function strips(
+  rows: { label: string; parts: number; each?: string; hot?: number; color?: string; hotColor?: string }[],
+  o: { title?: string; caption?: string; alt: string; note?: string },
+): SlideArt {
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 7.6;
+  const wide = W - x0 - 14;
+  const step = rows.length > 2 ? 56 : 68;
+  const y0 = 128 - ((rows.length - 1) * step) / 2;
+  let b = o.title ? text(W / 2, 30, o.title, { size: 14, fill: VIO }) : '';
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const col = r.color ?? [SKY, AMB, EMR][i % 3];
+    const bw = wide / r.parts;
+    b += text(x0 - 10, y + 5, r.label, { size: 13, fill: col, anchor: 'end' });
+    for (let n = 0; n < r.parts; n++) {
+      const c = r.hot !== undefined && n < r.hot ? (r.hotColor ?? ROSE) : col;
+      b += rect(x0 + n * bw, y - 19, bw, 38, c, `${c}${r.hot !== undefined && n < r.hot ? '66' : '2e'}`, 2, bw < 14 ? 1 : 4);
+      if (r.each) b += boxLabel(x0 + (n + 0.5) * bw, y, r.each, bw + 4, { size: 13, fill: r.hot !== undefined && n < r.hot ? INK : c });
+    }
+  });
+  if (o.note) b += text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Digits in place-value columns. `hot` shades columns, `ghost` marks a digit that was filled in, `rule` draws the line above the last row. */
+function columns(
+  rows: string[][],
+  o: { title: string; alt: string; caption?: string; note?: string; heads?: string[]; op?: string; hot?: number[]; ghost?: [number, number][]; rule?: boolean; color?: string; carry?: [number, string] },
+): SlideArt {
+  const cw = o.heads ? 66 : 46, n = rows[0].length, x0 = (W - n * cw) / 2, y0 = 92, rh = 44;
+  let b = text(W / 2, 28, o.title, { size: 14, fill: VIO });
+  for (const h of o.hot ?? []) b += rect(x0 + h * cw + 4, y0 - 30, cw - 8, rows.length * rh + 4, o.color ?? AMB, `${o.color ?? AMB}33`, 1.8, 8);
+  (o.heads ?? []).forEach((h, i) => { b += text(x0 + (i + 0.5) * cw, y0 - 38, h, { size: 11.5 }); });
+  rows.forEach((r, i) => {
+    const y = y0 + i * rh + 6;
+    const last = o.rule && i === rows.length - 1;
+    r.forEach((d, j) => { b += text(x0 + (j + 0.5) * cw, y, d, { size: 28, fill: (o.ghost ?? []).some(([a, c]) => a === i && c === j) ? ROSE : last ? EMR : INK }); });
+    if (last) b += line(x0 - 26, y - 32, x0 + n * cw + 4, y - 32, INK, 2.4);
+    if (o.op && i === rows.length - (o.rule ? 2 : 1)) b += text(x0 - 14, y, o.op, { size: 26 });
+  });
+  if (o.carry) b += text(x0 + (o.carry[0] + 0.5) * cw, y0 - 36, `carried ${o.carry[1]}`, { size: 13, fill: ROSE });
+  if (o.note) b += text(W / 2, 240, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** A 1 by 1 square cut into 100 small squares, with a block `w` tenths wide and `h` tenths tall filled in. */
+function unitSquare(w: number, h: number, o: { title: string; alt: string; caption?: string; side: string[] }): SlideArt {
+  const c = 19, x0 = 66, y0 = 58;
+  let b = text(W / 2, 28, o.title, { size: 14, fill: VIO });
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) {
+    const on = i < w && j < h;
+    b += rect(x0 + i * c, y0 + j * c, c, c, on ? AMB : SKY, on ? `${AMB}88` : `${SKY}14`, on ? 1.8 : 1, 0);
+  }
+  b += text(x0 + (w * c) / 2, y0 - 8, `0.${w}`, { size: 14, fill: AMB }) + text(x0 - 8, y0 + (h * c) / 2 + 5, `0.${h}`, { size: 14, fill: AMB, anchor: 'end' });
+  o.side.forEach((t, i) => { b += text(274, 104 + i * 26, t, { size: 13, anchor: 'start', fill: i === o.side.length - 1 ? AMB : INK }); });
+  return art(o.alt, b, o.caption);
+}
+
+/** Skip-counting by two numbers along one line until they meet. */
+function hops(a: number, c: number, meet: number, o: { title: string; alt: string; caption?: string }): SlideArt {
+  const y = 140, x0 = 60, X = (v: number) => x0 + (v / meet) * (W - x0 - 30);
+  let b = text(W / 2, 28, o.title, { size: 14, fill: VIO }) + line(x0 - 8, y, W - 20, y, INK, 2);
+  for (let v = 0; v <= meet; v++) b += line(X(v), y - 4, X(v), y + 4, INK, 1.4, undefined, 0.6);
+  const run = (s: number, col: string, up: number) => {
+    for (let v = 0; v < meet; v += s) {
+      b += path(`M ${X(v).toFixed(1)} ${y - up * 6} Q ${((X(v) + X(v + s)) / 2).toFixed(1)} ${y - up * 74} ${X(v + s).toFixed(1)} ${y - up * 6}`, col, 2.6);
+      if (v + s < meet) b += text(X(v + s), y + (up > 0 ? 20 : -10), String(v + s), { size: 13, fill: col });
+    }
+    b += text(24, y - up * 34 + 4, `by ${s}s`, { size: 13, fill: col });
+  };
+  run(a, SKY, 1); run(c, EMR, -1);
+  b += circle(X(meet), y, 8, ROSE, ROSE, 2) + text(X(meet) - 6, 232, `both land on ${meet}`, { size: 14, fill: ROSE, anchor: 'end' }) + line(X(meet), y + 14, X(meet), 224, ROSE, 1.8, '4 4');
+  return art(o.alt, b, o.caption);
+}
+
+type Pt = { x: number; y: number; label?: string; color?: string; at?: 'up' | 'down' | 'left' | 'right' };
+/** A coordinate grid with square units, points labeled clear of the lines, and marked trips between them. */
+function plane(
+  r: { x: [number, number]; y: [number, number] },
+  pts: Pt[],
+  o: { title: string; alt: string; caption?: string; trips?: { from: [number, number]; to: [number, number]; label?: string; color?: string; at?: 'up' | 'down' | 'left' | 'right'; dash?: boolean; arrow?: boolean }[]; fill?: boolean; words?: { x: number; y: number; t: string; color?: string; size?: number }[]; noTicks?: boolean },
+): SlideArt {
+  const u = Math.min(340 / (r.x[1] - r.x[0]), 206 / (r.y[1] - r.y[0]));
+  const x0 = (W - u * (r.x[1] - r.x[0])) / 2, y1 = 240;
+  const X = (v: number) => x0 + (v - r.x[0]) * u, Y = (v: number) => y1 - (v - r.y[0]) * u;
+  let b = text(W / 2, 20, o.title, { size: 14, fill: VIO });
+  for (let v = r.x[0]; v <= r.x[1]; v++) b += line(X(v), Y(r.y[0]), X(v), Y(r.y[1]), INK, 1, undefined, 0.16);
+  for (let v = r.y[0]; v <= r.y[1]; v++) b += line(X(r.x[0]), Y(v), X(r.x[1]), Y(v), INK, 1, undefined, 0.16);
+  b += line(X(r.x[0]), Y(0), X(r.x[1]), Y(0), INK, 2) + line(X(0), Y(r.y[0]), X(0), Y(r.y[1]), INK, 2);
+  const s = (v: number) => String(v).replace('-', '−');
+  const every = u < 17 ? 2 : 1;
+  if (!o.noTicks) {
+    for (let v = r.x[0]; v <= r.x[1]; v++) if (v && v % every === 0) b += text(X(v), Y(0) + 14, s(v), { size: 11.5, op: 0.8 });
+    for (let v = r.y[0]; v <= r.y[1]; v++) if (v && v % every === 0 && !(o.trips ?? []).some((t) => t.from[1] === v && t.to[1] === v && Math.min(t.from[0], t.to[0]) <= 0 && Math.max(t.from[0], t.to[0]) >= 0)) b += text(X(0) - 6, Y(v) + 4, s(v), { size: 11.5, op: 0.8, anchor: 'end' });
+  }
+  if (o.fill) b += polygon(pts.map((p) => [X(p.x), Y(p.y)] as [number, number]), AMB, `${AMB}2e`, 2.6);
+  const put = (x: number, y: number, t: string, c: string, at: string, g: number) =>
+    at === 'left' ? text(x - g, y + 5, t, { size: 13, fill: c, anchor: 'end' }) : at === 'right' ? text(x + g, y + 5, t, { size: 13, fill: c, anchor: 'start' }) : text(x, at === 'up' ? y - g : y + g + 9, t, { size: 13, fill: c });
+  for (const t of o.trips ?? []) {
+    const c = t.color ?? AMB, p = [X(t.from[0]), Y(t.from[1]), X(t.to[0]), Y(t.to[1])] as const;
+    b += t.arrow ? arrow(p[0], p[1], p[2], p[3], c, 3) : line(p[0], p[1], p[2], p[3], c, 3, t.dash ? '6 5' : undefined);
+    if (t.label) b += put((p[0] + p[2]) / 2, (p[1] + p[3]) / 2, t.label, c, t.at ?? 'up', 9);
+  }
+  for (const p of pts) {
+    b += dot(X(p.x), Y(p.y), 5.5, p.color ?? AMB);
+    if (p.label) b += put(X(p.x), Y(p.y), p.label, p.color ?? AMB, p.at ?? 'up', 10);
+  }
+  for (const w of o.words ?? []) b += text(X(w.x), Y(w.y) + 5, w.t, { size: w.size ?? 14, fill: w.color ?? INK });
+  return art(o.alt, b, o.caption);
+}
+
+/** Keep, change, flip on real numbers: a/b ÷ c/d turned into a/b × d/c. */
+function keepChangeFlip(a: number, b0: number, c: number, d: number, result: string, alt: string): SlideArt {
+  const fr = (x: number, y: number, t: number, z: number, col: string) => text(x, y - 8, String(t), { size: 26, fill: col }) + line(x - 15, y, x + 15, y, col, 2.4) + text(x, y + 25, String(z), { size: 26, fill: col });
+  const xs = [90, 200, 310];
+  let b = fr(xs[0], 56, a, b0, SKY) + text(xs[1], 64, '÷', { size: 28, fill: AMB }) + fr(xs[2], 56, c, d, EMR);
+  ['keep', 'change', 'flip'].forEach((w, i) => { const col = [SKY, AMB, EMR][i]; b += arrow(xs[i], 92, xs[i], 146, col, 2.4) + text(xs[i] + 10, 124, w, { size: 14, fill: col, anchor: 'start' }); });
+  b += fr(xs[0], 184, a, b0, SKY) + text(xs[1], 192, '×', { size: 28, fill: AMB }) + fr(xs[2], 184, d, c, EMR) + text(W / 2, 246, result, { size: 14 });
+  return art(alt, b, 'Only the second fraction turns upside down.');
+}
+
+/** Long division written out. Each line ends under the digit column `end`. */
+function longDiv(divisor: string, dividend: string, quotient: string, lines: { t: string; end: number; rule?: boolean; note: string }[], alt: string, caption?: string): SlideArt {
+  const cw = 24, x0 = 96, X = (i: number) => x0 + (i + 0.5) * cw, rh = Math.min(31, 178 / lines.length);
+  let b = '';
+  [...quotient].forEach((q, i) => { b += text(X(dividend.length - quotient.length + i), 32, q, { size: 22, fill: EMR }); });
+  b += line(x0 - 4, 40, x0 + dividend.length * cw + 6, 40, INK, 2.4) + path(`M ${x0 - 4} 40 Q ${x0 + 4} 54 ${x0 - 6} 68`, INK, 2.4) + text(x0 - 14, 62, divisor, { size: 22, fill: AMB, anchor: 'end' });
+  [...dividend].forEach((q, i) => { b += text(X(i), 62, q, { size: 22 }); });
+  b += text(196, 32, 'answer goes on top', { size: 12.5, fill: EMR, anchor: 'start' });
+  lines.forEach((l, k) => {
+    const y = 62 + (k + 1) * rh;
+    [...l.t].reverse().forEach((q, i) => { b += text(X(l.end - i), y, q, { size: 20, fill: l.rule ? ROSE : INK }); });
+    if (l.rule) b += line(X(l.end - l.t.length + 1) - 10, y + 5, X(l.end) + 10, y + 5, INK, 1.8);
+    b += text(196, y - 1, l.note, { size: 12.5, fill: l.rule ? ROSE : INK, anchor: 'start' });
+  });
+  return art(alt, b, caption);
+}
+
+/** A number and its mirror image, with the distance to zero marked on both sides, or one flip across zero. */
+function mirror(n: number, o: { title: string; alt: string; caption?: string; mode?: 'steps' | 'flip' | 'twice' }): SlideArt {
+  const y = 156, hi = n + 2, X = (v: number) => W / 2 + (v / hi) * 160;
+  let b = text(W / 2, 28, o.title, { size: 14, fill: VIO }) + arrow(W / 2, y, 380, y) + arrow(W / 2, y, 20, y);
+  for (let v = 1 - hi; v < hi; v++) b += line(X(v), y - 5, X(v), y + 5, INK, 1.5, undefined, 0.6) + (v && Math.abs(v) !== n ? '' : text(X(v), y + 26, String(v).replace('-', '−'), { size: 16, fill: v < 0 ? ROSE : v ? EMR : VIO }));
+  b += line(W / 2, 60, W / 2, y + 8, VIO, 2, '5 5');
+  if (!o.mode || o.mode === 'steps') {
+    b += line(X(-n), y, X(0), y, ROSE, 5) + line(X(0), y, X(n), y, EMR, 5);
+    b += text((X(-n) + X(0)) / 2, y - 18, `${n} steps`, { size: 14, fill: ROSE }) + text((X(0) + X(n)) / 2, y - 18, `${n} steps`, { size: 14, fill: EMR });
+  } else {
+    const hop = (from: number, to: number, h: number, col: string, label: string, ly: number) => path(`M ${X(from).toFixed(1)} ${y - 9} Q ${W / 2} ${y - h} ${X(to).toFixed(1)} ${y - 9}`, col, 2.6) + head(W / 2 + (X(to) - W / 2) * 0.86, y - 9 - h * 0.14, X(to), y - 9, col, 2.6, 10) + text(W / 2 + 8, ly, label, { size: 13, fill: col, anchor: 'start' });
+    if (o.mode === 'twice') b += hop(n, -n, 110, AMB, 'first flip', y - 66) + path(`M ${X(-n).toFixed(1)} ${y + 34} Q ${W / 2} ${y + 100} ${X(n).toFixed(1)} ${y + 34}`, SKY, 2.6) + head(X(n) - 14, y + 44, X(n), y + 34, SKY, 2.6, 10) + text(W / 2, y + 86, 'second flip', { size: 13, fill: SKY });
+    else b += hop(-n, n, 130, AMB, 'one flip', y - 76);
+  }
+  b += dot(X(-n), y, 6, ROSE) + dot(X(n), y, 6, EMR) + dot(X(0), y, 5, VIO);
+  return art(o.alt, b, o.caption);
+}
+
+/** Tenths and hundredths of the same square: the shaded part does not change. */
+function sameShade(): SlideArt {
+  let b = text(W / 2, 28, 'Same square, same shaded part', { size: 14, fill: VIO });
+  for (let i = 0; i < 10; i++) {
+    b += rect(30 + i * 15, 54, 15, 150, AMB, i < 4 ? `${AMB}88` : 'none', 1.6, 0);
+    for (let j = 0; j < 10; j++) b += rect(220 + i * 15, 54 + j * 15, 15, 15, SKY, i < 4 ? `${SKY}88` : 'none', 1.2, 0);
+  }
+  b += text(105, 228, '4 tenths = 0.4', { size: 14, fill: AMB }) + text(295, 228, '40 hundredths = 0.40', { size: 14, fill: SKY });
+  return art('Two equal squares. One is cut into 10 strips with 4 shaded. The other is cut into 100 small squares with 40 shaded. The shaded parts are the same size.', b, 'Cutting into smaller pieces does not change how much is shaded.');
+}
+
+/** Everything left of zero against everything right of it. */
+function signLine(): SlideArt {
+  let b = text(W / 2, 40, 'Zero is the dividing line', { size: 14, fill: VIO });
+  b += rect(20, 104, 180, 60, ROSE, `${ROSE}2a`, 0, 0) + rect(200, 104, 180, 60, EMR, `${EMR}2a`, 0, 0);
+  b += text(110, 94, 'every negative', { size: 14, fill: ROSE }) + text(290, 94, 'every positive', { size: 14, fill: EMR });
+  b += arrow(200, 134, 390, 134, EMR, 3) + arrow(200, 134, 10, 134, ROSE, 3) + dot(200, 134, 6, VIO) + text(200, 190, '0', { size: 16, fill: VIO });
+  b += dot(40, 134, 6, ROSE) + text(40, 190, '−100', { size: 14, fill: ROSE }) + dot(216, 134, 6, EMR) + text(222, 190, '1', { size: 14, fill: EMR });
+  return art('A number line with everything left of zero marked as negative and everything right of zero marked as positive. −100 is far to the left and 1 is just right of zero. Not to scale.', b, 'Not to scale. 1 is right of −100, so 1 is greater.');
+}
 
 // 6.NS — The Number System. 12–14 slides per lesson, ~3 short sentences each,
 // written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -15,13 +230,13 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Line up the points, always',
-      body: 'Before you add or subtract, stack the numbers so the decimal points sit in one straight column. That keeps tenths with tenths and hundredths with hundredths. Lining up the LAST digits instead is how answers go wrong.',
+      body: 'Before you add or subtract, stack the numbers so the decimal points sit in one straight column. That puts tenths over tenths and hundredths over hundredths. The ends of the numbers do not have to line up.',
       formula: { tex: '\\text{align the decimal points, not the digits}', note: 'Almost every decimal mistake is a lining-up mistake.', parts: [{ sym: '\\text{point}', means: 'the anchor everything else lines up against', tone: 'accent' }, { sym: '\\text{last digit}', means: 'lining these up instead is the classic slip', tone: 'bad' }] },
-      art: flow([{ label: 'Stack the decimal points' }, { label: 'Pad the short one with zeros' }, { label: 'Bring the point straight down' }], { title: 'Three moves, zero mistakes', caption: 'Almost every decimal mistake is a lining-up mistake, not an arithmetic one.' }),
+      art: columns([['3', '.', '4', ''], ['1', '.', '2', '5']], { title: '3.4 over 1.25', hot: [1], heads: ['ones', '', 'tenths', 'hundredths'], note: '4 tenths is right above 2 tenths', alt: '3.4 written above 1.25 with the decimal points in one shaded column, tenths above tenths' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '\\begin{matrix} 3.5 \\\\ 0.42 \\end{matrix}', lines: ['Lined up the ends', 'Tenths over hundredths'], tone: 'bad' },
-          { title: 'Right', tex: '\\begin{matrix} 3.50 \\\\ 0.42 \\end{matrix}', lines: ['Points in one column', 'Like over like'], tone: 'ok' },
+          { title: 'Wrong', tex: '\\begin{array}{r} 3.4 \\\\ 1.25 \\end{array}', lines: ['Lined up the ends', 'Tenths over hundredths'], tone: 'bad' },
+          { title: 'Right', tex: '\\begin{array}{r} 3.40 \\\\ 1.25 \\end{array}', lines: ['Points in one column', 'Like over like'], tone: 'ok' },
         ],
         note: 'The decimal point is the anchor. Everything else lines up from there.',
       },
@@ -30,9 +245,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Zeros on the right are free',
-      body: 'You can add zeros to the right end of a decimal without changing it: 3.4 is exactly the same as 3.40. Pad both numbers to the same number of places. Now every column has a digit and nothing gets skipped.',
+      body: 'You can add zeros to the right end of a decimal without changing it: 0.4 is exactly the same as 0.40. So pad the shorter number with zeros. Then every column has a digit and nothing gets skipped.',
       formula: { tex: '0.4 = 0.40 = 0.400', note: 'Cutting the same amount into finer parts does not change how much there is.', parts: [{ sym: '0.4', means: 'four tenths of the whole', tone: 'accent' }, { sym: '0.40', means: 'forty hundredths, which is the same amount', tone: 'ok' }] },
-      art: fractionBar(10, 4, { label: '0.4', second: { parts: 100, shaded: 40, label: '0.40 — the same shading' }, title: '0.4 and 0.40 are the same amount', caption: 'Cutting the same shaded piece into finer parts does not change how much there is.' }),
+      art: sameShade(),
       table: {
         head: ['number', 'padded', 'same value?'],
         rows: [['0.5', '0.50', 'yes'], ['3', '3.00', 'yes'], ['0.05', '0.050', 'yes'], ['0.5', '0.05', 'NO']],
@@ -44,14 +259,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Bring the point straight down',
-      body: 'Once the points are lined up, add or subtract like normal whole numbers. Carry and borrow the usual way. Then drop the decimal point STRAIGHT down into your answer — it never wanders.',
+      body: 'Once the points are lined up, add or subtract like whole numbers, starting on the right. Carry and borrow the usual way. Then drop the decimal point straight down into your answer.',
       formula: { tex: '\\text{point in} \\to \\text{point out, same column}', note: 'Once the points are stacked, the answer point sits right below them.', parts: [{ sym: '\\text{same column}', means: 'the point never moves left or right', tone: 'accent' }, { sym: '\\text{straight down}', means: 'is the whole rule for adding decimals', tone: 'ok' }] },
-      art: flow([
-          { label: 'stack with points aligned' },
-          { label: 'pad with zeros' },
-          { label: 'add or subtract as usual' },
-          { label: 'drop the point straight down' },
-        ], { title: 'the decimal column routine', caption: 'The point never moves sideways — it falls straight into the answer.' }),
+      art: columns([['3', '.', '4', '0'], ['1', '.', '2', '5'], ['4', '.', '6', '5']], { title: '3.4 + 1.25', op: '+', rule: true, hot: [1], ghost: [[0, 3]], alt: '3.40 written above 1.25 with the decimal points in one shaded column. The answer 4.65 has its point in the same column.', caption: 'The point stays in the same column, all the way down.' }),
       why: 'The decimal point marks the spot where whole amounts end and parts begin. Adding never changes the size of a place: tenths plus tenths are still tenths. So the line between the ones and the tenths stays where it is, and the answer\'s point goes right below the others.',
     },
     {
@@ -147,8 +357,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: lining up the last digits',
-      body: 'Stacking 3.4 over 1.25 by their LAST digits adds tenths to hundredths — total nonsense. Always line up the decimal POINTS, not the ends of the numbers. Pad with zeros so every column matches.',
-      art: flow([{ label: '3.4 + 1.25', color: SKY }, { label: 'Points align, not the ends', color: EMR }, { label: 'Write 3.40, then add', color: VIO }], { title: 'The point is the anchor' }),
+      body: 'Stacking 3.4 over 1.25 by their last digits puts tenths over hundredths, and those are different sizes. Always line up the decimal points. Pad with a zero so every column matches.',
+      art: columns([['', '3', '.', '4'], ['1', '.', '2', '5']], { title: 'Lined up by the ends: wrong', hot: [3], color: ROSE, note: '4 tenths is sitting over 5 hundredths', alt: '3.4 written above 1.25 so that the last digits line up. The decimal points are in different columns.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '1.25 + 0.34 = 1.59', lines: ['Lined up the ends', 'Read 3.4 as 0.34'], tone: 'bad' },
@@ -187,8 +397,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiply first, point later',
-      body: 'To multiply decimals, ignore the points and multiply the whole numbers. Then count the decimal places in BOTH factors and add them up. Your answer gets exactly that many decimal places.',
-      art: flow([{ label: 'Ignore the points and multiply' }, { label: 'Count decimal places in BOTH factors' }, { label: 'Put that many into the answer' }], { title: 'Digits first, point second' }),
+      body: 'A decimal place is a digit after the point. To multiply decimals, first ignore the points and multiply the whole numbers. Then count the decimal places in BOTH numbers. Your answer gets that many.',
+      art: flow([{ label: '4 × 3 = 12' }, { label: '1 place + 1 place = 2 places' }, { label: '12 becomes 0.12' }], { title: '0.4 × 0.3, step by step', alt: 'Three steps for 0.4 times 0.3: 4 times 3 is 12, one place plus one place is two places, and 12 becomes 0.12' }),
       formula: {
         tex: '0.4 \\times 0.3 = 0.12',
         note: 'Do 4 × 3 = 12 first, then put back as many decimal places as went in.',
@@ -202,21 +412,16 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Why counting places works',
-      body: 'A number like 0.6 is really 6 tenths, and 0.4 is 4 tenths. Tenths times tenths makes hundredths — that\'s two places. Every decimal place in a factor shifts the answer one more place.',
+      body: '0.6 is 6 tenths, and 0.4 is 4 tenths. Tenths times tenths makes hundredths, and hundredths need two decimal places. That is why one place plus one place gives two places.',
       formula: { tex: '0.6 \\times 0.4 = 0.24', note: 'Tenths times tenths gives hundredths. That is the whole rule.', parts: [{ sym: '\\text{one place}', means: 'each factor contributes its own places', tone: 'accent' }, { sym: '\\text{two places}', means: 'the answer carries the total of both', tone: 'ok' }] },
-      art: areaModel(
-        [{ label: '0.4', w: 4 }, { label: '', w: 6 }],
-        [{ label: '0.3', h: 3 }, { label: '', h: 7 }],
-        [['0.12', ''], ['', '']],
-        { title: 'a unit square cut into hundredths', total: '12 little squares out of 100', caption: 'Tenths across times tenths down makes hundredths — that is where the places come from.' },
-      ),
-      why: 'Picture a square cut into 10 strips one way and 10 strips the other way, giving 100 little squares. A rectangle 0.4 wide and 0.3 tall covers 4 × 3 = 12 of them. Each little square is one hundredth, so the area is 12 hundredths, or 0.12.',
+      art: unitSquare(6, 4, { title: '0.6 × 0.4', side: ['100 small', 'squares in all', '24 are filled:', '0.24'], alt: 'A square cut into 100 small squares. A block 6 wide and 4 tall is filled, which is 24 small squares.', caption: '6 across times 4 down is 24 hundredths.' }),
+      why: 'Picture a square cut into 10 strips one way and 10 strips the other way, giving 100 little squares. A rectangle 0.6 wide and 0.4 tall covers 6 × 4 = 24 of them. Each little square is one hundredth, so the area is 24 hundredths, or 0.24.',
     },
     {
       kind: 'concept',
       head: 'Dividing? Slide both points',
-      body: 'You\'re not allowed to be confused by a decimal divisor — so get rid of it! Move the decimal point right until the divisor is a whole number, and move the dividend\'s point the SAME number of spots. 4.8 ÷ 0.6 becomes 48 ÷ 6, which is easy.',
-      art: flow([{ label: 'Move the divisor\'s point to the end', color: SKY }, { label: 'Slide the other one the same way', color: AMB }, { label: 'Now divide as usual', color: EMR }], { title: 'Both points move together' }),
+      body: 'Dividing by a decimal is hard, so make it a whole number first. Slide the point of the number you divide by all the way right. Then slide the other point the SAME number of places. 1.44 ÷ 0.4 becomes 14.4 ÷ 4.',
+      art: flow([{ label: '1.44 ÷ 0.4', color: SKY }, { label: 'multiply both by 10', color: AMB }, { label: '14.4 ÷ 4', color: EMR }, { label: 'both equal 3.6', color: VIO }], { title: 'Both points move together', alt: '1.44 divided by 0.4 becomes 14.4 divided by 4 when both numbers are multiplied by 10. Both equal 3.6.' }),
       steps: {
       steps: [
         { tex: '1.44 \\div 0.4', text: 'Dividing by a decimal is awkward. We will turn this into an easier problem that has exactly the same answer.' },
@@ -230,7 +435,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Estimate to place the point',
       body: 'Before computing, round and guess: 1.2 × 3 is about 1 × 3 = 3, so expect an answer near 3. Estimates tell you whether the answer should be 0.36, 3.6, or 36. The digits come from multiplying; the point comes from thinking.',
-      formula: { tex: '0.6 \\times 0.4 \\approx \\text{less than } 0.6', note: 'Multiplying a positive number by a number between 0 and 1 makes it smaller.', parts: [{ sym: '< 1', means: 'a factor below one shrinks the other number', tone: 'accent' }, { sym: '\\text{estimate}', means: 'tells you roughly where the point belongs', tone: 'ok' }] },
+      formula: { tex: '1.2 \\times 3 \\approx 1 \\times 3 = 3', note: 'The wavy equals sign means "is about".', parts: [{ sym: '3.6', means: 'close to 3, so the point goes here', tone: 'ok' }, { sym: '0.36,\\ 36', means: 'nowhere near 3', tone: 'bad' }] },
       why: 'Rounding gives you a rough size to check against. The digits from multiplying can be perfect while the point is in the wrong spot. For 1.2 × 3, the digits are 36, and the estimate 1 × 3 = 3 tells you the answer is near 3, so it must be 3.6 and not 0.36 or 36.',
     },
     {
@@ -321,12 +526,12 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: counting only one factor',
-      body: 'In 0.6 × 0.4, some kids count one decimal place and write 2.4 — ten times too big! Count the places in BOTH factors and add them: 1 + 1 = 2 places, so 0.24. Both factors always vote.',
-      art: flow([{ label: '0.5 × 0.8', color: SKY }, { label: 'Two decimal places, not one', color: EMR }, { label: 'Answer is 0.40, not 4.0', color: ROSE }], { title: 'Count every factor' }),
+      body: 'In 0.6 × 0.4, some students count one decimal place and write 2.4, ten times too big! Count the places in BOTH numbers and add them: 1 + 1 = 2 places, so the answer is 0.24.',
+      art: unitSquare(6, 4, { title: 'Is 0.6 × 0.4 equal to 0.24 or 2.4?', side: ['0.24 is 24', 'small squares', '2.4 would need', '240 of them'], alt: 'One whole square cut into 100 small squares. A block 6 wide and 4 tall is filled, which is 24 small squares.', caption: '2.4 would be more than two whole squares. That cannot be right.' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '0.4 \\times 0.3 = 1.2', lines: ['Counted one place', 'Bigger than both'], tone: 'bad' },
-          { title: 'Right', tex: '0.4 \\times 0.3 = 0.12', lines: ['Counted both', 'Smaller than both'], tone: 'ok' },
+          { title: 'Wrong', tex: '0.6 \\times 0.4 = 2.4', lines: ['Counted one place', 'Bigger than both'], tone: 'bad' },
+          { title: 'Right', tex: '0.6 \\times 0.4 = 0.24', lines: ['Counted both', 'Smaller than both'], tone: 'ok' },
         ],
         note: 'Two numbers under 1 must make something smaller than either. That is your check.',
       },
@@ -366,14 +571,14 @@ export const NS_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'GCF, LCM & distributing',
       body: 'Today you will find the greatest common factor and least common multiple of two numbers. Then you\'ll use the GCF to rewrite sums in a slick factored form. These tools make big numbers break apart nicely.',
-      art: flow([{ label: 'GCF: the biggest shared splitter', color: SKY }, { label: 'LCM: the first shared landing', color: AMB }, { label: 'Use the GCF to factor', color: EMR }], { title: 'Two tools, opposite jobs' }),
+      art: flow([{ label: 'GCF: biggest number that divides both', color: SKY }, { label: 'LCM: first multiple they share', color: AMB }, { label: 'Use the GCF to factor', color: EMR }], { title: 'Two tools, opposite jobs' }),
     },
     {
       kind: 'concept',
       head: 'GCF: the biggest shared divider',
-      body: 'The Greatest Common Factor is the LARGEST number that divides evenly into both numbers. Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18 — the biggest one on both lists is 6.',
+      body: 'A factor of a number divides it with nothing left over. The Greatest Common Factor (GCF) is the LARGEST factor that two numbers share. For 12 and 18 it is 6: 12 is two 6s and 18 is three 6s.',
       formula: { tex: '\\gcd(a, b) = \\text{largest number dividing both}', note: 'The biggest block size that fits into both numbers exactly.', parts: [{ sym: '\\text{largest}', means: 'not just any common factor, the biggest one', tone: 'accent' }, { sym: '\\text{both}', means: 'it has to divide each number with no remainder', tone: 'ok' }] },
-      art: tape([{ label: '12', boxes: 2, each: '6', color: SKY }, { label: '18', boxes: 3, each: '6', color: EMR }], { total: 'both split into 6s: GCF is 6', title: 'The largest piece that fits both', caption: 'A GCF is the biggest block size that divides both numbers with nothing left over.' }),
+      art: boxRows([{ label: '12', boxes: 2, each: '6', color: SKY, end: '= 12' }, { label: '18', boxes: 3, each: '6', color: EMR, end: '= 18' }], { title: 'Blocks of 6 build both numbers', alt: '12 built from 2 blocks of 6, above 18 built from 3 blocks of 6', caption: 'No block bigger than 6 fits both exactly.' }),
       table: {
         head: ['', 'factors', 'shared'],
         rows: [['12', '1, 2, 3, 4, 6, 12', ''], ['18', '1, 2, 3, 6, 9, 18', ''], ['GCF', '', '6']],
@@ -385,9 +590,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'LCM: the smallest shared target',
-      body: 'The Least Common Multiple is the SMALLEST number that both numbers divide into. List multiples of the bigger number and stop at the first one the smaller number also hits. For 4 and 6: multiples of 6 are 6, 12 … and 12 works for 4 too.',
+      body: 'The multiples of 4 are 4, 8, 12 and so on. The Least Common Multiple (LCM) is the SMALLEST number on both lists of multiples. Count by 4s and by 6s, and the first number they share is 12.',
       formula: { tex: '\\text{lcm}(a, b) = \\text{first number both reach}', note: 'Skip-count by each and the first place they meet is the LCM.', parts: [{ sym: '\\text{first}', means: 'the smallest number both counts land on', tone: 'accent' }, { sym: '\\text{both reach}', means: 'it must be a multiple of each number', tone: 'ok' }] },
-      art: numberLine(0, 24, [{ at: 4, label: '4s', color: SKY }, { at: 8, color: SKY }, { at: 12, label: 'both!', color: VIO }, { at: 6, label: '6s', color: EMR }, { at: 18, color: EMR }], { title: 'The first place two skip-counts meet', caption: 'Count by fours and by sixes. Twelve is the first number both land on.' }),
+      art: hops(4, 6, 12, { title: 'Count by 4s and by 6s', alt: 'Jumps of 4 above a number line land on 4, 8 and 12. Jumps of 6 below it land on 6 and 12. Both land on 12.' }),
       table: {
         head: ['', 'multiples', 'first match'],
         rows: [['4', '4, 8, 12, 16, 20', ''], ['6', '6, 12, 18, 24', ''], ['LCM', '', '12']],
@@ -399,12 +604,12 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Which way does it point?',
-      body: 'GCF divides INTO your numbers, so it\'s always smaller than (or equal to) them. LCM is what your numbers divide INTO, so it\'s always bigger than (or equal to) them. If your "GCF of 4 and 6" comes out as 12, you found the LCM instead.',
-      art: flow([{ label: 'GCF: smaller, splits things up', color: SKY }, { label: 'LCM: bigger, lines things up', color: EMR }, { label: 'Ask: am I cutting or repeating?', color: VIO }], { title: 'Two tools, opposite directions' }),
+      body: 'A GCF divides the two numbers, so it is never bigger than either one. An LCM is reached by counting up, so it is never smaller than either one. For 4 and 6, the GCF is 2 and the LCM is 12.',
+      art: numberLine(0, 12, [{ at: 2, label: 'GCF', color: AMB }, { at: 4, label: '4', color: SKY }, { at: 6, label: '6', color: SKY }, { at: 12, label: 'LCM', color: EMR }], { step: 2, title: 'GCF and LCM of 4 and 6', alt: 'A number line with the GCF at 2, the numbers 4 and 6, and the LCM at 12', caption: 'The GCF is on the small side. The LCM is on the big side.' }),
       compare: {
         cols: [
-          { title: 'GCF — divides IN', tex: '\\le \\text{both}', lines: ['Never bigger than either', 'Splitting into groups'], tone: 'accent' },
-          { title: 'LCM — multiplies OUT', tex: '\\ge \\text{both}', lines: ['Never smaller than either', 'Events lining up'], tone: 'ok' },
+          { title: 'GCF divides in', tex: '\\le \\text{both}', lines: ['Never bigger than either', 'Splitting into groups'], tone: 'accent' },
+          { title: 'LCM multiplies out', tex: '\\ge \\text{both}', lines: ['Never smaller than either', 'Events lining up'], tone: 'ok' },
         ],
         note: 'GCF shrinks, LCM grows. If your answer went the wrong way, you used the wrong one.',
       },
@@ -413,9 +618,10 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Distribute with the GCF',
-      body: 'You can pull the GCF out of a sum like a common ingredient. Since 18 = 6 × 3 and 24 = 6 × 4, you can write 18 + 24 = 6(3 + 4). That\'s the distributive property running in reverse — factoring!',
-      formula: { tex: '18 + 24 = 6(3 + 4)', note: 'Pull the shared factor out front and the sum becomes a product.', parts: [{ sym: '6', means: 'the greatest common factor of both numbers', tone: 'accent' }, { sym: '(3 + 4)', means: 'what is left when each is divided by six', tone: 'ok' }] },
-      art: areaModel([{ label: '3', w: 2 }, { label: '4', w: 2 }], [{ label: '6', h: 1 }], [['18', '24']], { title: '18 + 24 = 6(3 + 4)', total: 'Pull the shared 6 out front', caption: 'Both numbers are built from sixes, so the six becomes the height of one wide box.' }),
+      body: 'You can pull the GCF out of a sum. Since 12 is 6 × 2 and 18 is 6 × 3, you can write 12 + 18 as 6(2 + 3), which means 6 times the sum 2 + 3. This is called factoring.',
+      why: 'Multiplying spreads over adding: 6(2 + 3) means 6 groups of 2 plus 6 groups of 3, which is 12 + 18. Factoring just runs that backwards. Picture a rectangle 6 tall made of a part 2 wide and a part 3 wide. Its area is the same however you count it.',
+      formula: { tex: '12 + 18 = 6(2 + 3)', note: 'Pull the shared factor out front and the sum becomes a product.', parts: [{ sym: '6', means: 'the greatest common factor of both numbers', tone: 'accent' }, { sym: '(2 + 3)', means: 'what is left when each is divided by six', tone: 'ok' }] },
+      art: areaModel([{ label: '2', w: 2 }, { label: '3', w: 3 }], [{ label: '6', h: 1 }], [['12', '18']], { title: '12 + 18 = 6(2 + 3)', total: '6 tall and 2 + 3 wide', alt: 'A rectangle 6 tall cut into a part 2 wide with area 12 and a part 3 wide with area 18', caption: 'Both parts are 6 tall, so together they make one box.' }),
       steps: {
       steps: [
         { tex: '12 + 18', text: 'Look for the biggest number that divides both terms. Pulling out the greatest one leaves the smallest numbers inside the brackets.' },
@@ -424,7 +630,6 @@ export const NS_SLIDES: SlideBank = {
         { tex: '6(2 + 3)', text: 'Pull the 6 outside the brackets, using the distributive property backwards. Check: 6 × 5 = 30 and 12 + 18 = 30.' },
       ], answer: '6(2 + 3)',
     },
-      why: 'Multiplying spreads over adding: 6(3 + 4) means 6 groups of 3 plus 6 groups of 4, which is 18 + 24. Factoring just runs that backwards. Picture a rectangle 6 tall made of a part 3 wide and a part 4 wide; its area is the same however you count it.',
     },
     {
       kind: 'example',
@@ -468,6 +673,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'LCM of 3 and 5',
       body: 'These numbers share no factors except 1. Does that give a shortcut for finding the LCM?',
+      art: hops(3, 5, 15, { title: 'Count by 3s and by 5s', alt: 'Jumps of 3 above a number line land on 3, 6, 9, 12 and 15. Jumps of 5 below it land on 5, 10 and 15. Both land on 15.' }),
       steps: {
       steps: [
         { tex: '3, 6, 9, 12, 15', text: 'Skip-count by 3 to list its multiples. We keep going until we know where the two lists must meet.' },
@@ -546,13 +752,13 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Meet the negative numbers',
-      body: 'Today you will work with integers — positive AND negative whole numbers. You\'ll compare them on a number line and measure their distance from zero with absolute value. Below zero is a real place, and you\'re about to map it.',
+      body: 'Today you will work with integers — positive and negative whole numbers, and zero. You\'ll compare them on a number line and measure their distance from zero with absolute value. Below zero is a real place, and you\'re about to map it.',
       art: flow([{ label: 'Zero is the middle', color: SKY }, { label: 'Further right is bigger', color: AMB }, { label: 'Absolute value measures distance', color: EMR }], { title: 'Life below zero' }),
     },
     {
       kind: 'concept',
       head: 'Negatives live below zero',
-      body: 'Negative numbers describe things below a starting point: owing $5 is −5 dollars, a submarine 30 feet down is at −30 feet, and 4 degrees below freezing is −4°C. The minus sign means "on the other side of zero". Zero itself is neither positive nor negative.',
+      body: 'Negative numbers describe things below a starting point. Owing $3 is −3 dollars, and 3 degrees below zero is −3°. The minus sign means "on the other side of zero". Zero itself is neither positive nor negative.',
       formula: { tex: '-n < 0 < n \\ \\text{for } n > 0', note: 'Zero is the middle of the line, not the end of it.', parts: [{ sym: '-n', means: 'the mirror of n, sitting left of zero', tone: 'accent' }, { sym: '0', means: 'neither positive nor negative, the dividing point', tone: 'ok' }] },
       art: numberLine(-5, 5, [
           { at: -3, label: '−3', color: ROSE },
@@ -564,9 +770,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Right is always bigger',
-      body: 'On a number line, numbers grow as you move right and shrink as you move left. So 2 > −5 because 2 sits to the right. This rule never breaks — even deep in negative territory, −2 beats −7 because it\'s further right.',
+      body: 'On a number line, numbers grow as you move right and shrink as you move left. So −2 > −5, because −2 sits further right. The rule works everywhere, even when both numbers are negative.',
       formula: { tex: 'a < b \\iff a \\text{ lies left of } b', note: 'One rule covers the whole line, signs included.', parts: [{ sym: '\\text{left}', means: 'means smaller, whatever the digits look like', tone: 'accent' }, { sym: '\\text{right}', means: 'means bigger, all the way along', tone: 'ok' }] },
-      art: numberLine(-8, 4, [{ at: -5, label: '−5 is left', color: SKY }, { at: -2, label: '−2 is right', color: EMR }], { title: 'Further right always wins', caption: 'On a number line, bigger means further right — and −2 sits to the right of −5.' }),
+      art: numberLine(-8, 4, [{ at: -5, label: '−5', color: SKY }, { at: -2, label: '−2', color: EMR }], { title: 'Further right always wins', caption: 'On a number line, bigger means further right — and −2 sits to the right of −5.' }),
       compare: {
         cols: [
           { title: '−7 and −2', tex: '-7 < -2', lines: ['−7 is further left', 'So it is smaller'], tone: 'accent' },
@@ -582,7 +788,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'The absolute value |x| asks one question: how FAR is x from zero? Distance is never negative, so |−7| = 7 and |7| = 7 too. The bars strip away the direction and keep only the distance.',
       art: numberLine(-8, 8, [{ at: -7, label: '−7', color: SKY }, { at: 7, label: '7', color: EMR }], { span: { from: -7, to: 0, label: '|−7| = 7 steps' }, title: 'Distance has no sign', caption: 'Both −7 and 7 are seven steps from zero, so both have absolute value 7.' }),
       formula: {
-        tex: '|-7| = 7 \\qquad |7| = 7',
+        tex: '\\lvert{-7}\\rvert = 7 \\qquad |7| = 7',
         note: 'Distance is never negative — it does not care which side of zero you started.',
         parts: [
           { sym: '|\\ |', means: 'how FAR from zero, ignoring direction', tone: 'accent' },
@@ -598,7 +804,7 @@ export const NS_SLIDES: SlideBank = {
       steps: {
       steps: [
         { tex: '-7 \\to 0', text: 'Picture the number line and count the steps from −7 back to 0. Walking 1, 2, 3, 4, 5, 6, 7 takes seven steps.' },
-        { tex: '|-7| = 7', text: 'The bars ask only for the distance, not the direction. A distance is a count of steps, so it is positive: 7.' },
+        { tex: '\\lvert{-7}\\rvert = 7', text: 'The bars ask only for the distance, not the direction. A distance is a count of steps, so it is positive: 7.' },
         { tex: '|7| = 7', text: 'Check with the mirror number. 7 is also seven steps from zero, but on the other side, so both numbers share the answer 7.' },
       ], answer: '7',
     },
@@ -609,7 +815,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Which is greater, −5 or −2? Picture the number line, and remember that right means bigger.',
       steps: {
       steps: [
-        { tex: '-5\\ \\ -2\\ \\ 0', text: 'Picture the line. −5 is five steps left of zero and −2 is only two steps left, so −5 is further left.' },
+        { tex: '-5,\\ \\ -2,\\ \\ 0', text: 'Picture the line. −5 is five steps left of zero and −2 is only two steps left, so −5 is further left.' },
         { tex: '-5 < -2', text: 'Left means smaller on a number line, so −5 is the smaller number and −2 is the greater one.' },
         { tex: '\\text{owing } \\$5 \\text{ vs } \\$2', text: 'Check with money. Owing 5 dollars is worse than owing 2 dollars, so −2 leaves you better off. That agrees: −2 > −5.' },
       ], answer: '-2 > -5',
@@ -622,7 +828,7 @@ export const NS_SLIDES: SlideBank = {
       steps: {
       steps: [
         { tex: '-15 \\to 0', text: 'Count the distance from −15 back to zero on the number line. It is fifteen steps to the right.' },
-        { tex: '|-15| = 15', text: 'The bars report the distance and throw away the direction. A distance is never negative, so the answer is 15.' },
+        { tex: '\\lvert{-15}\\rvert = 15', text: 'The bars report the distance and throw away the direction. A distance is never negative, so the answer is 15.' },
         { tex: '|15| = 15', text: 'Check: 15 sits fifteen steps on the other side of zero, so it has the same absolute value. Opposites always do.' },
       ], answer: '15',
     },
@@ -633,7 +839,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Put −3, 2 and −8 in order from least to greatest. A quick number line makes this easy.',
       steps: {
       steps: [
-        { tex: '-8\\ \\ -3\\ \\ 0\\ \\ 2', text: 'Mark each number on the line. −8 is eight steps left of zero, −3 is three steps left, and 2 is two steps right.' },
+        { tex: '-8,\\ \\ -3,\\ \\ 0,\\ \\ 2', text: 'Mark each number on the line. −8 is eight steps left of zero, −3 is three steps left, and 2 is two steps right.' },
         { tex: '\\text{left} \\to \\text{right}', text: 'Read the dots from left to right. On a number line, the further left, the smaller the number, so this reads least to greatest.' },
         { tex: '-8 < -3 < 2', text: 'Write the order with less-than signs. Check: both negatives are below zero and 2 is above it, so 2 is greatest.' },
       ], answer: '-8 < -3 < 2',
@@ -646,7 +852,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'A diver is at −30 ft and a kite at 12 ft. Who is farther from sea level, which is 0? Compare the distances, not the numbers.',
       steps: {
       steps: [
-        { tex: '|-30| = 30', text: 'Distance from sea level is the absolute value. The diver is 30 feet from zero, because 30 steps separate −30 from 0.' },
+        { tex: '\\lvert{-30}\\rvert = 30', text: 'Distance from sea level is the absolute value. The diver is 30 feet from zero, because 30 steps separate −30 from 0.' },
         { tex: '|12| = 12', text: 'The kite is 12 feet from zero. Distances count steps no matter which side of zero you are on.' },
         { tex: '30 > 12', text: 'Since 30 is bigger than 12, the diver is farther from sea level, even though −30 is the smaller NUMBER.' },
       ], answer: '\\text{the diver}',
@@ -658,7 +864,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Which is greater, −5 or −2? This time, skip the picture and compare how far each is from zero.',
       steps: {
       steps: [
-        { tex: '|-5| = 5,\\ |-2| = 2', text: 'Measure each number from zero. −5 is five steps out and −2 is only two steps out.' },
+        { tex: '\\lvert{-5}\\rvert = 5,\\ \\lvert{-2}\\rvert = 2', text: 'Measure each number from zero. −5 is five steps out and −2 is only two steps out.' },
         { tex: '\\text{further out} \\to \\text{smaller}', text: 'For negative numbers, being further from zero means being further left. Further left means smaller, like a bigger debt.' },
         { tex: '-2 > -5', text: 'So −2, which is closer to zero, is the greater number. This agrees with the picture and with money: owing less is better.' },
       ], answer: '-2 > -5',
@@ -668,7 +874,7 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: "7 is bigger than 2"',
-      body: 'It\'s true for positives, but −7 is LESS than −2! A bigger digit after a minus sign means further below zero — deeper in debt. Always compare positions on the line, not the bare digits.',
+      body: 'That is true for positives, but −7 is LESS than −2! A bigger digit after a minus sign means further below zero, like a deeper debt. Compare places on the line, not the bare digits.',
       art: numberLine(-10, 2, [{ at: -7, label: '−7', color: ROSE }, { at: -2, label: '−2 wins', color: EMR }], { title: 'Big digit, small number', caption: 'Seven is a bigger digit, but −7 sits further left, so −7 is the smaller number.' }),
       compare: {
         cols: [
@@ -681,7 +887,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: bars that flip signs',
       body: 'Absolute value bars are not sign-flippers or parentheses. |−7| = 7 because distance is positive — but |7| is still 7, not −7. The bars never make a number negative.',
-      compare: { cols: [{ title: '|-8|', tex: '= 8', lines: ['A distance', 'Never negative'], tone: 'ok' }, { title: '-|8|', tex: '= -8', lines: ['Minus outside the bars', 'Stays negative'], tone: 'bad' }], note: 'The bars measure; a minus outside them still applies afterwards.' },
+      compare: { cols: [{ title: '|−8|', tex: '= 8', lines: ['A distance', 'Never negative'], tone: 'ok' }, { title: '−|8|', tex: '= -8', lines: ['Minus outside the bars', 'Stays negative'], tone: 'bad' }], note: 'The bars measure; a minus outside them still applies afterwards.' },
     },
     {
       kind: 'challenge',
@@ -703,7 +909,7 @@ export const NS_SLIDES: SlideBank = {
       compare: {
         cols: [
           { title: 'The number', tex: '-7', lines: ['WHERE it sits', 'Can be negative'], tone: 'accent' },
-          { title: 'Its size', tex: '|-7| = 7', lines: ['HOW FAR from zero', 'Never negative'], tone: 'ok' },
+          { title: 'Its size', tex: '\\lvert{-7}\\rvert = 7', lines: ['HOW FAR from zero', 'Never negative'], tone: 'ok' },
         ],
       },
     },
@@ -713,25 +919,21 @@ export const NS_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Master the coordinate plane',
       body: 'Today you will plot points in all four quadrants, not just the top-right corner. You\'ll name quadrants by their signs, measure distances along grid lines, and reflect points across the axes. The full map is yours now.',
-      art: plotGrid([{ x: -2, y: 3, label: '(−2, 3)' }, { x: 4, y: 2, label: '(4, 2)' }, { x: -3, y: -2, label: '(−3, −2)' }, { x: 3, y: -3, label: '(3, −3)' }], { range: { x: [-5, 5], y: [-5, 5] }, title: 'One point in every quadrant', caption: 'The two axes cut the plane into four quadrants, and the pair of signs tells you which one.' }),
+      art: plane({ x: [-5, 5], y: [-4, 4] }, [{ x: -2, y: 3, label: '(−2, 3)', color: SKY }, { x: 4, y: 2, label: '(4, 2)', color: EMR }, { x: -3, y: -2, label: '(−3, −2)', color: ROSE, at: 'down' }, { x: 3, y: -3, label: '(3, −3)', color: AMB }], { title: 'One point in every quadrant', alt: 'A coordinate grid with the points (−2, 3), (4, 2), (−3, −2) and (3, −3), one in each quadrant', caption: 'The two axes cut the plane into four parts called quadrants.' }),
     },
     {
       kind: 'concept',
       head: '(x, y): across, then up or down',
-      body: 'An ordered pair (x, y) is a set of directions from the origin (0, 0). The first number x says how far to go ACROSS — right if positive, left if negative. The second number y says how far up (positive) or down (negative).',
+      body: 'An ordered pair (x, y) gives directions from the origin, the point (0, 0). The first number, x, says how far to go across: right if positive, left if negative. The second, y, says how far up (positive) or down (negative).',
       formula: { tex: '(x,\\ y) = (\\text{across},\\ \\text{up})', note: 'Across first, always. Swap them and you land somewhere else.', parts: [{ sym: 'x', means: 'how far left or right of the origin', tone: 'accent' }, { sym: 'y', means: 'how far up or down from the origin', tone: 'ok' }] },
-      art: plotGrid([
-          { x: 3, y: 2, label: '(3, 2)', color: EMR },
-          { x: -3, y: 2, label: '(−3, 2)', color: SKY },
-          { x: -3, y: -2, label: '(−3, −2)', color: ROSE },
-          { x: 3, y: -2, label: '(3, −2)', color: AMB },
-        ], { range: { x: [-4, 4], y: [-3, 3] }, title: 'one point in each quadrant', caption: 'The signs alone tell you which quarter of the plane you are in.' }),
+      art: plane({ x: [-1, 5], y: [-1, 4] }, [{ x: 3, y: 2, label: '(3, 2)', color: EMR }], { title: 'Going to (3, 2)', trips: [{ from: [0, 0], to: [3, 0], label: 'across 3', color: SKY, arrow: true }, { from: [3, 0], to: [3, 2], label: 'up 2', color: AMB, at: 'right', arrow: true }], alt: 'A grid with an arrow from the origin going right 3, then an arrow going up 2, ending at the point (3, 2)', caption: 'Start at the origin. Go across first, then up.' }),
       why: 'Think of a street map: first you walk along the street, then you go up or down the stairs. Everyone agrees to do the across trip first, so each pair names exactly one spot. (3, 2) and (2, 3) are different spots, because the 3 and the 2 swap jobs.',
     },
     {
       kind: 'concept',
       head: 'Four quadrants, four sign combos',
-      body: 'The axes slice the plane into four quadrants, numbered I, II, III, IV counterclockwise from the top-right. Quadrant I is (+, +), II is (−, +), III is (−, −), and IV is (+, −). Read a point\'s two signs and you instantly know its quadrant.',
+      body: 'The axes cut the plane into four quadrants. They are numbered from the top right, going counterclockwise (the opposite way to a clock). Read the two signs of a point and you know its quadrant.',
+      art: plane({ x: [-5, 5], y: [-3, 3] }, [], { title: 'The four quadrants', noTicks: true, words: [{ x: 2.5, y: 2, t: 'Quadrant I', color: EMR }, { x: 2.5, y: 1, t: '(+, +)', color: EMR, size: 18 }, { x: -2.5, y: 2, t: 'Quadrant II', color: SKY }, { x: -2.5, y: 1, t: '(−, +)', color: SKY, size: 18 }, { x: -2.5, y: -1, t: 'Quadrant III', color: ROSE }, { x: -2.5, y: -2, t: '(−, −)', color: ROSE, size: 18 }, { x: 2.5, y: -1, t: 'Quadrant IV', color: AMB }, { x: 2.5, y: -2, t: '(+, −)', color: AMB, size: 18 }], alt: 'The plane split into Quadrant I with signs plus plus at top right, II with minus plus at top left, III with minus minus at bottom left, and IV with plus minus at bottom right', caption: 'The first sign is left or right. The second is up or down.' }),
       formula: { tex: '(+,+)\\ (-,+)\\ (-,-)\\ (+,-)', note: 'The pair of signs tells you which quadrant without plotting anything.', parts: [{ sym: '(+,+)', means: 'quadrant I, up and to the right', tone: 'accent' }, { sym: '(-,+)', means: 'quadrant II, up and to the left', tone: 'ok' }] },
       table: {
         head: ['quadrant', 'x', 'y'],
@@ -743,8 +945,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Distance along a grid line',
-      body: 'If two points share an x-coordinate, they sit on the same vertical line — subtract the y-values for the distance. Share a y? Subtract the x-values. Distance is always positive, so take the absolute value of the difference.',
-      art: plotGrid([{ x: 2, y: 1, label: '(2, 1)', color: SKY }, { x: 2, y: 6, label: '(2, 6)', color: EMR }], { join: true, range: { x: [0, 8], y: [0, 7] }, title: 'Matching x, so count the y', caption: 'Both points sit on x = 2, so the distance is simply 6 − 1 = 5.' }),
+      body: 'If two points share an x-coordinate, they sit on the same vertical line, so subtract the y-values. If they share a y-coordinate, subtract the x-values. A distance is always positive.',
+      art: plane({ x: [-1, 8], y: [-1, 8] }, [{ x: 2, y: 1, label: '(2, 1)', color: SKY, at: 'right' }, { x: 2, y: 7, label: '(2, 7)', color: EMR, at: 'right' }], { title: 'Same x, so count the y', trips: [{ from: [2, 1], to: [2, 7], label: '6 units', at: 'right' }], alt: 'A vertical segment from (2, 1) to (2, 7), labeled 6 units', caption: 'Both points have x = 2. The distance is 7 − 1 = 6.' }),
       steps: {
       steps: [
         { tex: '(2,\\ 1) \\text{ to } (2,\\ 7)', text: 'Both points have x = 2, so they stand on the same vertical line. The whole trip goes straight up.' },
@@ -757,15 +959,15 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Reflections flip one sign',
-      body: 'Reflecting across the y-axis flips the point left-right, so the x-coordinate changes sign: (4, 3) → (−4, 3). Reflecting across the x-axis flips up-down, so y changes sign: (4, 3) → (4, −3). One mirror, one sign flip.',
+      body: 'A reflection is a mirror image. Across the y-axis, left and right swap, so x changes sign: (4, 3) goes to (−4, 3). Across the x-axis, up and down swap, so y changes sign.',
       formula: { tex: '(a,\\ b) \\to (-a,\\ b) \\ \\text{across the } y\\text{-axis}', note: 'Mirror across an axis and exactly one coordinate changes sign.', parts: [{ sym: '-a', means: 'the x-sign flips when mirroring across y', tone: 'accent' }, { sym: 'b', means: 'the y-value is untouched by that mirror', tone: 'ok' }] },
-      art: plotGrid([{ x: 4, y: 3, label: '(4, 3)', color: SKY }, { x: -4, y: 3, label: '(−4, 3)', color: EMR }], { range: { x: [-6, 6], y: [-2, 6] }, title: 'Mirror across the y-axis', caption: 'Reflecting across the y-axis flips the x-sign and leaves y exactly where it was.' }),
+      art: plane({ x: [-5, 5], y: [-1, 5] }, [{ x: 4, y: 3, label: '(4, 3)', color: SKY }, { x: -4, y: 3, label: '(−4, 3)', color: EMR }], { title: 'The y-axis is the mirror', trips: [{ from: [0, 3], to: [4, 3], label: '4', color: SKY, dash: true, at: 'down' }, { from: [-4, 3], to: [0, 3], label: '4', color: EMR, dash: true, at: 'down' }], alt: 'The points (4, 3) and (−4, 3) at the same height, each 4 units from the y-axis', caption: 'Same height, same distance from the mirror, other side.' }),
       compare: {
         cols: [
           { title: 'Over the x-axis', tex: '(3,\\ 2) \\to (3,\\ -2)', lines: ['y flips', 'x stays'], tone: 'accent' },
           { title: 'Over the y-axis', tex: '(3,\\ 2) \\to (-3,\\ 2)', lines: ['x flips', 'y stays'], tone: 'ok' },
         ],
-        note: 'You cross an axis, so the coordinate measured AGAINST that axis changes sign.',
+        note: 'The x-axis mirror swaps up and down. The y-axis mirror swaps left and right.',
       },
       why: 'A mirror keeps the distance from the mirror the same but swaps the side. The y-axis mirror keeps your height but swaps left and right, so x changes sign. The x-axis mirror swaps above and below, so y changes sign. The coordinate you do not cross stays the same.',
     },
@@ -773,6 +975,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Warm-up: plot (−2, 3)',
       body: 'Plot the point (−2, 3) by following its directions from the origin. Which region does it land in?',
+      art: plane({ x: [-4, 3], y: [-1, 4] }, [{ x: -2, y: 3, label: '(−2, 3)', color: EMR, at: 'left' }], { title: 'Left 2, then up 3', trips: [{ from: [0, 0], to: [-2, 0], label: 'left 2', color: SKY, arrow: true }, { from: [-2, 0], to: [-2, 3], label: 'up 3', color: AMB, at: 'left', arrow: true }], alt: 'A grid with an arrow from the origin going left 2, then an arrow going up 3, ending at the point (−2, 3)' }),
       steps: {
       steps: [
         { tex: '(0,\\ 0)', text: 'Start at the origin, the point where the two axes cross. Every ordered pair is a set of directions from here.' },
@@ -822,6 +1025,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Across the axis: (−3, 4) to (5, 4)',
       body: 'The two points are on opposite sides of the y-axis. How far apart are they?',
+      art: plane({ x: [-4, 6], y: [-1, 5] }, [{ x: -3, y: 4, label: '(−3, 4)', color: SKY }, { x: 5, y: 4, label: '(5, 4)', color: EMR }], { title: 'Count to the y-axis, then onward', trips: [{ from: [-3, 4], to: [0, 4], label: '3', color: SKY, at: 'down' }, { from: [0, 4], to: [5, 4], label: '5', color: EMR, at: 'down' }], alt: 'A horizontal segment from (−3, 4) to (5, 4), with 3 units left of the y-axis and 5 units right of it' }),
       steps: {
       steps: [
         { tex: 'y: 4 = 4', text: 'Both points have y = 4, so they sit on the same horizontal line. The distance is in the x-values.' },
@@ -859,8 +1063,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: swapping x and y',
-      body: 'The order in (x, y) is not optional: the FIRST number is always across and the second is always up or down. Reading (−3, 5) backwards takes you to (5, −3), a completely different point. Run before you jump, even with negatives.',
-      art: plotGrid([{ x: 3, y: 5, label: '(3, 5) correct', color: EMR }, { x: 5, y: 3, label: '(5, 3) swapped', color: ROSE }], { range: { x: [0, 7], y: [0, 7] }, title: 'Order matters in a pair', caption: 'Swap the two numbers and you land somewhere else entirely. x always goes first.' }),
+      body: 'The order in (x, y) matters. The FIRST number is always across and the second is always up or down. Read (3, 2) backwards and you land on (2, 3), a completely different point.',
+      art: plane({ x: [-1, 5], y: [-1, 4] }, [{ x: 3, y: 2, label: '(3, 2)', color: EMR, at: 'right' }, { x: 2, y: 3, label: '(2, 3) swapped', color: ROSE, at: 'right' }], { title: 'Two different points', alt: 'A grid with the point (3, 2) and the swapped point (2, 3) in different places', caption: 'Across first, then up or down.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '(3,\\ 2) \\to \\text{up 3, right 2}', lines: ['Lands on (2, 3)'], tone: 'bad' },
@@ -880,28 +1084,28 @@ export const NS_SLIDES: SlideBank = {
       ], answer: '6 \\text{ units}',
     },
     },
-    { kind: 'summary', head: 'The whole plane, unlocked', body: 'Plot (x, y) by going across first, then up or down — signs give the direction. Quadrants I–IV are named by the sign pair. Grid-line distance: subtract the coordinates that differ and take absolute value. Reflections flip exactly one sign.' },
+    { kind: 'summary', head: 'The whole plane, unlocked', body: 'Plot (x, y) by going across first, then up or down. The two signs tell you the quadrant. To find a distance along a grid line, subtract the coordinates that differ, and keep it positive. Reflections flip exactly one sign.' },
   ],
   '6.NS-6': [
     {
       kind: 'objective',
       head: 'Divide fractions with a flip',
-      body: 'Today you will divide a fraction by a fraction — the boss level of fraction skills. The move is called Keep-Change-Flip, and it turns every division into a multiplication. You\'ll also see WHY it works.',
+      body: 'Today you will divide a fraction by a fraction — the boss level of fraction skills. The move is called Keep-Change-Flip, and it turns every division into a multiplication. You\'ll also see why it works.',
       art: flow([{ label: 'Keep the first fraction', color: SKY }, { label: 'Change ÷ into ×', color: AMB }, { label: 'Flip the second one', color: EMR }], { title: 'Keep, Change, Flip' }),
     },
     {
       kind: 'concept',
       head: 'Division asks "how many fit?"',
-      body: 'The problem 1/2 ÷ 1/4 asks: how many quarter-pieces fit inside one half? Picture a half sandwich cut into quarters — two of them fit. That\'s why dividing by a small fraction gives a BIG answer.',
+      body: 'The problem 1/2 ÷ 1/4 asks: how many quarter pieces fit inside one half? Two of them fit, so the answer is 2. Small pieces fit many times, so dividing by a small fraction gives a BIG answer.',
       formula: { tex: 'a \\div \\tfrac{1}{n} = a \\times n', note: 'Dividing by a small piece gives a big answer — how many fit inside.', parts: [{ sym: '\\tfrac{1}{n}', means: 'the small piece you are fitting in', tone: 'accent' }, { sym: '\\times n', means: 'flipping it is what makes the answer grow', tone: 'ok' }] },
-      art: fractionBar(8, 8, { label: '8 quarters fit in 2 wholes', title: '2 ÷ ¼ — how many quarters?', caption: 'Dividing by a small piece gives a BIG answer, because many of them fit.' }),
+      art: strips([{ label: 'halves', parts: 2, each: '1/2', hot: 1 }, { label: 'quarters', parts: 4, each: '1/4', color: AMB, hot: 2 }], { title: 'How many 1/4 pieces fill 1/2?', note: '2 pieces fit, so 1/2 ÷ 1/4 = 2', alt: 'A bar cut into halves with one half highlighted, above an equal bar cut into quarters with two quarters highlighted. Two quarters are as long as one half.' }),
       why: 'Division is about fitting: 6 ÷ 2 asks how many 2s fit into 6. With fractions it is the same question. Quarters are small pieces, so many of them fit into a bigger piece: two quarters make a half. Small pieces give a bigger count.',
     },
     {
       kind: 'concept',
       head: 'Keep, Change, Flip',
-      body: 'KEEP the first fraction exactly as it is. CHANGE the ÷ sign to ×. FLIP the second fraction upside-down — its reciprocal. So 3/4 ÷ 1/2 becomes 3/4 × 2/1.',
-      art: flow([{ label: 'Keep the first fraction', color: SKY }, { label: 'Change ÷ into ×', color: AMB }, { label: 'Flip the second fraction', color: EMR }, { label: 'Multiply straight across', color: VIO }], { title: 'Four moves, no thinking required' }),
+      body: 'Keep the first fraction exactly as it is. Change the ÷ sign to ×. Flip the second fraction upside down (the flipped fraction is called its reciprocal). So 3/4 ÷ 1/2 becomes 3/4 × 2/1.',
+      art: keepChangeFlip(3, 4, 1, 2, 'Now multiply: 6/4, which is 3/2', '3/4 divided by 1/2 becomes 3/4 times 2/1. The first fraction is kept, the sign changes, and the second fraction is flipped.'),
       formula: {
         tex: '\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}',
         note: 'Keep the first, change the sign to times, flip the second.',
@@ -916,8 +1120,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Why flipping works',
-      body: 'Dividing by 1/2 means asking how many halves fit — and 2 halves fit in every whole, so it\'s the same as multiplying by 2. The reciprocal 2/1 IS that "how many fit per whole" number. Flipping isn\'t a magic trick; it\'s the fitting rate.',
-      art: fractionBar(2, 1, { label: '1 ÷ ½ asks how many halves', second: { parts: 2, shaded: 2, label: 'the answer is 2' }, title: 'Dividing by a half doubles', caption: 'Dividing by a number smaller than one makes the answer BIGGER — flipping is what captures that.' }),
+      body: 'How many quarters fit in one whole? Four. So dividing by 1/4 is the same as multiplying by 4, and 4 is just 1/4 flipped to 4/1. The flipped fraction tells you how many pieces fit in each whole.',
+      art: strips([{ label: 'whole', parts: 1, each: '1' }, { label: 'quarters', parts: 4, each: '1/4', color: AMB }], { title: 'Quarters in one whole', note: '4 pieces fit, so 1 ÷ 1/4 = 4', alt: 'A bar for one whole above an equal bar cut into 4 quarters' }),
       steps: {
       steps: [
         { tex: '1 \\div \\tfrac{1}{4}', text: 'This asks how many quarter-pieces fit inside one whole. Think of cutting a pizza into quarters.' },
@@ -938,6 +1142,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Warm-up: 1/2 ÷ 1/4',
       body: 'How many quarters fit inside one half? Use Keep-Change-Flip to find out, then see if it makes sense.',
+      art: strips([{ label: 'halves', parts: 2, each: '1/2', hot: 1 }, { label: 'quarters', parts: 4, each: '1/4', color: AMB }], { title: 'How many 1/4 pieces are as long as 1/2?', alt: 'A bar cut into halves with one half highlighted, above an equal bar cut into quarters', caption: 'Count the quarters under the highlighted half.' }),
       steps: {
       steps: [
         { tex: '\\tfrac{1}{2} \\times \\tfrac{4}{1}', text: 'Keep 1/2, change ÷ to ×, and flip 1/4 to 4/1. Dividing by a fraction is the same as multiplying by its flip.' },
@@ -950,6 +1155,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Check it with a picture',
       body: '1/3 ÷ 1/6 asks how many sixths fit inside one third. Use a picture first, then see if Keep-Change-Flip agrees.',
+      art: strips([{ label: 'thirds', parts: 3, each: '1/3', hot: 1 }, { label: 'sixths', parts: 6, each: '1/6', color: AMB, hot: 2 }], { title: 'How many 1/6 pieces fill 1/3?', note: '2 pieces fit', alt: 'A bar cut into thirds with one third highlighted, above an equal bar cut into sixths with two sixths highlighted. Two sixths are as long as one third.' }),
       steps: {
       steps: [
         { tex: '\\tfrac{1}{3} = \\tfrac{2}{6}', text: 'Cut a pizza slice that is one third in half. Each piece is a sixth of the whole pizza, so one third is two sixths.' },
@@ -1024,13 +1230,14 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: flipping both fractions',
-      body: 'Only the SECOND fraction gets flipped — the one you\'re dividing by. Flipping both turns 1/2 ÷ 1/4 into 2/1 × 4/1 = 8, instead of the true answer 2. Keep the first, flip the second, never both.',
-      art: flow([{ label: 'Flip ONLY the second one', color: EMR }, { label: 'Flipping both changes the answer', color: ROSE }], { title: 'One flip, not two', caption: 'The first fraction is kept exactly as it is. Only the divisor turns upside down.' }),
+      body: 'Only the SECOND fraction gets flipped, the one you are dividing by. Flip both and 1/2 ÷ 1/4 turns into 2/1 × 4/1 = 8, but the true answer is 2. Keep the first, flip the second.',
+      art: keepChangeFlip(1, 2, 1, 4, 'Now multiply: 4/2, which is 2', '1/2 divided by 1/4 becomes 1/2 times 4/1. The first fraction is kept, the sign changes, and only the second fraction is flipped.'),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '\\tfrac{2}{3} \\div \\tfrac{1}{4} = \\tfrac{3}{2} \\times \\tfrac{4}{1}', lines: ['Flipped both', 'Answer is wrong'], tone: 'bad' },
-          { title: 'Right', tex: '\\tfrac{2}{3} \\times \\tfrac{4}{1} = \\tfrac{8}{3}', lines: ['Only the second flips'], tone: 'ok' },
+          { title: 'Wrong', tex: '\\tfrac{2}{1} \\times \\tfrac{4}{1} = 8', lines: ['Flipped both', '8 quarters do not fit in a half'], tone: 'bad' },
+          { title: 'Right', tex: '\\tfrac{1}{2} \\times \\tfrac{4}{1} = 2', lines: ['Flipped only the second', '2 quarters fit in a half'], tone: 'ok' },
         ],
+        note: 'Both cards start from 1/2 ÷ 1/4.',
       },
     },
     { kind: 'trap', head: 'Trap: flipping before changing the sign', body: 'Some kids flip the second fraction but keep the ÷ sign — then divide again and tie themselves in knots. The three moves come as a set: keep, CHANGE ÷ to ×, flip. Say all three out loud every time.' },
@@ -1069,9 +1276,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Add and subtract: trade tens',
-      body: 'Stack the numbers with ones under ones and work from right to left. When a column adds to 10 or more, carry 1 to the next column. When a top digit is too small, borrow 1 from the next column, which is worth 10 here.',
+      body: 'Stack ones under ones and work from right to left. If a column adds to 10 or more, carry 1 to the next column. If a top digit is too small, borrow 1 from the next column. It is worth 10 here.',
       formula: { tex: '10 \\text{ ones} = 1 \\text{ ten}', note: 'Carrying trades up. Borrowing trades down. The value never changes.', parts: [{ sym: '10 \\text{ ones}', means: 'what you gain when you borrow a ten', tone: 'accent' }, { sym: '1 \\text{ ten}', means: 'what you carry when a column fills up', tone: 'ok' }] },
-      art: tape([{ label: 'ones', boxes: 10, each: '1', color: SKY }, { label: 'becomes', boxes: 1, each: '10', color: EMR }], { total: 'ten ones trade for one ten', title: 'The trade behind every column', caption: 'A column can only hold nine. Ten of them trade for a single carry in the next column.' }),
+      art: strips([{ label: 'ones', parts: 10, each: '1', color: SKY }, { label: 'one ten', parts: 1, each: '10', color: EMR }], { title: 'Ten ones trade for one ten', alt: 'A bar of 10 ones above an equal bar that is one ten', caption: 'Same amount. Carrying and borrowing are this trade.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\begin{array}{l} 482 \\\\ 37 \\end{array}', lines: ['Left-aligned', 'Tens under hundreds'], tone: 'bad' },
@@ -1085,7 +1292,7 @@ export const NS_SLIDES: SlideBank = {
       head: 'Multiply in parts, then add',
       body: 'To multiply by a two-digit number, split it into tens and ones. Multiply by the ones, multiply by the tens, then add the two rows. For 23 × 14, that is 23 × 4 plus 23 × 10.',
       formula: { tex: '23 \\times 14 = 23 \\times 4 + 23 \\times 10', note: 'Each row is called a partial product. The answer is their sum.', parts: [{ sym: '23 \\times 4', means: 'the first row, from the ones digit', tone: 'accent' }, { sym: '23 \\times 10', means: 'the second row, from the tens digit', tone: 'ok' }] },
-      art: areaModel([{ label: '20', w: 3 }, { label: '3', w: 1 }], [{ label: '10', h: 2 }, { label: '4', h: 1 }], [['200', '30'], ['80', '12']], { title: '23 × 14 as four small rectangles', total: '200 + 30 + 80 + 12 = 322', caption: 'The top row is 23 × 10 and the bottom row is 23 × 4.' }),
+      art: areaModel([{ label: '20', w: 20 }, { label: '3', w: 3 }], [{ label: '10', h: 10 }, { label: '4', h: 4 }], [['200', '30'], ['80', '12']], { title: '23 × 14 as four small rectangles', total: '200 + 30 + 80 + 12 = 322', caption: 'The top row is 23 × 10 and the bottom row is 23 × 4.' }),
       steps: {
       steps: [
         { tex: '23 \\times 4 = 92', text: 'Multiply by the ones digit first. 3 × 4 = 12, so write 2 and carry 1. Then 2 × 4 + 1 = 9.' },
@@ -1098,9 +1305,9 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Long division: four moves on repeat',
-      body: 'Work from the left. Divide to get one digit, multiply it by the divisor, subtract, then bring down the next digit. Repeat until no digits are left. What remains after the last subtraction is the remainder.',
+      body: 'Work from the left. Divide to get one digit, multiply it back, subtract, then bring down the next digit. Repeat until no digits are left. Whatever is left at the end is the remainder.',
       formula: { tex: '\\text{dividend} = \\text{divisor} \\times \\text{quotient} + \\text{remainder}', note: 'This is also how you check a division.', parts: [{ sym: '\\text{quotient}', means: 'the answer, built one digit at a time', tone: 'accent' }, { sym: '\\text{remainder}', means: 'what is left over, always less than the divisor', tone: 'ok' }] },
-      art: flow([{ label: 'Divide', color: SKY }, { label: 'Multiply', color: AMB }, { label: 'Subtract', color: ROSE }, { label: 'Bring down, then repeat', color: EMR }], { title: 'The long division loop', caption: 'After each subtraction, the amount left must be less than the divisor.' }),
+      art: longDiv('4', '96', '24', [{ t: '8', end: 0, rule: true, note: 'multiply: 2 × 4 = 8' }, { t: '16', end: 1, note: '9 − 8 = 1, bring down 6' }, { t: '16', end: 1, rule: true, note: 'multiply: 4 × 4 = 16' }, { t: '0', end: 1, note: 'subtract: nothing left' }], 'Long division of 96 by 4 written out. 2 goes above the 9, 8 is subtracted to leave 1, the 6 comes down to make 16, 4 goes above the 6, and 16 is subtracted to leave 0.', '96 ÷ 4 = 24'),
       steps: {
       steps: [
         { tex: '96 \\div 4', text: 'Start with the 9 tens. Two 4s fit into 9, so the first digit of the answer is 2. It goes in the tens place.' },
@@ -1114,6 +1321,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Add with a carry: 618 + 274',
       body: 'Add 618 and 274 column by column. One column goes over 9, so a carry is needed.',
+      art: columns([['6', '1', '8'], ['2', '7', '4'], ['8', '9', '2']], { title: '618 + 274', op: '+', rule: true, hot: [1], carry: [1, '1'], note: 'The carried 1 joins the tens column', alt: '618 above 274 in columns, with a carried 1 above the tens column and the answer 892' }),
       steps: {
       steps: [
         { tex: '8 + 4 = 12', text: 'Add the ones column first. Twelve is over 9, so it has to be split into 1 ten and 2 ones.' },
@@ -1166,6 +1374,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Long division: 952 ÷ 7',
       body: 'Divide 952 by 7 one digit at a time, starting from the left. Remember the loop: divide, multiply, subtract, bring down.',
+      art: longDiv('7', '952', '136', [{ t: '7', end: 0, rule: true, note: '1 × 7 = 7' }, { t: '25', end: 1, note: '9 − 7 = 2, bring down 5' }, { t: '21', end: 1, rule: true, note: '3 × 7 = 21' }, { t: '42', end: 2, note: '25 − 21 = 4, bring down 2' }, { t: '42', end: 2, rule: true, note: '6 × 7 = 42' }, { t: '0', end: 2, note: 'nothing left' }], 'Long division of 952 by 7 written out, with 136 on top and the subtractions of 7, 21 and 42 ending in 0'),
       steps: {
       steps: [
         { tex: '9 \\div 7 \\to 1,\\ \\ 9 - 7 = 2', text: 'Hundreds: one 7 fits into 9, so write 1. Multiply 1 × 7 = 7 and subtract, which leaves 2 hundreds.' },
@@ -1266,30 +1475,30 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Right is bigger. Always.',
-      body: 'On the number line, values grow as you travel right and shrink as you travel left. This works everywhere on the line — positive side, negative side, and across zero. To compare two numbers, just ask which one sits further right.',
+      body: 'On the number line, values grow as you go right and shrink as you go left. This works on the positive side, on the negative side, and across zero. To compare two numbers, ask which one is further right.',
       formula: { tex: 'a < b \\iff a \\text{ is further left}', note: 'One rule for the whole line, no special cases for signs.', parts: [{ sym: '\\text{further left}', means: 'is always the smaller number', tone: 'accent' }, { sym: '\\text{digits}', means: 'never decide it — only position does', tone: 'bad' }] },
       art: numberLine(-9, 3, [
           { at: -9, label: '−9', color: ROSE },
           { at: -4, label: '−4', color: AMB },
           { at: 0, label: '0', color: VIO },
           { at: 1, label: '1', color: EMR },
-        ], { step: 3, title: 'smallest on the left, biggest on the right', caption: 'Ordering signed numbers is just reading the line from left to right.' }),
+        ], { step: 1, title: 'smallest on the left, biggest on the right', caption: 'Ordering signed numbers is just reading the line from left to right.' }),
       why: 'Each step to the right on the number line adds 1. Starting at −9 and walking right you reach −8, −7, and so on, each one bigger than the last, then zero, then the positives. A thermometer works the same way: higher is warmer, so being further up or right always means bigger.',
     },
     {
       kind: 'concept',
       head: 'Every negative loses to every positive',
-      body: 'All negatives live left of zero and all positives live right of it. So ANY positive beats ANY negative: even tiny 1 is greater than mighty-looking −100. Zero sits in the middle — bigger than every negative, smaller than every positive.',
+      body: 'All negatives are left of zero and all positives are right of it. So ANY positive beats any negative: even tiny 1 is greater than −100. Zero is in the middle, bigger than every negative and smaller than every positive.',
       formula: { tex: 'a < 0 < b \\implies a < b', note: 'Zero is the dividing line, and it settles every mixed comparison.', parts: [{ sym: 'a < 0', means: 'anything left of zero', tone: 'accent' }, { sym: '0 < b', means: 'anything right of zero, which always wins', tone: 'ok' }] },
-      art: numberLine(-8, 8, [{ at: -4, label: 'negatives', color: ROSE }, { at: 0, label: '0', color: VIO }, { at: 4, label: 'positives', color: EMR }], { title: 'Zero is the dividing line', caption: 'Everything left of zero is smaller than everything right of it, no matter the digits.' }),
+      art: signLine(),
       why: 'Negative numbers are below zero, positive numbers are above zero, and zero sits between them. Think of money: owing 100 dollars can never leave you with more than having 1 dollar. Anything below zero is always below anything above zero, whatever the digits look like.',
     },
     {
       kind: 'concept',
       head: 'Among negatives, closer to zero wins',
       body: 'Between two negatives, the one CLOSER to zero is greater, because it\'s further right. So −4 > −9, even though 9 is a bigger digit than 4. Think temperature: −4° is warmer than −9°.',
-      formula: { tex: '-1 > -9', note: 'Among negatives, the smaller distance from zero is the bigger number.', parts: [{ sym: '-1', means: 'only one step from zero, so further right', tone: 'accent' }, { sym: '-9', means: 'nine steps out, so further left and smaller', tone: 'ok' }] },
-      art: numberLine(-10, 2, [{ at: -9, label: '−9 loses', color: ROSE }, { at: -1, label: '−1 wins', color: EMR }], { span: { from: -9, to: -1, label: '−1 is 8 steps further right' }, title: 'Closer to zero is bigger' }),
+      formula: { tex: '-4 > -9', note: 'Among negatives, the smaller distance from zero is the bigger number.', parts: [{ sym: '-4', means: 'four steps from zero, so further right', tone: 'ok' }, { sym: '-9', means: 'nine steps from zero, so further left', tone: 'bad' }] },
+      art: numberLine(-10, 2, [{ at: -9, label: '−9', color: ROSE }, { at: -4, label: '−4 is greater', color: EMR }], { step: 1, span: { from: -9, to: -4, label: '5 steps to the right' }, title: 'Closer to zero is bigger', alt: 'A number line with −9 and −4 marked. −4 is 5 steps further right.' }),
       compare: {
         cols: [
           { title: '−4 vs −9', tex: '-4 > -9', lines: ['−4 is nearer zero', 'Owing less'], tone: 'ok' },
@@ -1317,7 +1526,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Both numbers are negative, so the digits can fool you. Which is greater, −4 or −9?',
       steps: {
       steps: [
-        { tex: '|-4| = 4,\\ |-9| = 9', text: 'Both numbers are left of zero. −4 is only 4 steps out and −9 is 9 steps out.' },
+        { tex: '\\lvert{-4}\\rvert = 4,\\ \\lvert{-9}\\rvert = 9', text: 'Both numbers are left of zero. −4 is only 4 steps out and −9 is 9 steps out.' },
         { tex: '-9 \\text{ lies left of } -4', text: 'Picture them on the line. The one further from zero is further left, so −9 is to the left of −4.' },
         { tex: '-4 > -9', text: 'Further right means bigger, so −4 is greater. Check with money: owing 4 dollars is better than owing 9.' },
       ], answer: '-4 > -9',
@@ -1329,7 +1538,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Another pair of negatives. Which is greater, −1 or −7?',
       steps: {
       steps: [
-        { tex: '|-1| = 1,\\ |-7| = 7', text: 'Measure how far each is from zero. −1 is one step out and −7 is seven steps out.' },
+        { tex: '\\lvert{-1}\\rvert = 1,\\ \\lvert{-7}\\rvert = 7', text: 'Measure how far each is from zero. −1 is one step out and −7 is seven steps out.' },
         { tex: '\\text{closer to } 0 \\to \\text{further right}', text: 'Among negatives, the number closer to zero is further right on the line. Further right means bigger.' },
         { tex: '-1 > -7', text: 'So −1 is the greater number. Check with temperature: −1° is much warmer than −7°.' },
       ], answer: '-1 > -7',
@@ -1353,7 +1562,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Put −3, 2 and −5 in order from least to greatest. Sketch a quick number line.',
       steps: {
       steps: [
-        { tex: '-5\\ \\ -3\\ \\ 0\\ \\ 2', text: 'Mark each number on the line. −5 is five steps left of zero, −3 is three steps left, and 2 is two steps right.' },
+        { tex: '-5,\\ \\ -3,\\ \\ 0,\\ \\ 2', text: 'Mark each number on the line. −5 is five steps left of zero, −3 is three steps left, and 2 is two steps right.' },
         { tex: '\\text{read left to right}', text: 'Reading left to right goes from smallest to biggest. The negatives come first, with −5 further left than −3.' },
         { tex: '-5 < -3 < 2', text: 'Write the order with less-than signs. The positive number 2 is last, because every positive beats every negative.' },
       ], answer: '-5 < -3 < 2',
@@ -1378,7 +1587,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Order −5, −8 and −2 from least to greatest by comparing how far each is from zero.',
       steps: {
       steps: [
-        { tex: '|-5| = 5,\\ |-8| = 8,\\ |-2| = 2', text: 'Measure each number from zero. Since all three are negative, the distances show how deep each one goes.' },
+        { tex: '\\lvert{-5}\\rvert = 5,\\ \\lvert{-8}\\rvert = 8,\\ \\lvert{-2}\\rvert = 2', text: 'Measure each number from zero. Since all three are negative, the distances show how deep each one goes.' },
         { tex: '\\text{farthest from } 0 \\to \\text{smallest}', text: 'Among negatives, the one farthest from zero is the smallest, like the biggest debt. So −8 is the least and −2 is the greatest.' },
         { tex: '-8 < -5 < -2', text: 'Write the order from least to greatest. Check with debts: owing 8 is worse than owing 5, which is worse than owing 2.' },
       ], answer: '-8 < -5 < -2',
@@ -1388,12 +1597,12 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: big digit, small number',
-      body: 'Kids see −10 and −2 and think −10 is bigger because 10 beats 2. Backwards! A bigger digit after a minus means further LEFT, so −10 < −2. Negative numbers reverse the size order of their digits.',
-      art: numberLine(-10, 2, [{ at: -8, label: '−8', color: ROSE }, { at: -2, label: '−2 is bigger', color: EMR }], { title: 'Ignore the digit, watch the position', caption: 'Eight beats two as a digit, but −8 sits further left, so it is the smaller number.' }),
+      body: 'Some students think −10 is bigger than −2 because 10 beats 2. It is backwards! A bigger number after a minus sign means further LEFT, so −10 < −2.',
+      art: numberLine(-11, 2, [{ at: -10, label: '−10', color: ROSE }, { at: -2, label: '−2 is bigger', color: EMR }], { step: 1, title: 'Watch the position', alt: 'A number line with −10 far to the left of −2', caption: '−10 sits further left, so it is the smaller number.' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '-9 > -4', lines: ['9 beats 4?', 'Not with a minus'], tone: 'bad' },
-          { title: 'Right', tex: '-9 < -4', lines: ['Nine steps left', 'Further from zero'], tone: 'ok' },
+          { title: 'Wrong', tex: '-10 > -2', lines: ['10 beats 2?', 'Not with a minus'], tone: 'bad' },
+          { title: 'Right', tex: '-10 < -2', lines: ['Ten steps left', 'Further from zero'], tone: 'ok' },
         ],
       },
     },
@@ -1403,7 +1612,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Divers are at −5, −8, −12 and −20 m. List them from lowest to highest.',
       steps: {
       steps: [
-        { tex: '|-5|, |-8|, |-12|, |-20|', text: 'All four depths are negative, so compare how far each is from sea level. The distances are 5, 8, 12 and 20 meters.' },
+        { tex: '\\lvert{-5}\\rvert, \\lvert{-8}\\rvert, \\lvert{-12}\\rvert, \\lvert{-20}\\rvert', text: 'All four depths are negative, so compare how far each is from sea level. The distances are 5, 8, 12 and 20 meters.' },
         { tex: '\\text{deepest} = \\text{lowest}', text: 'The diver furthest below sea level is the lowest, and the lowest number is the furthest left. So −20 is lowest.' },
         { tex: '-20 < -12 < -8 < -5', text: 'Keep going in order of how deep they are. As the depths get smaller, the numbers get bigger, because they get closer to zero.' },
         { tex: '\\text{lowest to highest}', text: 'Read the list from left to right: −20, −12, −8, −5. The diver at −5 is the highest, only 5 meters down.' },
@@ -1424,17 +1633,14 @@ export const NS_SLIDES: SlideBank = {
       head: 'Opposites: the mirror across zero',
       body: 'The opposite of a number is its mirror image on the other side of 0, the same distance away. The opposite of 5 is −5; the opposite of −5 is 5. Zero is its own opposite — it\'s standing on the mirror.',
       formula: { tex: '\\text{opposite of } a = -a', note: 'Same distance from zero, other side. A mirror, not a minus button.', parts: [{ sym: '-a', means: 'the reflection of a across zero', tone: 'accent' }, { sym: '\\text{same distance}', means: 'the mirror never changes how far out it is', tone: 'ok' }] },
-      art: numberLine(-8, 8, [
-          { at: -7, label: '−7', color: ROSE },
-          { at: 0, label: '0', color: VIO },
-          { at: 7, label: '7', color: EMR },
-        ], { step: 2, title: 'same distance, other side', caption: 'Opposites are the same number of steps from zero, just in opposite directions.' }),
+      art: mirror(5, { title: 'Zero is the mirror', alt: 'A number line with −5 and 5, each 5 steps from zero on opposite sides', caption: 'Same distance from zero, on opposite sides.' }),
       why: 'A mirror shows your reflection the same distance behind it as you are in front. Here zero is the mirror. 5 is five steps right of zero, so its opposite is five steps left: −5. Zero is standing on the mirror, so it is its own opposite.',
     },
     {
       kind: 'concept',
       head: 'Opposite of an opposite goes home',
-      body: 'Flip a number twice and you\'re back where you started: −(−n) = n. The opposite of the opposite of 3 is… 3. Every extra minus sign is one more flip across zero.',
+      body: 'Flip a number twice and you are back where you started. The opposite of 3 is −3, and the opposite of −3 is 3. So −(−3) = 3. Each extra minus sign is one more flip across zero.',
+      art: mirror(3, { mode: 'twice', title: 'Flip twice and you are home', alt: 'A number line. One flip goes from 3 to −3, and a second flip goes from −3 back to 3.' }),
       formula: {
         tex: '-(-3) = 3',
         note: 'Flip across zero, then flip back — you land exactly where you started.',
@@ -1444,13 +1650,13 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Absolute value: the distance ruler',
-      body: 'The bars |n| measure how far n is from zero — nothing more. Distance can\'t be negative, so |n| is always 0 or positive. Opposites like 6 and −6 have the SAME absolute value, because they\'re the same distance out.',
+      body: 'The bars |n| measure how far n is from zero, and nothing more. A distance is never negative. Opposites like 6 and −6 have the SAME absolute value, because each is 6 steps from zero.',
       formula: { tex: '|a| \\ge 0 \\ \\text{always}', note: 'A ruler reports how far, never which way.', parts: [{ sym: '|\\ |', means: 'measures distance from zero', tone: 'accent' }, { sym: '\\ge 0', means: 'you cannot walk a negative number of steps', tone: 'ok' }] },
-      art: numberLine(-14, 14, [{ at: -12, label: '−12', color: SKY }], { span: { from: -12, to: 0, label: '|−12| = 12' }, title: 'Measure, do not judge', caption: 'Absolute value only measures how far from zero you are. It never reports which way.' }),
+      art: mirror(6, { title: '|−6| = 6 and |6| = 6', alt: 'A number line with −6 and 6, each 6 steps from zero', caption: 'The bars count steps to zero. They never say which way.' }),
       compare: {
         cols: [
-          { title: 'Opposite', tex: '-(-3) = 3', lines: ['A mirror', 'Can give a negative'], tone: 'accent' },
-          { title: 'Absolute value', tex: '|-3| = 3', lines: ['A ruler', 'Never negative'], tone: 'ok' },
+          { title: 'Opposite of 3', tex: '-3', lines: ['A mirror', 'Can be negative'], tone: 'accent' },
+          { title: 'Absolute value of 3', tex: '|3| = 3', lines: ['A ruler', 'Never negative'], tone: 'ok' },
         ],
         note: 'One asks "which side?", the other asks "how far?".',
       },
@@ -1488,7 +1694,7 @@ export const NS_SLIDES: SlideBank = {
       steps: [
         { tex: '-12 \\to 0', text: 'Think of walking from −12 back to zero along the number line. Count the steps you take.' },
         { tex: '12 \\text{ steps}', text: 'You take twelve steps. A ruler reports only how far, never which way, so direction does not matter.' },
-        { tex: '|-12| = 12', text: 'Write the distance as the answer. A distance is a count of steps, so it is positive: 12.' },
+        { tex: '\\lvert{-12}\\rvert = 12', text: 'Write the distance as the answer. A distance is a count of steps, so it is positive: 12.' },
       ], answer: '12',
     },
     },
@@ -1508,6 +1714,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Double flip: −(−3)',
       body: 'What is −(−3)? Read it from the inside out: the number inside is −3, and the minus sign outside asks for its opposite.',
+      art: mirror(3, { mode: 'flip', title: 'The outer minus is one flip', alt: 'A number line with one flip across zero, from −3 to 3', caption: 'Start at −3. One flip lands on 3.' }),
       steps: {
       steps: [
         { tex: '-3 \\text{ is 3 left of } 0', text: 'Start with the inside. The number in the brackets is −3, which sits three steps to the left of zero.' },
@@ -1515,7 +1722,6 @@ export const NS_SLIDES: SlideBank = {
         { tex: '-(-3) = 3', text: 'The opposite of −3 is 3, three steps to the right. Two minus signs in a row cancel, like turning around twice.' },
       ], answer: '3',
     },
-      art: numberLine(-6, 6, [{ at: -3, label: 'start at −3', color: SKY }, { at: 3, label: 'flip to 3', color: EMR }], { title: 'The outer minus is one flip', caption: 'Take the opposite of −3 and you land on 3, its mirror image across zero.' }),
     },
     {
       kind: 'example',
@@ -1523,10 +1729,10 @@ export const NS_SLIDES: SlideBank = {
       body: 'Two things that look alike: the absolute value of −8, and the opposite of 8. Do they give the same answer?',
       steps: {
       steps: [
-        { tex: '|-8| = 8', text: 'Absolute value is a ruler, and −8 is eight steps from zero. The bars report the distance, which is 8.' },
+        { tex: '\\lvert{-8}\\rvert = 8', text: 'Absolute value is a ruler, and −8 is eight steps from zero. The bars report the distance, which is 8.' },
         { tex: '\\text{opposite of } 8 = -8', text: 'The opposite is a mirror. It flips 8 to the other side of zero, which is −8.' },
         { tex: '8 \\ne -8', text: 'The answers are different. Bars measure and give a positive distance, while the opposite flips the sign.' },
-      ], answer: '|-8| = 8,\\ \\text{ but the opposite of } 8 \\text{ is } -8',
+      ], answer: '\\lvert{-8}\\rvert = 8,\\ \\text{ but the opposite of } 8 \\text{ is } -8',
     },
     },
     {
@@ -1537,7 +1743,7 @@ export const NS_SLIDES: SlideBank = {
       steps: [
         { tex: '-6 \\text{ and } 6', text: 'The number −6 has an opposite twin, 6, on the other side of zero. Both are the same distance from zero.' },
         { tex: '\\text{distance is positive}', text: 'Absolute value is that distance, and a distance is never negative. So the answer must be the positive twin.' },
-        { tex: '|-6| = 6', text: 'The positive twin of −6 is 6, so |−6| = 6. Check by counting: six steps from −6 to 0.' },
+        { tex: '\\lvert{-6}\\rvert = 6', text: 'The positive twin of −6 is 6, so |−6| = 6. Check by counting: six steps from −6 to 0.' },
       ], answer: '6',
     },
     },
@@ -1555,8 +1761,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: treating bars like parentheses',
-      body: 'Absolute value bars do MORE than parentheses: |−5| = 5, not −5. Work out what is inside first, then keep only its distance from zero. If your absolute value ever comes out negative, the ruler is broken — recheck.',
-      art: numberLine(-10, 10, [{ at: -8, label: '−8 goes in', color: SKY }, { at: 8, label: '8 comes out', color: EMR }], { title: 'Bars measure the distance', caption: 'The bars are a ruler. Whatever number is inside, a distance comes out.' }),
+      body: 'Absolute value bars do MORE than parentheses: |−5| is 5, not −5. Work out what is inside first, then keep only its distance from zero. If your answer is negative, check it again.',
+      art: numberLine(-8, 8, [{ at: -5, label: '−5', color: ROSE }, { at: 0, label: '0', color: VIO }], { step: 1, span: { from: -5, to: 0, label: '|−5| = 5 steps' }, title: 'Bars measure the distance', alt: 'A number line with the 5 steps from −5 to 0 marked', caption: 'Five steps is just 5. Steps are never negative.' }),
     },
     { kind: 'trap', head: 'Trap: "opposite" means make it negative', body: 'The opposite isn\'t always negative — it\'s the OTHER side of zero. The opposite of −15 is positive 15. Flip the sign the number already has; don\'t just slap on a minus.' },
     {
@@ -1565,7 +1771,7 @@ export const NS_SLIDES: SlideBank = {
       body: 'Compute |−6| + (−(−4)) − |3|. Work out each piece first, from the inside out.',
       steps: {
       steps: [
-        { tex: '|-6| = 6', text: 'The bars measure how far −6 is from zero. That is 6 steps, so this piece is 6.' },
+        { tex: '\\lvert{-6}\\rvert = 6', text: 'The bars measure how far −6 is from zero. That is 6 steps, so this piece is 6.' },
         { tex: '-(-4) = 4', text: 'The inner number is −4 and the outer minus takes its opposite. The opposite of −4 is 4.' },
         { tex: '|3| = 3', text: 'The bars on a positive number change nothing, because 3 is already three steps from zero.' },
         { tex: '6 + 4 - 3 = 7', text: 'Put the pieces together: 6 + 4 = 10, then take away 3. The answer is 7.' },
@@ -1578,29 +1784,29 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Grid distances & shape sides',
-      body: 'Today you will find the distance between points on the coordinate plane — no ruler needed. When points line up on a grid line, one subtraction gives the distance. Then you\'ll use it to measure the sides of rectangles drawn from corner points.',
-      art: plotGrid([{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 6, y: 4 }, { x: 1, y: 4 }], { shape: true, range: { x: [0, 8], y: [0, 6] }, title: 'Every side is a subtraction', caption: 'Corners on a grid hand you the side lengths directly — no measuring needed.' }),
+      body: 'Today you will find the distance between points on the coordinate plane without a ruler. When two points are on the same grid line, one subtraction gives the distance. Then you will measure the sides of rectangles from their corners.',
+      art: plane({ x: [-1, 8], y: [-1, 5] }, [{ x: 1, y: 1 }, { x: 6, y: 1 }, { x: 6, y: 4 }, { x: 1, y: 4 }], { fill: true, title: 'Every side is a subtraction', trips: [{ from: [1, 4], to: [6, 4], label: '6 − 1 = 5' }, { from: [6, 4], to: [6, 1], label: '4 − 1 = 3', at: 'right' }], alt: 'A rectangle on a grid from (1, 1) to (6, 4), with its width marked 6 minus 1 is 5 and its height marked 4 minus 1 is 3' }),
     },
     {
       kind: 'concept',
       head: 'Same x? Measure vertically',
-      body: 'If two points share an x-coordinate, they sit on the same vertical line — one directly above the other. The distance is just how far apart the y-values are: |y₁ − y₂|. The absolute value keeps distance positive no matter which point you name first.',
-      formula: { tex: 'x_1 = x_2 \\implies d = |y_2 - y_1|', note: 'Matching x means the whole distance lives in the y-values.', parts: [{ sym: 'x_1 = x_2', means: 'both points sit on the same vertical line', tone: 'accent' }, { sym: '|y_2 - y_1|', means: 'subtract the y-values for the length', tone: 'ok' }] },
-      art: plotGrid([{ x: 3, y: 2, label: '(3, 2)', color: SKY }, { x: 3, y: 7, label: '(3, 7)', color: EMR }], { join: true, range: { x: [0, 8], y: [0, 8] }, title: 'Length = 7 − 2 = 5', caption: 'The x-values match, so all the distance lives in the y-values.' }),
+      body: 'If two points share an x-coordinate, one is directly above the other. The distance is how far apart the y-values are: 7 − 2 = 5. The absolute value bars keep it positive, whichever point you name first.',
+      formula: { tex: 'x_1 = x_2 \\implies d = |y_2 - y_1|', note: 'The small 1 and 2 just mean "first point" and "second point".', parts: [{ sym: 'x_1 = x_2', means: 'both points sit on the same vertical line', tone: 'accent' }, { sym: '|y_2 - y_1|', means: 'subtract the y-values for the length', tone: 'ok' }] },
+      art: plane({ x: [-1, 8], y: [-1, 8] }, [{ x: 3, y: 2, label: '(3, 2)', color: SKY, at: 'right' }, { x: 3, y: 7, label: '(3, 7)', color: EMR, at: 'right' }], { title: 'From (3, 2) to (3, 7)', trips: [{ from: [3, 2], to: [3, 7], label: '7 − 2 = 5', at: 'right' }], alt: 'A vertical segment from (3, 2) to (3, 7), labeled 7 minus 2 is 5', caption: 'The x-values match, so subtract the y-values.' }),
       why: 'Same x means neither point is left or right of the other, so they are stacked in a straight line up and down. The distance is then just the number of grid steps between their heights, and counting steps between two numbers is subtraction. The absolute value keeps it positive.',
     },
     {
       kind: 'concept',
       head: 'Same y? Measure horizontally',
-      body: 'If two points share a y-coordinate, they line up side by side on a horizontal line. Distance = |x₁ − x₂|. Spot which coordinate MATCHES, then subtract the pair that differs.',
+      body: 'If two points share a y-coordinate, they sit side by side on a horizontal line. The distance is how far apart the x-values are: 6 − 1 = 5. Find the coordinate that matches, then subtract the other pair.',
       formula: { tex: 'y_1 = y_2 \\implies d = |x_2 - x_1|', note: 'Matching y means the whole distance lives in the x-values.', parts: [{ sym: 'y_1 = y_2', means: 'both points sit on the same horizontal line', tone: 'accent' }, { sym: '|x_2 - x_1|', means: 'subtract the x-values for the length', tone: 'ok' }] },
-      art: plotGrid([{ x: 1, y: 4, label: '(1, 4)', color: SKY }, { x: 6, y: 4, label: '(6, 4)', color: EMR }], { join: true, range: { x: [0, 8], y: [0, 7] }, title: 'Length = 6 − 1 = 5', caption: 'The y-values match, so all the distance lives in the x-values.' }),
+      art: plane({ x: [-1, 8], y: [-1, 6] }, [{ x: 1, y: 4, label: '(1, 4)', color: SKY }, { x: 6, y: 4, label: '(6, 4)', color: EMR }], { title: 'From (1, 4) to (6, 4)', trips: [{ from: [1, 4], to: [6, 4], label: '6 − 1 = 5', at: 'down' }], alt: 'A horizontal segment from (1, 4) to (6, 4), labeled 6 minus 1 is 5', caption: 'The y-values match, so subtract the x-values.' }),
       why: 'Same y means neither point is above or below the other, so they sit side by side on a straight line across. The distance is just the number of grid steps between their x-values, which is found by subtracting. The absolute value keeps the answer positive.',
     },
     {
       kind: 'concept',
       head: 'Crossing zero adds distances',
-      body: 'When one coordinate is negative and the other positive, the path crosses zero. From −2 to 5 is 2 steps to reach zero plus 5 more: 7 total. The subtraction agrees: 5 − (−2) = 5 + 2 = 7 — subtracting a negative adds.',
+      body: 'From −2 to 5, the path crosses zero. It is 2 steps to reach zero, then 5 more: 7 in all. The subtraction agrees: 5 − (−2) = 5 + 2 = 7. Subtracting a negative adds.',
       formula: { tex: '|a| + |b| \\ \\text{when the signs differ}', note: 'Count in to zero, then out again. The two legs add.', parts: [{ sym: '|a|', means: 'how far the first point is from zero', tone: 'accent' }, { sym: '|b|', means: 'how far the second is, on the other side', tone: 'ok' }] },
       art: numberLine(-5, 7, [{ at: -2, label: '−2', color: SKY }, { at: 5, label: '5', color: EMR }], { span: { from: -2, to: 5, label: '2 + 5 = 7' }, title: 'Count to zero, then onward', caption: 'Two steps to reach zero, then five more. The total distance is seven.' }),
       why: 'From −2 to 5 you cannot jump over zero. You walk 2 steps to reach it, then 5 more, so 7 steps in all. The subtraction 5 − (−2) says the same thing: taking away a debt of 2 is like gaining 2, so subtracting a negative adds.',
@@ -1608,8 +1814,8 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Rectangles from corners',
-      body: 'Given a rectangle\'s corner points, its sides run along grid lines. Width = the gap between the x-values; height = the gap between the y-values. Two subtractions and you know every side.',
-      art: plotGrid([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 5, y: 3 }, { x: 0, y: 3 }], { shape: true, range: { x: [0, 7], y: [0, 5] }, title: 'Sides 5 and 3 → area 15', caption: 'Read one horizontal side and one vertical side, then multiply.' }),
+      body: 'The sides of this rectangle run along grid lines. The width is the gap between the x-values, and the height is the gap between the y-values. Two subtractions give you every side.',
+      art: plane({ x: [-1, 7], y: [-1, 5] }, [{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 5, y: 3 }, { x: 0, y: 3 }], { fill: true, title: 'Corners (0, 0), (5, 0), (5, 3), (0, 3)', trips: [{ from: [0, 3], to: [5, 3], label: 'width 5' }, { from: [5, 3], to: [5, 0], label: 'height 3', at: 'right' }], alt: 'A rectangle on a grid with corners (0, 0), (5, 0), (5, 3) and (0, 3), width 5 and height 3', caption: 'Area is 5 × 3 = 15 square units.' }),
       why: 'A rectangle\'s sides run along the grid lines, so each side is a same-x or same-y distance. Opposite sides are equal, so one horizontal gap and one vertical gap give every side length. Then perimeter is 2 times the sum of the two, and area is width times height.',
     },
     {
@@ -1676,6 +1882,7 @@ export const NS_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Rectangle sides from corners',
       body: 'A rectangle has corners (1, 1), (5, 1), (5, 4) and (1, 4). Find its side lengths, perimeter and area.',
+      art: plane({ x: [-1, 7], y: [-1, 5] }, [{ x: 1, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 4 }, { x: 1, y: 4 }], { fill: true, title: 'Width 4, height 3', trips: [{ from: [1, 4], to: [5, 4], label: '4' }, { from: [5, 4], to: [5, 1], label: '3', at: 'right' }], alt: 'A rectangle on a grid with corners (1, 1), (5, 1), (5, 4) and (1, 4), width 4 and height 3' }),
       steps: {
       steps: [
         { tex: '\\text{width} = |5 - 1| = 4', text: 'The bottom side runs from (1, 1) to (5, 1). The y-values match, so subtract the x-values to get a width of 4.' },
@@ -1701,7 +1908,7 @@ export const NS_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: 5 − (−2) is not 3',
-      body: 'When a coordinate is negative, watch the subtraction: 5 − (−2) = 5 + 2 = 7, NOT 3. The two minus signs team up into a plus, because you\'re crossing zero. If you get 3, you dropped a sign — count the steps on the line to confirm 7.',
+      body: 'When a coordinate is negative, watch the subtraction. 5 − (−2) = 5 + 2 = 7, NOT 3. The points are on opposite sides of zero, so the two distances add. Count the steps on the line to check.',
       art: numberLine(-5, 7, [{ at: -2, label: '−2', color: ROSE }, { at: 5, label: '5', color: EMR }], { span: { from: -2, to: 5, label: 'really 7 apart' }, title: 'Subtracting a negative adds', caption: 'The gap on the line is seven. Treating −2 as +2 would shrink it to three.' }),
     },
     {
@@ -1717,6 +1924,6 @@ export const NS_SLIDES: SlideBank = {
       ], answer: 'P = 18\\ \\text{units},\\ A = 20\\ \\text{square units}',
     },
     },
-    { kind: 'summary', head: 'One subtraction, real distance', body: 'Same x means vertical: distance = |y₁ − y₂|. Same y means horizontal: distance = |x₁ − x₂|. Crossing zero? Subtracting a negative ADDS the distances. For rectangles, the x-gap is the width and the y-gap is the height.' },
+    { kind: 'summary', head: 'One subtraction, real distance', body: 'Same x means vertical: subtract the y-values. Same y means horizontal: subtract the x-values. If the path crosses zero, add the two distances to zero. For rectangles, the x-gap is the width and the y-gap is the height.' },
   ],
 };

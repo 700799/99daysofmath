@@ -28,7 +28,7 @@ export function ReadAloud({ text, label = 'Read aloud', className }: Props) {
           'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-display font-bold shadow-sm border ' +
           (playing
             ? 'bg-bad-soft border-bad/50 text-bad'
-            : 'bg-accent-soft border-accent/45 text-accent hover:bg-violet-200')
+            : 'bg-accent-soft border-accent/45 text-accent hover:brightness-95')
         }
       >
         <span className="text-base">{playing ? '⏹' : '🔊'}</span>

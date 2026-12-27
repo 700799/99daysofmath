@@ -27,6 +27,9 @@ export const rad = (d: number) => (d * Math.PI) / 180;
 
 // ── primitives ─────────────────────────────────────────────────────────────
 
+/** "x = -2" printed with a true minus sign. */
+const minus = (s: string) => s.replace(/(^|[\s(=,])-(?=[\d.a-z])/g, '$1−');
+
 /** The smallest label a drawing may use, in canvas units. */
 export const MIN_LABEL = 11.5;
 
@@ -40,7 +43,7 @@ export function text(
   // On a phone the canvas is about 340px wide: anything smaller or fainter is lost.
   const size = Math.max(MIN_LABEL, o.size ?? 13);
   const op = o.op !== undefined && o.op > 0.5 ? Math.max(0.8, o.op) : o.op;
-  return `<text x="${f(x)}" y="${f(y)}" font-size="${f(size)}" font-weight="700" fill="${fill}" text-anchor="${anchor}"${op !== undefined ? ` opacity="${op}"` : ''}>${esc(s)}</text>`;
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${f(size)}" font-weight="700" fill="${fill}" text-anchor="${anchor}"${op !== undefined ? ` opacity="${op}"` : ''}>${esc(minus(s))}</text>`;
 }
 
 /** A label centred in a box `maxW` wide, broken over lines rather than shrunk. */
@@ -219,7 +222,7 @@ export function brace(x1: number, x2: number, y: number, label: string, color = 
     line(x1, y, x2, y, color, 1.8) +
     line(x1, y - 5, x1, y + 5, color, 1.8) +
     line(x2, y - 5, x2, y + 5, color, 1.8) +
-    text((x1 + x2) / 2, y + 16, label, { size, fill: color })
+    text((x1 + x2) / 2, y + 18, label, { size, fill: color })
   );
 }
 
@@ -443,8 +446,8 @@ export function bars(
     });
   });
   // the legend is laid out from the names themselves, so a long one still fits
-  const size = Math.max(9, Math.min(11, (W - 76) / series.reduce((a, s) => a + s.name.length + 4, 0) / 0.58));
-  const widths = series.map((s) => s.name.length * size * 0.58 + 20);
+  const size = MIN_LABEL;
+  const widths = series.map((s) => s.name.length * size * 0.6 + 30);
   let lx = Math.max(40, W - 24 - widths.reduce((a, w) => a + w, 0));
   series.forEach((s, si) => {
     const col = s.color ?? (si === 0 ? SKY : AMB);
@@ -634,8 +637,6 @@ export function tape(
   });
   const foot = 58 + rows.length * (bh + 14) + 4;
   if (o.total) b += brace(x0, x0 + maxBoxes * bw - 3, foot, o.total, INK, 12);
-  // a faint ground line, so the diagram sits on the card rather than floating
-  else b += line(x0 - 4, foot, x0 + maxBoxes * bw + 1, foot, INK, 1.5, undefined, 0.3);
   return art(o.alt ?? `A tape diagram with ${rows.map((r) => `${r.boxes} boxes for ${r.label}`).join(' and ')}`, b, o.caption);
 }
 
@@ -823,7 +824,7 @@ export function triHeight(
   }
   b += fades(polygon([[x0, yB], [x1, yB], [px, yT]], AMB, `${AMB}22`, 2.8), 0.15);
   b += line(px, yT, px, yB, EMR, 2.2, '5 5');
-  b += rightMark(px, yB, 1, -1, 12);
+  b += rightMark(px, yB, 0, 90, 12);
   b += text(W / 2, yB + 26, baseLabel, { size: 13, fill: AMB });
   b += text(px + 10, (yT + yB) / 2, heightLabel, { size: 13, fill: EMR, anchor: 'start' });
   if (o.inside) b += beats(text(x0 + 44, yB - 26, o.inside, { size: 15, fill: VIO, anchor: 'start' }));
@@ -860,7 +861,8 @@ export function prism(
   }
   b += text(x + bw / 2, y + bh + 22, lLabel, { size: 13, fill: AMB });
   b += text(x + bw + dx + 10, y + dy + bh / 2, hLabel, { size: 13, fill: EMR, anchor: 'start' });
-  b += text(x + dx + bw / 2, y + dy - 12, wLabel, { size: 13, fill: SKY });
+  // beside the slanted edge, because that edge is the depth
+  b += text(x + bw + dx / 2 + 8, y + bh + dy / 2 + 12, wLabel, { size: 13, fill: SKY, anchor: 'start' });
   if (o.inside) b += beats(text(W / 2, 240, o.inside, { size: 15, fill: VIO }));
   return art(o.alt ?? `A box ${lLabel} long, ${wLabel} deep and ${hLabel} tall`, b, o.caption);
 }

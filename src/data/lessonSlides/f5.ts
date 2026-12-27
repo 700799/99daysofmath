@@ -1,5 +1,259 @@
-import type { SlideBank } from './types';
-import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, art, beats, callout, dotPlot, flow, fractionBar, line, numberLine, plotGrid, shapeBox, tape, text } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import {
+  AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, axes, boxLabel, dot, draws, fades, flow, fractionBar,
+  head, line, numberLine, path, polygon, rect, text,
+} from '../slideArt';
+
+// ── drawings only this course needs ────────────────────────────────────────
+
+/** The top edge of a drawing: its title. */
+const titled = (s: string): string => text(W / 2, 26, s, { size: 13, fill: VIO });
+
+/**
+ * A place-value chart: one column per place, one number per row. A decimal
+ * point is drawn on the line between the ones and the tenths.
+ */
+export function placeChart(
+  cols: string[],
+  rows: { left?: string; cells: string[]; color?: string; hot?: number }[],
+  o: { title: string; caption: string; alt: string; pointAfter?: number; foot?: string; size?: number },
+): SlideArt {
+  const leftW = rows.some((r) => r.left) ? 62 : 0;
+  const x0 = 14 + leftW, cw = (W - 28 - leftW) / cols.length, y0 = 76;
+  const rh = Math.min(44, 150 / rows.length);
+  let b = titled(o.title);
+  cols.forEach((c, i) => { b += boxLabel(x0 + (i + 0.5) * cw, 56, c, cw - 4, { size: cols.length > 4 ? 11.5 : 12.5 }); });
+  rows.forEach((r, ri) => {
+    const y = y0 + ri * rh, col = r.color ?? SKY;
+    if (r.left) b += text(x0 - 8, y + rh / 2 + 4, r.left, { size: 12.5, fill: col, anchor: 'end' });
+    cols.forEach((_, i) => {
+      const hot = r.hot === i;
+      const v = r.cells[i] ?? '';
+      const c = hot ? AMB : col;
+      b += rect(x0 + i * cw + 1.5, y + 1.5, cw - 3, rh - 3, c, v ? `${c}${hot ? '44' : '1c'}` : 'none', hot ? 2.6 : 1.4, 4);
+      if (v) b += fades(text(x0 + (i + 0.5) * cw, y + rh / 2 + (o.size ?? 20) * 0.35, v, { size: o.size ?? 20, fill: hot ? AMB : INK }), 0.15 * ri);
+    });
+    if (o.pointAfter !== undefined && r.cells[o.pointAfter + 1]) b += dot(x0 + (o.pointAfter + 1) * cw, y + rh - 7, 4.5, ROSE);
+  });
+  if (o.foot) b += text(W / 2, y0 + rows.length * rh + 22, o.foot, { size: 13, fill: AMB });
+  return art(o.alt, b, o.caption);
+}
+
+/** `count` equal parts of one amount, with the first `take` of them picked out. */
+export function takeParts(
+  count: number, take: number, each: string, whole: string, taken: string,
+  o: { title: string; caption: string; alt: string },
+): SlideArt {
+  const x0 = 40, bw = (W - 80) / count, y = 100;
+  let b = titled(o.title);
+  b += line(x0, 78, W - x0, 78, INK, 1.8) + line(x0, 73, x0, 83, INK, 1.8) + line(W - x0, 73, W - x0, 83, INK, 1.8);
+  b += text(W / 2, 68, whole, { size: 14 });
+  for (let i = 0; i < count; i++) {
+    const on = i < take;
+    b += fades(rect(x0 + i * bw + 2, y, bw - 4, 56, on ? AMB : INK, on ? `${AMB}66` : 'none', on ? 2.8 : 1.4, 5), 0.1 * i);
+    b += text(x0 + (i + 0.5) * bw, y + 34, each, { size: 19, fill: INK, op: on ? undefined : 0.8 });
+  }
+  const [a, z] = [x0 + 2, x0 + take * bw - 2];
+  b += line(a, y + 74, z, y + 74, AMB, 2.2) + line(a, y + 68, a, y + 80, AMB, 2.2) + line(z, y + 68, z, y + 80, AMB, 2.2);
+  b += text(x0 + (take * bw) / 2, y + 98, taken, { size: 15, fill: AMB });
+  return art(o.alt, b, o.caption);
+}
+
+/**
+ * Whole things side by side, each cut into the same number of parts. The first
+ * `on` parts are filled; `numbers` counts them, otherwise `each` names them.
+ */
+export function wholesCut(
+  wholes: number, parts: number, on: number,
+  o: { title: string; caption: string; alt: string; numbers?: boolean; pieceLabel?: (n: number) => string; wholeLabel?: (i: number) => string; foot?: string; group?: number },
+): SlideArt {
+  const gap = 14, x0 = 16, ww = (W - 2 * x0 - gap * (wholes - 1)) / wholes, pw = ww / parts, y = 92, h = 60;
+  let b = titled(o.title);
+  for (let i = 0; i < wholes; i++) {
+    const x = x0 + i * (ww + gap);
+    b += text(x + ww / 2, y - 12, o.wholeLabel?.(i) ?? '1 whole', { size: 13 });
+    for (let k = 0; k < parts; k++) {
+      const n = i * parts + k;
+      const col = n >= on ? INK : o.group ? [AMB, SKY, EMR][Math.floor(n / o.group) % 3] : AMB;
+      b += fades(rect(x + k * pw, y, pw, h, col, n < on ? `${col}55` : 'none', n < on ? 1.8 : 1.2, 0), 0.04 * n);
+      if (o.pieceLabel && n < on) b += text(x + (k + 0.5) * pw, y + h / 2 + 5, o.pieceLabel(n), { size: 12 });
+      if (o.numbers && n < on) b += text(x + (k + 0.5) * pw, y + h / 2 + 5, String(n + 1), { size: pw < 18 ? 11.5 : 14 });
+    }
+    b += rect(x, y, ww, h, INK, 'none', 2.6, 3);
+  }
+  if (o.foot) b += text(W / 2, y + h + 34, o.foot, { size: 15, fill: AMB });
+  return art(o.alt, b, o.caption);
+}
+
+/** Things stacked up, each cut into `people` parts: one person's part of each is filled. */
+export function shareOut(things: number, people: number, thing: string, person: string): SlideArt {
+  const x0 = 96, w = 286, pw = w / people, h = things > 2 ? 28 : 36, y0 = 46;
+  let b = titled(`${things} ${thing}s, each cut into ${people} parts`);
+  for (let i = 0; i < things; i++) {
+    const y = y0 + i * (h + 8);
+    b += text(x0 - 10, y + h / 2 + 4, `${thing} ${i + 1}`, { size: 12.5, anchor: 'end' });
+    for (let k = 0; k < people; k++) b += fades(rect(x0 + k * pw, y, pw, h, k ? INK : AMB, k ? 'none' : `${AMB}77`, k ? 1.3 : 2.6, 2), 0.1 * i);
+  }
+  const y = y0 + things * (h + 8) + 16;
+  b += arrow(x0 + pw / 2, y - 18, x0 + pw / 2, y - 4, AMB, 2.4);
+  b += text(x0 - 10, y + h / 2 + 4, `one ${person}`, { size: 12.5, fill: AMB, anchor: 'end' });
+  for (let k = 0; k < people; k++) b += fades(rect(x0 + k * pw, y, pw, h, k < things ? AMB : INK, k < things ? `${AMB}77` : 'none', k < things ? 2.6 : 1.3, 2), 0.5);
+  b += text(x0 + w / 2, y + h + 24, `${things} ÷ ${people} = ${things}/${people} of a ${thing}`, { size: 15, fill: AMB });
+  return art(
+    `${things} ${thing}s each cut into ${people} equal parts with one part of each filled, and the filled parts put together to make ${things}/${people} of one ${thing}`,
+    b, `Each ${person} takes one part from every ${thing}.`);
+}
+
+/** Equal jumps along a number line, starting at 0. */
+export function jumps(step: number, n: number, o: { title: string; caption: string; alt: string; foot: string }): SlideArt {
+  const x0 = 34, x1 = W - 34, y = 150, X = (i: number) => x0 + ((x1 - x0) * i) / n;
+  let b = titled(o.title);
+  b += line(x0 - 14, y, x1 + 14, y, INK, 2);
+  for (let i = 0; i <= n; i++) {
+    b += line(X(i), y - 5, X(i), y + 5, INK, 1.8) + dot(X(i), y, 5, i === n ? ROSE : SKY);
+    b += text(X(i), y + 24, String(i * step), { size: 16, fill: i === n ? ROSE : INK });
+    b += text(X(i), y + 44, ['1st', '2nd', '3rd'][i] ?? `${i + 1}th`, { size: 12, op: 0.8 });
+    if (i < n) {
+      const [a, z] = [X(i) + 4, X(i + 1) - 4], m = (a + z) / 2;
+      b += fades(path(`M ${a} ${y - 9} Q ${m} ${y - 62} ${z} ${y - 9}`, AMB, 2.4) + head(m + 8, y - 36, z, y - 9, AMB, 2.4), 0.15 * i);
+      b += text(m, y - 46, `+${step}`, { size: 14, fill: AMB });
+    }
+  }
+  b += text(W / 2, y + 74, o.foot, { size: 14, fill: ROSE });
+  return art(o.alt, b, o.caption);
+}
+
+/** A line plot with one X per measurement. */
+export function xPlot(ticks: string[], counts: number[], o: { title: string; caption: string; unit: string; mark?: number }): SlideArt {
+  const y = 190, x0 = 60, x1 = W - 60, X = (i: number) => x0 + ((x1 - x0) * i) / (ticks.length - 1), s = 6.5;
+  let b = titled(o.title) + line(x0 - 28, y, x1 + 28, y, INK, 2);
+  ticks.forEach((t, i) => {
+    b += line(X(i), y - 5, X(i), y + 5, INK, 1.8) + text(X(i), y + 23, t, { size: 14 });
+    const col = i === o.mark ? ROSE : AMB;
+    for (let k = 0; k < counts[i]; k++) {
+      const cy = y - 20 - k * 25;
+      b += fades(line(X(i) - s, cy - s, X(i) + s, cy + s, col, 3.2) + line(X(i) - s, cy + s, X(i) + s, cy - s, col, 3.2), 0.1 + k * 0.06);
+    }
+  });
+  b += text(W / 2, y + 46, o.unit, { size: 13 });
+  return art(`A line plot with ${counts.map((c, i) => `${c} X${c === 1 ? '' : 's'} above ${ticks[i]}`).join(', ')}`, b, o.caption);
+}
+
+/** The walk to a point: across along the bottom, then straight up. */
+export function walkTo(px: number, py: number, xMax: number, yMax: number, caption: string): SlideArt {
+  const seq = (n: number) => Array.from({ length: n + 1 }, (_, i) => i);
+  const ax = axes({ x: [0, xMax], y: [0, yMax] }, { ticks: { x: seq(xMax), y: seq(yMax) }, grid: true, pad: 30 });
+  let b = text(W / 2, 15, `Across ${px}, then up ${py}`, { size: 13, fill: VIO }) + ax.body;
+  b += draws(arrow(ax.X(0), ax.Y(0), ax.X(px) - 2, ax.Y(0), SKY, 4.5), 300);
+  b += fades(arrow(ax.X(px), ax.Y(0), ax.X(px), ax.Y(py) + 9, EMR, 4.5), 0.8);
+  b += text(ax.X(px / 2), ax.Y(0) - 10, `across ${px}`, { size: 14, fill: SKY });
+  b += text(ax.X(px) + 10, ax.Y(py / 2) + 5, `up ${py}`, { size: 14, fill: EMR, anchor: 'start' });
+  b += fades(dot(ax.X(px), ax.Y(py), 6.5, ROSE), 1.1) + text(ax.X(px), ax.Y(py) - 13, `(${px}, ${py})`, { size: 14, fill: ROSE });
+  return art(`A coordinate grid with an arrow going ${px} across from the origin and another going ${py} up to the point (${px}, ${py})`, b, caption);
+}
+
+/** A box built from unit cubes, with its bottom layer picked out. Returns raw SVG. */
+export function cubeStack(x: number, y: number, s: number, l: number, w: number, h: number): string {
+  const dx = s * 0.46, dy = -s * 0.34;
+  let b = '';
+  for (let j = 0; j < h; j++) {
+    const col = j === 0 && h > 1 ? AMB : SKY, fill = `${col}${j === 0 && h > 1 ? '66' : '2a'}`, yy = y - (j + 1) * s;
+    for (let i = 0; i < l; i++) b += rect(x + i * s, yy, s, s, col, fill, 1.4, 0);
+    for (let k = 0; k < w; k++) {
+      const [a, c] = [x + l * s + k * dx, yy + k * dy];
+      b += polygon([[a, c], [a + dx, c + dy], [a + dx, c + dy + s], [a, c + s]], col, fill, 1.4);
+    }
+  }
+  const top = h > 1 ? SKY : AMB;
+  for (let k = 0; k < w; k++) for (let i = 0; i < l; i++) {
+    const [a, c] = [x + i * s + k * dx, y - h * s + k * dy];
+    b += polygon([[a, c], [a + s, c], [a + s + dx, c + dy], [a + dx, c + dy]], top, `${top}2a`, 1.4);
+  }
+  return b;
+}
+
+/** A unit-cube box with its edges named and one layer called out. */
+export function cubeBox(l: number, w: number, h: number, unit: string, s: number, total: string): SlideArt {
+  const width = l * s + w * s * 0.46, x = (W - width) / 2 - 14, y = 194;
+  const u = unit ? ` ${unit}` : '';
+  let b = titled(`${h} layers of ${l * w} cubes`);
+  b += cubeStack(x, y, s, l, w, h);
+  b += text(x + (l * s) / 2, y + 19, `length ${l}${u}`, { size: 13 });
+  b += text(x + l * s + (w * s * 0.46) / 2 + 12, y - (w * s * 0.34) / 2 + 16, `width ${w}${u}`, { size: 13, anchor: 'start' });
+  b += text(x - 10, y - (h * s) / 2 + (h > 2 ? -8 : -14), 'height', { size: 13, anchor: 'end' }) + text(x - 10, y - (h * s) / 2 + (h > 2 ? 8 : 2), `${h}${u}`, { size: 13, anchor: 'end' });
+  b += text(W / 2, 236, `bottom layer: ${l} × ${w} = ${l * w}`, { size: 14, fill: AMB });
+  b += text(W / 2, 255, total, { size: 14, fill: SKY });
+  return art(`A box of unit cubes ${l}${u} long, ${w}${u} wide and ${h}${u} tall, with the bottom layer of ${l * w} cubes in a different color`, b,
+    `The bottom layer holds ${l * w} cubes. Stack ${h} of those layers.`);
+}
+
+/** 1/2 of 1/4 on one square: the quarter is tinted, the half of it is filled. */
+function halfOfQuarter(): SlideArt {
+  const s = 172, x0 = 124, y0 = 58, h = s / 4;
+  let b = titled('half of a quarter');
+  b += rect(x0, y0, s, h, SKY, `${SKY}55`, 0, 0);
+  b += fades(rect(x0, y0, s / 2, h, AMB, `${AMB}bb`, 3, 0), 0.4);
+  for (let i = 1; i < 4; i++) b += line(x0, y0 + i * h, x0 + s, y0 + i * h, INK, 1.4, undefined, 0.7);
+  b += line(x0 + s / 2, y0, x0 + s / 2, y0 + s, INK, 1.4, undefined, 0.7) + rect(x0, y0, s, s, INK, 'none', 2.6, 2);
+  b += text(x0 + s / 4, y0 + h / 2 + 7, '1/8', { size: 20 });
+  b += text(x0 + s + 12, y0 + h / 2 + 5, 'top row:', { size: 13, fill: SKY, anchor: 'start' }) + text(x0 + s + 12, y0 + h / 2 + 22, '1/4', { size: 15, fill: SKY, anchor: 'start' });
+  b += text(x0 - 12, y0 + h / 2 - 3, 'orange box:', { size: 13, fill: AMB, anchor: 'end' }) + text(x0 - 12, y0 + h / 2 + 14, 'half of it', { size: 13, fill: AMB, anchor: 'end' });
+  b += text(x0 + s / 2, y0 + s + 22, '1 box out of 8', { size: 15, fill: AMB });
+  return art('A square cut into 4 rows and 2 columns. The top row is one quarter, and half of that row, one box out of eight, is filled', b,
+    'The square has 2 × 4 = 8 equal boxes. The orange one is 1/8.');
+}
+
+/** 0.50 and 0.45 on two hundredths grids, so the counts can be compared. */
+function twoGrids(): SlideArt {
+  const s = 15.5, y0 = 52;
+  let b = titled('Each small square is one hundredth');
+  const grid = (x0: number, n: number, col: string, a: string, c: string) => {
+    let o = '';
+    for (let i = 0; i < 100; i++) {
+      const on = i < n, cx = x0 + Math.floor(i / 10) * s, cy = y0 + (i % 10) * s;
+      o += rect(cx, cy, s, s, on ? col : INK, on ? `${col}88` : 'none', on ? 1.2 : 0.5, 0);
+    }
+    o += rect(x0, y0, s * 10, s * 10, INK, 'none', 2, 0);
+    return o + text(x0 + s * 5, y0 + s * 10 + 22, a, { size: 16, fill: col }) + text(x0 + s * 5, y0 + s * 10 + 41, c, { size: 13, fill: col });
+  };
+  b += grid(26, 50, AMB, '0.5 = 0.50', '50 hundredths') + grid(W - 26 - s * 10, 45, SKY, '0.45', '45 hundredths');
+  return art('Two grids of 100 small squares: 50 filled for 0.50 and 45 filled for 0.45', b, '0.5 fills 5 more squares than 0.45, so 0.5 is bigger.');
+}
+
+/** Three meter sticks laid over 300 centimeters. */
+function meterSticks(): SlideArt {
+  const x0 = 26, w = (W - 52) / 3;
+  let b = titled('the same length, in two units');
+  for (let i = 0; i < 3; i++) {
+    b += fades(rect(x0 + i * w, 62, w - 3, 44, SKY, `${SKY}44`, 2.4, 4), 0.1 * i) + text(x0 + (i + 0.5) * w - 1, 90, '1 meter', { size: 16 });
+    b += fades(rect(x0 + i * w, 128, w - 3, 44, EMR, `${EMR}2e`, 2.4, 4), 0.3 + 0.1 * i) + text(x0 + (i + 0.5) * w - 1, 160, '100 cm', { size: 16 });
+    for (let k = 1; k < 10; k++) b += line(x0 + i * w + (k * (w - 3)) / 10, 128, x0 + i * w + (k * (w - 3)) / 10, k === 5 ? 141 : 136, EMR, 1.4);
+  }
+  b += line(x0, 190, W - x0 - 3, 190, INK, 1.8) + line(x0, 185, x0, 195, INK, 1.8) + line(W - x0 - 3, 185, W - x0 - 3, 195, INK, 1.8);
+  b += text(W / 2, 216, '3 × 100 = 300 cm', { size: 17, fill: EMR });
+  return art('Three meter sticks end to end, with 100 centimeters under each one, 300 centimeters in all', b, 'Centimeters are small, so it takes more of them: 300, not 3.');
+}
+
+/** The five facts to learn, one per row. */
+function anchorList(): SlideArt {
+  let b = titled('Five anchors to learn');
+  [['1 meter', '100 centimeters'], ['1 kilogram', '1,000 grams'], ['1 foot', '12 inches'], ['1 gallon', '4 quarts'], ['1 hour', '60 minutes']].forEach(([a, c], i) => {
+    const y = 44 + i * 41;
+    b += fades(rect(30, y, 130, 33, SKY, `${SKY}2e`, 2, 6) + rect(196, y, 174, 33, AMB, `${AMB}2e`, 2, 6), 0.1 * i);
+    b += text(95, y + 22, a, { size: 15 }) + text(178, y + 22, '=', { size: 17 }) + text(283, y + 22, c, { size: 15 });
+  });
+  return art('Five facts: 1 meter is 100 centimeters, 1 kilogram is 1,000 grams, 1 foot is 12 inches, 1 gallon is 4 quarts, 1 hour is 60 minutes', b);
+}
+
+/** A flat 3 × 2 grid of squares beside a 3 × 2 × 2 stack of cubes. */
+function flatAndSolid(): SlideArt {
+  let b = titled('squares cover it, cubes fill it');
+  for (let i = 0; i < 6; i++) b += rect(34 + (i % 3) * 38, 100 + Math.floor(i / 3) * 38, 38, 38, SKY, `${SKY}44`, 2, 0);
+  b += text(91, 76, 'Area', { size: 16, fill: SKY }) + text(91, 204, '3 × 2 = 6', { size: 15 }) + text(91, 224, 'square units', { size: 14, fill: SKY });
+  b += cubeStack(232, 180, 36, 3, 2, 2);
+  b += text(302, 76, 'Volume', { size: 16, fill: AMB }) + text(302, 204, '3 × 2 × 2 = 12', { size: 15 }) + text(302, 224, 'cubic units', { size: 14, fill: AMB });
+  return art('A flat rectangle of 3 by 2 squares beside a box of 3 by 2 by 2 cubes', b, 'Two lengths give squares. Three lengths give cubes.');
+}
 
 // 5.F — Grade-5 Foundations. 12–14 slides per lesson, ~3 short sentences each,
 // written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -9,19 +263,19 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Big numbers, no fear',
-      body: 'Today you will read place value like a pro. Then you will multiply and divide BIG numbers by breaking them into easy chunks. No calculator needed!',
-      art: flow([{ label: 'Line up by place value', color: SKY }, { label: 'Work one column at a time', color: AMB }, { label: 'Carry or borrow as needed', color: EMR }], { title: 'Big-number arithmetic' }),
+      body: 'Today you will read place value like a pro. Then you will multiply and divide big numbers by breaking them into easy chunks. No calculator needed!',
+      art: flow([{ label: 'Read what each digit is worth', color: SKY }, { label: 'Break a big number into easy pieces', color: AMB }, { label: 'Put the pieces back together', color: EMR }], { title: 'The plan for big numbers' }),
     },
     {
       kind: 'concept',
       head: 'Every place is worth 10× more',
-      body: 'In a number, each place is 10 times the place to its right. Ones, tens, hundreds, thousands — each step left multiplies by 10. So the 7 in 47,283 is not just 7 — it is 7 THOUSAND.',
-      formula: { tex: '\\ldots,\\ 1000,\\ 100,\\ 10,\\ 1', note: 'Each step left multiplies the place value by ten.', parts: [{ sym: '\\times 10', means: 'what each step to the left is worth', tone: 'accent' }, { sym: '\\text{digit}', means: 'means nothing until you know its place', tone: 'ok' }] },
-      art: tape([
-          { label: 'ones', boxes: 1, each: '1', color: SKY },
-          { label: 'tens', boxes: 1, each: '10', color: EMR },
-          { label: 'hundreds', boxes: 1, each: '100', color: AMB },
-        ], { title: 'each step left is ten times bigger', caption: 'Move one place to the left and the digit is worth ten times as much.' }),
+      body: 'Look at 47,283 in the chart. Each place is worth 10 times the place to its right. The 7 sits in the thousands place, so it is not just 7. It is worth 7,000.',
+      formula: { tex: '\\ldots,\\ 1000,\\ 100,\\ 10,\\ 1', note: 'Each step left multiplies the place value by ten.', parts: [{ sym: '\\times 10', means: 'what each step to the left is worth', tone: 'accent' }, { sym: '\\text{digit}', means: 'is worth more or less depending on its place', tone: 'ok' }] },
+      art: placeChart(
+        ['ten thousands', 'thousands', 'hundreds', 'tens', 'ones'],
+        [{ cells: ['4', '7', '2', '8', '3'], hot: 1 }, { cells: ['40,000', '7,000', '200', '80', '3'], hot: 1, color: EMR }],
+        { title: '47,283: what each digit is worth', size: 17, foot: 'each place is worth 10 times the place to its right', caption: 'Top row: the digit. Bottom row: what it is worth in that place.', alt: 'A place-value chart of 47,283 with the 7 in the thousands column, worth 7,000' },
+      ),
       table: {
         head: ['place', 'worth', '4 there means'],
         rows: [['ones', '1', '4'], ['tens', '10', '40'], ['hundreds', '100', '400'], ['thousands', '1,000', '4,000']],
@@ -33,21 +287,21 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiplying big? Break it apart',
-      body: 'You never have to multiply a big number all at once. Split one number into tens and ones: 38 × 27 becomes 38 × 20 plus 38 × 7. Do two easy multiplications, then add the pieces.',
+      body: 'You never have to multiply a big number all at once. For 24 × 13, split 13 into 10 and 3. Find 24 × 10 = 240 and 24 × 3 = 72. Then add the pieces: 240 + 72 = 312.',
       formula: { tex: '24 \\times 13 = 24(10) + 24(3)', note: 'Split the awkward number into friendly pieces, then add.', parts: [{ sym: '24(10)', means: 'the easy tens piece', tone: 'accent' }, { sym: '24(3)', means: 'the leftover piece, added on', tone: 'ok' }] },
       art: areaModel(
-        [{ label: '20', w: 2 }, { label: '4', w: 1 }],
-        [{ label: '10', h: 2 }, { label: '3', h: 1 }],
-        [['200', '40'], ['60', '12']],
-        { title: '24 × 13, cut into four easy pieces', total: '200 + 40 + 60 + 12 = 312', caption: 'A hard multiplication becomes four easy ones you can do in your head.' },
+        [{ label: '24', w: 1 }],
+        [{ label: '10', h: 2.4 }, { label: '3', h: 1 }],
+        [['24 × 10 = 240'], ['24 × 3 = 72']],
+        { title: '24 × 13, cut into two easy pieces', total: '240 + 72 = 312', caption: 'The whole rectangle is 24 × 13. Cutting it does not change its size.' },
       ),
       why: "Think of 13 bags with 24 candies in each. Ten of the bags hold 24 × 10 candies, and the other 3 bags hold 24 × 3 candies. Counting the bags in two piles changes nothing, so adding the two piles gives the same total as one big multiplication.",
     },
     {
       kind: 'concept',
       head: 'Dividing big? Peel off easy chunks',
-      body: 'Division is just asking "how many fit?" Peel off friendly chunks: for 504 ÷ 8, first take 480 ÷ 8 = 60. Then the leftover 24 ÷ 8 = 3, so the answer is 63.',
-      formula: { tex: '432 \\div 6 = (420 + 12) \\div 6', note: 'Peel off a chunk you can divide in your head, then handle the rest.', parts: [{ sym: '420 \\div 6 = 70', means: 'a friendly chunk taken off first', tone: 'accent' }, { sym: '12 \\div 6 = 2', means: 'the small remainder, done separately', tone: 'ok' }] },
+      body: 'Division is just asking "how many fit?" For 432 ÷ 6, take off a chunk you know: 420 ÷ 6 = 70. That leaves 12, and 12 ÷ 6 = 2. So 432 ÷ 6 is 70 + 2 = 72.',
+      formula: { tex: '432 \\div 6 = (420 + 12) \\div 6', note: 'Peel off a chunk you can divide in your head, then handle the rest.', parts: [{ sym: '420 \\div 6 = 70', means: 'a friendly chunk taken off first', tone: 'accent' }, { sym: '12 \\div 6 = 2', means: 'the small piece left, divided too', tone: 'ok' }] },
       steps: {
         steps: [
           { tex: '432 \\div 6', text: 'This is too big to know straight away, so we will not try to do it in one jump. We will split it into easy pieces.' },
@@ -108,7 +362,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Bigger multiply: 24 × 13',
-      body: 'Multiply 24 × 13 by cutting BOTH numbers into tens and ones, like the grid on the concept slide. Four easy pieces, then add.',
+      body: 'Multiply 24 × 13 by cutting both numbers into tens and ones, like the picture. Four easy pieces, then add.',
       steps: {
         steps: [
           { tex: '24 = 20 + 4,\\quad 13 = 10 + 3', text: 'Split both numbers into tens and ones. Every piece of 24 must meet every piece of 13, so there will be four small products.' },
@@ -118,6 +372,12 @@ export const F5_SLIDES: SlideBank = {
         ],
         answer: '312',
       },
+      art: areaModel(
+        [{ label: '20', w: 3 }, { label: '4', w: 1 }],
+        [{ label: '10', h: 2.2 }, { label: '3', h: 1 }],
+        [['200', '40'], ['60', '12']],
+        { title: '24 × 13, cut into four easy pieces', total: '200 + 40 + 60 + 12 = 312', caption: 'Every piece of 24 meets every piece of 13, so there are four boxes.' },
+      ),
     },
     {
       kind: 'example',
@@ -150,7 +410,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'protip',
       head: 'Estimate first, always',
-      body: 'Before you compute, round and guess: 24 × 13 is close to 24 × 10 = 240, so the real answer should be a bit more. If your final answer is wildly different from your estimate, you know to re-check. Great mathematicians estimate FIRST.',
+      body: 'Before you compute, round and guess: 24 × 13 is close to 24 × 10 = 240, so the real answer should be a bit more. If your final answer is wildly different from your estimate, you know to re-check. Great mathematicians estimate first.',
       compare: {
         cols: [
           { title: 'Rough guess', tex: '25 \\times 10 = 250', lines: ['Round both numbers', 'Takes two seconds'], tone: 'accent' },
@@ -173,7 +433,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: forgetting a piece',
-      body: 'When you split 24 × 13 into 24 × 10 and 24 × 3, you must ADD BOTH pieces. Stopping at 240 is the most common mistake. Break apart, multiply each piece, then add them all.',
+      body: 'When you split 24 × 13 into 24 × 10 and 24 × 3, you must add both pieces. Stopping at 240 is the most common mistake. Break apart, multiply each piece, then add them all.',
       compare: { cols: [{ title: 'Both pieces', tex: '240 + 72', lines: ['24×10 and 24×3', 'Total 312'], tone: 'ok' }, { title: 'One piece', tex: '240', lines: ['The 24×3 was dropped', 'Answer far too small'], tone: 'bad' }], note: 'Splitting only helps if you add every piece back.' },
     },
     {
@@ -212,7 +472,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Only same-size pieces combine',
-      body: 'You can\'t add 1 slice of a pizza cut in halves to 1 slice cut in thirds — the pieces are different sizes! Fractions work the same way. You may only add or subtract when the denominators MATCH.',
+      body: 'One slice of a pizza cut in halves is bigger than one slice of a pizza cut in thirds. You cannot count them as 2 slices of the same size. So add or subtract only when the denominators (bottoms) match.',
       formula: { tex: '\\tfrac{1}{2} + \\tfrac{1}{3} \\ne \\tfrac{2}{5}', note: 'Halves and thirds are different-sized pieces. Rename before adding.', parts: [{ sym: '\\text{halves}', means: 'bigger pieces, two to a whole', tone: 'accent' }, { sym: '\\text{thirds}', means: 'smaller pieces, three to a whole', tone: 'ok' }] },
       art: fractionBar(2, 1, { label: '1/2', second: { parts: 3, shaded: 1, label: '1/3' }, title: 'halves and thirds are different sizes', caption: 'You cannot add these tops — the pieces are not the same size yet.' }),
       why: "Adding fractions means counting pieces. Two slices and one slice make three slices only if every slice is the same size. A slice from a pizza cut in halves is bigger than a slice from a pizza cut in thirds, so you must cut them the same way before you count.",
@@ -234,7 +494,7 @@ export const F5_SLIDES: SlideBank = {
       body: 'Once the bottoms match, the pieces are the same size. Add or subtract ONLY the numerators — the denominator stays put. Finish by simplifying if you can.',
       formula: {
         tex: '\\frac{a}{d} + \\frac{b}{d} = \\frac{a + b}{d}',
-        note: 'The bottom says what SIZE the pieces are — it does not change when you add.',
+        note: 'The bottom says what size the pieces are — it does not change when you add.',
         parts: [
           { sym: 'a + b', means: 'how many pieces you end up with', tone: 'ok' },
           { sym: 'd', means: 'the size of each piece — stays exactly as it was', tone: 'warn' },
@@ -281,6 +541,7 @@ export const F5_SLIDES: SlideBank = {
         ],
         answer: '\\frac{5}{6}',
       },
+      art: fractionBar(6, 3, { label: '1/2 = 3/6', second: { parts: 6, shaded: 2, label: '1/3 = 2/6' }, title: '3 sixths and 2 sixths make 5 sixths', caption: 'All the pieces are sixths now, so count them: 3 + 2 = 5.' }),
     },
     {
       kind: 'example',
@@ -350,7 +611,7 @@ export const F5_SLIDES: SlideBank = {
       body: '1/2 + 1/3 is NOT 2/5! Never add denominators — they tell you the SIZE of the pieces, not how many you have. Make the sizes match first, then add only the tops.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}', lines: ['Adds the bottoms too', '2/5 is SMALLER than 1/2'], tone: 'bad' },
+          { title: 'Wrong', tex: '\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}', lines: ['Adds the bottoms too', '2/5 is less than 1/2'], tone: 'bad' },
           { title: 'Right', tex: '\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}', lines: ['Bottom stays', 'Bigger than either piece'], tone: 'ok' },
         ],
         note: 'Adding two positive things must make something bigger. If it did not, check the bottom.',
@@ -392,36 +653,31 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiply straight across',
-      body: 'To multiply two fractions, multiply the tops together and the bottoms together. 1/2 × 1/4: tops 1 × 1 = 1, bottoms 2 × 4 = 8. Then simplify if you can. Multiplying by a fraction less than 1 makes a number smaller, and multiplying by one more than 1, like 9/8, makes it bigger.',
+      body: 'Multiply the tops, then multiply the bottoms. For 1/2 × 1/4, the tops give 1 × 1 = 1 and the bottoms give 2 × 4 = 8. So half of a quarter is 1/8. Simplify at the end if you can.',
       formula: {
         tex: '\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}',
         note: 'Tops with tops, bottoms with bottoms. No common denominator needed.',
       },
-      art: areaModel(
-        [{ label: '1/2 across', w: 1 }, { label: '', w: 1 }],
-        [{ label: '1/4 down', h: 1 }, { label: '', h: 3 }],
-        [['1/8', ''], ['', '']],
-        { title: 'half of a quarter', total: '½ × ¼ = 1/8', caption: 'The shaded overlap is one piece out of eight.' },
-      ),
-      why: "Picture a square cut into 2 columns and 4 rows. That makes 2 × 4 = 8 equal boxes, so the bottoms multiply to tell you the size of each box. Taking half of one quarter keeps just 1 box, which is 1 × 1 on top. So the answer is one eighth.",
+      art: halfOfQuarter(),
+      why: "Picture a square cut into 2 columns and 4 rows. That makes 2 × 4 = 8 equal boxes, so the bottoms multiply to tell you the size of each box. Taking half of one quarter keeps just 1 box, which is 1 × 1 on top. So the answer is one eighth. Taking part of a number makes it smaller. Multiplying by more than 1, like 9/8, makes it bigger.",
     },
     {
       kind: 'concept',
       head: '"Of" means multiply',
-      body: 'When a question says "3/5 OF 40", that word "of" means multiply: 3/5 × 40. Finding a fraction of something is always multiplication. This shows up in shopping, recipes, and games constantly.',
+      body: '"2/3 of 12" means 2/3 × 12. The bottom number says split 12 into 3 equal parts, so each part is 4. The top number says take 2 of those parts. That makes 8.',
       formula: {
         tex: '\\tfrac{2}{3} \\text{ of } 12 = \\tfrac{2}{3} \\times 12 = 8',
         note: 'Whenever you hear "of" in a fraction question, write a times sign.',
       },
-      art: tape([{ label: '12 total', boxes: 3, each: '4', color: SKY }], { title: 'split 12 into 3 equal parts, take 2', caption: 'Each third is 4, so two thirds is 8.' }),
+      art: takeParts(3, 2, '4', '12 in all', '2 of the 3 parts = 8', { title: '2/3 of 12', caption: 'The two filled parts are 2/3 of 12.', alt: 'A bar of 12 cut into 3 equal parts of 4, with 2 of the parts filled to show 8' }),
       why: "Three groups of 4 is 3 × 4, and we say it with the word of. A fraction of a number works the same way. Two thirds of 12 means split 12 into 3 equal parts, which is 4 each, and take 2 of those parts, which is 8.",
     },
     {
       kind: 'concept',
       head: 'Dividing asks "how many fit?"',
-      body: '4 ÷ 1/3 asks: how many thirds fit inside 4 wholes? Each whole holds 3 thirds, so 4 wholes hold 4 × 3 = 12. Dividing by a fraction usually makes the answer BIGGER.',
-      formula: { tex: 'a \\div \\tfrac{1}{n} = a \\times n', note: 'Dividing by a small piece gives a BIG answer — how many fit inside.', parts: [{ sym: '\\tfrac{1}{n}', means: 'the small piece you are fitting in', tone: 'accent' }, { sym: '\\times n', means: 'flipping it is what makes the answer grow', tone: 'ok' }] },
-      art: fractionBar(12, 12, { label: '6 wholes, each cut in half — 12 halves fit', title: '6 ÷ ½ asks how many halves fit in 6', caption: 'Dividing by a number smaller than 1 gives you MORE, not less.' }),
+      body: '4 ÷ 1/3 asks: how many thirds fit inside 4 wholes? Each whole holds 3 thirds, so 4 wholes hold 4 × 3 = 12. Dividing by a fraction less than 1 gives a bigger answer.',
+      formula: { tex: 'a \\div \\tfrac{1}{n} = a \\times n', note: 'Every whole holds n of the small pieces, so multiply by n.', parts: [{ sym: '\\tfrac{1}{n}', means: 'the small piece you are fitting in', tone: 'accent' }, { sym: '\\times n', means: 'each whole holds n pieces, so the count grows', tone: 'ok' }] },
+      art: wholesCut(4, 3, 12, { title: '4 ÷ 1/3: how many thirds fit in 4?', numbers: true, foot: '4 wholes × 3 thirds each = 12', caption: 'Count the thirds: 12 of them fit in 4 wholes.', alt: 'Four whole bars, each cut into 3 thirds, with the thirds numbered from 1 to 12' }),
       why: "Every whole holds n pieces of size 1/n, like 4 quarters in one dollar. So 4 wholes hold 4 groups of n pieces, which is 4 × n. Dividing by a fraction counts how many small pieces fit, and small pieces fit many times, so the answer grows.",
     },
     {
@@ -479,6 +735,7 @@ export const F5_SLIDES: SlideBank = {
         ],
         answer: '12',
       },
+      art: wholesCut(6, 2, 12, { title: '6 ÷ 1/2: how many halves fit in 6?', numbers: true, wholeLabel: (i) => `pizza ${i + 1}`, foot: '6 pizzas × 2 halves each = 12', caption: 'Each pizza is cut into 2 halves.', alt: 'Six bars for six pizzas, each cut into 2 halves, with the halves numbered from 1 to 12' }),
     },
     {
       kind: 'example',
@@ -521,11 +778,11 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: expecting division to shrink',
-      body: 'With whole numbers, dividing makes things smaller — but dividing BY a fraction less than 1 makes them bigger! 6 ÷ 1/2 = 12, not 3. If you\'re splitting into pieces smaller than 1, MORE pieces fit.',
+      body: 'With whole numbers, dividing makes things smaller — but dividing by a fraction less than 1 makes them bigger! 6 ÷ 1/2 = 12, not 3. If you\'re splitting into pieces smaller than 1, MORE pieces fit.',
       compare: {
         cols: [
           { title: 'Divide by 2', tex: '6 \\div 2 = 3', lines: ['Smaller — as expected'], tone: 'accent' },
-          { title: 'Divide by ½', tex: '6 \\div \\tfrac{1}{2} = 12', lines: ['BIGGER', 'Halves are small, so many fit'], tone: 'warn' },
+          { title: 'Divide by ½', tex: '6 \\div \\tfrac{1}{2} = 12', lines: ['Bigger', 'Halves are small, so many fit'], tone: 'warn' },
         ],
         note: 'Dividing only shrinks when you divide by something bigger than 1.',
       },
@@ -565,27 +822,21 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Line up the points',
-      body: 'To add or subtract decimals, stack them with the decimal points in a straight line. 2.5 is the same as 2.50 — you can add zeros on the right for free. Then add or subtract like normal numbers.',
+      body: 'To add or subtract decimals, stack them with the decimal points in a straight line. If one number is shorter, write zeros on its right end. 0.2 is the same as 0.20. Then add or subtract each column the usual way.',
       formula: { tex: '\\text{align the points, not the last digits}', note: 'The decimal point is the anchor everything lines up against.', parts: [{ sym: '\\text{point}', means: 'stacked in one column, top to bottom', tone: 'accent' }, { sym: '\\text{last digit}', means: 'lining these up instead is the classic slip', tone: 'bad' }] },
-      art: (() => {
-        let b = text(W / 2, 30, 'stack the points, not the ends', { size: 13, fill: VIO });
-        b += text(210, 90, '0.20', { size: 22, anchor: 'end', fill: SKY });
-        b += text(210, 126, '0.35', { size: 22, anchor: 'end', fill: EMR });
-        b += line(96, 140, 216, 140, INK, 2.4);
-        b += text(210, 172, '0.55', { size: 22, anchor: 'end', fill: AMB });
-        b += beats(line(174, 66, 174, 190, ROSE, 2.2, '5 4'));
-        b += callout(174, 200, 'points in one column', { dir: 'down', len: 18, color: ROSE, size: 11 });
-        return art('Two decimals written one above the other with their decimal points in a single column', b,
-          'Every place then sits over its own kind — tenths over tenths, hundredths over hundredths.');
-      })(),
+      art: placeChart(
+        ['ones', 'tenths', 'hundredths'],
+        [{ left: '0.2', cells: ['0', '2', '0'], color: SKY }, { left: '+ 0.35', cells: ['0', '3', '5'], color: EMR }, { left: '= 0.55', cells: ['0', '5', '5'], color: AMB }],
+        { title: '0.2 + 0.35 in columns', pointAfter: 0, caption: 'The red dots are the decimal points, all in one line. Tenths sit over tenths.', alt: 'A place-value chart adding 0.20 and 0.35 to get 0.55, with the three decimal points in one line' },
+      ),
       why: "Each column in a decimal has its own size: tenths, hundredths, and so on. Only the same kind of piece can be added, just like dollars go with dollars and cents go with cents. The point marks where the ones end, so lining up the points puts like with like.",
     },
     {
       kind: 'concept',
       head: 'Compare with equal places',
-      body: 'Which is bigger, 0.5 or 0.45? Give both two places: 0.50 vs 0.45. Now it\'s obvious: 50 hundredths beats 45 hundredths.',
+      body: 'Which is bigger, 0.5 or 0.45? Give both numbers two decimal places: 0.50 and 0.45. Now both count hundredths. 50 hundredths is more than 45 hundredths, so 0.5 is bigger.',
       formula: { tex: '0.5 = 0.50 > 0.45', note: 'Give both the same number of places and the bigger one is obvious.', parts: [{ sym: '0.50', means: 'fifty hundredths', tone: 'accent' }, { sym: '0.45', means: 'forty-five hundredths, so smaller', tone: 'ok' }] },
-      art: fractionBar(10, 3, { label: '0.3', second: { parts: 10, shaded: 4, label: '0.4 is the bigger share' }, title: 'Same-size parts, easy comparison', caption: 'Give both numbers the same number of places and the bigger one is obvious.' }),
+      art: twoGrids(),
       table: {
         head: ['number', 'padded', 'so'],
         rows: [['0.7', '0.70', 'seventy hundredths'], ['0.65', '0.65', 'sixty-five hundredths'], ['', '', '0.7 is bigger']],
@@ -597,7 +848,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Multiplying: count the places',
-      body: 'Multiply decimals as if they were whole numbers, then place the point. Count the decimal places in both factors and give the answer that many. Tenths × tenths = hundredths. You can also turn a decimal into a fraction: 0.6 is six tenths, 6/10, which simplifies to 3/5.',
+      body: 'Multiply decimals as if they were whole numbers, then place the point. Count the decimal places in both factors and give the answer that many. Tenths × tenths = hundredths.',
       formula: {
         tex: '0.5 \\times 0.8 = 0.40',
         note: 'Multiply as whole numbers (5 × 8 = 40), then put back as many places as went in.',
@@ -606,7 +857,7 @@ export const F5_SLIDES: SlideBank = {
           { sym: '0.40', means: 'forty hundredths — which is the same as 0.4', tone: 'ok' },
         ],
       },
-      why: "A decimal is a fraction with a 10, 100, and so on on the bottom. 0.5 is 5/10 and 0.8 is 8/10. Multiplying across gives 40 over 100, and the two tens made the 100. Each decimal place is one factor of ten, so two places gives hundredths.",
+      why: "A decimal is a fraction with a 10, 100, and so on on the bottom. 0.5 is 5/10 and 0.8 is 8/10. Multiplying across gives 40 over 100, and the two tens made the 100. Each decimal place is one factor of ten, so two places gives hundredths. Any decimal can be read as a fraction this way: 0.6 is 6/10, which simplifies to 3/5.",
     },
     {
       kind: 'example',
@@ -617,7 +868,7 @@ export const F5_SLIDES: SlideBank = {
           { tex: '0.2 = 0.20', text: 'Add a zero on the right of 0.2. This does not change its size, because 2 tenths is the same as 20 hundredths.' },
           { tex: '\\begin{array}{r} 0.20 \\\\ +\\ 0.35 \\end{array}', text: 'Stack the numbers with the decimal points in one column so that tenths sit over tenths and hundredths over hundredths.' },
           { tex: '20 + 35 = 55', text: 'Both are counted in hundredths now, so add them like whole numbers. Twenty hundredths plus thirty-five hundredths is 55 hundredths.' },
-          { tex: '0.55', text: 'Write 55 hundredths as 0.55, with the point in the same spot as above. It is like 20 cents plus 35 cents making 55 cents.' },
+          { tex: '0.55', text: 'Write 55 hundredths as 0.55, with the point under the other two points. It is like 20 cents plus 35 cents making 55 cents.' },
         ],
         answer: '0.55',
       },
@@ -635,6 +886,7 @@ export const F5_SLIDES: SlideBank = {
         ],
         answer: '4.4',
       },
+      art: numberLine(4.3, 4.4, [{ at: 4.3, label: '4.3', color: INK }, { at: 4.35, label: 'halfway', color: INK }, { at: 4.37, label: '4.37', color: AMB }, { at: 4.4, label: '4.4', color: ROSE }], { step: 1, title: '4.37 is past the halfway mark', caption: '4.35 is halfway. 4.37 is past it, so it is closer to 4.4.', alt: 'A number line from 4.3 to 4.4 with halfway at 4.35 and 4.37 closer to 4.4' }),
     },
     {
       kind: 'example',
@@ -709,14 +961,14 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: "longer means bigger"',
-      body: '0.45 has more digits than 0.5, but it is SMALLER. Length tells you nothing — place value does. Pad to equal places (0.50 vs 0.45) and then compare.',
+      body: '0.45 has more digits than 0.5, but it is smaller. Length tells you nothing — place value does. Pad to equal places (0.50 vs 0.45) and then compare.',
       art: numberLine(0.4, 0.6, [{ at: 0.4, label: '0.4', color: INK }, { at: 0.45, label: '0.45', color: SKY }, { at: 0.5, label: '0.5', color: ROSE }, { at: 0.6, label: '0.6', color: INK }], { step: 0.1, title: 'More digits does not mean more', caption: '0.45 has more digits than 0.5, but it comes first on the number line, so 0.5 is bigger.' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '0.65 > 0.7', lines: ['More digits, so bigger?', 'No'], tone: 'bad' },
-          { title: 'Right', tex: '0.70 > 0.65', lines: ['Pad to equal places', 'Then compare'], tone: 'ok' },
+          { title: 'Wrong', tex: '0.45 > 0.5', lines: ['More digits, so bigger?', 'No'], tone: 'bad' },
+          { title: 'Right', tex: '0.50 > 0.45', lines: ['Pad to equal places', 'Then compare'], tone: 'ok' },
         ],
-        note: 'With whole numbers longer IS bigger. With decimals it is not — pad first.',
+        note: 'A longer whole number is bigger. A longer decimal may not be, so write zeros first.',
       },
     },
     {
@@ -739,8 +991,8 @@ export const F5_SLIDES: SlideBank = {
       body: 'Add and subtract with decimal points aligned (pad with zeros). Compare by giving equal places. To round, look one place to the right. Multiply as whole numbers, then count decimal places. To divide by a decimal, multiply both numbers by 10 first.',
       compare: {
         cols: [
-          { title: 'Adding', tex: '+ \\ \\text{or} \\ -', lines: ['LINE UP the points', 'Pad with zeros'], tone: 'accent' },
-          { title: 'Multiplying', tex: '\\times', lines: ['Ignore the points', 'COUNT places at the end'], tone: 'ok' },
+          { title: 'Adding', tex: '+ \\ \\text{or} \\ -', lines: ['Line up the points', 'Pad with zeros'], tone: 'accent' },
+          { title: 'Multiplying', tex: '\\times', lines: ['Ignore the points', 'Count places at the end'], tone: 'ok' },
         ],
         note: 'Two different habits — mixing them up is where almost every mistake comes from.',
       },
@@ -751,53 +1003,49 @@ export const F5_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Convert units & measure space',
       body: 'Today you will convert between units (meters ↔ centimeters, feet ↔ inches) and find the volume of boxes. One rule decides multiply-or-divide every time.',
-      art: flow([{ label: 'Recall the anchor', color: SKY }, { label: 'Multiply or divide', color: AMB }, { label: 'Volume needs three lengths', color: EMR }], { title: 'Units and volume' }),
+      art: flow([{ label: 'Know the fact: 1 m = 100 cm', color: SKY }, { label: 'Multiply or divide by it', color: AMB }, { label: 'Volume: multiply three lengths', color: EMR }], { title: 'Units and volume' }),
     },
     {
       kind: 'concept',
       head: 'Big → small: multiply',
-      body: 'Going from a bigger unit to a smaller one means MORE pieces, so multiply. 3 meters = 3 × 100 = 300 centimeters. One big thing becomes many small things.',
-      formula: { tex: '\\text{small} = \\text{big} \\times \\text{rate}', note: 'Smaller units take more of them, so the number must grow.', parts: [{ sym: '\\text{rate}', means: 'the same anchor, used the other way', tone: 'accent' }, { sym: '\\times', means: 'because the count has to come out bigger', tone: 'ok' }] },
-      art: flow([
-          { label: '2 m', color: SKY },
-          { label: '× 100', color: VIO },
-          { label: '200 cm', color: EMR },
-        ], { horizontal: true, title: 'bigger unit to smaller unit', caption: 'Smaller units means MORE of them, so the number grows.' }),
+      body: 'Going from a bigger unit to a smaller one means more pieces, so multiply. One meter is 100 centimeters. So 3 meters is 3 × 100 = 300 centimeters.',
+      formula: { tex: '\\text{small} = \\text{big} \\times \\text{rate}', note: 'Smaller units take more of them, so the number must grow.', parts: [{ sym: '\\text{rate}', means: 'how many small units make one big one, such as 100', tone: 'accent' }, { sym: '\\times', means: 'because the count has to come out bigger', tone: 'ok' }] },
+      art: meterSticks(),
       why: "A smaller unit is a smaller piece, so you need more of them to cover the same length. One meter stick is covered by 100 little centimeter pieces, like one dollar is 100 pennies. So 3 meter sticks need 3 groups of 100 pieces, which is 3 × 100.",
     },
     {
       kind: 'concept',
       head: 'Small → big: divide',
-      body: 'Going from a smaller unit to a bigger one means FEWER pieces, so divide. 400 cm = 400 ÷ 100 = 4 meters. Many small things bundle into few big things.',
+      body: 'Going from a smaller unit to a bigger one means fewer pieces, so divide. 400 cm = 400 ÷ 100 = 4 meters. Many small things bundle into few big things.',
       formula: { tex: '\\text{big} = \\dfrac{\\text{small}}{\\text{rate}}', note: 'Bigger units take fewer of them, so the number must shrink.', parts: [{ sym: '\\text{rate}', means: 'how many small units make one big one', tone: 'accent' }, { sym: '\\div', means: 'because the count has to come out smaller', tone: 'ok' }] },
       why: "Going the other way, you are bundling small pieces into big ones. Each big unit takes a full bundle of the small ones, like 100 pennies make one dollar. To find how many bundles you can make, you ask how many 100s fit in 400, which is 400 ÷ 100 = 4.",
     },
     {
       kind: 'concept',
       head: 'Memorize the anchors',
-      body: 'A few conversions unlock everything: 100 cm = 1 m, 1,000 g = 1 kg, 12 in = 1 ft, 4 qt = 1 gal, 60 min = 1 hr. Learn these five and you can convert almost anything.',
-      art: flow([{ label: '1 m = 100 cm', color: SKY }, { label: '1 ft = 12 in', color: AMB }, { label: '1 quart = 4 cups', color: EMR }], { title: 'Three anchors do most jobs' }),
+      body: 'An anchor is a fact that links two units, such as 1 foot = 12 inches. Learn these five by heart. Then every conversion is one multiplication or one division.',
+      art: anchorList(),
       table: {
         head: ['from', 'to', 'do this'],
-        rows: [['1 m', 'cm', '× 100'], ['1 km', 'm', '× 1000'], ['1 ft', 'in', '× 12'], ['1 kg', 'g', '× 1000']],
-        note: 'Learn these four and almost every conversion question is one multiplication.',
+        rows: [['meters', 'centimeters', '× 100'], ['kilograms', 'grams', '× 1,000'], ['feet', 'inches', '× 12'], ['gallons', 'quarts', '× 4'], ['hours', 'minutes', '× 60']],
+        note: 'To go back the other way, divide by the same number.',
       },
       why: "Every conversion is built from one fact: how many small units make one big unit. Once you know that fact, the rest is just multiplying or dividing by that number. It is like knowing 4 quarters make a dollar, which tells you that 3 dollars is 12 quarters.",
     },
     {
       kind: 'concept',
       head: 'Volume = length × width × height',
-      body: 'Volume measures how much SPACE fills a box, counted in little cubes. Multiply the three edge lengths: a 3 × 2 × 4 box holds 24 unit cubes. Volume answers are in CUBIC units. If a solid is made of two boxes, find each volume and add them.',
+      body: 'Volume is the space inside a box, counted in little cubes. One layer of this box holds 3 × 2 = 6 cubes. It is 4 layers tall, so it holds 6 × 4 = 24 cubes. The answer is 24 cubic units.',
       formula: {
         tex: 'V = l \\times w \\times h',
-        note: 'Three dimensions multiplied — which is why the answer is in CUBIC units.',
+        note: 'Three dimensions multiplied — which is why the answer is in cubic units.',
         parts: [
           { sym: 'l \\times w', means: 'the area of the base — one flat layer', tone: 'accent' },
           { sym: 'h', means: 'how many of those layers are stacked up', tone: 'ok' },
         ],
       },
-      art: shapeBox('length 3', 'width 2', { wUnits: 3, hUnits: 2, grid: true, inside: '6 per layer', title: 'one layer of a 3 × 2 × 4 box', caption: 'Six cubes in a layer, four layers high — 24 cubes in all.' }),
-      why: "Volume counts little cubes that each measure 1 by 1 by 1. A flat layer along the floor holds length times width cubes, like rows of eggs in a carton. Stack that layer as many times as the height says, so you multiply by the height. Each cube is a cubic unit, so the answer is in cubic units.",
+      art: cubeBox(3, 2, 4, '', 30, '4 layers: 6 × 4 = 24 cubes'),
+      why: "Volume counts little cubes that each measure 1 by 1 by 1. A flat layer along the floor holds length times width cubes, like rows of eggs in a carton. Stack that layer as many times as the height says, so you multiply by the height. Each cube is a cubic unit, so the answer is in cubic units. For a solid made of two boxes, find each volume and add them.",
     },
     {
       kind: 'example',
@@ -866,6 +1114,7 @@ export const F5_SLIDES: SlideBank = {
         ],
         answer: '27 \\text{ cubic units}',
       },
+      art: cubeBox(3, 3, 3, '', 34, '3 layers: 9 × 3 = 27 cubes'),
     },
     {
       kind: 'example',
@@ -884,7 +1133,7 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'protip',
       head: 'Sanity-check the direction',
-      body: 'After converting, ask: should my number be bigger or smaller? Converting 2 m to cm should give a BIGGER number (200) because centimeters are tiny. If the direction feels wrong, you multiplied when you should have divided.',
+      body: 'After converting, ask: should my number be bigger or smaller? Converting 2 m to cm should give a bigger number (200) because centimeters are tiny. If the direction feels wrong, you multiplied when you should have divided.',
       compare: {
         cols: [
           { title: 'Big → small', tex: '\\times', lines: ['More of them', 'Number grows'], tone: 'ok' },
@@ -896,8 +1145,8 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: volume vs area',
-      body: 'Area covers a FLAT surface (2 lengths multiplied, square units). Volume fills a 3-D box (3 lengths, CUBIC units). If a question says "how much fits inside", it wants volume — don\'t stop after multiplying just two edges.',
-      art: flow([{ label: 'Two lengths → square units', color: SKY }, { label: 'Three lengths → cubic units', color: EMR }, { label: 'Count what you multiplied', color: VIO }], { title: 'The units come from the multiplying' }),
+      body: 'Area covers a flat surface: multiply 2 lengths and count squares. Volume fills a box: multiply 3 lengths and count cubes. If a question asks how much fits inside, it wants volume, so do not stop after two lengths.',
+      art: flatAndSolid(),
       compare: {
         cols: [
           { title: 'Area', tex: 'l \\times w', lines: ['Two dimensions', 'Square units'], tone: 'accent' },
@@ -937,16 +1186,13 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Run before you jump',
-      body: 'A point (x, y) gives two directions from the origin: go ACROSS x first, then UP y. Remember "run before you jump". (3, 2) means run 3, jump 2.',
-      art: plotGrid([{ x: 3, y: 2, label: '(3, 2)', color: ROSE }], {
-        range: { x: [0, 6], y: [0, 5] }, title: 'right 3, THEN up 2',
-        caption: 'The first number is always the walk across. The second is the climb.',
-      }),
+      body: 'A point (x, y) gives two directions from the origin: go across x first, then up y. Remember "run before you jump". For (3, 2), run 3 across, then jump 2 up.',
+      art: walkTo(3, 2, 6, 5, 'The first number is always the walk across. The second is the climb.'),
       formula: {
         tex: '(x,\\ y)',
         parts: [
-          { sym: 'x', means: 'how far you run ACROSS from the corner', tone: 'accent' },
-          { sym: 'y', means: 'how far you climb UP after that', tone: 'ok' },
+          { sym: 'x', means: 'how far you run across from the corner', tone: 'accent' },
+          { sym: 'y', means: 'how far you climb up after that', tone: 'ok' },
         ],
       },
       why: "A coordinate plane is like a map where everyone must agree on the order, so that your friend can find the same spot. We always say how far to go across the ground first, then how far up. (3, 2) and (2, 3) are different spots, like a different street and floor.",
@@ -954,27 +1200,18 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Patterns have a jump rule',
-      body: 'In a pattern like 0, 4, 8, 12 … each term jumps by the same amount (+4). The n-th term = start + jump × (n − 1). You can leap straight to term 100 without listing them all!',
-      formula: { tex: '\\text{term}_n = \\text{start} + (n - 1) \\times \\text{jump}', note: 'Find the jump between neighbors, then leap ahead without listing.', parts: [{ sym: '\\text{jump}', means: 'the constant step between terms', tone: 'accent' }, { sym: 'n - 1', means: 'how many jumps you take from the first term', tone: 'warn' }] },
-      art: numberLine(5, 25, [
-          { at: 5, label: '5', color: SKY },
-          { at: 10, label: '10', color: AMB },
-          { at: 15, label: '15', color: AMB },
-          { at: 20, label: '20', color: AMB },
-          { at: 25, label: '25', color: EMR },
-        ], { step: 5, title: 'the same jump, every time', caption: 'Find the jump once and you can keep going forever.' }),
+      body: 'Each number in a pattern is called a term. In 0, 4, 8, 12, … every jump is +4. The 1st term needs no jump, so the 5th term is only 4 jumps away: 4 × 4 = 16.',
+      formula: { tex: '\\text{term}_n = \\text{start} + (n - 1) \\times \\text{jump}', note: 'n is the position of the term you want. You can leap to the 100th term without listing.', parts: [{ sym: '\\text{jump}', means: 'the constant step between terms', tone: 'accent' }, { sym: 'n - 1', means: 'how many jumps you take from the first term', tone: 'warn' }] },
+      art: jumps(4, 4, { title: 'the same jump, every time', foot: '5th term: 4 jumps of 4 = 16', caption: 'Count the jumps, not the terms. There is one fewer jump.', alt: 'A number line with jumps of 4 from 0 to 4, 8, 12 and 16, the 1st to the 5th terms' }),
       why: "The first term is where you start, so it has taken zero jumps. The second term has taken one jump, the third has taken two, and the n-th term has taken n − 1 jumps. Check with 0, 4, 8, 12, 16: the 5th term took 4 jumps of 4, so 0 + 16 = 16.",
     },
     {
       kind: 'concept',
       head: 'Line plots: every X counts',
-      body: 'A line plot stacks an X for each data value above a number line. Two Xs above 1/2 means two things measured 1/2. To answer "how many?", just count Xs. To find a total length or amount, add up the value of every X.',
-      formula: { tex: '\\text{total} = \\text{how many X marks}', note: 'Each X stands for one data point, so counting them gives the total.', parts: [{ sym: '\\text{one X}', means: 'one value in the data set', tone: 'accent' }, { sym: '\\text{stack}', means: 'how many times that value came up', tone: 'ok' }] },
-      art: dotPlot(['1/4', '1/2', '3/4', '1'], [3, 4, 2, 1], {
-        title: 'cups of water left', unit: 'cups', mark: 1,
-        caption: 'Ten marks, so ten bottles were measured — count the dots, not the ticks.',
-      }),
-      why: "Each X is one tally mark for one thing that was measured. A tall stack means that value showed up many times, and a short stack means it showed up few times. To get the total, count every X, because every X is exactly one measurement.",
+      body: 'A line plot puts one X above a number each time that measurement happens. Here 4 Xs above 1/2 mean 4 bottles had 1/2 cup left. Count all the Xs to find how many bottles there were: 10.',
+      formula: { tex: '\\text{how many things} = \\text{how many Xs}', note: 'Each X stands for one thing that was measured.', parts: [{ sym: '\\text{one X}', means: 'one value in the data set', tone: 'accent' }, { sym: '\\text{stack}', means: 'how many times that value came up', tone: 'ok' }] },
+      art: xPlot(['1/4', '1/2', '3/4', '1'], [3, 4, 2, 1], { title: 'Water left in each bottle', unit: 'cups', mark: 1, caption: '3 + 4 + 2 + 1 = 10 Xs, so 10 bottles were measured.' }),
+      why: "Each X is one tally mark for one thing that was measured. A tall stack means that value showed up many times, and a short stack means it showed up few times. Count every X to find how many things were measured. To find the total amount, add up the value of every X.",
     },
     {
       kind: 'example',
@@ -1035,17 +1272,14 @@ export const F5_SLIDES: SlideBank = {
         head: ['term', 'jumps so far', 'value'],
         rows: [['1', '0', '0'], ['2', '1', '4'], ['3', '2', '8'], ['4', '3', '12'], ['5', '4', '16']],
         mark: 4,
-        note: 'Term 5 has taken only FOUR jumps — the first term needed none.',
+        note: 'Term 5 has taken only 4 jumps — the first term needed none.',
       },
     },
     {
       kind: 'example',
       head: 'Read a line plot',
       body: 'The plot shows the cups of juice left in some bottles. How many bottles were measured in all, and which amount was the most common?',
-      art: dotPlot(['1/4', '1/2', '3/4', '1'], [2, 3, 4, 1], {
-        title: 'cups of juice left', unit: 'cups', mark: 2,
-        caption: 'Two Xs over 1/4, three over 1/2, four over 3/4, one over 1.',
-      }),
+      art: xPlot(['1/4', '1/2', '3/4', '1'], [2, 3, 4, 1], { title: 'Juice left in each bottle', unit: 'cups', mark: 2, caption: 'Two Xs over 1/4, three over 1/2, four over 3/4, one over 1.' }),
       steps: {
         steps: [
           { tex: '\\text{one X} = \\text{one bottle}', text: 'Each X on a line plot stands for exactly one thing that was measured, so counting Xs counts bottles.' },
@@ -1073,13 +1307,13 @@ export const F5_SLIDES: SlideBank = {
     {
       kind: 'protip',
       head: 'Check the jump twice',
-      body: 'Before extending a pattern, compute the jump from TWO different pairs: 10 − 5 and 15 − 10. If both give the same jump, your rule is solid. Patterns with changing jumps need a different rule.',
+      body: 'Before extending a pattern, compute the jump from two different pairs: 10 − 5 and 15 − 10. If both give the same jump, your rule is solid. Patterns with changing jumps need a different rule.',
       why: 'One pair of neighbors could match by accident. Pattern 1, 2, 4 starts with a jump of 1 and then jumps by 2, so adding 1 each time would fail. A second check catches this.',
     },
     {
       kind: 'trap',
       head: 'Trap: jumping before you run',
-      body: 'The #1 coordinate mistake is going UP first. (3, 2) means across 3 THEN up 2 — not up 3. Say "run before you jump" every time you plot.',
+      body: 'The #1 coordinate mistake is going up first. (3, 2) means across 3, then up 2. It does not mean up 3. Say "run before you jump" every time you plot.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '(3,\\ 2) \\to \\text{up 3, right 2}', lines: ['Lands on (2, 3)', 'Different spot'], tone: 'bad' },

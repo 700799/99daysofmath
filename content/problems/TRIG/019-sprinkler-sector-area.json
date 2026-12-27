@@ -27,13 +27,13 @@
     },
     {
       "level": "reveal",
-      "text": "$\\frac{1}{2}(625)\\left(\\frac{2\\pi}{3}\\right) = \\frac{625\\pi}{3} \\approx 654.5$, so the sprinkler waters about $654$ square feet."
+      "text": "$\\frac{1}{2}(625)\\left(\\frac{2\\pi}{3}\\right) = \\frac{625\\pi}{3} \\approx 654.498$, so the sprinkler waters about $654$ square feet."
     }
   ],
   "explanation": [
     "The sector formula needs radians, so convert the sweep: $120^\\circ = 120 \\times \\frac{\\pi}{180} = \\frac{2\\pi}{3}$.",
     "Use the sector area formula with radius $25$ ft: $A = \\frac{1}{2}(25)^2\\left(\\frac{2\\pi}{3}\\right) = \\frac{625\\pi}{3}$.",
-    "Evaluate: $\\frac{625 \\times 3.14159}{3} \\approx 654.5$, which rounds to $654$ square feet."
+    "Evaluate: $\\frac{625 \\times 3.14159}{3} \\approx 654.498$, which rounds to $654$ square feet."
   ],
   "alternativeExplanations": [
     {

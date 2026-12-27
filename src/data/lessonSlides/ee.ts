@@ -1,12 +1,178 @@
 import type { SlideArt, SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, areaModel, balance, bars, flow, machine, numberLine, plotGrid, tape } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, balance, flow, line, machine, plotGrid, polygon, rect, text } from '../slideArt';
 
-/** numberLine() draws filled dots. A strict inequality needs a hollow one, so
- * turn the first dot of the given color into a ring. */
-const openCircle = (a: SlideArt, color: string): SlideArt => ({
-  ...a,
-  svg: a.svg.replace(new RegExp(`(<circle [^>]*)fill="${color}"/>`), `$1fill="none" stroke="${color}" stroke-width="3"/>`),
-});
+// ── drawings local to this deck ────────────────────────────────────────────
+
+/** Rows of equal boxes. `hot` tints the first few, `ring` circles equal groups, `ghost` adds dashed boxes that are missing. */
+function boxRows(
+  rows: { label: string; boxes: number; color?: string; each?: string; hot?: number; hotColor?: string; ring?: number; ghost?: number; end?: string }[],
+  o: { title?: string; caption?: string; alt: string; note?: string },
+): SlideArt {
+  const most = Math.max(...rows.map((r) => r.boxes + (r.ghost ?? 0)));
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 7.6;
+  const room = W - x0 - 14 - Math.max(...rows.map((r) => (r.end ? r.end.length * 7.6 + 6 : 0)));
+  const GAP = 9;
+  const gaps = Math.max(...rows.map((r) => (r.ring ? Math.ceil((r.boxes + (r.ghost ?? 0)) / r.ring) * GAP : 0)));
+  const bw = Math.min(44, (room - gaps) / most);
+  const step = rows.length > 2 ? 58 : 72;
+  const y0 = 130 - ((rows.length - 1) * step) / 2;
+  let b = o.title ? text(W / 2, 30, o.title, { size: 14, fill: VIO }) : '';
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const col = r.color ?? (i ? SKY : AMB);
+    b += text(x0 - 10, y + 5, r.label, { size: 13, fill: col, anchor: 'end' });
+    const all = r.boxes + (r.ghost ?? 0);
+    const X = (n: number) => x0 + n * bw + (r.ring ? Math.floor(n / r.ring) * GAP : 0);
+    for (let n = 0; n < all; n++) {
+      const c = r.hot !== undefined && n < r.hot ? (r.hotColor ?? ROSE) : col;
+      const x = X(n);
+      b += n < r.boxes
+        ? rect(x + 2, y - 17, bw - 4, 34, c, `${c}44`, 2, 4)
+        : `<g stroke-dasharray="4 4">${rect(x + 2, y - 17, bw - 4, 34, ROSE, 'none', 2, 4)}</g>`;
+      if (r.each && n < r.boxes) b += text(x + bw / 2, y + 5, r.each, { size: 13, fill: c });
+    }
+    if (r.ring) for (let g = 0; g < all / r.ring; g++) b += rect(X(g * r.ring) - 2, y - 23, r.ring * bw + 4, 46, INK, 'none', 1.8, 9);
+    if (r.end) b += text(X(all) + 8, y + 5, r.end, { size: 13, fill: col, anchor: 'start' });
+  });
+  if (o.note) b += text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Boxes joined by a sign, so the row reads as the sum or product it is. */
+function chain(rows: { label: string; items: string[]; op: string; end: string; color: string }[], o: { title: string; alt: string; caption?: string; note?: string }): SlideArt {
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 8.4, most = Math.max(...rows.map((r) => r.items.length));
+  const room = W - x0 - 16 - Math.max(...rows.map((r) => r.end.length)) * 9.5;
+  const step = Math.min(68, room / most), bw = step - 20;
+  let b = text(W / 2, 30, o.title, { size: 14, fill: VIO });
+  rows.forEach((r, i) => {
+    const y = 128 + (i - (rows.length - 1) / 2) * 74;
+    b += text(x0 - 10, y + 5, r.label, { size: 15, fill: r.color, anchor: 'end' });
+    r.items.forEach((t, n) => {
+      b += rect(x0 + n * step, y - 22, bw, 44, r.color, `${r.color}33`, 2.2, 6) + text(x0 + n * step + bw / 2, y + 6, t, { size: 17, fill: r.color });
+      if (n < r.items.length - 1) b += text(x0 + n * step + bw + 10, y + 6, r.op, { size: 17 });
+    });
+    b += text(x0 + r.items.length * step - 10, y + 6, r.end, { size: 16, fill: r.color, anchor: 'start' });
+  });
+  if (o.note) b += text(W / 2, 236, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** The base and the exponent of 2³, named. */
+function powerParts(): SlideArt {
+  let b = text(76, 112, '2', { size: 76, fill: SKY }) + text(110, 68, '3', { size: 40, fill: AMB });
+  b += line(76, 124, 76, 146, SKY, 2) + text(76, 164, 'base', { size: 15, fill: SKY });
+  b += line(126, 56, 164, 56, AMB, 2) + text(170, 61, 'exponent: 3 copies', { size: 15, fill: AMB, anchor: 'start' });
+  [0, 1, 2].forEach((n) => { b += rect(172 + n * 66, 92, 44, 44, SKY, `${SKY}33`, 2.4, 6) + text(194 + n * 66, 122, '2', { size: 24, fill: SKY }) + (n < 2 ? text(227 + n * 66, 121, '×', { size: 20 }) : ''); });
+  b += text(260, 176, '2 × 2 × 2 = 8', { size: 20, fill: EMR });
+  return art('The power 2 cubed. The big 2 is labeled base and the small raised 3 is labeled exponent. Beside it, three boxes with 2 in each are multiplied to make 8.', b, 'The exponent says how many 2s to multiply.');
+}
+
+/** 2 to the n against 2 times n. */
+function growth(): SlideArt {
+  let b = text(W / 2, 24, 'Multiplying 2s against adding 2s', { size: 14, fill: VIO }) + line(30, 206, 380, 206, INK, 1.8);
+  [2, 4, 8, 16, 32].forEach((v, i) => {
+    const x = 44 + i * 68, h = v * 4.6, m = 2 * (i + 1);
+    b += rect(x, 206 - h, 24, h, AMB, `${AMB}55`, 2, 2) + text(x + 12, 200 - h, String(v), { size: 13, fill: AMB });
+    b += rect(x + 28, 206 - m * 4.6, 24, m * 4.6, SKY, `${SKY}55`, 2, 2) + text(x + 40, 200 - m * 4.6, String(m), { size: 13, fill: SKY });
+    b += text(x + 26, 224, String(i + 1), { size: 13 });
+  });
+  b += text(205, 244, 'exponent', { size: 13 });
+  b += rect(40, 50, 12, 12, AMB, `${AMB}55`, 2, 2) + text(58, 61, 'power of 2', { size: 13, fill: AMB, anchor: 'start' }) + rect(40, 72, 12, 12, SKY, `${SKY}55`, 2, 2) + text(58, 83, '2 × exponent', { size: 13, fill: SKY, anchor: 'start' });
+  return art('Pairs of bars for exponents 1 to 5. The powers of 2 are 2, 4, 8, 16 and 32. Two times the exponent is only 2, 4, 6, 8 and 10.', b, 'At exponent 3 the power is 8, not 6.');
+}
+
+/** A 5 by 5 square, and beside it a cube with edge 4. */
+function squareAndCube(both: boolean): SlideArt {
+  const c = both ? 24 : 32, x0 = both ? 34 : 120, y0 = 48;
+  let b = text(both ? 94 : 200, 30, both ? '5 squared' : 'A square with side 5', { size: 14, fill: SKY });
+  for (let i = 0; i < 25; i++) b += rect(x0 + (i % 5) * c, y0 + Math.floor(i / 5) * c, c, c, SKY, `${SKY}33`, 1.8, 0);
+  b += text(x0 + 2.5 * c, y0 + 5 * c + 24, '5 × 5 = 25 squares', { size: 14, fill: SKY });
+  if (both) {
+    const u = 27, fx = 226, fy = 92, d = 11;
+    b += text(296, 30, '4 cubed', { size: 14, fill: AMB });
+    b += polygon([[fx, fy], [fx + 4 * d, fy - 4 * d], [fx + 4 * d + 4 * u, fy - 4 * d], [fx + 4 * u, fy]], AMB, `${AMB}22`, 2) + polygon([[fx + 4 * u, fy], [fx + 4 * u + 4 * d, fy - 4 * d], [fx + 4 * u + 4 * d, fy - 4 * d + 4 * u], [fx + 4 * u, fy + 4 * u]], AMB, `${AMB}44`, 2);
+    b += rect(fx, fy, 4 * u, 4 * u, AMB, `${AMB}33`, 2, 0);
+    for (let k = 1; k < 4; k++) b += line(fx + k * u, fy, fx + k * u, fy + 4 * u, AMB, 1.4) + line(fx, fy + k * u, fx + 4 * u, fy + k * u, AMB, 1.4) + line(fx + k * u, fy, fx + k * u + 4 * d, fy - 4 * d, AMB, 1.4) + line(fx + k * d, fy - k * d, fx + k * d + 4 * u, fy - k * d, AMB, 1.4) + line(fx + 4 * u + k * d, fy - k * d, fx + 4 * u + k * d, fy - k * d + 4 * u, AMB, 1.4) + line(fx + 4 * u, fy + k * u, fx + 4 * u + 4 * d, fy + k * u - 4 * d, AMB, 1.4);
+    b += text(300, fy + 4 * u + 24, '4 × 4 × 4 = 64 cubes', { size: 14, fill: AMB });
+  }
+  return art(both ? 'A 5 by 5 square made of 25 small squares, and a cube with edge 4 made of 64 small cubes' : 'A 5 by 5 square made of 25 small squares', b, both ? 'That is why power 2 is "squared" and power 3 is "cubed".' : undefined);
+}
+
+/** The same kind of machine run several times: input, rule, output on each row. */
+function runs(rows: { inp: string; rule: string; out: string }[], o: { title: string; heads?: [string, string, string]; alt: string; caption?: string }): SlideArt {
+  let b = text(W / 2, 26, o.title, { size: 14, fill: VIO });
+  (o.heads ?? []).forEach((h, i) => { b += text([64, 200, 336][i], 54, h, { size: 13, fill: [SKY, AMB, EMR][i] }); });
+  const step = rows.length > 2 ? 58 : 76, y0 = 150 - ((rows.length - 1) * step) / 2;
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    b += rect(18, y - 21, 92, 42, SKY, `${SKY}22`, 2.2, 10) + text(64, y + 6, r.inp, { size: 17, fill: SKY });
+    b += arrow(114, y, 134, y, INK, 2.2) + rect(138, y - 21, 124, 42, AMB, `${AMB}22`, 2.2, 10) + text(200, y + 6, r.rule, { size: 17, fill: AMB });
+    b += arrow(266, y, 286, y, INK, 2.2) + rect(290, y - 21, 92, 42, EMR, `${EMR}22`, 2.2, 10) + text(336, y + 6, r.out, { size: 17, fill: EMR });
+  });
+  return art(o.alt, b, o.caption);
+}
+
+/** A bar with a piece taken off the end: "part less than whole". */
+function takeAway(whole: string, off: string, left: string, title: string, alt: string, caption: string): SlideArt {
+  let b = text(W / 2, 28, title, { size: 14, fill: VIO });
+  b += rect(40, 60, 320, 46, SKY, `${SKY}33`, 2.4, 5) + text(200, 90, `start with ${whole}`, { size: 16, fill: SKY });
+  b += rect(40, 138, 220, 46, EMR, `${EMR}44`, 2.4, 5) + text(150, 168, left, { size: 20, fill: EMR });
+  b += `<g stroke-dasharray="6 5">${rect(264, 138, 96, 46, ROSE, 'none', 2.4, 5)}</g>` + text(312, 168, `take ${off}`, { size: 15, fill: ROSE });
+  b += text(150, 208, 'what is left', { size: 13, fill: EMR });
+  return art(alt, b, caption);
+}
+
+/** Doing something to x and undoing it again. */
+function undoPairs(): SlideArt {
+  let b = text(W / 2, 24, 'There and back again', { size: 14, fill: VIO });
+  [['x + 7', '+ 7', '− 7'], ['3x', '× 3', '÷ 3']].forEach(([to, go, back], i) => {
+    const y = 90 + i * 102;
+    b += rect(40, y - 24, 76, 48, SKY, `${SKY}22`, 2.4, 10) + text(78, y + 7, 'x', { size: 20, fill: SKY });
+    b += rect(284, y - 24, 86, 48, AMB, `${AMB}22`, 2.4, 10) + text(327, y + 7, to, { size: 20, fill: AMB });
+    b += arrow(124, y - 11, 276, y - 11, AMB, 2.6) + text(200, y - 19, go, { size: 17, fill: AMB });
+    b += arrow(276, y + 13, 124, y + 13, EMR, 2.6) + text(200, y + 33, `undo: ${back}`, { size: 16, fill: EMR });
+  });
+  return art('Adding 7 takes x to x plus 7, and subtracting 7 brings it back. Multiplying by 3 takes x to 3x, and dividing by 3 brings it back.', b, 'The opposite move always brings you back to x.');
+}
+
+/** A scale that has tipped: the right side is heavier. */
+function tipped(left: string, right: string, o: { title: string; note: string; alt: string; caption?: string }): SlideArt {
+  let b = text(W / 2, 28, o.title, { size: 14, fill: VIO });
+  b += line(90, 82, 310, 126, INK, 3) + polygon([[200, 104], [176, 186], [224, 186]], INK, 'none', 2.4) + line(158, 186, 242, 186, INK, 2.6);
+  b += line(90, 82, 90, 104, INK, 1.8) + rect(30, 104, 120, 44, SKY, `${SKY}22`, 2.6, 10) + text(90, 132, left, { size: 18, fill: SKY });
+  b += line(310, 126, 310, 148, INK, 1.8) + rect(250, 148, 120, 44, ROSE, `${ROSE}22`, 2.6, 10) + text(310, 176, right, { size: 18, fill: ROSE });
+  b += text(200, 84, '≠', { size: 26, fill: ROSE }) + text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Inequalities as rays: hollow or filled circle, and an arrow that keeps going. */
+function rays(rows: { rule: string; at: number; right: boolean; closed: boolean; say?: string }[], lo: number, hi: number, o: { title: string; alt: string; caption?: string }): SlideArt {
+  const x0 = 96, x1 = 372, X = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0 - 16) + 8;
+  const step = rows.length > 2 ? 50 : 84, y0 = (rows.length > 2 ? 142 : 138) - ((rows.length - 1) * step) / 2;
+  let b = text(W / 2, 26, o.title, { size: 14, fill: VIO });
+  rows.forEach((r, i) => {
+    const y = y0 + i * step, c = r.closed ? EMR : AMB;
+    b += text(20, y + 5, r.rule, { size: 17, fill: c, anchor: 'start' }) + line(x0, y, X(r.at) - 8, y, INK, 1.6, undefined, 0.7) + line(X(r.at) + 8, y, x1, y, INK, 1.6, undefined, 0.7);
+    for (let v = lo; v <= hi; v++) b += (v === r.at ? '' : line(X(v), y - 5, X(v), y + 5, INK, 1.4, undefined, 0.6)) + (rows.length < 3 || v === r.at ? text(X(v), y + 22, String(v), { size: v === r.at ? 14 : 12, fill: v === r.at ? c : INK }) : '');
+    b += arrow(X(r.at) + (r.right ? 8 : -8), y, r.right ? x1 + 8 : x0 - 8, y, c, 5);
+    b += `<circle cx="${X(r.at).toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${r.closed ? c : 'none'}" stroke="${c}" stroke-width="3"/>`;
+    if (r.say) b += text((X(r.at) + (r.right ? x1 : x0)) / 2, y - 16, r.say, { size: 13, fill: c });
+  });
+  return art(o.alt, b, o.caption);
+}
+
+/** An expression in big pieces, with the name of each piece under it. */
+function chunks(parts: { t: string; name?: string; color?: string }[], o: { title: string; alt: string; caption?: string }): SlideArt {
+  const w = (p: { t: string; name?: string }) => (p.name ? Math.max(76, p.name.length * 8 + 8) : 34);
+  let x = (W - parts.reduce((a, p) => a + w(p), 0)) / 2, b = text(W / 2, 34, o.title, { size: 14, fill: VIO });
+  for (const p of parts) {
+    const c = x + w(p) / 2;
+    if (p.name) b += rect(c - 36, 92, 72, 64, p.color, `${p.color}2a`, 2.4, 8) + line(c, 160, c, 178, p.color, 2) + text(c, 198, p.name, { size: 14, fill: p.color });
+    b += text(c, 134, p.t, { size: 30, fill: p.color ?? INK });
+    x += w(p);
+  }
+  return art(o.alt, b, o.caption);
+}
 
 // 6.EE — Expressions & Equations. 12–14 slides per lesson, ~3 short sentences
 // each, written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -23,8 +189,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'The exponent counts the copies',
-      body: 'In 2³, the little 3 tells you how many copies of 2 to multiply. So 2³ = 2 × 2 × 2. The big number is called the BASE, and the little one is the EXPONENT.',
-      art: tape([{ label: '2³', boxes: 3, each: '2', color: SKY }], { total: '2 × 2 × 2 = 8', title: 'The little number counts the boxes', caption: 'Three boxes, each holding a 2. Multiply them together and you get 8.' }),
+      body: 'In 2³, the little 3 tells you how many copies of 2 to multiply. So 2³ = 2 × 2 × 2 = 8. The big number is called the base, and the little raised one is the exponent.',
+      art: powerParts(),
       formula: {
         tex: '2^{3} = 2 \\times 2 \\times 2 = 8',
         note: 'The little number says HOW MANY copies, not what to multiply by.',
@@ -40,21 +206,21 @@ export const EE_SLIDES: SlideBank = {
       head: 'Copies of the base, not base × exponent',
       body: 'The base gets multiplied by ITSELF, not by the exponent. 2³ means 2 × 2 × 2 = 8, not 2 × 3 = 6. Write out the copies if you\'re ever unsure.',
       formula: { tex: 'b^n = \\underbrace{b \\times b \\times \\cdots \\times b}_{n \\text{ copies}}', note: 'The little number counts copies. It is never a factor itself.', parts: [{ sym: 'b', means: 'the base: the number being multiplied', tone: 'accent' }, { sym: 'n', means: 'the exponent: how many copies to use', tone: 'ok' }] },
-      art: bars([{ name: '2ˣ doubles', vals: [2, 4, 8, 16, 32], color: AMB }, { name: '2 × x adds', vals: [2, 4, 6, 8, 10], color: SKY }], { labels: ['1', '2', '3', '4', '5'], title: 'Powers climb, multiples crawl', caption: 'At x = 5, doubling has reached 32 while adding twos has only reached 10.' }),
+      art: growth(),
       compare: {
         cols: [
           { title: 'Wrong', tex: '2^{3} = 2 \\times 3 = 6', lines: ['Multiplied the exponent', 'Not what it means'], tone: 'bad' },
           { title: 'Right', tex: '2^{3} = 2 \\times 2 \\times 2 = 8', lines: ['Three copies of 2'], tone: 'ok' },
         ],
       },
-      why: 'Check the bars: every extra copy of 2 DOUBLES the total, so 2, 4, 8, 16, 32. Multiplying by the exponent only adds 2 each time. If the exponent were a factor, powers would never grow that fast, but they do, because each new copy multiplies everything again.',
+      why: 'Look at the powers of 2: 2, 4, 8, 16, 32. Every extra copy of 2 DOUBLES the total, because each new copy multiplies everything again. Multiplying 2 by the exponent only adds 2 each time: 2, 4, 6, 8, 10. So the two are not the same thing.',
     },
     {
       kind: 'concept',
       head: 'Special powers to know',
-      body: 'Any number to the 1st power is just itself: 7¹ = 7. "Squared" means the power 2, like 5² = 5 × 5. "Cubed" means the power 3, like 4³ = 4 × 4 × 4.',
-      formula: { tex: '10^n = 1 \\text{ followed by } n \\text{ zeros}', note: 'Powers of ten are free — the exponent counts the zeros.', parts: [{ sym: '10^3', means: 'a one with three zeros, so 1000', tone: 'accent' }, { sym: 'n', means: 'exactly how many zeros to write down', tone: 'ok' }] },
-      art: tape([{ label: '10²', boxes: 2, each: '10', color: EMR }, { label: '10³', boxes: 3, each: '10', color: AMB }], { total: 'one zero per copy: 100, then 1000', title: 'Powers of ten are free', caption: 'The exponent tells you exactly how many zeros to write.' }),
+      body: 'The power 2 is called "squared": 5² = 5 × 5. The power 3 is called "cubed": 4³ = 4 × 4 × 4. Any number to the power 1 is just itself, so 7¹ = 7.',
+      formula: { tex: '10^n = 1 \\text{ followed by } n \\text{ zeros}', note: 'With base 10, the exponent counts the zeros.', parts: [{ sym: '10^3', means: 'a one with three zeros, so 1000', tone: 'accent' }, { sym: 'n', means: 'exactly how many zeros to write down', tone: 'ok' }] },
+      art: squareAndCube(true),
       table: {
         head: ['power', 'means', 'value'],
         rows: [['5²', '5 × 5', '25'], ['5³', '5 × 5 × 5', '125'], ['10³', '10 × 10 × 10', '1000'], ['n¹', 'just n', 'n']],
@@ -67,6 +233,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Start simple: 5²',
       body: 'What is 5 squared? Unroll the power into a multiplication, then multiply.',
+      art: squareAndCube(false),
       steps: { steps: [
         { tex: '5^2', text: 'Read the exponent first. The little 2 says to use two copies of the base 5, so this is not 5 times 2.' },
         { tex: '5^2 = 5 \\times 5', text: 'Unroll the power by writing the base twice with a times sign between. Now it is plain multiplication that you already know how to do.' },
@@ -77,6 +244,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Three copies: 3³',
       body: 'What is 3 cubed? Count the copies, unroll, and multiply two numbers at a time.',
+      art: chain([{ label: '3³', items: ['3', '3', '3'], op: '×', end: '= 27', color: SKY }], { title: 'Three copies of 3', note: '3 × 3 = 9, then 9 × 3 = 27', alt: 'Three boxes with 3 in each, joined by times signs, equal 27' }),
       steps: { steps: [
         { tex: '3^3', text: 'The exponent is 3, so we need three copies of the base 3 multiplied together. The base is the number being copied, not the number of copies.' },
         { tex: '3^3 = 3 \\times 3 \\times 3', text: 'Write the base three times. Unrolling turns an unfamiliar power into multiplication, and now nothing is hidden.' },
@@ -132,8 +300,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: 2³ is NOT 6',
-      body: 'The #1 exponent mistake is multiplying the base by the exponent: 2 × 3 = 6. Wrong! 2³ means 2 × 2 × 2 = 8. The exponent counts copies — it never joins the multiplication itself.',
-      art: tape([{ label: '2 × 3 = 6', boxes: 2, each: '3', color: ROSE }, { label: '2³ = 8', boxes: 3, each: '2', color: EMR }], { total: 'different questions, different answers', title: 'Multiplying is not raising', caption: 'Two threes make six. Three twos multiplied make eight. The exponent counts copies, it is not a factor.' }),
+      body: 'The #1 exponent mistake is multiplying the base by the exponent: 2 × 3 = 6. But 2³ means 2 × 2 × 2 = 8. The exponent counts the copies. It never joins the multiplication itself.',
+      art: chain([{ label: '2 × 3', items: ['3', '3'], op: '+', end: '= 6', color: ROSE }, { label: '2³', items: ['2', '2', '2'], op: '×', end: '= 8', color: EMR }], { title: 'Two different questions', alt: '2 times 3 is 3 plus 3, which is 6. 2 cubed is 2 times 2 times 2, which is 8.', caption: 'The exponent counts the copies. It is not one of them.' }),
     },
     {
       kind: 'trap',
@@ -175,28 +343,28 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'A variable is a mystery box',
-      body: 'A variable is a letter that stands for a number we don\'t know yet — or one that can change. In n + 6, the n could be 1, 10, or 100. The expression works for ALL of them.',
-      formula: { tex: 'x = \\text{any number you like}', note: 'The letter holds a place. Drop any number in and the rule still works.', parts: [{ sym: 'x', means: 'a placeholder for a number not yet chosen', tone: 'accent' }, { sym: '2x + 5', means: 'a rule that works for every value of x', tone: 'ok' }] },
-      art: machine('x', '2x + 3', 'output', { title: 'a letter is a box waiting for a number', caption: 'Put 5 in the box and the rule tells you what comes out.' }),
+      body: 'A variable is a letter that stands for a number we don\'t know yet, or one that can change. In n + 6, the n could be 1, 10, or 100. The expression works for ALL of them.',
+      formula: { tex: 'n + 6', note: 'The letter holds a place. Drop any number in and the rule still works.', parts: [{ sym: 'n', means: 'a placeholder for a number not yet chosen', tone: 'accent' }, { sym: '+ 6', means: 'what happens to that number, whatever it is', tone: 'ok' }] },
+      art: runs([{ inp: 'n = 1', rule: 'n + 6', out: '7' }, { inp: 'n = 10', rule: 'n + 6', out: '16' }, { inp: 'n = 100', rule: 'n + 6', out: '106' }], { title: 'One expression, many numbers', alt: 'Three rows. When n is 1, n plus 6 is 7. When n is 10 it is 16. When n is 100 it is 106.' }),
       why: 'Using a letter lets us describe a pattern once instead of a thousand times. Saying "n + 6" covers 1 + 6, 10 + 6 and 100 + 6 together, because the letter is only a placeholder that waits for whatever number you decide to put in.',
     },
     {
       kind: 'concept',
       head: 'Learn the translation dictionary',
-      body: 'Certain words usually mean the same operation. "More than" or "sum" means +. "Product" or "times" means ×, and "less than" means subtract — but it flips the order! "6 less than n" is n − 6.',
-      art: flow([{ label: '"more than" → +', color: SKY }, { label: '"product of" → ×', color: AMB }, { label: '"quotient of" → ÷', color: EMR }, { label: '"less than" → − (flipped)', color: ROSE }], { title: 'Four phrases you will meet daily' }),
+      body: '"More than" and "sum" mean +. "Product" and "times" mean ×. "Less than" means subtract, but it flips the order! "6 less than n" starts at n and takes 6 away, so it is n − 6.',
+      art: takeAway('n', '6', 'n − 6', '"6 less than n"', 'A bar for n, with a dashed piece of 6 taken off the end. What is left is n minus 6.', 'You start with n, so n is written first.'),
       table: {
         head: ['words', 'symbol', 'example'],
         rows: [['more than, sum', '+', 'n + 4'], ['less than, minus', '−', 'n − 4'], ['of, product, times', '×', '3n'], ['per, quotient', '÷', 'n ÷ 4']],
-        note: '"Less than" is the sneaky one — it flips the order. See the next slide.',
+        note: '"Less than" is the sneaky one: "4 less than n" is n − 4, not 4 − n.',
       },
       why: 'Each phrase is just everyday language for an action. "More than" means adding to what you have, "product" means groups of, and "per" means sharing equally. Subtraction is the odd one out: "6 less than n" means start at n and take 6 away, so the n is written first even though 6 is spoken first.',
     },
     {
       kind: 'concept',
       head: '2x means 2 times x',
-      body: 'When a number sits right next to a variable, it means MULTIPLY. 2x is 2 × x, and 5y is 5 × y. No symbol needed — being neighbors means multiplying.',
-      art: tape([{ label: '2x', boxes: 2, each: 'x', color: SKY }], { total: 'two copies of x', title: 'The invisible times sign', caption: 'Writing a number next to a letter always means multiply — 2x is x plus x.' }),
+      body: 'When a number sits right next to a variable, it means multiply. So 2x is 2 × x, and 5y is 5 × y. No sign is needed.',
+      art: chain([{ label: '2x', items: ['x', 'x'], op: '+', end: '= 2x', color: SKY }], { title: '2x is two copies of x', alt: 'Two boxes with x in each, added together, equal 2x', caption: 'A number written next to a letter means multiply.' }),
       formula: {
         tex: '2x = 2 \\times x',
         note: 'A number written against a letter always means multiply — the sign is invisible.',
@@ -207,7 +375,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Evaluate = substitute, then compute',
       body: 'To evaluate an expression, swap the variable for its value. Then follow the order of operations: parentheses first, then exponents, then multiply and divide, then add and subtract.',
-      formula: { tex: '2x + 5 \\ \\text{at } x = 4 \\ \\to\\ 2(4) + 5', note: 'Wrap the value in parentheses so the operations stay in order.', parts: [{ sym: '(4)', means: 'parentheses keep the substitution unambiguous', tone: 'accent' }, { sym: '\\times \\text{ before } +', means: 'order of operations still applies', tone: 'ok' }] },
+      formula: { tex: '2x + 3 \\ \\text{at } x = 5 \\ \\to\\ 2(5) + 3', note: 'Wrap the value in parentheses so the operations stay in order.', parts: [{ sym: '2(5)', means: 'the parentheses show that 2 multiplies 5', tone: 'accent' }, { sym: '\\times \\text{ before } +', means: 'multiply first, then add', tone: 'ok' }] },
       steps: {
         steps: [
           { tex: '2x + 3,\\ x = 5', text: 'Start by reading the expression and the value you are told the letter holds. Here the box x holds 5.' },
@@ -223,7 +391,7 @@ export const EE_SLIDES: SlideBank = {
       head: 'Write it: six more than n',
       body: 'How do you write "six more than a number n" using symbols?',
       steps: { steps: [
-        { tex: '\\text{"more than"} \\to +', text: 'Find the key phrase. "More than" means the amount is being increased, and increasing is done by adding.' },
+        { tex: '\\text{“more than”} \\to +', text: 'Find the key phrase. "More than" means the amount is being increased, and increasing is done by adding.' },
         { tex: 'n \\text{ and } 6', text: 'Identify the two pieces being combined: the unknown number n, and the amount 6 that is more than it.' },
         { tex: 'n + 6', text: 'Join them with a plus sign. Addition can be written in either order, so 6 + n means the same thing, and n + 6 is simply the tidier form.' },
       ], answer: 'n + 6' },
@@ -233,7 +401,7 @@ export const EE_SLIDES: SlideBank = {
       head: 'Write it: the product of 4 and x',
       body: 'How do you write "the product of 4 and x"? Think about which operation the word product names.',
       steps: { steps: [
-        { tex: '\\text{"product"} \\to \\times', text: 'The word product always means multiplication, so we are going to multiply 4 and x together.' },
+        { tex: '\\text{“product”} \\to \\times', text: 'The word product always means multiplication, so we are going to multiply 4 and x together.' },
         { tex: '4 \\times x', text: 'Write it out in full first. This shows exactly what is being done, and it keeps the times sign visible until we shorten it.' },
         { tex: '4x', text: 'Shorten it by putting the number right beside the letter. A number written next to a variable means multiply, so no sign is needed.' },
       ], answer: '4x' },
@@ -297,8 +465,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: adding before multiplying',
-      body: 'In 2x + 5 with x = 4, kids sometimes add 4 + 5 first. Wrong order! 2x means 2 TIMES x, so multiply first: 2 × 4 = 8, then add 5 to get 13.',
-      art: flow([{ label: '2x + 5 at x = 4', color: SKY }, { label: 'Multiply first: 8 + 5 = 13', color: EMR }, { label: 'Adding first gives 18 — wrong', color: ROSE }], { title: 'Order of operations still rules' }),
+      body: 'In 2x + 5 with x = 4, some students add 4 + 5 first. But 2x means 2 times x, so multiply first: 2 × 4 = 8. Then add 5 to get 13.',
+      art: chain([{ label: 'right', items: ['4', '4', '5'], op: '+', end: '= 13', color: EMR }, { label: 'wrong', items: ['4', '5', '4', '5'], op: '+', end: '= 18', color: ROSE }], { title: '2x + 5 when x = 4', alt: 'Right: 4 plus 4 plus 5 is 13. Wrong: 4 plus 5 plus 4 plus 5 is 18.', caption: 'Only the 4 is doubled. The 5 is added once.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '2(4+5) = 18', lines: ['Added first', 'Ignored the order'], tone: 'bad' },
@@ -342,27 +510,27 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Like terms stick together',
-      body: 'Like terms have the exact same variable part: 3x and 2x are like terms. To combine them, add the coefficients (the front numbers): 3x + 2x = 5x. Three x\'s plus two x\'s really is five x\'s!',
+      body: 'Like terms have the exact same variable part, like 3x and 2x. To combine them, add the numbers in front, called coefficients: 3x + 2x = 5x. A plain number is a different kind of thing, so it stays separate.',
       formula: { tex: 'ax + bx = (a + b)x', note: 'Same letter, same power, so the counts add and the block stays.', parts: [{ sym: 'a, b', means: 'how many of that block you have', tone: 'accent' }, { sym: 'x', means: 'the block itself, which never changes', tone: 'ok' }] },
-      art: tape([{ label: 'x terms', boxes: 5, each: 'x', color: SKY }, { label: 'numbers', boxes: 3, each: '1', color: EMR }], { total: '5x + 3, and that is as far as it goes', title: 'Two piles that never merge', caption: 'You can stack x-blocks with x-blocks and ones with ones, but never mix the piles.' }),
+      art: boxRows([{ label: 'x-blocks', boxes: 5, each: 'x', hot: 3, hotColor: AMB, color: SKY, end: '= 5x' }, { label: 'ones', boxes: 3, each: '1', color: EMR, end: '= 3' }], { title: '3x + 2x + 3', note: 'Simplified: 5x + 3', alt: '3 x-blocks and 2 more x-blocks make 5x. Three ones sit in their own row and make 3.', caption: 'x-blocks join x-blocks. Ones join ones.' }),
       compare: {
         cols: [
-          { title: 'Like terms', tex: '3x + 5x = 8x', lines: ['Same letter', 'Add the fronts'], tone: 'ok' },
-          { title: 'Unlike terms', tex: '3x + 5', lines: ['One has x, one does not', 'Cannot combine'], tone: 'warn' },
+          { title: 'Like terms', tex: '3x + 2x = 5x', lines: ['Same letter', 'Add the fronts'], tone: 'ok' },
+          { title: 'Unlike terms', tex: '5x + 3', lines: ['One has x, one does not', 'Cannot combine'], tone: 'warn' },
         ],
-        note: 'Think of x as a fruit: 3 apples plus 5 apples is 8 apples, but 3 apples plus 5 is just that.',
+        note: '3 apples plus 2 apples is 5 apples. But 5 apples plus 3 oranges is still two kinds of fruit.',
       },
-      why: 'Combining like terms is really the distributive property run backward: 3x + 5x = (3 + 5)x. Because x is the same thing in both pieces, you are just counting how many x-blocks you own. An x-block and a plain 1 are different sizes, so they cannot be counted together.',
+      why: 'Combining like terms is the distributive property run backward: 3x + 2x = (3 + 2)x. Because x is the same thing in both pieces, you are just counting how many x-blocks you have. An x-block and a plain 1 are different sizes, so they cannot be counted together.',
     },
     {
       kind: 'concept',
       head: 'Equivalent = equal for EVERY x',
-      body: 'Two expressions are equivalent when they give the same answer no matter what x is. 3(x + 2) and 3x + 6 match at x = 1, x = 5, x = 100 — every value. Rewriting never changes the value, only the look.',
+      body: 'Two expressions are equivalent when they give the same answer no matter what x is. 3(x + 2) and 3x + 6 match at 1, at 5, at 100, at every value. Rewriting changes the look, never the value.',
       formula: { tex: '3(x + 2) = 3x + 6 \\ \\text{for all } x', note: 'Two spellings of the same rule. Any input gives matching outputs.', parts: [{ sym: '\\text{for all } x', means: 'it must hold for every value, not just one', tone: 'accent' }, { sym: '\\text{one match}', means: 'proves nothing — try a second value', tone: 'warn' }] },
-      art: machine('any x', '3(x + 2) or 3x + 6', 'one answer', { title: 'Two forms, one machine', caption: 'Equivalent expressions are two spellings of the same rule. Feed either one any number and the outputs match.' }),
+      art: runs([{ inp: 'x = 5', rule: '3(x + 2)', out: '21' }, { inp: 'x = 5', rule: '3x + 6', out: '21' }], { title: 'Two forms, same answer', alt: 'When x is 5, 3 times the sum x plus 2 gives 21, and 3x plus 6 also gives 21', caption: 'Try any other number. The two outputs will still match.' }),
       table: {
-        head: ['x', '3(x + 4)', '3x + 12'],
-        rows: [['0', '12', '12'], ['1', '15', '15'], ['5', '27', '27'], ['10', '42', '42']],
+        head: ['x', '3(x + 2)', '3x + 6'],
+        rows: [['0', '6', '6'], ['1', '9', '9'], ['5', '21', '21'], ['10', '36', '36']],
         note: 'Matching on one value could be luck. Matching on every value is equivalence.',
       },
       why: 'Every legal rewriting move, like distributing or combining like terms, only reshapes an expression and never adds or removes any amount. Since the amount is untouched, any number you test must give the same result in both forms. That is why the table columns agree row after row.',
@@ -371,6 +539,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Combine: 4x + 5x',
       body: 'Can 4x + 5x be written as a single term? Check that the terms are alike, then add the counts.',
+      art: boxRows([{ label: 'x-blocks', boxes: 9, each: 'x', hot: 4, hotColor: AMB, color: SKY, end: '= 9x' }], { title: '4x and 5x together', alt: 'A row of 9 x-blocks: 4 of one color and 5 of another', caption: '4 blocks and 5 blocks make 9 blocks.' }),
       steps: { steps: [
         { tex: '4x + 5x', text: 'Look at both terms. Each one is a count of the same block, the letter x, so they are like terms and can be merged.' },
         { tex: '(4 + 5)x', text: 'Factor out the shared x by the distributive property. This shows we are just adding up how many x-blocks there are in total.' },
@@ -393,6 +562,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Expand: 3(x + 2)',
       body: 'Rewrite 3(x + 2) without brackets. The 3 outside must reach every term inside.',
+      art: areaModel([{ label: 'x', w: 3 }, { label: '2', w: 1 }], [{ label: '3', h: 1 }], [['3x', '6']], { title: '3(x + 2) drawn as a rectangle', total: '3x + 6', alt: 'A rectangle 3 tall, cut into a part x wide with area 3x and a part 2 wide with area 6' }),
       steps: { steps: [
         { tex: '3(x + 2) = 3 \\cdot x + 3 \\cdot 2', text: 'Apply the distributive property by giving the 3 one multiplication for each term inside the brackets. Two terms mean two products.' },
         { tex: '3 \\cdot x = 3x', text: 'Multiply the first term. A number times a letter is written side by side, so 3 times x is simply 3x.' },
@@ -448,12 +618,12 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: distributing to only one term',
-      body: 'Kids often write 3(x + 2) = 3x + 2, multiplying only the x. The 3 must hit EVERY term: 3x + 6. Check yourself: did the outside number visit everyone inside?',
-      art: areaModel([{ label: 'x', w: 2 }, { label: '4', w: 1 }], [{ label: '2', h: 1 }], [['2x', '8']], { title: '2(x + 4) = 2x + 8', total: 'The 8 is the piece people forget', caption: 'The box has two pieces, so the 2 has to multiply both the x and the 4.' }),
+      body: 'Some students write 3(x + 2) = 3x + 2, multiplying only the x. The 3 must multiply EVERY term inside, so it is 3x + 6. Check yourself: did the outside number reach both terms?',
+      art: areaModel([{ label: 'x', w: 3 }, { label: '2', w: 1 }], [{ label: '3', h: 1 }], [['3x', '6, not 2']], { title: 'Both pieces are 3 tall', total: '3x + 6', alt: 'A rectangle 3 tall, cut into a part x wide with area 3x and a part 2 wide with area 6, not 2', caption: 'The second piece is 3 tall and 2 wide, so its area is 6.' }),
       compare: {
         cols: [
-          { title: 'Wrong', tex: '3(x + 4) = 3x + 4', lines: ['The 4 was missed', 'Only half shared'], tone: 'bad' },
-          { title: 'Right', tex: '3(x + 4) = 3x + 12', lines: ['Both terms got the 3'], tone: 'ok' },
+          { title: 'Wrong', tex: '3(x + 2) = 3x + 2', lines: ['The 2 was missed', 'Only half shared'], tone: 'bad' },
+          { title: 'Right', tex: '3(x + 2) = 3x + 6', lines: ['Both terms got the 3'], tone: 'ok' },
         ],
       },
       why: 'Test it with x = 1: 3(1 + 2) is 3 times 3, which is 9, but the wrong answer 3x + 2 gives 3 + 2 = 5. The values disagree, so they are not equivalent. The 3 multiplies the entire bracket, so it has to multiply the 2 as well.',
@@ -473,8 +643,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Two moves, endless rewrites',
-      body: 'Distribute: the outside number multiplies every term inside, so a(b + c) = ab + ac. Combine like terms by adding their coefficients: 3x + 2x = 5x. Equivalent expressions look different but give the same value for every x.',
-      compare: { cols: [{ title: 'Distribute', tex: 'a(b+c) = ab + ac', lines: ['Clears brackets', 'Every term gets a'], tone: 'accent' }, { title: 'Combine', tex: 'ax + bx = (a+b)x', lines: ['Gathers matching blocks', 'Counts add'], tone: 'ok' }], note: 'Two moves are all you ever need to rewrite an expression.' },
+      body: 'Distribute: the outside number multiplies every term inside. Combine like terms: add the numbers in front. Equivalent expressions look different but give the same value for every x.',
+      compare: { cols: [{ title: 'Distribute', tex: '3(x+2)', lines: ['becomes 3x + 6', 'Every term gets the 3'], tone: 'accent' }, { title: 'Combine', tex: '3x + 2x', lines: ['becomes 5x', 'Matching blocks add'], tone: 'ok' }], note: 'Two moves are all you ever need to rewrite an expression.' },
     },
   ],
   '6.EE-4': [
@@ -487,7 +657,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'An equation is a balanced scale',
-      body: 'The = sign says both sides weigh exactly the same. If you take 7 off one side, you MUST take 7 off the other, or the scale tips. Every solving move happens to both sides.',
+      body: 'The = sign says both sides weigh exactly the same. If you take 3 off one side, you MUST take 3 off the other, or the scale tips. Every solving move happens to both sides.',
       formula: { tex: '\\text{left} = \\text{right}', note: 'The equals sign promises both sides weigh the same.', parts: [{ sym: '=', means: 'a promise of equal weight, not an instruction', tone: 'accent' }, { sym: '\\text{both sides}', means: 'whatever you do to one, do to the other', tone: 'ok' }] },
       art: balance('x + 3', '8', { title: 'both sides weigh the same', note: 'take 3 off BOTH sides', caption: 'Whatever you do to one pan you must do to the other, or it tips.' }),
       why: 'Imagine a scale holding x and 3 on one pan and 8 on the other, perfectly level. If you lift 3 off only one pan, it tips and the equality is gone. Lifting 3 off each pan keeps it level, so the new, simpler equation is still true.',
@@ -495,9 +665,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Undo with the opposite',
-      body: 'Ask: what is being done to x? Then do the opposite. Adding 7? Subtract 7. Multiplied by 3? Divide by 3. Opposites cancel out and leave x standing alone.',
+      body: 'Ask: what is being done to x? Then do the opposite. Was 7 added? Subtract 7. Was x multiplied by 3? Divide by 3. Opposites cancel out and leave x standing alone.',
       formula: { tex: 'x + a = b \\implies x = b - a', note: 'Every operation has an undo. Apply it to both sides.', parts: [{ sym: '+ a', means: 'was done to x, so subtract a to undo it', tone: 'accent' }, { sym: '\\text{both sides}', means: 'keeps the scale level as you undo', tone: 'ok' }] },
-      art: flow([{ label: 'Added? Subtract', color: SKY }, { label: 'Subtracted? Add', color: AMB }, { label: 'Multiplied? Divide', color: EMR }, { label: 'Divided? Multiply', color: VIO }], { title: 'Every move has an undo' }),
+      art: undoPairs(),
       table: {
         head: ['the equation does', 'you undo with'],
         rows: [['+ 3', '− 3'], ['− 5', '+ 5'], ['× 4', '÷ 4'], ['÷ 2', '× 2'], ['× 2/3', '× 3/2 (the flip)']],
@@ -508,9 +678,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'The goal: x alone on one side',
-      body: 'You win when the equation reads x = some number. Everything you do is aimed at getting x by itself. Once x is alone, the other side IS your answer.',
+      body: 'You win when the equation reads x = some number. Every move is aimed at getting x by itself. Once x is alone, the other side is your answer.',
       formula: { tex: 'x = \\text{a number}', note: 'You are finished the moment x stands alone.', parts: [{ sym: 'x', means: 'by itself, with nothing attached', tone: 'accent' }, { sym: '\\text{a number}', means: 'staring back at it from the other side', tone: 'ok' }] },
-      art: balance('x', '5', { title: 'This is what winning looks like', note: 'x by itself, its value opposite', caption: 'You are finished the moment x stands alone with a number staring back at it.' }),
+      art: balance('x', '5', { title: 'This is what winning looks like', caption: 'x is alone, so you can read its value: 5.' }),
       steps: {
         steps: [
           { tex: 'x + 3 = 8', text: 'Look at the equation and notice that a 3 is stuck to the x. That 3 is what is keeping x from standing alone.' },
@@ -603,8 +773,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: changing only one side',
-      body: 'If you subtract 7 from the left but not the right, the scale tips and the equation lies to you. Whatever you do to one side, do to the other — every single time. That\'s the golden rule of equations.',
-      art: balance('x + 7', '12', { title: 'Both pans or neither', note: 'Take 7 from ONE side and the scale tips', caption: 'Touching one side only breaks the promise the equals sign made.' }),
+      body: 'In x + 3 = 8, take 3 off the left but not the right, and the scale tips. Whatever you do to one side, do to the other, every single time. That is the golden rule of equations.',
+      art: tipped('x', '8', { title: '3 was taken off the left only', note: 'x is really 5, and 5 is not 8', alt: 'A tipped scale. The left pan holds x and is high. The right pan still holds 8 and is low.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: 'x + 3 = 8 \\to x = 8', lines: ['Dropped the 3', 'Scale tips over'], tone: 'bad' },
@@ -640,15 +810,15 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Math with wiggle room',
-      body: 'Today you will write and graph inequalities — statements like x > 3 that describe a whole RANGE of numbers. You\'ll learn the four symbols and how to draw them on a number line.',
+      body: 'Today you will write and graph inequalities — statements like x > 3 that describe a whole range of numbers. You\'ll learn the four symbols and how to draw them on a number line.',
       art: flow([{ label: 'Pick the right symbol', color: SKY }, { label: 'Open or closed circle?', color: AMB }, { label: 'Shade the whole range', color: EMR }], { title: 'Inequalities, drawn' }),
     },
     {
       kind: 'concept',
       head: 'Four symbols to know',
-      body: '< means less than, and > means greater than. ≤ means "at most" (less than OR equal), and ≥ means "at least" (greater than OR equal). The little line underneath means the number itself is included.',
+      body: '< means less than, and > means greater than. The line under ≤ and ≥ adds "or equal to". So ≤ means "at most", ≥ means "at least", and the number itself is included.',
       formula: { tex: '>\\ \\ <\\ \\ \\ge\\ \\ \\le', note: 'Two are strict; two include the boundary number itself.', parts: [{ sym: '>,\\ <', means: 'strict: the boundary is NOT a solution', tone: 'warn' }, { sym: '\\ge,\\ \\le', means: 'inclusive: the boundary counts as a solution', tone: 'ok' }] },
-      art: flow([{ label: '>  greater than', color: AMB }, { label: '<  less than', color: SKY }, { label: '≥  at least', color: EMR }, { label: '≤  at most', color: VIO }], { title: 'Four symbols, four phrases' }),
+      art: rays([{ rule: 'x > 3', at: 3, right: true, closed: false }, { rule: 'x < 3', at: 3, right: false, closed: false }, { rule: 'x ≥ 3', at: 3, right: true, closed: true }, { rule: 'x ≤ 3', at: 3, right: false, closed: true }], 0, 6, { title: 'Same number, four symbols', alt: 'Four number lines. x greater than 3 and x less than 3 have hollow circles at 3. x at least 3 and x at most 3 have filled circles at 3. Arrows show the numbers that work.', caption: 'Hollow: 3 is not included. Filled: 3 is included.' }),
       table: {
         head: ['symbol', 'means', 'circle'],
         rows: [['<', 'less than', 'open'], ['>', 'greater than', 'open'], ['≤', 'at most', 'closed'], ['≥', 'at least', 'closed']],
@@ -660,21 +830,17 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'One inequality, infinitely many answers',
-      body: 'x > 3 doesn\'t have one answer — it means EVERY number bigger than 3. So 4, 5, 3.1, and 100 all work. But 3 itself does not, because 3 is not bigger than 3.',
-      formula: { tex: 'x > 7 \\implies 8,\\ 9,\\ 10,\\ \\ldots', note: 'An equation points at one number; an inequality claims a whole stretch.', parts: [{ sym: 'x > 7', means: 'everything to the right of seven', tone: 'accent' }, { sym: '\\ldots', means: 'the list never ends, so you shade instead', tone: 'ok' }] },
-      art: openCircle(numberLine(-2, 8, [
-          { at: 3, label: 'x > 3', color: ROSE },
-          { at: 5, label: '', color: EMR },
-          { at: 7, label: '', color: EMR },
-        ], { step: 1, span: { from: 3, to: 8, label: 'every number here works' }, title: 'everything to the right of 3 works', caption: 'An equation like x = 3 has one answer. This inequality has a whole stretch, but not 3 itself.' }), ROSE),
+      body: 'x > 3 doesn\'t have just one answer. It means EVERY number bigger than 3. So 4, 5, 3.1, and 100 all work. But 3 itself does not, because 3 is not bigger than 3.',
+      formula: { tex: 'x > 3 \\implies 3.1,\\ 4,\\ 5,\\ 100,\\ \\ldots', note: 'An equation like x = 3 has one answer. An inequality has a whole stretch.', parts: [{ sym: 'x > 3', means: 'everything to the right of three', tone: 'accent' }, { sym: '\\ldots', means: 'the list never ends, so you shade instead', tone: 'ok' }] },
+      art: rays([{ rule: 'x > 3', at: 3, right: true, closed: false, say: 'every number here works' }], 0, 8, { title: 'Everything to the right of 3', alt: 'A number line with a hollow circle at 3 and an arrow going right forever', caption: 'The arrow means it never stops. The circle is hollow, so 3 is out.' }),
       why: 'Between any two numbers there are even more numbers, like 3.1, 3.01 and 3.001, all bigger than 3. Since you could never finish a list, we describe the whole set with the inequality and draw it as a shaded ray that includes every point.',
     },
     {
       kind: 'concept',
       head: 'Open circle or closed circle?',
-      body: 'On a number line, use an OPEN circle for < or > — the number is the boundary but not included. Use a CLOSED (filled) circle for ≤ or ≥ — the number counts too. Then shade the arrow toward all the solutions.',
-      formula: { tex: '\\circ \\ \\text{for} > < \\qquad \\bullet \\ \\text{for} \\ge \\le', note: 'A filled circle means the boundary itself is a solution.', parts: [{ sym: '\\circ', means: 'hollow: the boundary is excluded', tone: 'warn' }, { sym: '\\bullet', means: 'filled: the boundary is included', tone: 'ok' }] },
-      art: numberLine(-1, 9, [{ at: 2, label: 'x ≥ 2 includes 2', color: EMR }], { span: { from: 2, to: 9, label: 'shade to the right' }, title: 'Closed means the boundary counts', caption: 'With ≥ or ≤ the boundary itself is a solution, so the circle is filled in.' }),
+      body: 'On a number line, use an open (hollow) circle for < or >, because the number is not included. Use a closed (filled) circle for ≤ or ≥, because the number counts too. Then shade toward the solutions.',
+      formula: { tex: '\\circ\\ \\text{ for } {>} \\text{ or } {<} \\qquad \\bullet\\ \\text{ for } {\\ge} \\text{ or } {\\le}', note: 'A filled circle means the boundary itself is a solution.', parts: [{ sym: '\\circ', means: 'hollow: the boundary is excluded', tone: 'warn' }, { sym: '\\bullet', means: 'filled: the boundary is included', tone: 'ok' }] },
+      art: rays([{ rule: 'x > 3', at: 3, right: true, closed: false, say: '3 is not included' }, { rule: 'x ≥ 3', at: 3, right: true, closed: true, say: '3 is included' }], 0, 7, { title: 'One little line changes the circle', alt: 'Two number lines. x greater than 3 has a hollow circle at 3. x at least 3 has a filled circle at 3. Both arrows go right.' }),
       compare: {
         cols: [
           { title: 'x > 3', tex: '\\circ', lines: ['Open circle', '3 itself is OUT'], tone: 'accent' },
@@ -698,7 +864,7 @@ export const EE_SLIDES: SlideBank = {
       head: 'Write it: n is greater than 7',
       body: 'How do you write "n is greater than 7" as an inequality? Pick the symbol, then check which side is bigger.',
       steps: { steps: [
-        { tex: '\\text{"greater than"} \\to >', text: 'Translate the key phrase into a symbol. "Greater than" means strictly bigger, with no "or equal" in it, so we use plain >.' },
+        { tex: '\\text{“greater than”} \\to\\ {>}', text: 'Translate the key phrase into a symbol. "Greater than" means strictly bigger, with no "or equal" in it, so we use plain >.' },
         { tex: 'n \\ \\square \\ 7', text: 'The sentence starts with n, so n goes on the left and 7 on the right. The mouth of the symbol must open toward the bigger side.' },
         { tex: 'n > 7', text: 'Place the symbol with its wide mouth facing n, since n is the bigger side. The sentence now reads "n is greater than 7".' },
         { tex: 'n = 7 \\ \\text{fails}', text: 'Check the boundary. Seven is not greater than seven, so 7 is not a solution, but 8, 9 and 7.5 all are.' },
@@ -708,18 +874,19 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Write it: at most 10',
       body: 'How do you write "n is at most 10" as an inequality? Think about whether 10 itself is allowed.',
-      art: numberLine(0, 14, [{ at: 10, label: 'n ≤ 10', color: SKY }], { span: { from: 0, to: 10, label: '10 is still allowed' }, title: '"At most" includes the number' }),
+      art: rays([{ rule: 'n ≤ 10', at: 10, right: false, closed: true, say: '10 and everything below' }], 4, 13, { title: '"At most" includes the number', alt: 'A number line with a filled circle at 10 and an arrow going left' }),
       steps: { steps: [
-        { tex: '\\text{"at most 10"}', text: 'Picture 10 as a ceiling. "At most" means you may hit the ceiling but never go above it, so 10 is allowed.' },
+        { tex: '\\text{“at most 10”}', text: 'Picture 10 as a ceiling. "At most" means you may hit the ceiling but never go above it, so 10 is allowed.' },
         { tex: '\\text{less than } \\textbf{or equal to}', text: 'Allowing 10 itself means the symbol needs the "or equal to" part. A plain less-than would wrongly leave 10 out.' },
         { tex: 'n \\le 10', text: 'Write the variable on the left with the symbol ≤ pointing toward the smaller side. The line under it is the "or equal" part.' },
-        { tex: '10 \\le 10 \\ \\text{true}', text: 'Check the boundary. Ten is at most ten, so it passes, and on a graph this would be a closed circle at 10.' },
+        { tex: '10 \\le 10 \\ \\text{true}', text: 'Check the boundary. Ten is at most ten, so it passes, and on the graph this is a closed circle at 10.' },
       ], answer: 'n \\le 10' },
     },
     {
       kind: 'example',
       head: 'Graph x ≥ 2: which circle?',
       body: 'How do you graph x ≥ 2? Decide whether the circle at 2 is open or closed, then choose which way to shade.',
+      art: rays([{ rule: 'x ≥ 2', at: 2, right: true, closed: true }], -1, 7, { title: 'Closed circle, shade right', alt: 'A number line with a filled circle at 2 and an arrow going right' }),
       steps: { steps: [
         { tex: 'x \\ge 2', text: 'Read the symbol. "Greater than or equal to" means 2 itself counts as a solution, because 2 is "at least 2".' },
         { tex: '2 \\ge 2 \\ \\text{true}', text: 'Test the boundary number in the inequality. It passes, so the point at 2 must be covered on the graph.' },
@@ -764,8 +931,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: forgetting who\'s included',
-      body: '< and > do NOT include the boundary number, but ≤ and ≥ DO. So x = 4 fails x < 4 but passes x ≤ 4. Look for the little line under the symbol — it means "or equal to."',
-      art: openCircle(numberLine(-1, 9, [{ at: 5, label: 'x < 5 stops short', color: ROSE }], { span: { from: -1, to: 5, label: 'everything below, but not 5' }, title: 'Strict means the boundary is out', caption: 'With < or > the boundary number itself does NOT work, so the circle is open.' }), ROSE),
+      body: '< and > do NOT include the boundary number, but ≤ and ≥ do. So 4 fails x < 4 but passes x ≤ 4. Look for the little line under the symbol. It means "or equal to".',
+      art: rays([{ rule: 'x < 4', at: 4, right: false, closed: false, say: '4 fails' }, { rule: 'x ≤ 4', at: 4, right: false, closed: true, say: '4 passes' }], 0, 7, { title: 'Is 4 a solution?', alt: 'Two number lines. x less than 4 has a hollow circle at 4. x at most 4 has a filled circle at 4. Both arrows go left.' }),
     },
     {
       kind: 'challenge',
@@ -784,29 +951,29 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'When one number drives another',
-      body: 'Today you will connect variables that change together, like time and distance. One variable is the driver, the other responds. An equation like d = 50t is the rule connecting them.',
+      body: 'Today you will connect variables that change together, like time and distance. One variable is the driver, the other responds. An equation like d = 60t is the rule connecting them.',
       art: flow([{ label: 'Independent: you choose it', color: SKY }, { label: 'Dependent: it responds', color: AMB }, { label: 'The equation is the rule', color: EMR }], { title: 'Driver and responder' }),
     },
     {
       kind: 'concept',
       head: 'The independent variable drives',
-      body: 'The INDEPENDENT variable is the one you choose or control — like how many hours you drive. It goes first and doesn\'t depend on anything. Time is the classic example.',
+      body: 'The INDEPENDENT variable is the one you choose or control, like how many hours you drive. It does not wait for anything else. In d = 60t, you choose the time t, and that settles the distance d.',
       formula: { tex: 'd = 60t', note: 'You choose t. The rule hands back d. That is what makes t independent.', parts: [{ sym: 't', means: 'the input you get to choose', tone: 'accent' }, { sym: 'd', means: 'the output, decided by the rule', tone: 'ok' }] },
-      art: machine('hours', '× 12', 'dollars', { title: 'hours drive, dollars respond', caption: 'You choose the hours. The pay is decided for you.' }),
+      art: runs([{ inp: '1', rule: '× 60', out: '60' }, { inp: '2', rule: '× 60', out: '120' }, { inp: '3', rule: '× 60', out: '180' }], { title: 'You choose the hours', heads: ['hours', 'rule', 'miles'], alt: 'Three rows. 1 hour times 60 is 60 miles, 2 hours is 120 miles, and 3 hours is 180 miles.', caption: 'Pick any time you like. The distance follows.' }),
       why: 'Think about which quantity you can change freely. You can decide to drive for 1 hour, 2 hours or 5 hours, and nothing forces your choice. Once you pick the time, the distance is settled by the speed, so time is the one that stands on its own.',
     },
     {
       kind: 'concept',
       head: 'The dependent variable responds',
-      body: 'The DEPENDENT variable is the result — it depends on the other one. Drive longer, travel farther: distance depends on time. In an equation it usually sits alone on one side, like d = 50t.',
+      body: 'The DEPENDENT variable is the result. It depends on the other one. Drive longer and you travel farther, so distance depends on time. In an equation it usually sits alone on one side, like d in d = 60t.',
       formula: { tex: '\\text{dependent sits alone on one side}', note: 'The letter standing by itself is the one being worked out.', parts: [{ sym: 'd =', means: 'alone on the left, so it is dependent', tone: 'accent' }, { sym: '60t', means: 'on the right, built from the input you chose', tone: 'ok' }] },
-      art: plotGrid([{ x: 1, y: 60 }, { x: 2, y: 120 }, { x: 3, y: 180 }], { join: true, range: { x: [0, 4], y: [0, 200] }, xLabel: 'hours', yLabel: 'miles', title: 'Distance follows time', caption: 'Each hour you choose lands you on exactly one distance — the dependent value.' }),
+      art: plotGrid([{ x: 1, y: 60, label: '60' }, { x: 2, y: 120, label: '120' }, { x: 3, y: 180, label: '180' }], { join: true, range: { x: [0, 4], y: [0, 240] }, xLabel: 'hours', yLabel: 'miles', title: 'Distance follows time', alt: 'A graph of miles against hours with points at 1 hour and 60 miles, 2 hours and 120 miles, 3 hours and 180 miles', caption: 'Each time you choose gives exactly one distance.' }),
       why: 'On the graph, each hour you pick lands on exactly one distance, and the points climb as time grows. If you changed the time, the distance would change with it. That one-way dependence, where the output is decided by the input, is what makes it the dependent variable.',
     },
     {
       kind: 'concept',
       head: 'The equation is the rule',
-      body: 'd = 50t says: whatever t is, multiply by 50 to get d. Plug in t = 1, 2, 3 and you get d = 50, 100, 150 — a whole table of matching pairs. One little equation holds them all.',
+      body: 'A job pays $12 an hour. The rule y = 12x says: whatever the hours x are, multiply by 12 to get the pay y. Put in 1, 2, 3 and you get 12, 24, 36. One short equation holds the whole table.',
       formula: {
         tex: 'y = 12x',
         parts: [
@@ -870,7 +1037,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Build a table: y = 2x',
       body: 'Plug in x = 1, 2, 3 and 4 one at a time to build a table for y = 2x. What pattern shows up?',
-      art: plotGrid([{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }, { x: 4, y: 8 }], { join: true, range: { x: [0, 6], y: [0, 10] }, title: 'Every row is a point', caption: 'A table and a graph are the same information wearing different clothes.' }),
+      art: plotGrid([{ x: 1, y: 2, label: '(1, 2)' }, { x: 2, y: 4, label: '(2, 4)' }, { x: 3, y: 6, label: '(3, 6)' }, { x: 4, y: 8, label: '(4, 8)' }], { join: true, range: { x: [0, 6], y: [0, 10] }, title: 'Every row is a point', alt: 'A graph with the points (1, 2), (2, 4), (3, 6) and (4, 8) in a straight line', caption: 'The table and the graph show the same pairs.' }),
       steps: { steps: [
         { tex: 'x = 1 \\to y = 2(1) = 2', text: 'Start with the first input. Substitute 1 into the rule, and two times one is two, which is the first row of the table.' },
         { tex: 'x = 2 \\to y = 4,\\quad x = 3 \\to y = 6', text: 'Repeat the same substitution for 2 and then 3. Each time, the rule doubles the input, giving 4 and 6.' },
@@ -893,7 +1060,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: mixing up the two variables',
-      body: 'Kids often call distance independent because it feels important. But distance RESPONDS to time — it\'s the dependent one. Hint: the dependent variable usually sits alone on one side, like the d in d = 50t.',
+      body: 'Some students call distance independent because it feels important. But distance RESPONDS to time, so it is dependent. Hint: the dependent variable usually sits alone on one side, like the d in d = 60t.',
       compare: {
         cols: [
           { title: 'Ask', tex: '\\text{which do I choose?}', lines: ['That one is independent'], tone: 'accent' },
@@ -925,8 +1092,8 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Terms are the chunks',
-      body: 'A TERM is one piece of an expression, separated by + or − signs. In 4x + 7, the terms are 4x and 7. Count the chunks between the plus and minus signs and you\'ve counted the terms.',
-      art: tape([{ label: 'term 1', boxes: 5, each: 'x', color: SKY }, { label: 'term 2', boxes: 8, each: '1', color: EMR }], { total: '5x + 8 has exactly two terms', title: 'Plus and minus mark the joints', caption: 'Cut the expression at every + or − sign. Each piece you are left with is one term.' }),
+      body: 'A term is one piece of an expression. The + and − signs separate the pieces. In 5x + 8, the terms are 5x and 8. Count the chunks between the signs and you have counted the terms.',
+      art: chunks([{ t: '5x', name: 'term 1', color: SKY }, { t: '+' }, { t: '8', name: 'term 2', color: EMR }], { title: '5x + 8 has two terms', alt: 'The expression 5x plus 8 with a box around 5x labeled term 1 and a box around 8 labeled term 2', caption: 'Cut at the plus sign. Each piece is one term.' }),
       formula: {
         tex: '3x + 7y - 5',
         note: 'Plus and minus signs are the fences. Three fenced-off chunks means three terms.',
@@ -941,9 +1108,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'The coefficient rides in front',
-      body: 'A COEFFICIENT is the number multiplied by a variable — the number stuck to its front. In 4x, the coefficient is 4. If a variable stands alone, like x, its coefficient is a hidden 1. Things that are multiplied are called FACTORS, so 4 and x are the factors of 4x.',
+      body: 'A COEFFICIENT is the number multiplied by a variable. In 4y it is 4. A letter alone, like y, has a hidden 1 in front. Things that are multiplied are called factors, so 4 and y are the factors of 4y.',
       formula: { tex: '4y \\implies \\text{coefficient } 4', note: 'A coefficient is a count: 4y means four copies of y.', parts: [{ sym: '4', means: 'how many copies of the letter you have', tone: 'accent' }, { sym: 'y', means: 'the letter being counted', tone: 'ok' }] },
-      art: tape([{ label: '4y', boxes: 4, each: 'y', color: AMB }], { total: 'the coefficient is 4', title: 'The number says how many', caption: 'A coefficient is a count: 4y means four copies of y.' }),
+      art: chain([{ label: '4y', items: ['y', 'y', 'y', 'y'], op: '+', end: '= 4y', color: AMB }], { title: 'The coefficient counts the copies', alt: 'Four boxes with y in each, added together, equal 4y', caption: 'Four copies of y, so the coefficient is 4.' }),
       table: {
         head: ['term', 'coefficient', 'variable'],
         rows: [['3x', '3', 'x'], ['7y', '7', 'y'], ['x', '1 (hidden)', 'x'], ['−5y', '−5', 'y']],
@@ -962,7 +1129,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Told to simplify? Combine first',
-      body: 'As it is written, 5x − 2 + 3 has three terms. But −2 and 3 are like terms that combine into +1, so its simplified form, 5x + 1, has two. When a question says to simplify, merge like terms first, THEN count.',
+      body: 'As it is written, 3x + 2x + 4 has three terms. But 3x and 2x are like terms, so they combine into 5x. The simplified form, 5x + 4, has two terms. When a question says to simplify, merge like terms first, then count.',
       steps: {
         steps: [
           { tex: '3x + 2x + 4', text: 'As written, the expression has three chunks separated by plus signs, so right now it has three terms.' },
@@ -1016,7 +1183,7 @@ export const EE_SLIDES: SlideBank = {
         { tex: '\\text{coefficient} = 1', text: 'The coefficient is the number multiplying the variable, which is the hidden 1. It is not written, but it is still there.' },
         { tex: '\\text{constant} = 9', text: 'The term 9 has no variable attached, so it is the constant. It does not change whatever x turns out to be.' },
       ], answer: '\\text{coefficient } 1, \\text{ constant } 9' },
-      art: tape([{ label: 'x means 1x', boxes: 1, each: 'x', color: SKY }, { label: 'plus 9', boxes: 9, each: '1', color: EMR }], { total: 'coefficient 1, constant 9', title: 'A lonely x still has a 1' }),
+      art: chunks([{ t: '1x', name: 'coefficient 1', color: SKY }, { t: '+' }, { t: '9', name: 'constant 9', color: EMR }], { title: 'x + 9 with the hidden 1 showing', alt: 'The expression x plus 9 written as 1x plus 9, with 1x labeled coefficient 1 and 9 labeled constant 9' }),
     },
     {
       kind: 'example',
@@ -1044,11 +1211,11 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: counting before simplifying',
-      body: 'A question says: simplify 5x − 2 + 3 and count the terms. Kids count three and move on. But −2 + 3 = 1, so it simplifies to 5x + 1, which has two terms. Read the question: if it says simplify, combine first.',
+      body: 'A question says: simplify 5x − 2 + 3 and count the terms. Some students count three and move on. But −2 + 3 is 1, so it simplifies to 5x + 1, which has two terms. If it says simplify, combine first.',
       compare: {
         cols: [
-          { title: 'As written', tex: '3x + 2x + 4 \\to 3 \\text{ terms}', lines: ['Not simplified yet'], tone: 'warn' },
-          { title: 'Simplified', tex: '5x + 4 \\to 2 \\text{ terms}', lines: ['Combined first, then counted'], tone: 'ok' },
+          { title: 'As written', tex: '5x - 2 + 3', lines: ['3 terms', 'Not simplified yet'], tone: 'warn' },
+          { title: 'Simplified', tex: '5x + 1', lines: ['2 terms', 'Combined, then counted'], tone: 'ok' },
         ],
       },
     },
@@ -1080,7 +1247,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Equivalent means ALWAYS equal',
-      body: 'Two expressions are EQUIVALENT if they give the same value for EVERY choice of the variable — not just one lucky match. 2(x + 3) and 2x + 6 agree at x = 1, 5, 100 … every value. That\'s true equivalence.',
+      body: 'Two expressions are equivalent if they give the same value for EVERY choice of the variable, not just one lucky match. 2(x + 3) and 2x + 6 agree at 1, at 5, at 100, at every value.',
       formula: { tex: '2(x + 3) = 2x + 6 \\ \\text{for all } x', note: 'One matching value proves nothing. It must hold for every input.', parts: [{ sym: '\\text{for all}', means: 'every value of x, without exception', tone: 'accent' }, { sym: '\\text{one match}', means: 'can happen by luck, so test a second', tone: 'warn' }] },
       table: {
         head: ['x', '2(x + 3)', '2x + 6', 'match?'],
@@ -1092,9 +1259,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'The quick substitution test',
-      body: 'Pick an easy value like x = 2 or x = 10 and evaluate both expressions. Different answers? Definitely NOT equivalent — case closed. Same answers? Good sign, but use algebra (like distributing) to be sure.',
+      body: 'Pick an easy value like x = 2 and work out both expressions. Different answers? They are NOT equivalent. Same answers? That is a good sign, but use algebra (like distributing) to be sure.',
       formula: { tex: '\\text{pick } x,\\ \\text{compute both},\\ \\text{compare}', note: 'Substitute the same value into both and see whether they agree.', parts: [{ sym: '\\text{same } x', means: 'both expressions must get the same input', tone: 'accent' }, { sym: '\\text{mismatch}', means: 'a single mismatch settles it forever', tone: 'bad' }] },
-      art: machine('x = 4', 'x + 5 = 9?', '9 = 9', { title: 'Plug it in and see', caption: 'A solution is not something you argue about. Substitute it and check whether the two sides match.' }),
+      art: runs([{ inp: 'x = 2', rule: '2(x + 3)', out: '10' }, { inp: 'x = 2', rule: '2x + 6', out: '10' }], { title: 'Same input, compare the outputs', alt: 'When x is 2, 2 times the sum x plus 3 gives 10, and 2x plus 6 also gives 10', caption: 'Both give 10, so they may be equivalent.' }),
       steps: {
         steps: [
           { tex: '\\text{pick } x = 2', text: 'Choose an easy number to test with. Small whole numbers keep the arithmetic short, and the same number goes into both expressions.' },
@@ -1108,9 +1275,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'A solution makes both sides equal',
-      body: 'A value is a SOLUTION to an equation if plugging it in makes both sides match. For x + 5 = 9, try x = 4: does 4 + 5 equal 9? Yes — so 4 is a solution.',
+      body: 'A value is a solution of an equation if putting it in makes both sides match. For x + 5 = 9, try x = 4. Does 4 + 5 equal 9? Yes, so 4 is a solution.',
       formula: { tex: 'x = 4 \\ \\text{solves} \\ x + 5 = 9', note: 'Substitute the candidate and check the two sides match.', parts: [{ sym: '\\text{substitute}', means: 'put the candidate in place of x', tone: 'accent' }, { sym: '9 = 9', means: 'both sides agree, so it is a solution', tone: 'ok' }] },
-      art: balance('3x', '12', { title: 'x = 4 balances it', note: 'try x = 4: 3(4) = 12', caption: 'A solution is the number that makes the scale sit level.' }),
+      art: balance('4 + 5', '9', { title: 'Put 4 in place of x', note: '9 = 9, so x = 4 works', alt: 'A level scale with 4 plus 5 on the left and 9 on the right', caption: 'A solution makes the scale sit level.' }),
       why: 'An equation is a claim that two sides are equal, and the letter is waiting for a number that makes the claim true. Substituting is simply testing the claim. If the two sides come out as the same number the claim holds, and if not, that number is not a solution.',
     },
     {
@@ -1128,7 +1295,7 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Catch a fake: 2x = 8, x = 3',
       body: 'Is x = 3 a solution of 2x = 8? Substitute and compare the two sides carefully.',
-      art: balance('2 × 3', '8', { title: '6 is not 8, so x = 3 fails', note: 'The pans do not match', caption: 'One mismatch is enough. A near miss is still a miss.' }),
+      art: tipped('2 × 3 = 6', '8', { title: 'Try x = 3 in 2x = 8', note: '6 is not 8, so x = 3 fails', alt: 'A tipped scale. The left pan holds 2 times 3, which is 6, and is high. The right pan holds 8 and is low.' }),
       steps: { steps: [
         { tex: '2x = 8,\\ x = 3', text: 'Read the equation and the value to test. If 3 is a solution, both sides will come out as the same number.' },
         { tex: '2(3) = 8 \\ ?', text: 'Substitute 3 for x on the left. The 2 next to the letter means multiply, so the left side is 2 times 3.' },
@@ -1196,12 +1363,13 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: one lucky match',
-      body: 'Kids test one value, see a match, and declare "equivalent!" But 2x and x + 2 both give 4 at x = 2 — and then split apart everywhere else. Expressions can match at ONE value and still differ; use the algebra to be sure.',
+      body: 'Test x = 2 in 2x and in x + 2. Both give 4, so it is tempting to say "equivalent!" But at any other number they split apart. One match is not proof, so test again and use algebra.',
       compare: {
         cols: [
-          { title: 'Risky', tex: 'x = 0 \\text{ only}', lines: ['Zero hides a lot', 'Many things match at 0'], tone: 'bad' },
-          { title: 'Safer', tex: 'x = 0,\\ 1,\\ \\text{and } 5', lines: ['Three different values', 'Much harder to fluke'], tone: 'ok' },
+          { title: 'At x = 2', tex: '4 = 4', lines: ['2x is 4', 'x + 2 is 4', 'A lucky match'], tone: 'warn' },
+          { title: 'At x = 5', tex: '10 \\ne 7', lines: ['2x is 10', 'x + 2 is 7', 'Not equivalent'], tone: 'bad' },
         ],
+        note: 'One mismatch settles it.',
       },
     },
     {
@@ -1227,15 +1395,15 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Step 1: name the mystery',
-      body: 'Find what the problem is asking for and give it a letter. "Let w = the number of weeks" or "let x = the number." Writing the "let" statement down keeps you from losing track of what x even means.',
+      body: 'Find what the problem is asking for and give it a letter. Write it down with the word "let", like "let p = cards in one pack". Then you never lose track of what the letter means.',
       formula: { tex: '\\text{let } x = \\text{the unknown thing}', note: 'Name it before you translate anything. It anchors the whole problem.', parts: [{ sym: '\\text{let}', means: 'the word that declares what x stands for', tone: 'accent' }, { sym: 'x', means: 'the one quantity the story is asking about', tone: 'ok' }] },
-      art: flow([{ label: 'Let x = the unknown thing', color: SKY }, { label: 'Translate the sentence', color: AMB }, { label: 'Solve with opposites', color: EMR }, { label: 'Reread with your answer in', color: VIO }], { title: 'Four moves from story to answer' }),
+      art: flow([{ label: '3 packs hold 21 cards', color: SKY }, { label: 'How many cards in one pack?', color: AMB }, { label: 'let p = cards in one pack', color: EMR }], { title: 'From the question to the letter', alt: 'The story says 3 packs hold 21 cards. The question asks how many cards are in one pack. So let p be the cards in one pack.' }),
       why: 'A letter alone means nothing until you say what it stands for. A story can have weeks, dollars and cards all in it, and an answer of "6" is useless if you cannot tell which one it counts. Naming x first also tells you what your final answer must be a number of.',
     },
     {
       kind: 'concept',
       head: 'Step 2: translate phrase by phrase',
-      body: 'Use the dictionary: "sum of" → +, "product of" → ×, and the word "is" or "equals" → =. "A number plus 6 is 14" becomes x + 6 = 14. Translate one phrase at a time, left to right.',
+      body: 'Words turn into symbols. "Plus" or "sum" is +, "times" or "product" is ×, and "is" or "equals" is the = sign. Go one phrase at a time: "a number plus 6 equals 14" becomes x + 6 = 14.',
       art: flow([{ label: '"a number plus 6" → x + 6', color: SKY }, { label: '"equals 14" → = 14', color: AMB }, { label: 'so x + 6 = 14', color: EMR }], { title: 'Take the sentence in bites' }),
       table: {
         head: ['phrase', 'becomes'],
@@ -1248,9 +1416,9 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Watch out for "less than"',
-      body: '"Less than" flips the order of what you hear. "n less than 12" means start with 12 and take n away: 12 − n. The thing being subtracted comes FIRST in the words but SECOND in the math.',
-      formula: { tex: '\\text{"} n \\text{ less than } 12 \\text{"} = 12 - n', note: 'The amount removed is named first but written second.', parts: [{ sym: '12', means: 'the amount being taken from', tone: 'accent' }, { sym: 'n', means: 'the amount removed, which lands second', tone: 'warn' }] },
-      art: flow([{ label: '"n less than 12" → 12 − n', color: EMR }, { label: 'NOT n − 12', color: ROSE }], { title: 'The one phrase that reverses', caption: '"Less than" names the amount removed first, so it lands second in the expression.' }),
+      body: '"Less than" flips the order of what you hear. "n less than 12" means start with 12 and take n away: 12 − n. The amount you take away is said first but written second.',
+      formula: { tex: '\\text{“} n \\text{ less than } 12 \\text{”} = 12 - n', note: 'The amount removed is named first but written second.', parts: [{ sym: '12', means: 'the amount being taken from', tone: 'accent' }, { sym: 'n', means: 'the amount removed, which lands second', tone: 'warn' }] },
+      art: takeAway('12', 'n', '12 − n', '"n less than 12"', 'A bar for 12, with a dashed piece n taken off the end. What is left is 12 minus n.', 'You start with 12, so 12 is written first.'),
       compare: {
         cols: [
           { title: 'Wrong', tex: 'n \\text{ less than } 12 \\to n - 12', lines: ['Wrote it left to right'], tone: 'bad' },
@@ -1291,7 +1459,7 @@ export const EE_SLIDES: SlideBank = {
       head: 'Write it: n less than 12',
       body: 'How do you write "n less than 12" as an expression? Be careful, because the words are in a different order from the math.',
       steps: { steps: [
-        { tex: '\\text{"less than"} \\to -', text: 'Recognize the key phrase. "Less than" means subtraction, so the expression will use a minus sign.' },
+        { tex: '\\text{“less than”} \\to -', text: 'Recognize the key phrase. "Less than" means subtraction, so the expression will use a minus sign.' },
         { tex: '12 \\ \\text{is the starting amount}', text: 'Ask what we start with. In "n less than 12" the 12 is the amount we take from, so it is the number written first.' },
         { tex: '12 - n', text: 'Take n away from it. The amount removed, n, is spoken first but is written second, which is why "less than" flips the order.' },
         { tex: '\\text{if } n = 3:\\ 12 - 3 = 9', text: 'Check with a real number. Three less than twelve is nine, and 12 − 3 gives 9, while n − 12 would give −9.' },
@@ -1303,15 +1471,15 @@ export const EE_SLIDES: SlideBank = {
       body: 'Translate "a number plus 6 equals 14" into an equation. Name the unknown, then go one phrase at a time.',
       steps: { steps: [
         { tex: '\\text{let } x = \\text{the number}', text: 'Name the mystery number with a letter first. This tells us what x stands for before any symbols are written.' },
-        { tex: '\\text{"a number plus 6"} \\to x + 6', text: 'Translate the first phrase. "Plus" means add, so a number plus 6 becomes x + 6.' },
-        { tex: '\\text{"equals 14"} \\to = 14', text: 'Translate the second phrase. The word "equals" is the equals sign, and what comes after it is the number 14.' },
+        { tex: '\\text{“a number plus 6”} \\to x + 6', text: 'Translate the first phrase. "Plus" means add, so a number plus 6 becomes x + 6.' },
+        { tex: '\\text{“equals 14”} \\to = 14', text: 'Translate the second phrase. The word "equals" is the equals sign, and what comes after it is the number 14.' },
         { tex: 'x + 6 = 14', text: 'Join the two parts into one sentence of math. It says that the number with 6 added to it gives 14.' },
       ], answer: 'x + 6 = 14' },
     },
     {
       kind: 'example',
       head: 'Now solve it: x + 6 = 14',
-      body: 'Solve the equation x + 6 = 14 that we just wrote. Undo the addition on both sides.',
+      body: '"A number plus 6 equals 14" gives the equation x + 6 = 14. Solve it by undoing the addition on both sides.',
       art: balance('x + 6', '14', { title: 'Take 6 off both sides', note: 'x = 8' }),
       steps: { steps: [
         { tex: 'x + 6 = 14', text: 'Look at what is attached to x. The number 6 is being added, so the opposite move is to subtract 6.' },
@@ -1345,7 +1513,18 @@ export const EE_SLIDES: SlideBank = {
       ], answer: 'x = 7' },
     },
     { kind: 'protip', head: 'Reread with your answer inside', body: 'After solving, read the story again with your number plugged in: "Marcos saves $25 a week for 4 weeks — that\'s $100." If the sentence sounds right, your equation was right. If it sounds silly, recheck your translation.' },
-    { kind: 'trap', head: 'Trap: "less than" in the wrong order', body: '"n less than 12" is 12 − n, NOT n − 12. Kids write the numbers in the order they hear them — but "less than" reverses that order. Slow down whenever you spot those two words.' },
+    {
+      kind: 'trap',
+      head: 'Trap: "less than" in the wrong order',
+      body: '"n less than 12" is 12 − n, NOT n − 12. Many students write the numbers in the order they hear them, but "less than" reverses that order. Test it with real numbers: 3 less than 10 is 7.',
+      compare: {
+        cols: [
+          { title: 'Wrong', tex: '3 - 10 = -7', lines: ['Written in the order you hear', 'Not 7'], tone: 'bad' },
+          { title: 'Right', tex: '10 - 3 = 7', lines: ['Start with 10', 'Take 3 away'], tone: 'ok' },
+        ],
+        note: 'Both cards try to write "3 less than 10".',
+      },
+    },
     { kind: 'trap', head: 'Trap: solving without a "let" statement', body: 'Skipping "let x = …" is how answers get lost. You might solve perfectly and forget whether x was weeks, dollars, or cards. Write what x stands for FIRST, so your final answer means something.' },
     {
       kind: 'challenge',
@@ -1363,7 +1542,7 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Name it, translate it, solve it',
-      body: 'Name the unknown with a "let" statement. Translate word by word: "sum" → +, "product" → ×, "is" → =, and remember "less than" flips the order. Solve with opposite operations, then reread the story to check your answer fits.',
+      body: 'Name the unknown with a "let" statement. Turn the words into symbols one phrase at a time, and remember that "less than" flips the order. Solve with opposites, then reread the story to check that your answer fits.',
       art: flow([
           { label: 'let x = the thing you want' },
           { label: 'turn each phrase into symbols' },
@@ -1382,17 +1561,17 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'One x in, one y out',
-      body: 'An equation like y = 4x is a machine: feed in an x, get out exactly one y. Plug in x = 1, 2, 3 and the machine prints a table row for each. Every x has one matching y.',
+      body: 'An equation like y = 4x is a machine: put in an x and exactly one y comes out. Put in 1, 2, and 3, and each one makes a row of the table.',
       formula: { tex: 'y = 4x', note: 'Each row of a table is one run of the rule: an input and its output.', parts: [{ sym: 'x', means: 'the input, chosen for that row', tone: 'accent' }, { sym: 'y', means: 'the one output the rule produces', tone: 'ok' }] },
-      art: machine('x', 'the rule', 'y', { title: 'a table is a machine, written down', caption: 'Each row is one trip through the machine.' }),
+      art: runs([{ inp: '1', rule: '× 4', out: '4' }, { inp: '2', rule: '× 4', out: '8' }, { inp: '3', rule: '× 4', out: '12' }], { title: 'The rule y = 4x', heads: ['x', 'rule', 'y'], alt: 'Three rows. 1 times 4 is 4, 2 times 4 is 8, and 3 times 4 is 12.', caption: 'Each row is one trip through the machine.' }),
       why: 'A rule like y = 4x is a set of fixed instructions, so the same input always gives the same output. Putting in x = 3 can only ever give y = 12. That reliability is why each row of a table is guaranteed to have just one partner.',
     },
     {
       kind: 'concept',
       head: 'The rule shows in the steps',
-      body: 'Read down a table and watch how y changes when x grows by 1. In y = 4x, every step adds 4 to y: 4, 8, 12, 16. A steady step size is the rule waving at you.',
-      formula: { tex: '\\Delta y \\ \\text{constant} \\implies \\text{multiply or add}', note: 'Even steps in the table mean an even climb on the graph.', parts: [{ sym: '\\Delta y', means: 'the jump from one row to the next', tone: 'accent' }, { sym: '\\text{constant}', means: 'the same jump every time means a simple rule', tone: 'ok' }] },
-      art: plotGrid([{ x: 1, y: 3 }, { x: 2, y: 6 }, { x: 3, y: 9 }, { x: 4, y: 12 }], { join: true, range: { x: [0, 6], y: [0, 14] }, title: 'Steps of 3 → the rule is y = 3x', caption: 'Even steps in the table become an even climb on the graph.' }),
+      body: 'Read down a table and watch how y changes when x grows by 1. In y = 3x, every step adds 3 to y: 3, 6, 9, 12. That steady jump is the multiplier in the rule.',
+      formula: { tex: '3 \\xrightarrow{+3} 6 \\xrightarrow{+3} 9 \\xrightarrow{+3} 12', note: 'Even steps in the table mean an even climb on the graph.', parts: [{ sym: '+3', means: 'the jump in y each time x grows by 1', tone: 'accent' }, { sym: 'y = 3x', means: 'the same 3 is the multiplier', tone: 'ok' }] },
+      art: plotGrid([{ x: 1, y: 3, label: '(1, 3)' }, { x: 2, y: 6, label: '(2, 6)' }, { x: 3, y: 9, label: '(3, 9)' }, { x: 4, y: 12, label: '(4, 12)' }], { join: true, range: { x: [0, 6], y: [0, 15] }, title: 'Up 3 every time: y = 3x', alt: 'A graph with the points (1, 3), (2, 6), (3, 9) and (4, 12) in a straight line', caption: 'Even steps in the table become an even climb on the graph.' }),
       table: {
         head: ['x', 'y', 'y ÷ x'],
         rows: [['1', '3', '3'], ['2', '6', '3'], ['3', '9', '3'], ['4', '12', '3']],
@@ -1404,15 +1583,15 @@ export const EE_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Finding the rule from pairs',
-      body: 'Given pairs like (1, 5), (2, 10), (3, 15), ask: "What do I do to x to get y?" Here each y is exactly 5 times its x. Test your guess on EVERY pair before writing y = 5x.',
-      formula: { tex: 'y = mx + b', note: 'Try multiply first; if it does not fit, add an adjustment.', parts: [{ sym: 'm', means: 'the multiplier, found from the jump', tone: 'accent' }, { sym: 'b', means: 'the adjustment, if multiplying alone misses', tone: 'ok' }] },
-      art: flow([{ label: 'Try multiply: does x × k fit?', color: SKY }, { label: 'If not, try multiply then add', color: AMB }, { label: 'Test your rule on every row', color: EMR }], { title: 'Multiply first, then adjust' }),
+      body: 'Given (1, 5), (2, 10), (3, 15), ask: "What do I do to x to get y?" Here each y is 5 times its x, so the rule is y = 5x. Test your guess on EVERY pair before you trust it.',
+      formula: { tex: '5 \\div 1 = 5 \\quad 10 \\div 2 = 5 \\quad 15 \\div 3 = 5', note: 'y ÷ x is 5 on every row, so the rule is y = 5x.' },
+      art: runs([{ inp: '1', rule: '× 5', out: '5' }, { inp: '2', rule: '× 5', out: '10' }, { inp: '3', rule: '× 5', out: '15' }], { title: 'The same rule fits every row', heads: ['x', 'rule', 'y'], alt: 'Three rows. 1 times 5 is 5, 2 times 5 is 10, and 3 times 5 is 15.' }),
       compare: {
         cols: [
-          { title: 'Try × first', tex: 'y \\div x', lines: ['Same every row?', 'Then y = kx'], tone: 'accent' },
-          { title: 'Then try +', tex: 'y - x', lines: ['Same every row?', 'Then y = x + c'], tone: 'ok' },
+          { title: 'Try × first', tex: 'y \\div x', lines: ['Same every row?', 'Then multiply x by it'], tone: 'accent' },
+          { title: 'Then try +', tex: 'y - x', lines: ['Same every row?', 'Then add it to x'], tone: 'ok' },
         ],
-        note: 'If neither is constant on its own, the rule is a two-stepper like y = 2x + 1.',
+        note: 'If neither one is the same on every row, the rule has two steps, like y = 2x + 1.',
       },
       why: 'If y is always the same multiple of x, then y divided by x gives that same number on every row, which is an easy check. If the multiple differs from row to row, something has been added or taken away as well. A guess is only trusted after it passes all the pairs.',
     },
@@ -1464,13 +1643,13 @@ export const EE_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Two-step rule: y = 2x + 1 at x = 4',
       body: 'Use the rule y = 2x + 1 to find y when x is 4. The rule has two operations, so the order matters.',
-      art: plotGrid([{ x: 1, y: 3 }, { x: 2, y: 5 }, { x: 3, y: 7 }, { x: 4, y: 9 }], { join: true, range: { x: [0, 6], y: [0, 11] }, title: 'Steps of 2, starting one above', caption: 'The jump of 2 is the multiplier; the extra 1 lifts the whole line.' }),
+      art: plotGrid([{ x: 1, y: 3, label: '(1, 3)' }, { x: 2, y: 5, label: '(2, 5)' }, { x: 3, y: 7, label: '(3, 7)' }, { x: 4, y: 9, label: '(4, 9)', color: ROSE }], { join: true, range: { x: [0, 6], y: [0, 12] }, title: 'y = 2x + 1', alt: 'A graph with the points (1, 3), (2, 5), (3, 7) and (4, 9) in a straight line, with (4, 9) highlighted', caption: 'Find x = 4 along the bottom, then go up to 9.' }),
       steps: {
         steps: [
           { tex: 'y = 2(4) + 1', text: 'Substitute 4 for x. The 2 is beside the letter, so it multiplies x, and the 1 is added separately afterward.' },
           { tex: '2 \\times 4 = 8', text: 'Multiply first, because the order of operations does multiplication before addition. Two times four is eight.' },
-          { tex: '8 + 1', text: 'Replace the product with 8, which leaves a single addition. The extra 1 is the adjustment that lifts the line.' },
-          { tex: '8 + 1 = 9', text: 'Add to finish. The output is 9, which matches the point (4, 9) on the graph above.' },
+          { tex: '8 + 1', text: 'Replace the product with 8, which leaves a single addition. The 1 is added once, at the end.' },
+          { tex: '8 + 1 = 9', text: 'Add to finish. The output is 9, which matches the point (4, 9) on the graph.' },
         ],
         answer: 'y = 9',
       },
@@ -1498,7 +1677,12 @@ export const EE_SLIDES: SlideBank = {
       ], answer: 'y = 3x' },
     },
     { kind: 'protip', head: 'Try "multiply" first, then "add"', body: 'Hunting for a rule? First test whether y is x times some number — check if y ÷ x is the same for every pair. If not, test whether y is x plus some number. Those two checks crack most sixth-grade tables.' },
-    { kind: 'trap', head: 'Trap: reading the wrong row', body: 'Each x belongs to the y in ITS OWN row — don\'t grab a neighbor\'s y or swap the columns. Slide your finger straight across from x to y every time. One row slip turns a right answer wrong.' },
+    {
+      kind: 'trap',
+      head: 'Trap: reading the wrong row',
+      body: 'Each x belongs to the y in its own row. Do not grab a neighbor\'s y or swap the columns. To find y when x is 2, put your finger on 2 and slide straight across to 12.',
+      table: { head: ['x', 'y'], rows: [['1', '6'], ['2', '12'], ['3', '18']], mark: 1, note: 'The 2 and the 12 are partners because they share a row.' },
+    },
     {
       kind: 'challenge',
       head: 'Extra credit: rule with a shift',
@@ -1519,7 +1703,7 @@ export const EE_SLIDES: SlideBank = {
         cols: [
           { title: 'Machine', tex: 'x \\to y', lines: ['The picture'], tone: 'accent' },
           { title: 'Table', tex: '\\text{rows}', lines: ['The evidence'], tone: 'ok' },
-          { title: 'Rule', tex: 'y = kx + c', lines: ['The shortcut'], tone: 'warn' },
+          { title: 'Rule', tex: 'y = 3x', lines: ['The shortcut'], tone: 'warn' },
         ],
       },
     },

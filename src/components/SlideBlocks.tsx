@@ -38,18 +38,18 @@ function Tex({ tex, display = false, className = '' }: { tex: string; display?: 
 
 const FORMULA_SIZE = 'clamp(1.1rem, 5.6vw, 1.55rem)';
 /** The smallest a formula may shrink to fit a narrow screen before it scrolls instead. */
-const MIN_FIT = 0.78;
+const MIN_FIT = 0.66;
 
 /** Shrink a display formula just enough to fit its frame, never below MIN_FIT. */
-function useFitWidth(dep: string) {
+function useFitWidth(dep: string, base = FORMULA_SIZE) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const fit = () => {
-      el.style.fontSize = FORMULA_SIZE;
+      el.style.fontSize = base;
       const over = el.scrollWidth / Math.max(1, el.clientWidth);
-      if (over > 1.01) el.style.fontSize = `calc(${FORMULA_SIZE} * ${Math.max(MIN_FIT, 1 / over).toFixed(3)})`;
+      if (over > 1.01) el.style.fontSize = `calc(${base} * ${Math.max(MIN_FIT, 0.985 / over).toFixed(3)})`;
     };
     fit();
     // KaTeX's fonts can land after the first measure and widen the formula
@@ -66,8 +66,18 @@ function useFitWidth(dep: string) {
       fonts?.removeEventListener?.('loadingdone', refit);
       ro?.disconnect();
     };
-  }, [dep]);
+  }, [dep, base]);
   return ref;
+}
+
+/** A line of mathematics that shrinks a little before it has to scroll. */
+function FitTex({ tex, size, className = '' }: { tex: string; size: string; className?: string }) {
+  const ref = useFitWidth(tex, size);
+  return (
+    <div ref={ref} className={`overflow-x-auto text-ink ${className}`} style={{ fontSize: size }}>
+      <Tex tex={tex} />
+    </div>
+  );
 }
 
 /** The rule, typeset big in a frame, with each symbol given a job. */
@@ -125,9 +135,7 @@ export function CompareView({ block }: { block: CompareBlock }) {
             <div key={i} className={`rounded-2xl border-2 p-2.5 ${t.box}`}>
               <div className={`font-display text-[12px] font-extrabold tracking-wide ${t.label}`}><Scripts text={c.title} /></div>
               {c.tex && (
-                <div className="mt-1.5 overflow-x-auto text-ink" style={{ fontSize: 'clamp(0.85rem, 4vw, 1.05rem)' }}>
-                  <Tex tex={c.tex} />
-                </div>
+                <FitTex tex={c.tex} size="clamp(0.85rem, 4vw, 1.05rem)" className="mt-1.5" />
               )}
               <ul className="mt-1.5 space-y-1">
                 {c.lines.map((l, j) => (
@@ -156,9 +164,7 @@ export function StepsView({ block }: { block: StepsBlock }) {
           </span>
           <div className="min-w-0 flex-1">
             {s.tex && (
-              <div className="overflow-x-auto text-ink" style={{ fontSize: 'clamp(0.9rem, 4.4vw, 1.1rem)' }}>
-                <Tex tex={s.tex} />
-              </div>
+              <FitTex tex={s.tex} size="clamp(0.9rem, 4.4vw, 1.1rem)" />
             )}
             <div className={`text-[14px] font-medium leading-snug text-ink ${s.tex ? 'mt-1' : ''}`}><Scripts text={s.text} /></div>
           </div>
@@ -237,6 +243,10 @@ export function ArtView({ art }: { art: SlideArt }) {
 
 /** A run of 2+ capitals is the decks' own emphasis convention (NOT, BOTH, ALL). */
 const SHOUT = /\b[A-Z][A-Z-]{1,}\b/g;
+const SHORT_WORDS = new Set('AN AS AT BE BY DO GO IF IN IS IT MY NO OF ON OR SO TO UP WE'.split(' '));
+const NAMES = new Set('III NBA MVP SAT USA DNA SAS ASA AAS SSA AAA ABC ABD ACD ACB BAC ADE DEF ABCD ABCDE IQR IVT EV PEMDAS'.split(' '));
+/** Triangle ABC, side AB, GCF, IQR and quadrant III are names, not emphasis. */
+const isShout = (w: string) => (w.length === 2 ? SHORT_WORDS.has(w) : /[AEIOUY]/.test(w) && !NAMES.has(w));
 /** `**like this**` for emphasis that is not a single shouted word. */
 const STARS = /\*\*([^*]+)\*\*/g;
 
@@ -263,7 +273,7 @@ function emphasise(line: string, key: string) {
     const inMaths = (i: number) => maths.some((e) => i >= e.start && i < e.end);
     let last = 0;
     for (const m of piece.matchAll(SHOUT)) {
-      if (inMaths(m.index)) continue;
+      if (inMaths(m.index) || !isShout(m[0])) continue;
       if (m.index > last) kids.push(...mathProse(piece.slice(last, m.index), `${key}-${n}-${last}`));
       kids.push(
         <b key={`${key}-${n}-${m.index}`} className="font-display font-extrabold text-accent">

@@ -28,7 +28,7 @@
   "learningObjective": "Use the sum-equals-mean-times-count relationship.",
   "topic": "Working with means",
   "explanation": [
-    "The key identity is sum $=$ mean $\\times$ count.",
+    "A mean is a sum divided by a count, so the sum is the mean times the count. Averages cannot be added, but sums can.",
     "Current sum: $5 \\times 82 = 410$. Required sum for six tests averaging $84$: $6 \\times 84 = 504$.",
     "The sixth score must make up the difference: $504 - 410 = 94$."
   ],

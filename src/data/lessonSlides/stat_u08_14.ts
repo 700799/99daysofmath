@@ -2,7 +2,7 @@ import type { SlideArt, SlideBank } from './types';
 import type { Range } from '../slideArt';
 import {
   AMB, EMR, INK, ROSE, SKY, VIO, W, H,
-  arrow, art, axes, balancePoint, bars, dot, dotPlot, draws, fades, flow, line, numberLine, path, polygon, rect, rightTriangle, slides, text,
+  arrow, art, axes, bars, circle, dot, dotPlot, draws, fades, flow, line, numberLine, path, polygon, rect, rightTriangle, slides, text,
 } from '../slideArt';
 
 // AP Statistics slide decks, units 8-14: random variables, binomial and
@@ -71,10 +71,26 @@ function bell(
   b += draws(path(d.join(' '), AMB, 2.8), 800);
   for (const m of o.marks ?? []) {
     b += line(X(m.at), Y(0), X(m.at), 50, ROSE, 1.8, '5 4');
-    b += text(X(m.at), 42, m.label, { size: 12, fill: ROSE });
+    b += text(X(m.at), 43, m.label, { size: 13, fill: ROSE });
   }
-  for (const l of o.labels ?? []) b += text(X(l.at), l.y ?? 120, l.text, { size: 12, fill: col });
+  for (const l of o.labels ?? []) b += text(X(l.at), l.y ?? 120, l.text, { size: 14, fill: col });
   return art(o.alt, b, o.caption);
+}
+
+/** Normal-shaped curves drawn on one plain scale, each with the height its own spread gives it. */
+function curves(lo: number, hi: number, list: { mu: number; sd: number; color: string; dash?: string }[], o: { base?: number; tall?: number } = {}) {
+  const base = o.base ?? 200, tall = o.tall ?? 130;
+  const least = Math.min(...list.map((c) => c.sd));
+  const X = (v: number) => 24 + ((v - lo) / (hi - lo)) * 352;
+  const Y = (c: { mu: number; sd: number }, v: number) => base - tall * (least / c.sd) * Math.exp(-0.5 * ((v - c.mu) / c.sd) ** 2);
+  let body = line(14, base, 388, base, INK, 2);
+  for (const c of list) {
+    const d = Array.from({ length: 201 }, (_, i) => { const v = lo + ((hi - lo) * i) / 200; return `${i ? 'L' : 'M'} ${rd(X(v))} ${rd(Y(c, v))}`; });
+    body += path(d.join(' '), c.color, 3, 'none', c.dash);
+  }
+  const area = (c: { mu: number; sd: number }, a: number, z: number, col: string) =>
+    polygon([[X(a), base], ...Array.from({ length: 41 }, (_, i): [number, number] => { const v = a + ((z - a) * i) / 40; return [X(v), Y(c, v)]; }), [X(z), base]], col, `${col}55`, 1.4);
+  return { X, Y, body, area };
 }
 
 /** A chi-square density for `df` degrees of freedom with its right tail shaded. */
@@ -144,8 +160,8 @@ function pmf(
     const cx = x0 + slot * (i + 0.5);
     const col = o.mark?.includes(i) ? ROSE : SKY;
     b += slides(rect(cx - bw / 2, base - h, bw, h, col, `${col}44`, 2, 3), 0, 14, 0.1 + i * 0.06);
-    b += text(cx, base - h - 7, fmt(p), { size: 11, fill: col });
-    b += text(cx, base + 18, labels[i], { size: 11, op: 0.7 });
+    b += text(cx, base - h - 7, fmt(p), { size: 13, fill: col });
+    b += text(cx, base + 18, labels[i], { size: 13 });
   });
   if (o.xLabel) b += text(W / 2, base + 40, o.xLabel, { size: 12, op: 0.7 });
   return art(o.alt, b, o.caption);
@@ -252,7 +268,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'A number for every outcome',
-      body: 'Roll a four-sided die and you get 1, 2, 3 or 4, each with probability 1/4. Today you will find the long-run average of a chance outcome, measure how much it wanders, and combine two chance outcomes into one.',
+      body: 'A chance outcome can be any of several numbers. Today you will find its long-run average, measure how much it varies, and combine two chance outcomes into one.',
       art: pmf(['1', '2', '3', '4'], [0.25, 0.25, 0.25, 0.25], {
         alt: 'Four equal bars of height 0.25 over the faces 1, 2, 3 and 4 of a fair four-sided die',
         title: 'A fair four-sided die',
@@ -264,7 +280,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'What a random variable is',
-      body: 'A random variable X turns each outcome of a chance process into a number. A discrete one comes with a table: every value X can take and its probability. The probabilities must add to exactly 1.',
+      body: 'A RANDOM VARIABLE turns each outcome of a chance process into a number. Here X is the number of cars a household owns. The table lists every value and its probability. Those must add to exactly 1.',
       why: 'The probabilities must total 1 because exactly one outcome happens every time the process runs, so all the rows together cover the whole certain event. A table that sums to 0.9 or 1.1 describes something impossible. In the cars table, 0.10 + 0.40 + 0.35 + 0.15 = 1.00, so every household lands in exactly one row.',
       table: {
         head: ['cars per household, x', 'P(x)'],
@@ -276,8 +292,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Expected value is a weighted average',
-      body: 'The expected value μ is the average you would see over millions of repeats. Multiply every value by its probability and add. It does not have to be a value X can actually take: a die averaging 2.5 never lands on 2.5.',
-      why: 'Imagine 100 households from the cars table: about 10 have 0 cars, 40 have 1, 35 have 2 and 15 have 3. That is 0 + 40 + 70 + 45 = 155 cars, or 1.55 per household. Multiplying each value by its probability does the same job as dividing that total by 100, which is why expected value is the average of a huge number of repeats.',
+      body: 'The EXPECTED VALUE is the long-run average. Multiply each value by its probability and add. For the cars, that gives 1.55. No home owns 1.55 cars. It is the average over many homes.',
+      why: 'Picture 100 homes: 10 have no car, 40 have one, 35 have two and 15 have three. That is 0 + 40 + 70 + 45 = 155 cars, or 1.55 per home. Multiplying each value by its probability does the same job in one step.',
       formula: {
         tex: '\\mu_X = E(X) = \\sum x \\cdot P(x)',
         note: 'Each value, weighted by how often it happens, all added up.',
@@ -287,21 +303,29 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           { sym: '\\mu_X', means: 'the long-run average of X', tone: 'warn' },
         ],
       },
-      art: balancePoint([1, 2, 3, 4], 2.5, {
-        lo: 0,
-        hi: 5,
-        title: 'The mean is the balance point',
-        alt: 'The values 1, 2, 3 and 4 as equal weights on a beam that balances at 2.5',
-        caption: 'Equal weights at 1, 2, 3 and 4 balance exactly at 2.5.',
-      }),
+      art: (() => {
+        const X = (v: number) => 62 + v * 92;
+        let b = text(W / 2, 26, '20 typical homes, one dot each', { size: 14, fill: VIO }) + line(30, 176, 370, 176, INK, 3.4);
+        [2, 8, 7, 3].forEach((n, v) => {
+          for (let i = 0; i < n; i++) b += dot(X(v) + (i % 2 ? 10 : -10), 163 - Math.floor(i / 2) * 20, 8, AMB);
+          b += text(X(v), 198, `${v}`, { size: 16 });
+        });
+        b += polygon([[X(1.55), 180], [X(1.55) - 15, 212], [X(1.55) + 15, 212]], ROSE, `${ROSE}44`, 2.8) + text(X(1.55), 234, 'mean 1.55 cars', { size: 16, fill: ROSE });
+        return art('Twenty dots on a beam: 2 over 0 cars, 8 over 1, 7 over 2 and 3 over 3. The beam balances at 1.55', b, 'The mean is the point where the beam balances.');
+      })(),
     },
     {
       kind: 'concept',
       head: 'Variance and standard deviation',
-      body: 'Variance measures spread: take each deviation from the mean, square it, weight it by its probability and add. The standard deviation σ is the square root, so it comes back in the same units as X.',
-      why: 'Plain deviations from the mean always cancel out, because the values above the mean balance the values below it. Squaring makes every deviation positive, so far-away values pile up into a real measure of spread and count more than close ones. The square root at the end puts the answer back in the original units, such as cars instead of cars squared.',
+      art: (() => {
+        const panel = (x0: number, p: number[], col: string, name: string, sd: string) => p.map((v, i) => rect(x0 + i * 32, 176 - v * 220, 26, v * 220, col, `${col}44`, 2.2, 3) + text(x0 + 13 + i * 32, 194, String(i + 1), { size: 13 })).join('') +
+          line(x0 - 6, 176, x0 + 162, 176, INK, 2) + text(x0 + 77, 40, name, { size: 15, fill: col }) + text(x0 + 77, 222, sd, { size: 16, fill: col });
+        return art('Two bar charts over the values 1 to 5 with the same mean of 3. In one, most of the probability is at 3 and the SD is 0.89. In the other, most is at 1 and 5 and the SD is 1.64', panel(24, [0.05, 0.2, 0.5, 0.2, 0.05], EMR, 'mostly near 3', 'SD ≈ 0.89') + panel(218, [0.3, 0.15, 0.1, 0.15, 0.3], AMB, 'often far from 3', 'SD ≈ 1.64'), 'Both have a mean of 3. The SD tells them apart.');
+      })(),
+      body: 'VARIANCE measures spread. Take each distance from the mean, square it, multiply by its probability, and add. The STANDARD DEVIATION, or SD, is the square root of the variance.',
+      why: 'Distances above and below the mean cancel out, so we square them first. Then far-away values add a lot and close ones add little. The square root at the end puts the answer back in the original units, such as cars instead of cars squared.',
       formula: {
-        tex: '\\sigma_X^{2} = \\sum (x - \\mu_X)^{2}\\, P(x), \\qquad \\sigma_X = \\sqrt{\\sigma_X^{2}}',
+        tex: '\\begin{gathered} \\sigma_X^{2} = \\sum (x - \\mu_X)^{2}\\, P(x) \\\\[4pt] \\sigma_X = \\sqrt{\\sigma_X^{2}} \\end{gathered}',
         note: 'Squared distances from the mean, weighted by probability.',
         parts: [
           { sym: '(x - \\mu_X)^{2}', means: 'how far a value sits from the mean, squared', tone: 'accent' },
@@ -313,10 +337,15 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Linear change: Y = a + bX',
-      body: 'Add a constant and every value shifts, so the mean shifts, but the spread does not move. Multiply by b and both the mean and the standard deviation get multiplied by b (the SD by |b|).',
-      why: 'Adding 3 to every value slides the whole picture along the number line without changing how far values sit from each other, so the mean moves and the spread does not. Multiplying by 2.5 stretches every gap by 2.5, so distances from the mean grow by 2.5 too. The variance grows by 2.5 squared, and its root brings the SD to 2.5 times the old one.',
+      art: (() => {
+        const X = (v: number) => 92 + v * 36;
+        const row = (y: number, vals: number[], col: string, name: string) => text(14, y + 5, name, { size: 17, fill: col, anchor: 'start' }) + line(X(0), y, X(8), y, INK, 1.8) + line(X(vals[0]), y, X(vals[2]), y, col, 5) + vals.map((v) => dot(X(v), y, 9, col) + text(X(v), y - 17, String(v), { size: 15, fill: col })).join('');
+        return art('Three rows of dots on the same scale. X is 1, 2, 3. X + 3 is 4, 5, 6, just as wide. 2.5X is 2.5, 5, 7.5, two and a half times as wide', row(60, [1, 2, 3], SKY, 'X') + row(134, [4, 5, 6], EMR, 'X + 3') + row(208, [2.5, 5, 7.5], AMB, '2.5X') + text(X(8), 160, 'moved, same width', { size: 13, anchor: 'end' }) + text(X(8), 236, '2.5 times as wide', { size: 13, anchor: 'end' }), 'Adding slides the values. Multiplying stretches them.');
+      })(),
+      body: 'Add 3 to every value and the whole picture slides. The mean goes up 3, but the spread stays the same. Multiply every value by 2.5 and the gaps stretch too, so the mean and the SD are both multiplied by 2.5.',
+      why: 'Adding 3 does not change how far apart the values are, so it cannot change the spread. Multiplying by 2.5 makes every gap 2.5 times as wide, so every distance from the mean grows by 2.5 as well. If b is negative, use its size without the sign, because a spread is never negative.',
       formula: {
-        tex: '\\mu_{a+bX} = a + b\\,\\mu_X, \\qquad \\sigma_{a+bX} = |b|\\,\\sigma_X',
+        tex: '\\begin{gathered} \\mu_{a+bX} = a + b\\,\\mu_X \\\\[4pt] \\sigma_{a+bX} = |b|\\,\\sigma_X \\end{gathered}',
         note: 'The shift a reaches the mean only; the scale b reaches both.',
         parts: [
           { sym: 'a', means: 'shifts the mean; does nothing to the spread', tone: 'accent' },
@@ -333,10 +362,16 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Combining two random variables',
-      body: 'For X + Y the means add; for X − Y the means subtract. If X and Y are independent, the variances ADD in both cases. Standard deviations never add directly.',
-      why: 'Totals add, so the average of a total is the total of the averages. Spread behaves differently: when X and Y are independent, a high X is just as likely to meet a low Y as a high one, so their swings partly cancel. That is why variances add and SDs do not. SDs of 6 and 8 combine to 10, not 14.',
+      art: art(
+        'Three squares: side 6 with area 36, plus side 8 with area 64, equals side 10 with area 100',
+        ([[22, 72, 36, SKY], [126, 96, 64, AMB], [254, 120, 100, EMR]] as [number, number, number, string][]).map(([x, w, a, col]) => rect(x, 180 - w, w, w, col, `${col}2a`, 3, 4) + text(x + w / 2, 180 - w / 2 + 8, String(a), { size: 24, fill: col }) + text(x + w / 2, 204, `SD ${Math.sqrt(a)}`, { size: 16, fill: col })).join('') +
+          text(110, 150, '+', { size: 24 }) + text(238, 150, '=', { size: 24 }) + text(W / 2, 238, 'the areas are the variances: 36 + 64 = 100', { size: 14 }),
+        'The areas add. The sides do not.',
+      ),
+      body: 'For a total, the means add. If the two variables are INDEPENDENT, the variances add too. The SDs do not. Square them, add, then take the square root: SDs of 6 and 8 combine to 10, not 14.',
+      why: 'A high X is just as likely to meet a low Y as a high one, so their swings partly cancel. That is why the total varies less than 6 + 8. It works like the sides of a right triangle: 6² + 8² = 10².',
       formula: {
-        tex: '\\mu_{X+Y} = \\mu_X + \\mu_Y, \\qquad \\sigma_{X+Y}^{2} = \\sigma_X^{2} + \\sigma_Y^{2}',
+        tex: '\\begin{gathered} \\mu_{X+Y} = \\mu_X + \\mu_Y \\\\[4pt] \\sigma_{X+Y}^{2} = \\sigma_X^{2} + \\sigma_Y^{2} \\end{gathered}',
         note: 'Means add. Variances add (when X and Y are independent). Then take the root.',
         parts: [
           { sym: '\\mu_{X+Y}', means: 'the mean of the total: just add the means', tone: 'accent' },
@@ -395,13 +430,13 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Cars per household',
-      body: 'X is the number of cars in a household, with probabilities 0.10, 0.40, 0.35 and 0.15 for 0, 1, 2 and 3 cars. Find the mean and the standard deviation.',
+      body: 'The chances of 0, 1, 2 and 3 cars are 0.10, 0.40, 0.35 and 0.15. Find the mean and the standard deviation.',
       steps: {
         steps: [
-          { tex: '0.10 + 0.40 + 0.35 + 0.15 = 1.00', text: 'Check that the probabilities add to 1 before computing anything. They do, so this is a valid distribution and the formulas can be used.' },
-          { tex: '\\mu = 0(0.10) + 1(0.40) + 2(0.35) + 3(0.15) = 0.40 + 0.70 + 0.45 = 1.55', text: 'Multiply each number of cars by its probability and add. The zero-car row adds nothing, and the mean 1.55 sits between the two tall bars.' },
-          { tex: '\\sigma^{2} = (0-1.55)^{2}(0.10) + (1-1.55)^{2}(0.40) + (2-1.55)^{2}(0.35) + (3-1.55)^{2}(0.15)', text: 'For each row square the distance from 1.55 and weight it by that row probability. This is the variance definition applied one row at a time.' },
-          { tex: '= 0.2403 + 0.1210 + 0.0709 + 0.3154 = 0.7475', text: 'Add the four weighted squares. They are 0.2403, 0.1210, 0.0709 and 0.3154, which give a variance of 0.7475 squared cars.' },
+          { tex: '0.10 + 0.40 + 0.35 + 0.15 = 1', text: 'Check that the probabilities add to 1 before computing anything. They do, so this is a valid distribution and the formulas can be used.' },
+          { tex: '0 + 0.40 + 0.70 + 0.45 = 1.55', text: 'Multiply each number of cars by its probability: 0 × 0.10, 1 × 0.40, 2 × 0.35 and 3 × 0.15. Add them to get the mean, 1.55.' },
+          { tex: '(0 - 1.55)^{2}(0.10) = 0.2403', text: 'For the variance, square each distance from 1.55 and multiply by its probability. This is the row for 0 cars. The others give 0.1210, 0.0709 and 0.3154.' },
+          { tex: '\\sigma^{2} = 0.7475', text: 'Add the four results. The variance is about 0.7475. (The four pieces are rounded, so their sum can differ in the last digit.)' },
           { tex: '\\sigma = \\sqrt{0.7475} \\approx 0.865', text: 'Take the square root to return to cars. A typical household is about 0.865 cars away from the mean of 1.55.' },
         ],
         answer: '\\mu = 1.55,\\ \\sigma \\approx 0.865',
@@ -411,7 +446,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         title: 'Cars per household',
         fmt: fmt2,
         xLabel: 'cars, X',
-        caption: 'The mean 1.55 sits between the two tall bars; the SD 0.865 says a typical household is within about one car of it.',
+        caption: 'Where would this picture balance? Somewhere between 1 and 2.',
       }),
     },
     {
@@ -489,13 +524,13 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'X − Y still ADDS the variances',
-      body: 'Subtracting two independent variables does not shrink the spread. The uncertainty in each one piles up either way. The mean subtracts, but the variance of X − Y is σ_X² + σ_Y², the same as for X + Y.',
+      body: 'Subtracting two independent variables does not shrink the spread. Each one still brings its own ups and downs. The means subtract, but the variances ADD. Say the SDs are 8 and 6.',
       formula: {
         tex: '\\sigma_{X-Y}^{2} = \\sigma_X^{2} + \\sigma_Y^{2}',
         note: 'A plus sign, even for a difference.',
         parts: [
-          { sym: '\\mu_{X-Y}', means: 'does subtract: μ_X − μ_Y', tone: 'ok' },
-          { sym: '\\sigma_{X-Y}^{2}', means: 'never subtracts: variances add', tone: 'bad' },
+          { sym: '\\mu_{X-Y}', means: 'the means do subtract', tone: 'ok' },
+          { sym: '\\sigma_{X-Y}^{2}', means: 'the variances still add', tone: 'bad' },
         ],
       },
       compare: {
@@ -522,16 +557,16 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Random variables, wrapped up',
-      body: 'Expected value is a probability-weighted average. Variance is the weighted average of squared deviations; the SD is its root. Shifts move the mean only, multipliers scale both, and independent variables combine by adding variances, never SDs.',
+      body: 'The mean is an average weighted by probability. The SD is the typical distance from it. For independent variables, add the variances and then take the square root.',
       table: {
-        head: ['Situation', 'Mean', 'SD'],
+        head: ['change', 'mean', 'SD'],
         rows: [
-          ['X itself', 'Σ x·P(x)', '√Σ (x − μ)²P(x)'],
-          ['a + bX', 'a + bμ_X', '|b|σ_X'],
-          ['X + Y (indep.)', 'μ_X + μ_Y', '√(σ_X² + σ_Y²)'],
-          ['X − Y (indep.)', 'μ_X − μ_Y', '√(σ_X² + σ_Y²)'],
+          ['add 3', 'goes up 3', 'stays the same'],
+          ['times 2.5', '× 2.5', '× 2.5'],
+          ['X + Y', 'add the means', 'square, add, root'],
+          ['X − Y', 'subtract the means', 'square, add, root'],
         ],
-        note: 'The last two rows share an SD on purpose: variances add either way.',
+        note: 'The last two rows need X and Y to be independent.',
       },
     },
   ],
@@ -541,37 +576,42 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Counting successes',
-      body: 'Flip a fair coin four times and count the heads. Exactly 2 heads happens 6 ways out of 16, a probability of 0.375. Today you will compute probabilities like this with a formula, and handle the cousin question: how long until the first success?',
+      body: 'Flip a coin four times. How likely are exactly 2 heads? Today you will answer questions like that with a formula. You will also answer a different one: how long until the first success?',
       art: pmf(['0', '1', '2', '3', '4'], [0.0625, 0.25, 0.375, 0.25, 0.0625], {
-        alt: 'Bars showing the probabilities 0.0625, 0.25, 0.375, 0.25 and 0.0625 of 0 to 4 heads in four coin flips, with the bar at 2 heads highlighted',
+        alt: 'Bars showing the probabilities 1/16, 4/16, 6/16, 4/16 and 1/16 of 0 to 4 heads in four coin flips, with the bar at 2 heads highlighted',
         title: 'Heads in 4 flips of a fair coin',
         mark: [2],
-        fmt: (p) => p.toFixed(4),
+        fmt: (p) => `${Math.round(p * 16)}/16`,
         xLabel: 'number of heads',
-        caption: 'The middle bar is 6/16 = 0.375: six of the sixteen orderings have exactly two heads.',
+        caption: 'Exactly 2 heads happens in 6 of the 16 orders.',
       }),
     },
     {
       kind: 'concept',
       head: 'BINS: the four conditions',
-      body: 'A count X is binomial when the setting passes four checks. Binary outcomes, Independent trials, a fixed Number of trials n, and the Same probability p of success every time. Coin flips, free throws and defective parts all qualify.',
-      why: 'Each condition protects one step of the formula. Independence and the same p let us multiply single-trial probabilities together, a fixed n lets us count orderings out of n, and binary outcomes mean each trial is just success or failure. If one fails, say p changes after every draw, the product p^k(1 − p)^(n − k) no longer describes the situation.',
+      body: 'A BINOMIAL count is the number of successes in a set number of tries. Check four things: Binary, Independent, Number fixed, Same chance. Take their first letters: BINS.',
+      why: 'Each check protects one step of the formula. Independent tries with the same chance let us multiply probabilities. A fixed number of tries lets us count the orders. And with only two outcomes, every try is a success or a failure. Here n is the number of tries and p is the chance of success.',
       table: {
-        head: ['Letter', 'Condition', 'Coin flips'],
+        head: ['', 'check', 'coin flips'],
         rows: [
-          ['B', 'Binary: success or failure', 'heads or tails'],
-          ['I', 'Independent trials', 'one flip does not affect the next'],
-          ['N', 'Number of trials fixed', 'n = 4 flips'],
-          ['S', 'Same p every trial', 'p = 0.5 each time'],
+          ['B', 'two outcomes', 'heads or tails'],
+          ['I', 'independent tries', 'flips do not affect each other'],
+          ['N', 'number of tries is fixed', 'n = 4'],
+          ['S', 'same chance each time', 'p = 0.5'],
         ],
-        note: 'Pass all four and X, the number of successes, is binomial.',
       },
     },
     {
       kind: 'concept',
       head: 'The binomial formula',
-      body: 'The probability of exactly k successes has three pieces. C(n, k) counts the orderings the successes can land in, p^k pays for the successes, and (1 − p)^(n − k) pays for the failures.',
-      why: 'Take 4 flips and 2 heads. One particular ordering, HHTT, has probability 0.5 × 0.5 × 0.5 × 0.5 = (0.5)²(0.5)². Every other ordering with two heads has the same probability, and the orderings cannot happen together, so we add that probability once per ordering. There are C(4, 2) = 6 of them, which is why the count multiplies the probability.',
+      art: (() => {
+        const orders = ['HHTT', 'HTHT', 'HTTH', 'THHT', 'THTH', 'TTHH'];
+        const coin = (x: number, y: number, c: string) => circle(x, y, 13, c === 'H' ? AMB : INK, c === 'H' ? `${AMB}44` : 'none', 2.2) + text(x, y + 5, c, { size: 14, fill: c === 'H' ? AMB : INK });
+        return art('The six orders of two heads and two tails: HHTT, HTHT, HTTH, THHT, THTH and TTHH, each with chance 1/16',
+          orders.map((o, i) => { const x = 28 + (i % 2) * 190, y = 44 + Math.floor(i / 2) * 50; return o.split('').map((c, j) => coin(x + j * 31, y, c)).join('') + text(x + 114, y + 5, '1/16', { size: 15, fill: SKY, anchor: 'start' }); }).join('') + text(W / 2, 206, '6 orders × 1/16 = 6/16', { size: 20, fill: EMR }), 'Every way to get exactly two heads.');
+      })(),
+      body: 'For 2 heads in 4 flips, count the orders: there are 6. Each order has the same chance, 1/16. So multiply: 6 × 1/16 = 6/16. The formula does this for any n, any p and any number of successes k.',
+      why: 'One order, such as heads, heads, tails, tails, has probability 0.5 × 0.5 × 0.5 × 0.5. Every other order with two heads has the same probability. Only one order can happen at a time, so we add that number once for each order. The symbol C(n, k), read "n choose k", counts the orders.',
       formula: {
         tex: 'P(X = k) = \\binom{n}{k}\\, p^{k}\\,(1 - p)^{\\,n-k}',
         note: 'Orderings × successes × failures.',
@@ -585,8 +625,17 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Mean and SD of a binomial',
-      body: 'You do not need the full table to know the center and spread. The mean is np: 50 parts at a 10% defect rate average 5 defects. The standard deviation is √(np(1 − p)).',
-      why: 'A binomial count is the sum of n separate trials, each worth 1 for a success and 0 for a failure. One trial averages p, so n trials average np. One trial has variance p(1 − p), and independent variances add, so the count has variance np(1 − p). The square root of that is the SD.',
+      art: (() => {
+        const p = [1];
+        p[0] = 0.9 ** 50;
+        for (let i = 1; i <= 12; i++) p[i] = (p[i - 1] * (51 - i) * 0.1) / (i * 0.9);
+        const X = (v: number) => 34 + v * 28;
+        return art('Bars for the number of bad parts in a batch of 50, tallest at 5, with an arrow marking one SD, about 2, on each side',
+          p.map((v, i) => { const col = i === 5 ? ROSE : i >= 3 && i <= 7 ? SKY : INK; return rect(X(i) - 11, 184 - v * 640, 22, v * 640, col, col === INK ? 'none' : `${col}44`, col === INK ? 1.6 : 2.4, 3) + text(X(i), 202, String(i), { size: 13, fill: col }); }).join('') + line(18, 184, 386, 184, INK, 2) +
+            text(X(5), 32, 'mean 5', { size: 16, fill: ROSE }) + arrow(X(5), 54, X(7.12), 54, SKY, 2.6) + arrow(X(5), 54, X(2.88), 54, SKY, 2.6) + text(X(7.4), 59, 'SD ≈ 2', { size: 15, fill: SKY, anchor: 'start' }) + text(W / 2, 228, 'bad parts in a batch of 50', { size: 14 }), 'Most batches land within about 2 of the mean.');
+      })(),
+      body: 'A factory line makes 10% bad parts. In a batch of 50 you expect 50 × 0.1 = 5 bad ones. That is the mean, np. The SD says how far a batch usually lands from it, here about 2.',
+      why: 'Score each try 1 for a success and 0 for a failure. One try averages p, so n tries average n times p. One try has variance p(1 − p), and independent variances add, so n tries have variance np(1 − p). The square root gives the SD.',
       formula: {
         tex: '\\mu_X = np, \\qquad \\sigma_X = \\sqrt{np(1-p)}',
         note: 'Center and spread straight from n and p.',
@@ -599,10 +648,15 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Geometric: waiting for the first success',
-      body: 'A geometric variable Y counts trials UNTIL the first success. The first success on trial k needs k − 1 failures first, then one success. On average you wait 1/p trials, with standard deviation √(1 − p)/p.',
-      why: 'To need exactly k trials, the first k − 1 must all fail and trial k must succeed. Independent trials multiply, so that is (1 − p) used k − 1 times, then one factor of p. The mean 1/p matches common sense: if p = 1/6, a six shows up about once per 6 rolls, so you expect to wait about 6 rolls.',
+      art: art(
+        'Three boxes in a row: roll 1 not a six with chance 5/6, roll 2 not a six with chance 5/6, roll 3 a six with chance 1/6. The product is 25/216',
+        ([['roll 1', 'not 6', '5/6', INK], ['roll 2', 'not 6', '5/6', INK], ['roll 3', 'six!', '1/6', EMR]] as string[][]).map(([r, w, q, col], i) => { const x = 20 + i * 128; return text(x + 52, 48, r, { size: 15 }) + rect(x, 60, 104, 60, col, col === EMR ? `${EMR}33` : 'none', 2.8, 10) + text(x + 52, 97, w, { size: 18, fill: col }) + text(x + 52, 152, q, { size: 20, fill: col === EMR ? EMR : SKY }) + (i < 2 ? arrow(x + 106, 90, x + 125, 90, INK, 2.4) + text(x + 116, 152, '×', { size: 18 }) : ''); }).join('') + text(W / 2, 212, '= 25/216 ≈ 0.116', { size: 20, fill: VIO }),
+        'Misses first, then the success that ends the wait.',
+      ),
+      body: 'A GEOMETRIC variable counts tries UNTIL the first success. To get your first six on roll 3, you must miss, miss, then hit. Multiply along the way. On average you wait 1/p tries, so 6 rolls for a six.',
+      why: 'For the first success to come on try k, the k − 1 tries before it must all fail. The tries are independent, so multiply. The average wait makes sense too: a six shows up about once in 6 rolls, so you expect to wait about 6 rolls. The SD of the wait is √(1 − p) divided by p.',
       formula: {
-        tex: 'P(Y = k) = (1-p)^{\\,k-1}\\,p, \\qquad \\mu_Y = \\frac{1}{p}',
+        tex: '\\begin{gathered} P(Y = k) = (1-p)^{\\,k-1}\\,p \\\\[4pt] \\mu_Y = \\dfrac{1}{p} \\end{gathered}',
         note: 'Failures first, then the one success that ends the wait.',
         parts: [
           { sym: '(1-p)^{k-1}', means: 'k − 1 failures in a row', tone: 'warn' },
@@ -620,7 +674,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Two rules that save you',
-      body: 'Sampling without replacement is close enough to independent when the sample is under 10% of the population. And any "at least one" question is faster as 1 − P(none).',
+      body: 'Picking people without putting them back changes the chances a little. If you pick under 10% of the group, you can ignore that. And for "at least one," find the chance of none and subtract it from 1.',
       why: 'Drawing without replacement slightly changes p after each draw, because one item has been removed. When the sample is under 10% of the population that change is tiny, so the trials are nearly independent. For at least one, the cases 1, 2, 3 and so on are many, but the only other case is none, and all probabilities total 1, so 1 − P(none) gives the answer in one step.',
       compare: {
         cols: [
@@ -660,19 +714,19 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'At least 4 of 5',
-      body: 'Same shooter, 5 shots at p = 0.8. What is the probability of at least 4 makes? Which bars of the distribution do you add?',
+      body: 'A player makes 80% of free throws and takes 5 shots. What is the chance of at least 4 makes?',
       steps: {
         steps: [
-          { tex: 'P(X \\ge 4) = P(X = 4) + P(X = 5)', text: 'At least 4 means exactly 4 or exactly 5 makes. These cannot both happen, so we can add their probabilities.' },
-          { tex: 'P(X = 4) = \\binom54 (0.8)^{4}(0.2) = 0.4096', text: 'Use the binomial formula for k = 4, exactly as in the last example. The probability is 0.4096.' },
-          { tex: 'P(X = 5) = \\binom55 (0.8)^{5}(0.2)^{0} = 0.32768', text: 'For k = 5 there is only one ordering, so C(5, 5) = 1. There are no misses, and (0.2)⁰ = 1, so the result is just 0.8⁵ = 0.32768.' },
-          { tex: '0.4096 + 0.32768 = 0.73728 \\approx 0.737', text: 'Add the two bars. The answer is about 0.737, so this shooter makes at least 4 of 5 roughly 74% of the time.' },
+          { tex: 'P(4) + P(5)', text: 'At least 4 means exactly 4 or exactly 5 makes. These cannot both happen, so we can add their probabilities.' },
+          { tex: '5\\,(0.8)^{4}(0.2) = 0.4096', text: 'Exactly 4 makes: the one miss can be any of the 5 shots, so there are 5 orders. Each has four makes at 0.8 and one miss at 0.2.' },
+          { tex: '(0.8)^{5} \\approx 0.3277', text: 'Exactly 5 makes: there is only one order, and no misses. So multiply five makes at 0.8.' },
+          { tex: '0.4096 + 0.3277 \\approx 0.737', text: 'Add the two bars. The answer is about 0.737, so this shooter makes at least 4 of 5 roughly 74% of the time.' },
         ],
         answer: 'P(X \\ge 4) \\approx 0.737',
       },
       art: pmf(['0', '1', '2', '3', '4', '5'], [0.00032, 0.0064, 0.0512, 0.2048, 0.4096, 0.32768], {
         alt: 'Bars for 0 to 5 made free throws out of 5 at an 80% rate, with the bars at 4 and 5 highlighted',
-        title: 'Makes in 5 shots, n = 5, p = 0.8',
+        title: 'Chance of each number of makes in 5 shots',
         mark: [4, 5],
         fmt: (p) => p.toFixed(4),
         xLabel: 'free throws made',
@@ -760,11 +814,11 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Binomial or geometric?',
-      body: 'Binomial counts successes in a FIXED number of trials. Geometric counts TRIALS until the first success, so n is not fixed and the variable starts at 1. "How many sixes in 10 rolls" is binomial; "how many rolls until a six" is geometric.',
+      body: 'Ask what is being counted. Binomial counts successes in a FIXED number of tries. Geometric counts TRIES until the first success, so nobody knows the number of tries ahead of time.',
       compare: {
         cols: [
-          { title: '"How many sixes in 10 rolls?"', tex: 'X \\sim B(10, \\tfrac{1}{6})', lines: ['fixed n = 10', 'counts successes'], tone: 'accent' },
-          { title: '"How many rolls until a six?"', tex: 'P(Y = k) = (\\tfrac{5}{6})^{k-1}\\tfrac{1}{6}', lines: ['no fixed n', 'counts trials'], tone: 'ok' },
+          { title: '"How many sixes in 10 rolls?"', tex: 'n = 10,\\ p = \\tfrac{1}{6}', lines: ['fixed n = 10', 'counts successes'], tone: 'accent' },
+          { title: '"How many rolls until a six?"', tex: 'p = \\tfrac{1}{6}', lines: ['no fixed n', 'counts trials'], tone: 'ok' },
         ],
       },
     },
@@ -785,14 +839,14 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Binomial and geometric, wrapped up',
-      body: 'Binomial: fixed n, count the successes, P(X = k) = C(n, k)p^k(1 − p)^(n − k), mean np, SD √(np(1 − p)). Geometric: count trials to the first success, P(Y = k) = (1 − p)^(k − 1)p, mean 1/p. "At least one" is 1 − P(none).',
+      body: 'First decide what you are counting: successes in a fixed number of tries, or tries until the first success. For "at least one," subtract the chance of none from 1.',
       table: {
-        head: ['', 'Binomial X', 'Geometric Y'],
+        head: ['', 'binomial', 'geometric'],
         rows: [
-          ['counts', 'successes in n trials', 'trials until first success'],
-          ['P(= k)', 'C(n, k)p^k(1 − p)^(n − k)', '(1 − p)^(k − 1)p'],
+          ['counts', 'successes in n tries', 'tries to first success'],
+          ['multiply', 'orders × one order', 'misses × one hit'],
           ['mean', 'np', '1/p'],
-          ['SD', '√(np(1 − p))', '√(1 − p)/p'],
+          ['SD', '√(np(1 − p))', '√(1 − p) ÷ p'],
         ],
       },
     },
@@ -803,7 +857,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'One statistic, many samples',
-      body: 'Exam scores have mean 70. Take a random sample of n = 36 students, compute the sample mean, and repeat. The means pile up around 70 in a bell shape. Today you will describe that pile: its center, its spread, and when it is normal.',
+      body: 'Take 36 exam scores and find their mean. Now do it again with 36 other students. The mean changes a little each time. Today you will describe that pattern: its center, its spread and its shape.',
       art: dotPlot([64, 66, 68, 70, 72, 74, 76], [1, 3, 6, 9, 6, 3, 1], {
         title: 'Sample means from 29 samples',
         mark: 3,
@@ -815,8 +869,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Parameter versus statistic',
-      body: 'A parameter describes the population: p or μ. It is fixed, but unknown. A statistic describes one sample: p̂ or x̄. It is known, but changes from sample to sample. Inference uses the statistic you have to learn about the parameter you want.',
-      why: 'A parameter is one fixed number because there is only one population. A statistic comes from whichever sample you happened to draw, so a different sample gives a different value. That sample-to-sample wobble is why we need a sampling distribution: it tells us how far a statistic usually lands from the parameter it estimates.',
+      body: 'A PARAMETER describes the whole population. It is one fixed number, but we do not know it. A STATISTIC describes one sample. We know it, but it changes from sample to sample.',
+      why: 'There is only one population, so its mean is one number. But every sample holds different people, so each gives a slightly different result. A sampling distribution shows how much those results vary. That tells us how far a statistic usually lands from the parameter.',
       compare: {
         cols: [
           { title: 'Parameter', tex: 'p,\\ \\mu', lines: ['describes the population', 'fixed and unknown'], tone: 'accent' },
@@ -828,8 +882,13 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The sampling distribution of p̂',
-      body: 'Sample proportions center on the true p and spread out by √(p(1 − p)/n). The shape is approximately normal when both np and n(1 − p) are at least 10, the Large Counts condition.',
-      why: 'A sample proportion is a count of successes divided by n, and the count has mean np and SD √(np(1 − p)). Dividing both by n gives a mean of p and an SD of √(p(1 − p)/n), so p̂ is centered on p and clings tighter as n grows. Large Counts makes the count symmetric enough to look normal.',
+      art: (() => {
+        const small = { mu: 0.6, sd: 0.098, color: AMB }, big = { mu: 0.6, sd: 0.049, color: SKY };
+        const c = curves(0.28, 0.92, [small, big]);
+        return art('Two bell curves centered at 0.60. The one for samples of 25 people is low and wide, and the one for samples of 100 is twice as tall and half as wide', c.body + line(c.X(0.6), 200, c.X(0.6), 62, INK, 1.8, '5 4') + [0.4, 0.5, 0.6, 0.7, 0.8].map((v) => text(c.X(v), 220, fmt2(v), { size: 14 })).join('') + text(c.X(0.665), 96, '100 people', { size: 16, fill: SKY, anchor: 'start' }) + text(c.X(0.735), 156, '25 people', { size: 16, fill: AMB, anchor: 'start' }) + text(W / 2, 44, 'true value 0.60', { size: 15 }), 'Same center. The bigger sample misses by less.');
+      })(),
+      body: 'Read p̂ as "p-hat": the proportion in a sample. If 60% of a city owns a bike, sample results pile up around 0.60. Bigger samples pile up tighter. The pile is bell-shaped when you expect at least 10 yes and 10 no.',
+      why: 'Some samples have too many bike owners and some have too few, so on average they hit the true value. In a big sample, a few unusual people hardly matter, so results stay close. The 10 yes and 10 no check is called Large Counts. Below it, the pile is lopsided and a bell is a poor fit.',
       formula: {
         tex: '\\mu_{\\hat{p}} = p, \\qquad \\sigma_{\\hat{p}} = \\sqrt{\\frac{p(1-p)}{n}}',
         note: 'Unbiased center, and a spread that shrinks with √n.',
@@ -843,8 +902,12 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The sampling distribution of x̄',
-      body: 'Sample means center on μ and have standard deviation σ/√n. If the population itself is normal, x̄ is normal for any sample size, even n = 2.',
-      why: 'Averaging n values lets the highs and lows cancel. Variances of independent values add, so the sum has variance nσ², and dividing by n divides the variance by n², leaving σ²/n. The root of that is σ/√n. If the population is normal, a sum of normals is normal, so x̄ is normal at any n.',
+      art: (() => {
+        const c = curves(34, 106, [{ mu: 70, sd: 12, color: AMB }, { mu: 70, sd: 2, color: SKY }], { tall: 140 });
+        return art('Two curves centered at 70. Single scores, with SD 12, make a low wide curve. Means of 36 scores, with SD 2, make a tall narrow one', c.body + [46, 58, 70, 82, 94].map((v) => text(c.X(v), 220, String(v), { size: 14 })).join('') + text(c.X(75), 84, 'means of 36: SD 2', { size: 15, fill: SKY, anchor: 'start' }) + text(c.X(80), 164, 'one score: SD 12', { size: 15, fill: AMB, anchor: 'start' }), '12 ÷ √36 = 2, so the means huddle six times closer.');
+      })(),
+      body: 'Read x̄ as "x-bar": the mean of a sample. One exam score varies a lot. The mean of 36 scores varies much less, because highs and lows cancel. Its SD is σ divided by the square root of n.',
+      why: 'Add up n independent values and the variances add, giving n times σ². Dividing the total by n divides the variance by n², which leaves σ² divided by n. The square root of that is σ divided by √n. If the population is normal, x̄ is normal for any sample size.',
       formula: {
         tex: '\\mu_{\\bar{x}} = \\mu, \\qquad \\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}',
         note: 'Divide the population SD by the square root of n, never by n.',
@@ -857,25 +920,26 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The Central Limit Theorem',
-      body: 'For a large enough sample, n ≥ 30 is the usual rule, x̄ is approximately normal no matter what shape the population has. Clinic waits are strongly skewed, but the means of n = 50 patients form a tight bell.',
-      why: 'One value from a skewed population can land far out in the long tail. A mean of 50 values mixes a few long waits with many short ones, which pulls the average toward the middle. A far-out mean would need many extreme values at once, which is rare, so the means pile up in a symmetric bell even though single values do not.',
+      body: 'Clinic waits are skewed: most are short and a few are very long. But take the mean of 50 waits, again and again, and those means form a bell. With 30 or more in each sample, this happens for almost any shape.',
+      why: 'One patient can easily have a very long wait. For the mean of 50 patients to be very long, many of them would need long waits at once, and that is rare. A few long waits mix with many short ones, so the means stay near the middle, about as often above as below.',
       art: (() => {
         const ax = axes({ x: [0, 12], y: [0, 1.1] }, { ticks: { x: [2, 4, 6, 8, 10, 12] }, pad: 40, xLabel: 'minutes' });
         return art(
           'A right-skewed population curve and, on the same axes, a tall narrow normal curve of sample means centered at 4',
           text(W / 2, 22, 'A skewed population, a normal x̄', { size: 13, fill: VIO }) +
             ax.body +
-            draws(ax.curve((x) => 0.4 * (x / 2) * Math.exp(1 - x / 2), ROSE, 2.6), 800) +
+            draws(ax.curve((x) => 0.186 * (x / 2) * Math.exp(1 - x / 2), ROSE, 2.6), 800) +
             draws(ax.curve((x) => 0.95 * Math.exp(-0.5 * ((x - 4) / 0.424) ** 2), SKY, 2.8), 800, 0.4) +
-            text(ax.X(7.6), ax.Y(0.36), 'population: skewed', { size: 12, fill: ROSE }) +
-            text(ax.X(5.0), ax.Y(0.9), 'x̄ for n = 50', { size: 12, fill: SKY, anchor: 'start' }),
-          'The population keeps its skew. The sample means do not.',
+            text(ax.X(8), ax.Y(0.2), 'one wait: skewed', { size: 15, fill: ROSE }) +
+            text(ax.X(5.0), ax.Y(0.8), 'mean of 50 waits:', { size: 15, fill: SKY, anchor: 'start' }) +
+            text(ax.X(5.0), ax.Y(0.68), 'a bell', { size: 15, fill: SKY, anchor: 'start' }),
+          'Both are centered on 4 minutes. Only the means form a bell.',
         );
       })(),
       compare: {
         cols: [
           { title: 'Population', lines: ['any shape', 'mean μ, SD σ'], tone: 'warn' },
-          { title: 'x̄, n ≥ 30', lines: ['approximately normal', 'mean μ, SD σ/√n'], tone: 'ok' },
+          { title: 'Means of 30 or more', lines: ['approximately normal', 'mean μ, SD σ/√n'], tone: 'ok' },
         ],
       },
     },
@@ -886,7 +950,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       steps: {
         steps: [
           { tex: '\\sigma = 12,\\quad n = 36', text: 'Name what is given. The population SD 12 describes one student, and the sample size 36 tells us how many scores are averaged together.' },
-          { tex: '\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{12}{\\sqrt{36}}', text: 'Use the SD of a sample mean, σ/√n. We divide by the root of n because variances shrink to σ²/n when averaging, and then the square root gives σ/√n.' },
+          { tex: '\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{12}{\\sqrt{36}}', text: 'Use the SD of a sample mean, σ/√n. Averaging 36 scores lets highs and lows cancel, so the mean varies less than one score does.' },
           { tex: '\\sigma_{\\bar{x}} = \\frac{12}{6} = 2', text: 'Take √36 = 6 and divide. Be careful to divide by 6, not by 36. The sample mean varies six times less than a single score.' },
           { tex: '\\mu_{\\bar{x}} = 70,\\quad \\sigma_{\\bar{x}} = 2', text: 'Read the result: a typical sample mean misses 70 by about 2 points. A single student typically misses by 12 points, so averaging pays off.' },
         ],
@@ -900,15 +964,15 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       steps: {
         steps: [
           { tex: '\\mu_{\\hat{p}} = p = 0.6', text: 'The center of p̂ is the true proportion, because sample proportions are unbiased. On average they land right on 0.6.' },
-          { tex: '\\sigma_{\\hat{p}} = \\sqrt{\\tfrac{0.6(0.4)}{100}} = \\sqrt{0.0024} \\approx 0.049', text: 'Use √(p(1 − p)/n). First p(1 − p) = 0.24, then divide by n = 100 to get 0.0024, then take the square root.' },
-          { tex: 'np = 60 \\ge 10,\\quad n(1-p) = 40 \\ge 10', text: 'Check Large Counts: expect 60 owners and 40 non-owners, both at least 10. The 100 adults are also under 10% of a city, so the SD formula applies.' },
+          { tex: '\\sigma_{\\hat{p}} = \\sqrt{\\tfrac{0.6(0.4)}{100}} \\approx 0.049', text: 'Use √(p(1 − p)/n). First p(1 − p) = 0.24, then divide by n = 100 to get 0.0024, then take the square root.' },
+          { tex: '60 \\ge 10,\\quad 40 \\ge 10', text: 'Check Large Counts: expect 60 owners and 40 non-owners, both at least 10. The 100 adults are also under 10% of a city, so the SD formula applies.' },
           { tex: '\\hat{p} \\approx N(0.6,\\ 0.049)', text: 'Because Large Counts holds, the shape is approximately normal. Put the three facts together: center 0.6, SD 0.049, normal shape.' },
         ],
-        answer: '\\text{approximately normal, mean } 0.6,\\ \\text{SD } 0.049',
+        answer: '\\text{about } N(0.6,\\ 0.049)',
       },
       art: bell(0.6, 0.049, {
         alt: 'A normal curve centered at 0.60 with tick marks at 0.50, 0.55, 0.60, 0.65 and 0.70',
-        title: 'Sampling distribution of p̂, bikes',
+        title: 'Results from many samples of 100',
         fmt: fmt2,
         marks: [{ at: 0.6, label: 'mean 0.6' }],
         caption: 'Center 0.6, one SD is 0.049, shape approximately normal.',
@@ -929,10 +993,10 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       },
       art: bell(70, 2, {
         alt: 'A normal curve centered at 70 with standard deviation 2 and the tail beyond 73 shaded',
-        title: 'P(x̄ > 73) when μ = 70 and σ_x̄ = 2',
+        title: 'P(x̄ > 73) when μ = 70 and the SD of x̄ is 2',
         shade: [[73, 80]],
         marks: [{ at: 73, label: 'x̄ = 73' }],
-        labels: [{ text: 'P = 0.0668', at: 75.3 }, { text: 'z = 1.5', at: 73, y: 160 }],
+        labels: [{ text: 'P = 0.0668', at: 75.3 }, { text: 'z = 1.5', at: 74.4, y: 146 }],
         caption: 'Three points above the mean is 1.5 standard deviations of x̄.',
       }),
     },
@@ -989,7 +1053,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         fmt: fmt2,
         shade: [[5, 9]],
         marks: [{ at: 5, label: 'x̄ = 5' }],
-        labels: [{ text: 'P ≈ 0.009', at: 5.3, y: 110 }],
+        labels: [{ text: '0.009', at: 5.27, y: 190 }],
         caption: 'The CLT turns a skewed population into a bell for x̄ once n is 30 or more.',
       }),
     },
@@ -1007,7 +1071,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Divide by √n, not n',
-      body: 'The SD of the sample mean is σ/√n. Dividing by n instead makes the spread look far too small: 12/36 = 0.33 instead of 12/√36 = 2. The CLT is also about the sample mean, not the population: a skewed population stays skewed.',
+      body: 'For the mean of 36 scores with σ = 12, divide 12 by the square root of 36, which is 6. The answer is 2. Dividing by 36 instead gives 0.33, which claims the means barely vary at all.',
       formula: {
         tex: '\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{12}{\\sqrt{36}} = 2',
         note: 'The root sign is the whole point: averaging 36 scores cuts the spread by 6, not by 36.',
@@ -1048,14 +1112,15 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Sampling distributions, wrapped up',
-      body: 'Statistics vary from sample to sample; the sampling distribution describes how. Both p̂ and x̄ are unbiased, and their SDs shrink with √n. p̂ is about normal under Large Counts; x̄ is normal if the population is, or by the CLT when n ≥ 30.',
+      body: 'A statistic changes from sample to sample. On average it hits the parameter, and bigger samples miss by less. Check the shape before you use the normal table.',
       table: {
-        head: ['Statistic', 'Mean', 'SD', 'Normal when'],
+        head: ['', 'p̂', 'x̄'],
         rows: [
-          ['p̂', 'p', '√(p(1 − p)/n)', 'np ≥ 10 and n(1 − p) ≥ 10'],
-          ['x̄', 'μ', 'σ/√n', 'population normal, or n ≥ 30'],
+          ['center', 'p', 'μ'],
+          ['SD', '√(p(1 − p)/n)', 'σ/√n'],
+          ['normal when', '10 yes and 10 no', 'n is 30 or more'],
         ],
-        note: 'Quadruple n to halve either SD.',
+        note: 'x̄ is also normal when the population is. Four times the sample halves the SD.',
       },
     },
   ],
@@ -1065,7 +1130,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Estimate, plus or minus',
-      body: 'In a random sample of 100 adults, 60 own a bike. The sample says 0.60, but the true proportion could be a little higher or lower. Today you will turn one sample into a range, 0.504 to 0.696, and say exactly what the 95% means.',
+      body: 'In a random sample of 100 adults, 60 own a bike. The true proportion is probably near 0.60, but not exactly there. Today you will turn one sample into a range, and say what the 95% means.',
       art: bell(0.6, 0.049, {
         alt: 'A normal curve centered at 0.60 with the middle 95% between 0.504 and 0.696 shaded',
         title: 'A 95% confidence interval for p',
@@ -1079,14 +1144,20 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The anatomy of an interval',
-      body: 'Every confidence interval has the same shape: an estimate in the middle, plus or minus a margin of error. The margin of error is a critical value times a standard error. Change the confidence level and only the critical value changes.',
-      why: 'The estimate is our best single guess, but samples vary, so we surround it with a cushion. The standard error measures the typical sampling wobble, and the critical value says how many wobbles of cushion we need to be 90%, 95% or 99% sure the method captures the parameter. Changing the confidence level changes only how many SEs wide the cushion is.',
+      art: art(
+        'A horizontal interval from 0.504 to 0.696 with the estimate 0.60 in the middle and a margin of error of 0.096 marked on each side',
+        line(56, 130, 344, 130, SKY, 7) + line(56, 112, 56, 148, SKY, 4) + line(344, 112, 344, 148, SKY, 4) + dot(200, 130, 11, AMB) + text(200, 98, 'estimate 0.60', { size: 17, fill: AMB }) + text(56, 172, '0.504', { size: 17, fill: SKY }) + text(344, 172, '0.696', { size: 17, fill: SKY }) +
+          arrow(194, 196, 60, 196, ROSE, 2.6) + arrow(206, 196, 340, 196, ROSE, 2.6) + text(126, 220, '0.096', { size: 16, fill: ROSE }) + text(274, 220, '0.096', { size: 16, fill: ROSE }) + text(200, 246, 'margin of error', { size: 14, fill: ROSE }),
+        'The same distance on both sides of the estimate.',
+      ),
+      body: 'Start with the estimate from your sample. Then go the same distance out on both sides. That distance is the MARGIN OF ERROR. It is a critical value times the STANDARD ERROR, or SE.',
+      why: 'The standard error is how far a sample result typically lands from the truth. The critical value says how many of those steps to go out. More steps make you more confident that the range holds the truth, but the range gets wider.',
       formula: {
-        tex: '\\text{estimate} \\;\\pm\\; (\\text{critical value}) \\times (\\text{standard error})',
-        note: 'The right-hand product is the margin of error.',
+        tex: '\\text{estimate} \\pm z^{*} \\times \\text{SE}',
+        note: 'Means use t* in place of z*. The product is the margin of error.',
         parts: [
           { sym: '\\text{estimate}', means: 'p̂ or x̄, the center of the interval', tone: 'accent' },
-          { sym: 'z^{*} \\text{ or } t^{*}', means: 'set by the confidence level', tone: 'ok' },
+          { sym: 'z^{*}', means: 'the critical value, set by the confidence level', tone: 'ok' },
           { sym: '\\text{SE}', means: 'how much the estimate varies from sample to sample', tone: 'warn' },
         ],
       },
@@ -1094,15 +1165,23 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Proportions use z*',
-      body: 'For a proportion the standard error is √(p̂(1 − p̂)/n), and the critical value comes from the normal curve. Conditions: a random sample, the 10% condition, and at least 10 successes and 10 failures.',
-      why: 'The sampling distribution of p̂ is approximately normal, and 95% of a normal curve lies within 1.96 SDs of its center. So p̂ lands within 1.96 SEs of p about 95% of the time, which also means p lies within 1.96 SEs of p̂ about 95% of the time. We use p̂ inside the SE because we do not know p.',
+      art: bell(0, 1, {
+        alt: 'A normal curve with the middle 95 percent shaded between minus 1.96 and 1.96 and 2.5 percent left in each tail',
+        shade: [[-1.96, 1.96]],
+        fmt: (v) => plain(v).replace('-', '−'),
+        marks: [{ at: -1.96, label: '−1.96' }, { at: 1.96, label: 'z* = 1.96' }],
+        labels: [{ text: 'middle 95%', at: 0, y: 160 }, { text: '2.5%', at: 2.75, y: 196 }, { text: '2.5%', at: -2.75, y: 196 }],
+        caption: 'Go out 1.96 steps each way to cover the middle 95%.',
+      }),
+      body: 'For a proportion, the critical value comes from the normal curve. The middle 95% lies within 1.96 steps of the center, so z* is 1.96. You need a random sample with at least 10 yes and 10 no.',
+      why: 'About 95% of samples land within 1.96 standard errors of the truth. So if you go out 1.96 standard errors from your sample, you reach the truth about 95% of the time. We do not know the true p, so we use p̂ inside the SE. The sample should also be under 10% of the population.',
       formula: {
         tex: '\\hat{p} \\pm z^{*}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}',
-        note: 'z* = 1.645 for 90%, 1.960 for 95%, 2.576 for 99%.',
+        note: 'The square root is the standard error.',
         parts: [
           { sym: '\\hat{p}', means: 'the sample proportion', tone: 'accent' },
           { sym: 'z^{*}', means: 'the critical value for the level', tone: 'ok' },
-          { sym: 'n\\hat{p} \\ge 10,\\ n(1-\\hat{p}) \\ge 10', means: 'the check that the normal curve applies', tone: 'warn' },
+          { sym: 'n', means: 'the number of people in the sample', tone: 'warn' },
         ],
       },
       table: {
@@ -1115,10 +1194,17 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Means use t*',
-      body: 'For a mean you must estimate σ with the sample SD s, and that extra uncertainty is paid for with a t critical value, df = n − 1. Conditions: random, 10%, and a normal population or n ≥ 30 (or no strong skew and no outliers in a small sample).',
-      why: 'Replacing σ with s adds extra variation, because s itself changes from sample to sample, especially in small samples. The t curve has heavier tails to pay for that, so t* is larger than z*. As n grows s becomes a reliable estimate and the t curve sits close to the normal one. For 95% and df = 15, t* = 2.131 against z* = 1.960.',
+      art: (() => {
+        // the t density with 3 degrees of freedom beside the normal one, both at their true heights
+        const X = (v: number) => 200 + v * 44, base = 200, up = 360;
+        const d = (g: (v: number) => number) => Array.from({ length: 161 }, (_, i) => { const v = -4 + i / 20; return `${i ? 'L' : 'M'} ${rd(X(v))} ${rd(base - up * g(v))}`; }).join(' ');
+        const normal = (v: number) => Math.exp(-0.5 * v * v) / Math.sqrt(2 * Math.PI), t3 = (v: number) => 2 / (Math.PI * Math.sqrt(3) * (1 + (v * v) / 3) ** 2);
+        return art('A normal curve and a t curve with 3 degrees of freedom. The t curve is lower in the middle and thicker in both tails', line(14, base, 388, base, INK, 2) + path(d(normal), SKY, 3, 'none', '6 4') + path(d(t3), AMB, 3.2) + [-3, -2, -1, 0, 1, 2, 3].map((v) => text(X(v), 220, String(v).replace('-', '−'), { size: 14 })).join('') + text(X(0.75), 74, 'normal', { size: 16, fill: SKY, anchor: 'start' }) + text(X(2.05), 142, 't, very small', { size: 14, fill: AMB, anchor: 'start' }) + text(X(2.05), 160, 'sample (df 3)', { size: 14, fill: AMB, anchor: 'start' }), 'The t curve has thicker tails, so you must go out farther.');
+      })(),
+      body: 'For a mean, we do not know the population SD, so we use the sample SD, s. That adds some extra guesswork, so we go out a little farther. The t curve tells us how far. Look it up with df = n − 1.',
+      why: 'The sample SD changes from sample to sample too, so results spread out more than a normal curve expects. The t curve has thicker tails to allow for that. With 16 values, t* is 2.131 instead of 1.96. As n grows, the two get close. Use it when the data look roughly normal or n is at least 30.',
       formula: {
-        tex: '\\bar{x} \\pm t^{*}\\,\\frac{s}{\\sqrt{n}}, \\qquad df = n - 1',
+        tex: '\\begin{gathered} \\bar{x} \\pm t^{*}\\,\\dfrac{s}{\\sqrt{n}} \\\\[4pt] df = n - 1 \\end{gathered}',
         note: 't* is a little bigger than z*, and the gap closes as n grows.',
         parts: [
           { sym: 's/\\sqrt{n}', means: 'the standard error of x̄, using s for σ', tone: 'accent' },
@@ -1127,7 +1213,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       },
       compare: {
         cols: [
-          { title: 'Proportion', tex: 'z^{*}', lines: ['σ of p̂ comes from p̂ itself', 'normal curve'], tone: 'accent' },
+          { title: 'Proportion', tex: 'z^{*}', lines: ['no separate SD to guess', 'normal curve'], tone: 'accent' },
           { title: 'Mean', tex: 't^{*},\\ df = n - 1', lines: ['s stands in for σ', 't curve, heavier tails'], tone: 'ok' },
         ],
       },
@@ -1135,8 +1221,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'What 95% actually means',
-      body: 'The 95% is about the METHOD. Imagine many random samples, each turned into an interval. About 95% of those intervals capture the true p; about 5% miss. You have one of them and do not know which kind it is.',
-      why: 'Think of each interval as a net thrown at a fixed target. The target p never moves; every sample throws a differently placed net. The method is built so that 95% of the nets catch the target. After you throw one net you cannot see whether it caught the target, but you do know how often this kind of net succeeds.',
+      body: 'The 95% is about the METHOD. Take many samples and build an interval from each. About 95% of them will hold the true value, and about 5% will miss. You have one of them, and you cannot tell which kind it is.',
+      why: 'Think of each interval as a ring tossed at a peg. The peg is the true value, and it never moves. Each sample tosses a ring to a slightly different place. The method is built so that 95% of the rings land on the peg.',
       art: captureStrips({
         alt: 'Twenty horizontal confidence intervals stacked across a dashed vertical line at the true proportion; nineteen cross the line and one misses it',
         title: 'Twenty samples, twenty intervals',
@@ -1249,12 +1335,18 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: how many to poll?',
-      body: 'A pollster wants a 95% interval with margin of error at most 0.03 and no guess for p. How many people must be polled? Picture the margin shrinking as n grows.',
+      art: (() => {
+        const X = (n: number) => 52 + (n / 2500) * 326, Y = (m: number) => 204 - (m / 0.12) * 164;
+        const d = Array.from({ length: 121 }, (_, i) => { const n = 75 + (i / 120) * 2425; return `${i ? 'L' : 'M'} ${rd(X(n))} ${rd(Y(0.98 / Math.sqrt(n)))}`; }).join(' ');
+        return art('A curve of margin of error against sample size, falling quickly and then slowly. It passes through a margin of 0.03 at about 1068 people', arrow(52, 204, 388, 204, INK, 2) + arrow(52, 204, 52, 26, INK, 2) + [500, 1500, 2000].map((n) => text(X(n), 224, String(n), { size: 13 })).join('') + [0.05, 0.1].map((m) => text(46, Y(m) + 5, String(m), { size: 13, anchor: 'end' })).join('') + path(d, AMB, 3.2) +
+          line(52, Y(0.03), X(1068), Y(0.03), SKY, 2.4, '6 4') + line(X(1068), Y(0.03), X(1068), 204, EMR, 2.4, '6 4') + dot(X(1068), Y(0.03), 6, ROSE) + text(46, Y(0.03) + 5, '0.03', { size: 14, fill: SKY, anchor: 'end' }) + text(X(1068), 224, '1068', { size: 15, fill: EMR }) + text(62, 34, 'margin of error', { size: 14, anchor: 'start' }) + text(384, 246, 'people polled', { size: 14, anchor: 'end' }) + text(X(620), 104, 'more people, smaller margin', { size: 14, fill: AMB, anchor: 'start' }), 'Find 0.03 on the side, go across, then down.');
+      })(),
+      body: 'A pollster wants a 95% interval with a margin of error of at most 0.03, and has no idea what p is. How many people must be polled?',
       steps: {
         steps: [
           { tex: '1.96\\sqrt{\\tfrac{\\hat{p}(1-\\hat{p})}{n}} \\le 0.03', text: 'Start from the margin of error formula and ask that it be at most 0.03. We then solve this inequality for n.' },
           { tex: '\\hat{p}(1-\\hat{p}) = 0.5(0.5) = 0.25', text: 'With no guess for p, use p̂ = 0.5. That makes p̂(1 − p̂) as large as possible, 0.25, so the sample size will be big enough whatever p turns out to be.' },
-          { tex: 'n \\ge \\left(\\tfrac{1.96}{0.03}\\right)^{2}(0.25) = 4268.4 \\times 0.25 \\approx 1067.1', text: 'Square both sides to remove the root and move n to the left. Now 1.96/0.03 is about 65.33, its square is about 4268.4, and times 0.25 gives about 1067.1.' },
+          { tex: 'n \\ge \\left(\\tfrac{1.96}{0.03}\\right)^{2}(0.25) \\approx 1067.1', text: 'Square both sides and solve for n. Here 1.96 ÷ 0.03 is about 65.33, its square is about 4268.4, and a quarter of that is about 1067.1.' },
           { tex: 'n = 1068', text: 'Round UP, never down. A sample of 1067 would give a margin of error just above 0.03, so only 1068 people guarantee it is at most 0.03.' },
         ],
         answer: 'n = 1068',
@@ -1296,11 +1388,11 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Not "a 95% chance p is in here"',
-      body: 'The parameter does not move; the interval does. Once you have an interval, p is either in it or not. Confidence describes how often the method succeeds, not a probability about this one interval. And the interval is about the parameter, never about individuals.',
+      body: 'The true value does not move. Once you have an interval, the truth is either inside it or not. The 95% tells you how often the METHOD works. It is not a chance about this one interval.',
       compare: {
         cols: [
-          { title: 'Wrong', lines: ['"There is a 95% chance', 'p is between 0.504 and 0.696."', '"95% of adults are in this range."'], tone: 'bad' },
-          { title: 'Right', lines: ['"We are 95% confident the interval', 'captures the true proportion', 'of all adults who own a bike."'], tone: 'ok' },
+          { title: 'Wrong', lines: ['"There is a 95% chance p is in this interval."', '"95% of adults are in this range."'], tone: 'bad' },
+          { title: 'Right', lines: ['"We are 95% confident this interval captures the true proportion of all adults who own a bike."'], tone: 'ok' },
         ],
       },
     },
@@ -1321,15 +1413,16 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Confidence intervals, wrapped up',
-      body: 'Estimate ± critical value × SE. Proportions use z* and √(p̂(1 − p̂)/n); means use t* with df = n − 1 and s/√n. Interpret the interval about the parameter in context, and the level as a long-run capture rate. Plan n with p̂ = 0.5 and round up.',
+      body: 'Go out from your estimate by a critical value times the standard error. Say what the interval is about: the whole population. The confidence level says how often the method works.',
       table: {
-        head: ['', 'Proportion', 'Mean'],
+        head: ['', 'proportion', 'mean'],
         rows: [
           ['estimate', 'p̂', 'x̄'],
           ['SE', '√(p̂(1 − p̂)/n)', 's/√n'],
-          ['critical value', 'z*: 1.645, 1.960, 2.576', 't*, df = n − 1'],
-          ['conditions', 'random, 10%, 10 successes and failures', 'random, 10%, normal or n ≥ 30'],
+          ['critical value', 'z*', 't*, df = n − 1'],
+          ['check', '10 yes, 10 no', 'normal or n ≥ 30'],
         ],
+        note: 'Both need a random sample under 10% of the population.',
       },
     },
   ],
@@ -1339,22 +1432,22 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Is the coin fair?',
-      body: 'A coin lands heads 60 times in 100 flips. Chance alone could do that, or the coin could be bent. Today you will weigh the evidence: if the coin were fair, how often would 60 or more heads happen? That number, the p-value, decides.',
+      body: 'A coin lands heads 60 times in 100 flips. Is it unfair, or was that just luck? Today you will ask one question: if the coin were fair, how often would a result at least this far from half happen?',
       art: bell(0.5, 0.05, {
         alt: 'A normal curve centered at 0.50 with standard deviation 0.05, both tails beyond 0.40 and 0.60 shaded',
         title: 'If the coin is fair, how extreme is 0.60?',
         fmt: fmt2,
         shade: [[0.6, 0.7], [0.3, 0.4]],
-        marks: [{ at: 0.6, label: 'p̂ = 0.60' }, { at: 0.4, label: '0.40' }],
-        labels: [{ text: '0.0228', at: 0.64 }, { text: '0.0228', at: 0.36 }],
-        caption: 'Two tails of 0.0228 each: a p-value of 0.0456.',
+        marks: [{ at: 0.6, label: '60 heads' }, { at: 0.4, label: '40 heads' }],
+        labels: [{ text: '2.28%', at: 0.635, y: 192 }, { text: '2.28%', at: 0.365, y: 192 }],
+        caption: 'A fair coin lands this far from half only about 4.6% of the time.',
       }),
     },
     {
       kind: 'concept',
       head: 'Hypotheses are about parameters',
-      body: 'H0 says "nothing special" with an equals sign: p = 0.5 or μ = 500. Ha is what you suspect: less than, greater than, or not equal. Write both about the parameter, before you look at the data.',
-      why: 'We assume H0 is true and ask whether the data make that assumption look foolish, like a trial that starts by presuming innocence. That only works if H0 is one exact claim, which is why it uses an equals sign. Hypotheses are about the parameter, not p̂, because p̂ is already known, and writing them before seeing the data stops us choosing Ha to fit the result.',
+      body: 'Write two claims before you look at the data. The null hypothesis, H₀, says nothing special is going on: the coin is fair. The alternative, Hₐ, is what you suspect: it is not fair.',
+      why: 'A test works like a trial. We start by assuming H₀, just as a court assumes innocence, and then see whether the evidence makes that hard to believe. H₀ must be one exact value, so we can work out what it predicts. Both claims are about the true p, not about p̂, which we already know.',
       formula: {
         tex: 'H_0:\\ p = 0.5 \\qquad H_a:\\ p \\ne 0.5',
         note: 'Null: the coin is fair. Alternative: it is not, in either direction.',
@@ -1374,14 +1467,19 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The test statistic',
-      body: 'The test statistic measures how far the data sit from H0, in standard errors. For a proportion, the SE uses the null value p0. For a mean, s stands in for σ and the statistic is a t with df = n − 1.',
-      why: 'A raw gap such as 0.60 − 0.50 = 0.10 means little until you know how much p̂ normally varies. Dividing by the standard error turns the gap into a count of standard errors, a z or t that sits on a common scale. For a proportion the SE uses p0, because the test works in a world where H0 is true and p0 is the proportion in that world.',
+      art: (() => {
+        const X = (v: number) => 200 + (v - 0.5) * 1400;
+        const hop = (a: number) => path(`M ${rd(X(a))} 126 Q ${rd(X(a + 0.025))} 72 ${rd(X(a + 0.05))} 126`, ROSE, 3) + arrow(X(a + 0.05) - 5, 117, X(a + 0.05), 126, ROSE, 3) + text(X(a + 0.025), 86, '1 SE', { size: 15, fill: ROSE });
+        return art('A number line from 0.40 to 0.60 with two hops of one standard error each, 0.05, going from 0.50 to 0.60', line(30, 136, 376, 136, INK, 2.4) + [0.4, 0.45, 0.5, 0.55, 0.6].map((v) => line(X(v), 130, X(v), 142, INK, 2) + text(X(v), 162, fmt2(v), { size: 15 })).join('') + dot(X(0.5), 136, 8, SKY) + dot(X(0.6), 136, 8, AMB) + hop(0.5) + hop(0.55) + text(X(0.5), 186, 'fair coin', { size: 15, fill: SKY }) + text(X(0.6) + 10, 186, 'our sample', { size: 15, fill: AMB }) + text(W / 2, 226, 'z = 0.10 ÷ 0.05 = 2', { size: 19, fill: VIO }), 'Our result is two standard errors from fair.');
+      })(),
+      body: 'A gap of 0.10 means little on its own. Measure it in standard errors. For 100 fair flips one standard error, or SE, is 0.05. So 0.60 is two steps away from 0.50, and the TEST STATISTIC is z = 2.',
+      why: 'The standard error is how far results usually wander by luck. Dividing by it tells us whether our gap is ordinary or unusual. We use p₀, the value in H₀, because we are working in a world where H₀ is true. For a mean we use s and get a t with df = n − 1.',
       formula: {
-        tex: 'z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1-p_0)/n}}, \\qquad t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}',
+        tex: '\\begin{gathered} z = \\dfrac{\\hat{p} - p_0}{\\sqrt{p_0(1-p_0)/n}} \\\\[4pt] t = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} \\end{gathered}',
         note: 'Observed minus hypothesized, over the standard error.',
         parts: [
           { sym: '\\hat{p} - p_0', means: 'how far the sample is from the null claim', tone: 'accent' },
-          { sym: '\\sqrt{p_0(1-p_0)/n}', means: 'the SE if H0 is true: use p0, not p̂', tone: 'warn' },
+          { sym: '\\sqrt{p_0(1-p_0)/n}', means: 'the SE if H₀ is true: use p₀, not p̂', tone: 'warn' },
           { sym: 's/\\sqrt{n}', means: 'the SE of x̄; t has df = n − 1', tone: 'ok' },
         ],
       },
@@ -1389,27 +1487,27 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'The p-value',
-      body: 'The p-value is the probability, IF H0 were true, of a statistic at least as extreme as the one you got. A two-sided test counts both tails, so double the one-tail area. Small p-value: the data would be surprising under H0.',
-      why: 'The curve shows what sample results look like if H0 is true. The p-value is the area in the tails beyond our result, the share of those results at least as extreme as ours. A small area means a result like ours would rarely happen by chance, which casts doubt on H0. A two-sided test counts extremes in both directions, so the one-tail area is doubled.',
+      body: 'Suppose H₀ is true. The p-value is the chance of a result at least as extreme as ours. Here that is both tails, beyond 2 and beyond −2. A small p-value means our result would be a surprise.',
+      why: 'The curve shows what luck alone would do if H₀ were true. The shaded tails are the results at least as far out as ours. If that area is tiny, then either something rare happened or H₀ is wrong. When Hₐ says "not equal", both directions count, so we double one tail.',
       art: bell(0, 1, {
         alt: 'A standard normal curve with both tails beyond 2 and minus 2 shaded, each tail labeled 0.0228',
         title: 'Two-sided p-value: 2 × 0.0228 = 0.0456',
         fmt: (v) => plain(v).replace('-', '−'),
         shade: [[2, 4], [-4, -2]],
         marks: [{ at: 2, label: '2.0' }, { at: -2, label: '−2.0' }],
-        labels: [{ text: '0.0228', at: 2.8 }, { text: '0.0228', at: -2.8 }],
+        labels: [{ text: '0.0228', at: 2.8, y: 192 }, { text: '0.0228', at: -2.8, y: 192 }],
         caption: 'A statistic of 2.0 standard errors leaves 0.0228 in each tail.',
       }),
     },
     {
       kind: 'concept',
       head: 'Decide at α, conclude in context',
-      body: 'Pick a significance level α before testing, usually 0.05. If the p-value is at or below α, reject H0: there is convincing evidence for Ha. Otherwise fail to reject H0; you never "accept" it. Then say what that means for the coin, the bags, the customers.',
-      why: 'The level α is the false-alarm rate you are willing to tolerate. You choose it first so you cannot move the bar after seeing the result. If the p-value is at most α, the data are rarer than your tolerance. A large p-value only shows a lack of evidence, since a small sample can miss a real effect, so we say fail to reject rather than accept.',
+      body: 'Before testing, choose a cutoff called α (alpha), usually 0.05. If the p-value is at or below α, reject H₀. If it is above, fail to reject H₀. Then say what that means in the words of the problem.',
+      why: 'Choosing α first stops you from moving the bar after you see the result. A large p-value does not prove H₀. It only means the evidence was too weak, maybe because the sample was small. That is why we say "fail to reject" and never "accept".',
       compare: {
         cols: [
-          { title: 'p-value ≤ α', lines: ['reject H0', '"convincing evidence that…"'], tone: 'ok' },
-          { title: 'p-value > α', lines: ['fail to reject H0', '"not enough evidence that…"'], tone: 'warn' },
+          { title: 'p-value ≤ α', lines: ['reject H₀', '"convincing evidence that…"'], tone: 'ok' },
+          { title: 'p-value > α', lines: ['fail to reject H₀', '"not enough evidence that…"'], tone: 'warn' },
         ],
         note: 'Both conclusions end with the parameter, in the words of the problem.',
       },
@@ -1417,15 +1515,21 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Two kinds of error',
-      body: 'A Type I error rejects a true H0; its probability is α. A Type II error fails to reject a false H0; its probability is β. Power is 1 − β, the chance of catching a real effect, and it rises with a bigger sample, a bigger α, or a bigger true effect.',
-      why: 'If H0 is true and you test at α = 0.05, about 5% of samples land in the rejection region by chance, which is the Type I error rate. If H0 is false the test can still miss it when the sample is small or noisy, which is a Type II error. Moving the cutoff trades one error for the other: a stricter cutoff makes false alarms rarer but real effects easier to miss.',
+      art: (() => {
+        const h0 = { mu: 0, sd: 1, color: SKY }, ha = { mu: 3, sd: 1, color: AMB };
+        const c = curves(-3.2, 6.2, [h0, ha], { tall: 118 });
+        return art('Two overlapping bell curves, one for when H₀ is true and one for when it is false, with a cutoff between them. The part of the first curve past the cutoff is the false alarms. The part of the second curve before the cutoff is the misses', c.area(ha, -0.5, 1.645, AMB) + c.area(h0, 1.645, 3.4, ROSE) + c.body + line(c.X(1.645), 206, c.X(1.645), 46, INK, 2.4, '6 4') + text(c.X(1.645), 36, 'cutoff', { size: 14 }) + text(c.X(-0.5), 72, 'H₀ true', { size: 16, fill: SKY, anchor: 'end' }) + text(c.X(3.6), 72, 'H₀ false', { size: 16, fill: AMB, anchor: 'start' }) +
+          text(c.X(1.4), 226, 'miss (β)', { size: 15, fill: AMB, anchor: 'end' }) + text(c.X(1.9), 226, 'false alarm (α)', { size: 15, fill: ROSE, anchor: 'start' }) + text(c.X(1.4), 247, 'do not reject', { size: 13, anchor: 'end' }) + text(c.X(1.9), 247, 'reject H₀', { size: 13, anchor: 'start' }), 'Both errors live where the curves overlap.');
+      })(),
+      body: 'A test can be wrong in two ways. A Type I error is a false alarm: rejecting H₀ when it is true. A Type II error is a miss: not rejecting H₀ when it is false. POWER is the chance of catching a real effect.',
+      why: 'We decide where the cutoff goes. Move it right and false alarms get rarer, but we miss more real effects. Move it left and the opposite happens. The way to improve both is a bigger sample, because then the two curves overlap less. A bigger true effect also raises the power.',
       table: {
-        head: ['', 'Reject H0', 'Fail to reject H0'],
-        rows: [['H0 is true', 'Type I error (prob. α)', 'correct'], ['H0 is false', 'correct (power = 1 − β)', 'Type II error (prob. β)']],
+        head: ['', 'Reject H₀', 'Fail to reject H₀'],
+        rows: [['H₀ is true', 'Type I error (prob. α)', 'correct'], ['H₀ is false', 'correct (power = 1 − β)', 'Type II error (prob. β)']],
         note: 'Lowering α makes Type I rarer but Type II more common.',
       },
       formula: {
-        tex: 'P(\\text{Type I}) = \\alpha, \\qquad P(\\text{Type II}) = \\beta, \\qquad \\text{power} = 1 - \\beta',
+        tex: '\\text{power} = 1 - \\beta',
         note: 'Power is the probability the test rejects when it should.',
         parts: [
           { sym: '\\alpha', means: 'false alarm rate, set by you', tone: 'bad' },
@@ -1441,10 +1545,10 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       steps: {
         steps: [
           { tex: 'H_0:\\ p = 0.5,\\quad H_a:\\ p \\ne 0.5', text: 'State the hypotheses about the true proportion p of heads. The alternative is two-sided because we want to detect a bent coin in either direction.' },
-          { tex: 'np_0 = 50 \\ge 10,\\quad n(1-p_0) = 50 \\ge 10', text: 'Plan: this is a one-sample z-test for a proportion. The flips are random and independent, and under H0 we expect 50 heads and 50 tails, both at least 10.' },
-          { tex: 'z = \\frac{0.60 - 0.50}{\\sqrt{0.5(0.5)/100}} = \\frac{0.10}{0.05} = 2.0', text: 'Do: the SE uses p0 = 0.5 because we assume H0 is true. A gap of 0.10 is two standard errors above fair.' },
-          { tex: 'p\\text{-value} = 2(0.0228) = 0.0456', text: 'The area above z = 2.0 is 0.0228. Since Ha is two-sided, the equally extreme low tail counts too, so double it.' },
-          { tex: '0.0456 < 0.05', text: 'Conclude: the p-value is below α, so reject H0. There is convincing evidence that the coin is not fair, that is, that the true proportion of heads is not 0.5.' },
+          { tex: 'np_0 = 50 \\ge 10,\\quad n(1-p_0) = 50 \\ge 10', text: 'Plan: this is a one-sample z-test for a proportion. The flips are random and independent, and under H₀ we expect 50 heads and 50 tails, both at least 10.' },
+          { tex: 'z = \\frac{0.60 - 0.50}{\\sqrt{0.5(0.5)/100}} = \\frac{0.10}{0.05} = 2.0', text: 'Do: the SE uses p₀ = 0.5 because we assume H₀ is true. A gap of 0.10 is two standard errors above fair.' },
+          { tex: 'p\\text{-value} = 2(0.0228) = 0.0456', text: 'The area above z = 2.0 is 0.0228. Since Hₐ is two-sided, the equally extreme low tail counts too, so double it.' },
+          { tex: '0.0456 < 0.05', text: 'Conclude: the p-value is below α, so reject H₀. There is convincing evidence that the coin is not fair, that is, that the true proportion of heads is not 0.5.' },
         ],
         answer: '0.0456 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1455,11 +1559,11 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       body: 'A company claims 80% of customers are satisfied; in a random sample of 200, only 150 are. Is there evidence that satisfaction is below 80%?',
       steps: {
         steps: [
-          { tex: 'H_0:\\ p = 0.8,\\quad H_a:\\ p < 0.8', text: 'State the hypotheses. The question asks whether satisfaction is below the claim, so Ha has one direction and the test is one-sided.' },
-          { tex: 'np_0 = 160 \\ge 10,\\quad n(1-p_0) = 40 \\ge 10', text: 'Plan: a one-sample z-test for a proportion. The sample is random, 200 is under 10% of customers, and under H0 we expect 160 satisfied and 40 not, both at least 10.' },
-          { tex: '\\text{SE} = \\sqrt{\\tfrac{0.8(0.2)}{200}} = \\sqrt{0.0008} \\approx 0.0283', text: 'Compute the SE using p0 = 0.8, since the test assumes H0 is true. Multiply 0.8 by 0.2, divide by 200, and take the root.' },
+          { tex: 'H_0:\\ p = 0.8,\\quad H_a:\\ p < 0.8', text: 'State the hypotheses. The question asks whether satisfaction is below the claim, so Hₐ has one direction and the test is one-sided.' },
+          { tex: '160 \\ge 10,\\quad 40 \\ge 10', text: 'Plan: a one-sample z-test for a proportion. The sample is random, 200 is under 10% of customers, and under H₀ we expect 160 satisfied and 40 not, both at least 10.' },
+          { tex: '\\text{SE} = \\sqrt{\\tfrac{0.8(0.2)}{200}} \\approx 0.0283', text: 'Compute the SE using p₀ = 0.8, since the test assumes H₀ is true. Multiply 0.8 by 0.2, divide by 200, and take the root.' },
           { tex: 'z = \\frac{0.75 - 0.80}{0.0283} \\approx -1.77', text: 'The sample proportion is 150/200 = 0.75. The negative z shows it lies 1.77 standard errors below the claim.' },
-          { tex: 'P(Z < -1.77) = 0.0384 < 0.05', text: 'Only the lower tail counts because Ha says less than. The area is 0.0384, below α = 0.05, so reject H0. There is evidence that satisfaction is below 80%.' },
+          { tex: 'P(Z < -1.77) = 0.0384 < 0.05', text: 'Only the lower tail counts because Hₐ says less than. The area is 0.0384, below α = 0.05, so reject H₀. There is evidence that satisfaction is below 80%.' },
         ],
         answer: '0.0384 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1469,8 +1573,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         fmt: fmt2,
         shade: [[0.6, 0.75]],
         marks: [{ at: 0.75, label: 'p̂ = 0.75' }],
-        labels: [{ text: 'p-value 0.038', at: 0.722 }],
-        caption: 'One tail only, because Ha points one way: p < 0.8.',
+        labels: [{ text: 'p-value', at: 0.722, y: 172 }, { text: '0.038', at: 0.722, y: 190 }],
+        caption: 'One tail only, because Hₐ points one way: p < 0.8.',
       }),
     },
     {
@@ -1482,8 +1586,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           { tex: 'H_0:\\ \\mu = 500,\\quad H_a:\\ \\mu < 500', text: 'State the hypotheses about the mean. Underfilled means below the label, so the alternative is one-sided and uses the less-than sign.' },
           { text: 'Plan: a one-sample t-test for a mean, because σ is unknown. The sample is random, 16 is under 10% of bags, and weights are roughly normal, which matters because n is small.' },
           { tex: 't = \\frac{495 - 500}{8/\\sqrt{16}} = \\frac{-5}{2} = -2.5', text: 'The SE is s/√n = 8/4 = 2. The sample mean is 5 g below the label, which is 2.5 standard errors low, so t is negative.' },
-          { tex: 'df = 15:\\ P(t_{15} < -2.5) \\approx 0.012', text: 'With df = n − 1 = 15, the left-tail area beyond −2.5 on the t curve is about 0.012. Only one tail counts since Ha is one-sided.' },
-          { tex: '0.012 < 0.05', text: 'The p-value is below α, so reject H0. There is convincing evidence that the true mean fill is less than 500 g.' },
+          { tex: 'df = 15:\\ P(t_{15} < -2.5) \\approx 0.012', text: 'With df = n − 1 = 15, the left-tail area beyond −2.5 on the t curve is about 0.012. Only one tail counts since Hₐ is one-sided.' },
+          { tex: '0.012 < 0.05', text: 'The p-value is below α, so reject H₀. There is convincing evidence that the true mean fill is less than 500 g.' },
         ],
         answer: '0.012 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1497,7 +1601,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           { tex: 'H_0:\\ \\mu = 10,\\quad H_a:\\ \\mu \\ne 10', text: 'State the hypotheses. The question asks whether the mean differs, in either direction, so the alternative is two-sided.' },
           { tex: 't = \\frac{10.4 - 10}{1.5/\\sqrt{25}} = \\frac{0.4}{0.3} \\approx 1.33', text: 'The SE is s/√n = 1.5/5 = 0.3. The sample mean is only about 1.33 standard errors from the claim, not far for a sample mean.' },
           { tex: 'df = 24:\\ p\\text{-value} \\approx 2(0.0975) = 0.195', text: 'With df = 24 the upper tail beyond 1.33 is about 0.0975. The test is two-sided, so double it to include the matching low tail.' },
-          { tex: '0.195 > 0.05', text: 'The p-value is larger than α, so fail to reject H0. There is not enough evidence the mean differs from 10 g. The claim survives, but we have not proven it.' },
+          { tex: '0.195 > 0.05', text: 'The p-value is larger than α, so fail to reject H₀. There is not enough evidence the mean differs from 10 g. The claim survives, but we have not proven it.' },
         ],
         answer: '\\text{fail to reject } H_0',
       },
@@ -1508,7 +1612,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       body: 'For the coin, can a 95% confidence interval reach the same verdict as the two-sided test? Build it and see whether 0.5 is inside.',
       steps: {
         steps: [
-          { tex: '\\text{SE} = \\sqrt{\\tfrac{0.6(0.4)}{100}} \\approx 0.049', text: 'An interval uses p̂ = 0.6 in the SE, because it estimates the true p and so does not assume anything about H0. This is a different SE from the test.' },
+          { tex: '\\text{SE} = \\sqrt{\\tfrac{0.6(0.4)}{100}} \\approx 0.049', text: 'An interval uses p̂ = 0.6 in the SE, because it estimates the true p and so does not assume anything about H₀. This is a different SE from the test.' },
           { tex: '0.6 \\pm 1.96(0.049) = (0.504,\\ 0.696)', text: 'Multiply 1.96 by 0.049 to get a margin of 0.096, then go that far each side of 0.6.' },
           { tex: '0.5 \\notin (0.504,\\ 0.696)', text: 'The null value 0.5 is outside the interval. A 95% interval holds only the values that are plausible at the 5% level, so 0.5 is not plausible.' },
           { tex: '\\text{reject } p = 0.5', text: 'This agrees with the two-sided test at α = 0.05, which also rejected. The two SEs differ slightly, so a result very close to the cutoff could split, but here they match.' },
@@ -1517,7 +1621,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       },
       compare: {
         cols: [
-          { title: 'Test', tex: 'z = 2.0,\\ p = 0.0456', lines: ['SE uses p0 = 0.5', 'reject at α = 0.05'], tone: 'accent' },
+          { title: 'Test', tex: 'z = 2.0,\\ p = 0.0456', lines: ['SE uses p₀ = 0.5', 'reject at α = 0.05'], tone: 'accent' },
           { title: 'Interval', tex: '(0.504,\\ 0.696)', lines: ['SE uses p̂ = 0.6', '0.5 is outside: reject'], tone: 'ok' },
         ],
         note: 'A 95% interval and a two-sided test at α = 0.05 almost always reach the same verdict.',
@@ -1526,18 +1630,18 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: the smoke detector',
-      body: 'A smoke detector tests H0: “no fire” against Ha: “fire”. What do Type I and Type II errors mean here, and which is worse?',
+      body: 'A smoke detector tests H₀: “no fire” against Hₐ: “fire”. What do Type I and Type II errors mean here, and which is worse?',
       steps: {
         steps: [
-          { tex: '\\text{Type I: reject true } H_0', text: 'A Type I error rejects a true H0: the alarm sounds although there is no fire. The cost is annoyance and a wasted evacuation, and its probability is α.' },
-          { tex: '\\text{Type II: miss a false } H_0', text: 'A Type II error fails to reject a false H0: a real fire and a silent detector. The cost is danger to life, and its probability is β.' },
+          { tex: '\\text{Type I: reject true } H_0', text: 'A Type I error rejects a true H₀: the alarm sounds although there is no fire. The cost is annoyance and a wasted evacuation, and its probability is α.' },
+          { tex: '\\text{Type II: miss a false } H_0', text: 'A Type II error fails to reject a false H₀: a real fire and a silent detector. The cost is danger to life, and its probability is β.' },
           { text: 'Compare the costs. Missing a real fire is far worse than a false alarm, so here Type II is the error we most want to avoid.' },
           { tex: '\\text{raise } \\alpha \\Rightarrow \\text{lower } \\beta,\\ \\text{power} = 1 - \\beta \\text{ rises}', text: 'Use a larger α. A more sensitive detector sounds more easily, so it misses fewer real fires, which means a smaller β and more power, at the price of more false alarms.' },
         ],
         answer: '\\text{Type II is worse: accept a larger } \\alpha \\text{ to gain power}',
       },
       table: {
-        head: ['', 'Alarm sounds (reject H0)', 'Silent (fail to reject)'],
+        head: ['', 'Alarm sounds (reject H₀)', 'Silent (fail to reject)'],
         rows: [['No fire', 'Type I: false alarm', 'correct'], ['Fire', 'correct', 'Type II: missed fire']],
         mark: 1,
         note: 'Decide which error hurts more, then set α to protect against it.',
@@ -1554,22 +1658,22 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     },
     {
       kind: 'trap',
-      head: 'The p-value is not P(H0 is true)',
-      body: 'A p-value of 0.0456 does NOT mean there is a 4.56% chance the coin is fair. It means that IF the coin were fair, data this extreme would happen 4.56% of the time. And "fail to reject" is not "accept": a big p-value is a lack of evidence, not proof of H0.',
+      head: 'The p-value is not P(H₀ is true)',
+      body: 'For the coin, the p-value was 0.0456. That does NOT mean a 4.56% chance the coin is fair. It means that a fair coin would give a result this extreme 4.56% of the time.',
       compare: {
         cols: [
-          { title: 'Wrong', lines: ['"There is a 4.6% chance H0 is true."', '"p > 0.05, so H0 is true."'], tone: 'bad' },
-          { title: 'Right', lines: ['"If H0 were true, data this extreme', 'would occur 4.6% of the time."', '"Not enough evidence against H0."'], tone: 'ok' },
+          { title: 'Wrong', lines: ['"There is a 4.6% chance H₀ is true."', '"p > 0.05, so H₀ is true."'], tone: 'bad' },
+          { title: 'Right', lines: ['"If H₀ were true, data this extreme would occur 4.6% of the time."', '"Not enough evidence against H₀."'], tone: 'ok' },
         ],
       },
     },
     {
       kind: 'challenge',
       head: 'Extra credit: the same p̂, four times the data',
-      body: 'A coin shows p̂ = 0.55. Test H0: p = 0.5 against p ≠ 0.5 with n = 100, then with n = 400. Does the sample size change the verdict?',
+      body: 'A coin shows p̂ = 0.55. Test H₀: p = 0.5 against p ≠ 0.5 with n = 100, then with n = 400. Does the sample size change the verdict?',
       steps: {
         steps: [
-          { tex: 'n = 100:\\ \\text{SE} = \\sqrt{\\tfrac{0.25}{100}} = 0.05,\\ z = \\frac{0.05}{0.05} = 1.0', text: 'With 100 flips the gap of 0.05 is exactly one standard error, since the SE under H0 is 0.05. That is a very common amount of chance wobble.' },
+          { tex: 'n = 100:\\ \\text{SE} = \\sqrt{\\tfrac{0.25}{100}} = 0.05,\\ z = \\frac{0.05}{0.05} = 1.0', text: 'With 100 flips the gap of 0.05 is exactly one standard error, since the SE under H₀ is 0.05. That is a very common amount of chance wobble.' },
           { tex: 'p\\text{-value} = 2(0.1587) = 0.317', text: 'The upper tail beyond z = 1.0 is 0.1587. Double it for the two-sided test. A p-value of 0.317 is above 0.05, so fail to reject.' },
           { tex: 'n = 400:\\ \\text{SE} = \\sqrt{\\tfrac{0.25}{400}} = 0.025', text: 'Four times the data halves the SE, because the SE shrinks with √n. The gap of 0.05 stays the same size.' },
           { tex: 'z = \\frac{0.05}{0.025} = 2.0,\\ p\\text{-value} = 0.0456', text: 'Now the same gap is two standard errors, so the p-value drops to 0.0456, below 0.05, and we reject. Bigger samples can detect smaller gaps.' },
@@ -1580,14 +1684,14 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Significance tests, wrapped up',
-      body: 'Hypotheses about a parameter, written before the data. A test statistic in standard errors, using p0 for a proportion or s/√n with df = n − 1 for a mean. A p-value computed assuming H0, doubled for two-sided tests. Compare to α, conclude in context, and know which error you fear more.',
+      body: 'Assume nothing special is going on. Measure how far your data are from that, in standard errors. Find how often luck alone would do as much. If that is rare enough, reject H₀.',
       table: {
-        head: ['Step', 'What to write'],
+        head: ['step', 'what to write'],
         rows: [
-          ['State', 'H0: p = p0 (or μ = μ0); Ha with <, > or ≠'],
-          ['Plan', 'one-sample z for p or t for μ; check conditions'],
-          ['Do', 'z or t, df, p-value (double if two-sided)'],
-          ['Conclude', 'p ≤ α: reject; p > α: fail to reject; in context'],
+          ['state', 'H₀ and Hₐ, about the parameter'],
+          ['plan', 'name the test, check conditions'],
+          ['do', 'z or t, then the p-value'],
+          ['conclude', 'compare with α, in context'],
         ],
       },
     },
@@ -1598,7 +1702,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Compare two groups',
-      body: 'In a drug trial, 60 of 100 treated patients improved versus 45 of 100 on a placebo. Is a 15-point gap real, or could two equal groups drift that far apart by chance? Today you will compare two proportions, two means, paired data, and whole tables of counts.',
+      body: 'In a drug trial, 60 of 100 patients improved. On a placebo, 45 of 100 did. Is that gap real, or just luck? Today you will compare two groups, before-and-after data, and whole tables of counts.',
       art: pmf(['drug (60 of 100)', 'placebo (45 of 100)'], [0.6, 0.45], {
         alt: 'Two bars: 0.60 of the drug group improved and 0.45 of the placebo group improved',
         title: 'Improvement rate in each group',
@@ -1610,38 +1714,56 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Two proportions: pool first',
-      body: 'To test H0: p1 = p2, act as if the two groups share one rate. Pool the successes to estimate it, build the standard error from the pooled rate, and measure the gap p̂1 − p̂2 in those standard errors. A confidence interval for p1 − p2 does not assume H0, so it does not pool: each group uses its own p̂ in the SE.',
-      why: 'H0 says the two groups share the same success rate, so under H0 the best estimate of that one rate uses all the data: total successes over total people. The SE must describe a world where H0 is true, so it uses the pooled rate. The factor 1/n1 + 1/n2 appears because the difference of two independent proportions has a variance equal to the sum of their variances.',
+      art: art(
+        'Two bars of 100 patients, 60 improved on the drug and 45 on the placebo, joined into one bar of 200 with 105 improved',
+        text(16, 40, 'drug', { size: 15, anchor: 'start' }) + rect(16, 48, 172, 40, INK, 'none', 2, 5) + rect(16, 48, 103.2, 40, SKY, `${SKY}44`, 2.8, 5) + text(67, 74, '60', { size: 18, fill: SKY }) +
+          text(212, 40, 'placebo', { size: 15, anchor: 'start' }) + rect(212, 48, 172, 40, INK, 'none', 2, 5) + rect(212, 48, 77.4, 40, AMB, `${AMB}44`, 2.8, 5) + text(250, 74, '45', { size: 18, fill: AMB }) +
+          arrow(102, 96, 140, 132, INK, 2.4) + arrow(298, 96, 260, 132, INK, 2.4) + text(200, 126, 'together', { size: 14 }) +
+          rect(28, 144, 344, 46, INK, 'none', 2, 5) + rect(28, 144, 103.2, 46, SKY, `${SKY}44`, 2.8, 5) + rect(131.2, 144, 77.4, 46, AMB, `${AMB}44`, 2.8, 5) + text(80, 173, '60', { size: 18, fill: SKY }) + text(170, 173, '45', { size: 18, fill: AMB }) + text(W / 2, 224, '105 of 200 = 0.525', { size: 20, fill: EMR }),
+        'If the rates are really equal, this is the best guess of it.',
+      ),
+      body: 'H₀ says the two groups have the same rate. So put them together to estimate it. This is called POOLING: 60 + 45 = 105 improved out of 200, or 0.525. Use that rate in the standard error.',
+      why: 'A test always works in a world where H₀ is true. In that world there is only one rate, so all 200 patients help to estimate it. The formula has a piece for each group because each sample adds its own luck. A confidence interval is different: it does not assume H₀, so each group keeps its own rate.',
       formula: {
-        tex: 'z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}_c(1-\\hat{p}_c)\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}, \\qquad \\hat{p}_c = \\frac{x_1 + x_2}{n_1 + n_2}',
-        note: 'Under H0 the groups share one proportion, so one pooled estimate goes in the SE.',
+        tex: 'z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}_c(1-\\hat{p}_c)\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}',
+        note: 'Under H₀ the groups share one proportion, so one pooled estimate goes in the SE.',
         parts: [
           { sym: '\\hat{p}_1 - \\hat{p}_2', means: 'the observed gap between the groups', tone: 'accent' },
-          { sym: '\\hat{p}_c', means: 'all successes over all trials', tone: 'ok' },
-          { sym: '\\tfrac{1}{n_1} + \\tfrac{1}{n_2}', means: 'two samples, two doses of variability', tone: 'warn' },
+          { sym: '\\hat{p}_c', means: 'the pooled rate: all successes over everyone', tone: 'ok' },
+          { sym: '\\tfrac{1}{n_1} + \\tfrac{1}{n_2}', means: 'one piece of luck from each sample', tone: 'warn' },
         ],
       },
     },
     {
       kind: 'concept',
       head: 'Two means',
-      body: 'For independent samples, the difference of means has standard error √(s1²/n1 + s2²/n2). By hand use the conservative df, the smaller of n1 − 1 and n2 − 1; technology computes a larger df and a slightly smaller p-value.',
-      why: 'The difference of two independent sample means has a variance equal to the sum of their variances, s1²/n1 + s2²/n2. This is the same add-the-variances rule as for combining random variables, and SDs never add directly, so everything sits under one square root. Using the smaller df is a safe choice, because a smaller df gives fatter tails and a larger p-value.',
+      art: (() => {
+        const c = curves(64, 86, [{ mu: 72, sd: 2, color: AMB }, { mu: 78, sd: 2, color: SKY }], { tall: 100 });
+        return art('Two bell curves, one centered at 72 for Class B and one at 78 for Class A, each with a standard error of 2, and an arrow marking the gap of 6', c.body + line(c.X(72), 200, c.X(72), 74, AMB, 2, '5 4') + line(c.X(78), 200, c.X(78), 74, SKY, 2, '5 4') + arrow(c.X(72) + 3, 74, c.X(78) - 3, 74, ROSE, 2.8) + text(c.X(75), 62, 'gap 6', { size: 17, fill: ROSE }) + [66, 69, 72, 75, 78, 81, 84].map((v) => text(c.X(v), 220, String(v), { size: 14 })).join('') + text(c.X(69.6), 122, 'Class B', { size: 16, fill: AMB, anchor: 'end' }) + text(c.X(80.4), 122, 'Class A', { size: 16, fill: SKY, anchor: 'start' }), 'Each average could be off by about 2 points. Is a gap of 6 still a lot?');
+      })(),
+      body: 'Class A averages 78 and Class B averages 72. Each average has its own standard error, 2 points here. Combine them the usual way: square, add, take the root. Then divide the gap of 6 by the result.',
+      why: 'Both averages could be off by luck, so both add to the uncertainty of the gap. The samples are independent, so their variances add: 4 + 4 = 8, and the square root is about 2.83. By hand, use the smaller of n₁ − 1 and n₂ − 1 for df. That is the careful choice.',
       formula: {
-        tex: 't = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\dfrac{s_1^{2}}{n_1} + \\dfrac{s_2^{2}}{n_2}}}, \\qquad df = \\min(n_1 - 1,\\ n_2 - 1)',
+        tex: 't = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\dfrac{s_1^{2}}{n_1} + \\dfrac{s_2^{2}}{n_2}}}',
         note: 'Variances add under the root, one from each sample.',
         parts: [
           { sym: '\\bar{x}_1 - \\bar{x}_2', means: 'the gap between the sample means', tone: 'accent' },
           { sym: 's_i^{2}/n_i', means: 'each sample\'s share of the variance', tone: 'ok' },
-          { sym: '\\min(n_1 - 1, n_2 - 1)', means: 'the conservative df for hand work', tone: 'warn' },
+          { sym: 'df', means: 'by hand, the smaller sample size minus 1', tone: 'warn' },
         ],
       },
     },
     {
       kind: 'concept',
       head: 'Paired data is one sample',
-      body: 'Before-and-after scores on the SAME students are not two independent groups. Subtract to get one list of differences, then run a one-sample t-test on those differences with df = n − 1.',
-      why: 'When the same person appears twice, a high scorer tends to be high in both lists, so the two lists are not independent. Taking each person difference removes that person-to-person variation and leaves one honest list of numbers. A one-sample t on those differences then tests whether the average change is zero.',
+      art: (() => {
+        const X = (v: number) => 34 + (v - 60) * 7.9;
+        const rows: [number, number][] = [[64, 71], [70, 74], [82, 84], [90, 89]];
+        return art('Four students with a before dot and an after dot joined by an arrow. The changes are plus 7, plus 4, plus 2 and minus 1', text(X(64), 36, 'before', { size: 14, fill: AMB }) + text(X(72), 36, 'after', { size: 14, fill: SKY }) + text(364, 36, 'change', { size: 14, fill: EMR }) +
+          rows.map(([a, z], i) => { const y = 66 + i * 42, up = z > a; return line(24, y, 318, y, INK, 1, undefined, 0.3) + arrow(X(a), y, X(z) + (up ? -9 : 9), y, INK, 2.4) + dot(X(a), y, 8, AMB) + dot(X(z), y, 8, SKY) + text(364, y + 6, up ? `+${z - a}` : `−${a - z}`, { size: 18, fill: EMR }); }).join('') + text(W / 2, 236, 'test this one list of changes', { size: 15, fill: EMR }), 'Each row is one student.');
+      })(),
+      body: 'Before and after scores from the SAME students come in pairs. Do not treat them as two groups. Subtract to get one change for each student, then test whether the average change is zero.',
+      why: 'Some students score high both times and some score low both times. That would hide a small change if we compared the two lists as groups. Subtracting removes it, because each student is compared only with themselves. What is left is one list, so use a one-sample t with df = n − 1.',
       compare: {
         cols: [
           { title: 'Two independent samples', lines: ['different people in each group', 'two-sample t', 'SE from both variances'], tone: 'accent' },
@@ -1653,14 +1775,18 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Chi-square adds up surprise',
-      body: 'For counts in categories, compare what you observed with what H0 predicts in every cell. Square each gap, scale it by the expected count, and add. A big total means the table is far from H0; the test is always right-tailed.',
-      why: 'If H0 is true, observed counts should land near the expected counts, so every gap O − E should be small. Gaps are positive or negative, so squaring stops them canceling. Dividing by E makes a gap of 5 matter more where you expect 10 than where you expect 1000. The total is never negative and only large totals are evidence against H0, so the test is right-tailed.',
+      art: (() => {
+        const o = [8, 12, 9, 14, 7, 10], X = (i: number) => 34 + i * 58, Y = (v: number) => 190 - v * 10;
+        return art('Bars for the counts 8, 12, 9, 14, 7 and 10 of the six faces with a dashed line at the expected count of 10', o.map((v, i) => rect(X(i), Y(v), 40, v * 10, SKY, `${SKY}44`, 2.6, 3) + text(X(i) + 20, 176, String(v), { size: 18, fill: SKY }) + text(X(i) + 20, 210, `face ${i + 1}`, { size: 13 }) + (v === 10 ? '' : line(X(i) + 20, Y(10), X(i) + 20, Y(v), ROSE, 5))).join('') + line(20, 190, 386, 190, INK, 2) + line(20, Y(10), 386, Y(10), AMB, 2.8, '7 4') + text(24, Y(10) - 28, 'expected 10', { size: 15, fill: AMB, anchor: 'start' }) + text(384, 28, 'red: how far off', { size: 15, fill: ROSE, anchor: 'end' }), 'Is this just luck, or is the die unfair?');
+      })(),
+      body: 'Roll a die 60 times. A fair one should give about 10 of each face. Compare what you got, O, with what you expected, E. CHI-SQUARE, written χ², adds up how far off every face is.',
+      why: 'Some faces are over 10 and some are under, so we square the gaps to stop them canceling. We divide by E because being off by 5 is a lot when you expect 10, and almost nothing when you expect 1000. Only a big total is evidence against H₀, so we look at the right tail.',
       formula: {
         tex: '\\chi^{2} = \\sum \\frac{(O - E)^{2}}{E}',
-        note: 'One term per cell, all added. Bigger is more evidence against H0.',
+        note: 'One term per cell, all added. Bigger is more evidence against H₀.',
         parts: [
           { sym: 'O', means: 'the observed count in a cell', tone: 'accent' },
-          { sym: 'E', means: 'the count H0 expects there (every E ≥ 5)', tone: 'ok' },
+          { sym: 'E', means: 'the count H₀ expects there (every E ≥ 5)', tone: 'ok' },
           { sym: '(O-E)^{2}/E', means: 'that cell\'s contribution to the total', tone: 'warn' },
         ],
       },
@@ -1668,16 +1794,16 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Expected counts and degrees of freedom',
-      body: 'Goodness-of-fit tests one categorical variable: expected = n × claimed proportion, df = categories − 1. Independence (one sample, two variables) or homogeneity (several groups, one variable) tests a two-way table: expected = row total × column total / grand total, df = (rows − 1)(columns − 1).',
-      why: 'Expected counts assume H0. If two variables are unrelated, every row should split across the columns in the same proportions, so a cell expects its row share times the column total, which is row × column / grand total. Degrees of freedom count how many cells can vary freely once the totals are fixed: with 6 faces and a fixed total, only 5 can be chosen freely.',
+      body: 'Expected counts are what H₀ predicts. For one variable, multiply the total by the claimed proportion. For a two-way table, use row total × column total ÷ grand total. DEGREES OF FREEDOM, or df, tells you which curve to use.',
+      why: 'Degrees of freedom count how many cells can change freely. If 60 rolls fill 6 faces, five counts can be anything, but the last is forced by the total. In a table, the last row and column are forced, so df is (rows − 1) times (columns − 1). One variable is called goodness-of-fit. Two variables test independence, or homogeneity when you compare several groups.',
       table: {
-        head: ['Test', 'Expected count', 'df', 'Critical value (α = 0.05)'],
+        head: ['data', 'df', 'cutoff'],
         rows: [
-          ['goodness-of-fit, 6 faces', 'n × claimed proportion', '6 − 1 = 5', '11.070'],
-          ['independence, 2 × 2 table', 'row × column / total', '(2 − 1)(2 − 1) = 1', '3.841'],
-          ['goodness-of-fit, 3 colors', 'n × claimed proportion', '3 − 1 = 2', '5.991'],
+          ['6 faces of a die', '6 − 1 = 5', '11.070'],
+          ['3 candy colors', '3 − 1 = 2', '5.991'],
+          ['2 × 2 table', '1 × 1 = 1', '3.841'],
         ],
-        note: 'Critical values at α = 0.05: 3.841 (df 1), 5.991 (df 2), 7.815 (df 3), 9.488 (df 4), 11.070 (df 5).',
+        note: 'The cutoff, or critical value, is for α = 0.05. A total above it rejects H₀.',
       },
     },
     {
@@ -1688,9 +1814,9 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         steps: [
           { tex: 'H_0:\\ p_1 = p_2,\\quad H_a:\\ p_1 > p_2', text: 'State the hypotheses about the two true improvement rates. The alternative is one-sided because the question asks whether the drug raises the rate.' },
           { tex: 'n_1\\hat{p}_c = 52.5,\\ n_1(1-\\hat{p}_c) = 47.5\\ \\text{(same for group 2)}', text: 'Plan: a two-proportion z-test. The patients are randomly assigned, and with the pooled rate every group has at least 10 expected improvements and 10 expected non-improvements.' },
-          { tex: '\\hat{p}_c = \\frac{60 + 45}{100 + 100} = 0.525', text: 'Pool all the improvements: 105 successes out of 200 patients. H0 says both groups share one rate, so the pooled estimate is our best guess of it.' },
-          { tex: '\\text{SE} = \\sqrt{0.525(0.475)\\left(\\tfrac{1}{100} + \\tfrac{1}{100}\\right)} \\approx 0.0706', text: 'Put the pooled rate in the standard error, because the SE describes a world where H0 is true. The two (1/n) terms account for both groups.' },
-          { tex: 'z = \\frac{0.60 - 0.45}{0.0706} \\approx 2.12,\\quad P(Z > 2.12) = 0.017', text: 'The 15-point gap is about 2.12 standard errors. Only the upper tail counts, since Ha says greater, and its area is 0.017, below 0.05, so reject H0.' },
+          { tex: '\\hat{p}_c = \\frac{60 + 45}{100 + 100} = 0.525', text: 'Pool all the improvements: 105 successes out of 200 patients. H₀ says both groups share one rate, so the pooled estimate is our best guess of it.' },
+          { tex: '\\text{SE} = \\sqrt{0.525(0.475)\\left(\\tfrac{1}{100} + \\tfrac{1}{100}\\right)} \\approx 0.0706', text: 'Put the pooled rate in the standard error, because the SE describes a world where H₀ is true. The two (1/n) terms account for both groups.' },
+          { tex: 'z = \\frac{0.60 - 0.45}{0.0706} \\approx 2.12,\\quad P(Z > 2.12) = 0.017', text: 'The 15-point gap is about 2.12 standard errors. Only the upper tail counts, since Hₐ says greater, and its area is 0.017, below 0.05, so reject H₀.' },
         ],
         answer: '0.017 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1705,7 +1831,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           { tex: '\\text{SE} = \\sqrt{\\tfrac{10^{2}}{25} + \\tfrac{12^{2}}{36}} = \\sqrt{4 + 4} \\approx 2.83', text: 'Add the two variances of the sample means, s²/n for each class, then take the root. The variances add, but the SDs never do.' },
           { tex: 't = \\frac{78 - 72}{2.83} \\approx 2.12', text: 'The 6-point gap between the sample means divided by the SE tells us it is about 2.12 standard errors from zero.' },
           { tex: 'df = 24:\\ p\\text{-value} \\approx 0.044', text: 'By hand use the conservative df, the smaller of 24 and 35. The two tails of a t curve beyond 2.12 hold about 0.044 in total.' },
-          { tex: '0.044 < 0.05', text: 'The p-value is below α, so reject H0. There is convincing evidence that the two class means differ.' },
+          { tex: '0.044 < 0.05', text: 'The p-value is below α, so reject H₀. There is convincing evidence that the two class means differ.' },
         ],
         answer: '0.044 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1717,10 +1843,10 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       steps: {
         steps: [
           { text: 'Decide the design. The same eight students were measured twice, so each before score has a natural partner. This is paired data, and we work with the list of differences. With only 8 pairs those differences should look roughly normal; assume they do.' },
-          { tex: 'H_0:\\ \\mu_d = 0,\\quad H_a:\\ \\mu_d > 0', text: 'State hypotheses about the mean difference μd. Ha is one-sided because the question asks whether tutoring improved scores, which means after − before is positive.' },
+          { tex: 'H_0:\\ \\mu_d = 0,\\quad H_a:\\ \\mu_d > 0', text: 'State hypotheses about the mean difference μd. Hₐ is one-sided because the question asks whether tutoring improved scores, which means after − before is positive.' },
           { tex: 't = \\frac{3.0}{4/\\sqrt{8}} = \\frac{3.0}{1.41} \\approx 2.12,\\quad df = 7', text: 'Run a one-sample t on the differences. The SE is s_d/√n = 4/2.83 = 1.41, so the mean gain is 2.12 standard errors above 0, with df = n − 1 = 7.' },
-          { tex: 'P(t_{7} > 2.12) \\approx 0.036', text: 'Only the upper tail counts, since Ha says the gain is positive. The area beyond 2.12 on a t curve with 7 df is about 0.036.' },
-          { tex: '0.036 < 0.05', text: 'The p-value is below α, so reject H0. There is convincing evidence that mean scores rose after tutoring. With no control group, we cannot say the tutoring itself caused the rise.' },
+          { tex: 'P(t_{7} > 2.12) \\approx 0.036', text: 'Only the upper tail counts, since Hₐ says the gain is positive. The area beyond 2.12 on a t curve with 7 df is about 0.036.' },
+          { tex: '0.036 < 0.05', text: 'The p-value is below α, so reject H₀. There is convincing evidence that mean scores rose after tutoring. With no control group, we cannot say the tutoring itself caused the rise.' },
         ],
         answer: '0.036 < 0.05:\\ \\text{reject } H_0',
       },
@@ -1728,14 +1854,14 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Is the die fair?',
-      body: 'A die is rolled 60 times: faces 1 to 6 come up 8, 12, 9, 14, 7, 10 times. Is there evidence that the die is unfair?',
+      body: 'A die is rolled 60 times. The faces 1 to 6 come up 8, 12, 9, 14, 7 and 10 times. Is there evidence that the die is unfair?',
       steps: {
         steps: [
-          { tex: 'H_0:\\ \\text{each face has probability } \\tfrac16', text: 'State the hypotheses. H0 says the die is fair with every face at 1/6, and Ha says at least one face has a different probability. A goodness-of-fit test fits because we have one categorical variable.' },
-          { tex: 'E = 60 \\cdot \\tfrac{1}{6} = 10', text: 'Compute expected counts from H0 as n times the claimed proportion: 10 for every face. Each is at least 5, so the chi-square test is allowed.' },
+          { tex: 'H_0:\\ \\text{every face has chance } \\tfrac16', text: 'State the hypotheses. H₀ says the die is fair with every face at 1/6, and Hₐ says at least one face has a different probability. A goodness-of-fit test fits because we have one categorical variable.' },
+          { tex: 'E = 60 \\cdot \\tfrac{1}{6} = 10', text: 'Compute expected counts from H₀ as n times the claimed proportion: 10 for every face. Each is at least 5, so the chi-square test is allowed.' },
           { tex: '(O - E)^{2} = 4,\\ 4,\\ 1,\\ 16,\\ 9,\\ 0', text: 'Subtract expected from observed for each face and square: for example 8 − 10 = −2, which squares to 4. Squaring stops the over and under gaps from canceling.' },
           { tex: '\\chi^{2} = \\tfrac{4 + 4 + 1 + 16 + 9 + 0}{10} = 3.4', text: 'Divide each squared gap by E = 10 and add them all up. Because every E is 10, one division of the total 34 by 10 gives 3.4.' },
-          { tex: 'df = 6 - 1 = 5:\\ 3.4 < 11.070,\\ p \\approx 0.64', text: 'With df = 6 − 1 = 5, the critical value is 11.070. Our total is far below it, and the right-tail p-value is about 0.64, above 0.05, so fail to reject H0.' },
+          { tex: '3.4 < 11.070', text: 'With df = 6 − 1 = 5, the critical value is 11.070. Our total is far below it, and the right-tail p-value is about 0.64, above 0.05, so fail to reject H₀.' },
         ],
         answer: '\\text{fail to reject } H_0',
       },
@@ -1749,8 +1875,8 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         alt: 'A right-skewed chi-square curve with 5 degrees of freedom, shaded to the right of 3.4, with the critical value 11.07 marked',
         title: 'χ² curve with df = 5',
         from: 3.4,
-        marks: [{ at: 3.4, label: 'χ² = 3.4' }, { at: 11.07, label: 'crit 11.07' }],
-        labels: [{ text: 'p ≈ 0.64', at: 8.5 }],
+        marks: [{ at: 3.4, label: 'χ² = 3.4' }, { at: 11.07, label: 'cutoff 11.07' }],
+        labels: [{ text: 'p ≈ 0.64', at: 6, y: 196 }],
         caption: 'Most of the curve lies beyond 3.4: a fair die gives a total this big about 64% of the time.',
       }),
     },
@@ -1760,11 +1886,11 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       body: 'Group A: 30 prefer dogs, 20 prefer cats. Group B: 20 dogs, 30 cats. Is preference associated with group? Use a chi-square test for independence.',
       steps: {
         steps: [
-          { tex: 'H_0:\\ \\text{preference and group are independent}', text: 'State the hypotheses. H0 says group and preference have no association, and Ha says they do. A two-way table of counts calls for a chi-square test of independence.' },
+          { tex: 'H_0:\\ \\text{preference and group are independent}', text: 'State the hypotheses. H₀ says group and preference have no association, and Hₐ says they do. A two-way table of counts calls for a chi-square test of independence.' },
           { tex: 'E = \\frac{50 \\times 50}{100} = 25', text: 'Expected count is row total times column total over grand total. Every row and column total is 50, so every cell expects 25, which is at least 5.' },
           { tex: '\\frac{(30 - 25)^{2}}{25} = 1', text: 'Every cell is off by exactly 5 from its expected 25 (30 and 20 against 25), and each squared gap 25 divided by 25 contributes 1.' },
           { tex: '\\chi^{2} = 1 + 1 + 1 + 1 = 4.0', text: 'Add the four cell contributions to get the chi-square statistic 4.0.' },
-          { tex: 'df = (2-1)(2-1) = 1:\\ 4.0 > 3.841,\\ p \\approx 0.046', text: 'With df = (rows − 1)(columns − 1) = 1, the critical value is 3.841. Our 4.0 is beyond it, and p is about 0.046 < 0.05, so reject H0. Evidence of an association.' },
+          { tex: 'df = (2-1)(2-1) = 1:\\ 4.0 > 3.841,\\ p \\approx 0.046', text: 'With df = (rows − 1)(columns − 1) = 1, the critical value is 3.841. Our 4.0 is beyond it, and p is about 0.046 < 0.05, so reject H₀. Evidence of an association.' },
         ],
         answer: '\\text{reject } H_0:\\ \\text{evidence of an association}',
       },
@@ -1772,7 +1898,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         labels: ['Group A', 'Group B'],
         title: 'Preference by group',
         alt: 'Grouped bars: Group A has 30 dog people and 20 cat people, Group B has 20 dog people and 30 cat people',
-        caption: 'Under H0 every cell would be 25. Each cell is off by 5, contributing 25/25 = 1.',
+        caption: 'Under H₀ every cell would be 25. Each cell is off by 5, contributing 25/25 = 1.',
       }),
       table: {
         head: ['', 'dogs O (E)', 'cats O (E)'],
@@ -1786,7 +1912,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
       body: 'Check the dog/cat result with a two-proportion z-test on “prefers dogs”: p̂A = 0.6 and p̂B = 0.4. Do the two tests agree?',
       steps: {
         steps: [
-          { tex: '\\hat{p}_c = \\tfrac{30 + 20}{50 + 50} = 0.5', text: 'Pool the dog lovers from both groups: 50 out of 100 people. Under H0 the two groups share this one rate.' },
+          { tex: '\\hat{p}_c = \\tfrac{30 + 20}{50 + 50} = 0.5', text: 'Pool the dog lovers from both groups: 50 out of 100 people. Under H₀ the two groups share this one rate.' },
           { tex: '\\text{SE} = \\sqrt{0.5(0.5)\\left(\\tfrac{1}{50} + \\tfrac{1}{50}\\right)} = \\sqrt{0.01} = 0.1', text: 'Use the pooled rate in the standard error. The two groups of 50 contribute 1/50 each, so the quantity under the root is 0.25 × 0.04 = 0.01.' },
           { tex: 'z = \\frac{0.6 - 0.4}{0.1} = 2.0', text: 'The 0.2 gap is 2 standard errors. The two-sided p-value is 2(0.0228) = 0.046, the same as the chi-square p-value.' },
           { tex: 'z^{2} = 4.0 = \\chi^{2}', text: 'Square the z: it equals the chi-square statistic 4.0. For a 2 × 2 table the two tests are algebraically the same test, so they always agree.' },
@@ -1820,7 +1946,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     },
     {
       kind: 'protip',
-      head: 'Expected counts come from H0, not from the data',
+      head: 'Expected counts come from H₀, not from the data',
       body: 'In a two-way table the expected count for a cell is its row total times its column total, divided by the grand total. Write every expected count down and check each one is at least 5 before computing χ². That check is part of the Plan step.',
       formula: {
         tex: 'E = \\frac{(\\text{row total})(\\text{column total})}{\\text{grand total}}',
@@ -1831,14 +1957,14 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         ],
       },
       art: flow(
-        [{ label: 'Observed table', color: SKY }, { label: 'Expected (H0)', color: AMB }, { label: 'Σ (O − E)²/E', color: EMR }, { label: 'Compare to df', color: VIO }],
-        { horizontal: true, title: 'A chi-square test, start to finish', alt: 'Four boxes in a row: observed table, expected from H0, sum of (O minus E) squared over E, compare to the df critical value', caption: 'Counts in, one number out, judged against the right df.' },
+        [{ label: 'Observed table', color: SKY }, { label: 'Expected (H₀)', color: AMB }, { label: 'Σ (O − E)²/E', color: EMR }, { label: 'Compare to df', color: VIO }],
+        { horizontal: true, title: 'A chi-square test, start to finish', alt: 'Four boxes in a row: observed table, expected from H₀, sum of (O minus E) squared over E, compare to the df critical value', caption: 'Counts in, one number out, judged against the right df.' },
       ),
     },
     {
       kind: 'trap',
       head: 'Paired is not two-sample, and percents are not counts',
-      body: 'Before/after on the same people is PAIRED: one sample of differences, not two samples. And a chi-square test runs on COUNTS, never on percentages, dividing by the EXPECTED count in every cell, not the observed one.',
+      body: 'Before and after on the same people is PAIRED, so test the list of changes. And chi-square needs COUNTS, never percents. Divide each squared gap by the expected count, not the observed one.',
       compare: {
         cols: [
           { title: 'Wrong', lines: ['two-sample t on before vs after', 'χ² from percentages', 'dividing by O'], tone: 'bad' },
@@ -1864,16 +1990,17 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Comparing groups, wrapped up',
-      body: 'Two proportions: pool, then z. Two means: t with variances added under the root, conservative df. Paired data: one-sample t on differences. Categories: χ² = Σ(O − E)²/E, right-tailed, df from the number of categories or (rows − 1)(columns − 1).',
+      body: 'Look at the data first. Are they yes or no, measurements, or counts in groups? Are the two lists separate people, or the same people twice? The answers pick the test.',
       table: {
-        head: ['Test', 'Statistic', 'df'],
+        head: ['your data', 'test', 'df'],
         rows: [
-          ['two proportions', 'z with pooled p̂c', 'normal'],
-          ['two means', 't = (x̄1 − x̄2)/√(s1²/n1 + s2²/n2)', 'min(n1 − 1, n2 − 1)'],
-          ['paired', 't = d̄/(sd/√n)', 'n − 1'],
-          ['goodness-of-fit', 'χ² = Σ(O − E)²/E', 'categories − 1'],
-          ['independence', 'χ² = Σ(O − E)²/E', '(rows − 1)(columns − 1)'],
+          ['two rates', 'pool, then z', 'none'],
+          ['two averages', 'two-sample t', 'smaller n − 1'],
+          ['same people twice', 'paired t', 'pairs − 1'],
+          ['one list of counts', 'χ²', 'groups − 1'],
+          ['two-way table', 'χ²', '(r − 1)(c − 1)'],
         ],
+        note: 'r is the number of rows and c is the number of columns.',
       },
     },
   ],
@@ -1883,7 +2010,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Is the slope real?',
-      body: 'Twenty students reported study hours and exam scores, and the least-squares line is ŷ = 12.5 + 2.40x. A different twenty students would give a slightly different slope. Today you will test whether the true slope could be zero, build an interval for it, and write the answer the way the free-response graders want.',
+      body: 'Twenty students gave their study hours and exam scores. The line through the dots goes up 2.40 points per hour. But could the true slope be zero, with this one just luck? Today you will test it.',
       art: scatterLine(
         [{ x: 2, y: 19 }, { x: 4, y: 19 }, { x: 4, y: 18 }, { x: 4, y: 22 }, { x: 4, y: 24 }, { x: 4, y: 27 }, { x: 5, y: 24 }, { x: 5, y: 27 }, { x: 5, y: 22 }, { x: 5, y: 29 }, { x: 5, y: 32 }, { x: 5, y: 20 }, { x: 5, y: 23 }, { x: 6, y: 23 }, { x: 6, y: 26 }, { x: 6, y: 19 }, { x: 6, y: 33 }, { x: 6, y: 25 }, { x: 7, y: 27 }, { x: 10, y: 40 }],
         2.4,
@@ -1896,17 +2023,21 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           xLabel: 'hours',
           yLabel: 'score',
           lineLabel: { text: 'ŷ = 12.5 + 2.40x', x: 0.6, y: 44 },
-          caption: 'The sample slope is 2.40 points per hour. The question is whether the population slope β is 0.',
+          caption: 'The dots scatter a lot. Is the slope more than luck?',
         },
       ),
     },
     {
       kind: 'concept',
       head: 'The model and the sample line',
-      body: 'The population follows μy = α + βx: for each x, the mean response sits on a line with true slope β. The sample line ŷ = a + bx estimates it. b is our estimate of β, and SEb says how much b would wander from sample to sample.',
-      why: 'Real data scatter around a line, so we imagine the mean score for each number of hours lies exactly on a true line with slope β. Our 20 students give a sample line that lands near that line but not on it. The slope b is one draw from a sampling distribution centered at β, and SEb measures how far b typically lands from β.',
+      art: (() => {
+        const L = (m: number, c: string, w: number, d?: string) => line(48, 128 + m * 152, 352, 128 - m * 152, c, w, d);
+        return art('A solid line for the true relationship with several dashed lines near it, each from a different sample, some steeper and some flatter', line(36, 220, 384, 220, INK, 2) + line(36, 220, 36, 26, INK, 2) + L(0.24, INK, 1.8, '4 5') + L(0.32, INK, 1.8, '4 5') + L(0.6, INK, 1.8, '4 5') + L(0.53, AMB, 3, '8 4') + L(0.44, SKY, 4) + text(376, 162, 'true line, slope β', { size: 16, fill: SKY, anchor: 'end' }) + text(376, 184, 'our sample, slope b', { size: 16, fill: AMB, anchor: 'end' }) + text(376, 206, 'other samples', { size: 15, anchor: 'end' }) + text(384, 240, 'hours', { size: 14, anchor: 'end' }) + text(46, 38, 'score', { size: 14, anchor: 'start' }), 'Every sample gives its own line, close to the true one.');
+      })(),
+      body: 'There is a TRUE line for all students, with slope β (beta). We never see it. Our 20 students give a sample line with slope b, which lands near it. The standard error of b says how near to expect.',
+      why: 'Twenty other students would give a slightly different line. If we could repeat the study many times, the slopes would pile up around the true slope β. The standard error of b, written SE_b, is the spread of that pile. So it tells us how far our slope is likely to be from the truth.',
       formula: {
-        tex: '\\mu_y = \\alpha + \\beta x \\qquad\\longrightarrow\\qquad \\hat{y} = a + bx',
+        tex: '\\begin{gathered} \\text{true: } \\mu_y = \\alpha + \\beta x \\\\[4pt] \\text{sample: } \\hat{y} = a + bx \\end{gathered}',
         note: 'Greek letters for the population, Latin letters for the sample.',
         parts: [
           { sym: '\\beta', means: 'the true slope, fixed and unknown', tone: 'accent' },
@@ -1918,38 +2049,42 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Reading computer output',
-      body: 'The Coef column holds a (the Constant row) and b (the x-variable row). SE Coef beside b is SEb. S is the standard deviation of the residuals, and R-Sq is r². The equation is ŷ = 12.5 + 2.40(hours).',
-      why: 'Software prints its numbers in a fixed layout, so the same few spots answer every question. The Constant row gives the intercept a, the variable row gives the slope b, and SE Coef beside it is SEb. T is Coef divided by SE Coef, so you can check it: 2.40/0.60 = 4.00. S measures the typical miss of a prediction, in the units of y.',
+      body: 'Find the row named after your x variable, Hours. Coef is the slope b. SE Coef is its standard error. T is the slope divided by that. The Constant row holds the intercept, so the line is ŷ = 12.5 + 2.40x.',
+      why: 'Software always prints the same layout, so learn it once. You can check it: 2.40 ÷ 0.60 = 4.00, which is T. The P column is the p-value for testing whether the slope is 0. S is the typical size of a miss, in points. The number labeled R-Sq is r², the share of the variation that the line explains.',
       table: {
         head: ['Predictor', 'Coef', 'SE Coef', 'T', 'P'],
         rows: [['Constant', '12.5', '3.2', '3.91', '0.001'], ['Hours', '2.40', '0.60', '4.00', '0.001']],
         mark: 1,
-        note: 'S = 4.1, R-Sq = 47.1%, n = 20. The Hours row is the slope: b = 2.40, SEb = 0.60.',
+        note: 'S = 4.1 and R-Sq = 47.1% are printed below the table. Here n = 20.',
       },
     },
     {
       kind: 'concept',
       head: 'Conditions: LINER',
-      body: 'Linear pattern in the scatterplot, Independent observations, Normal residuals, Equal spread of residuals across x, Random sample. Check the scatterplot for the L and the residual plot for the N and the E.',
-      why: 'The t procedures assume the points scatter around a line in the same way at every x. A curved pattern means the line is the wrong model, and a fan shape means the SE is wrong for some x values. Skewed residuals matter for small n, and non-independent observations make the SE too small. Each condition protects the SE and the p-value.',
+      body: 'Before you trust the p-value, check five things. Their first letters spell LINER. Most of them you can see in a residual plot, which shows how far each dot is from the line.',
+      why: 'If the pattern curves, a line is the wrong model. If the dots fan out, the standard error is wrong for some x values. If observations affect each other, the standard error comes out too small. Each check protects the standard error, and the p-value is built from it.',
       table: {
-        head: ['Letter', 'Condition', 'Where to look'],
+        head: ['', 'condition', 'where to look'],
         rows: [
-          ['L', 'Linear relationship', 'scatterplot, residual plot has no curve'],
-          ['I', 'Independent observations', 'design; 10% condition if sampling'],
-          ['N', 'Normal residuals', 'histogram or dotplot of residuals'],
-          ['E', 'Equal SD of residuals for every x', 'residual plot has no fan shape'],
-          ['R', 'Random sample or assignment', 'the problem statement'],
+          ['L', 'linear pattern', 'no curve in the plot'],
+          ['I', 'independent', 'how data were collected'],
+          ['N', 'normal residuals', 'dot plot of residuals'],
+          ['E', 'equal spread', 'no fan shape'],
+          ['R', 'random', 'the problem says so'],
         ],
       },
     },
     {
       kind: 'concept',
       head: 'Interval and test for the slope',
-      body: 'The slope gets the usual recipe: estimate ± t* × SE, with df = n − 2 because two parameters were estimated. The test of H0: β = 0 asks whether there is any linear relationship at all; its statistic is b divided by SEb.',
-      why: 'A slope of 0 means y does not change with x on average, so H0: β = 0 says there is no linear relationship. Dividing b by SEb counts how many standard errors the slope is from 0, the same pattern as other t tests. We spend two degrees of freedom because the line has two estimated numbers, the intercept and the slope, so df = n − 2.',
+      art: (() => {
+        const X = (v: number) => 46 + v * 80;
+        return art('A number line from 0 to 4 with the interval from 1.14 to 3.66 drawn above it, the slope 2.40 in the middle, and 0 marked outside the interval', line(24, 158, 386, 158, INK, 2.4) + [0, 1, 2, 3, 4].map((v) => line(X(v), 152, X(v), 164, INK, 2) + text(X(v), 184, String(v), { size: 15, fill: v ? INK : ROSE })).join('') + line(X(1.14), 112, X(3.66), 112, SKY, 7) + line(X(1.14), 98, X(1.14), 126, SKY, 4) + line(X(3.66), 98, X(3.66), 126, SKY, 4) + dot(X(2.4), 112, 10, AMB) + text(X(2.4), 84, 'slope 2.40', { size: 17, fill: AMB }) + text(X(1.14), 84, '1.14', { size: 16, fill: SKY }) + text(X(3.66), 84, '3.66', { size: 16, fill: SKY }) + dot(X(0), 158, 8, ROSE) + text(24, 212, '0 = no relationship', { size: 15, fill: ROSE, anchor: 'start' }), 'Zero is outside the interval.');
+      })(),
+      body: 'A slope of 0 would mean hours tell us nothing about scores. Our slope is 2.40, and the interval around it runs from 1.14 to 3.66. Zero is not inside, so we have good evidence of a real relationship.',
+      why: 'The recipe is the same as before: estimate plus or minus t* times the standard error. For the test, divide b by its standard error to count the steps from 0. We use df = n − 2 because the line needed two estimates, the intercept and the slope.',
       formula: {
-        tex: 'b \\pm t^{*}\\,SE_b, \\qquad t = \\frac{b - 0}{SE_b}, \\qquad df = n - 2',
+        tex: '\\begin{gathered} b \\pm t^{*}\\,SE_b \\\\[4pt] t = \\dfrac{b}{SE_b}, \\quad df = n - 2 \\end{gathered}',
         note: 'Most output prints this t and its two-sided p-value in the slope row.',
         parts: [
           { sym: 't^{*} SE_b', means: 'the margin of error for the slope', tone: 'accent' },
@@ -1961,7 +2096,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Four steps on the free-response',
-      body: 'Every inference question is answered the same way. State the parameter and the hypotheses (or the interval you will build). Plan the procedure and check the conditions. Do the calculation: statistic, df, p-value. Conclude in context at α.',
+      body: 'STATE what you are testing. PLAN: name the test and check the conditions. DO the calculation. CONCLUDE in the words of the problem. Each step earns its own points.',
       why: 'Graders award points for each part of an argument: a named parameter, a justified method, a correct calculation, and a conclusion tied to the question. A correct number without conditions or context shows only a piece of the reasoning. Following the same four steps every time makes sure no point is left behind and stops you forgetting a condition under pressure.',
       art: flow(
         [
@@ -1976,7 +2111,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'Start simple: write the line, read the slope',
-      body: 'The output gives ŷ = 12.5 + 2.40(hours). How do you read the slope, the intercept and r² in the context of study hours and exam score?',
+      body: 'For study hours x and exam score y, the output gives a constant of 12.5, a slope of 2.40 and r² of 47.1%. What does each number say?',
       steps: {
         steps: [
           { tex: '\\hat{y} = 12.5 + 2.40x', text: 'Read the Coef column: the Constant row is the intercept a = 12.5 and the Hours row is the slope b = 2.40. The line is ŷ = a + bx.' },
@@ -1984,20 +2119,20 @@ export const STAT_SLIDES_U08_14: SlideBank = {
           { tex: '\\hat{y}(0) = 12.5', text: 'The intercept is the predicted score at 0 hours. Treat it with care: the data run from 2 to 10 hours, so 0 hours is outside the data and is only the starting point of the line.' },
           { tex: 'r^{2} = 0.471', text: 'Read r² as a share: about 47% of the variation in exam scores is explained by the linear relationship with hours. The other 53% comes from other things.' },
         ],
-        answer: '\\hat{y} = 12.5 + 2.40x',
+        answer: '\\hat{y} = 12.5 + 2.40x;\\ \\text{each hour goes with } 2.40 \\text{ more points}',
       },
     },
     {
       kind: 'example',
       head: 'Test the slope',
-      body: 'Is there a linear relationship between hours and score? Use the output: b = 2.40, SEb = 0.60, n = 20. Test H0: β = 0 at α = 0.05.',
+      body: 'Is there a linear relationship between hours and score? The slope is 2.40, its standard error is 0.60, and n = 20. Test whether the true slope is 0, at α = 0.05.',
       steps: {
         steps: [
-          { tex: 'H_0:\\ \\beta = 0,\\quad H_a:\\ \\beta \\ne 0', text: 'State the hypotheses about the true slope β. H0 says hours tell us nothing about score on average. The question asks for any linear relationship, so Ha is two-sided.' },
+          { tex: 'H_0:\\ \\beta = 0,\\quad H_a:\\ \\beta \\ne 0', text: 'State the hypotheses about the true slope β. H₀ says hours tell us nothing about score on average. The question asks for any linear relationship, so Hₐ is two-sided.' },
           { text: 'Plan and check LINER: a linear pattern in the scatterplot, independent students, no curve or fan in the residual plot, roughly normal residuals, and a random sample. Assume these hold here.' },
-          { tex: 't = \\frac{2.40 - 0}{0.60} = 4.0,\\quad df = 20 - 2 = 18', text: 'Divide the slope by its standard error: it is 4 standard errors from 0. Two coefficients were estimated, so df = n − 2 = 18.' },
+          { tex: 't = \\frac{2.40 - 0}{0.60} = 4.0', text: 'Divide the slope by its standard error: it is 4 standard errors from 0. Two coefficients were estimated, so df = n − 2 = 18.' },
           { tex: 'p\\text{-value} \\approx 0.001', text: 'On a t curve with 18 df, the area in both tails beyond ±4.0 is about 0.001, matching the P column in the output.' },
-          { tex: '0.001 < 0.05', text: 'The p-value is below α, so reject H0. There is convincing evidence of a linear relationship between hours studied and exam score.' },
+          { tex: '0.001 < 0.05', text: 'The p-value is below α, so reject H₀. There is convincing evidence of a linear relationship between hours studied and exam score.' },
         ],
         answer: '0.001 < 0.05:\\ \\text{reject } H_0',
       },
@@ -2015,7 +2150,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'example',
       head: 'A 95% interval for the slope',
-      body: 'Build a 95% confidence interval for the true slope β, using b = 2.40, SEb = 0.60 and n = 20.',
+      body: 'Build a 95% confidence interval for the true slope β, using b = 2.40, SE_b = 0.60 and n = 20.',
       steps: {
         steps: [
           { text: 'The same LINER conditions as for the test must hold before we build the interval. Assume the scatterplot and residual plot look fine for these 20 students.' },
@@ -2034,14 +2169,14 @@ export const STAT_SLIDES_U08_14: SlideBank = {
         steps: [
           { tex: 'H_0:\\ \\beta = 0', text: 'The null value of the slope is 0, so ask whether 0 sits inside the 95% interval. Only values inside are plausible at the 5% level.' },
           { tex: '0 \\notin (1.14,\\ 3.66)', text: 'Every value in the interval is positive and 0 lies to the left of it. So 0 is not a plausible slope.' },
-          { tex: '\\text{reject } H_0 \\text{ at } \\alpha = 0.05', text: 'A 95% interval and a two-sided test at α = 0.05 give the same verdict, so we reject H0. This matches the t-test with p ≈ 0.001.' },
+          { tex: '\\text{reject } H_0 \\text{ at } \\alpha = 0.05', text: 'A 95% interval and a two-sided test at α = 0.05 give the same verdict, so we reject H₀. This matches the t-test with p ≈ 0.001.' },
         ],
         answer: '\\text{reject } H_0:\\ \\beta = 0',
       },
       compare: {
         cols: [
-          { title: 't-test', tex: 't = 4.0,\\ p \\approx 0.001', lines: ['reject H0: β = 0'], tone: 'accent' },
-          { title: '95% interval', tex: '(1.14,\\ 3.66)', lines: ['0 is outside', 'reject H0: β = 0'], tone: 'ok' },
+          { title: 't-test', tex: 't = 4.0,\\ p \\approx 0.001', lines: ['reject H₀: β = 0'], tone: 'accent' },
+          { title: '95% interval', tex: '(1.14,\\ 3.66)', lines: ['0 is outside', 'reject H₀: β = 0'], tone: 'ok' },
         ],
         note: 'We are 95% confident the true slope is between 1.14 and 3.66 points per hour.',
       },
@@ -2111,7 +2246,7 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'trap',
       head: 'The slope test uses n − 2',
-      body: 'A one-sample t uses df = n − 1. Regression estimates two things, the intercept and the slope, so the slope test and interval use df = n − 2. With n = 20 that is 18, and t* = 2.101, not the 2.093 of df = 19.',
+      body: 'For the mean of one sample, df is n − 1. A line needs two estimates, the intercept and the slope, so df is n − 2. With 20 students that is 18, not 19.',
       formula: {
         tex: 'df = n - 2',
         note: 'Two coefficients estimated, two degrees of freedom spent.',
@@ -2143,16 +2278,16 @@ export const STAT_SLIDES_U08_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Regression inference, wrapped up',
-      body: 'Read a, b and SEb off the output; the line is ŷ = a + bx. Check LINER. Test H0: β = 0 with t = b/SEb and df = n − 2; build b ± t*SEb. Interpret slope, r² and p-values in context with "associated with", and answer every free-response in four steps.',
+      body: 'Read the slope and its standard error from the output. Divide to get t. If the slope is many standard errors from 0, you have strong evidence of a relationship. Say "associated with", never "causes".',
       table: {
-        head: ['Want', 'Use', 'df'],
+        head: ['you want', 'use'],
         rows: [
-          ['the line', 'ŷ = a + bx from the Coef column', ''],
-          ['test of slope', 't = b/SEb, two-sided p-value', 'n − 2'],
-          ['interval for slope', 'b ± t*·SEb', 'n − 2'],
-          ['a residual', 'actual − predicted', ''],
+          ['the line', 'Coef column'],
+          ['to test the slope', 't = b ÷ SE_b'],
+          ['an interval', 'b ± t* × SE_b'],
+          ['df for both', 'n − 2'],
         ],
-        note: 'State, Plan, Do, Conclude. Every time.',
+        note: 'State, Plan, Do, Conclude.',
       },
     },
   ],

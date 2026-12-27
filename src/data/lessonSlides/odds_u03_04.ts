@@ -1,5 +1,5 @@
 import type { LessonSlide, SlideArt, SlideBank } from './types';
-import { AMB, EMR, INK, ROSE, SKY, VIO, W, art, axes, bars, brace, dot, draws, fades, flow, fractionBar, line, pie, rect, tape, text } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, art, axes, bars, brace, dot, draws, fades, flow, fractionBar, line, pie, rect, text } from '../slideArt';
 
 // Sports Odds slide decks, units 03 and 04: the three odds formats, and the
 // margin that makes a market's implied probabilities add to more than 100%.
@@ -36,20 +36,23 @@ function stack(o: {
   const X = (v: number) => x0 + (v / o.max) * wTot;
   let b = title(o.title);
   o.rows.forEach((r, i) => {
-    const y = o.rows.length === 1 ? 96 : 64 + i * 96;
-    if (r.label) b += text(x0, y - 10, r.label, { size: 12, anchor: 'start' });
+    const y = o.rows.length === 1 ? 88 : 64 + i * 96;
+    if (r.label) b += text(x0, y - 10, r.label, { size: 13, anchor: 'start' });
     let acc = 0;
     r.segs.forEach((s, k) => {
       b += fades(rect(X(acc), y, X(acc + s.v) - X(acc), 40, s.color, `${s.color}33`, 2.2, 4), 0.15 * k);
-      if (s.label) b += text((X(acc) + X(acc + s.v)) / 2, y + 25, s.label, { size: 12, fill: s.color });
+      // with a 100% line across the bar, the names go above it, clear of the line
+      if (s.label) b += text((X(acc) + X(acc + s.v)) / 2, o.mark ? y - 10 : y + 25, s.label, { size: 13, fill: s.color });
       acc += s.v;
     });
-    if (r.brace) b += brace(x0, X(acc), y + 52, r.brace, INK, 12);
+    if (o.mark) {
+      const m = X(o.mark.at);
+      b += fades(rect(m, y, X(acc) - m, 40, ROSE, ROSE, 2.2, 2), 0.5);
+      b += line(m, y - 4, m, y + 58, INK, 2, '5 4') + text(m - 6, y + 58, '100%', { size: 13, anchor: 'end' });
+      b += line((m + X(acc)) / 2, y + 44, (m + X(acc)) / 2, y + 66, ROSE, 2) + text(396, y + 80, o.mark.label, { size: 13, fill: ROSE, anchor: 'end' });
+    }
+    if (r.brace) b += brace(x0, X(acc), y + (o.mark ? 100 : 52), r.brace, INK, 13);
   });
-  if (o.mark) {
-    b += line(X(o.mark.at), 44, X(o.mark.at), 232, ROSE, 2, '5 4');
-    b += text(X(o.mark.at), 250, o.mark.label, { size: 12, fill: ROSE });
-  }
   return art(o.alt, b, o.caption);
 }
 
@@ -72,6 +75,20 @@ function probLine(o: { title: string; marks: { at: number; label: string; color:
     b += text(X(m.at), top, m.label, { size: 12, fill: m.color });
   });
   return art(o.alt, b, o.caption);
+}
+
+/** Fractional odds as one strip of boxes: the stake first, then the profit. */
+function unitStrip(stake: number, profit: number, share: string, alt: string, caption: string): SlideArt {
+  const n = stake + profit, bw = Math.min(56, 320 / n), x0 = (W - n * bw) / 2, y = 92;
+  let b = title(`Fractional odds ${profit}/${stake}`);
+  for (let i = 0; i < n; i++) {
+    const on = i < stake, col = on ? SKY : EMR;
+    b += fades(rect(x0 + i * bw + 1.5, y, bw - 3, 48, col, `${col}${on ? '77' : '22'}`, 2.4, 4), 0.06 * i) + text(x0 + (i + 0.5) * bw, y + 30, '1', { size: 16 });
+  }
+  b += text(x0 + (stake * bw) / 2, y - 14, `stake ${stake}`, { size: 14, fill: SKY }) + text(x0 + ((stake + n) * bw) / 2, y - 14, `profit ${profit}`, { size: 14, fill: EMR });
+  b += brace(x0 + 2, x0 + n * bw - 2, y + 64, `total return ${n}`, INK, 14);
+  b += text(W / 2, 214, share, { size: 15, fill: SKY });
+  return art(alt, b, caption);
 }
 
 /** Upright bars with the value written on top of each one. */
@@ -124,10 +141,7 @@ const decimalReturnFig = stack({
   caption: 'The decimal number is the whole bar: the stake and the profit together.',
 });
 
-const fractionTapeFig = tape(
-  [{ label: 'profit 5', boxes: 5, color: EMR }, { label: 'stake 2', boxes: 2, color: SKY }],
-  { title: 'Fractional odds 5/2', total: '7 boxes in all: 2 of 7 are stake', alt: 'A tape diagram with five profit boxes above two stake boxes for fractional odds of 5/2', caption: 'Implied probability = stake boxes ÷ all boxes = 2 ÷ 7.' },
-);
+const fractionTapeFig = unitStrip(2, 5, 'stake ÷ return = 2 ÷ 7 ≈ 28.6%', 'A strip of seven equal boxes for fractional odds of 5/2: two stake boxes, then five profit boxes', 'Each box is 1 point. Two of the seven boxes are the stake.');
 
 const moneylineFig = stack({
   title: 'Minus line and plus line',
@@ -147,7 +161,7 @@ const favoriteFig = probLine({
     { at: 0.667, label: 'Comets 1.50: 66.7%', color: SKY },
   ],
   alt: 'A probability line from 0 to 100 percent with the Falcons at 38.5 percent and the Comets at 66.7 percent',
-  caption: 'The favorite sits further right. The two add to more than 100%, which unit 4 explains.',
+  caption: 'The favorite sits further right. The two add to more than 100%; the next lesson says why.',
 });
 
 const decimalLineFig = probLine({
@@ -161,10 +175,7 @@ const decimalLineFig = probLine({
   caption: '1 ÷ 5.00 = 20%, 1 ÷ 2.50 = 40%, 1 ÷ 1.25 = 80%.',
 });
 
-const threeToOneFig = tape(
-  [{ label: 'profit 3', boxes: 3, color: EMR }, { label: 'stake 1', boxes: 1, color: SKY }],
-  { title: 'Fractional odds 3/1', total: '4 boxes: 1 of 4 is stake', alt: 'A tape diagram with three profit boxes above one stake box for fractional odds of 3/1', caption: 'One box in four is stake, so the implied probability is 25%.' },
-);
+const threeToOneFig = unitStrip(1, 3, 'stake ÷ return = 1 ÷ 4 = 25%', 'A strip of four equal boxes for fractional odds of 3/1: one stake box, then three profit boxes', 'Each box is 1 point. One box in four is the stake.');
 
 const minus150Fig = stack({
   title: 'Moneyline −150',
@@ -215,13 +226,13 @@ const ODDS_3: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'One game, three ways to write the odds',
-    body: 'The Comets play the Falcons. One board lists the Comets at 1.50, another at 1/2, a third at −200. All three say the same thing. In this unit you will read each format, turn it into an implied probability, and work out the return and the profit of a stake counted in points.',
+    body: 'Odds of 1.50, 1/2 and −200 all say the same thing about the Comets. In this unit you will read each format and turn it into an implied probability: the chance of winning that the odds suggest. Stakes are counted in points.',
     art: threeFormatsFig,
   },
   {
     kind: 'concept',
     head: 'Decimal odds: the total returned per point',
-    body: 'Decimal odds give the total returned for each point staked, with the stake included. At 2.50, a winning 1-point stake returns 2.50 points: the 1 point back plus 1.50 profit. The implied probability is 1 divided by the decimal odds, so 2.50 implies 1 ÷ 2.50 = 0.40, or 40%.',
+    body: 'Decimal odds are what comes back for each point staked. At 2.50, a winning 1-point stake returns 2.50 points: your 1 point plus 1.50 profit. The implied probability is 1 ÷ 2.50 = 0.40, or 40%.',
     why: 'Suppose the listing were exactly fair, so staking 1 point again and again breaks even. With probability p you get d points back, so on average you get p × d back. Breaking even means p × d equals the 1 point staked, which forces p = 1 ÷ d.',
     formula: {
       tex: R`p = \frac{1}{d}`,
@@ -237,7 +248,7 @@ const ODDS_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Fractional odds: profit over stake',
-    body: 'Fractional odds a/b give the profit a on a stake of b. At 5/2, a winning 2-point stake makes 5 points of profit and returns 7 points in total. The implied probability is the stake over the total return: b ÷ (a + b) = 2 ÷ 7, about 28.6%.',
+    body: 'Fractional odds are profit over stake. At 5/2, a winning 2-point stake makes 5 points of profit, so 7 points come back in total. The implied probability is the stake over the total return: 2 ÷ 7, about 28.6%.',
     why: 'Fair odds balance the two sides of the exchange. You gain a with probability p and lose b with probability 1 − p. Setting p × a equal to (1 − p) × b and solving gives p = b ÷ (a + b), which is the stake part of the whole return.',
     formula: {
       tex: R`p = \frac{b}{a + b}`,
@@ -254,7 +265,7 @@ const ODDS_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Moneyline odds: built around 100',
-    body: 'A minus line −n means stake n to win 100. At −150 you stake 150 to make 100 profit. A plus line +n means stake 100 to win n. At +200 you stake 100 to make 200 profit. Either way, implied probability = stake ÷ (stake + profit).',
+    body: 'A minus line tells you the stake that wins 100: at −150, stake 150. A plus line tells you what a stake of 100 wins: at +200, win 200. Either way, the implied probability is stake ÷ (stake + profit).',
     why: 'Both lines are the fractional idea with one number fixed at 100. A minus line fixes the profit at 100 and tells you the stake. A plus line fixes the stake at 100 and tells you the profit. In both, the probability is the stake as a share of the total return.',
     formula: {
       tex: R`p_{-n} = \frac{n}{n + 100} \qquad p_{+n} = \frac{100}{n + 100}`,
@@ -271,7 +282,7 @@ const ODDS_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Which team is the favorite?',
-    body: 'The favorite is the team with the highest implied probability. In decimal odds it has the smallest number. In fractional odds it has the smallest fraction. On a moneyline it has the minus sign. The Comets at 1.50 imply 66.7%, and the Falcons at 2.60 imply 38.5%, so the Comets are the favorite.',
+    body: 'The favorite is the team with the highest implied probability. The Comets at 1.50 imply 66.7%. The Falcons at 2.60 imply 38.5%. So the Comets are the favorite. Smaller decimal odds mean a bigger chance.',
     why: 'Odds are a price for a result. A likely result pays little because it happens often, and an unlikely result has to pay more to balance how rarely it happens. So a small payout and a high implied probability always go together, whichever format the board uses.',
     table: {
       head: ['Format', 'Favorite looks like', 'Comets', 'Falcons'],
@@ -408,7 +419,7 @@ const ODDS_3: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Return is not profit, and big is not best',
-    body: 'At decimal odds 1.50, a winning 10-point stake returns 15 points, but the profit is only 5. Mixing up the two is the most common mistake. Also, a bigger number on the board does not mean a stronger team. Bigger odds mean a smaller implied probability.',
+    body: 'At decimal odds 1.50, a winning 10-point stake returns 15 points, but the profit is only 5. Also, a bigger number on the board does not mean a stronger team. Bigger odds mean a smaller implied probability.',
     compare: {
       cols: [
         { title: 'Return', tex: R`10 \times 1.50 = 15`, lines: ['Everything that comes back', 'Includes the stake'], tone: 'accent' },
@@ -437,12 +448,12 @@ const ODDS_3: LessonSlide[] = [
     head: 'Three formats, one idea',
     body: 'Every format describes the same exchange: a stake, a profit, and the return that is their sum. Implied probability is always the stake as a share of the return. Return includes the stake, and profit does not.',
     table: {
-      head: ['Format', 'Example', 'It means', 'Implied probability'],
+      head: ['Odds', 'Stake', 'Profit', 'Implied'],
       rows: [
-        ['Decimal', '2.50', '1 point returns 2.50', '1 ÷ 2.50 = 40%'],
-        ['Fractional', '3/2', 'stake 2, profit 3', '2 ÷ 5 = 40%'],
-        ['Minus line', '−150', 'stake 150, profit 100', '150 ÷ 250 = 60%'],
-        ['Plus line', '+150', 'stake 100, profit 150', '100 ÷ 250 = 40%'],
+        ['2.50', '1', '1.50', '1 ÷ 2.50 = 40%'],
+        ['3/2', '2', '3', '2 ÷ 5 = 40%'],
+        ['−150', '150', '100', '150 ÷ 250 = 60%'],
+        ['+150', '100', '150', '100 ÷ 250 = 40%'],
       ],
       note: 'The decimal 2.50, the fraction 3/2 and the line +150 are the same listing.',
     },
@@ -453,9 +464,9 @@ const ODDS_3: LessonSlide[] = [
 
 const evenGameFig = stack({
   title: 'An even game, both teams listed at 1.90',
-  rows: [{ segs: [{ v: 52.6, label: 'Comets 52.6%', color: SKY }, { v: 52.6, label: 'Falcons 52.6%', color: AMB }] }],
+  rows: [{ segs: [{ v: 52.6, label: 'Comets 52.6%', color: SKY }, { v: 52.6, label: 'Falcons 52.6%', color: AMB }], brace: 'together: about 105.3%' }],
   max: 112,
-  mark: { at: 100, label: '100%' },
+  mark: { at: 100, label: 'margin' },
   alt: 'A bar made of two pieces of 52.6 percent each, running past a dashed line at 100 percent',
   caption: 'Two chances that can only total 100% are listed as 105.3%. The extra is the margin.',
 });
@@ -472,22 +483,14 @@ const marketBoardFig = board({
   caption: 'Find the implied probability of every outcome, then add them all.',
 });
 
-const marginSliverFig = (() => {
-  const x0 = 40, max = 112, wTot = 320, y = 96;
-  const X = (v: number) => x0 + (v / max) * wTot;
-  let b = title('Sum 102.5%: the part past 100% is the margin');
-  b += fades(rect(X(0), y, X(62.5) - X(0), 40, SKY, `${SKY}33`, 2.2, 4), 0.1);
-  b += text(X(31.25), y + 25, 'Comets 62.5%', { size: 12, fill: SKY });
-  b += fades(rect(X(62.5), y, X(100) - X(62.5), 40, AMB, `${AMB}33`, 2.2, 4), 0.25);
-  b += text(X(81.25), y + 25, 'Falcons 40%', { size: 12, fill: AMB });
-  b += fades(rect(X(100), y, X(102.5) - X(100), 40, ROSE, ROSE, 2.2, 2), 0.5);
-  b += line(X(100), 56, X(100), 176, ROSE, 2, '5 4');
-  b += text(X(100), 50, '100%', { size: 12, fill: ROSE });
-  b += brace(X(0), X(102.5), 190, 'the two implied probabilities, end to end', INK, 12);
-  b += text(X(101.3), 236, 'margin 2.5%', { size: 12, fill: ROSE, anchor: 'end' });
-  b += line(X(101.3), 140, X(101.3), 222, ROSE, 1.6, '2 3');
-  return art('A bar of 62.5 percent for the Comets and 40 percent for the Falcons. It ends a little past a dashed line at 100 percent, and the extra sliver is labelled margin 2.5 percent', b, 'Margin = sum of implied probabilities − 100%.');
-})();
+const marginSliverFig = stack({
+  title: 'Sum 102.5%: the part past 100% is the margin',
+  rows: [{ segs: [{ v: 62.5, label: 'Comets 62.5%', color: SKY }, { v: 40, label: 'Falcons 40%', color: AMB }], brace: '62.5% + 40% = 102.5%' }],
+  max: 112,
+  mark: { at: 100, label: 'margin 2.5%' },
+  alt: 'A bar of 62.5 percent for the Comets and 40 percent for the Falcons. It ends a little past a dashed line at 100 percent, and the extra sliver is labelled margin 2.5 percent',
+  caption: 'Margin = sum of implied probabilities − 100%.',
+});
 
 const removeMarginFig = vbars({
   title: 'Listed shares shrink to fair shares',
@@ -517,16 +520,16 @@ const marginEightyFig = stack({
   title: 'Rockets 1.25, Owls 4.00',
   rows: [{ segs: [{ v: 80, label: 'Rockets 80%', color: SKY }, { v: 25, label: 'Owls 25%', color: AMB }], brace: 'sum 105%' }],
   max: 112,
-  mark: { at: 100, label: '100% line' },
+  mark: { at: 100, label: 'margin 5%' },
   alt: 'A bar of 80 percent for the Rockets and 25 percent for the Owls, ending past a dashed line at 100 percent',
-  caption: '80% + 25% = 105%, so the bar runs 5% past the line.',
+  caption: '80% + 25% = 105%, so the red part past 100% is 5%.',
 });
 
 const threeWayFig = stack({
   title: 'A three-outcome market: win, draw, lose',
   rows: [{ segs: [{ v: 50, label: 'win 50%', color: SKY }, { v: 25, label: 'draw 25%', color: VIO }, { v: 31.25, label: 'lose 31.25%', color: AMB }], brace: 'sum 106.25%' }],
   max: 112,
-  mark: { at: 100, label: '100% line' },
+  mark: { at: 100, label: 'margin 6.25%' },
   alt: 'A bar in three pieces, 50 percent for a win, 25 percent for a draw and 31.25 percent for a loss, ending past a dashed line at 100 percent',
   caption: 'Three outcomes, three implied probabilities, one sum.',
 });
@@ -582,13 +585,13 @@ const ODDS_4: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Why the chances add to more than 100%',
-    body: 'The Comets and the Falcons are evenly matched, yet both are listed at 1.90. Each listing implies 52.6%, and together they make 105.3%. In this unit you will find that extra, called the margin, remove it to get fair probabilities, and see what it does to the average result of staking.',
+    body: 'The Comets and the Falcons are evenly matched, yet both are listed at 1.90. Each listing implies 52.6%, so together they make about 105.3%. The extra is called the margin. In this unit you will find it, remove it, and see what it costs.',
     art: evenGameFig,
   },
   {
     kind: 'concept',
     head: 'A market lists every outcome',
-    body: 'A market is the full list of outcomes for one event, each with its own odds. A game with no draws has two outcomes. A game that can be drawn has three: win, draw, lose. Change every listing to an implied probability, then add them.',
+    body: 'A market is the full list of outcomes for one event, each with its own odds. This game cannot be drawn, so it has two outcomes. Turn each listing into an implied probability, 1 ÷ odds, then add them.',
     why: 'Exactly one outcome on the list must happen, so the true probabilities of the outcomes total 100 percent, no more and no less. Adding the implied probabilities and comparing the sum with 100 percent shows how far the listed odds are from fair ones.',
     art: marketBoardFig,
     alt: { title: 'Cover every outcome', text: 'Imagine staking on every outcome at once so that the return is 1 point whichever team wins. At 1.60 that takes 0.625 points on the Comets. At 2.50 it takes 0.40 points on the Falcons. You stake 1.025 points to get back exactly 1 point. The sum of the implied probabilities is the cost of a certain point.' },
@@ -596,8 +599,8 @@ const ODDS_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The margin, also called the overround',
-    body: 'The sum of the implied probabilities minus 100% is the margin, also called the overround. For the Comets at 1.60 and the Falcons at 2.50 the sum is 62.5% + 40% = 102.5%, so the margin is 2.5%. A fair market would have a margin of 0%.',
-    why: 'The side that sets the odds lists each one a little shorter than fair, so each pays a little less than its chance deserves. Shorter odds mean a higher implied probability, and those small increases pile up into a total above 100 percent.',
+    body: 'The margin, or overround, is the part of the sum above 100%. The Comets at 1.60 imply 62.5% and the Falcons at 2.50 imply 40%. That makes 102.5%, so the margin is 2.5%. A fair market has a margin of 0%.',
+    why: 'The side that sets the odds lists each one a little shorter (lower) than fair, so each pays a little less than its chance deserves. Shorter odds mean a higher implied probability, and those small increases pile up into a total above 100 percent.',
     formula: {
       tex: R`m = (p_1 + p_2 + \dots + p_k) - 100\%`,
       note: 'Add the implied probability of every outcome, then subtract 100%.',
@@ -613,7 +616,7 @@ const ODDS_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Removing the margin',
-    body: 'To estimate fair probabilities, divide each implied probability by the sum. With the Comets at 1.25 and the Falcons at 2.50, the implied probabilities are 80% and 40%, and the sum is 120%. The fair probabilities are 80 ÷ 120 = 66.7% and 40 ÷ 120 = 33.3%.',
+    body: 'Odds of 1.25 and 2.50 imply 80% and 40%, which add to 120%. Divide each one by that sum to get fair probabilities: 80 ÷ 120 ≈ 66.7% and 40 ÷ 120 ≈ 33.3%. Now they add to 100%.',
     why: 'Dividing every share by the same total keeps the shares in the same ratio to each other, here 2 to 1, while shrinking the total back to exactly 100 percent. It is the same move as turning any set of parts into percents of the whole.',
     formula: {
       tex: R`\text{fair } p_i = \frac{p_i}{S}`,
@@ -630,7 +633,7 @@ const ODDS_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Fair odds, listed odds, and the average result',
-    body: 'Fair decimal odds are 1 ÷ fair probability. In an even game the fair probability is 0.5, so fair odds are 2.00, but the board lists 1.90. Listed odds are always shorter than fair odds. A 1-point stake then returns 0.5 × 1.90 = 0.95 points on average, a loss of 0.05 points.',
+    body: 'In an even game the fair probability is 0.5, so fair odds are 1 ÷ 0.5 = 2.00. The board lists only 1.90. So a 1-point stake returns 0.5 × 1.90 = 0.95 points on average, a loss of 0.05.',
     why: 'At fair odds the wins exactly pay for the losses over many games. Listed odds pay less than that on every win, while the losses cost just as much as before. Wins no longer cover losses, so the average result of staking is a loss.',
     formula: {
       tex: R`\text{average return per point} = p \times d`,
@@ -773,11 +776,11 @@ const ODDS_4: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Do not subtract the margin in equal pieces',
-    body: 'With implied probabilities of 80% and 40% the margin is 20%. It is tempting to take 10% off each and get 70% and 30%. That is wrong. The margin is removed by dividing each one by the sum, which gives 66.7% and 33.3% and keeps the 2 to 1 ratio.',
+    body: 'Implied probabilities of 80% and 40% have a margin of 20%. It is tempting to take 10% off each and get 70% and 30%. That is wrong, because it breaks the 2 to 1 ratio. Divide each one by the sum instead.',
     compare: {
       cols: [
-        { title: 'Wrong: subtract', tex: R`80 - 10 = 70,\ \ 40 - 10 = 30`, lines: ['Ratio becomes 7 to 3', 'A long shot could even go below 0%'], tone: 'bad' },
-        { title: 'Right: divide', tex: R`\frac{80}{120} \approx 66.7,\ \ \frac{40}{120} \approx 33.3`, lines: ['Ratio stays 2 to 1', 'Always totals 100%'], tone: 'ok' },
+        { title: 'Wrong: subtract', tex: R`\begin{aligned} 80 - 10 &= 70 \\ 40 - 10 &= 30 \end{aligned}`, lines: ['Ratio becomes 7 to 3', 'A long shot could even go below 0%'], tone: 'bad' },
+        { title: 'Right: divide', tex: R`\begin{aligned} 80 \div 120 &\approx 66.7\% \\ 40 \div 120 &\approx 33.3\% \end{aligned}`, lines: ['Ratio stays 2 to 1', 'Always totals 100%'], tone: 'ok' },
       ],
       note: 'Dividing by the sum is called normalizing.',
     },

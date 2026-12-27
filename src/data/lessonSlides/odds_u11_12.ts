@@ -74,13 +74,13 @@ const tapeFig = (() => {
   let b = title('Sum 53, difference 1.5');
   b += rect(50, 70, 220, 34, SKY, soft(SKY), 2.4, 3) + rect(270, 70, 40, 34, AMB, soft(AMB), 2.4, 3);
   b += rect(50, 124, 220, 34, ROSE, soft(ROSE), 2.4, 3);
-  b += text(26, 92, 'fav', { size: 11 }) + text(26, 146, 'dog', { size: 11 });
-  b += text(160, 92, 'same as underdog', { size: 11, fill: SKY }) + text(290, 60, '+1.5', { size: 12, fill: AMB });
-  b += text(160, 146, 'underdog', { size: 11, fill: ROSE });
+  b += text(60, 62, 'favorite', { size: 13, fill: SKY, anchor: 'start' }) + text(60, 172, 'underdog', { size: 13, fill: ROSE, anchor: 'start' });
+  b += text(160, 92, '25.75', { size: 15, fill: SKY }) + text(290, 60, '+1.5', { size: 12, fill: AMB });
+  b += text(160, 146, '25.75', { size: 15, fill: ROSE });
   b += line(326, 70, 326, 158, VIO, 2) + line(320, 70, 332, 70, VIO, 2) + line(320, 158, 332, 158, VIO, 2);
   b += text(360, 110, 'total', { size: 11, fill: VIO }) + text(360, 128, '53', { size: 14, fill: VIO });
-  b += text(200, 190, 'two equal tapes = 53 − 1.5 = 51.5', { size: 12 });
-  b += text(200, 214, 'underdog 25.75, favorite 27.25', { size: 12, fill: EMR });
+  b += text(200, 202, 'two equal tapes: 53 − 1.5 = 51.5', { size: 13 });
+  b += text(200, 226, '51.5 ÷ 2 = 25.75, and 25.75 + 1.5 = 27.25', { size: 13, fill: EMR });
   return art('A tape diagram. The favorite tape is the same length as the underdog tape plus an extra piece of 1.5. Together the two tapes total 53. The underdog is 25.75 and the favorite is 27.25', b, 'Remove the extra 1.5 and two equal tapes are left.');
 })();
 
@@ -227,7 +227,7 @@ const sixFig = (() => {
   let b = title('A 1 in 6 chance');
   b += text(200, 66, '+500 implies about 16.7%', { size: 12 });
   for (let i = 0; i < 6; i++) b += rect(47 + i * 52, 86, 46, 46, i === 0 ? AMB : INK, i === 0 ? AMB : 'none', 2.2, 6);
-  b += text(70, 113, 'upset', { size: 11, fill: '#fff' });
+  b += text(70, 113, 'upset', { size: 11, fill: '#0b1020' });
   b += text(200, 162, 'about 1 series in every 6', { size: 12, fill: AMB });
   b += text(200, 200, '2004: Pistons +500 won', { size: 11, fill: EMR });
   b += text(200, 222, '2025: Pacers +500 lost', { size: 11, fill: ROSE });
@@ -242,7 +242,7 @@ const recordFig = (() => {
   b += line(36, base, 364, base, INK, 1.8, undefined, 0.6);
   b += bar(50, 37, EMR) + bar(92, 21, ROSE) + bar(160, 28, EMR) + bar(202, 28, ROSE) + bar(270, 29, SKY) + bar(312, 28, AMB);
   b += text(89, 214, 'won / lost', { size: 11 }) + text(199, 214, 'spread W / L', { size: 11 }) + text(309, 214, 'over / under', { size: 11 });
-  b += text(200, 240, '58 with a favorite, 58 with a listed total; pushes: 2 and 1', { size: 11, op: 0.75 });
+  b += text(200, 240, '58 games each; pushes: 2 on the spread, 1 on the total', { size: 11, op: 0.75 });
   return art('Three pairs of bars for Super Bowls I to LIX: in the 58 games with a favorite, 37 wins and 21 losses outright and 28 wins and 28 losses against the spread; in the 58 games with a listed total, 29 overs against 28 unders', b, 'Outright the bars are lopsided. Against the lines they are level.');
 })();
 
@@ -387,7 +387,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The spread is a handicap',
-    body: 'A SPREAD is the number of points the favorite is expected to win by. Find the favorite\'s margin, then subtract the spread. Above zero, the favorite COVERED. Exactly zero is a PUSH. Below zero, the underdog side has it. These are closing lines as one newspaper record lists them. Sportsbooks often closed half a point apart.',
+    body: 'A spread is how many points the favorite is expected to win by. The Seahawks were favored by 4.5 and beat the Patriots 29–13. Take 4.5 off their 29. They still lead, 24.5 to 13, so they covered the spread.',
     why: 'Most finals have a clear favorite, so asking only who wins is a lopsided question. Taking a fixed number of points away from the favorite moves the question to the middle, where either answer is about equally likely. Subtracting the spread from the margin is just that handicap written as arithmetic.',
     formula: {
       tex: 'r = m - s',
@@ -407,7 +407,7 @@ const ODDS_11: LessonSlide[] = [
         ['XLII', 'Patriots, 12', '14 − 17 = −3', '−15'],
       ],
       mark: 0,
-      note: 'Only the first two favorites covered.',
+      note: 'Only the first two favorites covered. Closing lines from one newspaper record; others often differed by half a point.',
     },
     art: handicapFig,
     alt: { title: 'Give the underdog a head start', text: 'Leave the favorite alone and add the spread to the underdog instead. In Super Bowl LX the Patriots would start with 4.5 points, so their 13 becomes 17.5. The Seahawks scored 29, which is still more, so the favorite covered. Adding to one side or subtracting from the other always gives the same verdict.' },
@@ -430,7 +430,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The total: over, under or push',
-    body: 'The TOTAL, or OVER/UNDER, is a line for both scores added together. Add the two final scores and compare with the line. More is OVER, fewer is UNDER, equal is a PUSH. A line with a half point, such as 48.5, can never push.',
+    body: 'The total, or over/under, is a line for both scores added together. Add the two final scores and compare with the line. More is over, fewer is under, and equal is a push. A line with a half point, such as 48.5, can never push.',
     why: 'Each team\'s score is a whole number, so the sum of the two scores is a whole number as well. A whole number can equal a line like 47, but it can never equal 48.5. That is why many lines carry a half point: every game then lands clearly on one side.',
     formula: {
       tex: 'P = F + U',
@@ -447,7 +447,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Two lines hide two scores',
-    body: 'The total says what the two scores should add to. The spread says how far apart they should be. Two numbers with a known sum and a known difference can be found. For Super Bowl LIV, total 53 and spread 1.5 give IMPLIED SCORES of 27.25 and 25.75.',
+    body: 'The total, 53, says what the two scores should add to. The spread, 1.5, says how far apart they should be. Take the extra 1.5 away and split what is left: 51.5 ÷ 2 = 25.75 for the underdog. The favorite gets 27.25.',
     why: 'Adding the total and the spread counts the favorite\'s score twice, because the underdog\'s score cancels out: (F + U) + (F − U) = 2F. Halving gives F. Subtracting instead cancels the favorite and leaves twice the underdog\'s score. It is a system of two equations solved by adding and subtracting.',
     formula: {
       tex: 'F = \\frac{T + s}{2} \\qquad U = \\frac{T - s}{2}',
@@ -572,7 +572,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Pro tip: check implied scores two ways',
-    body: 'After finding two implied scores, test them. They must ADD to the total and DIFFER by the spread. If either check fails, an addition or a halving went wrong. The favorite must also be the larger of the two.',
+    body: 'After finding two implied scores, test them. They must add to the total and differ by the spread. If either check fails, an addition or a halving went wrong. The favorite must also be the larger of the two.',
     table: {
       head: ['Super Bowl', 'total', 'spread', 'implied scores'],
       rows: [
@@ -591,8 +591,8 @@ const ODDS_11: LessonSlide[] = [
     body: 'The margin is always favorite minus underdog. When the underdog wins, it is tempting to subtract the other way and use the winner\'s margin. That hides how far the favorite fell short. Keep the favorite first and let the margin go negative.',
     compare: {
       cols: [
-        { title: 'Winner first', tex: '(17 - 14) - 12 = -9', lines: ['Uses the Giants\' margin', 'Understates the miss'], tone: 'bad' },
-        { title: 'Favorite first', tex: '(14 - 17) - 12 = -15', lines: ['Uses the Patriots\' margin', 'Correct: 15 short'], tone: 'ok' },
+        { title: 'Winner first', tex: '\\begin{aligned} 17 - 14 &= 3 \\\\ 3 - 12 &= -9 \\end{aligned}', lines: ['Uses the Giants\' margin', 'Understates the miss'], tone: 'bad' },
+        { title: 'Favorite first', tex: '\\begin{aligned} 14 - 17 &= -3 \\\\ -3 - 12 &= -15 \\end{aligned}', lines: ['Uses the Patriots\' margin', 'Correct: 15 short'], tone: 'ok' },
       ],
       note: 'Super Bowl XLII: Giants 17, Patriots 14, Patriots favored by 12.',
     },
@@ -614,7 +614,7 @@ const ODDS_11: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Spreads and totals in three reads',
-    body: 'Margin minus spread tells you cover, push or not, and a team can win without covering. Both scores added, against the total, give over, under or push. Half of total plus or minus spread gives the two implied scores. Through Super Bowl LIX, favorites went 28–28–2 against the spread, and the 58 games with a listed total went 29 over, 28 under and 1 push: each line splits results almost in half, which is what it is set to do.',
+    body: 'Margin minus spread tells you if the favorite covered. A team can win without covering. Both scores added, against the total, give over or under. Through Super Bowl LIX, favorites covered 28 times, missed 28 times and pushed twice. The line splits results in half.',
     art: threeReadsFig,
   },
 ];
@@ -631,11 +631,11 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'From a price to a chance, and the margin',
-    body: 'A minus price −a means a stake of a points wins 100. A plus price +b means a stake of 100 points wins b. The IMPLIED PROBABILITY is stake ÷ total returned. For 2016 that is 68.75% and about 35.7%, which add to about 104.5%. The extra is the MARGIN. Prices differ a little between sportsbooks. These are the ones a published record lists.',
+    body: 'At −220, a stake of 220 wins 100. At +180, a stake of 100 wins 180. The implied probability is stake ÷ total returned: 68.75% and about 35.7%. They add to about 104.5%. The extra above 100% is the margin.',
     why: 'A price is fair when the stake matches the chance: risking 220 to get back 320 breaks even only if you win 220 times in every 320. Exactly one team wins a series, so true chances total 100%. The listed pair totals more because each price is set a little short of fair, and that shortfall is the margin.',
     formula: {
       tex: 'p_{-a} = \\frac{a}{a + 100} \\qquad p_{+b} = \\frac{100}{b + 100}',
-      note: '−220 gives 220 ÷ 320 = 68.75%. +180 gives 100 ÷ 280 ≈ 35.7%.',
+      note: '−220 gives 220 ÷ 320 = 68.75%. +180 gives 100 ÷ 280 ≈ 35.7%. Prices are from one published record.',
       parts: [
         { sym: 'a', means: 'the number after the minus sign: the stake that wins 100 points', tone: 'accent' },
         { sym: 'b', means: 'the number after the plus sign: the points won on a stake of 100', tone: 'bad' },
@@ -648,7 +648,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A prediction market: the price is the percent',
-    body: 'A prediction market such as Kalshi quotes a "Yes" contract from 1 to 99 cents. It pays 100 cents if the event happens and 0 if not. So the price in cents IS the implied chance in percent. For Super Bowl LX a table listed Seahawks Yes at 67 cents and Patriots at 33 cents, beside a moneyline of −230 and +190.',
+    body: 'In a prediction market such as Kalshi, a "Yes" contract pays 100 cents if the event happens and 0 if not. So its price in cents is the implied chance in percent. For Super Bowl LX, Seahawks Yes cost 67 cents: a 67% chance.',
     why: 'Paying c cents for something that returns 100 cents with chance p gives p × 100 cents back on average. The price is fair exactly when p × 100 equals c, so c cents stands for a chance of c percent. A Yes and its opposite then total about 100 cents. Any extra over 100, plus fees, is that market\'s margin.',
     formula: {
       tex: '\\text{average result} = p \\times 100 - c',
@@ -672,7 +672,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'An upset does not prove the price was wrong',
-    body: 'Before the 2004 Finals the Pistons were +500, an implied chance of about 16.7%, or 1 in 6. They won. That does not show the price was wrong. A 1 in 6 event is supposed to happen about one time in six. In 2025 the Pacers were also +500, and they lost.',
+    body: 'Before the 2004 Finals the Pistons were +500, a chance of about 1 in 6. They won. That does not show the price was wrong. A 1 in 6 event should happen about one time in six. In 2025 the Pacers were also +500, and they lost.',
     why: 'A probability is a claim about many similar events, not about one. If underdogs priced at 1 in 6 never won, the price would be too high. If they won half the time, it would be too low. One series is a single draw, and a single draw is consistent with almost any chance between 0 and 1.',
     art: sixFig,
     alt: { title: 'Roll a die', text: 'Pick a number from 1 to 6 and roll a fair die once. If your number comes up, nobody says the die was unfair. It had a 1 in 6 chance and this was the time it happened. To test the die you would need many rolls. To test a price you would need many series.' },
@@ -680,7 +680,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'How favorites really did',
-    body: 'Through Super Bowl LIX, 58 games had a favorite, and the favorite won 37 of them outright, about 64%. Against the spread they were 28 wins, 28 losses and 2 pushes. In the 58 games with a listed total, 29 went over, 28 under and 1 was a push. The handicap turns a lopsided game into something close to a coin flip.',
+    body: 'Favorites won 37 of 58 Super Bowls, about 64%. But against the spread they covered 28 times and missed 28 times. The spread turns a lopsided game into something close to a coin flip. The total does too: 29 over, 28 under.',
     why: 'Favorites are the stronger teams, so they should win more than half of their games, and 64% fits that. The spread subtracts the expected winning margin, which removes exactly the advantage that made them favorites. What is left is the unpredictable part of a game, and that part falls either way about equally often.',
     formula: {
       tex: '\\frac{37}{58} \\approx 0.64 \\qquad \\frac{28}{28 + 28} = 0.5',
@@ -736,7 +736,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Another way: remove the margin with a ratio',
-    body: 'Go back to −220 and +180. The fair split keeps the RATIO of the two implied probabilities. Write both as fractions with the same bottom, read off the ratio, and share out one whole.',
+    body: 'Go back to −220 and +180. The fair split keeps the ratio of the two implied probabilities. Write both as fractions with the same bottom, read off the ratio, and share out one whole.',
     steps: {
       steps: [
         { tex: '\\frac{220}{320} = \\frac{11}{16} \\qquad \\frac{100}{280} = \\frac{5}{14}', text: 'Simplify both implied probabilities so the numbers stay small for the next step.' },
@@ -783,7 +783,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Five underdogs: how many should win?',
-    body: 'Five real Finals underdogs: 2011 Mavericks +155, 2013 Spurs +180, 2016 Cavaliers +180, 2019 Raptors +230, 2021 Bucks +160. Use the listed chances to find how many of the five you would expect to win. Four did. Note that this list was picked for its famous upsets, so it is not a fair sample.',
+    body: 'Five real Finals underdogs: 2011 Mavericks +155, 2013 Spurs +180, 2016 Cavaliers +180, 2019 Raptors +230, 2021 Bucks +160. How many of the five would you expect to win? Four did. This list was picked for its famous upsets, so it is not a fair sample.',
     steps: {
       steps: [
         { tex: '\\frac{100}{255},\\ \\frac{100}{280},\\ \\frac{100}{280},\\ \\frac{100}{330},\\ \\frac{100}{260}', text: 'Write each plus price as 100 over the price plus 100, the stake over the total returned.' },
@@ -864,7 +864,7 @@ const ODDS_12: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Reading real prices',
-    body: 'A minus price −a implies a ÷ (a + 100) and a plus price +b implies 100 ÷ (b + 100). The pair adds to more than 100%, and dividing by the sum removes the margin. A prediction-market price in cents is already a percent. An upset is one result, and a 1 in 6 chance comes up about one time in six. Favorites won 64% of Super Bowls outright but only half against the spread, and with a margin built in, the average result of staking is a loss.',
+    body: 'The implied chance is stake ÷ total returned. The two sides add to more than 100%, and dividing by the sum removes that margin. A prediction-market price in cents is already a percent. One upset does not prove a price was wrong. With a margin built in, the average result of staking is a loss.',
   },
 ];
 
