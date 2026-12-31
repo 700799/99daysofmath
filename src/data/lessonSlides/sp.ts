@@ -1,5 +1,283 @@
-import type { SlideBank } from './types';
-import { EMR, ROSE, SKY, VIO, balancePoint, boxPlot, dotPlot, flow, histogram, sortedRow } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, art, arrow, boxPlot, dot, fades, line, polygon, rect, text } from '../slideArt';
+
+// ── data drawings ──────────────────────────────────────────────────────────
+// Every axis below is a true number line: a gap of 6 is drawn six times as
+// wide as a gap of 1, so an outlier really looks far away.
+
+interface Words { title?: string; caption?: string; alt: string; note?: string }
+const words = (o: Words, noteY = 248) =>
+  (o.title ? text(W / 2, 26, o.title, { size: 14, fill: VIO }) : '') + (o.note ? text(W / 2, noteY, o.note, { size: 15, fill: VIO }) : '');
+const num = (v: number) => `${v}`.replace('-', '−');
+/** A bracket under an axis, its label clear below it. */
+const under = (x1: number, x2: number, y: number, label: string, color = ROSE) =>
+  line(x1, y, x2, y, color, 2.4) + line(x1, y - 6, x1, y + 6, color, 2.4) + line(x2, y - 6, x2, y + 6, color, 2.4) + text((x1 + x2) / 2, y + 24, label, { size: 14, fill: color });
+/** An arrow pointing down at a spot, labelled on top. */
+const pointer = (x: number, tip: number, label: string, color: string, len = 22) =>
+  arrow(x, tip - len, x, tip, color, 2.6) + text(x, tip - len - 7, label, { size: 14, fill: color });
+
+interface Scale { lo: number; hi: number; step?: number }
+const axis = (s: Scale, x0: number, x1: number, y: number, skip: (px: number) => boolean = () => false) => {
+  const X = (v: number) => x0 + ((v - s.lo) / (s.hi - s.lo)) * (x1 - x0);
+  let b = line(x0 - 12, y, x1 + 12, y, INK, 2.2);
+  for (let v = s.lo; v <= s.hi + 1e-9; v += s.step ?? 1) {
+    b += line(X(v), y - 4, X(v), y + 4, INK, 1.6, undefined, 0.6);
+    if (!skip(X(v))) b += text(X(v), y + 19, num(v), { size: 12.5, op: 0.8 });
+  }
+  return { X, b };
+};
+const stackAt = (seen: Record<string, number>, v: number) => (seen[v] = (seen[v] ?? 0) + 1) - 1;
+
+/** A dot plot. `mark` picks out values; `span` brackets a stretch; `point` names a spot. */
+function dots(
+  values: number[],
+  s: Scale & Words & { mark?: number[]; span?: { from: number; to: number; label: string }; point?: { at: number; label: string } },
+): SlideArt {
+  const y = s.span || s.note ? 162 : 196;
+  const { X, b: ax } = axis(s, 40, W - 40, y);
+  const tall = Math.max(...values.map((v) => values.filter((u) => u === v).length));
+  const uniq = [...new Set(values)].sort((a, b) => a - b);
+  const gap = Math.min(...uniq.slice(1).map((v, i) => X(v) - X(uniq[i])), 40);
+  const r = Math.min(10, gap / 2.2, (y - (s.point ? 93 : 48)) / (tall * 2.15));
+  let b = words(s) + ax;
+  const seen: Record<string, number> = {};
+  values.forEach((v, i) => {
+    b += fades(dot(X(v), y - r - 5 - stackAt(seen, v) * r * 2.15, r, s.mark?.includes(v) ? ROSE : AMB), 0.1 + i * 0.04);
+  });
+  if (s.point) {
+    const n = values.filter((v) => Math.abs(X(v) - X(s.point!.at)) < r).length;
+    b += pointer(X(s.point.at), y - 8 - n * r * 2.15 - 4, s.point.label, EMR);
+  }
+  if (s.span) b += under(X(s.span.from), X(s.span.to), y + 36, s.span.label);
+  return art(s.alt, b, s.caption);
+}
+
+/** Values as weights on a beam that balances at the mean. */
+function beam(
+  values: number[],
+  mean: number,
+  s: Scale & Words & { median?: number; pulls?: boolean; mark?: number[] },
+): SlideArt {
+  const y = 142;
+  const X0 = (v: number) => 40 + ((v - s.lo) / (s.hi - s.lo)) * (W - 80);
+  const { X, b: ax } = axis(s, 40, W - 40, y, (px) => Math.abs(px - X0(mean)) < 22);
+  let b = words(s) + ax;
+  const uniq = [...new Set(values)].sort((a, c) => a - c);
+  const r = Math.max(5.5, Math.min(9, ...uniq.slice(1).map((v, i) => (X(v) - X(uniq[i])) / 2.1)));
+  // values too close to sit side by side on this scale are stacked instead
+  const put: Pt[] = [];
+  values.forEach((v, i) => {
+    let up = 0;
+    while (put.some(([px, k]) => k === up && Math.abs(px - X(v)) < r * 1.9)) up++;
+    put.push([X(v), up]);
+    b += fades(dot(X(v), y - r - 5 - up * r * 2.15, r, s.mark?.includes(v) ? SKY : AMB), 0.1 + i * 0.06);
+  });
+  b += polygon([[X(mean), y + 4], [X(mean) - 17, y + 40], [X(mean) + 17, y + 40]], ROSE, `${ROSE}40`, 2.6);
+  b += text(X(mean), y + 60, `mean ${num(mean)}`, { size: 14, fill: ROSE });
+  if (s.median !== undefined) {
+    const n = Math.max(0, ...put.filter(([px]) => Math.abs(px - X(s.median!)) < r * 1.4).map(([, k]) => k + 1));
+    b += pointer(X(s.median), y - 9 - n * r * 2.15 - 3, `median ${num(s.median)}`, EMR);
+  }
+  if (s.pulls) {
+    uniq.filter((v) => v !== mean).forEach((v) => {
+      const near = uniq.filter((u) => u !== mean && (u - mean) * (v - mean) > 0 && Math.abs(u - mean) < Math.abs(v - mean)).length;
+      const h = y - 36 - near * 26;
+      const col = v < mean ? SKY : EMR;
+      b += line(X(mean), h, X(v), h, col, 2.4) + line(X(v), h - 5, X(v), h + 5, col, 2.4) + line(X(mean), h - 5, X(mean), h + 5, col, 2.4);
+      b += text((X(mean) + X(v)) / 2, h - 7, num(Math.abs(v - mean)), { size: 14, fill: col });
+    });
+  }
+  return art(s.alt, b, s.caption);
+}
+type Pt = [number, number];
+
+/** A row of value boxes: middle marked, pairs crossed off, slots counted. */
+const boxes = (
+  values: number[],
+  y: number,
+  o: { mid?: number[]; midColor?: string; cross?: number; count?: boolean; label?: string; h?: number } = {},
+) => {
+  const n = values.length, gap = 10, h = o.h ?? 48;
+  const bw = Math.min(56, (W - 40 - (n - 1) * gap) / n);
+  const x0 = (W - n * bw - (n - 1) * gap) / 2;
+  const mid = o.mid ?? [], hot = o.midColor ?? ROSE;
+  let b = '';
+  values.forEach((v, i) => {
+    const x = x0 + i * (bw + gap);
+    const off = o.cross !== undefined && (i < o.cross || i >= n - o.cross);
+    const col = mid.includes(i) ? hot : off ? INK : SKY;
+    b += fades(rect(x, y, bw, h, col, mid.includes(i) ? `${hot}40` : off ? 'none' : `${col}26`, 2.4, 6), 0.08 * i);
+    b += text(x + bw / 2, y + h / 2 + 6, num(v), { size: 17, fill: col });
+    if (off) {
+      b += line(x + 5, y + h - 5, x + 14, y + h - 14, ROSE, 2.6) + line(x + bw - 14, y + 14, x + bw - 5, y + 5, ROSE, 2.6);
+      const turn = Math.min(i, n - 1 - i) + 1;
+      b += text(x + bw / 2, y - 9, turn === 1 ? '1st out' : `${turn === 2 ? '2nd' : '3rd'} out`, { size: 12.5, fill: ROSE });
+    }
+    if (o.count) b += text(x + bw / 2, y + h + 19, `${i + 1}`, { size: 13, fill: mid.includes(i) ? ROSE : EMR });
+  });
+  if (o.label && mid.length) {
+    const a = x0 + mid[0] * (bw + gap), z = x0 + mid[mid.length - 1] * (bw + gap) + bw;
+    b += under(a, z, y + h + (o.count ? 38 : 16), o.label);
+  }
+  return b;
+};
+function row(values: number[], o: Words & { mid?: number[]; cross?: number; count?: boolean; label?: string }): SlideArt {
+  return art(o.alt, words(o) + boxes(values, o.count && o.label ? 84 : 96, o), o.caption);
+}
+/** The list as given, and the same list once sorted. */
+function beforeAfter(raw: number[], o: Words & { rawMid: number[]; rawLabel: string; mid: number[]; label: string }): SlideArt {
+  const sorted = [...raw].sort((a, b) => a - b);
+  let b = words(o) + text(W / 2, 54, 'as given', { size: 13, op: 0.8 });
+  b += boxes(raw, 62, { h: 38, mid: o.rawMid, midColor: AMB }) + text(W / 2, 118, o.rawLabel, { size: 13.5, fill: AMB });
+  b += text(W / 2, 148, 'sorted', { size: 13, op: 0.8 });
+  b += boxes(sorted, 156, { h: 38, mid: o.mid, label: o.label });
+  return art(o.alt, b, o.caption);
+}
+
+/** Uneven piles levelled into equal ones: the mean as a fair share. */
+function piles(values: number[], share: number, o: Words): SlideArt {
+  const n = values.length, tall = Math.max(...values);
+  const s = Math.min(17, 128 / tall), cw = s * 1.35, base = 196;
+  const wide = n * cw + (n - 1) * 8;
+  const pile = (x: number, k: number, col: string, d: number) => {
+    let q = '';
+    for (let j = 0; j < k; j++) q += rect(x, base - (j + 1) * s, cw, s - 2, col, `${col}4d`, 1.6, 2);
+    return fades(q, d) + text(x + cw / 2, base + 18, `${k}`, { size: 14, fill: col });
+  };
+  const L = 106 - wide / 2, R = 294 - wide / 2;
+  let b = words(o) + text(106, 52, 'the piles', { size: 13.5, fill: AMB }) + text(294, 52, 'shared equally', { size: 13.5, fill: EMR });
+  values.forEach((v, i) => {
+    b += pile(L + i * (cw + 8), v, AMB, 0.1 * i) + pile(R + i * (cw + 8), share, EMR, 0.4 + 0.1 * i);
+  });
+  b += line(L - 8, base, L + wide + 8, base, INK, 2) + line(R - 8, base, R + wide + 8, base, INK, 2);
+  const ay = n > 3 ? base - tall * s - 16 : 130;
+  b += arrow(186, ay, 214, ay, INK, 2.6);
+  return art(o.alt, b, o.caption);
+}
+
+/** Sorted values cut into four equal groups at Q1, the median and Q3. */
+function quarters(values: number[], cuts: [number, number, number], o: Words): SlideArt {
+  const n = values.length, g = n / 4, gap = 9;
+  const bw = Math.min(38, (W - 30 - (n - 1) * gap) / n), x0 = (W - n * bw - (n - 1) * gap) / 2, y = 104;
+  let b = words(o);
+  values.forEach((v, i) => {
+    const inside = i >= g && i < 3 * g;
+    const x = x0 + i * (bw + gap);
+    b += fades(rect(x, y, bw, 44, inside ? EMR : SKY, inside ? `${EMR}4d` : `${SKY}1a`, 2.4, 5), 0.06 * i) + text(x + bw / 2, y + 28, num(v), { size: 16, fill: inside ? EMR : SKY });
+  });
+  const at = (k: number) => x0 + k * g * (bw + gap) - gap / 2;
+  ['Q1', 'median', 'Q3'].forEach((name, k) => {
+    const x = at(k + 1), col = k === 1 ? ROSE : AMB;
+    b += line(x, y - 10, x, y + 54, col, 2.6) + text(x, y - 32, name, { size: 13, fill: col }) + text(x, y - 16, num(cuts[k]), { size: 14, fill: col });
+  });
+  b += under(at(1), at(3), y + 72, `middle half: ${num(cuts[2])} − ${num(cuts[0])} = ${num(cuts[2] - cuts[0])}`, EMR);
+  return art(o.alt, b, o.caption);
+}
+
+/** Each value's distance from the mean, one bar per value. */
+function distances(values: number[], mean: number, s: Scale & Words): SlideArt {
+  const y = 196;
+  const { X, b: ax } = axis(s, 50, W - 50, y);
+  const h = Math.min(32, 116 / values.length);
+  let b = words(s) + ax + line(X(mean), 58, X(mean), y, ROSE, 2.6, '6 5') + text(X(mean), 50, `mean ${num(mean)}`, { size: 14, fill: ROSE });
+  values.forEach((v, i) => {
+    const yy = 78 + i * h, col = v < mean ? SKY : EMR, d = Math.abs(v - mean);
+    if (d) b += line(X(mean), yy, X(v), yy, col, 6);
+    b += dot(X(v), yy, 8, AMB);
+    b += text(X(v) + (v < mean ? -15 : 15), yy + 5, d ? `${num(d)} away` : '0 away', { size: 13.5, fill: d ? col : INK, anchor: v < mean ? 'end' : 'start' });
+  });
+  return art(s.alt, b, s.caption);
+}
+
+/** Two dot plots on one scale, so two data sets can be compared. */
+function twoPlots(
+  rows: { name: string; values: number[]; span?: string; marks?: { at: number; label: string; color: string; to?: 'left' | 'right' }[] }[],
+  s: Scale & Words,
+): SlideArt {
+  let b = words(s);
+  rows.forEach((q, i) => {
+    const y = (s.title ? 104 : 88) + i * 106;
+    const px0 = (v: number) => 40 + ((v - s.lo) / (s.hi - s.lo)) * (W - 80);
+    const { X, b: ax } = axis(s, 40, W - 40, y, (px) => (q.marks ?? []).some((m) => Math.abs(px0(m.at) - px) < 16));
+    const uniq = [...new Set(q.values)].sort((a, c) => a - c);
+    const r = Math.max(4.5, Math.min(8, ...uniq.slice(1).map((v, k) => (X(v) - X(uniq[k])) / 2.1)));
+    const seen: Record<string, number> = {};
+    b += text(28, y - 42, q.name, { size: 14, fill: i ? EMR : SKY, anchor: 'start' }) + ax;
+    for (const v of q.values) b += dot(X(v), y - r - 4 - stackAt(seen, v) * r * 2.1, r, i ? EMR : SKY);
+    if (q.span) b += text(W - 28, y - 42, q.span, { size: 14, fill: ROSE, anchor: 'end' });
+    for (const m of q.marks ?? []) {
+      b += polygon([[X(m.at), y + 3], [X(m.at) - 8, y + 23], [X(m.at) + 8, y + 23]], m.color, m.color, 1);
+      b += m.to ? text(X(m.at) + (m.to === 'left' ? 8 : -8), y + 38, m.label, { size: 13, fill: m.color, anchor: m.to === 'left' ? 'end' : 'start' }) : text(X(m.at), y + 38, m.label, { size: 13, fill: m.color });
+    }
+  });
+  return art(s.alt, b, s.caption);
+}
+
+/** A histogram with a numbered count axis, and a guide from one bar across to it. */
+function hist(labels: string[], vals: number[], o: Words & { mark?: number; step?: number }): SlideArt {
+  const x0 = 52, x1 = W - 20, base = 206, top = 62, max = Math.max(...vals), bw = (x1 - x0) / vals.length;
+  const Y = (v: number) => base - ((base - top) * v) / max;
+  let b = words(o) + line(x0, top - 10, x0, base, INK, 2.2) + line(x0, base, x1, base, INK, 2.2);
+  for (let v = 0; v <= max; v += o.step ?? 2) {
+    b += line(x0 - 5, Y(v), x0, Y(v), INK, 1.6) + (o.mark !== undefined && Math.abs(Y(v) - Y(vals[o.mark])) < 13 ? '' : text(x0 - 10, Y(v) + 4, `${v}`, { size: 12.5, op: 0.85, anchor: 'end' }));
+  }
+  vals.forEach((v, i) => {
+    const col = i === o.mark ? ROSE : SKY;
+    b += fades(rect(x0 + i * bw, Y(v), bw, base - Y(v), col, `${col}4d`, 2.4, 0), 0.1 * i);
+    b += text(x0 + (i + 0.5) * bw, base + 19, labels[i], { size: 13, op: 0.9 });
+  });
+  if (o.mark !== undefined) {
+    const v = vals[o.mark];
+    b += line(x0, Y(v), x0 + o.mark * bw, Y(v), ROSE, 2.4, '6 5') + text(x0 - 10, Y(v) + 5, `${v}`, { size: 15, fill: ROSE, anchor: 'end' });
+  }
+  b += text(x0 - 36, 46, 'count', { size: 12.5, op: 0.85, anchor: 'start' });
+  return art(o.alt, b, o.caption);
+}
+
+/** Small drawings side by side, each with a name above and a line below. */
+function panels(items: { name: string; sub: string; color: string; draw: (x: number, w: number, base: number) => string }[], o: Words): SlideArt {
+  const w = (W - 24 - (items.length - 1) * 16) / items.length;
+  let b = words(o);
+  items.forEach((p, i) => {
+    const x = 12 + i * (w + 16);
+    b += rect(x, 72, w, 116, p.color, `${p.color}14`, 1.8, 8) + p.draw(x + 12, w - 24, 172);
+    b += text(x + w / 2, 60, p.name, { size: 14, fill: p.color }) + text(x + w / 2, 210, p.sub, { size: 13, fill: p.color });
+  });
+  return art(o.alt, b, o.caption);
+}
+const miniDots = (counts: number[], color: string, tail?: 'left' | 'right') => (x: number, w: number, base: number) => {
+  const g = w / counts.length, r = Math.min(6.5, g / 2.3);
+  let b = line(x, base, x + w, base, INK, 2);
+  counts.forEach((c, i) => {
+    for (let k = 0; k < c; k++) b += dot(x + (i + 0.5) * g, base - r - 3 - k * r * 2.1, r, color);
+  });
+  if (tail) b += tail === 'right' ? arrow(x + w * 0.5, base - 38, x + w - 2, base - 38, ROSE, 2.6) : arrow(x + w * 0.5, base - 38, x + 2, base - 38, ROSE, 2.6);
+  return b;
+};
+const miniBars = (counts: number[], color: string, gap: number) => (x: number, w: number, base: number) => {
+  const g = w / counts.length, u = 84 / Math.max(...counts);
+  return line(x, base, x + w, base, INK, 2) + counts.map((c, i) => rect(x + i * g + gap / 2, base - c * u, g - gap, c * u, color, `${color}4d`, 2.2, 0)).join('');
+};
+const miniBox = (color: string) => (x: number, w: number, base: number) => {
+  const y = base - 46, P = (t: number) => x + t * w;
+  return (
+    line(P(0.02), y, P(0.3), y, INK, 2) + line(P(0.72), y, P(0.98), y, INK, 2) + line(P(0.02), y - 10, P(0.02), y + 10, INK, 2.4) + line(P(0.98), y - 10, P(0.98), y + 10, INK, 2.4) +
+    rect(P(0.3), y - 22, P(0.72) - P(0.3), 44, color, `${color}4d`, 2.4, 2) + line(P(0.48), y - 22, P(0.48), y + 22, ROSE, 3.2) + line(x, base, x + w, base, INK, 2)
+  );
+};
+
+/** Two lists of words under their headings. */
+function twoLists(cols: [{ name: string; items: string[] }, { name: string; items: string[] }], o: Words): SlideArt {
+  let b = words(o);
+  cols.forEach((c, i) => {
+    const x = 12 + i * 194, col = i ? ROSE : EMR;
+    b += text(x + 91, 60, c.name, { size: 15, fill: col });
+    c.items.forEach((t, k) => {
+      b += fades(rect(x, 74 + k * 50, 182, 40, col, `${col}26`, 2.2, 8), 0.1 * k) + text(x + 91, 99 + k * 50, t, { size: 14, fill: col });
+    });
+  });
+  return art(o.alt, b, o.caption);
+}
 
 // 6.SP — Statistics & Probability. 12–14 slides per lesson, ~3 short sentences
 // each, written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -11,7 +289,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Find the "typical" number',
       body: 'Today you will learn three ways to describe the center of a bunch of numbers: mean, median, and mode. Each one answers "what\'s typical?" in its own way. By the end, you\'ll compute all three without breaking a sweat.',
-      art: flow([{ label: 'Mean: add, then divide' }, { label: 'Median: sort, take the middle' }, { label: 'Mode: the one seen most' }], { title: 'Three ways to say "typical"', caption: 'Three different centers, three different moves. The data decides which one tells the truth.' }),
+      art: dots([2, 2, 3, 5, 8], { lo: 0, hi: 10, step: 1, mark: [2], title: 'One data set: 2, 2, 3, 5, 8', note: 'mode 2, median 3, mean 4', caption: 'The most common value, the middle value and the fair share can be three different numbers.', alt: 'A dot plot of 2, 2, 3, 5, 8 with the two 2s marked. The mode is 2, the median is 3 and the mean is 4' }),
     },
     {
       kind: 'concept',
@@ -19,15 +297,15 @@ export const SP_SLIDES: SlideBank = {
       body: 'The MEAN is the classic average. Add up ALL the values, then divide by how many values there are. It\'s like pooling everyone\'s candy and splitting it evenly.',
       why: 'Picture each value as a pile of candy. If you pool every pile and then deal the candy back out so all piles are the same size, each pile ends up with the sum divided by the count. Check it with 4, 6 and 8: the pool holds 18, and dealing it out gives 6, 6 and 6.',
       formula: { tex: '\\text{mean} = \\dfrac{\\text{sum of the values}}{\\text{how many values}}', note: 'Pile every value together, then share the pile out equally.', parts: [{ sym: '\\text{sum}', means: 'every value added into one total', tone: 'accent' }, { sym: 'n', means: 'how many values you added up', tone: 'ok' }] },
-      art: balancePoint([4, 6, 8], 6, { lo: 2, hi: 10, title: 'The mean is the balance point', note: 'Move 4 up two, move 8 down two — everyone lands on 6.', caption: 'Sharing out evenly is the same as finding where the values balance.' }),
+      art: piles([4, 6, 8], 6, { title: '4, 6 and 8 shared equally', note: '(4 + 6 + 8) ÷ 3 = 6', caption: 'Two pieces move from the 8 pile to the 4 pile, and every pile holds 6.', alt: 'Piles of 4, 6 and 8 on the left, and the same pieces shared into three piles of 6 on the right' }),
     },
     {
       kind: 'concept',
       head: 'Median: the middle one',
       body: 'The MEDIAN is the value sitting exactly in the middle — but ONLY after you sort the numbers from smallest to biggest. Half the values sit below it, half sit above. Sorting first is the golden rule.',
       why: 'Sorting lines the numbers up by size, so the middle position is also the middle in size, with equal numbers of values on each side. In an unsorted list the middle slot could hold any size at all, so the promise of half below and half above would be broken.',
-      formula: { tex: '\\text{position} = \\dfrac{n + 1}{2}', note: 'Sort first. This counts which SLOT holds the middle, not the value itself.', parts: [{ sym: 'n', means: 'how many values are in the sorted list', tone: 'accent' }, { sym: '\\tfrac{n+1}{2}', means: 'lands between two slots when n is even', tone: 'warn' }] },
-      art: sortedRow([2, 4, 5, 8, 9], { middle: 2, label: 'median = 5', title: 'Sort first, then look in', caption: 'Five values sorted: two on the left, two on the right, one in the middle.' }),
+      formula: { tex: '\\text{position} = \\dfrac{n + 1}{2}', note: 'Sort first. This counts which slot holds the middle, not the value itself.', parts: [{ sym: 'n', means: 'how many values are in the sorted list', tone: 'accent' }, { sym: '\\tfrac{n+1}{2}', means: 'lands between two slots when n is even', tone: 'warn' }] },
+      art: row([2, 4, 5, 8, 9], { mid: [2], label: 'median 5', title: 'Sorted, then the middle', caption: 'Two values on the left, two on the right, one in the middle.', alt: 'The sorted values 2, 4, 5, 8, 9 in a row with the middle value, 5, marked' }),
     },
     {
       kind: 'concept',
@@ -35,7 +313,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'The MODE is the value that shows up MOST OFTEN. No adding, no dividing — just look for the repeat champion. A data set can even have two modes, or none at all if nothing repeats.',
       why: 'The mean and median need numbers you can add or put in order, but the mode only needs counting. That is why it still works for favorite colors or shoe sizes. The tallest tally is the most common value, and a tie for tallest gives two modes.',
       formula: { tex: '\\text{mode} = \\text{the value that appears most often}', note: 'The only center that can be a word rather than a number.', parts: [{ sym: '\\text{most often}', means: 'count each value, take the biggest count', tone: 'accent' }, { sym: '\\text{ties}', means: 'two values can tie, and then both are modes', tone: 'warn' }] },
-      art: dotPlot([2, 4, 6, 9], [1, 3, 1, 1], { mark: 1, unit: 'the tallest stack is the mode', title: 'Mode = the tallest stack', caption: 'Four appears three times — more than anything else — so the mode is 4.' }),
+      art: dots([2, 4, 4, 4, 6, 9], { lo: 0, hi: 10, mark: [4], point: { at: 4, label: 'mode 4' }, title: 'The tallest stack is the mode', caption: 'The value 4 appears three times, more than any other value.', alt: 'A dot plot of 2, 4, 4, 4, 6, 9 with the tallest stack, at 4, marked as the mode' }),
     },
     {
       kind: 'example',
@@ -44,10 +322,10 @@ export const SP_SLIDES: SlideBank = {
       steps: { steps: [
         { tex: '4 + 6 + 8 = 18', text: 'Add every value into one pile. The mean asks how much each value would get if the whole pile were shared out equally, so we need the total first.' },
         { tex: 'n = 3', text: 'Count the values: there are three. That is how many equal shares the pile will be split into, so it is the number we divide by.' },
-        { tex: '18 \\div 3 = 6', text: 'Divide the total by the count. Eighteen shared between three values gives six each, and that fair share is the mean.' },
+        { tex: '18 \\div 3 = 6', text: 'Divide the total by the count. Eighteen shared between three values gives 6 each, and that fair share is the mean.' },
         { tex: '6 - 4 = 2 \\quad 8 - 6 = 2', text: 'Check with the picture. The 4 is two below 6 and the 8 is two above, so they cancel and the beam balances at 6.' },
       ], answer: '\\text{mean} = 6' },
-      art: balancePoint([4, 6, 8], 6, { lo: 2, hi: 10, title: '(4 + 6 + 8) ÷ 3 = 6' }),
+      art: beam([4, 6, 8], 6, { lo: 2, hi: 10, pulls: true, title: 'The mean is the balance point', note: '18 ÷ 3 = 6', alt: 'The values 4, 6 and 8 on a beam balanced at 6, with 4 and 8 each 2 away from it' }),
     },
     {
       kind: 'example',
@@ -81,7 +359,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{cross off } 2 \\text{ and } 9,\\ \\text{then } 4 \\text{ and } 8', text: 'Check by crossing off one number from each end, twice. Taking away equal amounts from both sides keeps the middle in the middle.' },
         { tex: '5', text: 'Only the 5 is left standing, so it is the middle value. Both methods agree.' },
       ], answer: '\\text{median} = 5' },
-      art: sortedRow([2, 4, 5, 8, 9], { middle: 2, cross: 2, label: 'median = 5', title: 'Cross off from both ends' }),
+      art: row([2, 4, 5, 8, 9], { mid: [2], cross: 2, label: 'median 5', title: 'Cross off one from each end', alt: 'The sorted values 2, 4, 5, 8, 9. First 2 and 9 are crossed off, then 4 and 8, leaving 5' }),
     },
     {
       kind: 'example',
@@ -121,7 +399,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: skipping the sort',
       body: 'The #1 median mistake is grabbing the middle of the UNSORTED list. The median of 3, 7, 5 is 5 — not 7. Always sort from smallest to biggest first, then find the middle.',
-      art: sortedRow([3, 7, 5], { middle: 1, alt: 'The unsorted values 3, 7, 5 in a row', label: '7 is NOT the median: sorted, it is 5', title: 'Unsorted, the middle lies', caption: 'The middle SLOT only holds the middle VALUE once the list is in order.' }),
+      art: beforeAfter([3, 7, 5], { rawMid: [1], rawLabel: '7 is only in the middle by luck', mid: [1], label: 'median 5', caption: 'The middle spot only holds the middle value once the list is in order.', alt: 'The list 3, 7, 5 as given, with 7 in the middle, and the same list sorted as 3, 5, 7, with the median 5 in the middle' }),
     },
     {
       kind: 'challenge',
@@ -138,45 +416,45 @@ export const SP_SLIDES: SlideBank = {
       kind: 'summary',
       head: 'Three centers, three moves',
       body: 'Mean: add everything, divide by the count. Median: sort first, then take the middle. Mode: spot the value that appears most often. Now you can describe "typical" three different ways!',
-      compare: { cols: [{ title: 'Mean', tex: '\\tfrac{\\text{sum}}{n}', lines: ['Add, then divide', 'Every value pulls on it'], tone: 'accent' }, { title: 'Median', tex: '\\tfrac{n+1}{2}', lines: ['Sort, then take the middle', 'Ignores how big values are'], tone: 'ok' }, { title: 'Mode', tex: '\\text{most frequent}', lines: ['Count, then take the tallest', 'Can be a tie, or absent'], tone: 'warn' }], note: 'Three questions about "typical", three different answers.' },
+      compare: { cols: [{ title: 'Mean', tex: '\\tfrac{\\text{sum}}{n}', lines: ['Add, then divide', 'Every value pulls on it'], tone: 'accent' }, { title: 'Median', tex: '\\text{middle}', lines: ['Sort, then take the middle', 'Ignores how big values are'], tone: 'ok' }, { title: 'Mode', tex: '\\text{most often}', lines: ['Count, then take the tallest', 'Can be a tie, or absent'], tone: 'warn' }], note: 'Three questions about "typical", three different answers.' },
     },
   ],
   '6.SP-2': [
     {
       kind: 'objective',
       head: 'Pick the RIGHT average',
-      body: 'You know how to find the mean and the median. Today you will learn WHEN to use each one. One weird value can make the mean tell a fib — and you\'ll learn to catch it.',
-      art: balancePoint([2, 3, 4, 20], 7.25, { lo: 0, hi: 22, median: 3.5, title: 'One outlier, two very different centers', note: 'The mean got dragged right; the median stayed put.', caption: 'Same four numbers. The mean says 7.25, the median says 3.5 — only one of them is typical.' }),
+      body: 'You know how to find the mean and the median. Today you will learn when to use each one. One weird value can make the mean tell a fib, and you\'ll learn to catch it.',
+      art: beam([2, 3, 4, 20], 7.25, { lo: 0, hi: 22, step: 2, median: 3.5, mark: [20], title: 'One far-off value, two centers', note: 'median 3.5 stays with the crowd', caption: 'The 20 drags the mean up to 7.25. The median still looks typical.', alt: 'The values 2, 3, 4 and 20 on a beam. The mean, 7.25, sits far to the right of the median, 3.5' }),
     },
     {
       kind: 'concept',
       head: 'The mean uses every value',
       body: 'The mean adds up EVERYTHING, so every single value gets a vote. That\'s great when the data is balanced. But it also means one extreme value can drag the whole mean toward it.',
-      why: 'The total on top of the mean includes every value, so changing any one value changes the total and therefore the mean. Replace the 5 in 1, 2, 3, 4, 5 with 50 and the total jumps from 15 to 60, so the mean jumps from 3 to 12.',
+      why: 'The total on top of the fraction includes every value, so changing any one value changes the total and therefore the mean. Replace the 5 in 1, 2, 3, 4, 5 with 50 and the total jumps from 15 to 60, so the mean jumps from 3 to 12.',
       formula: { tex: '\\text{mean} = \\dfrac{x_1 + x_2 + \\cdots + x_n}{n}', note: 'Every single value appears in the top. Change one and the mean moves.', parts: [{ sym: 'x_1 \\ldots x_n', means: 'every value in the set, none left out', tone: 'accent' }, { sym: 'n', means: 'the count you divide the total by', tone: 'ok' }] },
-      art: balancePoint([1, 2, 3, 4, 5], 3, { lo: 0, hi: 6, title: 'Every value pulls on the mean', caption: 'Change any one of these five numbers and the balance point moves.' }),
+      art: twoPlots([{ name: '1, 2, 3, 4, 5', values: [1, 2, 3, 4, 5], marks: [{ at: 3, label: 'mean 3', color: ROSE }] }, { name: '1, 2, 3, 4, 20', values: [1, 2, 3, 4, 20], marks: [{ at: 6, label: 'mean 6', color: ROSE }] }], { lo: 0, hi: 20, step: 2, title: 'Change one value and the mean moves', alt: 'Two dot plots. For 1, 2, 3, 4, 5 the mean is 3. When the 5 becomes 20 the mean moves to 6' }),
     },
     {
       kind: 'concept',
       head: 'Outliers pull the mean',
       body: 'An OUTLIER is a value far away from all the others — like a 100 sitting next to 2, 3, and 4. Outliers yank the mean toward themselves like a magnet. The mean stops looking "typical".',
       why: 'On a balance beam, a weight far from the center needs only a small amount of mass to tip it, and the mean is the point where the beam balances. A single far-away value acts like a long lever, so the balance point has to slide toward it to stay level.',
-      art: dotPlot([0, 25, 50, 75, 100], [3, 0, 0, 0, 1], { mark: 4, unit: 'one lonely value, far to the right', title: 'An outlier sits far from the crowd', caption: 'Three values huddle near zero and one sits at 100. That one drags the mean toward it.' }),
+      art: beam([2, 3, 4, 100], 27.25, { lo: 0, hi: 100, step: 25, mark: [100], title: 'The 100 is an outlier', note: 'without the 100, the mean is 3', caption: 'Three values sit near 3 and one sits at 100. That one drags the mean to 27.25.', alt: 'The values 2, 3 and 4 bunched near zero and 100 far to the right, with the mean pulled to 27.25' }),
     },
     {
       kind: 'concept',
       head: 'The median stands its ground',
       body: 'The median only cares about the MIDDLE position, not how big the extremes are. An outlier can be 100 or 1,000,000 — the middle value barely moves. That\'s why the median resists outliers.',
       why: 'The median is found by counting positions in the sorted list, and an outlier always sorts to the very end, whether it is 100 or a million. It takes up one slot at the end and nothing else changes, so the middle value is almost untouched.',
-      formula: { tex: '\\text{median} = \\text{the value in the middle slot}', note: 'The median asks WHERE a value sits, never HOW BIG it is.', parts: [{ sym: '\\text{slot}', means: 'position in the sorted list, not the value', tone: 'accent' }, { sym: '100', means: 'is just "the last one" — its size never enters', tone: 'ok' }] },
-      art: sortedRow([2, 3, 4, 100], { middle: [1, 2], label: 'median = 3.5', title: 'The median only counts positions', caption: 'The median asks where a value sits, not how big it is. 100 is just "the last one".' }),
+      formula: { tex: '\\text{median} = \\text{the value in the middle slot}', note: 'The median asks where a value sits, never how big it is.', parts: [{ sym: '\\text{slot}', means: 'position in the sorted list, not the value', tone: 'accent' }, { sym: '100', means: 'is just "the last one" — its size never enters', tone: 'ok' }] },
+      art: row([2, 3, 4, 100], { mid: [1, 2], label: 'halfway: median 3.5', title: 'The median only counts places', caption: 'The 100 is just "the last one." Its size never matters.', alt: 'The sorted values 2, 3, 4, 100 in a row with the two middle values, 3 and 4, marked. The median is 3.5' }),
     },
     {
       kind: 'concept',
       head: 'Lopsided data? Choose median',
       body: 'When data is very lopsided — a few huge values or a few tiny ones — the median usually describes "typical" better. When data is balanced with no outliers, the mean works great. Look at the data BEFORE you pick.',
       why: 'A typical value should look like most of the data. In lopsided data the mean is dragged toward the long tail and ends up in a spot where few values live, while the median stays in the crowd. In balanced data nothing drags it, so the mean and median agree.',
-      formula: { tex: '\\text{mean far from median} \\implies \\text{likely skewed}', note: 'A big gap between the two centers is a sign that the data is lopsided.', parts: [{ sym: '\\text{mean}', means: 'gets dragged toward the far-off value', tone: 'bad' }, { sym: '\\text{median}', means: 'only counts positions, so it holds still', tone: 'ok' }] },
+      formula: { tex: '\\text{big gap} \\implies \\text{lopsided}', note: 'A big gap between the mean and the median is a sign of lopsided data.', parts: [{ sym: '\\text{mean}', means: 'gets dragged toward the far-off value', tone: 'bad' }, { sym: '\\text{median}', means: 'only counts positions, so it holds still', tone: 'ok' }] },
     },
     {
       kind: 'example',
@@ -188,6 +466,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '15 \\div 5 = 3', text: 'Divide the total by the count. Fifteen shared five ways is 3 each, so the mean is 3.' },
         { tex: '3 - 1 = 2 \\quad 5 - 3 = 2', text: 'Check whether it is typical. The values are spread evenly on both sides of 3, so the mean sits right in the middle of the data.' },
       ], answer: '\\text{mean} = 3' },
+      art: piles([1, 2, 3, 4, 5], 3, { note: '15 ÷ 5 = 3', alt: 'Piles of 1, 2, 3, 4 and 5 shared into five equal piles of 3' }),
     },
     {
       kind: 'example',
@@ -196,10 +475,10 @@ export const SP_SLIDES: SlideBank = {
       steps: { steps: [
         { tex: '2 + 3 + 4 + 100 = 109', text: 'Add every value into one total. The 100 goes in just like the others, and it makes the total far bigger than the rest would.' },
         { tex: '109 \\div 4 = 27.25', text: 'Divide by the count of four. Sharing 109 four ways gives 27.25 each, so the mean is 27.25.' },
-        { tex: '27.25 \\gg 2,\\ 3,\\ 4', text: 'Compare it with the data. Three of the four values are under 5, so a mean of 27.25 is nowhere near them.' },
+        { tex: '27.25 > 2,\\ 3,\\ 4', text: 'Compare it with the data. Three of the four values are under 5, so a mean of 27.25 is nowhere near them.' },
         { tex: '100 \\text{ pulled the mean up}', text: 'The outlier 100 dragged the balance point far to the right. The mean is misleading here, since it describes none of the values.' },
       ], answer: '\\text{mean} = 27.25\\ (\\text{misleading})' },
-      art: balancePoint([2, 3, 4, 100], 27.25, { lo: 0, hi: 104, median: 3.5, title: 'Mean 27.25 vs median 3.5' }),
+      art: beam([2, 3, 4, 100], 27.25, { lo: 0, hi: 100, step: 25, mark: [100], title: '109 ÷ 4 = 27.25', note: 'nobody in the data is near 27', alt: 'The values 2, 3, 4 and 100 on a beam that balances at the mean, 27.25, far from every value' }),
     },
     {
       kind: 'example',
@@ -244,14 +523,14 @@ export const SP_SLIDES: SlideBank = {
         { tex: '27.25 - 3.5 = 23.75', text: 'Subtract to measure the gap. A huge gap means something far away is dragging the mean but not the median.' },
         { tex: '\\text{gap} \\Rightarrow \\text{outlier}', text: 'Conclude that the 100 is an outlier. Compare with 1, 2, 3, 4, 5, where mean and median are both 3 and nothing is pulling.' },
       ], answer: '\\text{yes, the 100 is an outlier}' },
-      table: { head: ['data', 'mean', 'median', 'verdict'], rows: [['1, 2, 3, 4, 5', '3', '3', 'symmetric'], ['2, 3, 4, 100', '27.25', '3.5', 'skewed right']], mark: 1, note: 'When the mean runs far ahead of the median, something is pulling it.' },
+      table: { head: ['data', 'mean', 'median', 'verdict'], rows: [['1, 2, 3, 4, 5', '3', '3', 'balanced'], ['2, 3, 4, 100', '27.25', '3.5', 'lopsided']], mark: 1, note: 'When the mean runs far ahead of the median, something is pulling it.' },
     },
     { kind: 'protip', head: 'Scan for weirdos first', body: 'Before choosing a center, scan the data for any value far from the pack. See one? Lean toward the median. See a nice balanced spread? The mean is safe. Ten seconds of scanning saves a misleading answer.' },
     {
       kind: 'trap',
       head: 'Trap: trusting the mean blindly',
-      body: 'One huge or tiny value can make the mean totally misleading — like saying the "typical" salary is 74 thousand when most people earn near 32. Don\'t report a mean without checking for outliers. If the mean doesn\'t look like ANY of the data, something pulled it.',
-      art: flow([{ label: 'Scan for a far-off value', color: ROSE }, { label: 'Found one? Use the median', color: EMR }, { label: 'None? The mean is fine', color: SKY }], { title: 'Look before you average', caption: 'A five-second scan for outliers decides which center you should report.' }),
+      body: 'One huge value can make the mean misleading. Here the mean salary is about 74 thousand, but most people earn near 32. Scan for outliers before you report a mean. If the mean doesn\'t look like any of the data, something pulled it.',
+      art: beam([30, 32, 35, 200], 74.25, { lo: 0, hi: 200, step: 50, mark: [200], median: 33.5, title: 'Salaries: 30, 32, 35 and 200 thousand', caption: 'Three of the four people earn about 33 thousand. The mean describes none of them.', alt: 'Salaries of 30, 32, 35 and 200 thousand on a beam. The mean is 74.25 and the median is 33.5' }),
     },
     {
       kind: 'challenge',
@@ -268,7 +547,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'summary',
       head: 'Match the center to the data',
       body: 'The mean uses every value, so outliers drag it around. The median is the middle and stands firm. Lopsided data or outliers → median. Balanced data → mean. Always peek at the data before you pick!',
-      compare: { cols: [{ title: 'Use the mean', tex: '\\text{symmetric data}', lines: ['No far-off values', 'Uses every number'], tone: 'ok' }, { title: 'Use the median', tex: '\\text{skewed data}', lines: ['An outlier is present', 'Describes a typical case'], tone: 'accent' }], note: 'A five-second scan for outliers decides which center you report.' },
+      compare: { cols: [{ title: 'Use the mean', tex: '\\text{balanced data}', lines: ['No far-off values', 'Uses every number'], tone: 'ok' }, { title: 'Use the median', tex: '\\text{lopsided data}', lines: ['An outlier is present', 'Describes a typical case'], tone: 'accent' }], note: 'A five-second scan for outliers decides which center you report.' },
     },
   ],
   '6.SP-3': [
@@ -276,7 +555,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Measure the spread',
       body: 'Center tells you what\'s typical — SPREAD tells you how scattered the data is. Today you will measure spread three ways: range, IQR, and MAD. Two classes can have the same average but totally different spreads!',
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 0, 1, 2, 1, 0, 1], { unit: 'range = 7 − 1 = 6', title: 'Spread is how far apart they sit', caption: 'Center tells you where the data lives. Spread tells you how spread out the neighborhood is.' }),
+      art: twoPlots([{ name: 'Class A', values: [3, 4, 4, 4, 5], span: 'close together' }, { name: 'Class B', values: [1, 2, 4, 6, 7], span: 'spread out' }], { lo: 0, hi: 8, title: 'Both classes have a mean of 4', caption: 'The center is the same. The spread is not.', alt: 'Two dot plots with mean 4. Class A has 3, 4, 4, 4, 5 close together. Class B has 1, 2, 4, 6, 7 spread out' }),
     },
     {
       kind: 'concept',
@@ -284,23 +563,23 @@ export const SP_SLIDES: SlideBank = {
       body: 'The RANGE is the simplest spread: biggest value minus smallest value. Range = maximum − minimum. A big range means the data stretches far; a range of 0 means every value is identical.',
       why: 'On a number line, subtracting two numbers gives the distance between them, so max minus min is the length of the stretch the data covers. If every value is the same the stretch has no length, so the range is 0. Only two values are used, so one extreme value changes it a lot.',
       formula: { tex: '\\text{range} = \\text{max} - \\text{min}', note: 'The full width of the data, end to end.', parts: [{ sym: '\\text{max}', means: 'the largest value in the whole set', tone: 'accent' }, { sym: '\\text{min}', means: 'the smallest value in the whole set', tone: 'ok' }] },
-      art: boxPlot([5, 8, 11, 15, 20], 0, 24, { labels: false, step: 4, title: 'Range spans the whole picture', caption: 'From the smallest whisker tip to the largest: 20 − 5 = 15.' }),
+      art: dots([2, 5, 6, 9], { lo: 0, hi: 10, mark: [2, 9], span: { from: 2, to: 9, label: 'range 9 − 2 = 7' }, title: 'From the smallest to the largest', caption: 'Only the two ends count. The values in between do not change the range.', alt: 'A dot plot of 2, 5, 6, 9 with a bracket from 2 to 9 showing a range of 7' }),
     },
     {
       kind: 'concept',
       head: 'IQR: spread of the middle half',
-      body: 'Sort the data and find the quartiles: the lower quartile (Q1) is the middle of the bottom half, and the upper quartile (Q3) is the middle of the top half. IQR = Q3 − Q1. It measures how spread out the MIDDLE HALF of the data is, so outliers can\'t fool it. If the count is odd, leave the median itself out of both halves.',
-      why: 'Cutting the sorted data at the median and then cutting each half at its own middle makes four groups with equal numbers of values. The box covers the middle two groups, so it holds half the data. Extreme values live in the outer two groups, so they cannot stretch the IQR.',
-      formula: { tex: '\\text{IQR} = Q_3 - Q_1', note: 'The width of the box — how spread out the typical half is.', parts: [{ sym: 'Q_1', means: 'the quarter mark, with 25% of data below it', tone: 'accent' }, { sym: 'Q_3', means: 'the three-quarter mark, 75% of data below it', tone: 'ok' }] },
-      art: boxPlot([1, 4, 8, 12, 15], 0, 16, { step: 2, title: 'The box IS the middle half', caption: 'Q1 to Q3 holds the middle 50% of the data. Its width, 12 − 4 = 8, is the IQR.' }),
+      body: 'Sort the data and cut it in half. Q1 is the middle of the bottom half. Q3 is the middle of the top half. IQR = Q3 − Q1. It is the width of the MIDDLE HALF, so one far-off value can\'t stretch it.',
+      why: 'Cutting the sorted data at the median, then cutting each half at its own middle, makes four groups with equal numbers of values. The middle two groups are half the data. Extreme values live in the outer groups, so they cannot stretch the IQR. With an odd count, leave the median out of both halves.',
+      formula: { tex: '\\text{IQR} = Q_3 - Q_1', note: 'The distance from Q1 up to Q3: how wide the middle half is.', parts: [{ sym: 'Q_1', means: 'the quarter mark, with 25% of data below it', tone: 'accent' }, { sym: 'Q_3', means: 'the three-quarter mark, 75% of data below it', tone: 'ok' }] },
+      art: quarters([2, 3, 5, 6, 8, 9, 11, 12], [4, 7, 10], { title: 'Four equal groups of values', caption: 'Q1 is halfway between 3 and 5. Q3 is halfway between 9 and 11. The IQR is 6.', alt: 'The sorted values 2, 3, 5, 6, 8, 9, 11, 12 cut into four groups of two at Q1 = 4, median 7 and Q3 = 10, with the middle half bracketed as 6 wide' }),
     },
     {
       kind: 'concept',
       head: 'MAD: average distance from the mean',
-      body: 'MAD stands for Mean Absolute Deviation — a fancy name for a simple idea. Find the mean, measure how far each value sits from it (distances are always positive), then average those distances. A big MAD means values wander far from the mean.',
+      body: 'MAD stands for Mean Absolute Deviation. The idea is simple: find the mean, measure how far each value sits from it, then average those distances. A big MAD means values wander far from the mean.',
       why: 'If you averaged the plain differences from the mean, the negatives from values below it would cancel the positives from values above it, and you would always get exactly 0. Absolute value turns every difference into a positive distance, so they add up instead of canceling.',
-      formula: { tex: '\\text{MAD} = \\dfrac{\\sum |x - \\text{mean}|}{n}', note: 'Ask every value the same question: how far from home are you?', parts: [{ sym: '|x - \\text{mean}|', means: 'one value distance from the mean, unsigned', tone: 'accent' }, { sym: 'n', means: 'how many distances you are averaging', tone: 'ok' }] },
-      art: balancePoint([2, 4, 6], 4, { lo: 0, hi: 8, title: 'How far is each value from the mean?', note: 'Distances 2, 0, 2 → average 4 ÷ 3 ≈ 1.3', caption: 'MAD asks each value the same question: how far are you from the balance point?' }),
+      formula: { tex: '\\text{MAD} = \\dfrac{\\text{all the distances added}}{\\text{how many values}}', note: 'Ask every value the same question: how far from home are you?', parts: [{ sym: '\\text{distance}', means: 'how far one value is from the mean, never negative', tone: 'accent' }, { sym: '\\text{how many}', means: 'one distance for each value in the data', tone: 'ok' }] },
+      art: distances([2, 3, 5, 6], 4, { lo: 0, hi: 8, title: 'How far is each value from the mean?', note: '(2 + 1 + 1 + 2) ÷ 4 = 1.5', caption: 'On average, a value is 1.5 away from the mean. That is the MAD.', alt: 'The values 2, 3, 5 and 6 with bars showing their distances 2, 1, 1 and 2 from the mean, 4' }),
     },
     {
       kind: 'example',
@@ -311,6 +590,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{min} = 5', text: 'Find the smallest value. This is the bottom of the stretch, so together with the maximum it marks both ends.' },
         { tex: '20 - 5 = 15', text: 'Subtract the minimum from the maximum. On a number line, that subtraction is the distance from one end of the data to the other.' },
       ], answer: '\\text{range} = 15' },
+      art: dots([5, 9, 12, 20], { lo: 0, hi: 24, step: 4, mark: [5, 20], span: { from: 5, to: 20, label: '20 − 5 = 15' }, alt: 'A dot plot of 5, 9, 12, 20 with a bracket from 5 to 20 showing a range of 15' }),
     },
     {
       kind: 'example',
@@ -348,10 +628,11 @@ export const SP_SLIDES: SlideBank = {
       body: 'Find the MAD of 2, 4, 6. Find the mean, measure every value\'s distance from it, then average those distances.',
       steps: { steps: [
         { tex: '\\text{mean} = \\tfrac{2+4+6}{3} = 4', text: 'Find the mean first. MAD measures how far each value is from the center, so we need the center before anything else.' },
-        { tex: '|2-4| = 2,\\ |4-4| = 0,\\ |6-4| = 2', text: 'Measure each value\'s distance from 4. The absolute value bars make each distance positive, so below and above do not cancel.' },
+        { tex: '\\text{distances: } 2,\\ 0,\\ 2', text: 'Measure from the mean, 4. The 2 is 2 away, the 4 is 0 away and the 6 is 2 away. A distance is never negative, so they cannot cancel.' },
         { tex: '2 + 0 + 2 = 4', text: 'Add the three distances into one total. This is the combined amount the values wander away from the mean.' },
         { tex: '4 \\div 3 \\approx 1.33', text: 'Divide by the count of three to get the average distance. Rounded to two decimals, values are about 1.33 from the mean.' },
       ], answer: '\\text{MAD} \\approx 1.33' },
+      art: distances([2, 4, 6], 4, { lo: 0, hi: 8, note: '(2 + 0 + 2) ÷ 3 ≈ 1.33', alt: 'The values 2, 4 and 6 with bars showing their distances 2, 0 and 2 from the mean, 4' }),
     },
     {
       kind: 'example',
@@ -363,6 +644,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: 'Q_3 = \\tfrac{11+13}{2} = 12', text: 'Find the middle of the top half the same way. Averaging the middle two, 11 and 13, gives Q3 = 12.' },
         { tex: '12 - 4 = 8', text: 'Subtract Q1 from Q3. That is the width of the box, the stretch that holds the middle half of the data.' },
       ], answer: '\\text{IQR} = 8' },
+      art: quarters([1, 3, 5, 7, 9, 11, 13, 15], [4, 8, 12], { title: 'Cut in half, then cut each half', alt: 'The values 1, 3, 5, 7, 9, 11, 13, 15 cut at Q1 = 4, median 8 and Q3 = 12, with the middle half bracketed as 8 wide' }),
     },
     {
       kind: 'example',
@@ -373,13 +655,13 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{rightmost dot} = 8', text: 'Look at the far right end. The rightmost dot is the largest value, the maximum, and the dots in between do not matter.' },
         { tex: '8 - 3 = 5', text: 'Subtract the left end from the right end. That is the width of the whole plot, which is the range.' },
       ], answer: '\\text{range} = 5' },
-      art: dotPlot([3, 4, 5, 6, 7, 8], [2, 0, 1, 0, 0, 2], { mark: 0, unit: 'leftmost 3, rightmost 8', title: 'Range without any arithmetic', caption: 'Find the first dot and the last dot: 8 − 3 = 5. The picture does the subtraction for you.' }),
+      art: dots([3, 3, 5, 8, 8], { lo: 0, hi: 10, mark: [3, 8], span: { from: 3, to: 8, label: '8 − 3 = 5' }, title: 'First dot, last dot', caption: 'The range is the width of the whole plot.', alt: 'A dot plot of 3, 3, 5, 8, 8 with a bracket from the first dot at 3 to the last dot at 8' }),
     },
     {
       kind: 'protip',
       head: 'Same center, different spread',
       body: 'The sets 4, 5, 6 and 0, 5, 10 BOTH have mean 5 — but the first has range 2 and the second has range 10. Spread is the story the center can\'t tell. Report both and you\'ve painted the full picture.',
-      art: dotPlot([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], { unit: 'mean 5, range 2; 0, 5, 10 has mean 5, range 10', title: 'Same center, tighter cluster', caption: 'The set 4, 5, 6 shares its mean with the wide set 0, 5, 10, but nobody here lives far from home.' }),
+      art: twoPlots([{ name: '4, 5, 6', values: [4, 5, 6], span: 'range 2' }, { name: '0, 5, 10', values: [0, 5, 10], span: 'range 10' }], { lo: 0, hi: 10, title: 'Both have mean 5', caption: 'Same center, very different spread.', alt: 'Two dot plots with mean 5. The values 4, 5, 6 have range 2 and the values 0, 5, 10 have range 10' }),
     },
     {
       kind: 'trap',
@@ -410,15 +692,15 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Read data pictures',
       body: 'Today you will read the three big data displays: dot plots, histograms, and box plots. Each one turns a pile of numbers into a picture you can read at a glance. Learn the code and the pictures start talking.',
-      art: flow([{ label: 'Every value? → dot plot' }, { label: 'Grouped ranges? → histogram' }, { label: 'Quartiles? → box plot' }], { title: 'Three displays, three jobs', caption: 'Each picture is built to answer a different question. Pick the one that matches yours.' }),
+      art: panels([{ name: 'Dot plot', sub: 'every value', color: AMB, draw: miniDots([1, 3, 4, 2, 1], AMB) }, { name: 'Histogram', sub: 'groups of values', color: SKY, draw: miniBars([2, 5, 4, 1], SKY, 0) }, { name: 'Box plot', sub: 'five numbers', color: EMR, draw: miniBox(EMR) }], { title: 'Three pictures of data', caption: 'Each picture answers a different question.', alt: 'A small dot plot, a small histogram and a small box plot side by side' }),
     },
     {
       kind: 'concept',
       head: 'Dot plot: one dot per value',
-      body: 'A DOT PLOT stacks a dot above the number line for EACH data value. Three dots above 5 means the value 5 showed up three times. Tall stacks show the popular values instantly.',
+      body: 'A DOT PLOT puts one dot above the number line for each data value. Here four dots sit above 3, so the value 3 showed up four times. Tall stacks show the popular values instantly.',
       why: 'A dot plot gives every data value its own dot, so nothing is combined or lost. Counting dots therefore counts values, and a stack is just a tally drawn upright. Because it sits on a number line, the leftmost and rightmost dots also show the smallest and largest values.',
       formula: { tex: '\\text{total values} = \\text{total dots}', note: 'Nothing is summarized away — every data point is still visible.', parts: [{ sym: '\\text{one dot}', means: 'exactly one value from the data set', tone: 'accent' }, { sym: '\\text{stack height}', means: 'how many times that value occurred', tone: 'ok' }] },
-      art: dotPlot([1, 2, 3, 4, 5], [1, 2, 4, 2, 1], { unit: '10 values in total', title: 'Count the dots, not the height', caption: 'Ten dots means ten values. Every single data point is still visible.' }),
+      art: dots([1, 2, 2, 3, 3, 3, 3, 4, 4, 5], { lo: 0, hi: 6, mark: [3], point: { at: 3, label: 'four 3s' }, title: 'One dot for every value', caption: 'Ten dots means ten values. Every single value is still visible.', alt: 'A dot plot with one dot at 1, two at 2, four at 3, two at 4 and one at 5' }),
     },
     {
       kind: 'concept',
@@ -426,7 +708,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'A HISTOGRAM groups data into equal-sized ranges (like 0–9, 10–19, 20–29) and draws a bar for each. Bar height = how many values landed in that range. The bars TOUCH — no gaps — because the ranges connect end to end.',
       why: 'With a lot of data there are too many values for one dot each, so we group them into equal-width intervals and record only how many land in each. The bars touch because one interval ends exactly where the next begins. The price is that the exact values inside a bar are hidden.',
       formula: { tex: '\\text{bar height} = \\text{count in that interval}', note: 'Bars touch because the intervals they cover touch.', parts: [{ sym: '\\text{interval}', means: 'a range of values, like 10 to 19', tone: 'accent' }, { sym: '\\text{height}', means: 'how many values landed in that range', tone: 'ok' }] },
-      art: histogram(['0–9', '10–19', '20–29', '30–39'], [4, 9, 6, 2], { yLabel: 'count', title: 'Bars touch because ranges touch', caption: 'Each bar covers a range of values, and the bar height is how many landed in it.' }),
+      art: hist(['0–9', '10–19', '20–29', '30–39'], [4, 9, 6, 2], { step: 3, title: 'Bars touch because the ranges touch', caption: 'Each bar covers a range, and its height is how many values landed there.', alt: 'A histogram with bars of height 4, 9, 6 and 2 over the ranges 0 to 9, 10 to 19, 20 to 29 and 30 to 39' }),
     },
     {
       kind: 'concept',
@@ -445,7 +727,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{count the stack: } 4', text: 'Count the dots stacked straight above the 3, one by one. Count dots rather than judging the height by eye, so you do not slip.' },
         { tex: '1 \\text{ dot} = 1 \\text{ value}', text: 'Remember that each dot stands for exactly one data value. So the number of dots in a stack is the number of values at that spot.' },
       ], answer: '4 \\text{ values equal } 3' },
-      art: dotPlot([1, 2, 3, 4, 5], [2, 1, 4, 2, 1], { mark: 2, unit: 'four dots above the 3', title: 'Count the stack above 3', caption: 'Four dots sit above the 3, so exactly four values in the data equal 3.' }),
+      art: dots([1, 1, 2, 3, 3, 3, 3, 4, 4, 5], { lo: 0, hi: 6, mark: [3], title: 'Count the stack above 3', alt: 'A dot plot with four dots stacked above the 3' }),
     },
     {
       kind: 'example',
@@ -486,7 +768,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{follow the top across}', text: 'From the top of that bar, trace straight across to the count axis on the side. This is how a height is read.' },
         { tex: '\\text{height} = 7', text: 'The bar reaches 7. On a histogram, height is the count of values in that interval, so seven values landed in 5–9.' },
       ], answer: '7 \\text{ values}' },
-      art: histogram(['0–4', '5–9', '10–14', '15–19'], [3, 7, 5, 1], { mark: 1, yLabel: 'count', title: 'The marked bar reaches 7' }),
+      art: hist(['0–4', '5–9', '10–14', '15–19'], [3, 7, 5, 1], { step: 2, mark: 1, title: 'Follow the top across to the count', alt: 'A histogram whose bar over 5 to 9 is marked, with a dashed guide from its top to 7 on the count axis' }),
     },
     {
       kind: 'example',
@@ -517,9 +799,9 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: histogram vs bar graph',
-      body: 'They look similar, but they\'re different animals. A histogram groups NUMBERS into equal ranges and its bars touch. A bar graph shows separate CATEGORIES (like pizza vs tacos) with gaps between bars. Check what\'s on the bottom axis before you answer.',
+      body: 'They look alike, but they do different jobs. A histogram groups numbers into equal ranges, so its bars touch. A bar graph shows separate categories, like pizza and tacos, with gaps between bars. Check the bottom axis before you answer.',
       compare: { cols: [{ title: 'Histogram', tex: '\\text{numeric ranges}', lines: ['Bars touch', 'Order is fixed'], tone: 'accent' }, { title: 'Bar graph', tex: '\\text{categories}', lines: ['Bars have gaps', 'Order can change'], tone: 'warn' }], note: 'Touching bars mean the axis is a number line, not a list of names.' },
-      art: histogram(['0–9', '10–19', '20–29', '30–39'], [5, 8, 4, 3], { yLabel: 'count', title: 'Touching bars, numeric ranges', caption: 'Histogram bars touch and the axis is numbers. Bar-graph bars have gaps and the axis is categories.' }),
+      art: panels([{ name: 'Histogram', sub: 'ranges: 0–9, 10–19, ...', color: SKY, draw: miniBars([5, 8, 4, 3], SKY, 0) }, { name: 'Bar graph', sub: 'names: pizza, tacos, ...', color: AMB, draw: miniBars([6, 8, 3, 5], AMB, 16) }], { title: 'Look at what is along the bottom', caption: 'Number ranges touch. Separate names have gaps.', alt: 'A histogram with touching bars beside a bar graph with gaps between its bars' }),
     },
     {
       kind: 'challenge',
@@ -539,7 +821,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Tell the data\'s story',
       body: 'Numbers alone don\'t explain much — today you will DESCRIBE a distribution in words. You\'ll cover its center, its spread, and its shape, and call out anything unusual. It\'s like being a sports announcer for data.',
-      art: flow([{ label: 'Center: what is typical?' }, { label: 'Spread: how scattered?' }, { label: 'Shape: what does it look like?' }], { title: 'The three-part description', caption: 'A real answer names all three. One number alone is never a description.' }),
+      art: dots([10, 15, 15, 20, 20, 20, 25, 25, 30, 60], { lo: 0, hi: 70, step: 10, mark: [60], point: { at: 20, label: 'most near 20' }, span: { from: 10, to: 60, label: 'range 60 − 10 = 50' }, title: 'Minutes of homework', caption: 'Center near 20, a wide range, a long tail to the right and one outlier at 60.', alt: 'A dot plot of homework minutes, most near 20 minutes, with one far-off dot at 60 and a range of 50' }),
     },
     {
       kind: 'concept',
@@ -547,15 +829,15 @@ export const SP_SLIDES: SlideBank = {
       body: 'A good description hits three things. CENTER: what\'s a typical value? SPREAD: are the values bunched tight or scattered wide? SHAPE: is the data symmetric, or does it lean with a long tail on one side?',
       why: 'One number cannot say everything, because two classes can share a center and still look nothing alike. Spread tells how far values wander from the center, and shape tells where they pile up and which way they trail off. Together, the three let a listener picture the data without seeing it.',
       formula: { tex: '\\text{description} = \\text{center} + \\text{spread} + \\text{shape}', note: 'One number is never a description. A real answer names all three.', parts: [{ sym: '\\text{center}', means: 'what counts as typical for this data', tone: 'accent' }, { sym: '\\text{spread}', means: 'how scattered the values are', tone: 'ok' }, { sym: '\\text{shape}', means: 'symmetric, skewed, clustered or gappy', tone: 'warn' }] },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 2, 4, 5, 4, 2, 1], { unit: 'center 4 · range 6 · symmetric', title: 'One plot, all three answers', caption: 'Read the peak for center, the ends for spread, and the mirror image for shape.' }),
+      art: dots([1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7], { lo: 0, hi: 8, point: { at: 4, label: 'center 4' }, span: { from: 1, to: 7, label: 'spread: range 6' }, title: 'Shape: both sides match', caption: 'The peak shows the center, the ends show the spread, and the outline shows the shape.', alt: 'A symmetric dot plot from 1 to 7 with its peak at 4, center marked at 4 and a range of 6' }),
     },
     {
       kind: 'concept',
       head: 'Name the shape',
-      body: 'If most values bunch up on the LEFT with a long tail stretching right, the data is SKEWED RIGHT. Tail stretching left? Skewed LEFT. If both sides mirror each other like a butterfly, it\'s SYMMETRIC. The tail names the skew — not the bump.',
+      body: 'A long tail stretching right means the data is SKEWED RIGHT. A tail stretching left means SKEWED LEFT. If both sides mirror each other like a butterfly, it is SYMMETRIC. The tail names the skew, not the pile.',
       why: 'The tail is the thin stretch of values trailing off to one side, so it shows which direction the data is being pulled. This matches how the mean behaves, since the mean is dragged toward the tail. A tail pointing right usually means the mean sits to the right of the median.',
-      formula: { tex: '\\text{skew direction} = \\text{where the TAIL points}', note: 'Not where the pile is — where the long thin tail stretches away to.', parts: [{ sym: '\\text{tail right}', means: 'called skewed right, pile sits on the left', tone: 'accent' }, { sym: '\\text{tail left}', means: 'called skewed left, pile sits on the right', tone: 'ok' }] },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [1, 1, 2, 5, 2, 1, 1], { unit: 'symmetric: both sides match', title: 'Symmetric — a mirror down the middle', caption: 'Fold this plot at 4 and the two halves land on each other.' }),
+      formula: { tex: '\\text{skew direction} = \\text{where the tail points}', note: 'Not where the pile is — where the long thin tail stretches away to.', parts: [{ sym: '\\text{tail right}', means: 'called skewed right, pile sits on the left', tone: 'accent' }, { sym: '\\text{tail left}', means: 'called skewed left, pile sits on the right', tone: 'ok' }] },
+      art: panels([{ name: 'Skewed left', sub: 'tail points left', color: SKY, draw: miniDots([1, 1, 1, 2, 4, 6], SKY, 'left') }, { name: 'Symmetric', sub: 'both sides match', color: EMR, draw: miniDots([1, 3, 6, 3, 1], EMR) }, { name: 'Skewed right', sub: 'tail points right', color: AMB, draw: miniDots([6, 4, 2, 1, 1, 1], AMB, 'right') }], { title: 'The tail gives the shape its name', alt: 'Three small dot plots: one with a tail to the left, one with matching sides and one with a tail to the right' }),
     },
     {
       kind: 'concept',
@@ -563,7 +845,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'An OUTLIER is a lone value sitting far from the crowd. A CLUSTER is a bunch of values huddled together. Both are worth mentioning — they often reveal the most interesting part of the story.',
       why: 'Values packed close together hint at a shared cause, like most students studying the same amount. A lone value far from everyone hints that something different happened, such as a special case or a typo. These matter because they change which center and spread you can trust.',
       formula: { tex: '\\text{outlier} \\approx \\text{far from every neighbor}', note: 'A cluster huddles together; an outlier stands well away from all of them.', parts: [{ sym: '\\text{cluster}', means: 'a group of values packed close together', tone: 'accent' }, { sym: '\\text{gap}', means: 'empty space separating an outlier from the rest', tone: 'warn' }] },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 12], [2, 3, 2, 0, 0, 0, 1], { mark: 6, unit: 'a cluster at the left, one outlier far right', title: 'Clusters huddle, outliers wander', caption: 'Seven values huddle from 1 to 3, and one lonely 12 sits well away from them.' }),
+      art: dots([1, 1, 2, 2, 2, 3, 3, 12], { lo: 0, hi: 13, mark: [12], span: { from: 3, to: 12, label: 'a big gap' }, title: 'A cluster on the left, an outlier at 12', caption: 'Seven values huddle from 1 to 3. The 12 stands alone.', alt: 'A dot plot with seven dots from 1 to 3 and one far-off dot at 12, with the gap between them bracketed' }),
     },
     {
       kind: 'concept',
@@ -580,6 +862,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '80 - 30 = 50', text: 'Measure how far the 30 is from the crowd. It is about 50 points lower, which is much farther than the other scores are from each other.' },
         { tex: '\\text{far from every other value}', text: 'A value that sits well away from all the others, with an empty gap between it and the pack, is the definition of an outlier.' },
       ], answer: '\\text{an outlier}' },
+      art: dots([30, 75, 75, 80, 80, 80, 80, 85, 85], { lo: 20, hi: 100, step: 10, mark: [30], span: { from: 30, to: 80, label: '50 points away' }, alt: 'Test scores clustered near 80 with one lonely score at 30, 50 points away' }),
     },
     {
       kind: 'example',
@@ -588,9 +871,9 @@ export const SP_SLIDES: SlideBank = {
       steps: { steps: [
         { tex: '\\text{pile on the left}', text: 'Find where most of the dots are. They are stacked tall at the left, over 1 and 2, so that is where the bulk of the data lives.' },
         { tex: '\\text{thin tail to the right}', text: 'Find the long thin stretch of dots. It trails off to the right, ending with a single dot over 7, so that side is the tail.' },
-        { tex: '\\text{tail right} \\Rightarrow \\text{skewed right}', text: 'Name the skew by the TAIL, not the pile. The tail points right, so the data is skewed right even though the pile is on the left.' },
+        { tex: '\\text{tail right} \\Rightarrow \\text{skewed right}', text: 'Name the skew by the tail, not the pile. The tail points right, so the data is skewed right even though the pile is on the left.' },
       ], answer: '\\text{skewed right}' },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [5, 4, 2, 1, 1, 0, 1], { unit: 'piled left, tail stretching right', title: 'Skewed right', caption: 'The pile is on the left and the long tail points right — that direction is what the name describes.' }),
+      art: dots([1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 5, 7], { lo: 0, hi: 8, span: { from: 3, to: 7, label: 'the tail points right' }, title: 'The pile is on the left', caption: 'The name comes from the tail, not the pile.', alt: 'A dot plot piled up at 1 and 2 with a thin tail stretching right to 7' }),
     },
     {
       kind: 'example',
@@ -639,9 +922,9 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: reporting only the average',
-      body: '"The mean is 80" is NOT a description — it\'s one number. Two classes can both average 80 while one has everyone at 78–82 and the other swings from 40 to 100. Always include center AND spread, or you\'ve told half the story.',
-      compare: { cols: [{ title: 'Only the mean', tex: '\\text{"about }4\\text{"}', lines: ['Hides the two clumps', 'Describes nobody'], tone: 'bad' }, { title: 'All three parts', tex: '\\text{center, spread, shape}', lines: ['Names the gap', 'Describes the real data'], tone: 'ok' }], note: 'An average alone can describe a data set that contains no such value.' },
-      art: dotPlot([1, 2, 3, 4, 5, 6, 7], [4, 0, 0, 0, 0, 0, 4], { unit: 'mean is 4, but nothing is actually near 4', title: 'The mean can describe nobody', caption: 'Both clumps sit far from the mean. Report the spread and shape too, or you hide the whole story.' }),
+      body: '"The mean is 80" is NOT a description. It is one number. Both classes here average 80, but one has everyone at 78 to 82 and the other swings from 40 to 100. Give the center and the spread, or you\'ve told half the story.',
+      compare: { cols: [{ title: 'Only the mean', tex: '\\text{mean } 80', lines: ['True for both classes', 'Hides the difference'], tone: 'bad' }, { title: 'All three parts', tex: '\\text{center, spread, shape}', lines: ['Shows how scattered', 'Tells them apart'], tone: 'ok' }], note: 'Two very different classes can share one average.' },
+      art: twoPlots([{ name: 'Class A', values: [78, 79, 80, 81, 82], span: 'range 4' }, { name: 'Class B', values: [40, 80, 85, 95, 100], span: 'range 60' }], { lo: 40, hi: 100, step: 10, title: 'Both classes have a mean of 80', caption: 'Same average, very different classes. The spread tells them apart.', alt: 'Two dot plots with mean 80. Class A runs from 78 to 82 and class B runs from 40 to 100' }),
     },
     {
       kind: 'challenge',
@@ -662,7 +945,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Pull out the key numbers',
       body: 'Today you become a data detective. Given any data set, you will pull out its key numbers: the count (n), a center, and a spread. Three quick finds and any pile of numbers is summarized.',
-      art: flow([{ label: 'Count: how many values (n)?' }, { label: 'Center: mean, median or mode' }, { label: 'Spread: range or IQR' }], { title: 'The harvest, in order', caption: 'Count, center, spread. Do them in that order and nothing gets missed.' }),
+      art: dots([2, 4, 4, 5, 5, 5, 6, 9], { lo: 0, hi: 10, point: { at: 5, label: 'center 5' }, span: { from: 2, to: 9, label: 'spread: range 7' }, title: 'Count: 8 dots, so n = 8', caption: 'Count, center, spread. Do them in that order and nothing gets missed.', alt: 'A dot plot of eight values with the center marked at 5 and the range from 2 to 9 bracketed as 7' }),
     },
     {
       kind: 'concept',
@@ -670,7 +953,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'First, count how many data values you have — statisticians call this "n". It sounds too easy to matter, but n decides everything: what you divide by for the mean, and where the middle sits for the median. Count carefully!',
       why: 'The count appears in almost every later formula: the mean divides by it and the median slot is found from it. A miscount spoils every answer after it. An odd n leaves one value alone in the middle and an even n leaves two sharing it, so n also tells you which median rule to use.',
       formula: { tex: 'n = \\text{how many values you have}', note: 'Count first. n decides how the median is found.', parts: [{ sym: 'n \\text{ odd}', means: 'one value sits alone in the middle', tone: 'accent' }, { sym: 'n \\text{ even}', means: 'average the two middle values instead', tone: 'ok' }] },
-      art: sortedRow([3, 5, 5, 7], { label: 'n = 4', title: 'Count before anything else', caption: 'n decides whether the median is one middle value or the average of two.' }),
+      art: row([3, 5, 5, 7], { count: true, title: 'Point and count: 1, 2, 3, 4', note: 'n = 4', caption: 'Both 5s count. Every value gets its own number.', alt: 'The values 3, 5, 5, 7 in a row, counted 1, 2, 3, 4 underneath' }),
     },
     {
       kind: 'concept',
@@ -678,15 +961,15 @@ export const SP_SLIDES: SlideBank = {
       body: 'Next, find the typical value. Use the MEAN (add all, divide by n) when the data is balanced, or the MEDIAN (sort, take the middle) when there are outliers. The mode is a nice bonus — the value that appears most often.',
       why: 'A center is one value that stands in for the whole data set. The mean balances every value, so it suits data with nothing far off. The median only counts positions, so an outlier cannot drag it. The mode counts repeats, so it works even for data that are words.',
       formula: { tex: '\\text{mean} = \\dfrac{\\text{sum}}{n} \\qquad \\text{median} = \\text{middle}', note: 'Two centers, and the shape of the data picks which one to report.', parts: [{ sym: '\\text{mean}', means: 'uses every value, moved by outliers', tone: 'accent' }, { sym: '\\text{median}', means: 'uses position only, resists outliers', tone: 'ok' }] },
-      art: balancePoint([3, 5, 5, 7], 5, { lo: 1, hi: 9, median: 5, title: 'Mean 5, median 5 — they agree', caption: 'When mean and median land together, the data is fairly symmetric.' }),
+      art: beam([3, 5, 5, 7], 5, { lo: 1, hi: 9, median: 5, title: 'Mean and median agree here', caption: 'When the mean and median land together, the data is balanced.', alt: 'The values 3, 5, 5, 7 on a beam that balances at the mean 5, which is also the median' }),
     },
     {
       kind: 'concept',
       head: 'Step 3: find a spread',
-      body: 'Last, measure the scatter. The quickest spread is the RANGE: max − min. For a tougher measure that ignores extremes, use the IQR. Center + spread + count = a complete summary.',
+      body: 'Last, measure the scatter. The quickest spread is the RANGE: max − min. For a measure that ignores extremes, use the IQR, the width of the middle half. Count + center + spread = a complete summary.',
       why: 'A center alone cannot say whether the values huddle close to it or scatter far away, so we also need a number for the scatter. The range is the easiest: max minus min is the width of the stretch the data covers. The IQR does the same job for only the middle half.',
       formula: { tex: '\\text{range} = \\text{max} - \\text{min}', note: 'The simplest spread there is: how wide the whole data set reaches.', parts: [{ sym: '\\text{max}', means: 'the largest value once sorted', tone: 'accent' }, { sym: '\\text{min}', means: 'the smallest value once sorted', tone: 'ok' }] },
-      art: boxPlot([3, 4, 5, 6, 7], 2, 8, { step: 1, title: 'Range 7 − 3 = 4', caption: 'The whiskers give the range; the box gives the middle half.' }),
+      art: dots([3, 5, 5, 7], { lo: 1, hi: 9, mark: [3, 7], span: { from: 3, to: 7, label: 'range 7 − 3 = 4' }, title: 'Largest minus smallest', caption: 'The range is how wide the whole data set reaches.', alt: 'A dot plot of 3, 5, 5, 7 with a bracket from 3 to 7 showing a range of 4' }),
     },
     {
       kind: 'example',
@@ -698,6 +981,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: 'n = 5', text: 'There are five values. This is the number we would divide a sum by to get the mean, so it is worth finding first.' },
         { tex: '\\tfrac{5+1}{2} = 3', text: 'Five is odd, so one value sits alone in the middle. The median would be the 3rd sorted value, which is a quick bonus from knowing n.' },
       ], answer: 'n = 5' },
+      art: row([2, 4, 6, 8, 10], { count: true, mid: [2], label: 'the 3rd is the middle', alt: 'The values 2, 4, 6, 8, 10 counted 1 to 5, with the 3rd value marked as the middle' }),
     },
     {
       kind: 'example',
@@ -729,7 +1013,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '2: 1 \\quad 6: 3 \\quad 9: 1', text: 'Tally the data. The 6 shows up three times, while the 2 and the 9 each show up once, so the 6 stands out.' },
         { tex: '3 > 1', text: 'Compare the tallies. Three beats one, and it is the tallest stack on the dot plot, so there is a single clear mode.' },
       ], answer: '\\text{mode} = 6' },
-      art: dotPlot([2, 6, 9], [1, 3, 1], { mark: 1, unit: 'three 6s beats one of anything else', title: 'The tallest stack wins' }),
+      art: dots([2, 6, 6, 6, 9], { lo: 0, hi: 10, mark: [6], point: { at: 6, label: 'three 6s' }, title: 'The tallest stack wins', alt: 'A dot plot with one dot at 2, three dots at 6 and one dot at 9' }),
     },
     {
       kind: 'example',
@@ -751,7 +1035,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\text{median} = \\tfrac{5+5}{2} = 5', text: 'Check with the median. The two middle values are both 5, so their average is 5. Mean and median agree, so the data is balanced.' },
         { tex: '\\text{range} = 7 - 3 = 4', text: 'Finish with a spread. The largest value minus the smallest value shows the data stretches across 4 units.' },
       ], answer: 'n = 4,\\ \\text{center } 5,\\ \\text{range } 4' },
-      art: sortedRow([3, 5, 5, 7], { middle: [1, 2], label: 'median = 5', title: 'n = 4 · mean 5 · median 5 · mode 5 · range 4', caption: 'Even count, so the median is the average of the two middle values: (5 + 5) ÷ 2 = 5.' }),
+      art: row([3, 5, 5, 7], { count: true, mid: [1, 2], label: 'median 5', title: 'n = 4, mean 5, median 5, range 4', caption: 'An even count, so the median is halfway between the two middle values.', alt: 'The values 3, 5, 5, 7 counted 1 to 4 with the two middle values marked, median 5' }),
     },
     {
       kind: 'example',
@@ -769,7 +1053,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'trap',
       head: 'Trap: answering the wrong question',
       body: 'Kids often compute a center when the question wanted a spread — or the reverse. "What\'s typical?" = center. "How much do the values vary?" = spread. Underline the question word BEFORE you start calculating.',
-      compare: { cols: [{ title: 'Asked for center', tex: '\\text{mean, median, mode}', lines: ['A typical value', 'Where data sits'], tone: 'accent' }, { title: 'Asked for spread', tex: '\\text{range, IQR}', lines: ['A width', 'How scattered it is'], tone: 'warn' }], note: 'Reread the question before you report a number.' },
+      compare: { cols: [{ title: 'Asked for center', tex: '\\text{mean, median}', lines: ['A typical value', 'Where data sits'], tone: 'accent' }, { title: 'Asked for spread', tex: '\\text{range, IQR}', lines: ['A width', 'How scattered it is'], tone: 'warn' }], note: 'Reread the question before you report a number.' },
     },
     {
       kind: 'challenge',
@@ -790,7 +1074,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Spot a statistical question',
       body: 'Today you will learn to tell a STATISTICAL question from a plain fact question. The secret is one idea: variability — do you expect different answers? It\'s the very first skill of every statistician.',
-      art: flow([{ label: 'Would the answers VARY?' }, { label: 'Yes → statistical' }, { label: 'No, one fixed answer → not' }], { title: 'One test, every time', caption: 'It is never about whether numbers appear. It is about whether the answers differ.' }),
+      art: twoPlots([{ name: '"How tall are the students?"', values: [56, 58, 60, 60, 62, 64], span: 'many answers' }, { name: '"How tall am I?"', values: [60], span: 'one answer' }], { lo: 54, hi: 66, step: 2, title: 'Would the answers differ?', caption: 'If the answers spread out, the question is statistical.', alt: 'Two dot plots of heights in inches. Asking about all the students gives many answers. Asking how tall am I gives one' }),
     },
     {
       kind: 'concept',
@@ -798,7 +1082,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'A statistical question expects MANY different answers. "How tall are the kids in 6th grade?" — heights differ from kid to kid, so the answers vary. Questions like that need data collection to answer.',
       why: 'When members of a group give different answers, one reply can never settle the question, so you must collect many and look at all of them. That collection is a data set. The variation is also what makes centers and spreads worth measuring, since identical answers would need neither.',
       formula: { tex: '\\text{statistical} \\iff \\text{the answers differ}', note: 'Not about whether numbers appear — about whether the answers spread out.', parts: [{ sym: '\\text{vary}', means: 'different people give different answers', tone: 'accent' }, { sym: '\\text{data set}', means: 'what you get when answers vary: many values', tone: 'ok' }] },
-      art: dotPlot([58, 60, 62, 64, 66], [1, 3, 4, 3, 1], { unit: 'heights in inches, spread out', title: '"How tall are students here?"', caption: 'Ask a whole class and you collect a spread of answers. That spread is what makes it statistical.' }),
+      art: dots([58, 60, 60, 60, 62, 62, 62, 62, 64, 64, 64, 66], { lo: 56, hi: 68, step: 2, span: { from: 58, to: 66, label: 'the answers vary' }, title: '"How tall are the kids in 6th grade?" (inches)', caption: 'Every kid adds a dot, and the dots land in different places.', alt: 'A dot plot of heights from 58 to 66 inches, spread out because each kid gives a different answer' }),
     },
     {
       kind: 'concept',
@@ -806,35 +1090,37 @@ export const SP_SLIDES: SlideBank = {
       body: 'A non-statistical question has exactly one answer. "How tall am I?" — one person, one height, done. No variability means no statistics needed; you just measure or look it up.',
       why: 'A fact question has a single true answer, so asking more people only repeats it. Every value in the data would be identical, leaving nothing to average and no spread to measure. That is why one lookup or one measurement is enough, and no statistics are needed.',
       formula: { tex: '\\text{fact question} \\implies \\text{one value, no spread}', note: 'Ask a hundred people and you collect one answer a hundred times.', parts: [{ sym: '\\text{one answer}', means: 'the same value no matter who you ask', tone: 'accent' }, { sym: '\\text{no spread}', means: 'nothing to average, nothing to describe', tone: 'warn' }] },
-      art: dotPlot([26, 27, 28, 29, 30], [0, 0, 12, 0, 0], { mark: 2, unit: 'every answer lands in the same place', title: '"How many days in February 2025?"', caption: 'Ask a hundred people and you get one stack, because there is only one right answer.' }),
+      art: dots([28, 28, 28, 28, 28, 28], { lo: 25, hi: 31, mark: [28], title: '"How many days in February 2025?"', caption: 'Ask as many people as you like. Every answer lands on 28.', alt: 'A dot plot where every dot is stacked at 28, because the question has one answer' }),
     },
     {
       kind: 'concept',
       head: 'Hunt for group words',
       body: 'Statistical questions usually mention a GROUP: "each student", "every player", "the kids in my class". Group words are a giant clue that answers will vary across the group. One person or one fact? Probably not statistical.',
       why: 'Words like each, every, or the kids in my class point to many different individuals, and individuals usually differ from one another. Words like I, my, or one named thing point to a single case with a single answer. So the wording shows whether to expect one value or many.',
-      formula: { tex: '\\text{group words} \\implies \\text{likely statistical}', note: 'The words that promise many answers are the giveaway.', parts: [{ sym: '\\text{"each student"}', means: 'names a group, so answers will differ', tone: 'accent' }, { sym: '\\text{"am I"}', means: 'names one person, so there is one answer', tone: 'warn' }] },
-      art: flow([{ label: '"each student" → varies', color: EMR }, { label: '"typical" → varies', color: EMR }, { label: '"am I" → one answer', color: ROSE }], { title: 'Words that give it away', caption: 'Group words promise many answers. Singular words promise just one.' }),
+      formula: { tex: '\\text{group words} \\implies \\text{likely statistical}', note: 'The words that promise many answers are the giveaway.', parts: [{ sym: '\\text{``each student\'\'}', means: 'names a group, so answers will differ', tone: 'accent' }, { sym: '\\text{``am I\'\'}', means: 'names one person, so there is one answer', tone: 'warn' }] },
+      art: twoLists([{ name: 'Many answers', items: ['"each student"', '"every player"', '"the kids in my class"'] }, { name: 'One answer', items: ['"am I"', '"my dog"', '"the capital of"'] }], { title: 'Who is the question about?', caption: 'A group gives many answers. One person or one thing gives one.', alt: 'Two lists. Group words like each student, every player and the kids in my class mean many answers. Words like am I, my dog and the capital of mean one answer' }),
     },
     {
       kind: 'example',
       head: 'Is "How tall am I?" statistical?',
       body: 'Decide whether "How tall am I?" is a statistical question. Ask who it is about and whether the answers could differ.',
       steps: { steps: [
-        { tex: '\\text{"am I"} \\to \\text{one person}', text: 'Find who the question asks about. The words "am I" name just one person, not a group of people to compare.' },
+        { tex: '\\text{``am I\'\'} \\to \\text{one person}', text: 'Find who the question asks about. The words "am I" name just one person, not a group of people to compare.' },
         { tex: '\\text{one person} \\to \\text{one height}', text: 'One person has exactly one height at a time. Measuring me once gives the answer, so there is nothing else to collect.' },
         { tex: '\\text{nothing varies}', text: 'Ask whether answers would vary. Asking a hundred people would still give the same single height, so there is no variability.' },
       ], answer: '\\text{not statistical}' },
+      art: dots([60], { lo: 54, hi: 66, step: 2, mark: [60], point: { at: 60, label: 'me: 60 inches' }, title: 'One person, one dot', alt: 'A dot plot with a single dot at 60 inches, because the question asks about one person' }),
     },
     {
       kind: 'example',
       head: '"How tall are students in my class?"',
       body: 'Decide whether "How tall are students in my class?" is statistical. Ask who the question is about and whether the answers would differ.',
       steps: { steps: [
-        { tex: '\\text{"students"} \\to \\text{a group}', text: 'Find who the question asks about. The word "students" names a whole class of people, not one person.' },
-        { tex: '\\text{different students, different heights}', text: 'Think about the answers. Each student has their own height, and in a real class some are shorter and some are taller.' },
+        { tex: '\\text{``students\'\'} \\to \\text{a group}', text: 'Find who the question asks about. The word "students" names a whole class of people, not one person.' },
+        { tex: '\\text{different heights}', text: 'Think about the answers. Each student has their own height, and in a real class some are shorter and some are taller.' },
         { tex: '\\text{answers vary}', text: 'Because the answers differ, no single measurement can settle the question. We must collect many heights, which makes a data set.' },
       ], answer: '\\text{statistical}' },
+      art: dots([56, 58, 58, 60, 60, 60, 62, 62, 64], { lo: 54, hi: 66, step: 2, span: { from: 56, to: 64, label: 'different heights' }, title: 'Many students, many dots', alt: 'A dot plot of student heights spread from 56 to 64 inches' }),
     },
     {
       kind: 'example',
@@ -851,7 +1137,7 @@ export const SP_SLIDES: SlideBank = {
       head: '"How long does each student take to eat lunch?"',
       body: 'Decide whether "How long does each student take to eat lunch?" is statistical. Look for a group word, then picture the answers you might get.',
       steps: { steps: [
-        { tex: '\\text{"each student"}', text: 'Spot the group word. "Each student" tells us the question is about many different people, not just one.' },
+        { tex: '\\text{``each student\'\'}', text: 'Spot the group word. "Each student" tells us the question is about many different people, not just one.' },
         { tex: '10 \\text{ min},\\ 25 \\text{ min},\\ \\ldots', text: 'Picture some answers. A quick eater might take 10 minutes and a slow one 25, so different students give different times.' },
         { tex: '\\text{answers vary} \\Rightarrow \\text{need data}', text: 'Since the answers vary, one student cannot settle it. We would collect times from many students, and that makes it statistical.' },
       ], answer: '\\text{statistical}' },
@@ -871,18 +1157,18 @@ export const SP_SLIDES: SlideBank = {
       head: 'Fix a fact question',
       body: 'Rewrite "How many pets do I have?" so it becomes a statistical question. First say why it is not statistical now.',
       steps: { steps: [
-        { tex: '\\text{"How many pets do I have?"}', text: 'Look at the original. It asks about one person, "I", and one person has one number of pets, so the answer cannot vary.' },
+        { tex: '\\text{``How many pets do I have?\'\'}', text: 'Look at the original. It asks about one person, "I", and one person has one number of pets, so the answer cannot vary.' },
         { tex: '\\text{add a group}', text: 'Fix it by widening the question to a group. We need many different people, so the answers can differ from one to the next.' },
-        { tex: '\\text{"How many pets does each family on my street have?"}', text: 'The rewritten question asks about each family. Some families have no pets and some have several, so the answers vary.' },
+        { tex: '\\text{``How many pets does each family on my street have?\'\'}', text: 'The rewritten question asks about each family. Some families have no pets and some have several, so the answers vary.' },
         { tex: '\\text{answers vary} \\Rightarrow \\text{statistical}', text: 'Because we must collect a number from every family, we get a data set with a spread. One small rewrite changed the question type.' },
-      ], answer: '\\text{add a group: "each family on my street"}' },
+      ], answer: '\\text{add a group: ``each family on my street\'\'}' },
     },
     {
       kind: 'example',
       head: 'Another way: imagine the answers',
       body: 'Is "How many minutes do sixth-graders sleep?" a statistical question? Test it by imagining a few answers and seeing whether they would differ.',
       steps: { steps: [
-        { tex: '\\text{"sixth-graders"} \\to \\text{a group}', text: 'Spot the group. The question is about all sixth-graders, so it is about many different kids rather than a single one.' },
+        { tex: '\\text{``sixth-graders\'\'} \\to \\text{a group}', text: 'Spot the group. The question is about all sixth-graders, so it is about many different kids rather than a single one.' },
         { tex: '540,\\ 600,\\ 480,\\ \\ldots', text: 'Imagine a few answers. One kid might sleep 540 minutes, another 600, another 480, because every kid sleeps a different amount.' },
         { tex: '\\text{answers differ}', text: 'The imagined answers are not all equal. They would make a spread of values, which is what makes a question statistical.' },
       ], answer: '\\text{statistical}' },
@@ -899,9 +1185,9 @@ export const SP_SLIDES: SlideBank = {
       head: 'Extra credit: sort the questions',
       body: 'Which are statistical? (a) How old am I? (b) How tall are students here? (c) How many pets do families own? Test each one for variability.',
       steps: { steps: [
-        { tex: '\\text{(a) "am I"} \\to \\text{one person}', text: 'Question (a) asks about one person, "I". One person has one age, so every answer is the same and nothing varies.' },
-        { tex: '\\text{(b) "students"} \\to \\text{a group}', text: 'Question (b) names a group of students. Different students have different heights, so the answers vary.' },
-        { tex: '\\text{(c) "families"} \\to \\text{a group}', text: 'Question (c) names a group of families. Some own no pets and some own several, so the answers vary here too.' },
+        { tex: '\\text{(a) ``am I\'\'} \\to \\text{one person}', text: 'Question (a) asks about one person, "I". One person has one age, so every answer is the same and nothing varies.' },
+        { tex: '\\text{(b) ``students\'\'} \\to \\text{a group}', text: 'Question (b) names a group of students. Different students have different heights, so the answers vary.' },
+        { tex: '\\text{(c) ``families\'\'} \\to \\text{a group}', text: 'Question (c) names a group of families. Some own no pets and some own several, so the answers vary here too.' },
         { tex: '\\text{vary: (b), (c)}', text: 'Keep only the questions whose answers vary. Those need data collected from many people, so they are the statistical ones.' },
       ], answer: '\\text{(b) and (c)}' },
     },
@@ -912,30 +1198,31 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Mean & median, level 2',
       body: 'Today you will master the two big centers: compute the mean, find the median even with an EVEN number of values, and choose the right one for the situation. Then you will use them to find quartiles and MAD, which measure spread.',
-      art: balancePoint([5, 5, 5, 100], 28.75, { lo: 0, hi: 104, median: 5, title: 'When the two centers disagree', note: 'Mean 28.75, median 5 — the median is the honest one.', caption: 'Three people scored 5 and one scored 100. The mean describes nobody in this group.' }),
+      art: beam([5, 5, 5, 100], 28.75, { lo: 0, hi: 100, step: 25, median: 5, mark: [100], title: 'When the two centers disagree', caption: 'Three people scored 5 and one scored 100. The median, 5, is the honest center.', alt: 'The values 5, 5, 5 and 100 on a beam. The mean is 28.75 and the median is 5' }),
     },
     {
       kind: 'concept',
       head: 'Mean: sum ÷ count',
-      body: 'The MEAN is the sum of all values divided by how many there are. It\'s the fair-share number — pool everything, deal it out evenly. The mean shines when data is symmetric with no outliers.',
+      body: 'The MEAN is the sum of all values divided by how many there are. It\'s the fair-share number — pool everything, deal it out evenly. The mean works best when the data is balanced, with no far-off values.',
       why: 'If every value were replaced by the mean, the total would not change. That means mean times count equals the sum, and dividing both sides by the count gives mean equals sum divided by count. For 6, 8 and 10 the sum is 24, and three 8s also make 24.',
-      formula: { tex: '\\text{mean} = \\dfrac{\\sum x}{n}', note: 'Add everything up, then share it out between the values.', parts: [{ sym: '\\sum x', means: 'the total when every value is added', tone: 'accent' }, { sym: 'n', means: 'how many values went into that total', tone: 'ok' }] },
+      formula: { tex: '\\text{mean} = \\dfrac{\\text{sum}}{n}', note: 'Add everything up, then share it out between the values.', parts: [{ sym: '\\text{sum}', means: 'the total when every value is added', tone: 'accent' }, { sym: 'n', means: 'how many values went into that total', tone: 'ok' }] },
+      art: piles([6, 8, 10], 8, { note: '(6 + 8 + 10) ÷ 3 = 8', caption: 'The total stays 24. Only the sharing changes.', alt: 'Piles of 6, 8 and 10 shared into three equal piles of 8' }),
     },
     {
       kind: 'concept',
       head: 'Median: sort, then middle',
       body: 'The MEDIAN is the middle value of the SORTED data. Sorting is step zero — no exceptions. Because it only cares about position, the median is your best center when outliers lurk in the data.',
       why: 'The median must have as many values below it as above it, and that only makes sense once the list is ordered by size. The position formula counts a slot: with five values, slot 3 has two before it and two after it. Only position matters, so an outlier cannot move it far.',
-      formula: { tex: '\\text{median at slot } \\dfrac{n+1}{2}', note: 'The formula gives a POSITION. Read the value sitting there.', parts: [{ sym: 'n', means: 'how many values are in the sorted list', tone: 'accent' }, { sym: '\\text{sort first}', means: 'the middle slot is meaningless out of order', tone: 'bad' }] },
-      art: sortedRow([3, 5, 7, 9, 11], { middle: 2, cross: 2, label: 'median = 7', title: 'Odd count: one true middle' }),
+      formula: { tex: '\\text{median at slot } \\dfrac{n+1}{2}', note: 'The formula gives a position. Read the value sitting there.', parts: [{ sym: 'n', means: 'how many values are in the sorted list', tone: 'accent' }, { sym: '\\text{sort first}', means: 'the middle slot is meaningless out of order', tone: 'bad' }] },
+      art: row([3, 5, 7, 9, 11], { mid: [2], cross: 2, label: 'median 7', title: 'Odd count: one true middle', alt: 'The sorted values 3, 5, 7, 9, 11 with 3 and 11, then 5 and 9, crossed off, leaving 7' }),
     },
     {
       kind: 'concept',
       head: 'Even count? Average the middle two',
-      body: 'With an ODD number of values, one value sits dead center. With an EVEN number, TWO values share the middle — so the median is their average: add the middle two, divide by 2. That\'s why the median isn\'t always a number from your list!',
+      body: 'With an ODD count, one value sits dead center. With an EVEN count, TWO values share the middle. So the median is their average: add the middle two, then divide by 2. That\'s why the median isn\'t always a number from your list!',
       why: 'With an even count, any single slot you choose has unequal numbers of values on its two sides. With four values, slot 2 has one below and two above. Only the point exactly halfway between the two middle values has two on each side, and averaging them lands exactly there.',
-      formula: { tex: '\\text{median} = \\dfrac{x_{n/2} + x_{n/2 + 1}}{2}', note: 'With an even count nobody sits alone in the middle, so split the difference.', parts: [{ sym: 'x_{n/2}', means: 'the lower of the two middle values', tone: 'accent' }, { sym: 'x_{n/2+1}', means: 'the upper of the two middle values', tone: 'ok' }] },
-      art: sortedRow([2, 4, 6, 8], { middle: [1, 2], cross: 1, label: '(4 + 6) ÷ 2 = 5', title: 'Even count: two in the middle', caption: 'With an even count nobody sits alone in the middle, so you split the difference.' }),
+      formula: { tex: '\\text{median} = \\dfrac{\\text{lower middle} + \\text{upper middle}}{2}', note: 'With an even count nobody sits alone in the middle, so split the difference.', parts: [{ sym: '\\text{lower middle}', means: 'the smaller of the two middle values', tone: 'accent' }, { sym: '\\text{upper middle}', means: 'the larger of the two middle values', tone: 'ok' }] },
+      art: row([2, 4, 6, 8], { mid: [1, 2], cross: 1, label: '(4 + 6) ÷ 2 = 5', title: 'Even count: two in the middle', caption: 'The median, 5, is halfway between 4 and 6.', alt: 'The sorted values 2, 4, 6, 8 with 2 and 8 crossed off, leaving 4 and 6 to average to 5' }),
     },
     {
       kind: 'example',
@@ -947,6 +1234,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\tfrac{5+1}{2} = 3', text: 'Use the position formula. Slot 3 has two values before it and two after it, so it is the exact middle of five.' },
         { tex: '\\text{slot 3} \\to 7', text: 'Read the value in slot 3 by counting in from the left: 3 is first, 5 is second, and 7 is third. That value is the median.' },
       ], answer: '\\text{median} = 7' },
+      art: row([3, 5, 7, 9, 11], { count: true, mid: [2], label: 'slot 3 holds 7', alt: 'The values 3, 5, 7, 9, 11 with their slots numbered 1 to 5 and slot 3, holding 7, marked' }),
     },
     {
       kind: 'example',
@@ -969,7 +1257,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: 'Q_3 = \\tfrac{10+12}{2} = 11', text: 'Q3 is the median of the upper half. Find it the same way by averaging its middle two, 10 and 12.' },
         { tex: '11 - 3 = 8', text: 'The IQR is Q3 minus Q1. It is the width of the stretch that holds the middle half of the data.' },
       ], answer: 'Q_1 = 3,\\ Q_3 = 11,\\ \\text{IQR} = 8' },
-      art: boxPlot([1, 3, 6.5, 11, 15], 0, 16, { step: 2, title: 'Q1 = 3, median 6.5, Q3 = 11', alt: 'A box plot with minimum 1, Q1 3, median 6.5, Q3 11 and maximum 15', caption: 'The box runs from Q1 to Q3, so its width is the IQR: 11 − 3 = 8.' }),
+      art: quarters([1, 2, 4, 6, 7, 10, 12, 15], [3, 6.5, 11], { title: 'Cut in half, then cut each half', caption: 'Q1 is halfway between 2 and 4. Q3 is halfway between 10 and 12.', alt: 'The values 1, 2, 4, 6, 7, 10, 12, 15 cut at Q1 = 3, median 6.5 and Q3 = 11, with the middle half bracketed as 8 wide' }),
     },
     {
       kind: 'example',
@@ -990,7 +1278,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '5 + 5 + 5 + 100 = 115', text: 'Add every value into one total. The 100 is included, since the mean uses all of the data and cannot ignore it.' },
         { tex: '115 \\div 4 = 28.75', text: 'Divide by the four values. The mean is 28.75, which is more than five times bigger than three of the four scores.' },
         { tex: '\\text{median} = \\tfrac{5+5}{2} = 5', text: 'Now the median. The sorted list has four values, so average the middle two, 5 and 5, which gives 5.' },
-        { tex: '28.75 \\gg 5', text: 'Compare. The outlier dragged the mean far up, while the median stayed with the crowd at 5. The median is the honest center here.' },
+        { tex: '28.75 > 5', text: 'Compare. The outlier dragged the mean far up, while the median stayed with the crowd at 5. The median is the honest center here.' },
       ], answer: '\\text{mean } 28.75,\\ \\text{median } 5\\ (\\text{report } 5)' },
     },
     {
@@ -1003,6 +1291,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '4 + 2 + 2 + 4 = 12', text: 'Add the four distances. This total is how far all of the values are from the mean together.' },
         { tex: '12 \\div 4 = 3', text: 'Divide by the four values to get the average distance. A typical value sits 3 away from the mean.' },
       ], answer: '\\text{MAD} = 3' },
+      art: distances([1, 3, 7, 9], 5, { lo: 0, hi: 10, note: '(4 + 2 + 2 + 4) ÷ 4 = 3', alt: 'The values 1, 3, 7 and 9 with bars showing their distances 4, 2, 2 and 4 from the mean, 5' }),
     },
     {
       kind: 'example',
@@ -1019,14 +1308,14 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: forgetting to sort',
-      body: 'Order is EVERYTHING for the median. The median of 9, 1, 7, 3 is not "the middle of what I see" — sort to 1, 3, 7, 9 first, then average 3 and 7 to get 5. The middle of an unsorted list is often the wrong number.',
-      art: sortedRow([7, 3, 11, 5, 9], { middle: 2, alt: 'The unsorted values 7, 3, 11, 5, 9 in a row', label: '11 is not the median — the list is a mess', title: 'Sort first, always', caption: 'The middle position only gives the middle value after the values are in order.' }),
+      body: 'Order is EVERYTHING for the median. In 9, 1, 7, 3 the two numbers in the middle are 1 and 7, but that means nothing yet. Sort to 1, 3, 7, 9 first. Then average 3 and 7 to get 5.',
+      art: beforeAfter([9, 1, 7, 3], { rawMid: [1, 2], rawLabel: 'the middle here means nothing', mid: [1, 2], label: '(3 + 7) ÷ 2 = 5', caption: 'The middle position only gives the middle value after you sort.', alt: 'The list 9, 1, 7, 3 as given, then sorted as 1, 3, 7, 9 with the two middle values, 3 and 7, averaging to 5' }),
     },
     {
       kind: 'trap',
       head: 'Trap: even count, one middle',
-      body: 'With 4 values there is NO single middle value — don\'t just grab the 2nd or the 3rd one. Take BOTH middle values and average them: for 2, 4, 6, 8 that\'s (4 + 6) ÷ 2 = 5. Even count → two middles → average them.',
-      art: sortedRow([2, 4, 6, 8], { middle: [1, 2], label: 'both middles count', title: 'Do not pick just one', caption: 'With four values, 4 and 6 are equally in the middle. Average them.' }),
+      body: 'With 4 values there is no single middle value, so don\'t just grab the 2nd or the 3rd one. Take BOTH middle values and average them. For 2, 4, 6, 8 that\'s (4 + 6) ÷ 2 = 5.',
+      art: row([2, 4, 6, 8], { count: true, mid: [1, 2], label: 'both are in the middle', title: 'Do not pick just one', caption: 'One value on each side of the pair, so 4 and 6 share the middle.', alt: 'The values 2, 4, 6, 8 numbered 1 to 4 with both middle values, 4 and 6, marked' }),
     },
     {
       kind: 'challenge',
@@ -1044,7 +1333,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'summary',
       head: 'The center toolkit',
       body: 'Mean = sum ÷ count; best for balanced data. Median = middle of the SORTED list; best when outliers lurk. Even count? Average the two middle values. Quartiles are medians of the two halves, and MAD averages the distances from the mean.',
-      table: { head: ['center', 'formula', 'best when'], rows: [['mean', 'sum ÷ n', 'symmetric data'], ['median', 'middle slot', 'skewed or outliers'], ['mode', 'most frequent', 'repeated categories']], mark: 1, note: 'The shape of the data picks the tool, not your preference.' },
+      table: { head: ['center', 'formula', 'best when'], rows: [['mean', 'sum ÷ n', 'balanced data'], ['median', 'middle slot', 'outliers'], ['mode', 'most often', 'categories']], mark: 1, note: 'The shape of the data picks the tool, not your preference.' },
     },
   ],
   '6.SP-9': [
@@ -1052,7 +1341,7 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Master the three displays',
       body: 'Today you will read dot plots, histograms, and box plots like a pro — the three displays every 6th-grade statistician uses. Each has one decoding rule. Learn the rules and no data picture can hide anything from you.',
-      art: flow([{ label: 'Dot plot: one dot = one value' }, { label: 'Histogram: height = count' }, { label: 'Box plot: box = middle 50%' }], { title: 'One rule each', caption: 'Learn one sentence per display and you can read any of them.' }),
+      art: panels([{ name: 'Dot plot', sub: '1 dot = 1 value', color: AMB, draw: miniDots([1, 3, 4, 2, 1], AMB) }, { name: 'Histogram', sub: 'height = count', color: SKY, draw: miniBars([2, 5, 4, 1], SKY, 0) }, { name: 'Box plot', sub: 'box = middle half', color: EMR, draw: miniBox(EMR) }], { title: 'One rule for each picture', caption: 'Learn one short rule per picture and you can read any of them.', alt: 'A small dot plot, a small histogram and a small box plot side by side' }),
     },
     {
       kind: 'concept',
@@ -1060,7 +1349,7 @@ export const SP_SLIDES: SlideBank = {
       body: 'On a DOT PLOT, each dot is exactly one data value sitting above its number on the line. Tall stacks mean common values; empty spots mean nobody got that value. To count anything, count dots.',
       why: 'Every dot is one data value, so a dot plot is a picture of the raw list. Counting dots counts values, and a stack is a tally drawn upright. No dot at a number means the value never occurred. Nothing is grouped, so you could rebuild the original list from the plot.',
       formula: { tex: '\\begin{gathered} \\text{height of a stack} \\\\ = \\text{how many times it occurred} \\end{gathered}', note: 'Count dots, never pixels. Each dot is exactly one value.', parts: [{ sym: '\\text{one dot}', means: 'a single value from the data set', tone: 'accent' }, { sym: '\\text{stack}', means: 'all the times that same value came up', tone: 'ok' }] },
-      art: dotPlot([1, 2, 3, 4, 5], [2, 1, 4, 2, 1], { mark: 2, unit: 'four dots above the 3', title: 'Each dot is one data point', caption: 'The stack above 3 is four dots tall, so the value 3 occurred four times.' }),
+      art: dots([1, 1, 2, 3, 3, 3, 3, 5], { lo: 0, hi: 6, mark: [3], point: { at: 3, label: '3 came up 4 times' }, title: 'Each dot is one data value', caption: 'No dots sit above 4, so nobody got a 4.', alt: 'A dot plot with two dots at 1, one at 2, four at 3, none at 4 and one at 5' }),
     },
     {
       kind: 'concept',
@@ -1068,12 +1357,12 @@ export const SP_SLIDES: SlideBank = {
       body: 'A HISTOGRAM chops the number line into equal intervals (like 10–19, 20–29) and raises a bar over each. The bar\'s HEIGHT tells how many values landed in that interval. You lose the exact values but see the overall shape beautifully.',
       why: 'A histogram gives up exact values so it can handle lots of data: each value is dropped into the interval it belongs to, and only the count is kept. Height is that count. All the intervals have equal widths, so heights are a fair comparison, and that is why height tells you how many.',
       formula: { tex: '\\text{height} = \\text{values in that interval}', note: 'The width is the range it covers; the height is how many landed there.', parts: [{ sym: '\\text{width}', means: 'the interval of values the bar covers', tone: 'accent' }, { sym: '\\text{height}', means: 'the count, which is what the question wants', tone: 'ok' }] },
-      art: histogram(['0–9', '10–19', '20–29', '30–39', '40–49'], [2, 5, 8, 4, 1], { mark: 2, yLabel: 'count', title: 'Height answers "how many?"', caption: 'The tallest bar says eight values landed between 20 and 29.' }),
+      art: hist(['0–9', '10–19', '20–29', '30–39', '40–49'], [2, 5, 8, 4, 1], { step: 2, mark: 2, title: 'Height answers "how many?"', caption: 'Follow the top of the bar across: eight values landed from 20 to 29.', alt: 'A histogram with bars of height 2, 5, 8, 4 and 1, and a dashed guide from the tallest bar, over 20 to 29, across to 8' }),
     },
     {
       kind: 'concept',
       head: 'Box plots: the middle 50%',
-      body: 'A BOX PLOT is built from five numbers: minimum, Q1, median, Q3, maximum. The box runs from Q1 to Q3 and holds the middle 50% of the data. The line inside the box is the median, and the whiskers reach out to the min and max.',
+      body: 'A BOX PLOT is drawn from five numbers: minimum, Q1, median, Q3, maximum. The box runs from Q1 to Q3 and holds the middle 50% of the data. The line inside is the median. The whiskers reach the min and max.',
       why: 'Q1, the median and Q3 cut the sorted data into four groups with equal numbers of values. The box covers the middle two groups, which is half of all the data, so that is true however wide the box is. A narrow box means the middle half is packed close together.',
       formula: { tex: '\\text{box spans } Q_1 \\text{ to } Q_3', note: 'Half the data lives inside the box, however wide or narrow it looks.', parts: [{ sym: 'Q_1', means: 'a quarter of the values sit below this mark', tone: 'accent' }, { sym: 'Q_3', means: 'three quarters of the values sit below this', tone: 'ok' }] },
       art: boxPlot([4, 10, 14, 20, 28], 0, 30, { step: 5, title: 'Half the data lives inside the box', caption: 'From Q1 to Q3 is exactly 50% of the values — no matter how wide or narrow the box looks.' }),
@@ -1084,9 +1373,10 @@ export const SP_SLIDES: SlideBank = {
       body: 'On a dot plot, each dot represents what? Think about how the plot is built and what a stack of dots tells you.',
       steps: { steps: [
         { tex: '\\text{one value} \\to \\text{one dot}', text: 'A dot plot is built by drawing one dot for every value in the data set. No value is skipped and none is drawn twice.' },
-        { tex: '1 \\text{ dot} = 1 \\text{ observation}', text: 'So a single dot stands for one single measurement, such as one student\'s answer or one test score.' },
+        { tex: '1 \\text{ dot} = 1 \\text{ value}', text: 'So a single dot stands for one single measurement, such as one student\'s answer or one test score.' },
         { tex: '\\text{stack} = \\text{count of that value}', text: 'Several dots over the same number mean that value occurred several times. A stack is simply a tally drawn upright.' },
       ], answer: '\\text{one data value}' },
+      art: dots([3, 5, 5, 6], { lo: 1, hi: 8, mark: [5], point: { at: 5, label: 'two 5s, two dots' }, title: 'The data 3, 5, 5, 6 as a dot plot', alt: 'The data 3, 5, 5, 6 drawn as four dots, two of them stacked above 5' }),
     },
     {
       kind: 'example',
@@ -1177,23 +1467,23 @@ export const SP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'The grand data summary',
       body: 'This is the capstone: given any data set, you will compute its mean, its median, and its range, then report a quick summary of shape, center, and spread. Everything you\'ve learned in statistics comes together today.',
-      art: flow([{ label: 'Count the values' }, { label: 'Name a center' }, { label: 'Name a spread' }, { label: 'Say the shape' }], { title: 'The full summary, in four moves', caption: 'Run these four every time and your description is complete.' }),
+      art: dots([4, 5, 5, 6, 6, 6, 7, 7, 8], { lo: 2, hi: 10, point: { at: 6, label: 'center 6' }, span: { from: 4, to: 8, label: 'spread: range 4' }, title: '9 values, both sides match', caption: 'Count, center, spread, shape: four facts describe the whole set.', alt: 'A symmetric dot plot of nine values from 4 to 8, center 6 and range 4' }),
     },
     {
       kind: 'concept',
       head: 'A summary has three parts',
-      body: 'A complete summary describes SHAPE (symmetric or skewed?), CENTER (mean or median), and SPREAD (range = max − min). Think of it as the data\'s ID card: three facts that identify the whole set.',
+      body: 'A complete summary gives the shape (symmetric or skewed?), the center (mean or median) and the spread (range = max − min). Think of it as the data\'s name tag: three facts that describe the whole set.',
       why: 'A summary answers three questions a listener cannot guess: what shape the values make, where the typical one is, and how far they reach. With those three, someone who never saw the data can still picture it. Leaving one out, such as a center with no spread, leaves a gap.',
       formula: { tex: '\\text{summary} = \\text{shape} + \\text{center} + \\text{spread}', note: 'Count the values first, then name all three and nothing gets missed.', parts: [{ sym: '\\text{shape}', means: 'symmetric, or skewed with a tail', tone: 'accent' }, { sym: '\\text{center}', means: 'the mean or median, whichever fits', tone: 'ok' }, { sym: '\\text{spread}', means: 'the range or IQR, so scatter is named', tone: 'warn' }] },
-      art: dotPlot([10, 20, 30, 40, 50], [1, 1, 1, 1, 1], { unit: 'center 30 · range 40 · perfectly even', title: 'Center, spread, shape — all three', caption: 'Five evenly spaced values: the center sits at 30 and the spread runs the full 40.' }),
+      art: dots([1, 1, 1, 2, 2, 3, 4, 7], { lo: 0, hi: 8, point: { at: 2, label: 'median 2' }, span: { from: 1, to: 7, label: 'range 7 − 1 = 6' }, title: 'Shape: skewed right', caption: 'The tail points right, the middle value is 2, and the values reach across 6.', alt: 'A dot plot of 1, 1, 1, 2, 2, 3, 4, 7 with a tail to the right, median 2 and range 6' }),
     },
     {
       kind: 'concept',
       head: 'Compute center and spread',
       body: 'Center: mean = sum ÷ count, or median = middle of the sorted list. Spread: range = maximum − minimum. Sort the data once and the median, the max, and the min are all sitting right there.',
       why: 'The mean adds in every value and shares the total equally, so it uses all of the data. The range uses only the two ends, which makes it quick but jumpy. Sorting puts the ends and the middle in plain view, so a single sort serves the median, the max and the min.',
-      formula: { tex: '\\text{mean} = \\dfrac{\\sum x}{n} \\qquad \\text{range} = \\text{max} - \\text{min}', note: 'One formula for where it sits, one for how far it reaches.', parts: [{ sym: '\\sum x', means: 'every value added into one total', tone: 'accent' }, { sym: '\\text{max} - \\text{min}', means: 'the full width from smallest to largest', tone: 'ok' }] },
-      art: balancePoint([10, 20, 30, 40, 50], 30, { lo: 0, hi: 60, median: 30, title: 'Mean 30, median 30', caption: 'Evenly spread data balances right in the middle, so both centers agree.' }),
+      formula: { tex: '\\text{mean} = \\dfrac{\\text{sum}}{n} \\qquad \\text{range} = \\text{max} - \\text{min}', note: 'One formula for where it sits, one for how far it reaches.', parts: [{ sym: '\\text{sum}', means: 'every value added into one total', tone: 'accent' }, { sym: '\\text{max} - \\text{min}', means: 'the full width from smallest to largest', tone: 'ok' }] },
+      art: dots([10, 20, 30, 40, 50], { lo: 0, hi: 60, step: 10, point: { at: 30, label: 'mean 30, median 30' }, span: { from: 10, to: 50, label: 'range 50 − 10 = 40' }, caption: 'Evenly spaced data balances in the middle, so both centers agree.', alt: 'A dot plot of 10, 20, 30, 40, 50 with mean and median 30 and a range of 40' }),
     },
     {
       kind: 'concept',
@@ -1201,18 +1491,19 @@ export const SP_SLIDES: SlideBank = {
       body: 'Outliers pull the MEAN but not the median. So for lopsided data or data with an extreme value, report the median as your center. For balanced data, the mean works great. The context picks the center!',
       why: 'A center should look like the data. The mean is dragged toward a far-off value and can land where nothing lives, while the median counts positions and stays among the crowd. In 2, 3, 4, 100 the mean is 27.25, near nothing, but the median 3.5 sits with the data.',
       formula: { tex: '\\text{outlier present} \\implies \\text{use the median}', note: 'Let the shape of the data choose, not habit.', parts: [{ sym: '\\text{symmetric}', means: 'no far-off values, so the mean is honest', tone: 'ok' }, { sym: '\\text{skewed}', means: 'one extreme drags the mean, so use median', tone: 'bad' }] },
-      art: flow([{ label: 'Symmetric, no outliers → mean', color: SKY }, { label: 'Skewed or an outlier → median', color: EMR }, { label: 'Categories repeating → mode', color: VIO }], { title: 'Let the shape choose the center' }),
+      art: twoPlots([{ name: 'Balanced: use the mean', values: [2, 3, 4, 5, 6], marks: [{ at: 4, label: 'mean 4, median 4', color: ROSE }] }, { name: 'One outlier: use the median', values: [2, 3, 4, 5, 16], marks: [{ at: 4, label: 'median 4', color: AMB, to: 'left' }, { at: 6, label: 'mean 6', color: ROSE, to: 'right' }] }], { lo: 0, hi: 16, step: 2, alt: 'Two dot plots. For 2, 3, 4, 5, 6 the mean and median are both 4. For 2, 3, 4, 5, 16 the median is still 4 but the mean moves to 6' }),
     },
     {
       kind: 'example',
       head: 'Mean of 10, 20, 30, 40, 50',
       body: 'Find the mean of 10, 20, 30, 40, 50. Add the values, count them, then divide the total by the count.',
       steps: { steps: [
-        { tex: '10 + 20 = 30,\\ 30 + 30 = 60,\\ 60 + 40 = 100,\\ 100 + 50 = 150', text: 'Add the values one at a time, keeping a running total. Small steps make the arithmetic easy to check. The total is 150.' },
+        { tex: '10 + 20 + 30 + 40 + 50 = 150', text: 'Add the values one at a time and keep a running total: 30, then 60, then 100, then 150. Small steps are easy to check.' },
         { tex: 'n = 5', text: 'Count the values. There are five, and that is how many equal shares the total of 150 will be split into.' },
         { tex: '150 \\div 5 = 30', text: 'Divide the total by the count. One hundred fifty shared five ways gives 30 each, so the mean is 30.' },
         { tex: '30 - 10 = 20 \\quad 50 - 30 = 20', text: 'Check: 10 and 50 sit the same distance, 20, from 30 on opposite sides, so 30 is a sensible balance point.' },
       ], answer: '\\text{mean} = 30' },
+      art: beam([10, 20, 30, 40, 50], 30, { lo: 0, hi: 60, step: 10, pulls: true, note: '150 ÷ 5 = 30', alt: 'The values 10, 20, 30, 40, 50 on a beam balanced at 30, with equal distances of 10 and 20 on both sides' }),
     },
     {
       kind: 'example',
@@ -1235,7 +1526,7 @@ export const SP_SLIDES: SlideBank = {
         { tex: '\\tfrac{5+1}{2} = 3', text: 'Use the position formula. The middle is slot 3, which has two values before it and two after it.' },
         { tex: '\\text{cross off } 1, 9 \\text{ and } 3, 7', text: 'Check by crossing off pairs from both ends. Equal removals keep the middle in place, and only the 5 is left standing.' },
       ], answer: '\\text{median} = 5' },
-      art: sortedRow([1, 3, 5, 7, 9], { middle: 2, cross: 2, label: 'median = 5', title: 'Sort, then cross off in pairs' }),
+      art: row([1, 3, 5, 7, 9], { mid: [2], cross: 2, label: 'median 5', title: 'Sort, then cross off in pairs', alt: 'The sorted values 1, 3, 5, 7, 9 with 1 and 9, then 3 and 7, crossed off, leaving 5' }),
     },
     {
       kind: 'example',
@@ -1289,8 +1580,8 @@ export const SP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: trusting unsorted data',
-      body: 'Unsorted data can hide its extremes — in 12, 5, 18, 7, 20 the min, 5, is hiding in second place. Grab the "first and last" and you get 20 − 12 = 8, but the real range is 20 − 5 = 15; grab its middle and your median is wrong. SORT before finding the median or the range.',
-      art: sortedRow([12, 5, 18, 7, 20], { middle: 2, alt: 'The unsorted values 12, 5, 18, 7, 20 in a row', label: 'sorted it would be 5, 7, 12, 18, 20', title: 'Out of order, the middle means nothing', caption: 'Sorting is not optional bookkeeping — it is what makes the middle position meaningful.' }),
+      body: 'The list 12, 5, 18, 7, 20 is out of order. Its last minus its first is 20 − 12 = 8, but the real range is 20 − 5 = 15. Its middle number is 18, but the real median is 12. SORT first!',
+      art: beforeAfter([12, 5, 18, 7, 20], { rawMid: [2], rawLabel: '18 is not the median', mid: [2], label: 'median 12', caption: 'After sorting, the ends give the range and the middle gives the median.', alt: 'The list 12, 5, 18, 7, 20 as given with 18 in the middle, then sorted as 5, 7, 12, 18, 20 with the median 12 in the middle' }),
     },
     {
       kind: 'challenge',

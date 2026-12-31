@@ -216,7 +216,7 @@ function VideosTab({ lesson }: { lesson: Lesson }) {
         </div>
       ))}
       <p className="text-xs text-ink-muted text-center">
-        Tap to watch full-screen — the key idea shows right beside the animation.
+        Plays full screen, with no sound. Pause or skip between parts whenever you like.
       </p>
     </div>
   );

@@ -62,7 +62,7 @@
       "title": "How much bounce to expect",
       "steps": [
         "For a proportion near 0.6 with $n = 100$, the typical sample-to-sample spread is about $\\sqrt{\\frac{0.6 \\cdot 0.4}{100}} \\approx 0.05$, or 5 points.",
-        "So 58 and 64 are each about one of those steps from a true value near 61 percent.",
+        "So 58 and 64 are each less than one of those steps from a true value near 61 percent.",
         "Later units turn this into a standard error and a margin of error."
       ]
     },

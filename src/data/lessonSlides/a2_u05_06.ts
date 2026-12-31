@@ -26,6 +26,16 @@ const cubicStoryFig = (() => {
   return art('The graph of a cubic that falls on the left and rises on the right, crossing the x-axis at negative 2, 1 and 3 and the y-axis at 3', b, 'f(x) = ½(x + 2)(x − 1)(x − 3): three zeros, one y-intercept, two ends.');
 })();
 
+/** y = (x − 2)(x + 1) with each factor pointing at its zero. */
+const zerosFig = (() => {
+  const ax = axes({ x: [-3, 4], y: [-3, 5] }, { ticks: { x: [1, 3], y: [-2, 2, 4] }, grid: true, pad: 36, xLabel: 'x', yLabel: 'y' });
+  let b = title('f(x) = (x − 2)(x + 1)') + ax.body + ax.curve((x) => (x - 2) * (x + 1), AMB, 3);
+  b += dot(ax.X(-1), ax.Y(0), 6, SKY) + dot(ax.X(2), ax.Y(0), 6, EMR);
+  b += text(ax.X(-1) - 14, ax.Y(0) + 20, '−1', { size: 14, fill: SKY }) + text(ax.X(2) + 14, ax.Y(0) + 20, '2', { size: 14, fill: EMR });
+  b += text(20, 206, 'x + 1 = 0 here', { size: 13, fill: SKY, anchor: 'start' }) + text(388, 206, 'x − 2 = 0 here', { size: 13, fill: EMR, anchor: 'end' });
+  return art('The parabola y = (x − 2)(x + 1) crossing the x-axis at −1, where x + 1 is zero, and at 2, where x − 2 is zero', b, 'Each factor gives one zero, and each zero is a crossing point.');
+})();
+
 /** The four end-behavior cases, one small sketch each. */
 const endsFig = (() => {
   let b = title('Four kinds of ends');
@@ -271,14 +281,14 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'What does a polynomial graph look like?',
-    body: 'A polynomial such as f(x) = ½(x + 2)(x − 1)(x − 3) has a graph you can predict without plotting dozens of points. Today you will read where its ends go, find where it meets the x-axis, and decide whether it crosses or bounces there. Then you will sketch it.',
+    body: 'You can predict the graph of a polynomial without plotting dozens of points. Read where its ends go, find where it meets the x-axis, and decide whether it crosses or bounces there. Then sketch it.',
     art: cubicStoryFig,
   },
   {
     kind: 'concept',
     head: 'End behavior: the leading term decides',
-    body: 'END BEHAVIOR is where the graph heads far to the left and far to the right. Only the leading term matters. An even degree sends both ends the same way, and an odd degree sends them opposite ways. A positive leading coefficient lifts the right end; a negative one drops it.',
-    why: 'When x is huge, the highest power is far bigger than every other term put together. For x = 100, x⁴ is 100 times x³ and 10 000 times x². So the lower terms change the output by only a tiny share, and the leading term alone sets the sign of the output at both ends.',
+    body: 'END BEHAVIOR is where the graph heads far to the left and far to the right. Only the leading term matters. Even degree: both ends go the same way. Odd degree: opposite ways. If the leading coefficient a is positive, the right end rises.',
+    why: 'When x is huge, the highest power is far bigger than every other term put together. For x = 100, x⁴ is 100 times x³ and 10,000 times x². So the lower terms change the output by only a tiny share, and the leading term alone sets the sign of the output at both ends.',
     formula: {
       tex: 'f(x) = a_n x^{n} + \\dots + a_1 x + a_0',
       note: 'Far from the origin, f(x) behaves like its leading term alone.',
@@ -294,7 +304,8 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Zeros, factors and x-intercepts',
-    body: 'A ZERO of f is an input c with f(c) = 0. The number c is a zero exactly when (x − c) is a factor of f(x). On the graph, each real zero is a point where the curve meets the x-axis. So factoring a polynomial tells you where its graph touches the axis.',
+    art: zerosFig,
+    body: 'A ZERO of f is an input c with f(c) = 0. The number c is a zero exactly when (x − c) is a factor. On the graph, each real zero is a point where the curve meets the x-axis.',
     why: 'A product is 0 only when one of its factors is 0. If f(x) = (x − 2)(x + 1), then putting x = 2 makes the first factor 0 and wipes out the whole product. No other input can give 0 unless it makes some factor 0, so the factors list every zero.',
     table: {
       head: ['Factor', 'Zero', 'x-intercept'],
@@ -310,7 +321,7 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Multiplicity: cross or bounce',
-    body: 'The MULTIPLICITY of a zero is how many times its factor appears. In f(x) = (x + 3)(x − 1)² the zero −3 has multiplicity 1 and the zero 1 has multiplicity 2. At an odd multiplicity the graph crosses the x-axis. At an even multiplicity it touches the axis and turns back.',
+    body: 'The MULTIPLICITY of a zero is how many times its factor appears. In (x + 3)(x − 1)², the zero −3 has multiplicity 1 and the zero 1 has multiplicity 2. Odd multiplicity crosses the axis. Even multiplicity touches it and turns back.',
     why: 'Near x = 1 the factor (x − 1) is negative on the left and positive on the right. An odd power keeps that sign change, so the output changes sign and the graph must cross. An even power is never negative, so the output keeps one sign on both sides and the graph only touches.',
     art: crossBounceFig,
     compare: {
@@ -325,7 +336,7 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The rational root theorem',
-    body: 'Some polynomials do not factor by sight. The RATIONAL ROOT THEOREM gives a short list of candidates. If the coefficients are integers, every rational zero is p ÷ q, where p divides the constant term and q divides the leading coefficient. For 2x³ − 3x² − 8x + 12, p divides 12 and q divides 2.',
+    body: 'The RATIONAL ROOT THEOREM gives a short list of numbers to test. If the coefficients are integers, every rational zero is p ÷ q or its negative, where p divides the constant term and q divides the leading coefficient.',
     why: 'Suppose the fraction p/q in lowest terms is a zero. Substitute it and multiply through by q cubed. Every term except the last then contains p, so p must divide the constant term times a power of q. Since p shares no factor with q, it divides the constant term. The same argument from the other end shows q divides the leading coefficient.',
     formula: {
       tex: 'x = \\pm\\frac{p}{q}',
@@ -472,7 +483,7 @@ const A2_5: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'A bounce is not a crossing',
-    body: 'It is tempting to make the graph cross at every zero. At a zero of even multiplicity it does not. For f(x) = (x + 3)(x − 1)², the output is positive just left of 1 and just right of 1, so the curve touches the axis and turns back up.',
+    body: 'It is tempting to make the graph cross at every zero. For f(x) = (x + 3)(x − 1)², the output is positive just left of 1 and just right of 1. So the curve touches the axis and turns back up.',
     compare: {
       cols: [
         { title: 'Wrong sketch', lines: ['Crosses at −3', 'Crosses at 1', 'Negative for x > 1'], tone: 'bad' },
@@ -522,13 +533,13 @@ const A2_6: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Roots undo powers',
-    body: 'A square of area 49 has side 7, because 7² = 49. A cube of volume 64 has edge 4, because 4³ = 64. Today you will take roots of any index, simplify them, and write them as fractional exponents so the exponent rules do the work.',
+    body: 'A square of area 49 has side 7, because 7² = 49. A cube of volume 64 has edge 4, because 4³ = 64. A root runs a power backward. You will simplify roots and write them as fractional exponents.',
     art: squareCubeFig,
   },
   {
     kind: 'concept',
     head: 'The nth root',
-    body: 'The NTH ROOT of a is the number b with bⁿ = a. The small n is the INDEX. An odd root exists for every real number: ∛(−8) = −2. An even root of a negative number is not real, and for a positive number the radical sign means the positive root only: √9 = 3.',
+    body: 'The NTH ROOT of a is the number b with bⁿ = a. The small n is the INDEX. Odd roots always exist: ∛(−8) = −2. An even root of a negative number is not real, and √9 means only the positive root, 3.',
     why: 'Squaring, or any even power, turns both 3 and −3 into the same positive number, so two inputs share one output and no real input reaches a negative one. Cubing, or any odd power, keeps the sign, so every output comes from exactly one input and the root is never in doubt.',
     formula: {
       tex: '\\sqrt[n]{a} = b \\iff b^{n} = a',
@@ -561,7 +572,7 @@ const A2_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Rational exponents',
-    body: 'A fractional exponent is a root. a^(1/n) means the nth root of a, and a^(m/n) means the nth root raised to the power m. The bottom of the fraction is the root and the top is the power. So 27^(2/3) = (∛27)² = 3² = 9. All the usual exponent rules still hold.',
+    body: 'A fractional exponent is a root. The bottom of the fraction is which root, and the top is the power. So 9^(1/2) = √9 = 3, and 27^(2/3) = (∛27)² = 3² = 9. The usual exponent rules still hold.',
     why: 'The rule for multiplying powers says to add exponents. If 9^(1/2) is to obey it, then 9^(1/2) × 9^(1/2) must equal 9¹, which is 9. A positive number that multiplies by itself to give 9 is the square root of 9. So the meaning of a fractional exponent is forced by the rules we already trust.',
     formula: {
       tex: 'a^{m/n} = \\left(\\sqrt[n]{a}\\right)^{m} = \\sqrt[n]{a^{m}}',
@@ -587,7 +598,7 @@ const A2_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Adding and multiplying radicals',
-    body: 'LIKE RADICALS have the same index and the same radicand. Add or subtract them like like terms: 3√2 + 5√2 = 8√2. Unlike radicals such as √2 + √3 cannot be combined. Multiplying is freer: √a × √b = √(ab) whenever a and b are not negative, and two-term products use the distributive property.',
+    body: 'LIKE RADICALS have the same index and the same number inside. Add them like like terms: 3√2 + 5√2 = 8√2. Unlike ones such as √2 + √3 stay separate. Multiplying always works for numbers that are not negative: √2 × √3 = √6.',
     why: 'Adding 3√2 and 5√2 is counting: three copies of a length plus five copies of the same length make eight copies. With √2 + √3 the two lengths are different, so there is nothing to count together. The sum is about 3.15, while √5 is about 2.24, so the roots cannot simply merge.',
     compare: {
       cols: [
@@ -736,7 +747,7 @@ const A2_6: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'A root does not split over a sum',
-    body: 'The product rule tempts people to write √(9 + 16) = √9 + √16. That gives 3 + 4 = 7. The true value is √25 = 5. A right triangle with legs 3 and 4 shows it: the hypotenuse is 5, shorter than walking along both legs.',
+    body: 'The product rule tempts people to write √(9 + 16) = √9 + √16, which gives 3 + 4 = 7. The true value is √25 = 5. The triangle shows it: the long side, 5, is shorter than 3 + 4.',
     art: rightTriangle({ opp: '3', adj: '4', hyp: '5', title: 'The hypotenuse is √(9 + 16)', alt: 'A right triangle with legs 3 and 4 and hypotenuse 5, showing that the root of 9 plus 16 is 5 and not 3 plus 4', caption: '√(9 + 16) = √25 = 5, but √9 + √16 = 7.' }),
     compare: {
       cols: [

@@ -26,9 +26,9 @@
     }
   ],
   "explanation": [
-    "Even degree: both arms go the same direction.",
-    "Negative leading coefficient: that direction is DOWN.",
-    "So neither arm points up — the answer is $0$."
+    "Far from zero, the biggest power decides everything, so look only at $-2x^4$.",
+    "The power $4$ is even, so $x^4$ is positive for a large $x$ on either side. That makes both arms go the same direction.",
+    "Multiplying a huge positive number by $-2$ makes it a huge negative number, so both arms point DOWN and the number pointing up is $0$."
   ],
   "alternativeExplanations": [
     {

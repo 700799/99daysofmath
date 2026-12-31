@@ -40,14 +40,14 @@
       "title": "Watch the weekly jumps",
       "steps": [
         "B always jumps by exactly 100. A jumps by its whole current size: +160 in week 5, +320 in week 6.",
-        "Once A jumps more than 100 per week AND closes the gap, it takes the lead — that happens in week 6 (640 vs 610)."
+        "After week 5, B leads by 510 − 320 = 190. In week 6 A gains 320 and B gains 100, so A makes up 220. That is more than 190, so A passes B in week 6: 640 against 610."
       ]
     },
     {
       "title": "Tortoise and rocket",
       "steps": [
-        "B is a tortoise on a moving walkway: steady +100, a straight line on a graph. A is a rocket: slow at launch, then curving up faster and faster.",
-        "The rocket lags for 5 weeks, then blasts past in week 6 and never looks back."
+        "B is a tortoise on a moving walkway: steady +100, a straight line on a graph. A is a rocket: its gains are 10, 20, 40, 80, 160, 320, doubling every week.",
+        "After 5 weeks the rocket is at 320 and the tortoise is at 510. In week 6 they reach 640 and 610, so the rocket passes after 6 weeks. Its next gain is 640, so it stays ahead."
       ]
     }
   ],

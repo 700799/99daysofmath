@@ -73,7 +73,7 @@ const openerFig = (): SlideArt => {
 };
 
 const familyFig = (): SlideArt => {
-  const ax = plane({ x: [-2.6, 2.6], y: [-2.5, 6.4] }, { x: [-2, -1, 1, 2], y: [2, 4, 6] }, { grid: true });
+  const ax = plane({ x: [-2.6, 2.6], y: [-2.5, 6.4] }, { x: [-2, -1, 1, 2], y: [4, 6] }, { grid: true });
   let b = cap('dy/dx = 2x: the family y = x² + C');
   b += ax.body;
   for (const C of [-2, -1, 0, 1, 3]) b += ax.curve((x) => x * x + C, SKY, 1.8, '5 4');
@@ -210,7 +210,7 @@ const lowerCircle = (): SlideArt => {
       field(ax, (x, y) => (y === 0 ? NaN : -x / y), steps(-9, 9, 1.5), steps(-4.5, 4.5, 1.5), 15) +
       path(half(1), INK, 2, 'none', '5 5') +
       path(half(-1), AMB, 3.6) +
-      circle(ax.X(-5), ax.Y(0), 4, VIO, '#fff') + circle(ax.X(5), ax.Y(0), 4, VIO, '#fff') +
+      circle(ax.X(-5), ax.Y(0), 4, VIO, 'rgb(var(--art-ground, var(--surface)))') + circle(ax.X(5), ax.Y(0), 4, VIO, 'rgb(var(--art-ground, var(--surface)))') +
       pill(ax.X(-5) - 20, ax.Y(0) - 13, '−5', VIO, 11) + pill(ax.X(5) + 18, ax.Y(0) - 13, '5', VIO, 11) +
       mark(ax, 3, -4, '(3, −4)', 42, 8),
     'The start is below the axis, so the solution is the lower half. The slope has no value at its ends.',
@@ -234,7 +234,7 @@ const blowUp = (): SlideArt => {
 };
 
 const bacteria = (): SlideArt => {
-  const ax = plane({ x: [0, 11], y: [0, 4000] }, { x: [2, 4, 6, 8, 10] }, { grid: true, xLabel: 't (hours)' });
+  const ax = plane({ x: [0, 11], y: [0, 4000] }, { x: [2, 4, 6, 8, 10] }, { grid: true, xLabel: 't (h)' });
   return art(
     'An exponential curve of cell counts rising from 200 at time 0 through 600 at 4 hours to about 3118 at 10 hours',
     cap('Cells in the culture') +
@@ -320,15 +320,15 @@ const U17: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Equations that know the slope',
-    body: 'Sometimes you do not know a function, but you do know how it changes. An equation with a derivative in it is called a differential equation. Today you will check solutions, draw them from their slopes, solve them by separating the variables, and write them from words.',
+    body: 'Sometimes you do not know a function, but you do know how it changes. An equation with a derivative in it is a differential equation. You will check solutions, draw them from their slopes, and solve for them.',
     art: openerFig(),
   },
   {
     kind: 'concept',
     head: 'The answer is a function',
-    body: 'A solution of a differential equation is a function, not a number. To verify one, find its derivative and substitute both the function and the derivative into the equation. The two sides must agree for every x in an interval, not just at one x.',
+    body: 'The answer to a differential equation is a function, not a number. To check one, find its derivative and put both into the equation. The two sides must agree for every x in an interval, not just at one x.',
     why: 'The equation makes a claim about the function at every point of an interval at once. Agreement at a single x could be luck, because two different functions can cross and even share a slope there. When the two sides simplify to the same expression, the claim holds at every x together.',
-    art: flow([{ label: 'Start with the function you are given', color: SKY }, { label: 'Find its derivative', color: AMB }, { label: 'Substitute both into the equation', color: VIO }, { label: 'Left side = right side for every x?', color: EMR }], { title: 'How to verify a solution', caption: 'You never have to solve anything to check an answer.' }),
+    art: flow([{ label: 'The function: y = x² + 2', color: SKY }, { label: 'Its derivative: 2x', color: AMB }, { label: 'The equation: dy/dx = 2x', color: VIO }, { label: '2x = 2x for every x: it works', color: EMR }], { title: 'Is y = x² + 2 a solution of dy/dx = 2x?', caption: 'You never have to solve anything to check an answer.' }),
     formula: {
       tex: 'y = x^{2} + 2 \\;\\Longrightarrow\\; \\frac{dy}{dx} = 2x',
       note: 'So y = x² + 2 is a solution of the differential equation dy/dx = 2x, for every real x.',
@@ -358,7 +358,7 @@ const U17: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Slope fields: solutions you can see',
-    body: 'Choose a point (x, y), put it into the equation, and draw a short segment with that slope. Do this at many points and you have a slope field. To sketch a solution, start at the given point and let the curve follow the segments both ways.',
+    body: 'At a point (x, y), the equation gives a slope. Draw a short segment with that slope. Do this at many points and you have a slope field. To sketch a solution, start at the given point and follow the segments both ways.',
     why: 'A curve that solves the equation must have exactly the slope the equation gives at each point it passes through. The segments are small pieces of tangent lines, and near a point a smooth curve looks like its tangent. So a curve that follows the segments everywhere is a solution.',
     art: twoFields(),
     table: {
@@ -375,7 +375,7 @@ const U17: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Separate the variables',
-    body: 'An equation is separable if the right side is a function of x times a function of y. Where h(y) is not zero, move every y to the dy side and every x to the dx side. Then integrate both sides, add one + C, and use the initial condition.',
+    body: 'Some equations let you move every y to the dy side and every x to the dx side. Then integrate both sides and add one + C. Use the starting point to find C, then solve for y.',
     why: 'Moving dy and dx looks like a trick, but it is the chain rule in reverse. Dividing by h(y) gives (1/h(y))·dy/dx = g(x). Integrate both sides with respect to x, and substitution turns the left integral into one in y alone. The two constants combine into one C.',
     art: flow([{ label: 'Separate: y with dy, x with dx', color: SKY }, { label: 'Integrate both sides, + C once', color: AMB }, { label: 'Use the initial condition to find C', color: VIO }, { label: 'Solve for y and state the domain', color: EMR }], { title: 'Four moves, in this order', caption: 'On the AP exam an answer that never separates the variables usually earns no credit.' }),
     formula: {
@@ -569,7 +569,7 @@ const U17: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: adding C at the end',
-    body: 'Solve dy/dx = y with y(0) = 5. If you integrate without C and stick one on at the end, you get y = e^x + 4. It passes through (0, 5), but it is not a solution. The constant belongs inside the logarithm, and it comes out as a multiplier.',
+    body: 'Solve dy/dx = y with y(0) = 5. If you add C only at the end, you get y = e^x + 4. It passes through (0, 5) but does not solve the equation. C belongs inside the logarithm, where it becomes a multiplier.',
     art: lateC(),
     compare: {
       cols: [
@@ -599,9 +599,9 @@ const U17: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Differential equations, wrapped up',
-    body: 'A solution is a function, and you verify it by substituting. A slope field shows every solution at once. To solve a separable equation, note the constant solutions, separate, integrate with + C, use the initial condition, solve for y, and state one interval as the domain. A rate proportional to the amount gives an exponential.',
+    body: 'A solution is a function, and you check it by substituting. A slope field shows every solution at once. To solve: separate, integrate with + C, use the starting point, solve for y. A rate proportional to the amount gives an exponential.',
     formula: {
-      tex: '\\frac{dy}{dt} = ky \\;\\Rightarrow\\; y = y_{0}e^{kt}, \\qquad \\frac{dT}{dt} = k(T - M) \\;\\Rightarrow\\; T = M + (T_{0} - M)e^{kt}',
+      tex: '\\begin{gathered} \\frac{dy}{dt} = ky \\;\\Rightarrow\\; y = y_{0}e^{kt} \\\\[4pt] \\frac{dT}{dt} = k(T - M) \\\\[2pt] \\Rightarrow\\; T = M + (T_{0} - M)e^{kt} \\end{gathered}',
       note: 'Simple growth or decay, and the same idea measured from a fixed level M.',
       parts: [
         { sym: 'y_{0},\\, T_{0}', means: 'the values at time zero', tone: 'accent' },

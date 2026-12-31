@@ -23,9 +23,9 @@ const TIER_STYLES: Record<HintLevel, string> = {
 };
 
 const TIER_BADGE_STYLES: Record<HintLevel, string> = {
-  nudge: 'bg-amber-200 text-warn',
-  guide: 'bg-orange-200 text-warn',
-  reveal: 'bg-rose-200 text-bad',
+  nudge: 'bg-warn text-canvas',
+  guide: 'bg-warn text-canvas',
+  reveal: 'bg-bad text-canvas',
 };
 
 export function Hint({ tiers, onReveal, onExplain }: Props) {
@@ -87,7 +87,7 @@ export function Hint({ tiers, onReveal, onExplain }: Props) {
         onClick={handleClick}
         disabled={locked}
         className={`min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-full font-display font-bold text-sm transition-colors ${
-          locked ? 'bg-surface-2 text-ink-dim cursor-not-allowed' : 'bg-warn-soft hover:bg-amber-200 text-warn'
+          locked ? 'bg-surface-2 text-ink-dim cursor-not-allowed' : 'bg-warn-soft hover:brightness-95 text-warn'
         }`}
       >
         <span>{locked ? '⏳' : '💡'}</span>

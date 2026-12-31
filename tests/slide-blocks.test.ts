@@ -279,7 +279,7 @@ describe('the drawing on a slide', () => {
   // follows the card, or one of the six fixed accents, each chosen to read
   // against a light and a dark background. Any OTHER colour is a hue someone
   // picked for one theme and will disappear in the other.
-  const PALETTE = ['currentColor', '#F59E0B', '#0EA5E9', '#10B981', '#F43F5E', '#8B5CF6', '#fff'];
+  const PALETTE = ['currentColor', '#F59E0B', '#0EA5E9', '#10B981', '#F43F5E', '#8B5CF6', '#0b1020'];
 
   it('is drawn only in colours that survive both themes', () => {
     for (const { where, art } of DRAWN) {

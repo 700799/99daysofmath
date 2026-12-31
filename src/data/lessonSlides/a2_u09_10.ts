@@ -35,7 +35,7 @@ const chainFig = (() => {
     if (i < 3) b += arrow(x + 60, 121, x + 90, 121, AMB, 2.2) + text(x + 75, 110, '×3', { size: 12, fill: AMB });
   });
   b += text(100, 214, 'starts at a = 2', { size: 12, fill: EMR }) + text(290, 214, 'factor b = 3', { size: 12, fill: AMB });
-  return art('Four boxes holding 2, 6, 18 and 54 for x = 0, 1, 2 and 3, with an arrow labeled times 3 between each pair. The start value a is 2 and the factor b is 3', b, 'The outputs of y = 2·3^x: start at 2, then multiply by 3 for each step of x.');
+  return art('Four boxes holding 2, 6, 18 and 54 for x = 0, 1, 2 and 3, with an arrow labeled times 3 between each pair. The start value a is 2 and the factor b is 3', b, 'y = 2·3^x: start at 2, then multiply by 3 for each step.');
 })();
 
 /** y = 2^x and y = (1/2)^x through the same point (0, 1). */
@@ -98,7 +98,7 @@ const carBarsFig = (() => {
   const base = 206;
   const hs = [140, 105, 78.75];
   const xs = [60, 175, 290];
-  const vals = ['24 000', '18 000', '13 500'];
+  const vals = ['24,000', '18,000', '13,500'];
   const when = ['new', 'after 1 year', 'after 2 years'];
   let b = title('75% of the year before', 24);
   b += line(40, base, 360, base, INK, 1.8, undefined, 0.6);
@@ -108,7 +108,7 @@ const carBarsFig = (() => {
     b += text(x + 25, base + 20, when[i], { size: 11, op: 0.75 });
     if (i < 2) b += arrow(x + 58, 170, x + 108, 170, ROSE, 2.2) + text(x + 83, 160, '× 0.75', { size: 11, fill: ROSE });
   });
-  return art('Three bars for the value of a car: 24 000 dollars when new, 18 000 after 1 year and 13 500 after 2 years, with an arrow labeled times 0.75 between each pair', b, 'Each bar is three quarters as tall as the one before.');
+  return art('Three bars for the value of a car: 24,000 dollars when new, 18,000 after 1 year and 13,500 after 2 years, with an arrow labeled times 0.75 between each pair', b, 'Each bar is three quarters as tall as the one before.');
 })();
 
 /** The same loss as two steps down a staircase. */
@@ -116,10 +116,10 @@ const stairFig = (() => {
   let b = title('Two drops, the second one smaller', 24);
   b += line(40, 70, 130, 70, SKY, 3.4) + line(130, 105, 250, 105, SKY, 3.4) + line(250, 131.3, 360, 131.3, SKY, 3.4);
   b += arrow(130, 72, 130, 102, ROSE, 2.2) + arrow(250, 107, 250, 128, ROSE, 2.2);
-  b += text(85, 60, '24 000', { size: 12, fill: SKY }) + text(190, 95, '18 000', { size: 12, fill: SKY }) + text(305, 121, '13 500', { size: 12, fill: SKY });
+  b += text(85, 60, '24,000', { size: 12, fill: SKY }) + text(190, 95, '18,000', { size: 12, fill: SKY }) + text(305, 121, '13,500', { size: 12, fill: SKY });
   b += text(124, 96, '−6000', { size: 12, fill: ROSE, anchor: 'end' }) + text(244, 126, '−4500', { size: 12, fill: ROSE, anchor: 'end' });
-  b += text(200, 186, '25% of 24 000 = 6000', { size: 12 }) + text(200, 210, '25% of 18 000 = 4500', { size: 12 });
-  return art('A staircase going down. The first level is 24 000, a drop of 6000 leads to 18 000, and a smaller drop of 4500 leads to 13 500', b, 'The second loss is a quarter of 18 000, not a quarter of 24 000.');
+  b += text(200, 186, '25% of 24,000 = 6000', { size: 12 }) + text(200, 210, '25% of 18,000 = 4500', { size: 12 });
+  return art('A staircase going down. The first level is 24,000, a drop of 6000 leads to 18,000, and a smaller drop of 4500 leads to 13,500', b, 'The second loss is a quarter of 18,000, not a quarter of 24,000.');
 })();
 
 /** 1000 → 1050 → 1102.50 along a one-year timeline. */
@@ -176,12 +176,12 @@ const doublingFig = (() => {
   const ax = axes({ x: [0, 40], y: [0, 44] }, { ticks: { x: [12, 24, 36], y: [10, 20, 30, 40] }, grid: true, pad: 40, xLabel: 'years', yLabel: 'thousands' });
   const f = (x: number) => 5 * 2 ** (x / 12);
   let b = title('Doubling every 12 years') + ax.body + ax.curve(f, AMB);
-  for (const [x, s] of [[12, '10 000'], [24, '20 000'], [36, '40 000']] as [number, string][]) {
+  for (const [x, s] of [[12, '10,000'], [24, '20,000'], [36, '40,000']] as [number, string][]) {
     b += dot(ax.X(x), ax.Y(f(x)), 5, EMR) + text(ax.X(x) - 8, ax.Y(f(x)) - 6, s, { size: 11, fill: EMR, anchor: 'end' });
   }
   b += dot(ax.X(0), ax.Y(5), 5, EMR) + text(44, ax.Y(5) - 10, '5000', { size: 11, fill: EMR, anchor: 'start' });
   b += circle(ax.X(6), ax.Y(f(6)), 5, ROSE, 'none', 2.4) + text(ax.X(6) + 10, ax.Y(f(6)) + 16, '7071', { size: 11, fill: ROSE, anchor: 'start' });
-  return art('A growth curve for a town that starts at 5000 people and doubles every 12 years, with points at 10 000 after 12 years, 20 000 after 24 years and 40 000 after 36 years, and an open point at about 7071 after 6 years', b, 'Three doublings take 36 years. Half a doubling multiplies by √2.');
+  return art('A growth curve for a town that starts at 5000 people and doubles every 12 years, with points at 10,000 after 12 years, 20,000 after 24 years and 40,000 after 36 years, and an open point at about 7071 after 6 years', b, 'Three doublings take 36 years. Half a doubling multiplies by √2.');
 })();
 
 /** Four cards: growth, decay, percent up, percent down. */
@@ -352,7 +352,7 @@ const domainFig = (() => {
   b += band(X(2), 120, 370 - X(2), 40, EMR);
   b += arrow(40, 140, 372, 140, INK, 2) + arrow(372, 140, 40, 140, INK, 2);
   for (let v = -3; v <= 6; v++) b += line(X(v), 134, X(v), 146, INK, 1.6) + text(X(v), 176, String(v).replace('-', '−'), { size: 11, op: 0.75 });
-  b += circle(X(2), 140, 6, EMR, '#fff', 2.4) + dot(X(4), 140, 6.5, EMR);
+  b += circle(X(2), 140, 6, EMR, 'rgb(var(--art-ground, var(--surface)))', 2.4) + dot(X(4), 140, 6.5, EMR);
   b += line(X(-2) - 7, 133, X(-2) + 7, 147, ROSE, 3) + line(X(-2) + 7, 133, X(-2) - 7, 147, ROSE, 3);
   b += text(X(-2), 106, 'x = −2 rejected', { size: 11, fill: ROSE }) + text(X(4), 106, 'x = 4 works', { size: 11, fill: EMR });
   b += text(290, 204, 'allowed: x > 2', { size: 12, fill: EMR });
@@ -424,7 +424,7 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'concept', head: 'The asymptote',
-    body: 'Halve a number again and again and it gets close to 0 but never reaches it. So the graph of y = a·b^x hugs the line y = 0 without touching it. That line is the horizontal asymptote. Adding a constant k to the function moves the asymptote up to y = k.',
+    body: 'Halve a number again and again and it gets close to 0 but never reaches it. So the graph hugs the line y = 0 without touching it. That line is the horizontal ASYMPTOTE. Adding k to the function moves it to y = k.',
     table: { head: ['x', '8·(½)^x'], rows: [['0', '8'], ['1', '4'], ['2', '2'], ['3', '1'], ['4', '0.5']], note: 'Each output is half the one before. None of them is 0.' },
     art: asymFig,
     why: 'A positive number times a positive factor is still positive, so no output can ever be 0 or below. Yet each step cuts the distance to 0 by the same fraction, so that distance can be made as small as you like. Close forever, but never there, is exactly what an asymptote means.',
@@ -478,33 +478,33 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'example', head: 'A car loses value',
-    body: 'A car costs 24 000 dollars and loses 25 percent of its value each year. What is it worth after 2 years?',
+    body: 'A car costs 24,000 dollars and loses 25 percent of its value each year. What is it worth after 2 years?',
     steps: {
       steps: [
         { tex: R`b = 1 - 0.25 = 0.75`, text: 'Losing 25 percent means keeping 75 percent, so the yearly factor is 0.75.' },
-        { tex: R`V = 24\,000 \cdot 0.75^{t}`, text: 'The starting value is 24 000, so that number is a in the function.' },
+        { tex: R`V = 24{,}000 \cdot 0.75^{t}`, text: 'The starting value is 24,000, so that number is a in the function.' },
         { tex: R`0.75^{2} = 0.5625`, text: 'Two years means two factors of 0.75, so square the factor before anything else.' },
-        { tex: R`24\,000 \times 0.5625 = 13\,500`, text: 'Multiply the starting value by 0.5625 to get the value after two years.' },
+        { tex: R`24{,}000 \times 0.5625 = 13{,}500`, text: 'Multiply the starting value by 0.5625 to get the value after two years.' },
       ],
-      answer: R`13\,500 \text{ dollars}`,
+      answer: R`13{,}500 \text{ dollars}`,
     },
     art: carBarsFig,
-    alt: { title: 'Use fractions instead', text: 'The factor 0.75 is three quarters. Three quarters of 24 000 is 18 000, and three quarters of 18 000 is 13 500. Working with quarters avoids decimals altogether: divide by 4, then multiply by 3, once for each year.' },
+    alt: { title: 'Use fractions instead', text: 'The factor 0.75 is three quarters. Three quarters of 24,000 is 18,000, and three quarters of 18,000 is 13,500. Working with quarters avoids decimals altogether: divide by 4, then multiply by 3, once for each year.' },
   },
   {
     kind: 'example', head: 'Another way: take off 25 percent each year',
     body: 'You can also subtract the loss one year at a time. The loss is 25 percent of the value at the start of that year, so the second loss is smaller than the first.',
     steps: {
       steps: [
-        { tex: R`0.25 \times 24\,000 = 6000`, text: 'In year one the car loses a quarter of 24 000, which is 6000 dollars.' },
-        { tex: R`24\,000 - 6000 = 18\,000`, text: 'Subtract the loss to get the value at the end of the first year.' },
-        { tex: R`0.25 \times 18\,000 = 4500`, text: 'In year two the loss is a quarter of the new value, not of the old one.' },
-        { tex: R`18\,000 - 4500 = 13\,500`, text: 'Subtract again to reach the same value the formula gave, 13 500 dollars.' },
+        { tex: R`0.25 \times 24{,}000 = 6000`, text: 'In year one the car loses a quarter of 24,000, which is 6000 dollars.' },
+        { tex: R`24{,}000 - 6000 = 18{,}000`, text: 'Subtract the loss to get the value at the end of the first year.' },
+        { tex: R`0.25 \times 18{,}000 = 4500`, text: 'In year two the loss is a quarter of the new value, not of the old one.' },
+        { tex: R`18{,}000 - 4500 = 13{,}500`, text: 'Subtract again to reach the same value the formula gave, 13,500 dollars.' },
       ],
-      answer: R`13\,500 \text{ dollars}`,
+      answer: R`13{,}500 \text{ dollars}`,
     },
     art: stairFig,
-    alt: { title: 'Why not subtract 50 percent?', text: 'Two losses of 25 percent do not make a loss of 50 percent. Half of 24 000 is 12 000, which is too low. The second loss is taken from a smaller amount, so in total the car loses 43.75 percent, and keeps 56.25 percent, of its first value.' },
+    alt: { title: 'Why not subtract 50 percent?', text: 'Two losses of 25 percent do not make a loss of 50 percent. Half of 24,000 is 12,000, which is too low. The second loss is taken from a smaller amount, so in total the car loses 43.75 percent, and keeps 56.25 percent, of its first value.' },
   },
   {
     kind: 'example', head: 'Compound interest',
@@ -533,7 +533,7 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'example', head: 'The number e and continuous growth',
-    body: 'At a rate of 100 percent, compound more and more often and the yearly factor (1 + 1/n)^n creeps up toward a fixed number, e ≈ 2.718. When interest is added every instant, the formula is A = Pe^(rt). Find the balance when 500 dollars grows at 4 percent, compounded continuously, for 25 years.',
+    body: 'Add interest more and more often and (1 + 1/n)^n creeps up to a fixed number, e ≈ 2.718. Interest added every instant gives A = Pe^(rt). Find the balance when $500 grows at 4%, compounded continuously, for 25 years.',
     formula: {
       tex: R`A = Pe^{rt}`,
       note: 'Continuous growth: interest is added at every instant.',
@@ -603,21 +603,21 @@ const U9: LessonSlide[] = [
   },
   {
     kind: 'challenge', head: 'A town that doubles',
-    body: 'A town of 5000 people doubles every 12 years. Find its population after 6 years, and find when it reaches 40 000.',
+    body: 'A town of 5000 people doubles every 12 years. Find its population after 6 years, and find when it reaches 40,000.',
     steps: {
       steps: [
         { tex: R`P = 5000 \cdot 2^{t/12}`, text: 'One doubling takes 12 years, so the exponent t ÷ 12 counts the doublings so far.' },
         { tex: R`P(6) = 5000 \cdot 2^{1/2} = 5000\sqrt{2} \approx 7071`, text: 'Six years is half a doubling, and the power one half means a square root.' },
-        { tex: R`\frac{40\,000}{5000} = 8 = 2^{3}`, text: 'To reach 40 000 the town must grow by a factor of 8, which is three doublings.' },
+        { tex: R`\frac{40{,}000}{5000} = 8 = 2^{3}`, text: 'To reach 40,000 the town must grow by a factor of 8, which is three doublings.' },
         { tex: R`\frac{t}{12} = 3 \ \Rightarrow\ t = 36`, text: 'Three doublings of 12 years each take 36 years from the start.' },
       ],
-      answer: R`\approx 7071 \text{ people after 6 years; } 40\,000 \text{ after 36 years}`,
+      answer: R`\approx 7071 \text{ people after 6 years; } 40{,}000 \text{ after 36 years}`,
     },
     art: doublingFig,
   },
   {
     kind: 'summary', head: 'Exponential functions in one page',
-    body: 'y = a·b^x starts at a and multiplies by b each step. b > 1 is growth, 0 < b < 1 is decay, and y = 0 is the asymptote. A percent change r gives b = 1 + r or 1 − r. Compound interest uses (1 + r/n)^(nt), continuous growth uses e^(rt), and half-life uses (½)^(t/h).',
+    body: 'y = a·b^x starts at a and multiplies by b each step. b > 1 is growth, 0 < b < 1 is decay, and y = 0 is the asymptote. A percent change r, as a decimal, gives b = 1 + r or b = 1 − r.',
     art: expSummaryFig,
   },
 ];
@@ -627,7 +627,7 @@ const U9: LessonSlide[] = [
 const U10: LessonSlide[] = [
   {
     kind: 'objective', head: 'A logarithm is an exponent',
-    body: 'An exponential function takes an exponent and gives a result. A logarithm runs the other way: it takes the result and gives back the exponent. In this unit you will evaluate logs, graph them, use their properties and solve equations.',
+    body: 'An exponential function takes an exponent and gives a result. A logarithm runs the other way: it takes the result and gives back the exponent. You will evaluate logs, graph them, and use them to solve equations.',
     art: twoFormsFig,
   },
   {
@@ -648,7 +648,7 @@ const U10: LessonSlide[] = [
   },
   {
     kind: 'concept', head: 'The graph of a log function',
-    body: 'Swap x and y in every point of y = 2^x and you get the graph of y = log₂ x. It is the mirror image across the line y = x. It crosses the x-axis at (1, 0), has the vertical asymptote x = 0, and only exists for x > 0.',
+    body: 'Swap x and y in every point of y = 2^x and you get the graph of y = log₂ x, its mirror image across y = x. It crosses the x-axis at (1, 0), never touches x = 0, and only exists for x > 0.',
     compare: {
       cols: [
         { title: 'Exponential', tex: R`y = 2^{x}`, lines: ['Through (0, 1)', 'Asymptote y = 0', 'Domain: all x', 'Range: y > 0'], tone: 'warn' },
@@ -677,7 +677,7 @@ const U10: LessonSlide[] = [
   },
   {
     kind: 'concept', head: 'Change of base',
-    body: 'A calculator has two log keys: log means base 10 and ln means base e. For any other base, divide two logs. For example, log₂ 10 = log 10 ÷ log 2 ≈ 3.32.',
+    body: 'A calculator has two log keys: log means base 10 and ln means base e. For any other base, divide two logs. To find log₂ 10, divide log 10 by log 2, which gives about 3.32.',
     formula: {
       tex: R`\log_b x = \frac{\log x}{\log b} = \frac{\ln x}{\ln b}`,
       note: 'Top and bottom must use the same base.',
@@ -837,7 +837,7 @@ const U10: LessonSlide[] = [
   },
   {
     kind: 'summary', head: 'Logarithms in one page',
-    body: 'log_b x is the exponent that b needs to make x. Its graph mirrors b^x, passes through (1, 0) and has the asymptote x = 0. Products add, quotients subtract and powers come out in front. To solve, match bases or take logs, and always check that every log input is positive.',
+    body: 'log_b x is the exponent that b needs to make x. A log of a product adds, a log of a quotient subtracts, and a power comes out in front. After solving, check that every log input is positive.',
     art: logSummaryFig,
   },
 ];

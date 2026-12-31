@@ -1,5 +1,28 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, areaModel, art, axes, dot, flow, funcGraph, line, numberLine, tape, text, triangle } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, arcPath, arrow, art, axes, circle, dot, line, path, polygon, rect, rightMark, text, triangle } from '../slideArt';
+
+type Pt = [number, number];
+/** The arc that marks the angle at P between the rays to Q and S. */
+function angleArc(P: Pt, Q: Pt, S: Pt, r: number, col: string): string {
+  const dir = (T: Pt) => (Math.atan2(P[1] - T[1], T[0] - P[0]) * 180) / Math.PI;
+  let [a, b] = [dir(Q), dir(S)];
+  if (((b - a) % 360 + 360) % 360 > 180) [a, b] = [b, a];
+  if (b < a) b += 360;
+  return path(arcPath(P[0], P[1], r, a, b), col, 3);
+}
+/** A row of boxes with an arc and a label over each step from one to the next. */
+function hops(y: number, vals: string[], step: string, col: string, stepCol = ROSE): string {
+  const bw = 58, gap = (W - 40 - vals.length * bw) / (vals.length - 1);
+  return vals.map((v, i) => {
+    const x = 20 + i * (bw + gap);
+    let b = rect(x, y, bw, 40, col, `${col}22`, 2.4, 8) + text(x + bw / 2, y + 26, v, { size: 18, fill: col });
+    if (i < vals.length - 1) {
+      const [x1, x2] = [x + bw / 2 + 6, x + bw + gap + bw / 2 - 6];
+      b += path(`M ${x1.toFixed(1)} ${y - 4} Q ${((x1 + x2) / 2).toFixed(1)} ${y - 32} ${x2.toFixed(1)} ${y - 5}`, stepCol, 2.2) + arrow(x2 - 5, y - 11, x2, y - 4, stepCol, 2.2) + text((x1 + x2) / 2, y - 24, step, { size: 15, fill: stepCol });
+    }
+    return b;
+  }).join('');
+}
 
 // PC Units 12-14 — Law of Sines & Law of Cosines, Sequences & series, and the
 // doorway to calculus. 16-17 slides per deck, ~3 short sentences each, written
@@ -13,13 +36,21 @@ export const PC_SLIDES_U12_14: SlideBank = {
       body: 'Today you will solve triangles that have NO square corner. You get two new tools, and the real skill is picking the right one. Think of it as reaching into a toolbox.',
       art: triangle({ A: 'A', B: 'B', C: 'C', a: 'a', b: 'b', c: 'c', caption: 'Small letters are sides; capitals are the angles across from them.' }),
     },
-    { kind: 'concept', head: 'Every triangle obeys rules', body: 'Right triangles were easy: Pythagoras and SOH-CAH-TOA did the job. But most triangles in the real world are crooked. These two laws work on ALL of them, square corner or not.',
-      why: 'SOH-CAH-TOA only works because a square corner lets you compare sides to a right angle. Any triangle can be cut by a straight line from one corner down to the opposite side, which makes two right triangles. The two new laws come from doing SOH-CAH-TOA on both halves and combining the results, so they hold for every shape.' },
+    { kind: 'concept', head: 'Every triangle obeys rules', body: 'The Pythagorean theorem and SOH-CAH-TOA need a square corner. Most triangles in the real world do not have one. The two laws in this lesson work on ALL triangles.',
+      why: 'Drop a line from the top corner straight down to the opposite side and any triangle becomes two right triangles. SOH-CAH-TOA works on each half. Both new laws come from doing that and putting the two halves back together, so they hold for every shape.',
+      art: art(
+        'A triangle with no square corner, cut by a dashed line from the top corner straight down to the base, making two right triangles',
+        polygon([[50, 200], [160, 200], [160, 60]], SKY, `${SKY}26`, 0) + polygon([[160, 200], [350, 200], [160, 60]], EMR, `${EMR}26`, 0) + polygon([[50, 200], [350, 200], [160, 60]], AMB, 'none', 3.2) +
+          line(160, 60, 160, 200, INK, 2.6, '6 5') + rightMark(160, 200, 180, 90, 12) + rightMark(160, 200, 0, 90, 12) +
+          text(122, 176, 'right', { size: 14, fill: SKY }) + text(212, 166, 'right', { size: 14, fill: EMR }) + text(W / 2, 234, 'one cut, two right triangles', { size: 15 }),
+        'No square corner? Make two of them.',
+      ),
+    },
     {
       kind: 'concept',
       head: 'Law of Sines: partners across the room',
-      body: 'Every side has a partner — the angle sitting ACROSS from it. The law says a ÷ sin A = b ÷ sin B = c ÷ sin C. Reach for it when you already have one complete PAIR: a side and the angle facing it.',
-      why: 'Draw a straight line from corner C down to side c, meeting it at a right angle, with height h. In the two right triangles h = b sin A and also h = a sin B. Setting these equal gives b sin A = a sin B, which rearranges to a ÷ sin A = b ÷ sin B. Bigger angles face bigger sides, and the sine ratio is the exact scale linking them. One warning when you use it to find an ANGLE: 30° and 150° have the same sine, so there can be two possible angles to check.',
+      body: 'Every side has a partner: the angle ACROSS from it. Divide any side by the sine of its partner and you always get the same number. Use this law when you know one complete PAIR.',
+      why: 'Draw a straight line from corner C down to side c, meeting it at a right angle, with height h. The left half gives h = b · sin A. The right half gives h = a · sin B. It is the same height, so b · sin A = a · sin B. Divide both sides by sin A and by sin B, and each side sits over the sine of its own partner. It also says that a bigger angle faces a longer side.',
       formula: {
         tex: '\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C}',
         note: 'Each side is paired with the angle OPPOSITE it — never the one next to it.',
@@ -28,14 +59,32 @@ export const PC_SLIDES_U12_14: SlideBank = {
           { sym: '=', means: 'use it when you have a matching side-and-angle pair', tone: 'ok' },
         ],
       },
-      art: triangle({ A: 'A', B: 'B', C: 'C', a: 'a opposite A', b: 'b', c: 'c', caption: 'Side a faces angle A. Pair them, and the Law of Sines does the rest.' }),
+      art: (() => {
+        const [A, B, C]: Pt[] = [[64, 200], [336, 200], [160, 62]];
+        return art(
+          'A triangle with each side drawn in the same color as the angle across from it: a with A, b with B, c with C',
+          polygon([A, B, C], INK, `${AMB}10`, 0) + line(...B, ...C, SKY, 4) + line(...A, ...C, AMB, 4) + line(...A, ...B, EMR, 4) +
+            angleArc(A, B, C, 32, SKY) + angleArc(B, A, C, 38, AMB) + angleArc(C, A, B, 26, EMR) +
+            text(50, 208, 'A', { size: 20, fill: SKY, anchor: 'end' }) + text(350, 208, 'B', { size: 20, fill: AMB, anchor: 'start' }) + text(160, 48, 'C', { size: 20, fill: EMR }) +
+            text(262, 122, 'a', { size: 22, fill: SKY, anchor: 'start' }) + text(98, 126, 'b', { size: 22, fill: AMB, anchor: 'end' }) + text(200, 226, 'c', { size: 22, fill: EMR }),
+          'Same color, same pair: each side and the angle facing it.',
+        );
+      })(),
     },
     {
       kind: 'concept',
       head: 'Law of Cosines: Pythagoras plus a fix',
-      body: 'The rule is c² = a² + b² − 2ab × cos C. The first part is plain old Pythagoras. The last part is a CORRECTION, and it fixes the answer when the corner is not square.',
-      why: 'Test the correction on sides 3 and 8. With a right angle the far side is the square root of 73, about 8.5. With 60° the correction subtracts 24 and the side shrinks to 7. With 120° the cosine is negative, so subtracting adds 24 and the side grows to the square root of 97, about 9.8. The cosine term measures how far the corner is open.',
-      art: triangle({ A: 'A', B: 'B', C: 'C', a: 'a', b: 'b', c: 'c = ?', shape: [[70, 200], [330, 200], [210, 80]], title: 'Angle C sits BETWEEN sides a and b', caption: 'It is a² + b² with a correction term for the angle C. When that angle is 90° the correction vanishes.' }),
+      body: 'Know two sides and the angle between them? Square the sides and add, just like the Pythagorean theorem. Then subtract a CORRECTION, because the corner C is not square.',
+      why: 'Test the correction on sides 3 and 8. With a right angle between them, the far side is about 8.5. Close the corner to 60° and the ends move closer, so the side shrinks to 7. Open it to 120° and the ends move apart, so the side grows to about 9.8. Cosine is positive for narrow corners and negative for wide ones, so the correction does exactly that.',
+      art: (() => {
+        const [A, B, C]: Pt[] = [[60, 204], [344, 204], [214, 66]];
+        return art(
+          'A triangle with sides a and b meeting at the marked angle C, and the unknown side c across from it',
+          polygon([A, B, C], INK, `${AMB}10`, 0) + line(...A, ...B, INK, 3, '7 5') + line(...B, ...C, SKY, 4) + line(...A, ...C, SKY, 4) + angleArc(C, A, B, 30, ROSE) +
+            text(214, 120, 'C', { size: 20, fill: ROSE }) + text(294, 130, 'a', { size: 22, fill: SKY, anchor: 'start' }) + text(122, 128, 'b', { size: 22, fill: SKY, anchor: 'end' }) + text(202, 232, 'c = ?', { size: 20 }),
+          'Blue is known, and the angle C sits between the blue sides.',
+        );
+      })(),
       formula: {
         tex: 'c^{2} = a^{2} + b^{2} - 2ab\\cos C',
         note: 'Pythagoras with a correction term. If C is 90°, cos C is 0 and the fix vanishes.',
@@ -48,15 +97,27 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'concept',
       head: 'Pick the tool that fits',
-      body: 'You would not use a hammer on a screw. If you have a matching side-angle pair, use the Law of Sines. If you have two sides and the angle between (SAS), or all three sides (SSS), use the Law of Cosines.',
-      why: 'Each law needs one piece of information to start. The Law of Sines needs a complete side-and-opposite-angle pair, because that pair gives you a known ratio to compare against. With SAS or SSS there is no such pair, so the sines law would have two unknowns in one equation. The Law of Cosines uses only sides plus the single angle between them, and SAS and SSS supply exactly that.',
-      art: flow([{ label: 'Angle with its opposite side? → Sines', color: SKY }, { label: 'Two sides and the angle between? → Cosines', color: AMB }, { label: 'All three sides? → Cosines', color: EMR }], { title: 'Match the tool to what you have' }),
+      body: 'Look at what you are given. A side and the angle facing it: use the Law of Sines. Two sides and the angle between them (SAS), or all three sides (SSS): use the Law of Cosines.',
+      why: 'The Law of Sines compares ratios, so it needs one ratio you fully know: a side and the angle facing it. With SAS or SSS you have no such pair, so every sines equation would hold two unknowns. The Law of Cosines uses only three sides and one angle, and SAS and SSS leave just one of those missing.',
+      art: (() => {
+        const T = (y: number): Pt[] => [[34, y + 58], [142, y + 58], [66, y]];
+        const base = (y: number) => polygon(T(y), INK, 'none', 1.6);
+        const [p, q, r] = [T(20), T(104), T(188)];
+        return art(
+          'Three small triangles. One with a side and the angle facing it marked: Law of Sines. One with two sides and the angle between them marked: Law of Cosines. One with all three sides marked: Law of Cosines',
+          base(20) + line(...p[1], ...p[2], SKY, 4.5) + angleArc(p[0], p[1], p[2], 20, SKY) +
+            text(172, 44, 'a side and its partner', { size: 14, anchor: 'start' }) + text(172, 66, 'Law of Sines', { size: 18, fill: SKY, anchor: 'start' }) +
+            base(104) + line(...q[0], ...q[1], AMB, 4.5) + line(...q[0], ...q[2], AMB, 4.5) + angleArc(q[0], q[1], q[2], 20, AMB) +
+            text(172, 128, 'two sides, angle between', { size: 14, anchor: 'start' }) + text(172, 150, 'Law of Cosines', { size: 18, fill: AMB, anchor: 'start' }) +
+            polygon(r, AMB, 'none', 4.5) + text(172, 212, 'all three sides', { size: 14, anchor: 'start' }) + text(172, 234, 'Law of Cosines', { size: 18, fill: AMB, anchor: 'start' }),
+        );
+      })(),
       compare: {
         cols: [
-          { title: 'Law of Sines', tex: 'ASA \\cdot AAS \\cdot SSA', lines: ['You have a side AND', 'the angle facing it'], tone: 'ok' },
-          { title: 'Law of Cosines', tex: 'SAS \\cdot SSS', lines: ['No matching pair', 'Two sides and the corner'], tone: 'accent' },
+          { title: 'Law of Sines', tex: 'a \\text{ and } A', lines: ['A side is known', 'So is the angle facing it'], tone: 'ok' },
+          { title: 'Law of Cosines', tex: '\\text{SAS or SSS}', lines: ['No matching pair yet', 'Sides and at most one angle'], tone: 'accent' },
         ],
-        note: 'Do you already have a side paired with its opposite angle? With SSA (two sides and an angle not between them) there can be two different triangles, so check both.',
+        note: 'Finding an angle with sines? 30° and 150° have the same sine, so check whether both could fit.',
       },
     },
     {
@@ -72,6 +133,16 @@ export const PC_SLIDES_U12_14: SlideBank = {
         ],
         answer: 'a = 5',
       },
+      art: (() => {
+        const [A, B, C]: Pt[] = [[62, 196], [322, 196], [322, 46]];
+        return art(
+          'A right triangle with angle A of 30 degrees, a right angle at B, side b = 10 across from B and the unknown side a across from A',
+          polygon([A, B, C], INK, `${AMB}10`, 0) + line(...A, ...B, INK, 2.6) + line(...A, ...C, AMB, 4) + line(...B, ...C, SKY, 4) + rightMark(322, 196, 180, 90, 14) + angleArc(A, B, C, 44, SKY) +
+            text(128, 188, '30°', { size: 15, fill: SKY }) + text(50, 204, 'A', { size: 18, fill: SKY, anchor: 'end' }) + text(330, 218, 'B = 90°', { size: 15, fill: AMB }) +
+            text(176, 108, 'b = 10', { size: 18, fill: AMB, anchor: 'end' }) + text(332, 126, 'a = ?', { size: 16, fill: SKY, anchor: 'start' }),
+          'The complete pair is b and B. Side a goes with A.',
+        );
+      })(),
     },
     {
       kind: 'example',
@@ -136,7 +207,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'example',
       head: 'Three sides, find the angle',
-      body: 'A triangle has sides 3, 5 and 7. What is the corner facing the 7? With all three sides known and no matching pair, which law helps, and which side goes in the c spot?',
+      body: 'A triangle has sides 3, 5 and 7. How big is the corner facing the 7? You know all three sides and no angle, so which law helps?',
       formula: {
         tex: '\\cos C = \\dfrac{a^{2} + b^{2} - c^{2}}{2ab}',
         note: 'Same law, rearranged — feed it three sides and it hands back the angle.',
@@ -151,6 +222,15 @@ export const PC_SLIDES_U12_14: SlideBank = {
         ],
         answer: 'C = 120^{\\circ}',
       },
+      art: (() => {
+        const [C, A, B]: Pt[] = [[150, 196], [350, 196], [90, 92.1]];
+        return art(
+          'A triangle with sides 3 and 5 meeting at a wide unknown angle, and the side 7 across from that angle',
+          polygon([A, B, C], INK, `${AMB}10`, 0) + line(...C, ...A, SKY, 4) + line(...C, ...B, SKY, 4) + line(...A, ...B, AMB, 4) + angleArc(C, A, B, 30, ROSE) +
+            text(172, 160, '?', { size: 20, fill: ROSE }) + text(250, 220, '5', { size: 20, fill: SKY }) + text(106, 156, '3', { size: 20, fill: SKY, anchor: 'end' }) + text(230, 128, '7', { size: 20, fill: AMB }),
+          'Drawn to scale. The corner facing 7 looks wide.',
+        );
+      })(),
     },
     {
       kind: 'example',
@@ -211,7 +291,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
       body: 'The boat sails 5 km, turns so the inside angle is 120°, then sails 16 km. How much shorter is the straight route home than the trip it actually sailed?',
       steps: {
         steps: [
-          { tex: '5 + 16 = 21', text: 'Add the two legs to find the distance the boat actually sailed. Both legs count, since it travelled along each one.' },
+          { tex: '5 + 16 = 21', text: 'Add the two legs to find the distance the boat actually sailed. Both legs count, since it traveled along each one.' },
           { tex: 'c^{2} = 361 \\;\\Rightarrow\\; c = 19', text: 'Reuse the Law of Cosines result from the boat example: c² = 25 + 256 + 80 = 361, so the straight route is 19 km.' },
           { tex: '21 - 19 = 2', text: 'Subtract the straight route from the sailed route. Saving is the longer total minus the shorter one.' },
           { tex: '2 \\text{ km saved}', text: 'Any side of a triangle is shorter than the other two added together, so the saving is always positive. It is small here because the path bends only a little: a straight path would be 180° inside.' },
@@ -222,7 +302,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'summary',
       head: 'Two tools, one toolbox',
-      body: 'Law of Sines needs a matching pair: a ÷ sin A = b ÷ sin B. Law of Cosines handles SAS and SSS: c² = a² + b² − 2ab cos C. When the corner is 90°, the correction vanishes and Pythagoras walks back in.',
+      body: 'Know a side and the angle facing it? Use the Law of Sines. Know two sides and the angle between them, or all three sides? Use the Law of Cosines. At 90° its correction is 0 and it becomes the Pythagorean theorem.',
       formula: {
         tex: '\\begin{gathered} \\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} \\\\ c^{2} = a^{2} + b^{2} - 2ab\\cos C \\end{gathered}',
         parts: [
@@ -237,14 +317,28 @@ export const PC_SLIDES_U12_14: SlideBank = {
       kind: 'objective',
       head: 'Sequences & series',
       body: 'Today you will find any term of a pattern without listing them all. Then you will ADD a whole list in one line. One trick from a famous story about a schoolboy does most of the work.',
-      art: flow([{ label: 'Same jump: arithmetic', color: SKY }, { label: 'Same multiplier: geometric', color: AMB }, { label: 'A series adds them up', color: EMR }], { title: 'Two patterns, one sum' }),
+      art: art(
+        'Two rows of boxes. 3, 7, 11, 15 with plus 4 on each step, and 2, 6, 18, 54 with times 3 on each step',
+        hops(66, ['3', '7', '11', '15'], '+4', SKY) + text(W / 2, 130, 'arithmetic: add the same', { size: 14, fill: SKY }) +
+          hops(186, ['2', '6', '18', '54'], '×3', AMB) + text(W / 2, 250, 'geometric: multiply by the same', { size: 14, fill: AMB }),
+        'Two kinds of pattern, two kinds of step.',
+      ),
     },
-    { kind: 'concept', head: 'A list with a rule', body: 'A SEQUENCE is an ordered list where a rule makes the next item. 3, 7, 11, 15 is a sequence. Order matters — the third term is the third one, always.',
-      why: 'A rule is what lets you skip ahead. If you know 3, 7, 11, 15 grows by 4 each time, you can find the 100th term without writing out the first 99. Without a rule it is just a list of numbers, and the next one could be anything.' },
+    { kind: 'concept', head: 'A list with a rule', body: 'A SEQUENCE is an ordered list where a rule makes the next item. 3, 7, 11, 15 is a sequence. Each number is called a term, and its place in the list matters.',
+      why: 'A rule is what lets you skip ahead. If you know 3, 7, 11, 15 grows by 4 each time, you can find the 100th term without writing out the first 99. Without a rule it is just a list of numbers, and the next one could be anything.',
+      art: art(
+        'Boxes holding 3, 7, 11 and 15 labeled term 1 to term 4, then a dashed box with a question mark for term 5',
+        ['3', '7', '11', '15', '?'].map((v, i) => {
+          const x = 14 + i * 76, col = i === 4 ? ROSE : SKY;
+          return `<rect x="${x}" y="92" width="64" height="58" rx="9" fill="${col}22" stroke="${col}" stroke-width="2.6"${i === 4 ? ' stroke-dasharray="6 4"' : ''}/>` + text(x + 32, 129, v, { size: 24, fill: col }) + text(x + 32, 174, `term ${i + 1}`, { size: 14 });
+        }).join(''),
+        'The rule here is add 4. So what is term 5?',
+      ),
+    },
     {
       kind: 'concept',
       head: 'Arithmetic: same jump every time',
-      body: 'ARITHMETIC sequences ADD the same amount d each step. The formula is term n = first + (n − 1) × d. Picture even hops along a number line, all exactly the same size.',
+      body: 'ARITHMETIC sequences ADD the same amount each step. To reach term 5 you take only 4 hops, because term 1 needs none. So term 5 is 3 + 4 × 4 = 19.',
       why: 'Start at the first term. After one hop you are at a₁ + d, after two hops at a₁ + 2d, and so on. The nth term has taken n − 1 hops because the first term took none. Check with 3, 7, 11: the third term is 3 + 2(4) = 11, which is two hops.',
       formula: {
         tex: 'a_n = a_1 + (n - 1)d',
@@ -255,20 +349,31 @@ export const PC_SLIDES_U12_14: SlideBank = {
           { sym: 'n - 1', means: 'how many jumps you actually take', tone: 'warn' },
         ],
       },
-      art: numberLine(3, 19, [
-          { at: 3, label: 'a₁', color: SKY },
-          { at: 7, label: 'a₂', color: AMB },
-          { at: 11, label: 'a₃', color: AMB },
-          { at: 15, label: 'a₄', color: AMB },
-          { at: 19, label: 'a₅', color: EMR },
-        ], { step: 4, title: 'each jump is +4', caption: 'Four hops from the first term to the fifth — hence n − 1.' }),
+      art: (() => {
+        const X = (i: number) => 40 + i * 80;
+        let b = line(20, 150, 380, 150, INK, 2.4);
+        [3, 7, 11, 15, 19].forEach((v, i) => {
+          const col = i === 0 ? SKY : i === 4 ? EMR : AMB;
+          b += dot(X(i), 150, 7, col) + text(X(i), 178, String(v), { size: 18, fill: col }) + text(X(i), 200, `term ${i + 1}`, { size: 13 });
+          if (i < 4) b += path(`M ${X(i)} 140 Q ${X(i) + 40} 78 ${X(i + 1)} 140`, ROSE, 2.6) + text(X(i) + 40, 96, '+4', { size: 16, fill: ROSE });
+        });
+        return art('A number line with dots at 3, 7, 11, 15 and 19, joined by four hops of plus 4', b + text(W / 2, 50, '5 terms, but only 4 hops', { size: 16, fill: ROSE }), 'The number of hops is always one less than the term number.');
+      })(),
     },
     {
       kind: 'concept',
       head: 'Geometric: same multiplier every time',
-      body: 'GEOMETRIC sequences MULTIPLY by the same factor r each step. The formula is term n = first × r^(n−1). If the gaps keep growing, stop subtracting and start dividing to find r.',
-      why: 'Multiplying works like hopping, just with times instead of plus. After one step you have a₁r, after two steps a₁r², so the nth term has been multiplied n − 1 times. Check with 2, 6, 18: the third term is 2 · 3² = 18. Repeated multiplying grows faster than repeated adding, which is why the curve bends upward.',
-      art: funcGraph([{ f: (x) => 2 * Math.pow(3, x - 1), label: '2, 6, 18, 54' }], { range: { x: [0, 5], y: [0, 60] }, points: [{ x: 1, y: 2 }, { x: 2, y: 6 }, { x: 3, y: 18 }, { x: 4, y: 54 }], xLabel: 'term', yLabel: 'value', title: 'Tripling curves upward fast', caption: 'A constant multiplier bends the dots into a curve that keeps getting steeper.' }),
+      body: 'GEOMETRIC sequences MULTIPLY by the same number r each step. Here r is 3. To find r in any list, divide a term by the one before it: 18 ÷ 6 = 3.',
+      why: 'Multiplying works like hopping, just with times instead of plus. The first term has not been multiplied at all, the second once, the third twice. So term n has been multiplied n − 1 times. Check with 2, 6, 18: the third term is 2 · 3² = 18.',
+      art: (() => {
+        const ax = axes({ x: [0, 4.6], y: [0, 60] }, { ticks: { x: [1, 2, 3, 4], y: [20, 40, 60] }, grid: true, pad: 26, xLabel: 'term' });
+        let b = ax.body + ax.curve((x) => (x < 1 || x > 4 ? NaN : 2 * Math.pow(3, x - 1)), AMB, 2.4, '5 5');
+        [2, 6, 18, 54].forEach((v, i) => {
+          b += dot(ax.X(i + 1), ax.Y(v), 6.5, EMR) + text(ax.X(i + 1) - 10, ax.Y(v) - 9, String(v), { size: 17, fill: EMR, anchor: 'end' });
+        });
+        b += text(ax.X(1.75), ax.Y(46), '×3 each step', { size: 16, fill: ROSE });
+        return art('Dots at 2, 6, 18 and 54 for terms 1 to 4, rising faster and faster', b, 'The multiplier stays the same, so the gaps keep growing.');
+      })(),
       formula: {
         tex: 'a_n = a_1 \\cdot r^{\\,n-1}',
         note: 'Same shape as the arithmetic rule, but the jumps are multiplications.',
@@ -281,7 +386,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'concept',
       head: 'A series is the SUM',
-      body: 'A sequence is the list; a SERIES is the total when you add the list up. Adding one at a time works but is slow. For arithmetic lists you can PAIR THE ENDS and finish in one line. Geometric lists have a one-line rule of their own.',
+      body: 'A sequence is the list. A SERIES is what you get when you add it up. For an arithmetic list, PAIR THE ENDS: 3 + 15 and 7 + 11 are both 18, so the total is 2 × 18 = 36.',
       formula: {
         tex: 'S_n = a_1 \\cdot \\dfrac{r^{n} - 1}{r - 1}',
         note: 'The geometric rule, for r not equal to 1. Try 2 + 4 + 8: it gives 2 × (8 − 1) ÷ (2 − 1) = 14.',
@@ -291,8 +396,18 @@ export const PC_SLIDES_U12_14: SlideBank = {
           { sym: 'n', means: 'how many terms you are adding', tone: 'warn' },
         ],
       },
-      why: 'In an arithmetic list, the first and last terms, the second and second-last, and so on all have the same total, because one end goes up by d exactly as the other goes down by d. Equal pair totals mean a long addition collapses into one multiplication: the number of pairs times the pair total. For a geometric list, multiply the sum by r and subtract: doubling 2 + 4 + 8 gives 4 + 8 + 16, and taking away the original leaves only 16 − 2 = 14.',
-      art: tape([{ label: 'terms', boxes: 5, each: '+', color: SKY }, { label: 'the sum', boxes: 1, each: 'S', color: EMR }], { total: 'a series is one number, not a list', title: 'Sequence lists, series totals', caption: 'The sequence is the row of terms. The series is what you get when you add them all up.' }),
+      why: 'Move in from both ends of an arithmetic list. One number goes up by 4 as the other goes down by 4, so every pair has the same total. A geometric list needs a different trick. Double 2 + 4 + 8 to get 4 + 8 + 16. Take away the original and only 16 − 2 = 14 is left.',
+      art: (() => {
+        const X = (i: number) => 56 + i * 96;
+        let b = path(`M ${X(0)} 104 Q 200 -8 ${X(3)} 104`, AMB, 2.8) + path(`M ${X(1)} 104 Q 200 62 ${X(2)} 104`, SKY, 2.8);
+        b += text(200, 38, '3 + 15 = 18', { size: 15, fill: AMB }) + text(200, 76, '7 + 11 = 18', { size: 15, fill: SKY });
+        ['3', '7', '11', '15'].forEach((v, i) => {
+          const col = i === 0 || i === 3 ? AMB : SKY;
+          b += rect(X(i) - 28, 110, 56, 48, col, `${col}22`, 2.6, 9) + text(X(i), 142, v, { size: 22, fill: col });
+          if (i < 3) b += text(X(i) + 48, 141, '+', { size: 20 });
+        });
+        return art('The terms 3, 7, 11 and 15 added together, with arcs pairing 3 with 15 and 7 with 11, each pair making 18', b + text(200, 206, '2 pairs × 18 = 36', { size: 20, fill: EMR }), 'Pair the ends and the long sum becomes one multiplication.');
+      })(),
       compare: {
         cols: [
           { title: 'Sequence', tex: '3,\\ 7,\\ 11,\\ 15', lines: ['A list', 'Commas between'], tone: 'accent' },
@@ -331,7 +446,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     },
     {
       kind: 'example',
-      head: 'Seats in the theatre',
+      head: 'Seats in the theater',
       body: 'Row 1 has 12 seats and each row adds 3 more. How many seats are in row 20? Decide what kind of sequence this is, and how many jumps row 20 needs.',
       steps: {
         steps: [
@@ -351,14 +466,14 @@ export const PC_SLIDES_U12_14: SlideBank = {
         tex: 'S_n = \\dfrac{n(a_1 + a_n)}{2}',
         note: 'Pair the first with the last, the second with the second-last — every pair has the same total.',
       },
-      art: numberLine(1, 10, [
-          { at: 1, label: '1', color: SKY },
-          { at: 10, label: '10', color: SKY },
-          { at: 2, label: '2', color: AMB },
-          { at: 9, label: '9', color: AMB },
-          { at: 5, label: '5', color: EMR },
-          { at: 6, label: '6', color: EMR },
-        ], { step: 1, title: 'a short list, 1 to 10: every pair makes 11', caption: 'Fold the list in half: 1 meets 10, 2 meets 9, and 5 meets 6. Five pairs of 11 make 55.' }),
+      art: (() => {
+        const X = (n: number) => 20 + n * 32.7;
+        const cols = [AMB, SKY, EMR, VIO, ROSE];
+        let b = text(W / 2, 24, 'try a short list first: 1 to 10', { size: 15, fill: VIO });
+        for (let n = 1; n <= 10; n++) b += text(X(n), 186, String(n), { size: 18, fill: cols[Math.min(n, 11 - n) - 1] });
+        for (let n = 1; n <= 5; n++) b += path(`M ${X(n).toFixed(1)} 166 Q 200 ${-66 + n * 44} ${X(11 - n).toFixed(1)} 166`, cols[n - 1], 2.6);
+        return art('The numbers 1 to 10 in a row with arcs joining 1 to 10, 2 to 9, 3 to 8, 4 to 7 and 5 to 6', b + text(W / 2, 230, 'every arc adds to 11: 5 × 11 = 55', { size: 16 }), 'Each arc pairs one number from the front with one from the back.');
+      })(),
       steps: {
         steps: [
           { tex: '1 + 100 = 2 + 99 = 3 + 98 = 101', text: 'Pair the first number with the last, the second with the second-last, and so on. Every pair totals 101, because one number goes up by 1 exactly as the other goes down by 1.' },
@@ -401,7 +516,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: build it from a table',
-      body: 'For the theatre, do not memorize a formula. Build a small table of the first few rows, spot the pattern, then leap to row 20.',
+      body: 'For the theater, do not memorize a formula. Build a small table of the first few rows, spot the pattern, then leap to row 20.',
       table: {
         head: ['n', 'jumps taken', 'term'],
         rows: [['1', '0', '12'], ['2', '1', '15'], ['3', '2', '18'], ['4', '3', '21']],
@@ -422,7 +537,15 @@ export const PC_SLIDES_U12_14: SlideBank = {
       kind: 'example',
       head: 'Another way: two pyramids make a rectangle',
       body: 'Build a second can pyramid, flip it upside down, and push it against the first. How many cans are in the rectangle, and what does that say about one pyramid?',
-      art: areaModel([{ label: 'n terms', w: 3 }], [{ label: 'two copies', h: 1 }], [['n(n + 1)']], { title: 'Two triangles form a rectangle', total: 'so one triangle is n(n + 1) ÷ 2', caption: 'Stack the pyramid beside an upside-down copy and you get a clean rectangle you can just multiply.' }),
+      art: (() => {
+        const u = 38;
+        let b = text(W / 2, 28, 'a small one: 4 rows', { size: 15, fill: VIO });
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+          const mine = c <= r;
+          b += circle(124 + c * u, 62 + r * u, 15, mine ? AMB : SKY, `${mine ? AMB : SKY}33`, 2.4);
+        }
+        return art('A rectangle of 4 rows and 5 columns of cans. Rows of 1, 2, 3 and 4 amber cans form one pyramid and the blue cans form the same pyramid upside down', b + text(W / 2, 222, '4 × 5 = 20 cans, so each pyramid has 10', { size: 15 }), 'Amber is one pyramid. Blue is the same pyramid turned over.');
+      })(),
       steps: {
         steps: [
           { tex: '20 + 1 = 21', text: 'Look at one row of the joined shape: the bottom row of 20 meets the flipped top row of 1. Every other row also totals 21, because one pyramid gains a can as the other loses one.' },
@@ -436,7 +559,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'protip',
       head: 'Subtract first, then divide',
-      body: 'Not sure which kind of sequence you have? Subtract neighbouring terms. If the differences match, it is arithmetic. If they do not, divide neighbouring terms instead and look for a matching ratio. Then count jumps carefully: term 10 of "start at 5, add 4" is 5 + 9(4) = 41.',
+      body: 'Not sure which kind of sequence you have? Subtract neighboring terms. If the differences match, it is arithmetic. If they do not, divide neighboring terms instead and look for a matching ratio. Then count jumps carefully: term 10 of "start at 5, add 4" is 5 + 9(4) = 41.',
       compare: {
         cols: [
           { title: 'Subtract works', tex: '7 - 3 = 4', lines: ['Same each time?', 'Arithmetic'], tone: 'accent' },
@@ -448,11 +571,11 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: the (n − 1), not n',
-      body: 'Term 10 of "start at 5, add 4" is NOT 5 + 10(4) = 45. The first term has taken zero jumps, so term 10 has taken only nine: 5 + 9(4) = 41. Most off-by-one errors in this unit come from this one spot.',
+      body: 'Term 10 of "start at 5, add 4" is NOT 5 + 10(4) = 45. The first term has taken zero jumps, so term 10 has taken only nine: 5 + 9(4) = 41. That is why the rule has n − 1 in it.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: 'a_n = a_1 + nd', lines: ['Overshoots by one jump', 'a₁ comes out wrong'], tone: 'bad' },
-          { title: 'Right', tex: 'a_n = a_1 + (n-1)d', lines: ['First term needs no jump', 'Check with n = 1'], tone: 'ok' },
+          { title: 'Wrong', tex: 'a_1 + nd', lines: ['Overshoots by one jump', 'a₁ comes out wrong'], tone: 'bad' },
+          { title: 'Right', tex: 'a_1 + (n-1)d', lines: ['First term needs no jump', 'Check with n = 1'], tone: 'ok' },
         ],
         note: 'Always test your rule on n = 1. It must give back the first term exactly.',
       },
@@ -475,7 +598,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'summary',
       head: 'List it, jump to it, add it',
-      body: 'Arithmetic adds d: term n = first + (n − 1)d. Geometric multiplies by r: term n = first × r^(n−1). To add an arithmetic list, pair the ends: n × (first + last) ÷ 2. And a shrinking geometric list can add up to a finite number — which is a limit in disguise.',
+      body: 'Arithmetic lists add d each step. Geometric lists multiply by r. Term n is always n − 1 steps from the first one. To add up an arithmetic list, pair the ends: number of pairs times the pair total.',
       formula: {
         tex: '\\begin{gathered} a_n = a_1 + (n-1)d \\\\ a_n = a_1 r^{\\,n-1} \\\\ S_n = \\tfrac{n(a_1 + a_n)}{2} \\end{gathered}',
         parts: [
@@ -490,13 +613,24 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'objective',
       head: 'Limits & rate of change',
-      body: 'Today you will ask a brand-new kind of question: where is this heading? Then you will squeeze two points together until they point at one instant. This is the last stop before calculus.',
-      art: flow([{ label: 'Where is the curve heading?', color: SKY }, { label: 'Smooth means substitute', color: AMB }, { label: '0 ÷ 0 means cancel first', color: EMR }], { title: 'What a limit asks' }),
+      body: 'Today you will ask a brand-new kind of question: where is this heading? Then you will slide two points on a curve together to find how fast it is changing at one instant.',
+      art: (() => {
+        const ax = axes({ x: [0, 3.4], y: [0, 10] }, { pad: 24 });
+        const g = (x: number) => x * x;
+        const sec = (x2: number, col: string, dash?: string) => {
+          const m = (g(x2) - 1) / (x2 - 1), end = x2 + 0.12;
+          return line(ax.X(0.75), ax.Y(1 - 0.25 * m), ax.X(end), ax.Y(1 + m * (end - 1)), col, 2.6, dash) + dot(ax.X(x2), ax.Y(g(x2)), 5.5, col);
+        };
+        let b = ax.body + ax.curve(g, AMB, 3) + sec(3, SKY) + sec(2.3, VIO) + sec(1.6, ROSE);
+        b += arrow(ax.X(3) + 12, ax.Y(8.2), ax.X(1.75) + 14, ax.Y(2.7), INK, 2) + text(ax.X(2.75), ax.Y(4), 'slide it', { size: 15, anchor: 'start' });
+        b += dot(ax.X(1), ax.Y(1), 6.5, EMR) + text(ax.X(1), ax.Y(1) - 40, 'fixed point', { size: 14, fill: EMR, anchor: 'end' }) + arrow(ax.X(0.8), ax.Y(1) - 34, ax.X(0.96), ax.Y(1) - 10, EMR, 1.8);
+        return art('A curve with one fixed point and three lines from it to points that slide closer and closer', b, 'Slide the second point closer. Where is the line heading?');
+      })(),
     },
     {
       kind: 'concept',
       head: 'A limit asks "where is this heading?"',
-      body: 'A LIMIT is the value a function approaches as the input creeps toward some number. It does not care whether the function ever LANDS there. Heading toward and arriving at are two different questions.',
+      body: 'A LIMIT is the value a function approaches as the input creeps toward some number. It does not matter whether the function ever LANDS there. Here the point at x = 3 is missing, but the limit is still 6.',
       why: 'Picture walking toward a door and asking where your feet are heading, not whether you step through. For a function that equals x + 3 everywhere except a hole at x = 3, the inputs 2.9, 2.99 and 2.999 give 5.9, 5.99 and 5.999. The outputs close in on 6 whether or not x = 3 itself is allowed.',
       formula: {
         tex: '\\lim_{x \\to a} f(x) = L',
@@ -512,18 +646,25 @@ export const PC_SLIDES_U12_14: SlideBank = {
         b += line(ax.X(3), ax.Y(0), ax.X(3), ax.Y(6), SKY, 2, '5 4');
         b += line(ax.X(0), ax.Y(6), ax.X(3), ax.Y(6), SKY, 2, '5 4');
         b += `<circle cx="${ax.X(3)}" cy="${ax.Y(6)}" r="5" fill="none" stroke="${EMR}" stroke-width="2.4"/>`;
-        b += text(ax.X(1.7), ax.Y(7.8), 'heading for 6', { size: 12, fill: EMR });
-        b += text(ax.X(3), ax.Y(0.9), 'x → 3', { size: 12, fill: SKY });
+        b += arrow(ax.X(1.7), ax.Y(5.35), ax.X(2.62), ax.Y(6.27), ROSE, 2.6) + arrow(ax.X(4.5), ax.Y(6.85), ax.X(3.45), ax.Y(5.8), ROSE, 2.6);
+        b += text(ax.X(0.15), ax.Y(6.35), 'output heads for 6', { size: 14, fill: EMR, anchor: 'start' });
+        b += text(ax.X(3.12), ax.Y(1.2), 'x heads for 3', { size: 14, fill: SKY, anchor: 'start' });
         return art('A straight line with an open circle at the point above x equals 3, showing the value it heads toward', b,
-          'The open circle says the point is missing — the limit is where it WOULD be.');
+          'The point at x = 3 is missing. Both sides still head for 6.');
       })(),
     },
     {
       kind: 'concept',
       head: 'Smooth means just substitute',
-      body: 'If the rule has no holes and no jumps nearby, walk right in and plug the number in. For 3x + 1 as x → 2, the answer is simply 3(2) + 1 = 7. Most limits really are that easy.',
+      body: 'If the graph has no hole and no jump at that x, just plug the number in. As x heads for 2, 3x + 1 heads for 3(2) + 1 = 7. Most limits are that easy.',
       why: 'If the graph has no break at a point, nearby inputs give nearby outputs, so the outputs heading for the answer must land exactly on the value there. Nothing can hide in a gap that is not there. Check with 3x + 1: at x = 1.99 and 2.01 the outputs are 6.97 and 7.03, both close to 3(2) + 1 = 7.',
-      art: funcGraph([{ f: (x) => x * x, label: 'y = x²' }], { range: { x: [-3, 4], y: [-2, 10] }, points: [{ x: 2, y: 4, label: 'just plug in 2' }], title: 'No holes, no jumps, no drama', caption: 'When the curve is unbroken at that x, the limit is simply the value there.' }),
+      art: (() => {
+        const ax = axes({ x: [0, 4], y: [0, 13] }, { ticks: { x: [1, 2, 3], y: [1, 4, 7, 10] }, grid: true, pad: 26 });
+        let b = ax.body + ax.curve((x) => 3 * x + 1, AMB, 3);
+        b += line(ax.X(2), ax.Y(0), ax.X(2), ax.Y(7), SKY, 2.2, '5 4') + line(ax.X(2), ax.Y(7), ax.X(0), ax.Y(7), SKY, 2.2, '5 4') + dot(ax.X(2), ax.Y(7), 6.5, EMR);
+        b += text(ax.X(2.15), ax.Y(6), '(2, 7) is on the line', { size: 14, fill: EMR, anchor: 'start' }) + text(ax.X(2.95), ax.Y(11.4), 'y = 3x + 1', { size: 15, fill: AMB, anchor: 'end' });
+        return art('The unbroken line y = 3x + 1 with a solid dot at (2, 7)', b, 'No gap here, so the limit is just the value: 7.');
+      })(),
       compare: {
         cols: [
           { title: 'No break there', tex: '\\lim_{x \\to 2}(3x + 1)', lines: ['Just put 2 in', 'Answer is 7'], tone: 'ok' },
@@ -534,22 +675,28 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'concept',
       head: '0 ÷ 0 is a signal, not an answer',
-      body: 'When substituting gives 0 ÷ 0, the problem is not broken. In a fraction of polynomials, it is telling you a factor cancels. Factor the top, cancel the shared piece, and substitute again. What you found is a HOLE in the graph.',
-      why: 'The fraction 0 ÷ 0 could mean anything, because 0 = 0 × any number. Both parts vanish at x = 3 only because both contain the factor (x − 3). For every x near 3 but not equal to 3, that factor divides to 1, so the fraction equals the simpler x + 3, which you can evaluate at 3.',
-      art: funcGraph([{ f: (x) => x + 3, label: '(x² − 9) ÷ (x − 3)' }], { range: { x: [-1, 6], y: [0, 10] }, points: [{ x: 3, y: 6, label: 'limit is 6', hollow: true, color: ROSE }], title: 'Cancel the factor and the answer appears', caption: 'The point at x = 3 is missing, but the curve either side heads straight for 6.' }),
+      body: 'Put x = 3 into (x² − 9) ÷ (x − 3) and you get 0 ÷ 0. That means top and bottom share a factor. Cancel it, then substitute again. On the graph it is a HOLE.',
+      why: 'Every number times 0 gives 0, so 0 ÷ 0 could be anything and tells you nothing by itself. Top and bottom are both 0 at x = 3 only because both contain the factor (x − 3). For every x near 3 but not equal to 3, that factor divides to 1, so the fraction equals the simpler x + 3, which you can evaluate at 3.',
+      art: (() => {
+        const ax = axes({ x: [0, 6], y: [0, 10] }, { ticks: { x: [1, 2, 3, 4, 5], y: [3, 6, 9] }, grid: true, pad: 34 });
+        let b = text(W / 2, 20, 'y = (x² − 9) ÷ (x − 3)', { size: 15, fill: AMB }) + ax.body + ax.curve((x) => (Math.abs(x - 3) < 0.09 ? NaN : x + 3), AMB, 3) + circle(ax.X(3), ax.Y(6), 6, ROSE, 'none', 2.8);
+        b += text(ax.X(3.2), ax.Y(4.9), 'hole at (3, 6)', { size: 15, fill: ROSE, anchor: 'start' });
+        return art('The line y = x + 3 with a hole at the point (3, 6)', b, 'It is the line y = x + 3 with one point missing.');
+      })(),
       steps: {
         steps: [
-          { tex: '\\dfrac{0}{0}', text: 'This is not a number. It is the problem telling you that top and bottom both vanish for the same reason, so more work is needed.' },
-          { tex: '\\text{factor and cancel}', text: 'The zero on top and the zero underneath come from a shared factor, so factor both and cancel it, which removes the zero from each.' },
-          { tex: '\\text{then substitute}', text: 'Once the shared factor is cancelled, the expression is smooth near the target, so you can walk straight in and substitute the number.' },
+          { tex: '\\dfrac{3^{2} - 9}{3 - 3} = \\dfrac{0}{0}', text: 'Try x = 3. This is not a number. Top and bottom are both 0 for the same reason, so there is more work to do.' },
+          { tex: '\\dfrac{(x-3)(x+3)}{x-3} = x + 3', text: 'The shared factor (x − 3) makes both zeros. Near 3 it is not zero, so you may cancel it.' },
+          { tex: '3 + 3 = 6', text: 'What is left has no break, so put x = 3 in. The limit is 6.' },
         ],
+        answer: '6',
       },
     },
     {
       kind: 'concept',
       head: 'Average rate, then the instant',
-      body: 'AVERAGE RATE OF CHANGE is rise ÷ run between two points — a car\'s trip summary. Slide the two points together and the average points at the INSTANT rate, the speedometer reading right now. Zoom in far enough and any smooth curve looks like a straight line.',
-      why: 'A line through two points has slope rise over run. As the second point slides toward the first, that line pivots and settles onto the line that just touches the curve at one point, and its slope is the instant rate. For y = x² the average from 3 to 3 + h is 6 + h, which heads for 6 as h shrinks.',
+      body: 'AVERAGE RATE is rise over run between two points, like the average speed of a whole trip. Slide the points together and it becomes the INSTANT rate, like the speedometer reading right now.',
+      why: 'A line through two points has slope rise over run. As the second point slides toward the first, that line pivots and settles onto the line that just touches the curve at one point, and its slope is the instant rate. Zoom in close enough on a smooth curve and it looks just like that line.',
       formula: {
         tex: '\\dfrac{f(b) - f(a)}{b - a}',
         note: 'Rise over run between two points. Shrink the gap and it becomes the speed at one instant.',
@@ -557,15 +704,13 @@ export const PC_SLIDES_U12_14: SlideBank = {
       art: (() => {
         const ax = axes({ x: [0, 4.2], y: [0, 9] }, { ticks: { x: [1, 2, 3, 4], y: [2, 4, 6, 8] }, grid: true, pad: 30 });
         let b = ax.body + ax.curve((x) => 0.55 * x * x, AMB, 2.8);
-        b += line(ax.X(1), ax.Y(0.55), ax.X(3.6), ax.Y(7.13), SKY, 2.4);
-        b += dot(ax.X(1), ax.Y(0.55), 4.5, SKY) + dot(ax.X(3.6), ax.Y(7.13), 4.5, SKY);
-        // a true tangent at x = 1.2: slope 1.1x, so 1.32 there
-        b += line(ax.X(0.6), ax.Y(0), ax.X(2.6), ax.Y(2.64), EMR, 2.4, '5 4');
-        b += dot(ax.X(1.2), ax.Y(0.792), 4.5, EMR);
-        b += text(ax.X(3.15), ax.Y(4.2), 'average', { size: 12, fill: SKY });
-        b += text(ax.X(1.1), ax.Y(3.1), 'instant', { size: 12, fill: EMR });
+        b += line(ax.X(1), ax.Y(0.55), ax.X(3.6), ax.Y(7.13), SKY, 3) + dot(ax.X(3.6), ax.Y(7.13), 6, SKY);
+        // the true tangent at x = 1: slope 1.1
+        b += line(ax.X(0.5), ax.Y(0), ax.X(3), ax.Y(2.75), EMR, 3, '6 4') + dot(ax.X(1), ax.Y(0.55), 6, EMR);
+        b += text(ax.X(2.2), ax.Y(4.6), 'average: two points', { size: 14, fill: SKY, anchor: 'end' });
+        b += text(ax.X(2.3), ax.Y(0.75), 'instant: one point', { size: 14, fill: EMR, anchor: 'start' });
         return art('A curve with a straight line joining two of its points and a dashed line touching it at one point', b,
-          'The solid line is the average between two points; slide them together and you get the dashed one.');
+          'Slide the top point down to the other one and the solid line turns into the dashed one.');
       })(),
     },
     {
@@ -633,14 +778,14 @@ export const PC_SLIDES_U12_14: SlideBank = {
         head: ['x', '(x² − 9) ÷ (x − 3)'],
         rows: [['2.9', '5.9'], ['2.99', '5.99'], ['3', 'undefined'], ['3.01', '6.01'], ['3.1', '6.1']],
         mark: 2,
-        note: 'The value AT 3 does not exist, but both sides are clearly heading for 6.',
+        note: 'There is no value at 3 itself, but both sides are heading for 6.',
       },
       steps: {
         steps: [
           { tex: '\\dfrac{x^{2} - 9}{x - 3}', text: 'The average rate from 3 to x is rise over run. The rise is x² − 3² = x² − 9 and the run is x − 3.' },
           { tex: '\\dfrac{3.1^{2} - 9}{0.1} = \\dfrac{0.61}{0.1} = 6.1', text: 'Try x = 3.1. Since 3.1² = 9.61, the rise is 0.61 over a run of 0.1, which is 6.1.' },
           { tex: '\\dfrac{0.0601}{0.01} = 6.01, \\quad \\dfrac{0.006001}{0.001} = 6.001', text: 'Repeat with 3.01 (3.01² = 9.0601) and 3.001 (3.001² = 9.006001). The extra bits after the 6 shrink by a factor of ten each time.' },
-          { tex: '5.9,\\ 5.99 \\;\\nearrow\\; 6 \\;\\swarrow\\; 6.01,\\ 6.1', text: 'Check from below as well. The table shows both sides heading for 6, even though the value AT 3 does not exist.' },
+          { tex: '5.9,\\ 5.99 \\;\\rightarrow\\; 6 \\;\\leftarrow\\; 6.01,\\ 6.1', text: 'Check from below as well. The table shows both sides heading for 6, even though there is no value at 3 itself.' },
         ],
         answer: '6',
       },
@@ -690,7 +835,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: 0 ÷ 0 does not mean zero',
-      body: 'Getting 0 ÷ 0 does not mean the limit is 0, and it does not mean there is no answer. It means the top and bottom share a factor that still needs cancelling. Factor, cancel, then substitute again.',
+      body: 'Getting 0 ÷ 0 does not mean the limit is 0, and it does not mean there is no answer. It means the work is not done. In a fraction of polynomials, the top and bottom share a factor. Cancel it, then substitute again.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\tfrac{0}{0} = 0', lines: ['Treats it as an answer', 'Stops too early'], tone: 'bad' },
@@ -728,7 +873,7 @@ export const PC_SLIDES_U12_14: SlideBank = {
     {
       kind: 'summary',
       head: 'You are standing in the doorway',
-      body: 'A limit asks where a function is heading, even if it never lands. 0 ÷ 0 means factor and cancel to find the hole. Squeeze two points together and the average slope becomes the instant slope — and that single squeeze is the whole idea calculus is built on. You just walked to the doorway. Push it open.',
+      body: 'A limit asks where a function is heading, even if it never lands. If you get 0 ÷ 0, cancel the shared factor and try again. Slide two points together and the average slope becomes the instant slope. That one idea is where calculus begins.',
       formula: {
         tex: '\\lim_{h \\to 0}\\dfrac{f(a+h) - f(a)}{h}',
         parts: [

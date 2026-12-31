@@ -1,9 +1,10 @@
 import type { SlideArt, SlideBank } from './types';
 import {
   AMB, EMR, INK, ROSE, SKY, VIO, W,
-  areaModel, art, bars, dotPlot, doubleLine, fades, flow, fractionBar, line, numberLine, plotGrid,
-  prism, rect, tape, text, triangle,
+  areaModel, art, bars, doubleLine, fades, flow, line, numberLine, plotGrid,
+  polygon, rect, rightMark, tape, text,
 } from '../slideArt';
+import { cubeBox, jumps, placeChart, shareOut, takeParts, walkTo, wholesCut, xPlot } from './f5';
 
 // 5.F — Grade-5 Foundations decks, units 7-16. Same shape as units 1-6: a big
 // idea, three key ideas, a ladder of worked examples with an "Another way",
@@ -24,28 +25,120 @@ function hundredthsGrid(cols: number, rows: number, label: string): SlideArt {
   return art(`A 10 by 10 grid of hundredths with a ${cols} by ${rows} block shaded`, b, 'Each small square is one hundredth of the whole grid.');
 }
 
+/** 7 − 0.4: six wholes stay whole, the seventh is cut into tenths and loses four. */
+function sevenMinusFourTenths(): SlideArt {
+  let b = text(W / 2, 26, '7 − 0.4: cut one whole into tenths', { size: 13, fill: VIO });
+  for (let i = 0; i < 7; i++) {
+    const last = i === 6, x = 22 + i * 51;
+    b += fades(rect(x, 44, 46, 46, last ? AMB : SKY, last ? 'none' : `${SKY}55`, 2.4, 4), 0.06 * i) + text(x + 23, 73, '1', { size: 18 });
+  }
+  b += text(22, 110, '6 wholes stay', { size: 14, fill: SKY, anchor: 'start' });
+  b += line(330, 92, 22, 136, AMB, 1.6, '4 4', 0.8) + line(374, 92, 378, 136, AMB, 1.6, '4 4', 0.8);
+  for (let k = 0; k < 10; k++) {
+    const x = 22 + k * 35.6, gone = k >= 6;
+    b += fades(rect(x, 138, 35.6, 40, gone ? ROSE : AMB, gone ? 'none' : `${AMB}66`, 2, 0), 0.3 + 0.04 * k);
+    if (gone) b += line(x + 8, 148, x + 27.6, 168, ROSE, 2.6) + line(x + 27.6, 148, x + 8, 168, ROSE, 2.6);
+  }
+  b += text(129, 198, '6 tenths stay', { size: 14, fill: AMB }) + text(307, 198, 'take away 4 tenths', { size: 14, fill: ROSE });
+  b += text(W / 2, 234, '6 + 0.6 = 6.6', { size: 18 });
+  return art('Seven wholes, with the last one cut into 10 tenths. Four of the tenths are crossed out, leaving 6 wholes and 6 tenths', b, 'So 7.0 − 0.4 = 6.6.');
+}
+
+/** One copy of 245 + 17 above three copies of it. */
+function threeCopies(): SlideArt {
+  const bw = 112, x0 = 32;
+  let b = text(W / 2, 26, 'three copies of the same sum', { size: 13, fill: VIO });
+  const row = (y: number, n: number, col: string, name: string) => {
+    let o = text(x0, y - 10, name, { size: 15, fill: col, anchor: 'start' });
+    for (let i = 0; i < n; i++) o += fades(rect(x0 + i * bw, y, bw - 4, 46, col, `${col}44`, 2.4, 5), 0.1 * i) + text(x0 + (i + 0.5) * bw - 2, y + 29, '245 + 17', { size: 16 });
+    return o;
+  };
+  b += row(68, 1, SKY, '245 + 17') + row(158, 3, AMB, '3 × (245 + 17)');
+  b += text(W / 2, 232, '3 times as long', { size: 15, fill: AMB });
+  return art('One bar labeled 245 + 17 above a bar made of three of the same piece', b, 'The bottom bar is three of the top bar. No adding needed.');
+}
+
+/** Savings week by week, with the amount written on every bar. */
+function savingsBars(): SlideArt {
+  const base = 206, k = 5.6;
+  let b = text(W / 2, 24, 'Leo always has double', { size: 13, fill: VIO }) + line(26, base, W - 26, base, INK, 1.8);
+  b += rect(34, 42, 13, 13, SKY, `${SKY}66`, 2, 2) + text(54, 54, 'Maya: +$3 a week', { size: 13, fill: SKY, anchor: 'start' });
+  b += rect(34, 64, 13, 13, AMB, `${AMB}66`, 2, 2) + text(54, 76, 'Leo: +$6 a week', { size: 13, fill: AMB, anchor: 'start' });
+  for (let w = 1; w <= 4; w++) {
+    const x = 40 + (w - 1) * 86;
+    b += fades(rect(x, base - 3 * w * k, 32, 3 * w * k, SKY, `${SKY}55`, 2, 2) + rect(x + 36, base - 6 * w * k, 32, 6 * w * k, AMB, `${AMB}55`, 2, 2), 0.1 * w);
+    b += text(x + 16, base - 3 * w * k - 6, `$${3 * w}`, { size: 13, fill: SKY }) + text(x + 52, base - 6 * w * k - 6, `$${6 * w}`, { size: 13, fill: AMB });
+    b += text(x + 34, base + 20, `week ${w}`, { size: 13 });
+  }
+  return art('Bars for four weeks: Maya has $3, $6, $9 and $12 while Leo has $6, $12, $18 and $24', b, 'Every week, Leo\'s bar is twice as tall as Maya\'s.');
+}
+
+/** Six triangles: three sorted by angle, three sorted by side. */
+function triangleKinds(): SlideArt {
+  const tick = (a: [number, number], c: [number, number]) => {
+    const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2, L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const nx = (-(c[1] - a[1]) / L) * 6, ny = ((c[0] - a[0]) / L) * 6;
+    return line(mx - nx, my - ny, mx + nx, my + ny, ROSE, 2.6);
+  };
+  const cell = (cx: number, y: number, pts: [number, number][], col: string, name: string, sub: string, eq: [number, number][] = []) => {
+    const wide = Math.max(...pts.map((p) => p[0]));
+    const P = pts.map(([px, py]) => [cx - wide / 2 + px, y + py] as [number, number]);
+    let o = polygon(P, col, `${col}33`, 2.6);
+    for (const [i, j] of eq) o += tick(P[i], P[j]);
+    if (name === 'right') o += rightMark(P[0][0], P[0][1], 0, 90, 11);
+    return o + text(cx, y + 76, name, { size: 14, fill: col }) + text(cx, y + 92, sub, { size: 12 });
+  };
+  let b = text(W / 2, 18, 'by angles', { size: 14, fill: SKY }) + text(W / 2, 140, 'by sides (red marks show equal sides)', { size: 14, fill: EMR });
+  b += cell(70, 26, [[0, 60], [72, 60], [0, 4]], SKY, 'right', 'one 90° angle');
+  b += cell(200, 26, [[0, 60], [80, 60], [36, 0]], SKY, 'acute', 'all under 90°');
+  b += cell(330, 26, [[0, 60], [54, 60], [96, 8]], SKY, 'obtuse', 'one over 90°');
+  b += cell(70, 150, [[0, 60], [70, 60], [35, 0]], EMR, 'equilateral', '3 equal sides', [[0, 1], [1, 2], [2, 0]]);
+  b += cell(200, 150, [[0, 60], [50, 60], [25, 0]], EMR, 'isosceles', '2 equal sides', [[1, 2], [2, 0]]);
+  b += cell(330, 150, [[0, 60], [90, 60], [30, 15]], EMR, 'scalene', 'none equal');
+  return art('Six triangles: right, acute and obtuse, sorted by angle, then equilateral, isosceles and scalene, sorted by side', b);
+}
+
+/** The family tree of four-sided shapes, each beside a small picture. */
+function shapeTree(): SlideArt {
+  const node = (cx: number, cy: number, name: string, col: string, pts: [number, number][]) =>
+    rect(cx - 66, cy - 17, 132, 34, col, `${col}22`, 2.2, 8) +
+    polygon(pts.map(([px, py]) => [cx - 60 + px, cy - 9 + py] as [number, number]), INK, `${col}66`, 1.8) +
+    text(cx + 14, cy + 5, name, { size: 12.5 });
+  let b = text(W / 2, 20, 'follow the lines up: each shape is one of those too', { size: 13, fill: VIO });
+  b += line(200, 65, 78, 91, INK, 2) + line(200, 65, 262, 91, INK, 2) + line(262, 125, 186, 151, INK, 2) + line(262, 125, 330, 151, INK, 2);
+  b += line(186, 185, 258, 211, INK, 2) + line(330, 185, 258, 211, INK, 2);
+  b += node(200, 48, 'quadrilateral', SKY, [[0, 18], [22, 16], [18, 2], [5, 0]]);
+  b += node(78, 108, 'trapezoid', VIO, [[0, 18], [24, 18], [18, 2], [6, 2]]);
+  b += node(262, 108, 'parallelogram', AMB, [[0, 18], [17, 18], [24, 2], [7, 2]]);
+  b += node(186, 168, 'rectangle', EMR, [[0, 17], [24, 17], [24, 3], [0, 3]]);
+  b += node(330, 168, 'rhombus', EMR, [[12, 0], [22, 9], [12, 18], [2, 9]]);
+  b += node(258, 228, 'square', ROSE, [[3, 18], [21, 18], [21, 0], [3, 0]]);
+  return art('A family tree: quadrilateral splits into trapezoid and parallelogram, parallelogram splits into rectangle and rhombus, and square belongs to both of those', b,
+    'A square is a rectangle and a rhombus at the same time.');
+}
+
 export const F5_SLIDES_U07_16: SlideBank = {
   // ---------------- 5.F-7 — Multiplying & dividing big numbers ----------------
   '5.F-7': [
     {
       kind: 'objective',
       head: 'Big numbers, small pieces',
-      body: 'Multiplying 203 × 12 looks scary. But break 12 into 10 and 2, and it turns into two easy problems. Today you will multiply and divide big numbers by breaking them up.',
-      art: areaModel([{ label: '200', w: 2.4 }, { label: '3', w: 0.8 }], [{ label: '10', h: 1.2 }, { label: '2', h: 0.7 }], [['2,000', '30'], ['400', '6']], { title: '203 × 12 in four boxes', total: '2,000 + 30 + 400 + 6 = 2,436', caption: 'Each box is an easy multiplication. Add them up at the end.' }),
+      body: 'Multiplying 203 × 12 looks scary. But split 203 into 200 and 3, and 12 into 10 and 2. Now it is four easy problems. Today you will multiply and divide big numbers by breaking them up.',
+      art: areaModel([{ label: '200', w: 4 }, { label: '3', w: 0.8 }], [{ label: '10', h: 1.7 }, { label: '2', h: 0.7 }], [['2,000', '30'], ['400', '6']], { title: '203 × 12 in four boxes', total: '2,000 + 30 + 400 + 6 = 2,436', caption: 'Each box is an easy multiplication. Add them up at the end.' }),
     },
     {
       kind: 'concept',
       head: 'Break it up',
       body: 'To multiply by 20, multiply by 2 and then by 10. The answer is the same, but each step is easy. Splitting a number by its places is the trick behind all big multiplication.',
       why: 'Twenty copies of 142 is the same as two copies, done ten times over. Think of 20 bags with 5 coins each. Two bags hold 10 coins, and ten times that many bags hold 100 coins. That is 2 × 5 = 10, then 10 × 10 = 100.',
-      formula: { tex: '142 \\times 20 = (142 \\times 2) \\times 10', note: 'Multiply by 2, then add a zero.', parts: [{ sym: '142 \\times 2', means: 'an easy doubling: 284', tone: 'accent' }, { sym: '\\times 10', means: 'shifts every digit one place left', tone: 'ok' }] },
+      formula: { tex: '142 \\times 20 = (142 \\times 2) \\times 10', note: 'Multiply by 2, then by 10: 284 becomes 2,840.', parts: [{ sym: '142 \\times 2', means: 'an easy doubling: 284', tone: 'accent' }, { sym: '\\times 10', means: 'shifts every digit one place left', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'Dividing means "how many groups?"',
       body: '960 ÷ 40 asks how many 40s fit inside 960. Dividing both numbers by 10 does not change the answer. So it becomes 96 ÷ 4, which is 24. If some are left over, that is the remainder: 50 ÷ 12 is 4 with 2 left over.',
       why: 'Picture 960 pennies in piles of 40 pennies. Trade every 10 pennies for 1 dime. Now you have 96 dimes in piles of 4 dimes. The piles did not change, so the number of piles stays the same: 24.',
-      formula: { tex: '960 \\div 40 = 96 \\div 4 = 24', note: 'Take a zero off both numbers first.', parts: [{ sym: '960 \\div 40', means: 'how many 40s fit in 960', tone: 'accent' }, { sym: '96 \\div 4', means: 'the same question, smaller numbers', tone: 'ok' }] },
+      formula: { tex: '960 \\div 40 = 96 \\div 4 = 24', note: 'Divide both numbers by 10 first: take one zero off each.', parts: [{ sym: '960 \\div 40', means: 'how many 40s fit in 960', tone: 'accent' }, { sym: '96 \\div 4', means: 'the same question, smaller numbers', tone: 'ok' }] },
     },
     {
       kind: 'concept',
@@ -169,19 +262,23 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'What 10 to a power means',
       body: 'The small raised number is the exponent. It tells you how many 10s to multiply together. It also tells you how many zeros the answer has.',
       why: 'Multiplying by 10 puts one new zero on the end, because every digit moves up a place and a zero fills the empty spot. So 10 × 10 = 100, and 100 × 10 = 1,000. Each extra ten adds exactly one zero, which means counting the tens and counting the zeros is the same count.',
-      formula: { tex: '10^3 = 10 \\times 10 \\times 10 = 1{,}000', note: 'Three tens multiplied: three zeros.', parts: [{ sym: '10', means: 'the base: the number being multiplied', tone: 'accent' }, { sym: '^3', means: 'the exponent: how many tens to multiply', tone: 'ok' }] },
+      formula: { tex: '10^3 = 10 \\times 10 \\times 10 = 1{,}000', note: 'Three tens multiplied: three zeros.', parts: [{ sym: '10', means: 'the base: the number being multiplied', tone: 'accent' }, { sym: '3', means: 'the exponent: how many tens to multiply', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'Times 10 slides digits left',
-      body: 'Every place is worth 10 times the place to its right. So multiplying by 10 moves each digit one place LEFT. Multiplying by 100 moves it two places.',
+      body: 'Every place is worth 10 times the place to its right. So multiplying by 10 moves each digit one place left. Multiplying by 100 moves it two places left. Watch the 3 and the 6 move in the chart.',
       why: 'Each place is worth ten times the place to its right, just like 10 pennies make a dime. If a number gets ten times bigger, every digit must move to the place that is worth ten times more. That is one hop left. In 3.6, the 3 ones turn into 3 tens, and 36 is ten times 3.6.',
-      art: flow([{ label: '3.6', color: SKY }, { label: '× 10 → 36', color: AMB }, { label: '× 10 → 360', color: EMR }], { title: '3.6 × 100: two jumps left', caption: 'Each × 10 slides every digit one place to the left.' }),
+      art: placeChart(
+        ['hundreds', 'tens', 'ones', 'tenths'],
+        [{ left: '3.6', cells: ['', '', '3', '6'], color: SKY }, { left: '× 10', cells: ['', '3', '6'], color: AMB }, { left: '× 10', cells: ['3', '6', '0'], color: EMR }],
+        { title: '3.6 × 100: two hops left', pointAfter: 2, foot: '3.6 → 36 → 360', caption: 'Each × 10 slides every digit one place to the left.', alt: 'A place-value chart where the digits 3 and 6 of 3.6 slide left to make 36 and then 360' },
+      ),
     },
     {
       kind: 'concept',
       head: 'Divide by 10 slides digits right',
-      body: 'Dividing by 10 does the opposite: each digit moves one place RIGHT. The number gets 10 times smaller. Dividing by 1,000 moves digits three places.',
+      body: 'Dividing by 10 does the opposite: each digit moves one place right. The number gets 10 times smaller. Dividing by 1,000 moves digits three places.',
       why: 'Dividing undoes multiplying. If times 10 hops a digit one place left, then divide by 10 hops it back one place right, to a place worth ten times less. Dividing by 1,000 is three of those hops: 4,500 to 450 to 45 to 4.5. Check by multiplying 4.5 by 1,000 to get 4,500 again.',
       formula: { tex: '4{,}500 \\div 1{,}000 = 4.5', note: 'Three places to the right.', parts: [{ sym: '\\div 1{,}000', means: 'three zeros, so three places right', tone: 'accent' }, { sym: '4.5', means: 'four and a half: much smaller', tone: 'ok' }] },
     },
@@ -218,7 +315,11 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '45 \\div 10 = 4.5', text: 'Third hop right. The 5 ones turn into 5 tenths, so a decimal point appears and we get 4.5.' },
         { tex: '4.5 \\times 1{,}000 = 4{,}500', text: 'Check by multiplying back. Times 1,000 undoes divide by 1,000, and we land on 4,500 again.' },
       ], answer: '4.5' },
-      art: numberLine(0, 6, [{ at: 4.5, label: '4.5', color: ROSE }], { title: '4,500 ÷ 1,000 lands at 4.5', caption: 'Dividing by 1,000 makes the number 1,000 times smaller.' }),
+      art: placeChart(
+        ['thousands', 'hundreds', 'tens', 'ones', 'tenths'],
+        [{ left: '4,500', cells: ['4', '5', '0', '0'], color: SKY }, { left: '÷ 10', cells: ['', '4', '5', '0'], color: AMB }, { left: '÷ 10', cells: ['', '', '4', '5'], color: AMB }, { left: '÷ 10', cells: ['', '', '', '4', '5'], color: EMR }],
+        { title: 'three hops to the right', pointAfter: 3, foot: '4,500 → 450 → 45 → 4.5', caption: 'The red dot is the decimal point. The 4 lands in the ones place.', alt: 'A place-value chart where the digits of 4,500 slide right three times to make 450, 45 and then 4.5' },
+      ),
     },
     {
       kind: 'example',
@@ -259,7 +360,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'protip',
       head: 'Bigger or smaller? Ask first',
-      body: 'Multiplying by 10, 100, or 1,000 always makes a number BIGGER. Dividing by 10, 100, or 1,000 always makes it SMALLER. Decide which way first, then slide.',
+      body: 'Multiplying by 10, 100, or 1,000 always makes a number bigger. Dividing by 10, 100, or 1,000 always makes it smaller. Decide which way first, then slide.',
       art: flow([{ label: 'Times? It gets bigger', color: EMR }, { label: 'Divide? It gets smaller', color: ROSE }, { label: 'Count the zeros to slide', color: SKY }], { title: 'Before you slide', horizontal: false, caption: 'Knowing the direction stops most mistakes.' }),
     },
     {
@@ -301,14 +402,14 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'Same places, same column',
       body: 'Tenths must sit over tenths, and hundredths over hundredths. Lining up the decimal points does that for you. Then add each column, right to left.',
       why: 'Tenths and hundredths are different sizes, like dimes and pennies. You can only add things that are the same size: 3 dimes and 2 dimes make 5 dimes, but 3 dimes and 2 pennies do not make 5 of anything. Lining up the decimal points puts same-sized places in the same column.',
-      formula: { tex: '\\begin{array}{r} 3.4 \\\\ +\\,2.7 \\\\ \\hline 6.1 \\end{array}', note: 'Decimal points in one straight line.', parts: [{ sym: '.', means: 'the decimal points stack in one column', tone: 'accent' }, { sym: '6.1', means: 'tenths 4 + 7 = 11: carry the 1', tone: 'ok' }] },
+      formula: { tex: '\\begin{array}{r} 3.4 \\\\ +\\,2.7 \\\\ \\hline 6.1 \\end{array}', note: 'Decimal points in one straight line.', parts: [{ sym: '4 + 7 = 11', means: '11 tenths: write 1 tenth, carry 1 whole', tone: 'accent' }, { sym: '6.1', means: 'wholes: 3 + 2 + the carried 1 = 6', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'Fill empty places with zeros',
-      body: 'A whole number has an invisible decimal point at its end. So 7 is the same as 7.0. Writing the zero makes subtraction like 7 − 0.4 easy to line up.',
+      body: 'A whole number has an invisible decimal point at its end. So 7 is the same as 7.0. Writing the zero shows there are no spare tenths yet. For 7 − 0.4, trade one whole for 10 tenths, then take 4 tenths away.',
       why: 'A zero at the end of a decimal only says there is nothing in that place, so it never changes the value. Five dimes and 50 cents are the same money, so 0.5 is the same as 0.50. In the same way, 7 whole dollars is 7.00 dollars. Extra zeros just help the columns line up.',
-      art: fractionBar(10, 6, { label: '7 − 0.4 = 6.6 (the last whole, in tenths)', title: '7.0 is 70 tenths', caption: 'Take 4 tenths away from one whole, and 6 tenths are left.' }),
+      art: sevenMinusFourTenths(),
     },
     {
       kind: 'concept',
@@ -446,8 +547,8 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Dividing a decimal: share it out',
-      body: 'To share 4.8 among 6, think of 4.8 as 48 tenths. 48 tenths shared by 6 is 8 tenths each, so 4.8 ÷ 6 = 0.8. To divide BY a decimal, multiply both numbers by 10 first: 1.5 ÷ 0.3 is the same as 15 ÷ 3, which is 5.',
-      why: 'Tenths are things you can count, just like apples. If 48 apples are shared by 6 children, each gets 8 apples. If 48 tenths are shared by 6, each gets 8 tenths. Only the size of the pieces changed, so 4.8 ÷ 6 is 0.8. When you divide by tenths, count both numbers in tenths: 15 tenths in groups of 3 tenths makes 5 groups.',
+      body: 'To share 4.8 among 6, think of 4.8 as 48 tenths. 48 tenths shared by 6 is 8 tenths each, so 4.8 ÷ 6 = 0.8.',
+      why: 'Tenths are things you can count, just like apples. 48 apples shared by 6 children is 8 apples each. So 48 tenths shared by 6 is 8 tenths each, which is 0.8. To divide by a decimal, multiply both numbers by 10 first: 1.5 ÷ 0.3 is the same as 15 ÷ 3 = 5, because 15 tenths hold 5 groups of 3 tenths.',
       art: tape([{ label: '4.8 shared by 6', boxes: 6, each: '0.8', color: EMR }], { title: '6 equal shares of 4.8', total: '6 × 0.8 = 4.8', caption: 'Each share gets 8 tenths.' }),
     },
     {
@@ -556,8 +657,8 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'objective',
       head: 'The fraction bar means share',
-      body: 'Two pizzas shared by 5 kids gives each kid 2/5 of a pizza. That is because a fraction IS a division: 2 ÷ 5 = 2/5. Today you will switch between fractions, division, and mixed numbers.',
-      art: fractionBar(5, 2, { label: '2 ÷ 5 = 2/5 for each kid', title: 'Each kid gets 2 of 5 slices', caption: 'Cut each pizza into 5 slices; each kid gets one slice from each pizza.' }),
+      body: 'Share 2 pizzas among 5 kids. Each kid gets one slice from each pizza, which is 2/5 of a pizza. So a fraction is a division: 2 ÷ 5 = 2/5. Today you will switch between fractions, division, and mixed numbers.',
+      art: shareOut(2, 5, 'pizza', 'kid'),
     },
     {
       kind: 'concept',
@@ -571,12 +672,12 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'Improper fractions are 1 or more',
       body: 'When the top is bigger than the bottom, like 17/5, the fraction is more than one whole. Each 5 fifths make a whole, so 17 fifths is more than 3 wholes. A fraction like 5/5, equal to exactly 1, counts as improper too.',
       why: 'Five fifths make one whole, like a pizza cut into 5 slices. With 17 slices, you can group them in fives: 5, 10, 15. That is 3 whole pizzas, and 2 slices are left over. So 17 fifths is more than 3 wholes.',
-      art: tape([{ label: 'wholes', boxes: 3, each: '5/5', color: SKY }, { label: 'left over', boxes: 1, each: '2/5', color: AMB }], { title: '17 fifths = 3 wholes and 2 fifths', total: '17/5 = 3 2/5', caption: 'Three full wholes, plus 2 extra fifths.' }),
+      art: wholesCut(4, 5, 17, { title: '17 fifths, counted one by one', numbers: true, wholeLabel: (i) => (i < 3 ? '1 whole' : '2 fifths'), foot: '17/5 = 3 wholes and 2/5', caption: 'Five fifths fill one whole. 17 fifths fill 3 wholes, with 2 fifths more.', alt: 'Four bars each cut into fifths, with 17 fifths numbered and filled: three full bars and 2 fifths of the fourth' }),
     },
     {
       kind: 'concept',
       head: 'Mixed numbers come from dividing',
-      body: 'To turn 17/5 into a mixed number, divide 17 by 5. The answer, 3, is the wholes. The remainder, 2, stays over the 5. To go back, multiply and add: 3 × 5 + 2 = 17, so 3 2/5 = 17/5.',
+      body: 'To turn 17/5 into a mixed number, divide 17 by 5. The answer, 3, is the wholes. The remainder, 2, stays over the 5. To go back, multiply and add: 3 × 5 + 2 = 17, so 3 2/5 is 17/5.',
       why: 'Dividing 17 by 5 asks how many groups of 5 fifths, which are whole pizzas, fit in 17 fifths. Three groups fit and use 15 fifths. The 2 fifths left are not enough for another whole, so they stay as a fraction.',
       formula: { tex: '\\frac{17}{5} = 3\\tfrac{2}{5}', note: '17 ÷ 5 = 3 remainder 2.', parts: [{ sym: '3', means: 'how many whole 5s fit in 17', tone: 'accent' }, { sym: '\\tfrac{2}{5}', means: 'the remainder, still in fifths', tone: 'ok' }] },
     },
@@ -647,7 +748,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '12 \\div 4 = 3 \\text{ pieces each}', text: 'Share the 12 pieces among 4 friends. Each friend takes 3 pieces, one from each sandwich.' },
         { tex: '\\frac{3}{4}', text: 'Three quarters of a sandwich for each friend. This matches 3 ÷ 4 and is less than 1, as there are more friends than sandwiches.' },
       ], answer: '\\tfrac{3}{4}' },
-      art: fractionBar(4, 3, { label: '3 ÷ 4 = 3/4 each', title: 'Each friend gets 3 quarters', caption: 'One quarter from each of the 3 sandwiches.' }),
+      art: shareOut(3, 4, 'sandwich', 'friend'),
     },
     {
       kind: 'protip',
@@ -685,8 +786,8 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'objective',
       head: '"Of" means multiply',
-      body: 'Jordan saves 2/5 of a $15 allowance. Draw $15 as 5 equal boxes of $3, and 2 boxes is $6. Today you will solve real problems with fractions and check them with estimates.',
-      art: tape([{ label: '$15', boxes: 5, each: '$3', color: SKY }], { title: '$15 in 5 equal parts', total: '5 × $3 = $15, so 2 parts are $6', caption: 'Divide by the bottom, multiply by the top.' }),
+      body: 'Jordan saves 2/5 of a $15 allowance. Cut $15 into 5 equal parts of $3. Two of those parts make $6. Today you will solve real problems with fractions and check them with estimates.',
+      art: takeParts(5, 2, '$3', '$15 in all', '2/5 of $15 = $6', { title: '$15 in 5 equal parts', caption: 'Divide by the bottom: 15 ÷ 5 = 3. Multiply by the top: 3 × 2 = 6.', alt: 'A bar of $15 cut into 5 equal parts of $3, with 2 of the parts filled to show $6' }),
     },
     {
       kind: 'concept',
@@ -698,9 +799,9 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Repeated fractions multiply',
-      body: 'Three batches of 2/3 cup is 2/3 + 2/3 + 2/3. That is the same as 3 × 2/3 = 6/3, which is 2 whole cups. If the amount is a mixed number, make it one fraction first: 1 1/4 is 5/4.',
-      why: '2/3 means 2 pieces, and each piece is a third. Three batches give 3 groups of 2 pieces, which is 6 pieces, still thirds. It is like counting apples: 3 groups of 2 apples is 6 apples. Three thirds make a whole, so 6 thirds make 2 wholes.',
-      art: tape([{ label: '3 batches', boxes: 6, each: '1/3', color: AMB }], { title: 'Three batches of 2/3 cup', total: '3 × 2/3 = 6/3 = 2 cups', caption: 'Each batch is 2 of these thirds. Every 3 thirds fill one whole cup, so 6 thirds make 2 cups.' }),
+      body: 'Three batches of 2/3 cup is 2/3 + 2/3 + 2/3. That is the same as 3 × 2/3 = 6/3, which is 2 whole cups.',
+      why: '2/3 means 2 pieces, and each piece is a third. Three batches give 3 groups of 2 pieces, which is 6 pieces, still thirds. It is like counting apples: 3 groups of 2 apples is 6 apples. Three thirds make a whole, so 6 thirds make 2 wholes. If the amount is a mixed number, make it one fraction first: 1 1/4 is 5/4.',
+      art: wholesCut(2, 3, 6, { title: '3 batches of 2/3 cup', group: 2, pieceLabel: (n) => `batch ${Math.floor(n / 2) + 1}`, wholeLabel: (i) => `cup ${i + 1}`, foot: '6 thirds = 2 cups', caption: 'Each box is 1/3 cup. Each batch, in its own color, uses 2 of them.', alt: 'Two cups each cut into thirds. Three batches of 2 thirds, each in its own color, fill both cups' }),
     },
     {
       kind: 'concept',
@@ -776,7 +877,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '\\tfrac{6}{4} = 1 + \\tfrac{2}{4}', text: 'Four quarters make one whole mile, so 6 quarters is one whole mile and 2 quarters more.' },
         { tex: '\\tfrac{2}{4} = \\tfrac{1}{2}', text: 'Two quarters is the same as a half, because 2 of the 4 parts is half. So we ran 1 and a half miles.' },
       ], answer: '1\\tfrac{1}{2} \\text{ miles}' },
-      art: tape([{ label: '6 laps', boxes: 6, each: '1/4', color: EMR }], { title: '6 quarter-mile laps', total: '6/4 = 1 1/2 miles', caption: 'Four quarters make a whole mile.' }),
+      art: wholesCut(2, 4, 6, { title: 'each lap is a quarter of a mile', pieceLabel: (n) => `lap ${n + 1}`, wholeLabel: (i) => `mile ${i + 1}`, foot: '1 mile and 2/4 = 1 1/2 miles', caption: 'Four laps fill the first mile. Two more laps fill half of the next.', alt: 'Two bars for two miles, each cut into quarters. Six laps fill the first mile and half of the second' }),
       formula: { tex: '6 \\times \\tfrac{1}{4} = \\tfrac{6}{4} = 1\\tfrac{1}{2}', note: 'Six quarters is one whole and two more quarters.', parts: [{ sym: '\\tfrac{6}{4}', means: 'six quarter-miles in all', tone: 'accent' }, { sym: '1\\tfrac{1}{2}', means: 'four quarters make 1, two more make a half', tone: 'ok' }] },
     },
     {
@@ -817,7 +918,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       kind: 'objective',
       head: 'Parentheses go first',
       body: '5 × (7 + 3) is 50, but 5 × 7 + 3 is 38. The parentheses change everything. Today you will evaluate expressions in the right order and turn words into math.',
-      art: flow([{ label: 'Parentheses first: 7 + 3 = 10', color: SKY }, { label: 'Then multiply: 5 × 10', color: AMB }, { label: '= 50', color: EMR }], { title: '5 × (7 + 3) step by step', horizontal: false, caption: 'Work inside the brackets before anything else.' }),
+      art: flow([{ label: 'Parentheses first: 7 + 3 = 10', color: SKY }, { label: 'Then multiply: 5 × 10', color: AMB }, { label: '= 50', color: EMR }], { title: '5 × (7 + 3) step by step', horizontal: false, caption: 'Work inside the parentheses before anything else.' }),
     },
     {
       kind: 'concept',
@@ -839,7 +940,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'Compare without calculating',
       body: '3 × (245 + 17) is three copies of 245 + 17. You do not need the actual number to know it is 3 times as big.',
       why: 'Three copies of the same amount are always 3 times as big as one copy, whatever the amount is. It is like 3 bags that each hold the same number of marbles: you know there are 3 times as many without counting. That is why we can compare without calculating.',
-      art: tape([{ label: '245 + 17', boxes: 1, each: '262', color: SKY }, { label: '3 × (245 + 17)', boxes: 3, each: '262', color: AMB }], { title: 'Three copies of the same sum', total: '3 times as large', caption: 'The bottom bar is exactly three of the top bar.' }),
+      art: threeCopies(),
     },
     {
       kind: 'example',
@@ -961,7 +1062,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       head: 'Count the jumps',
       body: 'The 1st number is the start. To get the 6th number, you make 5 jumps. With "add 3" from 0, that is 5 × 3 = 15.',
       why: 'When you stand on the first stair you have not climbed anything yet. To stand on the 6th stair you climb 5 stairs. The first number in a pattern is where you start, not a jump, so the number of jumps is always one less than the position.',
-      art: numberLine(0, 16, [{ at: 0, label: '1st', color: SKY }, { at: 15, label: '6th', color: ROSE }], { step: 3, span: { from: 0, to: 15, label: '5 jumps of 3' }, title: 'The 6th number is 5 jumps away', caption: 'Count jumps, not numbers.' }),
+      art: jumps(3, 5, { title: 'start at 0, add 3 each time', foot: '6th number: 5 jumps of 3 = 15', caption: 'The 1st number needs no jump, so the 6th needs only 5.', alt: 'A number line with 5 jumps of 3 from 0 to 15, with the numbers marked 1st to 6th' }),
     },
     {
       kind: 'concept',
@@ -1040,7 +1141,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '6 \\times 4 = 24', text: 'After 4 weeks Leo has 4 jumps of $6, which is $24.' },
         { tex: '24 = 2 \\times 12', text: 'Compare them. Leo has twice as much as Maya, because his rule is twice as big, and that stays true every week.' },
       ], answer: '\\text{Leo has twice as much}' },
-      art: bars([{ name: 'Maya', vals: [3, 6, 9, 12], color: SKY }, { name: 'Leo', vals: [6, 12, 18, 24], color: AMB }], { labels: ['wk 1', 'wk 2', 'wk 3', 'wk 4'], title: 'Leo always has double', caption: 'Twice the rule means twice the savings.' }),
+      art: savingsBars(),
     },
     {
       kind: 'protip',
@@ -1079,7 +1180,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
       kind: 'objective',
       head: 'Count the cubes',
       body: 'A box 6 inches long, 3 wide, and 2 tall holds 36 one-inch cubes. Volume is just counting cubes, layer by layer. Today you will also convert units and read line plots.',
-      art: prism('6 in', '3 in', '2 in', { inside: '36 cubes', layers: 2, title: 'Two layers of 18 cubes', caption: 'One layer is 6 × 3 = 18. Two layers make 36.' }),
+      art: cubeBox(6, 3, 2, 'in', 30, '2 layers: 18 × 2 = 36 cubes'),
     },
     {
       kind: 'concept',
@@ -1091,16 +1192,16 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'concept',
       head: 'Big unit to small unit: multiply',
-      body: 'A foot is bigger than an inch, so 7 feet is MORE inches. Multiply by 12. Going from a small unit to a big one, divide.',
+      body: 'A foot is bigger than an inch, so it takes more inches than feet to measure the same shelf. Each foot is 12 inches, so 7 feet is 7 × 12 = 84 inches. Going from a small unit to a big one, divide.',
       why: 'A foot is 12 inches long, so every foot needs 12 little inch pieces to fill it. Small pieces mean you need more of them. It is like dollars and quarters: 1 dollar is 4 quarters, so 7 dollars is 28 quarters, a bigger number of smaller coins.',
-      art: doubleLine({ label: 'feet', vals: [1, 2, 3, 7] }, { label: 'inches', vals: [12, 24, 36, 84] }, { title: '1 foot = 12 inches', mark: 3, caption: '7 feet is 7 × 12 = 84 inches.' }),
+      art: doubleLine({ label: 'feet', vals: [1, 2, 3, 4, 5, 6, 7] }, { label: 'inches', vals: [12, 24, 36, 48, 60, 72, 84] }, { title: 'each foot adds 12 inches', mark: 6, caption: '7 feet is 7 × 12 = 84 inches.' }),
     },
     {
       kind: 'concept',
       head: 'Line plots: one X per measurement',
-      body: 'A line plot shows how many times each measurement happened. Each X (or dot) is one thing measured. Count them to answer questions.',
+      body: 'A line plot shows how many times each measurement happened. Each X is one bottle that was measured. The 3 Xs above 1/4 mean that 3 bottles had 1/4 cup left.',
       why: 'A line plot is a tally laid out on a number line. Each X says that one thing was measured at that spot. So the X marks above a number tell you how many times it happened, and you can add up the Xs to answer questions about the whole group.',
-      art: dotPlot(['1/4', '1/2', '3/4', '1'], [3, 2, 4, 1], { title: 'Water left in each bottle (cups)', unit: 'cups', caption: 'Three bottles had 1/4 cup left.' }),
+      art: xPlot(['1/4', '1/2', '3/4', '1'], [3, 2, 4, 1], { title: 'Water left in each bottle', unit: 'cups', mark: 0, caption: '3 + 2 + 4 + 1 = 10 bottles were measured in all.' }),
     },
     {
       kind: 'example',
@@ -1170,7 +1271,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '50 \\times 4 = 200', text: 'Four layers of 50 cubes make 200 cubes. We can do 5 × 4 = 20 first and then times 10.' },
         { tex: '200 \\text{ cm}^3', text: 'Write the unit. We counted cubes that are 1 cm on every side, so the volume is 200 cubic centimeters.' },
       ], answer: '200 \\text{ cm}^3' },
-      art: prism('10 cm', '5 cm', '4 cm', { inside: '200 cm³', layers: 4, title: 'Four layers of 50', caption: 'Bottom layer first, then stack.' }),
+      art: cubeBox(10, 5, 4, 'cm', 21, '4 layers: 50 × 4 = 200 cubes'),
     },
     {
       kind: 'protip',
@@ -1181,7 +1282,7 @@ export const F5_SLIDES_U07_16: SlideBank = {
     {
       kind: 'trap',
       head: 'Do not divide when you should multiply',
-      body: '7 feet is 84 inches, not 7 ÷ 12. Inches are smaller than feet, so you need MORE of them.',
+      body: '7 feet is 84 inches, not 7 ÷ 12. Inches are smaller than feet, so you need more of them.',
       compare: { cols: [{ title: 'Divided', tex: '7 \\div 12 \\approx 0.6', lines: ['A shelf shorter than an inch?'], tone: 'bad' }, { title: 'Multiplied', tex: '7 \\times 12 = 84', lines: ['Many small inches'], tone: 'ok' }] },
     },
     {
@@ -1209,28 +1310,28 @@ export const F5_SLIDES_U07_16: SlideBank = {
       kind: 'objective',
       head: 'Across, then up',
       body: 'The point (2, 5) is 2 steps across and 5 steps up from the origin. Points tell stories on graphs, and shapes belong to families. Today you will plot points and sort shapes.',
-      art: plotGrid([{ x: 2, y: 5, label: '(2, 5)', color: ROSE }, { x: 6, y: 0, label: '(6, 0)', color: SKY }], { range: { x: [0, 8], y: [0, 7] }, title: 'Run across, then jump up', caption: 'The first number is always across; the second is up.' }),
+      art: walkTo(2, 5, 8, 7, 'The first number is always across. The second is up.'),
     },
     {
       kind: 'concept',
       head: 'Reading a point',
-      body: 'Start at the origin, (0, 0). The first number, x, tells you how far ACROSS. The second number, y, tells you how far UP.',
+      body: 'Start at the origin, (0, 0). The first number, x, tells you how far across. The second number, y, tells you how far up. So (2, 5) means 2 across, then 5 up.',
       why: 'It works like a treasure map or a seat in a theater: you need a starting place and a set order. Everyone agrees to start at the origin and to give across first and up second. Then each pair of numbers leads every person to the same single spot.',
       formula: { tex: '(x,\\ y)', note: 'Across first, then up.', parts: [{ sym: 'x', means: 'steps across from the origin', tone: 'accent' }, { sym: 'y', means: 'steps up from the origin', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'Naming triangles',
-      body: 'Name a triangle by its angles: right (one 90° angle), acute (all less than 90°), or obtuse (one bigger than 90°). Name it by its sides: equilateral (3 equal), isosceles (2 equal), or scalene (none equal).',
+      body: 'A triangle gets one name from its angles and one from its sides. A triangle with angles of 90°, 45° and 45° has one right angle and two equal sides. So it is a right isosceles triangle.',
       why: 'The three angles of any triangle always add up to 180 degrees. If one angle is 90 degrees, the other two share the last 90 degrees, so they must be small. That is why a triangle has at most one right or obtuse angle. Equal angles also sit across from equal sides.',
-      art: triangle({ A: '45°', B: '45°', C: '90°', shape: [[100, 210], [300, 210], [200, 110]], a: 'equal', b: 'equal', title: 'Right and isosceles', caption: 'One right angle, and two equal sides.' }),
+      art: triangleKinds(),
     },
     {
       kind: 'concept',
       head: 'Shape families',
-      body: 'A square has 4 equal sides AND 4 right angles. So it is a rectangle and a rhombus too. But a rectangle does not have to be a square. A trapezoid is different: it has one pair of parallel sides, while a parallelogram has two pairs.',
+      body: 'A square has 4 right angles, so it is a rectangle. It has 4 equal sides, so it is a rhombus too. A parallelogram has two pairs of parallel sides. A trapezoid has only one pair, so it sits on its own branch.',
       why: 'Think of shape families as clubs with rules. A shape joins a club if it follows every rule. A square follows the rectangle rule of 4 right angles and the rhombus rule of 4 equal sides, so it is in both clubs. A long, thin rectangle fails the equal-sides rule, so it is not a square.',
-      art: flow([{ label: 'quadrilateral: 4 sides', color: SKY }, { label: 'parallelogram: 2 pairs parallel', color: AMB }, { label: 'rectangle or rhombus', color: EMR }, { label: 'square: both at once', color: ROSE }], { title: 'Each shape is a kind of the one above', horizontal: false, caption: 'A square belongs to every family above it.' }),
+      art: shapeTree(),
     },
     {
       kind: 'example',
@@ -1300,12 +1401,12 @@ export const F5_SLIDES_U07_16: SlideBank = {
         { tex: '(0,\\ 0) \\to (4,\\ 0) \\to (4,\\ 3)', text: 'Start at the tree. Run 4 across first, then jump 3 up, in that order.' },
         { tex: '(4,\\ 3)', text: 'Write the pair with across first, then up. The treasure is at (4, 3).' },
       ], answer: '(4,\\ 3)' },
-      art: plotGrid([{ x: 0, y: 0, label: 'tree', color: EMR }, { x: 4, y: 3, label: '(4, 3)', color: AMB }], { range: { x: [0, 7], y: [0, 6] }, title: 'East 4, north 3', caption: 'East is across (x); north is up (y).' }),
+      art: walkTo(4, 3, 7, 6, 'East is across (x). North is up (y).'),
     },
     {
       kind: 'protip',
       head: 'Run before you jump',
-      body: 'Remember: you have to RUN across before you can JUMP up. x comes first, y comes second — just like in the alphabet.',
+      body: 'Remember: you have to run across before you can jump up. x comes first, y comes second — just like in the alphabet.',
       formula: { tex: '(\\text{run},\\ \\text{jump}) = (x,\\ y)', note: 'Alphabetical order: x before y.', parts: [{ sym: '\\text{run}', means: 'across first: x', tone: 'accent' }, { sym: '\\text{jump}', means: 'then up: y', tone: 'ok' }] },
     },
     {

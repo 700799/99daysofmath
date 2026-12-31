@@ -31,7 +31,7 @@
   ],
   "topic": "Reading odds: three formats",
   "explanation": [
-    "Decimal odds show the total returned for each point staked, so a fair listing has probability $1 \\div d$.",
+    "Decimal odds show the total returned for each point staked, here $4$. At a fair price you break even, so the chance times $4$ must equal the $1$ point staked. That makes the chance $1 \\div 4.00$.",
     "Divide to get the probability as a decimal: $1 \\div 4.00 = 0.25$.",
     "Multiply by $100$ to write it as a percent, so the implied probability is $25\\%$."
   ],

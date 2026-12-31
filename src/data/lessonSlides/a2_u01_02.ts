@@ -453,7 +453,7 @@ const A2_1: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'One graph, moved around',
-    body: 'A function is a rule that turns each input into exactly one output. In this unit you will read function notation, find domains and ranges, and meet four parent graphs. Then you will slide, stretch and flip those graphs, and learn to run a function backward.',
+    body: 'A function is a rule that turns each input into exactly one output. You will read function notation, meet four parent graphs, and learn how to slide, stretch and flip them. Then you will run a function backward.',
     art: openFig,
   },
   {
@@ -476,7 +476,7 @@ const A2_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Four parent functions',
-    body: 'A PARENT FUNCTION is the simplest graph of its family. Learn four: the line y = x, the parabola y = x², the V shape y = |x| and the half curve y = √x. Every other graph in these families is one of these, moved or stretched.',
+    body: 'A PARENT FUNCTION is the simplest graph of its family. Learn four: the line y = x, the parabola y = x², the V shape y = |x| and the half curve y = √x. The rest are these, moved or stretched.',
     why: 'Each shape comes straight from its rule. Squaring and taking an absolute value both erase the sign of the input, so the left side mirrors the right and no output is negative. A square root only accepts inputs of zero or more, so its graph has no left half at all. Knowing the plain shape means you only need to track how it moves.',
     table: {
       head: ['Parent', 'Shape', 'Domain', 'Range'],
@@ -602,7 +602,7 @@ const A2_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Inverse functions undo each other',
-    body: 'The INVERSE of f, written f⁻¹, takes each output of f back to its input. If f(2) = 4, then f⁻¹(4) = 2. To find its rule, write y = f(x), swap x and y, and solve for y. Its graph is the graph of f reflected in the line y = x.',
+    body: 'The INVERSE of f, written f⁻¹, takes each output back to its input. If f(2) = 4, then f⁻¹(4) = 2. To find its rule, write y = f(x), swap x and y, and solve for y.',
     why: 'A point (a, b) on the graph of f says that the input a gives the output b. The inverse must send b back to a, so its graph contains (b, a). Swapping the coordinates of every point is exactly what a mirror along the line y = x does. Swapping x and y in the equation is the same swap done with algebra.',
     formula: {
       tex: 'f^{-1}(f(x)) = x',
@@ -663,7 +663,7 @@ const A2_1: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: x + 3 moves LEFT',
-    body: 'It is tempting to read (x + 3)² as a move 3 to the right. It moves 3 to the LEFT. Rewrite x + 3 as x − (−3) to see that h = −3. Check with the vertex: the square is zero when x = −3.',
+    body: 'It is tempting to read (x + 3)² as a move to the right. It moves 3 to the LEFT. Rewrite x + 3 as x − (−3) to see that h = −3. The square is zero when x = −3.',
     compare: {
       cols: [
         { title: 'Wrong', lines: ['(x + 3)² shifts right 3', 'Reads the sign as written'], tone: 'bad' },
@@ -690,7 +690,7 @@ const A2_1: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Summary',
-    body: 'f(x) names the output for the input x. The domain is the set of inputs and the range is the set of outputs. In a·f(x − h) + k, h shifts right, k shifts up and a stretches or flips. An inverse swaps inputs and outputs, and its graph is a mirror image in y = x.',
+    body: 'f(x) is the output for the input x. In a·f(x − h) + k, h shifts right, k shifts up, and a stretches or flips. An inverse swaps inputs and outputs, so its graph is a mirror image in y = x.',
     art: summaryFig1,
   },
 ];
@@ -701,7 +701,7 @@ const A2_2: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'How high does the ball go?',
-    body: 'A ball thrown into the air follows a parabola, the graph of a quadratic function. In this unit you will rewrite quadratics in vertex form by completing the square. That form shows the highest or lowest point at a glance, and it lets you solve the equation with a square root.',
+    body: 'A thrown ball follows a parabola, the graph of a quadratic function. You will rewrite quadratics in vertex form by completing the square. That form shows the highest or lowest point at a glance.',
     art: ballOpenFig,
   },
   {
@@ -723,7 +723,7 @@ const A2_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Vertex form: vertex, axis, maximum or minimum',
-    body: 'In f(x) = a(x − h)² + k the vertex is (h, k). The vertical line x = h is the AXIS OF SYMMETRY. If a is positive the parabola opens up and k is the minimum value. If a is negative it opens down and k is the maximum value.',
+    body: 'In f(x) = a(x − h)² + k the vertex is (h, k). The line x = h is the AXIS OF SYMMETRY. If a is positive, k is the minimum value. If a is negative, k is the maximum value.',
     why: 'A square is never negative, so (x − h)² is at least zero and equals zero only at x = h. With a positive a, the term a(x − h)² can only add to k, so k is the smallest output. With a negative a it can only subtract, so k is the largest. Inputs the same distance left and right of h give the same square, which is why the graph is symmetric.',
     formula: {
       tex: 'f(x) = a(x - h)^{2} + k',
@@ -748,7 +748,7 @@ const A2_2: LessonSlide[] = [
         { tex: 'x = 4', text: 'The axis of symmetry is the vertical line that passes through the vertex of the parabola.' },
         { tex: '\\text{minimum } = -7', text: 'Since a is positive the parabola opens up, so the vertex is the lowest point.' },
       ],
-      answer: '\\text{vertex } (4, -7),\\ \\text{axis } x = 4,\\ \\text{minimum } -7',
+      answer: '\\text{vertex } (4, -7),\\ \\text{axis } {x = 4},\\ \\text{min } {-7}',
     },
     art: readVertexFig,
     alt: { title: 'Test points on both sides', text: 'Put in 4 and the output is 2 times 0 minus 7, which is −7. Put in 3 or 5 and the output is 2 times 1 minus 7, which is −5. Put in 2 or 6 and it is 2 times 4 minus 7, which is 1. The outputs match in pairs around 4 and rise on both sides, so the lowest point is (4, −7).' },
@@ -756,7 +756,7 @@ const A2_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Completing the square with an area model',
-    body: 'Draw x² + 6x as a square of side x with the 6x split into two strips, each 3 wide. The pieces almost form a bigger square. The missing corner is 3 by 3, so adding 9 completes it: x² + 6x + 9 = (x + 3)².',
+    body: 'Draw x² + 6x as a square of side x plus two strips, each 3 wide. They almost form a bigger square. The missing corner is 3 by 3, so adding 9 completes it: x² + 6x + 9 = (x + 3)².',
     why: 'The two strips sit on the right side and the bottom of the x by x square, so the new shape has side length x plus half of b along both edges. The only gap is the corner where the strips do not reach, and its sides are both half of b. Expanding (x + 3)² gives x² + 6x + 9, which confirms the picture with algebra.',
     formula: {
       tex: 'x^{2} + bx + \\left(\\frac{b}{2}\\right)^{2} = \\left(x + \\frac{b}{2}\\right)^{2}',
@@ -781,7 +781,7 @@ const A2_2: LessonSlide[] = [
         { tex: '(x + 4)^{2} - 16 + 3', text: 'The first three terms now make a perfect square with side length x plus 4.' },
         { tex: '(x + 4)^{2} - 13', text: 'Combine the two leftover constants to finish the vertex form of the function.' },
       ],
-      answer: 'f(x) = (x + 4)^{2} - 13, \\quad \\text{vertex } (-4, -13)',
+      answer: '{f(x) = (x + 4)^{2} - 13}, \\ \\text{vertex } {(-4, -13)}',
     },
     art: areaFig4,
     alt: { title: 'Borrow from the constant', text: 'The area model needs a corner of 16 unit squares, but the expression only supplies 3. Use those 3 and you are still 13 short. So the expression equals a full square of side x + 4 with 13 unit squares taken away. A shortage of 13 is written as minus 13, which is the same vertex form.' },
@@ -827,7 +827,7 @@ const A2_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Solving by square roots',
-    body: 'When an equation has the form (x − h)² = d, take the square root of both sides. Remember both roots: x − h = √d or x − h = −√d. So x = h ± √d. For (x − 3)² = 4, the solutions are 3 + 2 = 5 and 3 − 2 = 1.',
+    body: 'When an equation has the form (x − h)² = d, take the square root of both sides and keep both roots. For (x − 3)² = 4, x − 3 is 2 or −2. So x is 3 + 2 = 5 or 3 − 2 = 1.',
     why: 'Two different numbers have the same square, a positive one and its opposite, since a negative times a negative is positive. So knowing the square only tells you the size of x − h, not its sign. On the graph, the horizontal line at height d crosses a parabola twice, at equal distances left and right of the axis of symmetry.',
     formula: {
       tex: '(x - h)^{2} = d \\ \\Rightarrow\\ x = h \\pm \\sqrt{d}',
@@ -931,7 +931,7 @@ const A2_2: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Summary',
-    body: 'Vertex form a(x − h)² + k shows the vertex (h, k), the axis x = h, and the maximum or minimum k. Complete the square by adding (b ÷ 2)² and balancing. Solve (x − h)² = d with x = h ± √d. For a thrown ball, the vertex is the peak and a zero is the landing time.',
+    body: 'Vertex form a(x − h)² + k shows the vertex (h, k) and the axis x = h. To reach it, complete the square by adding (b ÷ 2)² and balancing. To solve (x − h)² = d, use x = h ± √d.',
     art: summaryFig2,
   },
 ];

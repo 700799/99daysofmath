@@ -1,5 +1,5 @@
 import type { LessonSlide, SlideArt, SlideBank } from './types';
-import { AMB, EMR, INK, ROSE, SKY, VIO, arrow, art, axes, brace, circle, dot, line, path, pill, polygon, rect, text } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, arrow, art, axes, brace, circle, dot, line, path, polygon, rect, text } from '../slideArt';
 
 // Sports Odds slide decks, units 5 and 6: expected value and the long run,
 // then independent results, streaks and series. Every figure is built from the
@@ -118,7 +118,7 @@ const U5_SHOT = art(
     text(96, 108, '35%', { size: 14, fill: EMR }) + text(256, 108, '65%', { size: 14 }) +
     text(96, 66, 'makes: 3', { size: 12, fill: EMR }) + text(256, 66, 'misses: 0', { size: 12 }) +
     brace(40, 360, 146, 'all of her attempts', INK, 11) +
-    pill(200, 204, '0.35 × 3 + 0.65 × 0 = 1.05', AMB, 12),
+    text(200, 204, '0.35 × 3 + 0.65 × 0 = 1.05', { size: 16, fill: AMB }),
   'Result times chance, added up: 1.05 points per attempt.',
 );
 
@@ -155,7 +155,7 @@ const U5_STAKE = art(
     rect(40, 84, 140, 50, EMR, `${EMR}55`, 2, 4) + rect(180, 84, 180, 50, ROSE, `${ROSE}44`, 2, 4) +
     text(110, 114, 'chance p', { size: 13, fill: EMR }) + text(270, 114, 'chance 1 − p', { size: 13, fill: ROSE }) +
     text(110, 72, 'win: + (d − 1)', { size: 12, fill: EMR }) + text(270, 72, 'lose: − 1', { size: 12, fill: ROSE }) +
-    pill(200, 190, 'EV = p(d − 1) − (1 − p)', AMB, 13),
+    text(200, 190, 'EV = p(d − 1) − (1 − p)', { size: 16, fill: AMB }),
   'Two results, each weighed by its chance.',
 );
 
@@ -165,7 +165,7 @@ const U5_BALANCE = art(
     line(60, 130, 340, 130, INK, 3) + polygon([[200, 130], [180, 170], [220, 170]], INK, `${AMB}44`) +
     rect(50, 62, 130, 62, EMR, `${EMR}22`) + text(115, 86, 'win side', { size: 12, fill: EMR }) + text(115, 108, '0.4 × 1.5 = 0.6', { size: 12 }) +
     rect(220, 62, 130, 62, ROSE, `${ROSE}22`) + text(285, 86, 'lose side', { size: 12, fill: ROSE }) + text(285, 108, '0.6 × 1 = 0.6', { size: 12 }) +
-    pill(200, 214, 'level beam: EV = 0', AMB, 13),
+    text(200, 214, 'level beam: EV = 0', { size: 16, fill: AMB }),
   'When the two sides weigh the same, the price is fair.',
 );
 
@@ -304,7 +304,7 @@ const U6_COMPLEMENT = art(
     text(80, 114, 'none 0.25', { size: 12, fill: ROSE }) + text(240, 114, 'at least one 0.75', { size: 13, fill: EMR }) +
     text(80, 72, 'miss, miss', { size: 11, op: 0.7 }) + text(240, 72, 'every other case', { size: 11, op: 0.7 }) +
     brace(40, 360, 152, 'all cases together = 1', INK, 12) +
-    pill(200, 216, '1 − 0.25 = 0.75', AMB, 13),
+    text(200, 216, '1 − 0.25 = 0.75', { size: 16, fill: AMB }),
   'Take away "none" and what is left is "at least one".',
 );
 
@@ -466,8 +466,8 @@ const ODDS_5: LessonSlide[] = [
       steps: [
         { tex: R`P(0) = 0.25 \times 0.25 = 0.0625`, text: 'Scoring 0 means missing both shots, and each miss has chance 0.25.' },
         { tex: R`P(2) = 0.75 \times 0.75 = 0.5625`, text: 'Scoring 2 means making both shots, so multiply the two chances of a make.' },
-        { tex: R`P(1) = 1 - 0.0625 - 0.5625 = 0.375`, text: 'The three chances must add to 1, so the chance of exactly 1 point is what remains.' },
-        { tex: R`0(0.0625) + 1(0.375) + 2(0.5625) = 1.5`, text: 'Multiply each score by its chance and add, which is the expected value rule.' },
+        { tex: R`\begin{aligned} P(1) &= 1 - 0.0625 - 0.5625 \\ &= 0.375 \end{aligned}`, text: 'The three chances must add to 1, so the chance of exactly 1 point is what remains.' },
+        { tex: R`\begin{aligned} &0(0.0625) + 1(0.375) \\ &+ 2(0.5625) = 1.5 \end{aligned}`, text: 'Multiply each score by its chance and add, which is the expected value rule.' },
       ],
       answer: R`1.5 \text{ points}`,
     },
@@ -541,7 +541,7 @@ const ODDS_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Break-even probability: 1 ÷ d',
-    body: 'Set the expected value to zero: p × d − 1 = 0. That gives p = 1 ÷ d, the break-even probability. A price is fair when the true chance equals it, and the expected value is negative when the true chance is lower.',
+    body: 'The break-even probability is the win chance that makes the expected value zero: p × d − 1 = 0, so p = 1 ÷ d. At odds 1.80 it is about 0.556. A true chance of 0.50 is lower, so the expected value is negative.',
     formula: {
       tex: R`p_{\text{even}} = \frac{1}{d}`,
       note: 'The win chance at which a stake neither gains nor loses on average.',
@@ -612,7 +612,7 @@ const ODDS_5: LessonSlide[] = [
     compare: {
       cols: [
         { title: 'The tempting thought', lines: ['They win 4 games in 5', 'So a stake on them must gain on average'], tone: 'bad' },
-        { title: 'The check', tex: R`\frac{1}{1.20} \approx 0.833 > 0.80`, lines: ['Break-even is 83.3%', 'True chance is 80%, so the average is a loss'], tone: 'ok' },
+        { title: 'The check', tex: R`1 \div 1.20 \approx 0.833`, lines: ['Break-even is 83.3%', 'True chance is 80%, so the average is a loss'], tone: 'ok' },
       ],
     },
   },
@@ -637,11 +637,11 @@ const ODDS_5: LessonSlide[] = [
     table: {
       head: ['Idea', 'Rule', 'Example'],
       rows: [
-        ['Expected value', 'result × chance, added', '0.35 × 3 = 1.05 points'],
+        ['Expected value', 'result × chance', '0.35 × 3 = 1.05'],
         ['1-point stake', 'p × d − 1', '0.5 × 1.80 − 1 = −0.10'],
         ['Break-even', '1 ÷ d', '1 ÷ 4.00 = 0.25'],
         ['Fair price', 'true chance = 1 ÷ d', '0.40 at odds 2.50'],
-        ['Long run', 'average settles near EV', '−10 points per 100 stakes'],
+        ['Long run', 'stakes × EV', '100 × (−0.10) = −10'],
       ],
     },
   },
@@ -678,7 +678,7 @@ const ODDS_6: LessonSlide[] = [
     body: 'The Comets win tonight with chance 0.7. The Falcons play a different opponent and win with chance 0.6. The games are independent. Find the chance that both win.',
     steps: {
       steps: [
-        { tex: R`P(\text{Comets}) = 0.7,\quad P(\text{Falcons}) = 0.6`, text: 'Write down the two chances and check that one game cannot affect the other.' },
+        { tex: R`\begin{aligned} P(\text{Comets}) &= 0.7 \\ P(\text{Falcons}) &= 0.6 \end{aligned}`, text: 'Write down the two chances and check that one game cannot affect the other.' },
         { tex: R`0.7 \times 0.6`, text: 'The results are independent, so the chance of both is the product of the two.' },
         { tex: R`= 0.42`, text: 'Carry out the multiplication, and notice the answer is smaller than either chance alone.' },
       ],
@@ -868,11 +868,11 @@ const ODDS_6: LessonSlide[] = [
     table: {
       head: ['Question', 'Rule', 'Example'],
       rows: [
-        ['Both happen', 'multiply', '0.7 × 0.6 = 0.42'],
-        ['All of several', 'multiply every chance', '0.8 × 0.8 × 0.8 × 0.8 = 0.4096'],
-        ['At least one', '1 − chance of none', '1 − 0.2 × 0.2 = 0.96'],
-        ['Next after a streak', 'unchanged', 'still 0.5'],
-        ['Best-of-three', 'p² + 2 × p² × (1 − p)', '0.648 when p = 0.6'],
+        ['Both win', 'multiply', '0.7 × 0.6 = 0.42'],
+        ['All four win', 'multiply', '0.8⁴ = 0.4096'],
+        ['One or more', '1 − none', '1 − 0.2 × 0.2 = 0.96'],
+        ['After a streak', 'no change', 'still 0.5'],
+        ['A series', 'add the orders', '0.36 + 0.144 + 0.144 = 0.648'],
       ],
     },
   },

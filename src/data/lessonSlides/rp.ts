@@ -1,5 +1,109 @@
-import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, bars, doubleLine, flow, numberLine, pie, tape } from '../slideArt';
+import type { SlideArt, SlideBank } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, art, boxLabel, doubleLine, flow, line, polygon, rect, text } from '../slideArt';
+
+// ── drawings local to this deck ────────────────────────────────────────────
+
+/** Rows of equal boxes. `hot` tints the first few, `ring` circles equal groups, `ghost` adds dashed boxes that are missing. */
+function boxRows(
+  rows: { label: string; boxes: number; color?: string; each?: string; hot?: number; hotColor?: string; ring?: number; ghost?: number; end?: string }[],
+  o: { title?: string; caption?: string; alt: string; note?: string },
+): SlideArt {
+  const most = Math.max(...rows.map((r) => r.boxes + (r.ghost ?? 0)));
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 7.6;
+  const room = W - x0 - 14 - Math.max(...rows.map((r) => (r.end ? r.end.length * 7.6 + 6 : 0)));
+  const GAP = 9;
+  const gaps = Math.max(...rows.map((r) => (r.ring ? Math.ceil((r.boxes + (r.ghost ?? 0)) / r.ring) * GAP : 0)));
+  const bw = Math.min(44, (room - gaps) / most);
+  const step = rows.length > 2 ? 58 : 72;
+  const y0 = 130 - ((rows.length - 1) * step) / 2;
+  let b = o.title ? text(W / 2, 30, o.title, { size: 14, fill: VIO }) : '';
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const col = r.color ?? (i ? SKY : AMB);
+    b += text(x0 - 10, y + 5, r.label, { size: 13, fill: col, anchor: 'end' });
+    const all = r.boxes + (r.ghost ?? 0);
+    const X = (n: number) => x0 + n * bw + (r.ring ? Math.floor(n / r.ring) * GAP : 0);
+    for (let n = 0; n < all; n++) {
+      const c = r.hot !== undefined && n < r.hot ? (r.hotColor ?? ROSE) : col;
+      const x = X(n);
+      b += n < r.boxes
+        ? rect(x + 2, y - 17, bw - 4, 34, c, `${c}44`, 2, 4)
+        : `<g stroke-dasharray="4 4">${rect(x + 2, y - 17, bw - 4, 34, ROSE, 'none', 2, 4)}</g>`;
+      if (r.each && n < r.boxes) b += text(x + bw / 2, y + 5, r.each, { size: 13, fill: c });
+    }
+    if (r.ring) for (let g = 0; g < all / r.ring; g++) b += rect(X(g * r.ring) - 2, y - 23, r.ring * bw + 4, 46, INK, 'none', 1.8, 9);
+    if (r.end) b += text(X(all) + 8, y + 5, r.end, { size: 13, fill: col, anchor: 'start' });
+  });
+  if (o.note) b += text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Bars of one length, each cut into equal parts: the same amount seen in different pieces. */
+function strips(
+  rows: { label: string; parts: number; each?: string; hot?: number; color?: string; hotColor?: string }[],
+  o: { title?: string; caption?: string; alt: string; note?: string },
+): SlideArt {
+  const x0 = 20 + Math.max(...rows.map((r) => r.label.length)) * 7.6;
+  const wide = W - x0 - 14;
+  const step = rows.length > 2 ? 56 : 68;
+  const y0 = 128 - ((rows.length - 1) * step) / 2;
+  let b = o.title ? text(W / 2, 30, o.title, { size: 14, fill: VIO }) : '';
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const col = r.color ?? [SKY, AMB, EMR][i % 3];
+    const bw = wide / r.parts;
+    b += text(x0 - 10, y + 5, r.label, { size: 13, fill: col, anchor: 'end' });
+    for (let n = 0; n < r.parts; n++) {
+      const c = r.hot !== undefined && n < r.hot ? (r.hotColor ?? ROSE) : col;
+      b += rect(x0 + n * bw, y - 19, bw, 38, c, `${c}${r.hot !== undefined && n < r.hot ? '66' : '2e'}`, 2, bw < 14 ? 1 : 4);
+      if (r.each) b += boxLabel(x0 + (n + 0.5) * bw, y, r.each, bw + 4, { size: 13, fill: r.hot !== undefined && n < r.hot ? INK : c });
+    }
+  });
+  if (o.note) b += text(W / 2, 232, o.note, { size: 13 });
+  return art(o.alt, b, o.caption);
+}
+
+/** Two prices as bars that start at zero, so the shorter bar is the better deal. */
+function priceBars(rows: { deal: string; cents: number; about?: boolean; color: string }[], o: { title: string; caption?: string; alt: string }): SlideArt {
+  const most = Math.max(...rows.map((r) => r.cents));
+  let b = text(W / 2, 30, o.title, { size: 14, fill: VIO });
+  rows.forEach((r, i) => {
+    const y = 68 + i * 82;
+    b += text(24, y, r.deal, { size: 14, fill: r.color, anchor: 'start' });
+    b += rect(24, y + 10, (r.cents / most) * 230, 36, r.color, `${r.color}44`, 2, 4);
+    b += text(24 + (r.cents / most) * 230 + 10, y + 33, `${r.about ? 'about ' : ''}${r.cents}¢ each`, { size: 14, fill: r.color, anchor: 'start' });
+  });
+  return art(o.alt, b, o.caption);
+}
+
+/** A 10 by 10 square with the first `n` cells filled, column by column. */
+function hundred(n: number, o: { title: string; caption?: string; alt: string; inLabel: string; outLabel: string }): SlideArt {
+  const c = 19, x0 = 40, y0 = 50;
+  let b = text(W / 2, 30, o.title, { size: 14, fill: VIO });
+  for (let i = 0; i < 100; i++) {
+    const on = i < n;
+    b += rect(x0 + Math.floor(i / 10) * c, y0 + (i % 10) * c, c - 2, c - 2, on ? AMB : SKY, on ? `${AMB}99` : `${SKY}22`, 1.4, 2);
+  }
+  b += rect(252, 106, 14, 14, AMB, `${AMB}99`, 2, 3) + text(274, 118, o.inLabel, { size: 14, fill: AMB, anchor: 'start' });
+  b += rect(252, 138, 14, 14, SKY, `${SKY}22`, 2, 3) + text(274, 150, o.outLabel, { size: 14, fill: SKY, anchor: 'start' });
+  return art(o.alt, b, o.caption);
+}
+
+/** The d over r, t triangle. */
+function drtTriangle(): SlideArt {
+  let b = text(W / 2, 28, 'Cover the letter you want', { size: 14, fill: VIO });
+  b += polygon([[110, 48], [20, 214], [200, 214]], INK, 'none', 2.6);
+  b += line(63, 134, 157, 134, INK, 2.2) + line(110, 134, 110, 214, INK, 2.2);
+  b += text(110, 116, 'd', { size: 28, fill: SKY }) + text(76, 186, 'r', { size: 28, fill: AMB }) + text(142, 186, 't', { size: 28, fill: EMR });
+  const row = (y: number, a: string, z: string, c: string) => text(222, y, a, { size: 13, fill: c, anchor: 'start' }) + text(222, y + 21, z, { size: 17, fill: c, anchor: 'start' });
+  b += row(74, 'cover d: r beside t', 'd = r × t', SKY) + row(134, 'cover r: d over t', 'r = d ÷ t', AMB) + row(194, 'cover t: d over r', 't = d ÷ r', EMR);
+  return art('A triangle with d in the top part and r and t side by side in the bottom part. Covering d leaves r times t, covering r leaves d over t, and covering t leaves d over r.', b, 'Side by side means multiply. One above the other means divide.');
+}
+
+/** Half an hour is half of the 60 miles. */
+const HALF_HOUR = strips([{ label: 'time', parts: 2, each: '30 min', hot: 1 }, { label: 'distance', parts: 2, each: '30 miles', hot: 1 }], { title: 'One whole hour at 60 mph', note: '30 minutes is half of the hour', alt: 'Two equal bars. The first is one hour cut into two halves of 30 minutes. The second is 60 miles cut into two halves of 30 miles. The first half of each is highlighted.', caption: 'Half of the hour covers half of the 60 miles.' });
+
+const COOKIES = doubleLine({ label: 'cookies', vals: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }, { label: 'dollars', vals: ['0', '0.50', '', '', '2', '', '', '', '4', '', '', '', '6'] }, { title: '12 cookies for $6', mark: 1, alt: 'A double number line from 0 to 12 cookies and 0 to 6 dollars. One cookie lines up with 50 cents.', caption: 'One cookie lines up with $0.50. That is the unit price.' });
 
 // 6.RP — Ratios & Proportions. 12–14 slides per lesson, ~3 short sentences
 // each, written for a 10–12-year-old: objective → concepts → simplest-to-fuller
@@ -15,19 +119,16 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'A ratio compares two amounts',
-      body: 'A ratio says how two amounts stack up, like 3 red marbles to 2 blue ones. You can write it three ways: 3:2, "3 to 2", or as the fraction 3/2. All three mean the exact same comparison.',
-      art: tape([
-          { label: 'cats', boxes: 3, color: AMB },
-          { label: 'dogs', boxes: 4, color: SKY },
-        ], { title: '3 cats to 4 dogs', caption: 'One box each — the picture shows the comparison, not the total.' }),
+      body: 'A ratio says how two amounts compare, like 3 cats to 4 dogs. You can write it three ways: 3:4, "3 to 4", or as the fraction 3/4. All three mean the exact same comparison.',
+      art: boxRows([{ label: 'cats', boxes: 3, color: AMB }, { label: 'dogs', boxes: 4, color: SKY }], { title: '3 cats to 4 dogs', alt: 'A row of 3 boxes for cats above a row of 4 boxes for dogs', caption: 'One box for each animal: 3 cats, 4 dogs.' }),
       formula: { tex: '3 : 4 \\quad\\text{or}\\quad \\tfrac{3}{4} \\quad\\text{or}\\quad 3 \\text{ to } 4', note: 'Three ways to write the same comparison. The colon is the quickest.' },
       why: 'Think of lining up your cats and dogs in two rows and matching them one by one. A ratio is just a short way to say how the two rows compare. The colon, the word "to" and the fraction bar are only three different ways to write down that one comparison.',
     },
     {
       kind: 'concept',
       head: 'Order matters — a lot',
-      body: '3:2 and 2:3 are NOT the same ratio. The first number always matches the first thing named. If a question asks for "apples to oranges", the apple count goes first, no matter which number is bigger.',
-      formula: { tex: 'a : b \\ne b : a', note: 'A ratio reads left to right, exactly as the sentence names them.', parts: [{ sym: 'a', means: 'whatever the sentence mentions first', tone: 'accent' }, { sym: 'b', means: 'whatever it mentions second', tone: 'ok' }] },
+      body: '3:4 and 4:3 are NOT the same ratio. The first number always matches the first thing named. If a question asks for "cats to dogs", the cat count goes first, no matter which number is bigger.',
+      formula: { tex: 'a : b \\ne b : a', note: 'Swap two different numbers and you say something different.', parts: [{ sym: 'a', means: 'whatever the sentence mentions first', tone: 'accent' }, { sym: 'b', means: 'whatever it mentions second', tone: 'ok' }] },
       compare: {
         cols: [
           { title: '3 : 4 cats to dogs', tex: '3 : 4', lines: ['Cats named first', 'Fewer cats'], tone: 'accent' },
@@ -40,7 +141,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Scale it up or down together',
-      body: 'Multiply or divide BOTH parts of a ratio by the same number and the comparison stays the same. 2:3 becomes 4:6 (both × 2) or 20:30 (both × 10). Dividing both parts by a common factor is called simplifying.',
+      body: 'Multiply or divide BOTH parts of a ratio by the same number and the comparison stays the same. 3:4 becomes 6:8 (both × 2) or 9:12 (both × 3). Going back down by dividing is called simplifying.',
       table: {
         head: ['cats', 'dogs', 'same ratio?'],
         rows: [['3', '4', 'yes — the original'], ['6', '8', 'yes — both doubled'], ['9', '12', 'yes — both tripled'], ['6', '4', 'no — only one doubled']],
@@ -77,10 +178,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Simplify: 4 apples to 6 oranges',
       body: 'A bowl has 4 apples and 6 oranges. Write the ratio of apples to oranges in simplest form.',
-      art: tape([
-          { label: 'apples', boxes: 2, color: AMB },
-          { label: 'oranges', boxes: 3, color: EMR },
-        ], { title: '4 : 6 is really 2 : 3', caption: 'Group them in twos and the same comparison needs fewer boxes.' }),
+      art: boxRows([{ label: 'apples', boxes: 4, color: AMB, ring: 2 }, { label: 'oranges', boxes: 6, color: EMR, ring: 2 }], { title: 'Put them in groups of 2', note: '2 groups to 3 groups', alt: '4 apple boxes outlined in 2 groups of two, above 6 orange boxes outlined in 3 groups of two', caption: '4 : 6 is the same comparison as 2 : 3.' }),
       steps: { steps: [
         { tex: '4 : 6', text: 'Write the ratio in the order the question names things. Apples come first, so 4 goes first and 6 goes second.' },
         { tex: '\\gcd(4, 6) = 2', text: 'Find a number that fits evenly into both parts. Both 4 and 6 can be split into groups of 2, so 2 is the biggest shared factor.' },
@@ -156,7 +254,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: flipping the order',
-      body: 'The #1 ratio mistake: writing the numbers in the order they appear in the story instead of the order the QUESTION asks. With 2 cups of flour and 3 cups of milk, "milk to flour" puts milk first. Always re-read which word comes first in the question.',
+      body: 'The #1 ratio mistake: copying the order of the story instead of the order of the question. A recipe has 2 cups of flour and 3 cups of milk. "Milk to flour" puts milk first, so it is 3:2.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\text{“milk to flour”} \\to 2 : 3', lines: ['Wrote flour first', 'Recipe ruined'], tone: 'bad' },
@@ -197,20 +295,20 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'A rate compares different units',
-      body: 'A rate is a ratio between two DIFFERENT kinds of things, like miles and hours, or dollars and muffins. "150 miles in 3 hours" is a rate. Rates describe how one thing changes with another.',
+      body: 'A rate is a ratio between two DIFFERENT kinds of things, like stickers and packs, or miles and hours. "10 stickers in 5 packs" is a rate. It tells you how one thing grows as the other grows.',
       formula: { tex: '\\text{rate} = \\dfrac{\\text{amount}}{\\text{other amount}}', note: 'A rate joins two different kinds of thing — miles and hours, dollars and muffins.', parts: [{ sym: '\\text{amount}', means: 'the quantity you are measuring', tone: 'accent' }, { sym: '\\text{other}', means: 'the quantity you are measuring it against', tone: 'ok' }] },
       art: doubleLine(
         { label: 'stickers', vals: [0, 2, 4, 6, 8, 10] },
         { label: 'packs', vals: [0, 1, 2, 3, 4, 5] },
-        { title: '10 stickers in 5 packs', mark: 1, caption: 'Line the two counts up and the "for one" answer is the second tick.' },
+        { title: '10 stickers in 5 packs', mark: 1, caption: 'Look at the highlighted pair: 1 pack goes with 2 stickers.' },
       ),
       why: 'Some things come in pairs that go together, like stickers and packs or miles and hours. When one goes up, the other goes up too. A rate is the tool that tells you how fast one grows compared with the other, even though they are counted in different units.',
     },
     {
       kind: 'concept',
       head: 'A unit rate is the amount for 1',
-      body: 'A unit rate tells you the amount for exactly ONE unit: dollars per 1 muffin, miles per 1 hour. That little word "per" means "for each one". Unit rates make everything easy to compare.',
-      art: doubleLine({ label: 'hours', vals: [0, 1, 2, 3] }, { label: 'miles', vals: [0, 50, 100, 150] }, { title: '50 miles for a single hour', caption: 'Slide down to one on the top line and read across. That reading is the unit rate.' }),
+      body: 'A unit rate is the amount for exactly ONE unit: miles for 1 hour, dollars for 1 muffin. The little word "per" means "for each one", so 50 miles for 1 hour is 50 miles per hour.',
+      art: doubleLine({ label: 'hours', vals: [0, 1, 2, 3] }, { label: 'miles', vals: [0, 50, 100, 150] }, { title: '150 miles in 3 hours', mark: 1, caption: 'Find 1 hour on the top line, then read straight down: 50 miles.' }),
       formula: {
         tex: '\\text{unit rate} = \\frac{\\text{total}}{\\text{number of units}}',
         note: 'One division, and the answer always ends "per one".',
@@ -224,8 +322,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Divide to find it',
-      body: 'To get a unit rate, divide the total by the number of units. Cost per muffin = total money ÷ number of muffins. Miles per hour = total miles ÷ number of hours. The thing after "per" is what you divide BY.',
-      art: flow([{ label: 'Total ÷ how many', color: SKY }, { label: 'Answer is "per one"', color: AMB }, { label: 'Write the unit down', color: EMR }], { title: 'One division, always' }),
+      body: 'To get a unit rate, divide the total by the number of units. Miles per hour = miles ÷ hours. The thing after "per" is what you divide by.',
+      art: strips([{ label: 'trip', parts: 1, each: '150 miles' }, { label: 'hours', parts: 3, each: '50 miles', color: AMB, hot: 1 }], { title: '150 miles shared over 3 hours', note: '1 hour is 50 miles', alt: 'A bar of 150 miles above an equal bar cut into 3 hours of 50 miles each, with one hour highlighted', caption: 'Dividing by 3 cuts the trip into 3 equal hours.' }),
       steps: {
         steps: [
           { tex: '150 \\text{ miles in } 3 \\text{ hours}', text: 'Write down what you are given. The total is 150 miles, and it took 3 hours.' },
@@ -329,8 +427,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: dividing the wrong way',
-      body: 'For "cost per muffin", kids often compute muffins ÷ money and get a weird answer. The money goes ON TOP, and you divide by muffins. Check with common sense: 6 muffins for $9 should cost between $1 and $2 each — not 0.67!',
-      art: flow([{ label: 'Want price per muffin?', color: SKY }, { label: 'Dollars ÷ muffins', color: EMR }, { label: 'Muffins ÷ dollars answers something else', color: ROSE }], { title: 'The word "per" names the divider' }),
+      body: 'For "cost per muffin", many students do muffins ÷ money. But the money is what gets shared, so divide it by the muffins. Six muffins for $9 should cost between $1 and $2 each, not 0.67.',
+      art: strips([{ label: 'money', parts: 1, each: '$9' }, { label: 'muffins', parts: 6, each: '$1.50', color: AMB, hot: 1 }], { title: 'Share $9 over 6 muffins', note: '$9 ÷ 6 = $1.50 for one muffin', alt: 'A bar of 9 dollars above an equal bar cut into 6 muffins of 1 dollar 50 each, with one muffin highlighted' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '6 \\div 9 = 0.67', lines: ['Muffins per dollar', 'Not what was asked'], tone: 'bad' },
@@ -363,7 +461,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'objective',
       head: 'Ratio tables: pattern machines',
       body: 'Today you will use ratio tables to find equivalent ratios fast. Spot the pattern in a table, and you can predict any missing value. It is like having a machine that scales recipes, prices, and more.',
-      art: flow([{ label: 'Write the pair in a table', color: SKY }, { label: 'Multiply both rows alike', color: AMB }, { label: 'Read off any row you need', color: EMR }], { title: 'How a ratio table works' }),
+      art: flow([{ label: 'Write the pair in a table', color: SKY }, { label: 'Multiply both numbers alike', color: AMB }, { label: 'Read off any row you need', color: EMR }], { title: 'How a ratio table works' }),
     },
     {
       kind: 'concept',
@@ -375,8 +473,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'A table keeps the pairs organized',
-      body: 'A ratio table lines up matching pairs in rows or columns: 2 cups → 10 cookies, 4 cups → 20 cookies. Every row is an equivalent ratio. Reading down or across, the pattern stays steady.',
-      art: doubleLine({ label: 'pens', vals: [0, 4, 8, 12] }, { label: 'dollars', vals: [0, 3, 6, 9] }, { title: 'Every column is the same ratio', caption: 'A ratio table is just this double line written down in rows.' }),
+      body: 'A ratio table lines up matching pairs: 4 pens cost $3, 8 pens cost $6. Every pair is an equivalent ratio. Each time you add 4 more pens, you add $3 more.',
+      art: doubleLine({ label: 'pens', vals: [0, 4, 8, 12] }, { label: 'dollars', vals: [0, 3, 6, 9] }, { title: '4 pens for $3, again and again', caption: 'Read straight down to see each pair: 4 and 3, 8 and 6, 12 and 9.' }),
       table: {
         head: ['pens', 'cost'],
         rows: [['4', '$3'], ['8', '$6'], ['12', '$9'], ['16', '$12']],
@@ -387,26 +485,26 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Move with the same multiplier',
-      body: 'To go from one row to another, multiply BOTH numbers by the same amount. If cups double, cookies double too. Whatever you do to one column, you must do to the other — that\'s the golden rule of ratio tables.',
-      art: tape([{ label: '2 × 2', boxes: 2, each: '2', color: SKY }, { label: '3 × 2', boxes: 2, each: '3', color: EMR }], { total: 'both rows scale together', title: 'Whatever you do to one row…', caption: 'Two copies of 2 : 3 make 4 : 6. Both rows were doubled, so the comparison is identical.' }),
+      body: 'To go from one row to another, multiply BOTH numbers by the same amount. If 2 cups of rice need 6 cups of water, then twice the rice needs twice the water. That is the golden rule of ratio tables.',
+      art: boxRows([{ label: 'rice', boxes: 4, ring: 2, color: AMB, end: '4 cups' }, { label: 'water', boxes: 12, ring: 6, color: SKY, end: '12 cups' }], { title: 'Two batches of 2 : 6 make 4 : 12', alt: 'A row of 4 rice boxes outlined in 2 groups of 2, above a row of 12 water boxes outlined in 2 groups of 6', caption: 'Each outline is one batch. Two batches double both rows.' }),
       compare: {
         cols: [
           { title: 'Both × 2', tex: '2 : 6 \\to 4 : 12', lines: ['Same comparison', 'Bigger numbers'], tone: 'ok' },
           { title: 'Only one × 2', tex: '2 : 6 \\to 4 : 6', lines: ['Different comparison', 'Broken'], tone: 'bad' },
         ],
       },
-      why: 'If a cup of rice always comes with 2 cups of water, then 2 cups of rice need 4 cups of water. If you add more rice and forget to add more water, the mix is different. A fair table keeps every pair in step.',
+      why: 'If 1 cup of rice always comes with 3 cups of water, then 2 cups of rice need 6 cups of water. If you add more rice and forget to add more water, the mix is different. A fair table keeps every pair in step.',
     },
     {
       kind: 'concept',
       head: 'Or find the "times what?" rule',
-      body: 'Many tables hide a rule connecting input to output, like "output = input × 3". Test it on a row you know: does 2 × 3 = 6? Yes! Once the rule checks out, use it on ANY input — even huge ones. If you plot the rows as points, they make a straight line through (0, 0).',
+      body: 'Many tables hide a rule, like "output = input × 3". Test it on a row you know: for 2 → 6, 2 × 3 = 6. Once it works, use it on any input. Plot the rows as points and they make a straight line through (0, 0).',
       formula: {
         tex: '\\text{second} = \\text{first} \\times k',
         note: 'One multiplier turns any left-hand number into its partner on the right.',
         parts: [{ sym: 'k', means: 'divide any pair to find it — it is the same for every row', tone: 'accent' }],
       },
-      why: 'In a ratio table, every row is the same deal repeated. So the second number is always the same number of times bigger than the first. Dividing second by first in any row finds that "times what" number, and it works for every row.',
+      why: 'In a ratio table, every row is the same deal repeated. So you always multiply the first number by the same amount to get the second. Dividing second by first in any row finds that "times what" number, and it works for every row.',
     },
     {
       kind: 'example',
@@ -444,6 +542,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Tripling: 2 cups make 10 cookies',
       body: 'Two cups of flour make 10 cookies. How many cookies can you make from 6 cups?',
+      art: doubleLine({ label: 'cups', vals: [0, 2, 4, 6] }, { label: 'cookies', vals: [0, 10, 20, 30] }, { title: 'Three batches of 2 cups', mark: 3, alt: 'A double number line. 2 cups line up with 10 cookies, 4 cups with 20, and 6 cups with 30.', caption: 'Each batch adds 2 cups and 10 cookies.' }),
       steps: { steps: [
         { tex: '2 \\times 3 = 6', text: 'Find the multiplier on the cups row. To get from 2 cups to 6 cups you multiply by 3.' },
         { tex: '10 \\times 3', text: 'Use the same multiplier on the cookies row. Three times the flour makes three times the cookies.' },
@@ -497,8 +596,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: scaling only one column',
-      body: 'The classic table mistake: doubling the cups but forgetting to double the cookies. Whatever you multiply one column by, multiply the other by too. A ratio table only works when both sides move together.',
-      art: flow([{ label: 'Doubled the pens only?', color: ROSE }, { label: 'The price no longer fits', color: ROSE }, { label: 'Scale both, every time', color: EMR }], { title: 'One-sided scaling breaks the ratio' }),
+      body: 'The classic table mistake: doubling the pens but forgetting to double the price. Eight pens is two orders of 4 pens, so you pay $3 twice. Both columns must move together.',
+      art: boxRows([{ label: 'pens', boxes: 8, ring: 4, color: SKY }, { label: 'dollars', boxes: 3, ghost: 3, ring: 3, color: EMR }], { title: '8 pens is two orders of 4', note: 'The dashed $3 was forgotten', alt: 'A row of 8 pens outlined in 2 groups of 4, above 3 solid dollar boxes and 3 dashed ones for the forgotten second payment', caption: 'Each order of 4 pens needs its own $3.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '4 \\text{ pens } \\$3 \\to 8 \\text{ pens } \\$3', lines: ['Doubled the pens only', 'Free pens!'], tone: 'bad' },
@@ -543,21 +642,15 @@ export const RP_SLIDES: SlideBank = {
       head: 'Part-to-part: group vs group',
       body: 'A part-to-part ratio compares two groups directly, like boys to girls or red paint to blue paint. Neither number is the total. "3 boys to 2 girls" is part-to-part: 3:2.',
       formula: { tex: '\\text{part} : \\text{part}', note: 'One group compared with another, never with the total.', parts: [{ sym: '\\text{first part}', means: 'one of the groups in the story', tone: 'accent' }, { sym: '\\text{second part}', means: 'the other group, not the whole', tone: 'ok' }] },
-      art: tape([
-          { label: 'boys', boxes: 3, color: SKY },
-          { label: 'girls', boxes: 2, color: ROSE },
-        ], { title: 'part to part — 3 : 2', caption: 'Two groups compared with each other. Nothing here mentions the total.' }),
+      art: boxRows([{ label: 'boys', boxes: 3, color: SKY }, { label: 'girls', boxes: 2, color: AMB }], { title: 'Boys to girls is 3 : 2', alt: 'A row of 3 boxes for boys above a row of 2 boxes for girls', caption: 'One group is compared with the other group.' }),
       why: 'Picture two lines of kids standing side by side, boys in one line and girls in the other. A part-to-part ratio just compares how long the two lines are. You never need to count the whole crowd to say it.',
     },
     {
       kind: 'concept',
       head: 'Part-to-whole: group vs everything',
       body: 'A part-to-whole ratio compares one group to the TOTAL, like boys to all students. Words like "whole", "all", "total", or "out of" are your signal. This kind can also be written as a fraction of the whole.',
-      formula: { tex: '\\text{part} : (\\text{part} + \\text{part})', note: 'Add every part first — the whole is often not given in the story.', parts: [{ sym: '\\text{part}', means: 'the group you are asking about', tone: 'accent' }, { sym: '\\text{sum}', means: 'every part added, which IS the whole', tone: 'ok' }] },
-      art: tape([
-          { label: 'boys', boxes: 3, color: SKY },
-          { label: 'everyone', boxes: 5, color: VIO },
-        ], { title: 'part to whole — 3 : 5', total: '5 children in all', caption: 'Now the second number is the WHOLE class, not the other group.' }),
+      formula: { tex: '\\text{part} : (\\text{part} + \\text{part})', note: 'Add every part first — the whole is often not given in the story.', parts: [{ sym: '\\text{part}', means: 'the group you are asking about', tone: 'accent' }, { sym: '\\text{sum}', means: 'every part added, which makes the whole', tone: 'ok' }] },
+      art: boxRows([{ label: 'boys', boxes: 3, color: SKY }, { label: 'everyone', boxes: 5, hot: 3, hotColor: SKY, color: AMB, end: '= 5' }], { title: 'Boys to everyone is 3 : 5', note: '3 boys + 2 girls = 5 children', alt: 'A row of 3 boys above a row of 5 children made of the same 3 boys and 2 girls', caption: 'The second number counts the boys and the girls.' }),
       why: 'Now put all the kids into one big line. The boys are part of that line, so they are always included in the total. That is why the second number has to count everybody, boys and girls together.',
     },
     {
@@ -584,6 +677,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Fruit bowl: 4 apples, 6 pears',
       body: 'A fruit bowl has 4 apples and 6 pears. What is the ratio of apples to ALL the fruit?',
+      art: boxRows([{ label: 'all fruit', boxes: 10, hot: 4, hotColor: AMB, color: EMR, ring: 2 }], { title: '4 apples and 6 pears', note: '2 of the 5 groups are apples', alt: 'A row of 10 pieces of fruit, 4 apples then 6 pears, outlined in twos. 2 of the 5 groups are apples.', caption: '4 : 10 is the same comparison as 2 : 5.' }),
       steps: { steps: [
         { tex: '4 + 6 = 10', text: 'The question asks about all the fruit, so we need the whole. Add the apples and pears to get 10 pieces of fruit.' },
         { tex: '4 : 10', text: 'Apples are named first, so write 4 first. The whole goes second, since the question says "to all the fruit".' },
@@ -660,7 +754,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: skipping the addition',
-      body: 'For "3 boys to 2 girls, what fraction are boys?", the answer is NOT 3/2. You must add the parts first: 3 + 2 = 5, so boys are 3/5. Whenever the question mentions the whole, the total, or a fraction — ADD before you answer.',
+      body: 'For "3 boys to 2 girls, what fraction are boys?", the answer is NOT 3/2. Add the parts first: 3 + 2 = 5, so boys are 3/5. If the question asks about the whole, the total, or a fraction, add before you answer.',
       compare: {
         cols: [
           { title: 'Wrong', tex: '3 \\text{ boys} : 2 \\text{ total}', lines: ['Used the other group', 'More boys than people'], tone: 'bad' },
@@ -709,9 +803,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Percent means per hundred',
       body: 'The word percent literally means "per hundred". 25% is 25 out of every 100 — the same as 25/100 or the decimal 0.25. If 25% of students walk to school, that\'s 25 out of every 100 students.',
-      art: pie([{ label: 'this', part: 25 }, { label: 'the rest', part: 75 }], {
-        title: '25% is 25 out of every 100', caption: 'A quarter of the circle — percent is just a fraction with 100 underneath.',
-      }),
+      art: hundred(25, { title: '25% is 25 out of every 100', inLabel: '25 walk', outLabel: '75 do not', alt: 'A square of 100 small boxes with 25 of them filled in', caption: '100 students, one box each. 25 of them walk to school.' }),
       formula: { tex: '25\\% = \\frac{25}{100} = 0.25', note: 'Three ways to write the same amount. Use whichever is easiest to compute with.' },
       why: 'The "cent" in percent is the same as in "century", which is 100 years, and "cent" money, where 100 cents make a dollar. So 25 percent is 25 out of 100, just like 25 cents is 25 out of 100 cents in a dollar.',
     },
@@ -727,7 +819,7 @@ export const RP_SLIDES: SlideBank = {
       head: 'Know the friendly benchmarks',
       body: 'Some percents are instant: 100% is the whole thing, 50% is half, 25% is a quarter, and 10% moves the decimal one place left. Memorize these four and tons of problems become mental math.',
       formula: { tex: '50\\% = \\tfrac{1}{2} \\quad 25\\% = \\tfrac{1}{4} \\quad 10\\% = \\tfrac{1}{10}', note: 'A few benchmarks let you estimate almost anything in your head.', parts: [{ sym: '\\tfrac{1}{2}', means: 'half, so just halve the number', tone: 'accent' }, { sym: '\\tfrac{1}{10}', means: 'slide the decimal point one place left', tone: 'ok' }] },
-      art: pie([{ label: 'quarter', part: 25 }, { label: 'half', part: 50 }, { label: 'the rest', part: 25 }], { title: '25%, 50%, 75% at a glance', caption: 'A few benchmarks let you estimate almost any percent in your head.' }),
+      art: art('Four equal bars: 100 percent fully shaded, 50 percent half shaded, 25 percent a quarter shaded, and 10 percent one tenth shaded', text(W / 2, 30, 'How much of the bar is that?', { size: 14, fill: VIO }) + ([[100, 'the whole'], [50, 'half'], [25, 'a quarter'], [10, 'one tenth']] as [number, string][]).map(([p, name], i) => text(58, 71 + i * 48, `${p}%`, { size: 14, fill: AMB, anchor: 'end' }) + rect(70, 50 + i * 48, 220, 32, INK, 'none', 1.8, 4) + rect(70, 50 + i * 48, 2.2 * p, 32, AMB, `${AMB}77`, 2, 4) + text(302, 71 + i * 48, name, { size: 14, anchor: 'start' })).join(''), 'Every bar is the same size. Only the shaded part changes.'),
       table: {
         head: ['percent', 'fraction', 'shortcut'],
         rows: [['50%', '½', 'halve it'], ['25%', '¼', 'halve, halve again'], ['10%', '1/10', 'move the point one'], ['1%', '1/100', 'move the point two']],
@@ -738,7 +830,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Easiest: 50% of 80',
-      body: 'What is 50% of 80? Work it out one step at a time and say why each step is allowed.',
+      body: 'What is 50% of 80? Turn the percent into a fraction first.',
       steps: { steps: [
         { tex: '50\\% = \\tfrac{50}{100} = \\tfrac{1}{2}', text: 'Turn the percent into a fraction. 50 out of 100 is the same as one half, which is the friendliest benchmark.' },
         { tex: '\\tfrac{1}{2} \\text{ of } 80', text: 'The word "of" means multiply, so we need half of 80. Taking half of a number is easy.' },
@@ -748,7 +840,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Quick trick: 10% of 250',
-      body: 'What is 10% of 250? Work it out one step at a time and say why each step is allowed.',
+      body: 'What is 10% of 250? Turn the percent into a fraction first.',
+      art: strips([{ label: '100%', parts: 1, each: '250' }, { label: '10% each', parts: 10, each: '25', color: AMB, hot: 1 }], { title: 'Cut 250 into 10 equal parts', note: 'One part is 10%, and it is 25', alt: 'A bar of 250 above an equal bar cut into 10 parts of 25, with one part highlighted' }),
       steps: { steps: [
         { tex: '10\\% = \\tfrac{10}{100} = \\tfrac{1}{10}', text: 'Turn the percent into a fraction. 10 out of 100 simplifies to one tenth.' },
         { tex: '250 \\div 10', text: 'One tenth of a number means dividing it by 10. Dividing by 10 moves every digit one place to the right.' },
@@ -758,7 +851,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Quarter power: 25% of 40',
-      body: 'What is 25% of 40? Work it out one step at a time and say why each step is allowed.',
+      body: 'What is 25% of 40? Turn the percent into a fraction first.',
       steps: { steps: [
         { tex: '25\\% = \\tfrac{25}{100} = \\tfrac{1}{4}', text: 'Turn the percent into a fraction. Both 25 and 100 divide by 25, so 25 out of 100 is one quarter.' },
         { tex: '40 \\div 4', text: 'A quarter of a number means splitting it into 4 equal groups, so divide 40 by 4.' },
@@ -805,7 +898,7 @@ export const RP_SLIDES: SlideBank = {
         { tex: '20\\% = \\tfrac{20}{100}', text: 'Write the percent as a fraction over 100, because "percent" means "out of 100".' },
         { tex: '\\tfrac{20}{100} = \\tfrac{1}{5}', text: 'Divide the top and bottom by 20 to simplify. 20 out of 100 is the same as one fifth.' },
         { tex: '45 \\div 5 = 9', text: 'One fifth of 45 means dividing 45 by 5, which gives 9.' },
-        { tex: '0.20 \\times 45 = 9', text: 'This matches the decimal method from the last example, so both roads lead to the same place.' },
+        { tex: '0.20 \\times 45 = 9', text: 'Check with the decimal method. 0.20 times 45 is 9 as well, so both roads lead to the same place.' },
       ], answer: '9' },
     },
     {
@@ -822,8 +915,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: multiplying by the raw percent',
-      body: '20% of 45 is NOT 20 × 45 = 900 — way too big! Convert the percent to a decimal first: move the point two places left, so 20% = 0.20. Then multiply. Ask yourself: 20% is a small slice, so the answer must be SMALLER than 45.',
-      art: flow([{ label: '20% of 45', color: SKY }, { label: 'Use 0.20, not 20', color: EMR }, { label: '20 × 45 = 900 — far too big', color: ROSE }], { title: 'Turn the percent into a decimal first' }),
+      body: '20% of 45 is NOT 20 × 45 = 900. That is way too big! Turn the percent into a decimal first: 20% is 0.20. Since 20% is a small slice, the answer must be smaller than 45.',
+      art: strips([{ label: '100%', parts: 1, each: '45' }, { label: '20% each', parts: 5, each: '9', color: AMB, hot: 1 }], { title: '20% of 45 is a small slice', note: '0.20 × 45 = 9', alt: 'A bar of 45 above an equal bar cut into 5 parts of 9, each part 20 percent, with one part highlighted' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '20 \\times 45 = 900', lines: ['Used 20, not 0.20', 'Absurdly big'], tone: 'bad' },
@@ -856,21 +949,21 @@ export const RP_SLIDES: SlideBank = {
     },
     {
       kind: 'concept',
-      head: 'A conversion IS a rate',
-      body: 'Conversion facts are rates in disguise: 12 inches per 1 foot, 100 cm per 1 meter, 4 cups per 1 quart. Each one says how many small units fit inside one big unit. Treat them exactly like the unit rates you already know.',
-      formula: { tex: '1 \\text{ ft} = 12 \\text{ in}', note: 'Every conversion is a unit rate you happen to have memorized.', parts: [{ sym: '12', means: 'the number of inches in a single foot', tone: 'accent' }, { sym: '\\text{direction}', means: 'decides whether you multiply or divide by it', tone: 'ok' }] },
+      head: 'A conversion is a rate',
+      body: 'Conversion facts are rates in disguise: 12 inches per 1 foot, 100 cm per 1 meter, 4 cups per 1 quart. Each one says how many small units fit inside one big unit.',
+      formula: { tex: '1 \\text{ ft} = 12 \\text{ in}', note: 'Every conversion is a unit rate you happen to have memorized.', parts: [{ sym: '12', means: 'the number of inches in a single foot', tone: 'accent' }, { sym: '1 \\text{ ft}', means: 'one big unit, the very same length', tone: 'ok' }] },
       art: doubleLine(
         { label: 'feet', vals: [0, 1, 2, 3] },
         { label: 'inches', vals: [0, 12, 24, 36] },
-        { title: '12 inches per foot', mark: 1, caption: 'Every conversion is just a rate you already know by heart.' },
+        { title: '12 inches per foot', mark: 1, caption: 'Every 1 foot on top goes with 12 more inches below.' },
       ),
       why: 'A foot and 12 inches are the same length measured two ways, like one dollar and 100 pennies. Two feet is two copies of 12 inches, three feet is three copies, and so on. That steady "12 for every 1" is a unit rate.',
     },
     {
       kind: 'concept',
       head: 'Big unit → small unit: multiply',
-      body: 'Going from a bigger unit to a smaller one means you\'ll have MORE of them, so multiply. 3 feet becomes 3 × 12 = 36 inches. One big thing splits into many small pieces.',
-      art: tape([{ label: '1 foot', boxes: 1, each: 'ft', color: EMR }, { label: '12 inches', boxes: 12, color: SKY }], { total: 'smaller pieces, more of them', title: 'Smaller units need bigger counts' }),
+      body: 'Going from a bigger unit to a smaller one means you\'ll have MORE of them, so multiply. One foot is 12 inches, so 3 feet is 3 × 12 = 36 inches. The length is the same, but it is cut into more pieces.',
+      art: strips([{ label: '1 foot', parts: 1, each: '1 ft', color: EMR }, { label: '12 inches', parts: 12, each: '1', color: SKY }], { title: 'Same length, smaller pieces', alt: 'A bar for 1 foot above a bar of the same length cut into 12 inches', caption: 'The pieces are smaller, so it takes more of them.' }),
       compare: {
         cols: [
           { title: 'feet → inches', tex: '\\times 12', lines: ['Inches are smaller', 'So you need more'], tone: 'ok' },
@@ -884,15 +977,16 @@ export const RP_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Small unit → big unit: divide',
       body: 'Going from a smaller unit to a bigger one means FEWER of them, so divide. 48 inches becomes 48 ÷ 12 = 4 feet. Many small pieces bundle up into a few big ones.',
+      art: strips([{ label: 'inches', parts: 4, each: '12 in', color: SKY }, { label: 'feet', parts: 4, each: '1 ft', color: EMR }], { title: '48 inches in bundles of 12', note: '48 ÷ 12 = 4 bundles, so 4 feet', alt: 'A 48 inch bar cut into 4 bundles of 12 inches, above an equal bar of 4 feet' }),
       formula: { tex: '\\text{big} = \\dfrac{\\text{small}}{\\text{rate}}', note: 'Bigger units need fewer of them, so the number must shrink.', parts: [{ sym: '\\text{rate}', means: 'how many small units make one big one', tone: 'accent' }, { sym: '\\div', means: 'because the answer should come out smaller', tone: 'ok' }] },
       why: 'Now go the other way. Take 48 inch pieces and bundle them into groups of 12, since 12 inches make a foot. The number of full bundles tells you how many feet you have. Counting how many groups of 12 fit into 48 is division.',
     },
     {
       kind: 'concept',
       head: 'Always sense-check the size',
-      body: 'After converting, ask: should my number be bigger or smaller than what I started with? Inches are tiny, so 3 feet should give a BIGGER number of inches. If the direction feels backwards, you picked the wrong operation.',
+      body: 'After converting, ask: should my number be bigger or smaller than what I started with? Inches are tiny, so 3 feet should give a BIGGER number of inches. If your number went the wrong way, switch the operation.',
       formula: { tex: '\\text{smaller units} \\implies \\text{bigger number}', note: 'Check the direction before you trust the arithmetic.', parts: [{ sym: '\\text{smaller unit}', means: 'takes more of them, so the count grows', tone: 'accent' }, { sym: '\\text{bigger unit}', means: 'takes fewer, so the count shrinks', tone: 'ok' }] },
-      art: flow([{ label: 'Moving to smaller units?', color: SKY }, { label: 'The number must GROW', color: EMR }, { label: 'If it shrank, you divided by mistake', color: ROSE }], { title: 'Check the direction before the arithmetic' }),
+      art: strips([{ label: '3 feet', parts: 3, each: '1 ft', color: EMR }, { label: '36 inches', parts: 36, color: SKY }], { title: 'One table, two rulers', alt: 'A bar cut into 3 feet above a bar of the same length cut into 36 inches', caption: 'Same length. The smaller unit gives the bigger number.' }),
       why: 'The length does not change, only the ruler does. If you measure with a shorter ruler, you need more of them to cover the same length. So a smaller unit always gives a bigger count, and a bigger unit gives a smaller count.',
     },
     {
@@ -978,11 +1072,11 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: multiplying both directions',
-      body: 'Kids often multiply no matter what: 48 inches × 12 = 576 "feet" — but a person is not 576 feet tall! Going to a BIGGER unit needs division: 48 ÷ 12 = 4 feet. Always check whether your answer should grow or shrink.',
+      body: 'Some students multiply no matter what. But 48 × 12 = 576, and a 48-inch shelf is not 576 feet long! Going to a BIGGER unit needs division: 48 ÷ 12 = 4 feet. Always ask whether the number should grow or shrink.',
       compare: {
         cols: [
-          { title: 'Wrong', tex: '48 \\text{ in} \\times 12', lines: ['576 feet', 'Longer than a street'], tone: 'bad' },
-          { title: 'Right', tex: '48 \\text{ in} \\div 12', lines: ['4 feet', 'About your height'], tone: 'ok' },
+          { title: 'Wrong', tex: '48 \\text{ in} \\times 12', lines: ['576 feet', 'Longer than a football field'], tone: 'bad' },
+          { title: 'Right', tex: '48 \\text{ in} \\div 12', lines: ['4 feet', 'A normal shelf'], tone: 'ok' },
         ],
         note: 'Sense-check the size. If the answer is silly, you went the wrong way.',
       },
@@ -1005,8 +1099,8 @@ export const RP_SLIDES: SlideBank = {
       body: 'Every conversion is a rate like 12 inches per 1 foot. Heading to a smaller unit? Multiply. Heading to a bigger unit? Divide. Finish with a sense-check: did the number move in the direction it should?',
       art: flow([
           { label: 'write the rate you know' },
-          { label: 'which unit is smaller?' },
-          { label: 'to smaller: multiply · to bigger: divide' },
+          { label: 'to a smaller unit? multiply' },
+          { label: 'to a bigger unit? divide' },
           { label: 'sense-check the size' },
         ], { title: 'the conversion routine', caption: 'The last step catches almost every mistake.' }),
     },
@@ -1021,17 +1115,17 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Percent of a number, refreshed',
-      body: 'A percent is a fraction out of 100, so 25% = 25/100 = 1/4. To find X% of Y, slide the decimal point two places LEFT to get a decimal, then multiply. 25% of 80 is 0.25 × 80.',
+      body: 'A percent is a fraction out of 100, so 25% is 25/100, or one quarter. To find a percent of a number, slide the decimal point two places left, then multiply: 0.25 × 80 = 20.',
       formula: { tex: 'p\\% \\text{ of } n = \\dfrac{p}{100} \\times n', note: 'The same rule as always: decimal first, then multiply.', parts: [{ sym: '\\tfrac{p}{100}', means: 'the percent written as a decimal', tone: 'accent' }, { sym: 'n', means: 'the amount you are taking a share of', tone: 'ok' }] },
-      art: pie([{ label: 'the 25%', part: 25 }, { label: 'the other 75%', part: 75 }], { title: '25% of 80 is 20', caption: 'A percent is a slice of the whole. A quarter of 80 is 20.' }),
+      art: strips([{ label: '100%', parts: 1, each: '80' }, { label: '25% each', parts: 4, each: '20', color: AMB, hot: 1 }], { title: '25% of 80 is 20', alt: 'A bar of 80 above an equal bar cut into 4 parts of 20, each part 25 percent, with one part highlighted', caption: '25% is one quarter, and a quarter of 80 is 20.' }),
       why: 'Cut something into 100 equal slices. A percent counts how many slices you take, so 25% takes 25 slices out of 100. If the whole thing is 80, each slice is 80 ÷ 100, and 25 slices make 25/100 of 80, which is 20.',
     },
     {
       kind: 'concept',
       head: 'Build percents from 10% and 5%',
-      body: 'For odd percents like 15%, use chunks. 10% of 60 is 6 (move the point). 5% is half of that: 3. So 15% of 60 = 6 + 3 = 9. Chunks turn scary percents into easy addition.',
+      body: 'For percents like 15%, use chunks. 10% of 60 is 6. Then 5% is half of that, which is 3. Add them: 15% of 60 is 6 + 3 = 9.',
       formula: { tex: '15\\% = 10\\% + 5\\%', note: 'Ten percent is free; five percent is half of it; everything else is addition.', parts: [{ sym: '10\\%', means: 'slide the decimal point one place left', tone: 'accent' }, { sym: '5\\%', means: 'half of the ten percent you just found', tone: 'ok' }] },
-      art: flow([{ label: '10% = slide the point once', color: SKY }, { label: '5% = half of the 10%', color: AMB }, { label: '15% = add the two', color: EMR }], { title: 'Build any percent from pieces', caption: 'Ten percent is free, five percent is half of that, and everything else is addition.' }),
+      art: strips([{ label: '10% each', parts: 10, each: '6', color: SKY, hot: 1, hotColor: AMB }, { label: '5% each', parts: 20, each: '3', color: SKY, hot: 1, hotColor: ROSE }], { title: 'The whole bar is 60', note: '10% + 5% = 15%, so 6 + 3 = 9', alt: 'A bar of 60 cut into 10 parts of 6 with one highlighted, above an equal bar cut into 20 parts of 3 with one highlighted', caption: 'A 5% chunk is half as wide as a 10% chunk.' }),
       table: {
         head: ['want', 'built from', 'of 60'],
         rows: [['10%', 'slide the point', '6'], ['5%', 'half of 10%', '3'], ['15%', '10% + 5%', '9'], ['20%', '10% doubled', '12']],
@@ -1043,9 +1137,9 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Discount subtracts, tax and tip add',
-      body: 'A discount ("30% off") comes OFF the price — subtract it. Tax and tips go ON TOP — add them. Same percent math either way; the story tells you whether the final price goes down or up.',
+      body: 'A discount like "30% off" comes OFF the price, so subtract it. Tax and tips go on top, so add them. The percent math is the same. The story tells you whether the price goes down or up.',
       formula: { tex: '\\text{final} = n \\pm (\\text{percent of } n)', note: 'Find the percent amount, then decide which way it goes.', parts: [{ sym: '-', means: 'a discount comes off the original price', tone: 'accent' }, { sym: '+', means: 'tax and tips go on top of it', tone: 'ok' }] },
-      art: doubleLine({ label: 'price', vals: [0, 10, 20, 30, 40] }, { label: '30% off', vals: [0, 7, 14, 21, 28] }, { title: 'A 30% discount keeps 70%', caption: 'Line the two up and the sale price is always seventy cents on the dollar.' }),
+      art: doubleLine({ label: 'price', vals: [0, 10, 20, 30, 40] }, { label: 'you pay', vals: [0, 7, 14, 21, 28] }, { title: '30% off means you pay 70%', mark: 1, caption: 'For every $10 on the tag, you pay $7.' }),
       compare: {
         cols: [
           { title: 'Discount', tex: '100\\% - 30\\% = 70\\%', lines: ['You pay LESS', 'Multiply by 0.70'], tone: 'accent' },
@@ -1058,7 +1152,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Straight percent: 25% of 80',
-      body: 'What is 25% of 80? Work it out one step at a time and say why each step is allowed.',
+      body: 'What is 25% of 80? Turn the percent into a fraction first.',
       steps: { steps: [
         { tex: '25\\% = \\tfrac{25}{100} = \\tfrac{1}{4}', text: 'Write the percent as a fraction. 25 out of 100 simplifies to one quarter, which is a friendly benchmark.' },
         { tex: '\\tfrac{1}{4} \\text{ of } 80', text: 'The word "of" means multiply, so we need a quarter of 80. A quarter means splitting into 4 equal groups.' },
@@ -1104,7 +1198,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Discount: $40 shirt, 30% off',
       body: 'A $40 shirt is on sale for 30% off. What is the sale price?',
-      art: pie([{ label: 'you pay', part: 70 }, { label: 'you save', part: 30 }], { title: '$28 paid, $12 saved', caption: 'Thirty percent off means you still pay seventy percent — $28 of the $40.' }),
+      art: strips([{ label: 'price', parts: 1, each: '$40' }, { label: '10% each', parts: 10, each: '$4', color: EMR, hot: 3 }], { title: 'Ten blocks of $4', note: '3 blocks off, 7 blocks to pay', alt: 'A bar of 40 dollars above an equal bar cut into 10 blocks of 4 dollars. 3 blocks are highlighted as the discount and 7 are left to pay.', caption: 'The 3 highlighted blocks are the $12 you save. The green blocks are the $28 you pay.' }),
       steps: { steps: [
         { tex: '10\\% \\text{ of } 40 = 4', text: 'Find the easy block first. Ten percent is one tenth, and one tenth of $40 is $4.' },
         { tex: '30\\% = 3 \\times 4 = 12', text: 'Thirty percent is three blocks of 10%, so multiply 4 by 3. That is the money taken OFF the price.' },
@@ -1116,7 +1210,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Tip: 20% on a $35 meal',
       body: 'A meal costs $35 and you want to leave a 20% tip. How much do you pay in total?',
-      art: tape([{ label: 'meal', boxes: 5, each: '$7', color: SKY }, { label: 'tip', boxes: 1, each: '$7', color: EMR }], { total: '$35 + $7 = $42 in total', title: '20% is one fifth', caption: 'Split the bill into five equal parts. One of them is the tip.' }),
+      art: boxRows([{ label: 'meal', boxes: 5, each: '$7', color: SKY, end: '= $35' }, { label: 'tip', boxes: 1, each: '$7', color: EMR, end: '= $7' }], { title: '20% is one fifth', note: '$35 + $7 = $42 in total', alt: 'A meal bar of 5 boxes of 7 dollars, which is 35 dollars, above a tip bar of 1 box of 7 dollars', caption: 'Cut the bill into five equal parts. The tip is the size of one part.' }),
       steps: { steps: [
         { tex: '10\\% \\text{ of } 35 = 3.50', text: 'Find 10% by sliding the decimal point one place left. One tenth of $35 is $3.50.' },
         { tex: '20\\% = 2 \\times 3.50 = 7', text: 'Twenty percent is two blocks of 10%, so double $3.50. The tip is $7.' },
@@ -1144,8 +1238,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: stopping at the percent amount',
-      body: 'For the $40 shirt at 30% off, $12 is NOT the answer — that\'s just the discount! The question wants the SALE PRICE: $40 − $12 = $28. Always re-read what the question asks: the change, or the final price?',
-      art: flow([{ label: 'You found the discount: $12', color: SKY }, { label: 'The question asked the PRICE', color: ROSE }, { label: 'Subtract: $40 − $12 = $28', color: EMR }], { title: 'Finish the question you were asked' }),
+      body: 'For the $40 shirt at 30% off, $12 is NOT the answer. That is only the discount! The question asks for the sale price: $40 − $12 = $28. Always re-read the question before you stop.',
+      art: art('A 40 dollar bar split into 28 dollars you pay and 12 dollars off', text(W / 2, 30, 'The $40 price tag', { size: 14, fill: VIO }) + rect(30, 92, 238, 60, EMR, `${EMR}44`, 2.4, 4) + rect(268, 92, 102, 60, ROSE, `${ROSE}44`, 2.4, 4) + text(149, 128, '$28', { size: 22, fill: EMR }) + text(319, 128, '$12', { size: 22, fill: ROSE }) + text(149, 178, 'what you pay', { size: 14, fill: EMR }) + text(319, 178, 'the discount', { size: 14, fill: ROSE }), 'The sale price is the part that is left.'),
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\$12', lines: ['That is the discount', 'Not the price'], tone: 'bad' },
@@ -1184,34 +1278,30 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Unit rate = amount per 1',
-      body: 'A unit rate is "per one": miles per 1 hour, dollars per 1 pound, cost per 1 cookie. It squishes any rate down to a single, comparable number. That\'s what "mph" and "price per lb" tags really are.',
+      body: 'A unit rate is the amount for one: miles per 1 hour, dollars per 1 pound, cost per 1 cookie. If 12 cookies cost $6, the unit price is what a single cookie costs.',
       formula: { tex: '\\text{unit rate} = \\dfrac{\\text{total}}{\\text{how many units}}', note: 'Divide, then label — an unlabeled rate answers nothing.', parts: [{ sym: '\\text{total}', means: 'the whole amount before splitting', tone: 'accent' }, { sym: '\\text{units}', means: 'the count named after the word "per"', tone: 'ok' }] },
-      art: doubleLine(
-        { label: 'cookies', vals: [0, 4, 8, 12] },
-        { label: 'dollars', vals: [0, 2, 4, 6] },
-        { title: '12 cookies for $6', mark: 1, caption: 'Slide down to one of something and you can compare any two deals.' },
-      ),
+      art: strips([{ label: 'price', parts: 1, each: '$6' }, { label: 'cookies', parts: 12, each: '1', color: AMB, hot: 1 }], { title: '$6 shared by 12 cookies', note: '1 cookie costs 50¢', alt: 'A bar for 6 dollars above an equal bar cut into 12 boxes, one for each cookie. One box is highlighted, and it costs 50 cents.', caption: 'Split $6 into 12 equal parts. One part is 50¢.' }),
       why: 'A big pack and a small pack are hard to compare, like comparing a tall glass of juice with a short one. When you go down to "for one", every deal is measured with the same ruler. Then the smaller or bigger number tells you at once which is better.',
     },
     {
       kind: 'concept',
       head: 'Divide total by units',
-      body: 'To find a unit rate, divide the total by the number of units. 180 miles in 3 hours → 180 ÷ 3 = 60 mph. The unit named ON TOP (miles) gets divided by the unit on the bottom (hours).',
+      body: 'To find a unit rate, divide the total by the number of units. For 180 miles in 3 hours, 180 ÷ 3 = 60 miles per hour. The unit after "per" (hours) is the one you divide by.',
       formula: { tex: '\\text{speed} = \\dfrac{\\text{distance}}{\\text{time}}', note: 'Speed is the most familiar unit rate there is.', parts: [{ sym: '\\text{distance}', means: 'how far you traveled altogether', tone: 'accent' }, { sym: '\\text{time}', means: 'how long it took, giving distance per hour', tone: 'ok' }] },
-      art: flow([{ label: 'Total ÷ how many units', color: SKY }, { label: 'The answer is "per one"', color: AMB }, { label: 'Always write the unit down', color: EMR }], { title: 'One division, one label' }),
+      art: strips([{ label: 'trip', parts: 1, each: '180 miles' }, { label: 'hours', parts: 3, each: '60 miles', color: AMB, hot: 1 }], { title: '180 miles shared over 3 hours', note: '1 hour is 60 miles', alt: 'A bar of 180 miles above an equal bar cut into 3 hours of 60 miles each, with one hour highlighted' }),
       why: 'If you drive at the same speed, every hour covers the same distance. So the trip is made of equal hour-sized pieces of road. Splitting the total distance into that many equal pieces shows how long one piece is, and that is the speed.',
     },
     {
       kind: 'concept',
       head: 'Compare deals with unit prices',
-      body: 'To pick the better deal, find the unit price of EACH option, then choose the smaller one. You cannot compare "4 lbs for $10" and "6 lbs for $12" directly — but $2.50/lb vs $2.00/lb is instant.',
+      body: 'To pick the better deal, find the unit price of EACH one, then choose the smaller. You cannot compare "12 for $6" and "8 for $4.80" directly. But 50¢ each against 60¢ each is easy.',
       formula: { tex: '\\text{price per one} = \\dfrac{\\text{cost}}{\\text{count}}', note: 'Totals cannot be compared when the sizes differ. Price per one always can.', parts: [{ sym: '\\text{cost}', means: 'what you pay for the whole pack', tone: 'accent' }, { sym: '\\text{count}', means: 'how many items are in it', tone: 'ok' }] },
-      art: bars([{ name: 'deal A: 50c each', vals: [50], color: SKY }, { name: 'deal B: 60c each', vals: [60], color: AMB }], { labels: ['cents per cookie'], title: 'Same units, easy comparison', caption: 'Totals cannot be compared when the sizes differ. Price per one always can.' }),
+      art: priceBars([{ deal: '12 cookies for $6', cents: 50, color: EMR }, { deal: '8 cookies for $4.80', cents: 60, color: ROSE }], { title: 'Price for one cookie', alt: 'Two bars. 12 cookies for 6 dollars is 50 cents each. 8 cookies for 4 dollars 80 is 60 cents each, a longer bar.', caption: 'The shorter bar is the better deal.' }),
       table: {
         head: ['deal', 'math', 'per item'],
-        rows: [['12 for $6', '6 ÷ 12', '$0.50'], ['8 for $4.80', '4.80 ÷ 8', '$0.60'], ['', '', '12-pack wins']],
+        rows: [['12 for $6', '6 ÷ 12', '$0.50'], ['8 for $4.80', '4.80 ÷ 8', '$0.60']],
         mark: 0,
-        note: 'The cheapest TOTAL is often not the cheapest deal. Only the per-one price settles it.',
+        note: 'The 12-pack costs more in total but less per cookie, so it is the better deal.',
       },
       why: 'A smaller total does not mean cheaper, because you might be getting far less. A fair test is how much you pay for the SAME amount, one pound or one cookie. The deal with the lower price for one is cheaper no matter how big the pack is.',
     },
@@ -1240,7 +1330,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Unit price: 12 cookies for $6',
       body: 'A bakery sells 12 cookies for $6. How much does ONE cookie cost?',
-      art: doubleLine({ label: 'cookies', vals: [0, 4, 8, 12] }, { label: 'dollars', vals: [0, 2, 4, 6] }, { title: '50 cents per cookie', caption: 'Twelve cookies for six dollars comes down to one cookie for fifty cents.' }),
+      art: COOKIES,
       steps: { steps: [
         { tex: '\\$6 \\div 12', text: 'We want the cost for ONE cookie, so divide the money by the number of cookies.' },
         { tex: '6 < 12', text: 'Think before you divide. There is less than a dollar for each cookie, so the answer must be less than 1.' },
@@ -1299,8 +1389,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: judging deals by the total',
-      body: '"$6 is more than $4, so the $4 deal is cheaper" — nope! The $6 deal gives you MORE cookies. Only the price PER COOKIE tells the truth: 12 for $6 is $0.50 each, while 7 for $4 is about $0.57 each. Never compare totals; always compare unit prices.',
-      art: bars([{ name: '$6 for 12', vals: [50], color: EMR }, { name: '$4 for 7', vals: [57], color: ROSE }], { labels: ['cents each'], title: 'The cheaper total is not the better deal', caption: 'Four dollars looks cheaper than six, but per cookie it costs more.' }),
+      body: '"$4 is less than $6, so the $4 deal is better." Not so fast! The $6 deal gives you more cookies. Per cookie, 12 for $6 is $0.50 each, but 7 for $4 is about $0.57 each. Compare unit prices, not totals.',
+      art: priceBars([{ deal: '12 cookies for $6', cents: 50, color: EMR }, { deal: '7 cookies for $4', cents: 57, about: true, color: ROSE }], { title: 'Price for one cookie', alt: 'Two bars. 12 cookies for 6 dollars is 50 cents each. 7 cookies for 4 dollars is about 57 cents each, a longer bar.', caption: 'Four dollars looks cheaper than six, but each cookie costs more.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '\\$4 < \\$6', lines: ['Cheaper to buy', 'But fewer cookies'], tone: 'bad' },
@@ -1347,12 +1437,12 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Memorize the anchors',
-      body: 'A few facts unlock everything: 12 in = 1 ft, 3 ft = 1 yd, 100 cm = 1 m, 1000 m = 1 km, and 16 oz = 1 lb. Each anchor says how many small units make one big unit. Keep them in your back pocket.',
-      art: flow([{ label: '1 foot = 12 inches', color: SKY }, { label: '1 yard = 3 feet', color: AMB }, { label: '1 pound = 16 ounces', color: EMR }, { label: '1 meter = 100 cm', color: VIO }], { title: 'Four anchors do most of the work' }),
+      body: 'An anchor is a fact that joins two units. Five of them unlock everything: 1 foot is 12 inches, 1 yard is 3 feet, 1 meter is 100 cm, 1 kilometer is 1000 m, and 1 pound is 16 ounces.',
+      art: strips([{ label: '1 yard', parts: 1, each: '1 yd', color: EMR }, { label: '3 feet', parts: 3, each: '1 ft', color: AMB }, { label: '36 inches', parts: 36, color: SKY }], { title: 'One length, three units', alt: 'Three bars of equal length: 1 yard, the same yard cut into 3 feet, and the same yard cut into 36 inches', caption: 'Each foot holds 12 inches, and 3 feet fill the yard.' }),
       table: {
-        head: ['1 of these', 'is', 'to convert'],
-        rows: [['1 foot', '12 inches', '× 12'], ['1 yard', '3 feet', '× 3'], ['1 pound', '16 ounces', '× 16'], ['1 meter', '100 cm', '× 100']],
-        note: 'Learn the right column and every conversion in the unit is one multiply or one divide.',
+        head: ['1 of these', 'is', 'big to small'],
+        rows: [['1 foot', '12 inches', '× 12'], ['1 yard', '3 feet', '× 3'], ['1 pound', '16 ounces', '× 16'], ['1 meter', '100 cm', '× 100'], ['1 kilometer', '1000 m', '× 1000']],
+        note: 'Going from small to big? Divide by the same number instead.',
       },
       why: 'People agreed on these facts long ago, so they are not something you can work out. That is why you memorize them. Once you know one anchor, you know a rate, and a rate lets you scale up or down to any amount, like 4 yards or 90 inches.',
     },
@@ -1361,7 +1451,7 @@ export const RP_SLIDES: SlideBank = {
       head: 'To a smaller unit: multiply',
       body: 'Converting to a SMALLER unit means you\'ll count MORE of them, so multiply by the anchor. 2 feet becomes 2 × 12 = 24 inches. Small pieces are plentiful.',
       formula: { tex: '\\text{small} = \\text{big} \\times \\text{rate}', note: 'Smaller units take more of them, so the number grows.', parts: [{ sym: '\\text{rate}', means: 'how many small units fit in one big one', tone: 'accent' }, { sym: '\\times', means: 'because the count has to get bigger', tone: 'ok' }] },
-      art: doubleLine({ label: 'feet', vals: [0, 1, 2, 3] }, { label: 'inches', vals: [0, 12, 24, 36] }, { title: 'Smaller units, bigger count', caption: 'Inches are smaller than feet, so it takes more of them — multiply.' }),
+      art: doubleLine({ label: 'feet', vals: [0, 1, 2, 3] }, { label: 'inches', vals: [0, 12, 24, 36] }, { title: 'Smaller units, bigger count', mark: 2, caption: 'Inches are smaller than feet, so it takes more of them — multiply.' }),
       why: 'Each big unit is cut into the same number of small pieces. If you have 2 big units, you have 2 sets of those pieces. Counting 2 equal sets of 12 is repeated adding, which is exactly what multiplying does.',
     },
     {
@@ -1369,20 +1459,15 @@ export const RP_SLIDES: SlideBank = {
       head: 'To a bigger unit: divide',
       body: 'Converting to a BIGGER unit means FEWER of them, so divide by the anchor. 36 inches becomes 36 ÷ 12 = 3 feet. Big units gobble up many small ones.',
       formula: { tex: '\\text{big} = \\dfrac{\\text{small}}{\\text{rate}}', note: 'Bigger units take fewer of them, so the number shrinks.', parts: [{ sym: '\\text{rate}', means: 'the same anchor, used the other way round', tone: 'accent' }, { sym: '\\div', means: 'because the count has to get smaller', tone: 'ok' }] },
-      art: doubleLine({ label: 'inches', vals: [0, 12, 24, 36] }, { label: 'feet', vals: [0, 1, 2, 3] }, { title: 'Bigger units, smaller count', caption: 'Feet are bigger than inches, so you need fewer of them — divide.' }),
-      why: 'Dividing undoes multiplying. Since feet × 12 gives inches, going from inches back to feet means taking away the 12. Another way to see it: you are asking how many bundles of 12 inches fit into the length.',
+      art: doubleLine({ label: 'inches', vals: [0, 12, 24, 36] }, { label: 'feet', vals: [0, 1, 2, 3] }, { title: 'Bigger units, smaller count', mark: 3, caption: 'Feet are bigger than inches, so you need fewer of them — divide.' }),
+      why: 'Dividing undoes multiplying. Multiplying feet by 12 gives inches, so dividing inches by 12 brings you back to feet. Another way to see it: you are asking how many bundles of 12 inches fit into the length.',
     },
     {
       kind: 'concept',
       head: 'Metric moves the decimal point',
-      body: 'Metric anchors are powers of ten, so converting is just sliding the decimal point. Meters to centimeters: slide 2 places right (× 100). Meters to kilometers: slide 3 places left (÷ 1000). No long math needed!',
+      body: 'Metric anchors are 10, 100, or 1000, so converting just slides the decimal point. Meters to centimeters: 2 places right (× 100). Meters to kilometers: 3 places left (÷ 1000).',
       formula: { tex: '1 \\text{ m} = 100 \\text{ cm} = 1000 \\text{ mm}', note: 'No awkward twelves or sixteens — metric is all powers of ten.', parts: [{ sym: '100', means: 'two decimal places between meters and centimeters', tone: 'accent' }, { sym: '1000', means: 'three places between meters and millimeters', tone: 'ok' }] },
-      art: numberLine(0, 5, [
-          { at: 0, label: '0 m', color: SKY },
-          { at: 1, label: '100 cm', color: AMB },
-          { at: 2, label: '200 cm', color: AMB },
-          { at: 5, label: '500 cm', color: EMR },
-        ], { step: 1, title: 'meters along the top, centimeters below', caption: 'Metric anchors are all powers of ten, so the digits never change — only the point moves.' }),
+      art: doubleLine({ label: 'meters', vals: [0, 1, 2, 3, 4, 5] }, { label: 'cm', vals: [0, 100, 200, 300, 400, 500] }, { title: '100 centimeters in every meter', mark: 2, alt: 'A double number line. Each meter lines up with 100 more centimeters, so 2 meters lines up with 200 centimeters.', caption: '2 meters is 200 cm: same digit, moved two places.' }),
       why: 'Our number system is built on tens, so multiplying by 10 shifts every digit one place left, and multiplying by 100 shifts it two places. Since metric units are 10, 100, or 1000 apart, changing units only shifts the digits and the numbers stay the same.',
     },
     {
@@ -1468,8 +1553,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: multiplying inches into feet',
-      body: 'Inches → feet trips everyone up: kids multiply and get 36 in = 432 "feet". But feet are BIGGER, so 36 inches fits FEWER times: 36 ÷ 12 = 3 feet. Smaller-to-bigger always means divide.',
-      art: flow([{ label: 'Going to a BIGGER unit?', color: SKY }, { label: 'The number must get SMALLER', color: EMR }, { label: 'If it grew, you multiplied by mistake', color: ROSE }], { title: 'Sanity-check the size' }),
+      body: 'Some students turn 36 inches into feet by multiplying, and get 432 feet! But a foot is BIGGER than an inch, so fewer of them fit: 36 ÷ 12 = 3 feet. Small unit to big unit always means divide.',
+      art: strips([{ label: '36 inches', parts: 36, color: SKY }, { label: '3 feet', parts: 3, each: '1 ft', color: EMR }], { title: 'One desk, two rulers', alt: 'A bar cut into 36 inches above a bar of the same length cut into 3 feet', caption: 'Bigger pieces, so the number must get smaller.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '36 \\times 12 = 432', lines: ['432 feet of desk', 'Nonsense'], tone: 'bad' },
@@ -1492,7 +1577,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Anchors + direction = done',
-      body: 'Know the anchors: 12 in/ft, 3 ft/yd, 100 cm/m, 1000 m/km, 16 oz/lb. To a smaller unit, multiply; to a bigger unit, divide. Estimate the size first so a wrong direction can never sneak past you.',
+      body: 'Remember the anchor, like 12 inches in 1 foot. To a smaller unit, multiply. To a bigger unit, divide. Then check: smaller units should give a bigger number, and bigger units a smaller one.',
       art: flow([
           { label: 'recall the anchor' },
           { label: 'smaller unit? multiply' },
@@ -1510,9 +1595,9 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'Equivalent ratios share a multiplier',
-      body: 'Two ratios are equivalent when one is the other with BOTH parts multiplied by the same number. 2:3 × 4 gives 8:12, so 2:3 and 8:12 are equivalent. That shared multiplier is called the scale factor.',
+      body: 'Two ratios are equivalent when BOTH parts of one are multiplied by the same number to get the other. Multiply both parts of 2:3 by 4 and you get 8:12. That shared multiplier, 4, is called the scale factor.',
       formula: { tex: 'a : b = ka : kb', note: 'The same k on both sides leaves the comparison untouched.', parts: [{ sym: 'k', means: 'the scale factor, applied to both sides', tone: 'accent' }, { sym: '\\text{one side only}', means: 'changes the ratio into a different one', tone: 'bad' }] },
-      art: doubleLine({ label: '2 : 3 →', vals: [2, 4, 6, 8] }, { label: 'pairs with', vals: [3, 6, 9, 12] }, { title: '2:3, 4:6, 6:9, 8:12', caption: 'Every column is the same ratio wearing bigger numbers.' }),
+      art: doubleLine({ label: 'juice', vals: [2, 4, 6, 8] }, { label: 'water', vals: [3, 6, 9, 12] }, { title: 'Juice to water, always 2 : 3', mark: 3, alt: 'A double number line pairing juice with water: 2 with 3, 4 with 6, 6 with 9, and 8 with 12', caption: '8 : 12 is four copies of 2 : 3.' }),
       table: {
         head: ['ratio', '× what', 'equivalent?'],
         rows: [['2 : 3', '× 4', '8 : 12 ✓'], ['2 : 3', '× 5', '10 : 15 ✓'], ['2 : 3', '?', '8 : 15 ✗']],
@@ -1525,7 +1610,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'concept',
       head: 'Find the scale factor by dividing',
       body: 'To scale from 4 servings to 6 servings, divide: 6 ÷ 4 = 1.5. That 1.5 is your scale factor — multiply EVERY ingredient by it. Recipes, teams, paint mixes: same move every time.',
-      art: flow([{ label: 'New ÷ old = the factor', color: SKY }, { label: 'Apply it to BOTH sides', color: AMB }, { label: 'Check one pair to be sure', color: EMR }], { title: 'One number scales everything' }),
+      art: boxRows([{ label: 'old', boxes: 4, color: AMB, end: '4 servings' }, { label: 'new', boxes: 6, hot: 4, hotColor: AMB, color: EMR, end: '6 servings' }], { title: '6 is one and a half times 4', note: '6 ÷ 4 = 1.5', alt: 'A row of 4 servings above a row of 6 servings. The new row is the old 4 plus 2 more, which is half as many again.', caption: 'All of the old amount, plus half of it again.' }),
       formula: {
         tex: 'k = \\frac{\\text{new}}{\\text{old}}',
         note: 'Divide a new number by its old partner and you have the factor for everything else.',
@@ -1535,21 +1620,22 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'concept',
       head: 'From ratio to real counts',
-      body: 'A ratio like dogs:cats = 3:5 shows the pattern, not the real numbers. If there are actually 20 cats, find the multiplier: 20 ÷ 5 = 4. Then every ratio number gets × 4 — so dogs = 3 × 4 = 12.',
-      formula: { tex: '\\text{one part} = \\dfrac{\\text{total}}{\\text{parts}}', note: 'Know the TOTAL? Divide it by all the parts. Know just one group? Divide it by that group\'s own ratio number.', parts: [{ sym: '\\text{parts}', means: 'the ratio numbers added together', tone: 'accent' }, { sym: '\\text{one part}', means: 'what a single share is actually worth', tone: 'ok' }] },
+      body: 'Dogs to cats is 3:5, and there are really 20 cats. The cats make 5 equal parts, so each part is 20 ÷ 5 = 4 animals. Dogs have 3 parts, so there are 3 × 4 = 12 dogs.',
+      art: boxRows([{ label: 'dogs', boxes: 3, each: '4', color: AMB, end: '= 12' }, { label: 'cats', boxes: 5, each: '4', color: SKY, end: '= 20' }], { title: 'Every part is 4 animals', alt: '3 boxes of 4 for dogs, which is 12, above 5 boxes of 4 for cats, which is 20', caption: '20 cats fill 5 boxes, so each box holds 4.' }),
+      formula: { tex: '\\text{one part} = \\dfrac{\\text{real count}}{\\text{its ratio number}}', note: 'Told the total of everything instead? Divide it by all the parts added together.', parts: [{ sym: '\\text{real count}', means: 'the number you were told, like 20 cats', tone: 'accent' }, { sym: '\\text{its ratio number}', means: 'the parts that group has, like 5', tone: 'ok' }] },
       why: 'A ratio of 3:5 is like a plan that says "3 shares of dogs and 5 shares of cats". Each share is the same size. When you know the real number for one side, dividing by its ratio number tells you how big one share is, and then every other side is that share repeated.',
     },
     {
       kind: 'concept',
       head: 'Ratio tables organize the scaling',
-      body: 'Write the known pair as a row — 4 servings | 6 cups — then scale to a new row. Multiply both entries by the same factor and the table stays truthful. It\'s the same golden rule: both sides move together.',
-      art: doubleLine({ label: 'servings', vals: [2, 4, 6, 8] }, { label: 'cups', vals: [3, 6, 9, 12] }, { title: 'A ratio table, drawn out', caption: 'Each step right multiplies both rows by the same thing, so the ratio never changes.' }),
-      why: 'A ratio table is a list of equal recipes written in a row. Every column is the recipe made once, twice, or three times. Since each column is the same recipe scaled up, any two columns can be used to find a missing number.',
+      body: 'Write the pair you know, like 4 servings with 6 cups. Then multiply both numbers by the same factor to get a new pair. Double it and you have 8 servings with 12 cups.',
+      art: doubleLine({ label: 'servings', vals: [2, 4, 6, 8] }, { label: 'cups', vals: [3, 6, 9, 12] }, { title: 'A ratio table, drawn out', mark: 1, alt: 'A double number line pairing servings with cups: 2 with 3, 4 with 6, 6 with 9, and 8 with 12', caption: 'Each step right adds 2 servings and 3 cups.' }),
+      why: 'A ratio table is a list of equal recipes. Every pair is the same recipe made once, twice, or three times. Since each pair is the same recipe scaled up, any full pair can be used to find a missing number in another pair.',
     },
     {
       kind: 'example',
       head: 'Check equivalence: 2:3 and 8:12',
-      body: 'Is 2:3 equivalent to 8:12? Work it out one step at a time and say why each step is allowed.',
+      body: 'Is 2:3 equivalent to 8:12? Check that both parts use the same multiplier.',
       steps: { steps: [
         { tex: '8 \\div 2 = 4', text: 'Find the multiplier on the first parts. To get from 2 to 8 you multiply by 4, so the scale factor might be 4.' },
         { tex: '12 \\div 3 = 4', text: 'Check the second parts too. To get from 3 to 12 you also multiply by 4. Both sides use the same number.' },
@@ -1603,10 +1689,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Mix it: juice 2:5 with 10 cups juice',
       body: 'A punch uses juice to soda in the ratio 2:5. With 10 cups of juice, how much soda is needed?',
-      art: tape([
-          { label: 'juice', boxes: 2, each: '5', color: AMB },
-          { label: 'soda', boxes: 5, each: '5', color: SKY },
-        ], { title: 'each box is 5 cups', total: '10 cups juice, 25 cups soda', caption: 'Ten cups over two boxes means five per box — now fill the other row.' }),
+      art: boxRows([{ label: 'juice', boxes: 2, each: '5', color: AMB, end: '= 10 cups' }, { label: 'soda', boxes: 5, each: '5', color: SKY, end: '= 25 cups' }], { title: 'Each box is 5 cups', alt: '2 boxes of 5 cups for juice, which is 10 cups, above 5 boxes of 5 cups for soda, which is 25 cups', caption: '10 cups fill the 2 juice boxes, so every box holds 5.' }),
       steps: { steps: [
         { tex: '10 \\div 2 = 5', text: 'Find the scale factor from the juice side, since we know the real juice amount. Ten cups over 2 parts makes each part 5 cups.' },
         { tex: '\\text{scale factor} = 5', text: 'Every part of the ratio is multiplied by 5. Both sides must use the same factor, or the punch will taste different.' },
@@ -1641,8 +1724,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: scaling only one side',
-      body: 'The classic blunder: doubling the flour but not the eggs, or multiplying just one ratio part. BOTH parts of a ratio — and EVERY ingredient in a recipe — get the same scale factor. One-sided scaling breaks the ratio completely.',
-      art: tape([{ label: 'juice', boxes: 2, each: '2', color: SKY }, { label: 'water', boxes: 5, each: '1', color: ROSE }], { total: 'juice doubled to 4, water still 5', title: 'Scale both, or ruin the mix', caption: 'The recipe was 2 : 5. Doubling only the juice gives 4 : 5, which is a different drink.' }),
+      body: 'The classic mistake: making 4 times the juice but leaving the water alone. BOTH parts of a ratio, and every ingredient in a recipe, need the same scale factor. Scale one side only and the ratio breaks.',
+      art: boxRows([{ label: 'juice', boxes: 8, ring: 2, color: AMB }, { label: 'water', boxes: 3, ghost: 9, ring: 3, color: SKY }], { title: 'Juice × 4, but water × 1', note: 'The dashed water was forgotten', alt: '8 juice boxes outlined in 4 groups of 2, above 3 solid water boxes and 9 dashed ones that were forgotten', caption: 'Four batches of 2 : 3 need 8 juice and 12 water.' }),
       compare: {
         cols: [
           { title: 'Wrong', tex: '2 : 3 \\to 8 : 3', lines: ['Only the left grew', 'Different ratio'], tone: 'bad' },
@@ -1668,26 +1751,26 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'objective',
       head: 'Distance = rate × time',
-      body: 'Today you will master the speed formula d = r × t, the equation behind every road trip. You will find distance, speed, OR time — whichever is missing — and learn why the units must match before you touch the numbers.',
-      art: flow([{ label: 'Match the units first', color: SKY }, { label: 'Cover the missing one', color: AMB }, { label: 'Multiply or divide', color: EMR }], { title: 'The distance triangle' }),
+      body: 'Today you will master the speed formula d = r × t, the equation behind every road trip. You will find distance, speed, or time (whichever is missing) and learn why the units must match before you touch the numbers.',
+      art: flow([{ label: 'Match the units first', color: SKY }, { label: 'Cover the missing one', color: AMB }, { label: 'Multiply or divide', color: EMR }], { title: 'Three moves for any trip' }),
     },
     {
       kind: 'concept',
       head: 'Speed is a rate',
-      body: 'Speed tells you distance per unit of time: miles per hour, kilometers per hour, meters per second. A car at 60 mph covers 60 miles EACH hour. Speed is just a unit rate wearing a racing helmet.',
+      body: 'Speed tells you the distance for each unit of time: miles per hour, kilometers per hour, meters per second. A bike at 12 mph (miles per hour) covers 12 miles each hour, so 24 miles in 2 hours.',
       formula: { tex: 'r = \\dfrac{d}{t}', note: 'How much distance one unit of time buys you.', parts: [{ sym: 'd', means: 'the distance traveled altogether', tone: 'accent' }, { sym: 't', means: 'the time it took to travel it', tone: 'ok' }] },
       art: doubleLine(
         { label: 'hours', vals: [0, 1, 2, 3] },
         { label: 'miles', vals: [0, 12, 24, 36] },
-        { title: '12 miles every hour', mark: 1, caption: 'A speed is just a rate with time on one of the lines.' },
+        { title: '12 miles every hour', mark: 1, caption: '1 hour lines up with 12 miles. That is the speed.' },
       ),
       why: 'If you keep the same speed, each hour of travel adds the same number of miles. So the whole trip is made of equal one-hour pieces. Splitting the distance into the hours gives the size of one piece, and that size is the speed.',
     },
     {
       kind: 'concept',
       head: 'The triangle: d over r · t',
-      body: 'Distance, rate, and time link up as d = r × t. Picture a triangle with d on top and r and t on the bottom. Cover the one you want: d = r × t, r = d ÷ t, t = d ÷ r. One picture, three formulas.',
-      art: flow([{ label: 'Cover d → d = r × t', color: SKY }, { label: 'Cover r → r = d ÷ t', color: AMB }, { label: 'Cover t → t = d ÷ r', color: EMR }], { title: 'One triangle, three formulas', caption: 'Hide the thing you want and the triangle shows you what to do with the other two.' }),
+      body: 'Distance (d), rate (r), and time (t) are tied together by d = r × t. The triangle helps you remember all three formulas. Cover the letter you want, and look at how the other two sit.',
+      art: drtTriangle(),
       formula: {
         tex: 'd = r \\times t \\qquad r = \\frac{d}{t} \\qquad t = \\frac{d}{r}',
         note: 'Cover the letter you want and the triangle shows you what to do with the other two.',
@@ -1701,10 +1784,10 @@ export const RP_SLIDES: SlideBank = {
     },
     {
       kind: 'concept',
-      head: 'Units must match FIRST',
-      body: '"Miles per HOUR" only works with time in HOURS. If the time is in minutes, convert before computing: minutes ÷ 60 = hours, so 30 minutes = 0.5 hour. Going back from hours to minutes, multiply by 60: 0.25 hour = 15 minutes. Mismatched units give confident wrong answers.',
-      formula: { tex: '60 \\text{ mph} \\times 30 \\text{ min} \\to t = 0.5 \\text{ h}', note: 'A speed in miles per HOUR needs a time in hours.', parts: [{ sym: '30 \\text{ min}', means: 'must be converted before it is used', tone: 'bad' }, { sym: '0.5 \\text{ h}', means: 'the same time in the units the rate wants', tone: 'ok' }] },
-      art: flow([{ label: 'Speed in miles per HOUR?', color: SKY }, { label: 'Then time must be in hours', color: AMB }, { label: '30 minutes = 0.5 hours', color: EMR }], { title: 'Convert before you multiply' }),
+      head: 'Units must match first',
+      body: 'A speed in miles per hour only works with time in hours. If the time is in minutes, divide by 60 to turn it into hours: 30 minutes is 0.5 hour. Then multiply: 60 × 0.5 = 30 miles.',
+      formula: { tex: '30 \\text{ min} \\div 60 = 0.5 \\text{ h}', note: 'Minutes to hours: divide by 60. Hours to minutes: multiply by 60, so 0.25 hour is 15 minutes.', parts: [{ sym: '30 \\text{ min}', means: 'cannot be used with a speed per hour', tone: 'bad' }, { sym: '0.5 \\text{ h}', means: 'the same time, in the unit the speed uses', tone: 'ok' }] },
+      art: HALF_HOUR,
       compare: {
         cols: [
           { title: 'Wrong', tex: '60 \\text{ mph} \\times 30', lines: ['30 is minutes', '1800 miles!'], tone: 'bad' },
@@ -1718,7 +1801,7 @@ export const RP_SLIDES: SlideBank = {
       kind: 'example',
       head: 'Find distance: 12 mph for 3 hours',
       body: 'A cyclist rides at 12 mph for 3 hours. How far does she go?',
-      art: doubleLine({ label: 'hours', vals: [0, 1, 2, 3] }, { label: 'miles', vals: [0, 12, 24, 36] }, { title: 'Three hours reaches 36 miles' }),
+      art: doubleLine({ label: 'hours', vals: [0, 1, 2, 3] }, { label: 'miles', vals: [0, 12, 24, 36] }, { title: 'Three hours reaches 36 miles', mark: 3, alt: 'A double number line. 1 hour lines up with 12 miles, 2 hours with 24, and 3 hours with 36.' }),
       steps: { steps: [
         { tex: 'd = r \\times t', text: 'We want the distance, so cover d in the triangle. Distance equals rate times time.' },
         { tex: 'd = 12 \\times 3', text: 'Put in the rate and the time. The units match already, since the speed is per hour and the time is in hours.' },
@@ -1740,7 +1823,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'example',
       head: 'Find time: 150 miles at 50 mph',
-      body: 'How long does a 150-mile trip take at 50 mph? Work it out one step at a time and say why each step is allowed.',
+      body: 'How long does a 150-mile trip take at 50 mph? This time the missing number is the time.',
       steps: { steps: [
         { tex: 't = \\dfrac{d}{r}', text: 'We want the time, so cover t in the triangle. Time is the distance divided by the rate.' },
         { tex: 't = 150 \\div 50', text: 'Put in the numbers. This asks how many 50-mile hours fit into the 150-mile trip.' },
@@ -1800,8 +1883,8 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'trap',
       head: 'Trap: minutes pretending to be hours',
-      body: 'At 60 mph for 30 minutes, computing 60 × 30 = 1800 miles is wildly wrong — that\'s about as far as New York to Denver! MPH needs HOURS: 30 minutes = 0.5 hour, so the real distance is 60 × 0.5 = 30 miles. Convert time before you multiply.',
-      art: flow([{ label: '60 mph for 30 minutes', color: SKY }, { label: '30 is NOT the time to use', color: ROSE }, { label: 'Use 0.5 hours → 30 miles', color: EMR }], { title: 'Minutes need converting first' }),
+      body: 'At 60 mph for 30 minutes, 60 × 30 = 1800 miles is wildly wrong. That is about as far as New York to Denver! Change 30 minutes to 0.5 hour first. Then 60 × 0.5 = 30 miles.',
+      art: doubleLine({ label: 'time', vals: ['0', '30 min', '1 hour'] }, { label: 'miles', vals: ['0', '30', '60'] }, { title: 'A car going 60 mph', mark: 1, alt: 'A double number line. 30 minutes lines up with 30 miles, and 1 hour lines up with 60 miles.', caption: '30 minutes comes before 1 hour, so the car goes less than 60 miles.' }),
       why: 'In 30 minutes a car has not even gone as far as it would in one hour. In one hour it goes 60 miles. So the answer must be less than 60, and 1800 is far too big. That gives you a quick check on your answer.',
     },
     {
@@ -1824,7 +1907,7 @@ export const RP_SLIDES: SlideBank = {
     {
       kind: 'summary',
       head: 'Three friends, one triangle',
-      body: 'd = r × t connects distance, rate, and time — cover the missing one in the triangle to pick your formula. Multiply for distance; divide the distance for rate or time. And ALWAYS match the units first: minutes become hours (÷ 60) before mph math.',
+      body: 'Cover the missing one in the triangle to pick your formula. Multiply to get distance. Divide the distance to get rate or time. Always match the units first: with mph, turn minutes into hours by dividing by 60.',
       art: flow([
           { label: 'circle what is missing' },
           { label: 'check the units match' },

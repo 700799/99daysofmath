@@ -26,7 +26,7 @@
     }
   ],
   "explanation": [
-    "The corner, point $P$, and point $Q$ form a triangle with the pond inside it, and the two paths are two of its sides.",
+    "The corner, point $P$, and point $Q$ form a triangle with the pond inside it, and the two paths are two of its sides. We know the angle between them, so use the Law of Cosines, $c^2 = a^2 + b^2 - 2ab\\cos C$.",
     "The squares of the paths add to $30^2 + 80^2 = 900 + 6400 = 7300$.",
     "The correction term uses $\\cos 60^\\circ = \\frac{1}{2}$: it is $2 \\times 30 \\times 80 \\times \\frac{1}{2} = 2400$.",
     "So $c^2 = 7300 - 2400 = 4900$, and the distance across is $c = 70$ m."

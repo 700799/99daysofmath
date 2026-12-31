@@ -1,6 +1,6 @@
 import type { LessonSlide, SlideBank } from './types';
 import type { SlideArt } from './types';
-import { AMB, EMR, INK, ROSE, SKY, VIO, W, arrow, art, axes, bars, balancePoint, boxPlot, dot, dotPlot, draws, fades, flow, histogram, line, path, pie, rect, sortedRow, text } from '../slideArt';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, arrow, art, axes, bars, balancePoint, boxPlot, brace, circle, dot, dotPlot, draws, fades, flow, histogram, line, path, pie, polygon, rect, sortedRow, text } from '../slideArt';
 import type { Range } from '../slideArt';
 
 // AP Statistics slide decks, units 1-7: describing data, center and spread,
@@ -10,6 +10,42 @@ import type { Range } from '../slideArt';
 
 const f = (n: number) => (Math.round(n * 100) / 100).toString();
 const sgn = (n: number) => f(n).replace('-', '−');
+
+/** Extra labels laid over a ready-made figure. */
+const add = (a: SlideArt, extra: string): SlideArt => ({ ...a, svg: a.svg.replace('</svg>', `${extra}</svg>`) });
+
+type Shape = (t: number) => number;
+const SYM: Shape = (t) => Math.exp(-0.5 * ((t - 0.5) / 0.16) ** 2);
+const RIGHT_TAIL: Shape = (t) => t ** 1.4 * Math.exp(-9 * t);
+const LEFT_TAIL: Shape = (t) => RIGHT_TAIL(1 - t);
+/** The outline of a pile of data, filled, standing on `base`. */
+function pile(x: number, w: number, base: number, shape: Shape, tall: number, col: string): string {
+  const h = Array.from({ length: 101 }, (_, i) => shape(i / 100));
+  const top = Math.max(...h);
+  return path(`M ${f(x)} ${base} ${h.map((v, i) => `L ${f(x + (i / 100) * w)} ${f(base - (v / top) * tall)}`).join(' ')} L ${f(x + w)} ${base} Z`, col, 2.6, `${col}33`);
+}
+/** Where the true mean and median of that shape fall, from 0 to 1. */
+function middle(shape: Shape): { mean: number; median: number } {
+  const n = 2000, h = Array.from({ length: n }, (_, i) => shape((i + 0.5) / n));
+  const total = h.reduce((a, v) => a + v, 0);
+  let run = 0, median = 0;
+  for (let i = 0; i < n && run < total / 2; i++) { run += h[i]; median = (i + 0.5) / n; }
+  return { mean: h.reduce((a, v, i) => a + (v * (i + 0.5)) / n, 0) / total, median };
+}
+
+/** The correlation of a list of points, so a label never claims an r the picture does not have. */
+function corr(pts: [number, number][]): number {
+  const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+  const s = (g: (p: [number, number]) => number) => pts.reduce((a, p) => a + g(p), 0);
+  return s((p) => (p[0] - mx) * (p[1] - my)) / Math.sqrt(s((p) => (p[0] - mx) ** 2) * s((p) => (p[1] - my) ** 2));
+}
+/** A small scatterplot with no numbers on it; points are given on a 0 to 10 square. */
+function mini(x: number, y: number, s: number, pts: [number, number][], col: string): string {
+  return line(x, y, x, y + s, INK, 1.8) + line(x, y + s, x + s, y + s, INK, 1.8) + pts.map(([a, b]) => dot(x + (a / 10) * s, y + s - (b / 10) * s, 4, col)).join('');
+}
+const TIGHT_UP: [number, number][] = [[1, 1.8], [2, 1.7], [3, 3.9], [4, 3.4], [5, 5.9], [6, 5.3], [7, 7.8], [8, 7.1], [9, 9.3]];
+const LOOSE_UP: [number, number][] = [[1, 3.5], [2, 1.5], [3, 6], [4, 2.8], [5, 7.8], [6, 3.6], [7, 8.4], [8, 5], [9, 7.2]];
+const TIGHT_DOWN: [number, number][] = [[1, 8.9], [2, 8.2], [3, 6.8], [4, 6.5], [5, 4.9], [6, 4.4], [7, 2.8], [8, 2.5], [9, 1.1]];
 
 /**
  * A normal curve over a baseline marked at μ ± 1σ, 2σ, 3σ, with an optional
@@ -21,6 +57,7 @@ function normalFig(o: {
   shade?: [number, number];
   shadeColor?: string;
   shadeLabel?: { text: string; at: number; y?: number };
+  shade2?: { range: [number, number]; color: string; text: string; at: number; y?: number };
   marks?: { at: number; label: string; color?: string }[];
   tickText?: (k: number) => string;
   title?: string;
@@ -36,9 +73,10 @@ function normalFig(o: {
   let b = o.title ? text(W / 2, 28, o.title, { size: 13, fill: VIO }) : '';
   b += line(x0 - 10, base, x1 + 10, base, INK, 1.8);
   const col = o.shadeColor ?? SKY;
-  if (o.shade) {
-    const a = Math.max(lo, Math.min(...o.shade));
-    const z = Math.min(hi, Math.max(...o.shade));
+  for (const [range, tint] of [[o.shade, col], [o.shade2?.range, o.shade2?.color ?? col]] as [[number, number] | undefined, string][]) {
+    if (!range) continue;
+    const a = Math.max(lo, Math.min(...range));
+    const z = Math.min(hi, Math.max(...range));
     const n = 60;
     let d = `M ${f(X(a))} ${f(base)}`;
     for (let i = 0; i <= n; i++) {
@@ -46,7 +84,7 @@ function normalFig(o: {
       d += ` L ${f(X(v))} ${f(Y(v))}`;
     }
     d += ` L ${f(X(z))} ${f(base)} Z`;
-    b += fades(path(d, col, 1.5, `${col}55`), 0.3);
+    b += fades(path(d, tint, 1.5, `${tint}55`), 0.3);
   }
   const n = 120;
   let d = '';
@@ -63,9 +101,10 @@ function normalFig(o: {
   for (const m of o.marks ?? []) {
     const mc = m.color ?? ROSE;
     b += line(X(m.at), base, X(m.at), Y(m.at), mc, 2, '5 4');
-    b += text(X(m.at), base + 38, m.label, { size: 11, fill: mc });
+    b += text(X(m.at), base + 38, m.label, { size: 13, fill: mc });
   }
-  if (o.shadeLabel) b += text(X(o.shadeLabel.at), o.shadeLabel.y ?? 172, o.shadeLabel.text, { size: 12, fill: col });
+  if (o.shadeLabel) b += text(X(o.shadeLabel.at), o.shadeLabel.y ?? 172, o.shadeLabel.text, { size: 14, fill: col });
+  if (o.shade2) b += text(X(o.shade2.at), o.shade2.y ?? 172, o.shade2.text, { size: 14, fill: o.shade2.color });
   return art(o.alt, b, o.caption);
 }
 
@@ -98,7 +137,7 @@ function scatterFig(
     const yhat = o.fit.a + o.fit.b * o.resid.x;
     b += line(ax.X(o.resid.x), ax.Y(o.resid.y), ax.X(o.resid.x), ax.Y(yhat), ROSE, 3);
     b += dot(ax.X(o.resid.x), ax.Y(o.resid.y), 6, ROSE);
-    b += text(ax.X(o.resid.x) + 10, (ax.Y(o.resid.y) + ax.Y(yhat)) / 2 + 4, o.resid.label, { size: 11, fill: ROSE, anchor: 'start' });
+    b += text(ax.X(o.resid.x) + 10, (ax.Y(o.resid.y) + ax.Y(yhat)) / 2 + 8, o.resid.label, { size: 13, fill: ROSE, anchor: 'start' });
   }
   if (o.mean) {
     const m = o.mean;
@@ -160,29 +199,29 @@ function treeFig(o: { first: [string, string]; second: [[string, string], [strin
   const seg = (p: [number, number], q: [number, number], col: string, delay: number) =>
     draws(line(p[0], p[1], q[0], q[1], col, 2.2), 140, delay);
   b += seg(root, L1[0], SKY, 0) + seg(root, L1[1], SKY, 0);
-  b += text(95, 97, o.first[0], { size: 11, fill: SKY });
-  b += text(95, 168, o.first[1], { size: 11, fill: SKY });
+  b += text(88, 90, o.first[0], { size: 13, fill: SKY });
+  b += text(88, 180, o.first[1], { size: 13, fill: SKY });
   b += seg(L1[0], L2[0], AMB, 0.4) + seg(L1[0], L2[1], AMB, 0.4) + seg(L1[1], L2[2], AMB, 0.4) + seg(L1[1], L2[3], AMB, 0.4);
-  b += text(210, 57, o.second[0][0], { size: 11, fill: AMB });
-  b += text(210, 105, o.second[0][1], { size: 11, fill: AMB });
-  b += text(210, 157, o.second[1][0], { size: 11, fill: AMB });
-  b += text(210, 205, o.second[1][1], { size: 11, fill: AMB });
+  b += text(207, 55, o.second[0][0], { size: 13, fill: AMB });
+  b += text(207, 111, o.second[0][1], { size: 13, fill: AMB });
+  b += text(207, 155, o.second[1][0], { size: 13, fill: AMB });
+  b += text(207, 211, o.second[1][1], { size: 13, fill: AMB });
   b += dot(root[0], root[1], 5, INK);
   for (const p of L1) b += dot(p[0], p[1], 4.5, SKY);
   L2.forEach((p, i) => {
     const hot = o.hot?.includes(i);
     b += dot(p[0], p[1], 4.5, hot ? ROSE : AMB);
-    b += fades(text(284, p[1] + 4, o.ends[i], { size: 11, fill: hot ? ROSE : INK, anchor: 'start', op: hot ? undefined : 0.75 }), 0.9);
+    b += fades(text(284, p[1] + 4, o.ends[i], { size: 13, fill: hot ? ROSE : INK, anchor: 'start', op: hot ? undefined : 0.75 }), 0.9);
   });
   return art(o.alt, b, o.caption);
 }
 
 /** The 36 outcomes of two dice, with the ones in an event shaded. */
 function diceGrid(hot: (first: number, second: number) => boolean, o: { title?: string; caption?: string; alt: string; note?: string }): SlideArt {
-  const s = 20, gx = 130, gy = 66;
+  const s = 27, gx = 124, gy = 62;
   let b = o.title ? text(W / 2, 28, o.title, { size: 13, fill: VIO }) : '';
-  b += text(gx + 3 * s, 44, 'second die', { size: 10, op: 0.65 });
-  b += text(96, gy + 3 * s + 4, 'first die', { size: 10, op: 0.65, anchor: 'end' });
+  b += text(gx + 3 * s, 41, 'second die', { size: 12 });
+  b += text(94, gy + 3 * s + 4, 'first die', { size: 12, anchor: 'end' });
   let count = 0;
   for (let c = 1; c <= 6; c++) b += text(gx + (c - 0.5) * s, gy - 8, String(c), { size: 10, op: 0.7 });
   for (let r = 1; r <= 6; r++) {
@@ -193,7 +232,7 @@ function diceGrid(hot: (first: number, second: number) => boolean, o: { title?: 
       b += fades(rect(gx + (c - 1) * s, gy + (r - 1) * s, s, s, h ? ROSE : INK, h ? `${ROSE}66` : 'none', h ? 2 : 1, 3), 0.02 * (r * 6 + c));
     }
   }
-  b += text(W / 2, 212, o.note ?? `${count} of 36 outcomes shaded`, { size: 12, fill: ROSE });
+  b += text(gx + 3 * s, 248, o.note ?? `${count} of 36 outcomes shaded`, { size: 12, fill: ROSE });
   return art(o.alt, b, o.caption);
 }
 
@@ -205,8 +244,8 @@ function popGrid(
   o: { numbered?: boolean; rowLabels?: string[]; colors?: Record<number, string>; title?: string; caption?: string; alt: string; note?: string },
 ): SlideArt {
   const rows = Math.ceil(n / cols);
-  const dx = 26, dy = Math.min(34, 150 / Math.max(1, rows - 1));
-  const x0 = (W - (cols - 1) * dx) / 2 + 10, y0 = 72;
+  const dx = o.numbered ? 35 : 26, dy = Math.min(o.numbered ? 40 : 34, 150 / Math.max(1, rows - 1));
+  const x0 = (W - (cols - 1) * dx) / 2 + (o.numbered ? 0 : 10), y0 = o.numbered ? 60 : 72;
   let b = o.title ? text(W / 2, 28, o.title, { size: 13, fill: VIO }) : '';
   for (let i = 0; i < n; i++) {
     const r = Math.floor(i / cols), c = i % cols;
@@ -214,13 +253,13 @@ function popGrid(
     const label = i + 1;
     const hot = picked.includes(label);
     const col = o.colors?.[label] ?? (hot ? ROSE : INK);
-    b += fades(hot ? dot(x, y, 9, col) : `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="none" stroke="${INK}" stroke-width="1.6" opacity="0.5"/>`, 0.02 * i);
-    if (o.numbered) b += text(x, y + 3, String(label).padStart(2, '0'), { size: 8, fill: hot ? '#fff' : INK, op: hot ? undefined : 0.6 });
+    b += fades(hot ? dot(x, y, o.numbered ? 15 : 9, col) : `<circle cx="${f(x)}" cy="${f(y)}" r="${o.numbered ? 14 : 7}" fill="none" stroke="${INK}" stroke-width="1.6" opacity="0.5"/>`, 0.02 * i);
+    if (o.numbered) b += text(x, y + 4.5, String(label).padStart(2, '0'), { size: 13, fill: hot ? '#0b1020' : INK });
   }
   (o.rowLabels ?? []).forEach((t, r) => {
-    b += text(x0 - 24, y0 + r * dy + 4, t, { size: 11, op: 0.7, anchor: 'end' });
+    b += text(x0 - 20, y0 + r * dy + 5, t, { size: 14, anchor: 'end' });
   });
-  if (o.note) b += text(W / 2, 240, o.note, { size: 12, fill: ROSE });
+  if (o.note) b += text(W / 2, 244, o.note, { size: 13, fill: ROSE });
   return art(o.alt, b, o.caption);
 }
 
@@ -229,13 +268,16 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Pictures that tell the truth about data',
-    body: 'Twenty students name a favorite lunch; 24 students report a commute time. Today you will pick the right graph for each kind of variable, read it, and describe its shape in plain words. The right picture makes a pile of numbers talk.',
-    art: bars([{ name: 'students', vals: [8, 6, 4, 2], color: SKY }], { labels: ['pizza', 'tacos', 'salad', 'other'], title: 'Favorite lunch of 20 students', caption: 'Pizza 8, tacos 6, salad 4, other 2 — a categorical variable on a bar graph.' }),
+    body: 'Twenty students named a favorite lunch. A picture makes the counts easy to compare. Today you will pick the right graph for each kind of data, read it, and describe its shape in plain words.',
+    art: add(
+      bars([{ name: 'students', vals: [8, 6, 4, 2], color: SKY }], { labels: ['pizza', 'tacos', 'salad', 'other'], title: 'Favorite lunch of 20 students', caption: 'Each bar is as tall as its count: 8 + 6 + 4 + 2 = 20.' }),
+      [8, 6, 4, 2].map((v, i) => text(59 + i * 82.5, 206 - (148 * v) / 8 - 7, String(v), { size: 16, fill: SKY })).join(''),
+    ),
   },
   {
     kind: 'concept',
     head: 'Two kinds of variables',
-    body: 'A CATEGORICAL variable sorts individuals into groups: eye color, favorite lunch. A QUANTITATIVE variable is a number you can average: height, commute time. A number used as a label, like a jersey number or a zip code, is still categorical — averaging zip codes means nothing.',
+    body: 'A CATEGORICAL variable sorts people into groups, like eye color. A QUANTITATIVE variable is a number you can average, like height. A zip code looks like a number, but it is only a label, so it is categorical.',
     why: 'Arithmetic only makes sense on numbers that measure an amount. Adding 2 siblings and 3 siblings gives 5 siblings, a real quantity, but adding two zip codes gives a number that names no place at all. Asking whether the average would mean anything tests exactly this.',
     compare: {
       cols: [
@@ -264,14 +306,22 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Quantitative data: dot plots and histograms',
-    body: 'Quantitative data lives in a DOT PLOT (one dot per value), a STEMPLOT, or a HISTOGRAM. Fifteen students report how many pets they have: four say 0, six say 1, three say 2, one says 3 and one says 4. The dot plot shows every single value. So does a stemplot: with tens digits as stems, 2|3 stands for the value 23.',
-    why: 'A number line shows how far apart values are, which a list of categories cannot. Stacking a dot or a bar over each value shows where the data pile up, where they thin out and where there are gaps, and that picture of the pile is the shape of the distribution.',
+    body: 'Quantitative data goes on a number line. A DOT PLOT puts one dot over the line for each value. A HISTOGRAM groups the values into equal intervals and draws one bar for each.',
+    why: 'A number line shows how far apart values are, which a list of categories cannot. Stacking dots over it shows where the data pile up, where they thin out and where there are gaps. That picture is the shape. A stemplot does the same with digits: with tens as stems, 2 | 3 stands for 23.',
     art: dotPlot([0, 1, 2, 3, 4], [4, 6, 3, 1, 1], { title: 'Pets owned by 15 students', unit: 'number of pets', caption: 'Count the dots: 4 + 6 + 3 + 1 + 1 = 15 students. The tallest stack is at 1 pet.' }),
   },
   {
     kind: 'concept',
     head: 'Describe it with SOCS',
-    body: 'Describe any distribution with SOCS: Shape, Outliers, Center, Spread — always in context. Shape is symmetric, skewed right, or skewed left, and it can be unimodal (one peak), bimodal (two peaks), or roughly uniform (flat).',
+    art: art(
+      'Three data piles: one symmetric, one with a long tail to the right called skewed right, and one with a long tail to the left called skewed left',
+      pile(14, 112, 150, SYM, 90, EMR) + pile(144, 112, 150, RIGHT_TAIL, 90, AMB) + pile(274, 112, 150, LEFT_TAIL, 90, ROSE) +
+        line(8, 150, 392, 150, INK, 2) +
+        text(70, 178, 'symmetric', { size: 15, fill: EMR }) + text(200, 178, 'skewed right', { size: 15, fill: AMB }) + text(330, 178, 'skewed left', { size: 15, fill: ROSE }) +
+        arrow(206, 200, 252, 200, AMB, 2.4) + text(200, 224, 'tail on the right', { size: 13 }) + arrow(324, 200, 278, 200, ROSE, 2.4) + text(330, 224, 'tail on the left', { size: 13 }) + text(70, 204, 'both sides match', { size: 13 }),
+      'Shape is the first thing to say.',
+    ),
+    body: 'SOCS is a checklist: Shape, Outliers, Center, Spread. Start with the shape. It can be symmetric or skewed. It can also have one peak (unimodal), two peaks (bimodal), or be flat (uniform).',
     why: 'Two data sets can share the same mean and still look nothing alike, so one number is never enough. SOCS forces four questions, what pattern, anything odd, what is typical and how much do values vary, so the description captures the whole distribution and not just one piece of it.',
     compare: {
       cols: [
@@ -285,10 +335,18 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Skew is named for the tail',
-    body: 'The skew is named for the TAIL, not the peak. A long tail stretching toward the high values is skewed RIGHT. That tail drags the mean toward it, so in a skewed-right distribution the mean usually sits above the median.',
+    art: (() => {
+      const m = middle(RIGHT_TAIL), X = (t: number) => 34 + t * 336;
+      return art('A data pile that is tall on the left with a long thin tail to the right. The median is marked near the tall part and the mean is marked further right, toward the tail',
+        pile(34, 336, 186, RIGHT_TAIL, 124, AMB) + line(24, 186, 380, 186, INK, 2) +
+          line(X(m.median), 186, X(m.median), 52, EMR, 2.8, '6 4') + text(X(m.median) + 2, 42, 'median', { size: 15, fill: EMR }) + line(X(m.mean), 186, X(m.mean), 74, ROSE, 2.8, '6 4') + text(X(m.mean) + 6, 84, 'mean', { size: 15, fill: ROSE, anchor: 'start' }) +
+          arrow(232, 136, 330, 162, AMB, 2.6) + text(240, 126, 'the long thin tail', { size: 15, fill: AMB, anchor: 'start' }) + text(34, 210, 'low values', { size: 13, anchor: 'start' }) + text(370, 210, 'high values', { size: 13, anchor: 'end' }),
+        'The mean leans toward the tail. The median stays with the pile.');
+    })(),
+    body: 'Look for the TAIL, the long thin side, not the tall side. A tail on the right means skewed RIGHT. The tail also pulls the mean toward it, so here the mean usually sits above the median.',
     why: 'The mean is the balance point of the data, so a few far-out values in the tail act like a long lever and drag it toward them. The median only counts positions, so it stays with the bulk. Try 1, 2, 3, 4, 100: the mean is 22 but the median is still 3.',
     formula: {
-      tex: '\\text{tail to the right} \\;\\Rightarrow\\; \\text{skewed right} \\;\\Rightarrow\\; \\bar{x} > \\text{median}',
+      tex: '\\text{skewed right:}\\quad \\bar{x} > \\text{median}',
       note: 'The mean chases the tail; the median stays put with the pile.',
       parts: [
         { sym: '\\text{tail}', means: 'the thin stretched-out side of the graph', tone: 'warn' },
@@ -381,7 +439,16 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'example',
     head: 'A two-way table: conditional percent',
-    body: 'Fifty students were asked whether they prefer online or in-person class. Prefers online: 10th grade 12, 11th grade 18. Prefers in person: 10th grade 13, 11th grade 7. What percent of 11th graders prefer online, and how does that compare with 10th graders?',
+    art: art(
+      'Two bars of equal length. The 10th grade bar is 48 percent online and 52 percent in person. The 11th grade bar is 72 percent online and 28 percent in person',
+      [['10th grade', 48, 12, 70], ['11th grade', 72, 18, 152]].map(([g, p, n, y]) => {
+        const w = Number(p) * 3.4, yy = Number(y);
+        return text(30, yy - 10, String(g), { size: 15, anchor: 'start' }) + rect(30, yy, w, 44, SKY, `${SKY}44`, 2.6, 5) + rect(30 + w, yy, 340 - w, 44, AMB, `${AMB}22`, 2.6, 5) +
+          text(30 + w / 2, yy + 28, `${n} online: ${p}%`, { size: 15, fill: SKY }) + text(30 + w + (340 - w) / 2, yy + 28, `${25 - Number(n)}`, { size: 15, fill: AMB });
+      }).join('') + text(370, 224, 'in person', { size: 14, fill: AMB, anchor: 'end' }) + text(30, 224, 'each bar is 25 students', { size: 14, anchor: 'start' }),
+      'Each grade is its own whole, so each bar is 100%.',
+    ),
+    body: 'Fifty students chose online or in-person class. Of the 25 in 11th grade, 18 chose online. Of the 25 in 10th grade, 12 did. What percent of 11th graders prefer online, and how does 10th grade compare?',
     steps: {
       steps: [
         { tex: '18 + 7 = 25', text: 'Stay inside the 11th-grade row, because the question says of 11th graders. That row total, 25, is the new whole we will divide by.' },
@@ -389,7 +456,7 @@ const STAT_1: LessonSlide[] = [
         { tex: '\\frac{12}{25} = 0.48', text: 'Do the same in the 10th-grade row to compare: 12 of 25 prefer online, which is 48%. Both rows have 25 students, so the two percents are a fair comparison.' },
         { tex: '72\\% - 48\\% = 24\\%', text: 'So 72% of 11th graders but only 48% of 10th graders prefer online, a 24-point gap between the grades.' },
       ],
-      answer: '72\\% \\text{ of 11th graders (vs. } 48\\% \\text{ of 10th)}',
+      answer: '72\\% \\text{; 10th grade: } 48\\%',
     },
     table: {
       head: ['', 'online', 'in person', 'total'],
@@ -430,7 +497,11 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: naming the skew after the pile',
-    body: 'A histogram with its tall bars on the right and a long thin tail to the left looks "heavy on the right," so students call it skewed right. It is skewed LEFT. Skew follows the tail. The exam-score histogram, piled up at 80–100 with a tail down to 50, is skewed left and its mean is below its median.',
+    art: add(
+      histogram(['50–60', '60–70', '70–80', '80–90', '90–100'], [1, 2, 4, 9, 8], { title: 'Exam scores of 24 students', caption: 'The tail points to the low scores: skewed left.', alt: 'A histogram with tall bars on the right for scores of 80 to 100 and a thin tail of short bars reaching left to 50' }),
+      arrow(180, 116, 70, 156, ROSE, 3) + text(66, 104, 'the tail names it', { size: 15, fill: ROSE, anchor: 'start' }),
+    ),
+    body: 'The tall bars are on the right, so students call this skewed right. It is skewed LEFT, because the long thin tail points left. Skew is named for the tail, never for the pile.',
     compare: {
       cols: [
         { title: 'Looks like', lines: ['"The bars are tall on the right"', '"so it is skewed right"', 'Wrong'], tone: 'bad' },
@@ -467,10 +538,10 @@ const STAT_1: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Graphs, shape, and the right words',
-    body: 'Categorical variables get bar graphs and pie charts, read with relative frequencies. Quantitative variables get dot plots and histograms, described with SOCS. Skew is named for the tail, and the mean follows the tail. In a two-way table, a conditional percent divides by a row or column total.',
+    body: 'Decide what kind of variable you have, then pick the graph. Skew is named for the tail, and the mean follows the tail. A conditional percent divides by the total of one row or column.',
     table: {
       head: ['variable', 'graph', 'describe with'],
-      rows: [['categorical', 'bar graph, pie chart', 'counts, relative frequencies'], ['quantitative', 'dot plot, histogram', 'shape, outliers, center, spread'], ['two categorical', 'two-way table', 'marginal and conditional percents']],
+      rows: [['categorical', 'bar graph or pie chart', 'counts, percents'], ['quantitative', 'dot plot or histogram', 'SOCS'], ['two categorical', 'two-way table', 'row percents']],
     },
   },
 ];
@@ -516,11 +587,11 @@ const deviationsFig = (() => {
   b += line(X(6), 56, X(6), y, ROSE, 2, '5 4');
   b += text(X(6), 46, 'mean 6', { size: 12, fill: ROSE });
   b += fades(dot(X(3), y - 12, 6, AMB), 0.1) + fades(dot(X(5), y - 12, 6, AMB), 0.2) + fades(dot(X(5), y - 28, 6, AMB), 0.3) + fades(dot(X(8), y - 12, 6, AMB), 0.4) + fades(dot(X(9), y - 12, 6, AMB), 0.5);
-  b += draws(arrow(X(6), 104, X(3), 104, SKY, 2.4), 120, 0.6) + text(X(4.5), 96, '−3', { size: 12, fill: SKY });
-  b += draws(arrow(X(6), 82, X(5), 82, SKY, 2.4), 40, 0.7) + text(X(5.5), 74, '−1 (twice)', { size: 12, fill: SKY });
-  b += draws(arrow(X(6), 104, X(8), 104, EMR, 2.4), 80, 0.8) + text(X(7), 96, '+2', { size: 12, fill: EMR });
-  b += draws(arrow(X(6), 82, X(9), 82, EMR, 2.4), 120, 0.9) + text(X(7.5), 74, '+3', { size: 12, fill: EMR });
-  b += text(W / 2, 236, 'squared: 9, 1, 1, 4, 9 → sum 24', { size: 12, op: 0.75 });
+  b += draws(arrow(X(6), 104, X(3), 104, SKY, 2.4), 120, 0.6) + text(X(3.9), 98, '−3', { size: 14, fill: SKY });
+  b += draws(arrow(X(6), 76, X(5), 76, SKY, 2.4), 40, 0.7) + text(X(4.85), 81, '−1, twice', { size: 14, fill: SKY, anchor: 'end' });
+  b += draws(arrow(X(6), 104, X(8), 104, EMR, 2.4), 80, 0.8) + text(X(7), 98, '+2', { size: 14, fill: EMR });
+  b += draws(arrow(X(6), 76, X(9), 76, EMR, 2.4), 120, 0.9) + text(X(7.5), 69, '+3', { size: 14, fill: EMR });
+  b += text(W / 2, 212, 'squared: 9 + 1 + 1 + 4 + 9 = 24', { size: 15 });
   return art('The values 3, 5, 5, 8 and 9 on a number line with arrows from the mean of 6 to each value showing deviations of minus 3, minus 1, minus 1, plus 2 and plus 3', b, 'Each arrow is a deviation x − x̄. Squaring makes them all positive; their sum is 24.');
 })();
 
@@ -528,14 +599,14 @@ const STAT_2: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'One number for the middle, one for the spread',
-    body: 'Seven students spent 4, 6, 7, 8, 10, 12 and 16 minutes on homework. Today you will find the center two ways, measure the spread three ways, draw a boxplot, and decide with a rule — not a feeling — whether a value is an outlier.',
+    body: 'Seven students timed their homework. Today you will find the middle two ways, measure how spread out the times are, draw a boxplot, and use a rule to decide whether a value is an outlier.',
     art: balancePoint([4, 6, 7, 8, 10, 12, 16], 9, { lo: 3, hi: 17, median: 8, title: 'Homework minutes: 4, 6, 7, 8, 10, 12, 16', caption: 'The beam balances at the mean, 9. The median, 8, is the 4th of the 7 values.' }),
   },
   {
     kind: 'concept',
     head: 'Mean and median',
-    body: 'The MEAN is the balance point: add the values and divide by n. The MEDIAN is the middle value once the data are sorted; when n is even, average the two middle values. For 4, 6, 7, 8, 10, 12, 16 the mean is 63 ÷ 7 = 9 and the median is the 4th value, 8.',
-    why: 'Picture the values as equal weights on a ruler: the mean is the point where the ruler balances, so one distant weight pulls it strongly. The median only asks which value has half the data on each side, so how big the extreme values are does not matter, just their order.',
+    body: 'The MEAN is the total shared out equally: add the values, then divide by how many there are. The MEDIAN is the middle value of the sorted list. For 4, 6, 7, 8, 10, 12, 16 the mean is 9 and the median is 8.',
+    why: 'Picture the values as equal weights on a ruler. The mean is the point where the ruler balances, so one distant weight pulls it strongly. The median only asks which value has half the data on each side, so the size of the extremes does not matter. With an even count, average the two middle values.',
     formula: {
       tex: '\\bar{x} = \\frac{\\sum x}{n} = \\frac{63}{7} = 9',
       note: 'The median needs no formula — just sort and count to the middle.',
@@ -549,8 +620,8 @@ const STAT_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Quartiles and the IQR',
-    body: 'QUARTILES cut the sorted data into quarters. Q1 is the median of the lower half and Q3 the median of the upper half; when n is odd, leave the overall median out of both halves. The IQR = Q3 − Q1 is the width of the middle 50%.',
-    why: 'Q1, the median and Q3 split the sorted data into four groups with equal counts. The IQR measures the width of the middle two groups together, so it ignores the extremes in both tails. That makes it a measure of spread that one wild value cannot stretch.',
+    body: 'QUARTILES cut sorted data into quarters. Q1 is the median of the lower half. Q3 is the median of the upper half. Their distance, Q3 − Q1, is the interquartile range, or IQR.',
+    why: 'Q1, the median and Q3 split the data into four groups of about the same size. The IQR is the width of the middle two, so one wild value at either end cannot stretch it. With an odd count, leave the median itself out of both halves.',
     formula: {
       tex: '\\text{IQR} = Q_3 - Q_1 = 12 - 6 = 6',
       note: 'For 4, 6, 7 | 8 | 10, 12, 16: the lower half has median 6, the upper half has median 12.',
@@ -560,13 +631,33 @@ const STAT_2: LessonSlide[] = [
         { sym: '\\text{IQR}', means: 'the spread of the middle half of the data', tone: 'warn' },
       ],
     },
-    art: sortedRow([4, 6, 7, 8, 10, 12, 16], { middle: 3, label: 'median 8 — left out of both halves', title: 'Sort, find the middle, then halve', caption: 'Lower half 4, 6, 7 gives Q1 = 6. Upper half 10, 12, 16 gives Q3 = 12.' }),
+    art: (() => {
+      const v = [4, 6, 7, 8, 10, 12, 16];
+      const X = (i: number) => 32 + i * 56;
+      let b = '';
+      v.forEach((n, i) => {
+        const col = i === 3 ? ROSE : i === 1 ? SKY : i === 5 ? EMR : INK;
+        b += rect(X(i) - 23, 92, 46, 50, col, col === INK ? 'none' : `${col}2a`, col === INK ? 1.8 : 3, 7) + text(X(i), 124, String(n), { size: 20, fill: col });
+      });
+      b += text(X(1), 78, 'Q1', { size: 16, fill: SKY }) + text(X(3), 78, 'median', { size: 16, fill: ROSE }) + text(X(5), 78, 'Q3', { size: 16, fill: EMR });
+      b += brace(X(0) - 20, X(2) + 20, 162, 'lower half', SKY, 14) + brace(X(4) - 20, X(6) + 20, 162, 'upper half', EMR, 14);
+      return art('The sorted values 4, 6, 7, 8, 10, 12, 16 with Q1 = 6, median 8 and Q3 = 12 marked, and the lower and upper halves braced', b + text(W / 2, 226, 'IQR = 12 − 6 = 6', { size: 18, fill: VIO }), 'Find the middle first. Then find the middle of each half.');
+    })(),
   },
   {
     kind: 'concept',
     head: 'Standard deviation: typical distance from the mean',
-    body: 'The STANDARD DEVIATION s is roughly the typical distance of a value from the mean. Find each deviation x − x̄, square it, add them up, divide by n − 1, and take the square root. A small s means the values huddle near the mean; a large s means they are spread out. Adding a constant to every value leaves s alone; multiplying every value by b multiplies s by |b|.',
-    why: 'Deviations from the mean always add to zero, because the mean balances the distances on each side, so we square them to make every distance count. Dividing by n − 1 instead of n corrects for data being closer to their own mean than to the true one. The square root brings back the original units.',
+    art: (() => {
+      const X = (v: number) => 40 + v * 32;
+      const row = (y: number, vals: number[], col: string, s: string) => {
+        const seen: Record<number, number> = {};
+        return line(X(1) - 10, y, X(10) + 14, y, INK, 2.2) + polygon([[X(6), y + 4], [X(6) - 9, y + 20], [X(6) + 9, y + 20]], VIO, `${VIO}44`, 2) +
+          vals.map((v) => { seen[v] = (seen[v] ?? 0) + 1; return dot(X(v), y - 11 - (seen[v] - 1) * 18, 8, col); }).join('') + text(X(6), y - 56, s, { size: 16, fill: col });
+      };
+      return art('Two dot plots with the same mean of 6. The values 5, 6, 6, 7 huddle together with s about 0.8. The values 2, 4, 8, 10 are spread out with s about 3.7', row(92, [5, 6, 6, 7], EMR, 'huddled: s ≈ 0.8') + row(200, [2, 4, 8, 10], AMB, 'spread out: s ≈ 3.7') + text(X(6) + 16, 112, 'mean 6', { size: 13, fill: VIO, anchor: 'start' }) + text(X(6) + 16, 220, 'mean 6', { size: 13, fill: VIO, anchor: 'start' }), 'Same mean, very different spread.');
+    })(),
+    body: 'STANDARD DEVIATION, written s, is roughly how far a typical value sits from the mean. When values huddle close to the mean, s is small. When they are spread out, s is large.',
+    why: 'Distances above and below the mean cancel out to zero, so we square each one before adding. Then we divide by n − 1 and take the square root to get back to the original units. We use n − 1 because sample values sit a little closer to their own mean than to the true one. Adding 5 to every value leaves s alone. Doubling every value doubles s.',
     formula: {
       tex: 's = \\sqrt{\\dfrac{\\sum (x - \\bar{x})^{2}}{n - 1}}',
       note: 'Squaring stops the negatives from canceling the positives; the square root brings the units back.',
@@ -580,8 +671,8 @@ const STAT_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Five numbers, one boxplot, one outlier rule',
-    body: 'The FIVE-NUMBER SUMMARY (min, Q1, median, Q3, max) draws a BOXPLOT: the box holds the middle half, the whiskers reach the smallest and largest values that are not outliers. The 1.5 × IQR RULE: a value is an outlier if it is below Q1 − 1.5·IQR or above Q3 + 1.5·IQR.',
-    why: 'The box shows how wide the middle half of the data is, so a value more than one and a half box-widths beyond the box is far from where most of the data live. The 1.5 is a convention, not a law, but it flags the few values well outside the pack and ignores ordinary stragglers.',
+    body: 'A BOXPLOT draws five numbers: min, Q1, median, Q3, max. The box holds the middle half of the data. A value is an outlier if it lies more than one and a half box-widths beyond either end of the box.',
+    why: 'The box shows how wide the middle half is, so a value more than one and a half box-widths past it is far from where most of the data live. The 1.5 is an agreed convention, not a law of nature. An outlier gets its own dot, and the whisker stops at the last value that is not one.',
     formula: {
       tex: '\\text{fences:}\\quad Q_1 - 1.5\\,\\text{IQR} \\qquad Q_3 + 1.5\\,\\text{IQR}',
       note: 'For the homework data: 6 − 9 = −3 and 12 + 9 = 21. Nothing lies outside, so no outliers.',
@@ -721,11 +812,11 @@ const STAT_2: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: n instead of n − 1, and Q1 + Q3',
-    body: 'Two slips cost the most points. Dividing the squared deviations by n gives a slightly-too-small answer (24 ÷ 5 = 4.8 instead of 6); a sample standard deviation divides by n − 1. And the IQR is Q3 MINUS Q1 — a width, never a sum. Sort before you find any median or quartile.',
+    body: 'Two slips cost the most points. A sample standard deviation divides by n − 1, not by n. And the IQR is Q3 MINUS Q1. It is a width, so it is never a sum.',
     compare: {
       cols: [
-        { title: 'Wrong', lines: ['variance = 24 ÷ 5 = 4.8', 'IQR = 6 + 12 = 18'], tone: 'bad' },
-        { title: 'Right', lines: ['variance = 24 ÷ 4 = 6', 'IQR = 12 − 6 = 6'], tone: 'ok' },
+        { title: 'Wrong', lines: ['5 values: 24 ÷ 5', 'IQR = 12 + 6'], tone: 'bad' },
+        { title: 'Right', lines: ['5 values: 24 ÷ 4', 'IQR = 12 − 6'], tone: 'ok' },
       ],
       note: 'Sample standard deviation: n − 1 on the bottom. IQR: subtract, and it must come out positive.',
     },
@@ -763,10 +854,10 @@ const STAT_2: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Center, spread, and what to trust',
-    body: 'Mean and median measure center; standard deviation, IQR and range measure spread. The five-number summary draws the boxplot, and the 1.5 × IQR rule decides which dots sit outside the whiskers. When the data are skewed or hold an outlier, report the resistant pair: median and IQR.',
+    body: 'Mean and median measure the center. Standard deviation and IQR measure the spread. When the data are skewed or have an outlier, report the pair that resists it: the median and the IQR.',
     table: {
       head: ['measure', 'what it is', 'resistant?'],
-      rows: [['mean', 'sum ÷ n', 'no'], ['median', 'middle of the sorted list', 'yes'], ['standard deviation', 'typical distance from the mean (÷ n − 1)', 'no'], ['IQR', 'Q3 − Q1, width of the middle half', 'yes']],
+      rows: [['mean', 'sum ÷ n', 'no'], ['median', 'middle value', 'yes'], ['s', 'typical distance from the mean', 'no'], ['IQR', 'Q3 − Q1', 'yes']],
     },
   },
 ];
@@ -776,14 +867,24 @@ const STAT_3: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'The bell curve, and where a score sits on it',
-    body: 'Test scores follow N(500, 100): a bell curve centered at 500 with standard deviation 100. A score of 650 sits 1.5 standard deviations above the mean, so z = 1.5. Today you will turn any value into a z-score and any z-score into an area under the curve.',
+    body: 'Test scores often make a bell-shaped pile. Here the center is 500 and one standard deviation is 100. Today you will say how far out a score like 650 sits, and what share of students scored below it.',
     art: normalFig({ mu: 500, sigma: 100, marks: [{ at: 650, label: 'x = 650, z = 1.5' }], title: 'Scores are N(500, 100)', caption: 'The ticks are one standard deviation apart. 650 is one and a half of them past 500.', alt: 'A normal curve centered at 500 with ticks every 100 and a dashed line at 650 labeled z equals 1.5' }),
   },
   {
     kind: 'concept',
     head: 'Two numbers describe the whole curve',
-    body: 'A NORMAL distribution is a symmetric bell curve described by its mean μ, the center, and its standard deviation σ, the distance from the center out to the point where the curve stops bending downward and starts bending upward. We write N(μ, σ). N(500, 100) and N(64.5, 2.5) are the same shape, just relabeled.',
-    why: 'Every normal curve has the same bell shape, and only its center and its scale change. Changing μ slides the whole curve left or right, and changing σ stretches or squeezes it. So two numbers are enough to rebuild any normal curve from the one standard bell.',
+    art: (() => {
+      const X = (v: number) => 30 + (v / 16) * 340;
+      const bell = (mu: number, s: number, tall: number, col: string) => {
+        let d = '';
+        for (let i = 0; i <= 120; i++) d += `${i ? ' L' : 'M'} ${f(X((i / 120) * 16))} ${f(190 - tall * Math.exp(-0.5 * (((i / 120) * 16 - mu) / s) ** 2))}`;
+        return path(d, col, 3.2);
+      };
+      return art('Two bell curves on one line. One is centered at 4 with σ = 1, tall and narrow. The other is centered at 10 with σ = 2, half as tall and twice as wide', line(20, 190, 384, 190, INK, 2) + bell(4, 1, 132, SKY) + bell(10, 2, 66, AMB) + line(X(4), 190, X(4), 58, SKY, 1.8, '5 4') + line(X(10), 190, X(10), 124, AMB, 1.8, '5 4') +
+        text(X(4), 214, 'μ = 4', { size: 15, fill: SKY }) + text(X(10), 214, 'μ = 10', { size: 15, fill: AMB }) + text(X(5.3), 74, 'σ = 1: narrow', { size: 15, fill: SKY, anchor: 'start' }) + text(X(11.4), 122, 'σ = 2: wide', { size: 15, fill: AMB, anchor: 'start' }), 'μ slides the bell. σ stretches it.');
+    })(),
+    body: 'A NORMAL distribution is a symmetric bell curve. The mean μ says where the center is. The standard deviation σ says how wide it is. We write N(μ, σ).',
+    why: 'Every normal curve is the same bell. Changing μ slides it left or right, and changing σ stretches or squeezes it. So two numbers are enough to draw it. You can even see σ: it is the distance from the center to the spot where the curve switches from bending down to bending up.',
     formula: {
       tex: 'N(\\mu,\\ \\sigma)',
       note: 'Same bell every time; μ slides it along the axis and σ stretches it wider or squeezes it narrower.',
@@ -796,10 +897,10 @@ const STAT_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The empirical rule: 68–95–99.7',
-    body: 'About 68% of values lie within 1σ of the mean, 95% within 2σ, and 99.7% within 3σ. Whatever is left over is split evenly between the two tails: beyond 2σ there is 5% in total, so 2.5% on each side.',
+    body: 'In any normal curve, about 68% of values lie within 1 standard deviation of the mean, 95% within 2, and 99.7% within 3. What is left over splits evenly between the two tails.',
     why: 'The bell is built so that most values cluster near the center and the tails thin out fast. Measured in standard deviations from the mean, the share inside 1, 2 and 3 steps is always the same, 68%, 95% and 99.7%, whatever the units and whatever μ and σ are.',
     formula: {
-      tex: '\\mu \\pm 1\\sigma:\\ 68\\%\\qquad \\mu \\pm 2\\sigma:\\ 95\\%\\qquad \\mu \\pm 3\\sigma:\\ 99.7\\%',
+      tex: '\\pm 1\\sigma:\\ 68\\% \\quad \\pm 2\\sigma:\\ 95\\% \\quad \\pm 3\\sigma:\\ 99.7\\%',
       note: 'Halve the leftover for one tail: (100 − 95)/2 = 2.5% beyond 2σ on one side.',
       parts: [
         { sym: '68\\%', means: 'between 400 and 600 for N(500, 100)', tone: 'accent' },
@@ -807,12 +908,20 @@ const STAT_3: LessonSlide[] = [
         { sym: '2.5\\%', means: 'above 700 — half of the 5% left over', tone: 'warn' },
       ],
     },
-    art: normalFig({ mu: 500, sigma: 100, shade: [400, 600], shadeLabel: { text: '68%', at: 500, y: 150 }, title: 'Within one standard deviation', caption: 'The shaded middle, 400 to 600, holds about 68% of all scores.', alt: 'A normal curve centered at 500 with the region from 400 to 600 shaded and labeled 68 percent' }),
+    art: add(
+      normalFig({ mu: 500, sigma: 100, shade: [400, 600], shadeLabel: { text: '68%', at: 500, y: 150 }, title: 'Scores with mean 500 and σ = 100', caption: 'From 400 to 600 is one step each way. From 300 to 700 is two.', alt: 'A normal curve centered at 500 with 400 to 600 shaded and labeled 68 percent, a bracket from 300 to 700 labeled 95 percent and a bracket from 200 to 800 labeled 99.7 percent' }),
+      ([[91.1, 230, '95%', EMR], [136.7, 250, '99.7%', AMB]] as [number, number, string, string][]).map(([h, y, t, c]) => line(200 - h, y - 4, 200 - 28, y - 4, c, 2.2) + line(200 + 28, y - 4, 200 + h, y - 4, c, 2.2) + line(200 - h, y - 9, 200 - h, y + 1, c, 2.2) + line(200 + h, y - 9, 200 + h, y + 1, c, 2.2) + text(200, y + 1, t, { size: 14, fill: c })).join(''),
+    ),
   },
   {
     kind: 'concept',
     head: 'The z-score counts standard deviations',
-    body: 'A Z-SCORE says how many standard deviations a value sits from the mean: z = (x − μ)/σ. Negative z means below the mean. Because z has no units, it lets you compare a test score with a height, or a score on one test with a score on another.',
+    art: add(
+      normalFig({ mu: 500, sigma: 100, marks: [], title: 'Same curve, two rulers', caption: '700 is two standard deviations above 500, so its z-score is 2.', alt: 'A normal curve centered at 500 with a row of scores from 200 to 800 and under it a row of z-scores from minus 3 to 3. The score 700 lines up with z = 2' }),
+      text(10, 214, 'x', { size: 14, anchor: 'start' }) + text(10, 238, 'z', { size: 15, fill: SKY, anchor: 'start' }) + [-3, -2, -1, 0, 1, 2, 3].map((z) => text(200 + z * 45.56, 238, sgn(z), { size: 15, fill: z === 2 ? ROSE : SKY })).join('') +
+        line(200 + 2 * 45.56, 180, 200 + 2 * 45.56, 90, ROSE, 2.4, '5 4') + text(200 + 2 * 45.56, 80, '2 steps out', { size: 14, fill: ROSE }) + arrow(200, 90, 200 + 45.56, 90, ROSE, 0.01),
+    ),
+    body: 'A z-score says how many standard deviations a value sits from the mean. Above the mean it is positive, below the mean it is negative. It has no units, so you can compare a test score with a height.',
     why: 'Subtracting μ moves the center of the data to 0, and dividing by σ rescales one standard deviation to exactly 1. Every normal distribution is relabeled onto the same standard scale, which is why one table serves them all and why values from different variables can be compared.',
     formula: {
       tex: 'z = \\frac{x - \\mu}{\\sigma}',
@@ -827,14 +936,15 @@ const STAT_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The table gives the area to the LEFT',
-    body: 'The standard normal table (or normalcdf) gives the AREA TO THE LEFT of a z-score — the proportion of values below x. For an area to the right, subtract from 1. For an area between two values, subtract the two left-areas. Always sketch and shade before you compute.',
-    why: 'Area under the curve is the proportion of values, and the total area is 1. The table lists the area from the far left edge up to z, which is everything below x. Anything else, above or between, is built from these left-areas by subtracting from 1 or subtracting two of them.',
-    art: normalFig({ mu: 0, sigma: 1, shade: [-3.6, 1], shadeLabel: { text: 'area to the left of z', at: -0.9, y: 170 }, tickText: (k) => (k === 0 ? '0' : k > 0 ? String(k) : `−${-k}`), marks: [{ at: 1, label: 'z' }], title: 'The standard normal curve, N(0, 1)', caption: 'The table reports the shaded part: everything below the z you look up.', alt: 'The standard normal curve with everything to the left of z equals 1 shaded' }),
+    body: 'Area under the curve is a share of the values. The normal table, or normalcdf on a calculator, gives the area to the LEFT of z: the share below that value. For the area to the right, subtract from 1.',
+    why: 'All the values together make an area of 1. The table lists the area from the far left up to z. Everything else is built from that: above z is 1 minus the left area, and between two z-values is the bigger left area minus the smaller one.',
+    art: normalFig({ mu: 0, sigma: 1, shade: [-3.6, 1], shadeLabel: { text: 'area to the left', at: -0.25, y: 172 }, tickText: (k) => (k === 0 ? '0' : k > 0 ? String(k) : `−${-k}`), marks: [{ at: 1, label: 'z' }], title: 'The standard normal curve, N(0, 1)', caption: 'The table reports the shaded part: everything below the z you look up.', alt: 'The standard normal curve with everything to the left of z equals 1 shaded' }),
   },
   {
     kind: 'concept',
     head: 'Going backwards: from a percent to a value',
-    body: 'Some questions start with the area: "what score is the top 10%?" Find the z with that area to its LEFT (invNorm), then unstandardize: x = μ + zσ. Top 10% means 90% is to the left, which is z ≈ 1.28.',
+    art: normalFig({ mu: 0, sigma: 1, shade: [-3.6, 1.28], shadeLabel: { text: '90%', at: -0.1, y: 150 }, shade2: { range: [1.28, 3.6], color: ROSE, text: '10%', at: 1.95, y: 158 }, tickText: (n) => sgn(n), marks: [{ at: 1.28, label: 'z ≈ 1.28', color: VIO }], title: 'Which z has 90% to its left?', caption: 'Start from the area and read back to the z.', alt: 'The standard normal curve with 90 percent shaded to the left of z = 1.28 and 10 percent shaded to the right' }),
+    body: 'Some questions start with the percent: what score is the top 10%? Top 10% means 90% is to the LEFT. Look up the z with that area, or use invNorm. It is about 1.28. Then turn z back into a score.',
     why: 'The z-score formula is just an equation, z = (x − μ)/σ, so to find x we undo it step by step: multiply by σ to cancel the division, then add μ to cancel the subtraction. Finding z from the percent is the same table, read in reverse.',
     formula: {
       tex: 'x = \\mu + z\\,\\sigma',
@@ -864,14 +974,14 @@ const STAT_3: LessonSlide[] = [
     body: 'For N(500, 100), about what percent of scores lie between 400 and 600, and about what percent score above 700?',
     steps: {
       steps: [
-        { tex: '400 = 500 - 1(100),\\quad 600 = 500 + 1(100)', text: 'Write the endpoints in standard deviations from the mean. Since σ = 100, the numbers 400 and 600 are exactly 1σ below and 1σ above 500, so the 1σ part of the rule applies.' },
+        { tex: '500 - 100 = 400,\\ 500 + 100 = 600', text: 'Write the endpoints in standard deviations from the mean. Since σ = 100, the numbers 400 and 600 are exactly 1σ below and 1σ above 500, so the 1σ part of the rule applies.' },
         { tex: '68\\%', text: 'The empirical rule says about 68% of values lie within 1σ of the mean, so about 68% of the scores are between 400 and 600.' },
         { tex: '700 = 500 + 2(100)', text: 'Now 700 is exactly 2σ above the mean. The rule says 95% lie within 2σ, so 100% − 95% = 5% lie outside, split between the two tails.' },
         { tex: '\\frac{5\\%}{2} = 2.5\\%', text: 'The curve is symmetric, so the two tails are equal. Half of the 5% is in the upper tail, so about 2.5% of scores are above 700.' },
       ],
-      answer: '68\\%\\ \\text{between 400 and 600;}\\ 2.5\\%\\ \\text{above 700}',
+      answer: '\\text{about } 68\\% \\text{ and } 2.5\\%',
     },
-    art: normalFig({ mu: 500, sigma: 100, shade: [700, 860], shadeColor: ROSE, shadeLabel: { text: '2.5%', at: 745, y: 172 }, marks: [{ at: 700, label: 'x = 700, z = 2', color: VIO }], title: 'The tail above 700', caption: '5% lies beyond 2σ in both tails together, so 2.5% sits in this one.', alt: 'A normal curve centered at 500 with the small tail to the right of 700 shaded and labeled 2.5 percent' }),
+    art: normalFig({ mu: 500, sigma: 100, shade: [400, 600], shadeLabel: { text: '68%', at: 500, y: 150 }, shade2: { range: [700, 860], color: ROSE, text: '2.5%', at: 760, y: 170 }, marks: [], title: 'Shade both parts of the question', caption: 'Blue is 400 to 600. The small tail is above 700.', alt: 'A normal curve centered at 500 with 400 to 600 shaded and labeled 68 percent and the small tail above 700 shaded and labeled 2.5 percent' }),
   },
   {
     kind: 'example',
@@ -932,7 +1042,7 @@ const STAT_3: LessonSlide[] = [
       ],
       answer: '\\approx 628',
     },
-    art: normalFig({ mu: 500, sigma: 100, shade: [628, 860], shadeColor: EMR, shadeLabel: { text: 'top 10%', at: 700, y: 172 }, marks: [{ at: 628, label: 'cutoff 628', color: EMR }], title: 'Where does the top 10% begin?', caption: '90% of the area sits left of the dashed line, 10% to its right.', alt: 'A normal curve centered at 500 with the region to the right of 628 shaded and labeled top 10 percent' }),
+    art: normalFig({ mu: 500, sigma: 100, shade: [628, 860], shadeColor: EMR, shadeLabel: { text: 'top 10%', at: 745, y: 146 }, marks: [{ at: 628, label: 'cutoff 628', color: EMR }], title: 'Where does the top 10% begin?', caption: '90% of the area sits left of the dashed line, 10% to its right.', alt: 'A normal curve centered at 500 with the region to the right of 628 shaded and labeled top 10 percent' }),
   },
   {
     kind: 'example',
@@ -946,7 +1056,7 @@ const STAT_3: LessonSlide[] = [
       ],
       answer: '0.0668',
     },
-    art: normalFig({ mu: 10, sigma: 0.2, shade: [9.28, 9.7], shadeColor: ROSE, shadeLabel: { text: '0.0668', at: 9.55, y: 172 }, marks: [{ at: 9.7, label: '9.7 oz, z = −1.5' }], title: 'Bag weights are N(10, 0.2) oz', caption: 'The rejected bags are the thin left tail below 9.7 ounces.', alt: 'A normal curve centered at 10 with the tail below 9.7 shaded and labeled 0.0668' }),
+    art: normalFig({ mu: 10, sigma: 0.2, shade: [9.28, 9.7], shadeColor: ROSE, shadeLabel: { text: '0.0668', at: 9.5, y: 158 }, marks: [{ at: 9.7, label: '9.7 oz, z = −1.5' }], title: 'Bag weights are N(10, 0.2) oz', caption: 'The rejected bags are the thin left tail below 9.7 ounces.', alt: 'A normal curve centered at 10 with the tail below 9.7 shaded and labeled 0.0668' }),
   },
   {
     kind: 'protip',
@@ -957,10 +1067,11 @@ const STAT_3: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: reading the wrong side of the table',
-    body: 'The table always gives the area to the LEFT. The proportion of scores above 650 is 1 − 0.9332 = 0.0668, not 0.9332. A quick sanity check: a value above the mean has more than half the area to its left, so "above" must be less than 0.5.',
+    art: normalFig({ mu: 500, sigma: 100, shade: [140, 650], shadeLabel: { text: '0.9332 below', at: 490, y: 160 }, shade2: { range: [650, 860], color: ROSE, text: '0.0668 above', at: 745, y: 138 }, marks: [{ at: 650, label: '650, z = 1.5', color: VIO }], title: 'The two parts add to 1', caption: 'The table gives the blue part. The question may want the other one.', alt: 'A normal curve centered at 500 split at 650, with 0.9332 of the area below and 0.0668 above' }),
+    body: 'The table always gives the area to the LEFT. For scores above 650 you must subtract from 1. Check the size: 650 is above the mean, so fewer than half the scores are above it.',
     compare: {
       cols: [
-        { title: 'Below 650', tex: 'P(z < 1.5) = 0.9332', lines: ['Straight from the table', 'Big — most scores are below'], tone: 'ok' },
+        { title: 'Below 650', tex: '0.9332', lines: ['Straight from the table', 'Big — most scores are below'], tone: 'ok' },
         { title: 'Above 650', tex: '1 - 0.9332 = 0.0668', lines: ['Subtract from 1', 'Small — only the right tail'], tone: 'warn' },
       ],
       note: 'The two areas must add to 1. If yours do not, you read the table for the wrong side.',
@@ -995,10 +1106,11 @@ const STAT_3: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Standardize, then shade',
-    body: 'A normal distribution is N(μ, σ). The z-score z = (x − μ)/σ measures distance from the mean in standard deviations. The table gives the area to the left of z; subtract from 1 for the right, subtract two left-areas for between. To go backwards, look up z from the area and unstandardize with x = μ + zσ.',
+    body: 'Turn the value into a z-score. The table gives the area to its left. Subtract from 1 for the right side, or subtract two left areas for a middle part. To go backwards, find z from the area, then use x = μ + zσ.',
     table: {
-      head: ['z', 'area to the left', 'where it came up'],
-      rows: [['−1.5', '0.0668', 'chip bags under 9.7 oz'], ['−1', '0.1587', 'heights under 62 in'], ['1', '0.8413', 'heights under 67 in'], ['1.28', '0.90', 'top 10% cutoff, 628'], ['1.5', '0.9332', 'scores under 650']],
+      head: ['z', 'area to the left', 'area to the right'],
+      rows: [['−1.5', '0.0668', '0.9332'], ['−1', '0.1587', '0.8413'], ['0', '0.5', '0.5'], ['1', '0.8413', '0.1587'], ['1.5', '0.9332', '0.0668']],
+      note: 'Each row adds to 1. Opposite z-scores trade places.',
     },
   },
 ];
@@ -1012,13 +1124,19 @@ const STAT_4: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Two variables, one line through the cloud',
-    body: 'Five students studied 1, 2, 3, 4 and 5 hours and scored 60, 65, 75, 80 and 90. Today you will describe the pattern, measure how tight it is with r, fit the least-squares line, and then use that line carefully — predicting inside the data and never far beyond it.',
+    body: 'Each dot is one student: hours studied across, test score up. Today you will describe the pattern, measure how tight it is, fit the best line, and use that line to predict.',
     art: scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: 'hours', yLabel: 'score', title: 'Hours studied vs. test score', caption: 'Five points climbing to the right in nearly a straight line: positive, linear, strong.', alt: 'A scatterplot of five points at (1, 60), (2, 65), (3, 75), (4, 80) and (5, 90) rising to the right' }),
   },
   {
     kind: 'concept',
     head: 'Reading a scatterplot',
-    body: 'A SCATTERPLOT shows two quantitative variables: the EXPLANATORY variable x on the horizontal axis and the RESPONSE y on the vertical. Describe it with direction (positive or negative), form (linear or curved), strength (how tightly the points hug the form), and any unusual points.',
+    art: art(
+      'Three small scatterplots: a tight band of dots rising, a loose cloud of dots rising, and a tight set of dots that bends in a curve',
+      mini(14, 50, 104, TIGHT_UP, EMR) + mini(148, 50, 104, LOOSE_UP, AMB) + mini(282, 50, 104, [[1, 1], [2, 3.7], [3, 5.6], [4, 7.1], [5, 7.9], [6, 8.5], [7, 8.9], [8, 9.1], [9, 9.2]], VIO) +
+        text(66, 184, 'strong, linear', { size: 14, fill: EMR }) + text(200, 184, 'weaker, linear', { size: 14, fill: AMB }) + text(334, 184, 'strong, curved', { size: 14, fill: VIO }) + text(W / 2, 224, 'all three are positive: they go up to the right', { size: 14 }),
+      'Same direction, but different form and strength.',
+    ),
+    body: 'The EXPLANATORY variable goes across and the RESPONSE goes up. Then describe three things. Direction: up or down? Form: straight or curved? Strength: how tightly do the dots follow the pattern?',
     why: 'Each point is one individual measured twice, so the cloud shows whether the two measurements move together. Direction says whether they rise together, form says whether a straight line is a fair summary, and strength says how closely a single line follows the points.',
     compare: {
       cols: [
@@ -1032,8 +1150,15 @@ const STAT_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Correlation r',
-    body: 'The CORRELATION r measures the direction and strength of a LINEAR relationship. It is always between −1 and 1, has no units, and does not change if you swap x and y or change units. Near 0 is weak; near ±1 is strong. For the study data r = 0.993 — very strong and positive.',
-    why: 'The correlation r is built from z-scores: it averages the products of each point\'s x z-score and y z-score. Points up-right or down-left give positive products and the others negative, so r measures how consistently the points follow a line. Z-scores have no units, so r has none either.',
+    art: art(
+      `Three small scatterplots with their correlations: a tight falling band with r = ${sgn(corr(TIGHT_DOWN))}, a loose rising cloud with r = ${f(corr(LOOSE_UP))} and a tight rising band with r = ${f(corr(TIGHT_UP))}`,
+      mini(14, 54, 104, TIGHT_DOWN, ROSE) + mini(148, 54, 104, LOOSE_UP, AMB) + mini(282, 54, 104, TIGHT_UP, EMR) +
+        text(66, 186, `r = ${sgn(corr(TIGHT_DOWN))}`, { size: 17, fill: ROSE }) + text(200, 186, `r = ${f(corr(LOOSE_UP))}`, { size: 17, fill: AMB }) + text(334, 186, `r = ${f(corr(TIGHT_UP))}`, { size: 17, fill: EMR }) +
+        text(66, 210, 'tight, falling', { size: 13 }) + text(200, 210, 'loose, rising', { size: 13 }) + text(334, 210, 'tight, rising', { size: 13 }),
+      'The sign is the direction. The size is the strength.',
+    ),
+    body: 'CORRELATION, written r, puts one number on the direction and strength of a straight-line pattern. It runs from −1 to 1. Near 1 or −1 the dots hug a line. Near 0 they do not.',
+    why: 'Turn each x and each y into a z-score, multiply each pair, and average the products. A dot that is high in both, or low in both, gives a positive product. A dot that is high in one and low in the other gives a negative one. So r shows how consistently the dots follow a line. It has no units, and swapping x and y does not change it.',
     formula: {
       tex: '-1 \\le r \\le 1',
       note: 'The sign gives the direction, the size gives the strength. r = −0.9 is stronger than r = 0.4.',
@@ -1047,8 +1172,8 @@ const STAT_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The least-squares regression line',
-    body: 'The LEAST-SQUARES LINE ŷ = a + bx makes the sum of the squared residuals as small as possible. Its slope is b = r·(s_y/s_x), and it always passes through the point of means (x̄, ȳ), so a = ȳ − b·x̄. For the study data that line is ŷ = 51.5 + 7.5x.',
-    why: 'Of all possible lines, the least-squares line has the smallest total of squared vertical misses, so large misses are punished hard. Forcing it through (x̄, ȳ) balances the misses above and below. The slope r·s_y/s_x says that one s_x step in x moves the prediction only r steps of s_y in y.',
+    body: 'The LEAST-SQUARES LINE is the line that keeps the vertical misses as small as possible overall. Write it with a hat, ŷ, because it gives predictions. For our five students it is ŷ = 51.5 + 7.5x.',
+    why: 'Every line misses some dots. Square each vertical miss and add them up, and this line has the smallest total. Squaring makes one big miss cost much more than a few small ones. The line always passes through the point of means, (x̄, ȳ), which balances the misses above and below.',
     formula: {
       tex: '\\hat{y} = a + bx,\\qquad b = r\\,\\frac{s_y}{s_x},\\qquad a = \\bar{y} - b\\,\\bar{x}',
       note: 'The hat on ŷ says "predicted". The line is a model, not a list of the actual scores.',
@@ -1058,27 +1183,35 @@ const STAT_4: LessonSlide[] = [
         { sym: '(\\bar{x}, \\bar{y})', means: 'the point of means, always on the line: (3, 74)', tone: 'warn' },
       ],
     },
-    art: scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: 'hours', yLabel: 'score', fit: { a: 51.5, b: 7.5, label: 'ŷ = 51.5 + 7.5x', at: [4.1, 56], anchor: 'start' }, mean: { x: 3, y: 74, label: '(x̄, ȳ) = (3, 74)' }, title: 'The least-squares line through the point of means', caption: 'The line passes through (3, 74) and climbs 7.5 points for every extra hour.', alt: 'The five study points with the least-squares line y-hat equals 51.5 plus 7.5x drawn through them and the point of means (3, 74) marked' }),
+    art: scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: 'hours', yLabel: 'score', fit: { a: 51.5, b: 7.5, label: 'ŷ = 51.5 + 7.5x', at: [3.6, 86], anchor: 'end' }, mean: { x: 3, y: 74, label: '(x̄, ȳ) = (3, 74)' }, title: 'The least-squares line through the point of means', caption: 'The line passes through (3, 74) and climbs 7.5 points for every extra hour.', alt: 'The five study points with the least-squares line y-hat equals 51.5 plus 7.5x drawn through them and the point of means (3, 74) marked' }),
   },
   {
     kind: 'concept',
     head: 'Residuals: actual minus predicted',
-    body: 'A RESIDUAL is actual − predicted, y − ŷ. Positive means the point sits above the line; negative means below. The residuals of a least-squares line always add to zero. Plotted against x, they should scatter with no pattern; a curve in that residual plot means a line is the wrong model. And r² is the fraction of the variation in y that the linear relationship with x explains.',
-    why: 'A residual measures the miss of one prediction, in the units of y: how far above or below the line the actual point sits. A least-squares line balances its positive and negative misses, so they sum to zero, and r² compares the size of the leftover misses with the total variation in y.',
+    art: (() => {
+      const Y = (x: number) => 206 - (x - 40) * 0.44;
+      let b = line(34, 226, 34, 34, INK, 2) + line(34, 226, 384, 226, INK, 2) + line(40, Y(40), 372, Y(372), SKY, 3);
+      b += line(130, Y(130), 130, 96, EMR, 4) + dot(130, 96, 7, AMB) + dot(130, Y(130), 5, SKY) + line(276, Y(276), 276, 164, ROSE, 4) + dot(276, 164, 7, AMB) + dot(276, Y(276), 5, SKY);
+      b += text(120, 136, 'positive', { size: 15, fill: EMR, anchor: 'end' }) + text(130, 82, 'actual, above the line', { size: 14, fill: AMB }) + text(288, 140, 'negative', { size: 15, fill: ROSE, anchor: 'start' }) + text(276, 188, 'actual, below the line', { size: 14, fill: AMB }) + text(366, 50, 'the line predicts', { size: 14, fill: SKY, anchor: 'end' });
+      return art('A rising line with one dot above it, joined to the line by a green segment marked positive, and one dot below it, joined by a red segment marked negative', b, 'The colored segments are the residuals.');
+    })(),
+    body: 'A RESIDUAL is one miss: the actual y minus the predicted y. A dot above the line has a positive residual. A dot below the line has a negative one.',
+    why: 'A residual tells you how wrong one prediction was, in the units of y. For a least-squares line they always add to zero. Plot them against x: no pattern means a line fits, and a curve means it does not. The number r² says what share of the variation in y the line explains.',
     formula: {
       tex: '\\text{residual} = y - \\hat{y}',
       note: 'Actual first, predicted second. The student who studied 2 hours scored 65 against a prediction of 66.5: residual −1.5.',
       parts: [
         { sym: 'y', means: 'what actually happened — the data point', tone: 'accent' },
         { sym: '\\hat{y}', means: 'what the line said would happen', tone: 'ok' },
-        { sym: 'r^{2}', means: 'share of the variation in y explained by the line', tone: 'warn' },
+        { sym: 'y - \\hat{y}', means: 'the miss: how far off the prediction was', tone: 'warn' },
       ],
     },
   },
   {
     kind: 'example',
     head: 'Describe the scatterplot',
-    body: 'Hours studied and test score: (1, 60), (2, 65), (3, 75), (4, 80), (5, 90). Describe the relationship using direction, form and strength.',
+    art: scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: 'hours', yLabel: 'score', title: '(1, 60), (2, 65), (3, 75), (4, 80), (5, 90)', caption: 'What do you see, going from left to right?', alt: 'Five points at (1, 60), (2, 65), (3, 75), (4, 80) and (5, 90)' }),
+    body: 'Five students: hours studied, and the score they got. Describe the relationship using direction, form and strength.',
     steps: {
       steps: [
         { text: 'Direction: as the hours go up, the scores go up, so the points rise from left to right and the association is positive.' },
@@ -1133,9 +1266,11 @@ const STAT_4: LessonSlide[] = [
         { tex: '\\hat{y} = 51.5 + 7.5(2) = 66.5', text: 'For the residual, first find the line\'s prediction at this student\'s x = 2 hours: 51.5 + 15 = 66.5. The residual compares this with what really happened.' },
         { tex: '65 - 66.5 = -1.5', text: 'Subtract actual minus predicted: 65 − 66.5 = −1.5. The negative sign says the point is below the line, so the student scored 1.5 points under the prediction.' },
       ],
-      answer: '77.75;\\ \\text{residual } -1.5',
+      answer: '77.75;\\ \\text{residual } {-1.5}',
     },
-    art: scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: 'hours', yLabel: 'score', fit: { a: 51.5, b: 7.5, label: 'ŷ = 51.5 + 7.5x', at: [4.1, 56], anchor: 'start' }, resid: { x: 2, y: 65, label: 'residual −1.5' }, title: 'The 2-hour student sits just below the line', caption: 'Predicted 66.5, actual 65: the short red segment is the residual, −1.5.', alt: 'The study scatterplot with its regression line and a short vertical segment from the point (2, 65) up to the line marking a residual of minus 1.5' }),
+    art: add(scatterFig(STUDY, { range: STUDY_RANGE, ticks: STUDY_TICKS, xLabel: '', yLabel: 'score', fit: { a: 51.5, b: 7.5, label: 'ŷ = 51.5 + 7.5x', at: [3.6, 86], anchor: 'end' }, resid: { x: 2, y: 65, label: '' }, title: 'The 2-hour student sits just below the line', caption: 'The line says 66.5 and the student got 65, so the dot is 1.5 below.', alt: 'The study scatterplot with its regression line and the point (2, 65) marked just below it, with a zoomed box showing predicted 66.5, actual 65 and a residual of minus 1.5' }),
+      line(140, 178, 226, 150, INK, 1.4, '3 4') + rect(226, 126, 158, 88, INK, '#8B5CF622', 2, 8) + line(236, 168, 306, 142, SKY, 3) + line(272, 155, 272, 190, ROSE, 4) + dot(272, 155, 5, SKY) + dot(272, 192, 6, AMB) + text(290, 164, '66.5', { size: 13, fill: SKY, anchor: 'start' }) + text(290, 197, '65', { size: 13, fill: AMB, anchor: 'start' }) + text(330, 181, '−1.5', { size: 16, fill: ROSE, anchor: 'start' }),
+    ),
   },
   {
     kind: 'example',
@@ -1195,7 +1330,7 @@ const STAT_4: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: predicted minus actual',
-    body: 'Residual is ACTUAL minus PREDICTED, in that order. For the 2-hour student: 65 − 66.5 = −1.5, a point below the line. Flip the order and you get +1.5, which says the student beat the prediction when they did not. The sign is the whole story of a residual.',
+    body: 'Always do ACTUAL minus PREDICTED. This student got 65 and the line said 66.5, so the residual is −1.5. Flip the order and you get +1.5, which would say the student beat the prediction.',
     compare: {
       cols: [
         { title: 'Wrong order', tex: '66.5 - 65 = +1.5', lines: ['Says: above the line', 'The point is actually below'], tone: 'bad' },
@@ -1237,9 +1372,9 @@ const STAT_4: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Describe, fit, interpret, beware',
-    body: 'Describe a scatterplot by direction, form, strength and unusual points. r measures linear strength between −1 and 1. The least-squares line ŷ = a + bx has slope b = r·s_y/s_x and passes through (x̄, ȳ). Residual = actual − predicted; r² is the share of variation explained. Never extrapolate, and never read cause into correlation.',
+    body: 'Describe direction, form and strength. r measures how tight a straight-line pattern is. The line predicts, and a residual is actual minus predicted. Do not predict far outside the data, and do not claim that x causes y.',
     formula: {
-      tex: '\\hat{y} = 51.5 + 7.5x,\\qquad r = 0.993,\\qquad r^{2} \\approx 0.987',
+      tex: '\\begin{gathered} \\hat{y} = 51.5 + 7.5x \\\\ r = 0.993,\\quad r^{2} \\approx 0.987 \\end{gathered}',
       note: 'The study-hours model in one line: slope, correlation, and the share it explains.',
       parts: [
         { sym: '7.5', means: 'predicted points per extra hour', tone: 'accent' },
@@ -1255,13 +1390,19 @@ const STAT_5: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Ask a few, learn about everyone',
-    body: 'A school of 1,200 students surveys 100 of them and 62% want a later start time. Today you will name the population and the sample, choose individuals with a random digit table, tell stratified from cluster from systematic sampling, and spot the biases that make a survey lie.',
-    art: popGrid(40, 10, [5, 9, 20, 31, 6], { numbered: true, title: 'Forty students, five chosen at random', note: 'SRS: 05, 09, 20, 31, 06', caption: 'Every student had the same chance. The five chosen ones are filled in.', alt: 'A grid of forty numbered circles with students 05, 06, 09, 20 and 31 filled in as the random sample' }),
+    body: 'You cannot ask every student at a big school, so you ask some of them. Today you will choose those students fairly, name the ways to do it, and spot the mistakes that make a survey misleading.',
+    art: popGrid(40, 10, [5, 9, 20, 31, 6], { numbered: true, title: 'Forty students, five chosen at random', note: 'chosen by chance: 05, 06, 09, 20, 31', caption: 'Every student had the same chance.', alt: 'A grid of forty numbered circles with students 05, 06, 09, 20 and 31 filled in as the random sample' }),
   },
   {
     kind: 'concept',
     head: 'Population, sample, parameter, statistic',
-    body: 'The POPULATION is everyone you want to know about; the SAMPLE is the part you actually measure. A PARAMETER describes the population (p, μ) and is usually unknown. A STATISTIC describes the sample (p̂, x̄) and is what you compute. The 62% came from the 100 surveyed, so it is a statistic.',
+    art: art(
+      'A large circle for the population of 1,200 students with an unknown proportion p, and a small circle inside it for the sample of 100 students with p-hat = 0.62',
+      circle(136, 134, 104, SKY, `${SKY}18`, 3) + circle(158, 164, 48, AMB, `${AMB}33`, 3) + text(120, 72, 'population', { size: 15, fill: SKY }) + text(120, 92, '1,200', { size: 17, fill: SKY }) + text(158, 160, 'sample', { size: 15, fill: AMB }) + text(158, 180, '100', { size: 17, fill: AMB }) +
+        line(222, 74, 254, 74, SKY, 1.8, '3 4') + text(262, 70, 'parameter', { size: 15, fill: SKY, anchor: 'start' }) + text(262, 92, 'p = ?', { size: 18, fill: SKY, anchor: 'start' }) + line(208, 172, 254, 172, AMB, 1.8, '3 4') + text(262, 168, 'statistic', { size: 15, fill: AMB, anchor: 'start' }) + text(262, 190, 'p̂ = 0.62', { size: 18, fill: AMB, anchor: 'start' }),
+      'We know the sample. We use it to estimate the population.',
+    ),
+    body: 'The POPULATION is everyone you want to know about. The SAMPLE is the part you ask. A number that describes the population is a PARAMETER. A number that describes the sample is a STATISTIC.',
     why: 'We cannot measure everyone, so we measure a sample and use it to estimate a fact about the population. The statistic changes from sample to sample, but the parameter is one fixed number. That is why the symbols differ: p̂ for what we computed, p for what we want to know.',
     formula: {
       tex: '\\hat{p} = \\frac{62}{100} = 0.62',
@@ -1276,19 +1417,19 @@ const STAT_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A simple random sample',
-    body: 'A SIMPLE RANDOM SAMPLE (SRS) of size n gives every group of n individuals the same chance of being chosen. Number the population, then read a random digit table or use a random number generator, skipping numbers that are too big and numbers you have already used.',
+    body: 'In a SIMPLE RANDOM SAMPLE, or SRS, every group of the same size has the same chance of being chosen. Number everyone, then let random digits pick.',
     why: 'Because every group of n has the same chance, no kind of student is favored and nothing the researcher prefers can sneak in. Skipping labels over 40 just ignores digits that match nobody, and skipping repeats keeps all the chosen students different from each other.',
     table: {
       head: ['step', 'what you do'],
-      rows: [['label', 'number the population 01 to 40'], ['read', 'take two digits at a time from the table'], ['filter', 'skip labels over 40 and repeats'], ['stop', 'when you have n labels']],
+      rows: [['label', 'number the population 01 to 40'], ['read', 'take random digits two at a time'], ['skip', 'numbers over 40 and repeats'], ['stop', 'when the sample is full']],
       note: 'Two-digit labels because the population has 40 members; three digits for 100 to 999.',
     },
   },
   {
     kind: 'concept',
     head: 'Stratified, cluster, systematic',
-    body: 'STRATIFIED sampling splits the population into similar groups (strata) and takes an SRS from each, so every group is represented. CLUSTER sampling picks whole groups at random and measures everyone in them. SYSTEMATIC sampling takes every kth individual after a random start.',
-    why: 'Similar individuals give similar answers, so sampling inside each stratum guarantees every group appears and steadies the estimate. A cluster should look like a miniature of the whole population, so measuring a few whole clusters is cheaper yet still representative. A systematic sample is random only through its starting point.',
+    body: 'STRATIFIED: take a few at random from every group. CLUSTER: pick whole groups at random and ask everyone in them. SYSTEMATIC: start at a random spot, then take every 4th person, or every 10th.',
+    why: 'Stratified sampling makes sure no group is left out, and people inside a group tend to answer alike, so the estimate is steadier. Cluster sampling saves time, because you only visit a few places. It works best when each cluster is a small copy of the whole population. In a systematic sample, the random start is what makes it fair.',
     compare: {
       cols: [
         { title: 'Stratified', lines: ['groups alike inside', 'SRS from EVERY group'], tone: 'accent' },
@@ -1297,25 +1438,41 @@ const STAT_5: LessonSlide[] = [
       ],
       note: 'Stratified: a few from each. Cluster: all from a few.',
     },
-    art: popGrid(40, 10, [2, 5, 9, 11, 14, 18, 23, 26, 30, 32, 35, 39], { rowLabels: ['9th', '10th', '11th', '12th'], title: 'Stratified: an SRS inside every grade', note: 'three chosen from each grade', caption: 'Each row is a grade. Three students are drawn at random from every row, so no grade is missed.', alt: 'Four rows of ten circles labeled 9th to 12th grade, with three filled circles chosen in every row' }),
+    art: (() => {
+      const panel = (x: number, name: string, col: string, pick: (r: number, c: number) => boolean, note: string) => {
+        let b = text(x + 55, 36, name, { size: 16, fill: col });
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) b += pick(r, c) ? dot(x + 8 + c * 19, 62 + r * 26, 7.5, col) : circle(x + 8 + c * 19, 62 + r * 26, 6, INK, 'none', 1.4);
+        return b + text(x + 55, 202, note, { size: 13, fill: col });
+      };
+      const strat = [[1, 4], [0, 3], [2, 5], [1, 3], [0, 4]];
+      return art('Three grids of 30 people in 5 rows. Stratified: two filled in every row. Cluster: rows 2 and 4 completely filled. Systematic: every fourth person filled, counting along the rows',
+        panel(12, 'stratified', SKY, (r, c) => strat[r].includes(c), 'some of each row') + panel(145, 'cluster', EMR, (r) => r === 1 || r === 3, 'all of two rows') + panel(278, 'systematic', AMB, (r, c) => (r * 6 + c) % 4 === 2, 'every 4th person') + text(W / 2, 236, 'each row is one group, such as a homeroom', { size: 13 }), 'Filled dots are the people you ask.');
+    })(),
   },
   {
     kind: 'concept',
     head: 'Bias: a design that leans one way',
-    body: 'BIAS is a flaw in the design that pushes results in one direction. VOLUNTARY RESPONSE lets people choose themselves. CONVENIENCE takes whoever is easy to reach. UNDERCOVERAGE leaves part of the population with no chance of being picked. NONRESPONSE happens when chosen people do not answer.',
+    body: 'BIAS is a flaw in how you choose people, and it pushes the result one way. These are four common kinds. In each one, some people have a better chance of being heard than others.',
     why: 'Bias means the errors lean one way instead of canceling out. Each of these designs gives some people a bigger or smaller chance of landing in the sample than others, so the sample systematically differs from the population, and in a predictable direction.',
     table: {
       head: ['bias', 'what goes wrong', 'example'],
-      rows: [['voluntary response', 'people with strong opinions pick themselves', 'click "yes" or "no" on a website'], ['convenience', 'only the easy-to-reach are asked', 'shoppers at one mall at noon'], ['undercoverage', 'some people can never be chosen', 'phone survey misses those with no phone'], ['nonresponse', 'chosen people refuse or cannot be reached', '40% of the mailed surveys never return']],
+      rows: [['voluntary response', 'people pick themselves', 'website poll'], ['convenience', 'only the nearest are asked', 'one mall at noon'], ['undercoverage', 'some can never be picked', 'no phone, no call'], ['nonresponse', 'picked, but no answer', 'mail never returned']],
     },
   },
   {
     kind: 'concept',
     head: 'Response bias, and why bigger does not mean better',
-    body: 'RESPONSE BIAS comes from the question itself: leading wording, a sensitive topic, or an interviewer\'s tone. Random chance causes VARIABILITY, which a bigger sample shrinks. A bigger sample does NOT shrink bias — ten thousand self-selected clicks are still a voluntary response sample.',
+    art: (() => {
+      const target = (cx: number) => circle(cx, 122, 76, INK, 'none', 1.6) + circle(cx, 122, 48, INK, 'none', 1.6) + circle(cx, 122, 20, ROSE, `${ROSE}33`, 2.2);
+      const hits = (cx: number, pts: [number, number][], col: string) => pts.map(([x, y]) => dot(cx + x, 122 + y, 6, col)).join('');
+      return art('Two targets whose center is the truth. On the first, a fair small sample gives hits scattered all around the center. On the second, a biased large sample gives hits packed tightly together away from the center',
+        target(100) + target(300) + hits(100, [[-38, -26], [30, -40], [44, 22], [-20, 44], [-52, 14], [8, -12], [18, 50], [-6, -58]], EMR) + hits(300, [[40, -38], [48, -30], [36, -28], [46, -44], [54, -38], [42, -20], [32, -40], [50, -20]], AMB) +
+          text(100, 26, 'fair, small sample', { size: 15, fill: EMR }) + text(300, 26, 'biased, big sample', { size: 15, fill: AMB }) + text(100, 226, 'scattered around the truth', { size: 13 }) + text(300, 226, 'tight, but off the truth', { size: 13 }), 'The center is the truth. More people tighten the hits but do not move them.');
+    })(),
+    body: 'RESPONSE BIAS comes from the question itself, such as a leading word. Chance makes results scatter, and a bigger sample shrinks that scatter. But a bigger sample does NOT fix bias.',
     why: 'Chance errors average out as n grows, because random ups and downs cancel each other. A bias leans the same way for every respondent, so collecting more answers only gives you more copies of the same mistake, measured more precisely. Bias has to be removed by the design.',
     formula: {
-      tex: '\\text{variability} \\downarrow \\text{ as } n \\uparrow \\qquad\\qquad \\text{bias: unchanged by } n',
+      tex: '\\begin{gathered} n \\uparrow \\;\\Rightarrow\\; \\text{variability} \\downarrow \\\\ n \\uparrow \\;\\Rightarrow\\; \\text{bias stays} \\end{gathered}',
       note: 'Only the design fixes bias; only random selection lets you generalize to the population.',
       parts: [
         { sym: '\\text{variability}', means: 'sample-to-sample wobble from chance alone', tone: 'ok' },
@@ -1333,7 +1490,7 @@ const STAT_5: LessonSlide[] = [
         { text: 'Sample: the part of the population we actually measured, which here is the 100 students surveyed. We use it to learn about everyone.' },
         { tex: '\\hat{p} = 0.62', text: 'The 62% was computed from the sample, so it is a statistic, p̂ = 0.62. The parameter p, the percent of all 1,200 students who want a later start, stays unknown.' },
       ],
-      answer: '\\text{statistic}',
+      answer: '62\\% \\text{ is a statistic}',
     },
   },
   {
@@ -1469,7 +1626,7 @@ const STAT_5: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: a bigger sample cures bias',
-    body: 'Ten thousand clicks feel more trustworthy than a hundred, but if the clickers chose themselves the sample is still a voluntary response sample. Sample size shrinks chance variability. It does nothing to a design flaw. Only the DESIGN fixes bias; only randomness lets you generalize.',
+    body: 'Ten thousand clicks sound better than a hundred. But if the clickers chose themselves, it is still a voluntary response sample. More people shrink the scatter. Only a better DESIGN removes the bias.',
     compare: {
       cols: [
         { title: 'Bigger n fixes', lines: ['sample-to-sample variability', 'the margin of error'], tone: 'ok' },
@@ -1505,10 +1662,10 @@ const STAT_5: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Random selection is the whole game',
-    body: 'A statistic from the sample estimates a parameter of the population. An SRS gives every group of n the same chance; stratified, cluster and systematic designs use randomness differently. Bias is a design flaw that no sample size can cure, and only random selection lets the sample speak for the population.',
+    body: 'A statistic from the sample estimates a parameter of the population. Every good design uses chance somewhere. Bias comes from the design, and no sample size can cure it.',
     table: {
-      head: ['design', 'how it chooses', 'example here'],
-      rows: [['SRS', 'labels + random digits, skip big and repeats', '05, 09, 20, 31, 06 of 40'], ['stratified', 'an SRS from every group', '10 from each grade'], ['cluster', 'whole groups at random', '3 homerooms, everyone in them'], ['systematic', 'random start, every kth', 'every 10th shopper from 7']],
+      head: ['design', 'how it chooses', 'example'],
+      rows: [['SRS', 'random digits', '5 of 40 students'], ['stratified', 'some of every group', '10 from each grade'], ['cluster', 'all of some groups', '3 whole homerooms'], ['systematic', 'random start, then every kth', 'every 10th student']],
     },
   },
 ];
@@ -1524,7 +1681,7 @@ const confoundFig = (() => {
   b += draws(arrow(170, 96, 122, 148, ROSE, 2.4), 80, 0.5);
   b += draws(arrow(230, 96, 278, 148, ROSE, 2.4), 80, 0.5);
   b += line(172, 170, 226, 170, INK, 2, '6 5', 0.6) + text(200, 162, '?', { size: 14, op: 0.7 });
-  b += text(W / 2, 226, 'sleep is tangled with breakfast — a confounder', { size: 12, op: 0.75 });
+  b += text(W / 2, 226, 'sleep is the confounding variable', { size: 14, fill: ROSE });
   return art('Three boxes: breakfast and grades side by side with a dashed question mark between them, and sleep above with arrows pointing to both', b, 'Breakfast eaters also sleep more. Either one could explain the higher grades.');
 })();
 
@@ -1552,13 +1709,13 @@ const STAT_6: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Who gets what? Let chance decide',
-    body: 'Forty tomato plants and two fertilizers: twenty plants get A and twenty get B, chosen by random numbers. Today you will tell an experiment from an observational study, name confounding variables, and design an experiment that can actually prove cause and effect.',
-    art: popGrid(40, 10, [1, 4, 6, 7, 10, 12, 15, 16, 19, 21, 22, 25, 28, 29, 31, 34, 35, 38, 39, 40], { title: 'Forty tomato plants, split by chance', note: 'filled = fertilizer A (20), hollow = fertilizer B (20)', caption: 'A random number generator picked the twenty A plants. The rest get B.', alt: 'A grid of forty circles with twenty filled in at random for fertilizer A and twenty hollow for fertilizer B' }),
+    body: 'Forty tomato plants, two fertilizers. Chance decides which twenty get A and which twenty get B. Today you will see why letting chance decide is what allows an experiment to show cause and effect.',
+    art: popGrid(40, 10, [1, 4, 6, 7, 10, 12, 15, 16, 19, 21, 22, 25, 28, 29, 31, 34, 35, 38, 39, 40], { title: 'Forty tomato plants, split by chance', note: 'filled = fertilizer A, hollow = fertilizer B', caption: 'A random number generator picked the twenty A plants. The rest get B.', alt: 'A grid of forty circles with twenty filled in at random for fertilizer A and twenty hollow for fertilizer B' }),
   },
   {
     kind: 'concept',
     head: 'Observe, or impose?',
-    body: 'In an OBSERVATIONAL STUDY you record what people already do. In an EXPERIMENT you IMPOSE a treatment on the subjects and watch the response. Only a randomized experiment can show cause and effect, because there chance decides who gets which treatment.',
+    body: 'In an OBSERVATIONAL STUDY you only record what people already do. In an EXPERIMENT you decide what each subject gets, called the treatment, and watch what happens. If chance decides, you can show cause and effect.',
     why: 'In an observational study the subjects sort themselves into groups, so the groups may differ in many ways besides the one you study. Only when researchers assign the treatment by chance can the groups be made alike, so that any difference in response can be traced to the treatment.',
     compare: {
       cols: [
@@ -1571,10 +1728,21 @@ const STAT_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Factors, levels, treatments, response',
-    body: 'The EXPLANATORY variable, or FACTOR, is what you change; its LEVELS are the values it takes. The RESPONSE is what you measure. A TREATMENT is one combination of levels: fertilizer A or B crossed with daily or weekly watering makes 2 × 2 = 4 treatments.',
+    art: (() => {
+      let b = text(252, 34, 'factor 2: water', { size: 15, fill: SKY }) + text(186, 60, 'daily', { size: 15, fill: SKY }) + text(318, 60, 'weekly', { size: 15, fill: SKY });
+      b += text(14, 78, 'factor 1:', { size: 14, fill: AMB, anchor: 'start' }) + text(14, 96, 'fertilizer', { size: 14, fill: AMB, anchor: 'start' });
+      ['A', 'B'].forEach((g, r) => {
+        b += text(100, 118 + r * 78, g, { size: 20, fill: AMB });
+        ['daily', 'weekly'].forEach((w, c) => {
+          b += rect(122 + c * 132, 76 + r * 78, 126, 70, EMR, `${EMR}22`, 2.6, 8) + text(185 + c * 132, 104 + r * 78, `treatment ${r * 2 + c + 1}`, { size: 14, fill: EMR }) + text(185 + c * 132, 128 + r * 78, `${g}, ${w}`, { size: 15 });
+        });
+      });
+      return art('A grid with fertilizers A and B down the side and daily and weekly watering across the top, making four numbered treatments', b, 'Two choices times two choices makes four treatments.');
+    })(),
+    body: 'A FACTOR is something you change. Its LEVELS are the choices for it. A TREATMENT is one full combination, like fertilizer A with daily water. The RESPONSE is what you measure at the end, such as height.',
     why: 'A treatment is what is actually done to a subject, so it must name a level of every factor at once. With two fertilizers and two watering schedules, each plant gets one fertilizer and one schedule, which is 2 choices times 2 choices, or 4 different combinations.',
     formula: {
-      tex: '\\text{treatments} = (\\text{levels of factor 1}) \\times (\\text{levels of factor 2}) = 2 \\times 2 = 4',
+      tex: '2 \\times 2 = 4 \\text{ treatments}',
       note: 'Every combination is its own treatment: A-daily, A-weekly, B-daily, B-weekly.',
       parts: [
         { sym: '2', means: 'fertilizer levels: A, B', tone: 'accent' },
@@ -1586,15 +1754,15 @@ const STAT_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Confounding: two explanations tangled together',
-    body: 'A CONFOUNDING variable is tangled up with the explanatory variable, so you cannot tell which one caused the response. Students who eat breakfast may also sleep more. If breakfast eaters earn higher grades, was it the breakfast or the sleep? Breakfast and sleep are confounded.',
+    body: 'Students who eat breakfast get better grades. But they may also sleep more. So was it the breakfast or the sleep? Sleep is a CONFOUNDING variable: it is tangled up with breakfast, and you cannot tell them apart.',
     why: 'If two things always change together, the response cannot be credited to either one alone. Breakfast eaters differ in sleep as well, so higher grades could come from either. The two are mixed, and no amount of extra data can separate them. Only the design can.',
     art: confoundFig,
   },
   {
     kind: 'concept',
     head: 'Three principles of good design',
-    body: 'COMPARISON: use a control group or several treatments, so there is something to compare against. RANDOM ASSIGNMENT: let chance decide who gets what, which spreads confounders evenly across the groups. REPLICATION: use enough subjects in each group that chance differences average out. A difference too large for chance assignment to explain well is called STATISTICALLY SIGNIFICANT.',
-    why: 'Without a comparison you do not know what would have happened anyway. Random assignment makes groups alike on every variable, even ones nobody thought to measure. Replication matters because a few subjects can differ by luck, but across many subjects the luck evens out.',
+    body: 'COMPARE at least two groups. RANDOMIZE: let chance decide who gets what, so hidden differences spread evenly. REPLICATE: use many subjects, so that luck averages out.',
+    why: 'Without a second group you cannot know what would have happened anyway. Chance makes the groups alike in every way, even ones nobody thought to measure. With many subjects, good and bad luck even out. If a difference is still too big for luck to explain well, we call it statistically significant.',
     formula: {
       tex: '\\text{compare} \\;+\\; \\text{randomize} \\;+\\; \\text{replicate}',
       note: 'Random assignment is what handles confounding: the groups start out alike in sleep, income, everything.',
@@ -1604,18 +1772,28 @@ const STAT_6: LessonSlide[] = [
         { sym: '\\text{replicate}', means: 'many subjects per group — here 20 plants each', tone: 'warn' },
       ],
     },
-    art: flow([{ label: 'Comparison: a control or several treatments' }, { label: 'Random assignment: chance makes the groups alike' }, { label: 'Replication: enough subjects in each group' }], { title: 'The three principles, in order', caption: 'An experiment missing any one of these cannot claim cause.' }),
+    art: (() => {
+      const dots = (x: number, y: number, n: number, cols: number, tall: number[]) => Array.from({ length: n }, (_, i) => dot(x + (i % cols) * 15, y + Math.floor(i / cols) * 15, 5.5, tall.includes(i) ? ROSE : INK)).join('');
+      let b = text(20, 52, 'compare', { size: 16, fill: SKY, anchor: 'start' }) + rect(150, 26, 88, 42, SKY, `${SKY}22`, 2.4, 8) + text(194, 53, 'group A', { size: 15, fill: SKY }) + text(260, 53, 'vs', { size: 15 }) + rect(282, 26, 88, 42, AMB, `${AMB}22`, 2.4, 8) + text(326, 53, 'group B', { size: 15, fill: AMB });
+      b += text(20, 122, 'randomize', { size: 16, fill: EMR, anchor: 'start' }) + dots(154, 105, 12, 4, [0, 3, 5, 10]) + text(177, 156, 'mixed', { size: 13 }) + arrow(216, 120, 250, 104, EMR, 2.4) + arrow(216, 120, 250, 136, EMR, 2.4) + dots(266, 102, 6, 6, [1, 4]) + dots(266, 138, 6, 6, [0, 3]) + text(362, 107, 'A', { size: 14, fill: SKY, anchor: 'start' }) + text(362, 143, 'B', { size: 14, fill: AMB, anchor: 'start' });
+      b += text(20, 206, 'replicate', { size: 16, fill: VIO, anchor: 'start' }) + dots(154, 192, 28, 14, []) + text(252, 232, 'many in each group, not one or two', { size: 13 });
+      return art('Three rows. Compare: group A versus group B. Randomize: a mixed set of dots, four of them red, splits by chance into two groups with two red dots each. Replicate: a large number of dots', b, 'The red dots are a hidden difference. Chance tends to share it out.');
+    })(),
   },
   {
     kind: 'concept',
     head: 'Placebo, blinding, blocking',
-    body: 'A PLACEBO is a fake treatment, because people often improve just from taking "something." BLINDING keeps subjects (single-blind) or subjects and evaluators (double-blind) from knowing who got which treatment. BLOCKING groups similar subjects first and randomizes within each block; MATCHED PAIRS is blocking with two.',
-    why: 'People who believe they are being treated often feel better, and evaluators who know the groups may rate them differently, so expectations act like a hidden treatment. A placebo gives everyone the same expectation, blinding hides the group from those who judge, and blocking removes a known source of variation before randomizing.',
+    art: (() => {
+      const pill = (x: number, lab: string, col: string) => rect(x, 60, 128, 58, INK, `${INK === 'currentColor' ? '#8B5CF6' : INK}22`, 2.6, 29) + line(x + 64, 60, x + 64, 118, INK, 2) + text(x + 32, 96, '?', { size: 24 }) + text(x + 96, 96, '?', { size: 24 }) + line(x + 64, 128, x + 64, 150, col, 2, '4 4') + text(x + 64, 170, lab, { size: 16, fill: col });
+      return art('Two capsules that look exactly the same, each marked with question marks. A hidden key says one is the new pill and the other is a sugar pill', text(W / 2, 36, 'what everyone sees', { size: 15 }) + pill(50, 'new pill', EMR) + pill(222, 'sugar pill', AMB) + text(W / 2, 212, 'only the sealed list knows which is which', { size: 14, fill: VIO }), 'They must look the same, or people will guess.');
+    })(),
+    body: 'A PLACEBO is a fake treatment that looks real, because people often feel better just from taking something. BLINDING means the subjects do not know which one they got. If the people measuring do not know either, it is double-blind.',
+    why: 'If you know you got the real pill, hope alone can make you feel better, and a doctor who knows may rate you higher. When nobody knows, both groups hope equally, and the only difference left is the pill. Blocking is another tool: put similar subjects together first, then randomize inside each block. Matched pairs are blocks of two.',
     compare: {
       cols: [
-        { title: 'Placebo + blinding', lines: ['controls expectations', 'subjects and doctors cannot nudge the result'], tone: 'accent' },
-        { title: 'Blocking', lines: ['group alike subjects first', 'randomize inside each block', 'removes a known source of variation'], tone: 'ok' },
-        { title: 'Matched pairs', lines: ['blocks of two, or one person twice', 'both treatments per pair'], tone: 'warn' },
+        { title: 'Placebo + blinding', lines: ['both groups expect the same', 'nobody can nudge the result'], tone: 'accent' },
+        { title: 'Blocking', lines: ['group similar subjects first', 'randomize inside each block'], tone: 'ok' },
+        { title: 'Matched pairs', lines: ['blocks of two', 'or one person gets both'], tone: 'warn' },
       ],
     },
   },
@@ -1625,11 +1803,11 @@ const STAT_6: LessonSlide[] = [
     body: 'Researchers look at hospital records and find that people who drink 3+ cups of coffee a day have less heart disease. Is this an experiment or an observational study, and can we conclude coffee prevents heart disease?',
     steps: {
       steps: [
-        { text: 'Who decided how much coffee each person drank? The people themselves.' },
-        { text: 'So nothing was imposed — the researchers only recorded. Observational.' },
-        { text: 'Confounders lurk: exercise, income, age could travel with coffee habits.' },
+        { text: 'Ask who decided how much coffee each person drank. The people did. The researchers did not hand out any coffee.' },
+        { text: 'The researchers only looked at records of what people already do. No treatment was given, so this is an observational study and not an experiment.' },
+        { text: 'Coffee drinkers may also differ in exercise, income or age, and any of those could affect the heart. So we can say the two go together, but not that coffee prevents disease.' },
       ],
-      answer: '\\text{observational study — association only}',
+      answer: '\\text{observational; it cannot show cause}',
     },
   },
   {
@@ -1638,14 +1816,19 @@ const STAT_6: LessonSlide[] = [
     body: 'You have 40 tomato plants and two fertilizers, A and B. Design a completely randomized experiment to compare them.',
     steps: {
       steps: [
-        { tex: '1, 2, \\ldots, 40', text: 'Label every plant 1 to 40 so that each one can be selected by its number. Labels let a random number generator do the assigning, with no one choosing by hand.' },
-        { tex: '20 \\to A,\\quad 20 \\to B', text: 'Use a random number generator to pick 20 different labels for fertilizer A, and give the other 20 plants fertilizer B. Chance, not the experimenter, decides, which balances confounders across groups.' },
-        { text: 'Keep light, water and soil the same for every plant. Then the fertilizer is the only systematic difference between the groups, so any difference in growth can be credited to it.' },
-        { tex: '\\bar{x}_A \\text{ vs } \\bar{x}_B', text: 'After 8 weeks, measure each plant\'s height and compare the two mean heights. Comparing the groups is what shows the effect of one fertilizer against the other.' },
+        { tex: '1, 2, \\ldots, 40', text: 'Number every plant from 1 to 40, so a random number generator can pick them and nobody chooses by hand.' },
+        { tex: '20 \\to A,\\quad 20 \\to B', text: 'Pick 20 different numbers at random for fertilizer A. The other 20 get B. Chance spreads the strong and weak plants across both groups.' },
+        { text: 'Give every plant the same light, water and soil. Then the fertilizer is the only planned difference between the groups.' },
+        { tex: '\\bar{x}_A \\text{ vs } \\bar{x}_B', text: 'After 8 weeks, measure every plant and compare the two mean heights. A gap too big for luck points to the fertilizer.' },
       ],
-      answer: '\\text{randomize, control conditions, compare means}',
+      answer: '\\text{randomize, then compare means}',
     },
-    art: flow([{ label: 'Number the plants 1 to 40' }, { label: 'Random numbers: 20 get A, the other 20 get B' }, { label: 'Same light, water and soil for all' }, { label: 'After 8 weeks, compare the mean heights' }], { title: 'A completely randomized design', caption: 'Say HOW you randomize — "a random number generator" — not just that you did.' }),
+    art: (() => {
+      const box = (x: number, y: number, w: number, h: number, a: string, b2: string, col: string) => rect(x, y, w, h, col, `${col}22`, 2.6, 9) + text(x + w / 2, y + h / 2 - 3, a, { size: 15, fill: col }) + text(x + w / 2, y + h / 2 + 16, b2, { size: 13 });
+      return art('A diagram: 40 plants are split by random numbers into group A with 20 plants and group B with 20 plants, and the mean heights of the two groups are compared after 8 weeks',
+        box(8, 98, 82, 60, '40 plants', 'numbered', VIO) + text(104, 48, 'random', { size: 14, fill: ROSE }) + text(104, 65, 'numbers', { size: 14, fill: ROSE }) + arrow(94, 118, 136, 82, ROSE, 2.6) + arrow(94, 138, 136, 174, ROSE, 2.6) +
+          box(142, 42, 112, 60, '20 get A', 'same care', SKY) + box(142, 154, 112, 60, '20 get B', 'same care', AMB) + arrow(258, 78, 296, 114, INK, 2.4) + arrow(258, 178, 296, 142, INK, 2.4) + box(300, 98, 94, 60, 'compare', 'mean heights', EMR), 'Chance makes the split. Only the fertilizer differs.');
+    })(),
   },
   {
     kind: 'example',
@@ -1738,7 +1921,7 @@ const STAT_6: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: random sampling vs random assignment',
-    body: 'Random SAMPLING chooses who is in the study; random ASSIGNMENT decides who gets which treatment. They do different jobs. Sampling lets you generalize to the population; assignment lets you claim cause. An experiment on volunteers with random assignment can prove cause for those volunteers — but not generalize to everyone.',
+    body: 'Both use chance, but for different jobs. Random SAMPLING picks who is in the study, so you can speak about the whole population. Random ASSIGNMENT picks who gets which treatment, so you can speak about cause.',
     compare: {
       cols: [
         { title: 'Random sampling', lines: ['who gets INTO the study', 'buys: generalize to population'], tone: 'accent' },
@@ -1783,10 +1966,10 @@ const STAT_6: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Impose, randomize, compare',
-    body: 'An experiment imposes treatments; an observational study only records. Treatments are every combination of factor levels. Random assignment spreads confounders evenly, a control group gives a comparison, and replication tames chance. Placebos and blinding control expectations; blocking and matched pairs remove known variation.',
+    body: 'An experiment decides who gets what. An observational study only watches. Letting chance assign the treatments spreads hidden differences evenly, and that is what lets you talk about cause.',
     table: {
-      head: ['idea', 'what it does', 'example here'],
-      rows: [['random assignment', 'balances confounders across groups', '20 plants to A, 20 to B by random numbers'], ['control / placebo', 'something to compare against', 'the sugar pill'], ['double-blind', 'nobody\'s expectations nudge the result', 'headache pill trial'], ['blocking / matched pairs', 'removes known variation', 'benches; one walker, two soles']],
+      head: ['tool', 'what it does'],
+      rows: [['random assignment', 'spreads hidden differences evenly'], ['control or placebo', 'gives something to compare with'], ['double-blind', 'keeps hopes out of the results'], ['blocking', 'removes a difference you know about']],
     },
   },
 ];
@@ -1796,14 +1979,20 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'The rules that combine chances',
-    body: 'Roll two dice: 11 of the 36 equally likely outcomes show at least one six. Today you will combine events with the complement, addition and multiplication rules, read a conditional probability off a table or a tree, and test whether two events are independent.',
-    art: diceGrid((a, b) => a === 6 || b === 6, { title: 'At least one six: 11 of the 36 rolls', caption: 'The last row and the last column hold every roll with a six; the corner is counted once.', alt: 'A six by six grid of the outcomes of two dice with the eleven cells showing at least one six shaded' }),
+    body: 'Roll two dice and there are 36 equally likely results. In 11 of them at least one die shows a six. Today you will learn the rules that find chances like this without drawing every result.',
+    art: diceGrid((a, b) => a === 6 || b === 6, { caption: 'The last row and the last column hold every roll with a six.', alt: 'A six by six grid of the outcomes of two dice with the eleven cells showing at least one six shaded' }),
   },
   {
     kind: 'concept',
     head: 'Sample space and the complement rule',
-    body: 'A probability is a number from 0 to 1, and the probabilities of all the outcomes in the SAMPLE SPACE add to 1. The COMPLEMENT of A is "not A", so P(not A) = 1 − P(A). "At least one" problems are almost always easiest through the complement, "none."',
-    why: 'Exactly one of A happens or A does not happen on every trial, so their probabilities use up the whole total of 1. That makes 1 − P(A) the quickest route when A is complicated: at least one six has many cases to count, but no sixes has just one.',
+    art: art(
+      'A bar of length 1 for all 36 outcomes, split into 11 parts for at least one six and 25 parts for no sixes',
+      text(W / 2, 56, 'all 36 outcomes = 1', { size: 16, fill: VIO }) + line(24, 72, 376, 72, VIO, 2.2) + line(24, 66, 24, 78, VIO, 2.2) + line(376, 66, 376, 78, VIO, 2.2) +
+        rect(24, 92, 107.6, 66, ROSE, `${ROSE}33`, 3, 6) + rect(131.6, 92, 244.4, 66, SKY, `${SKY}22`, 3, 6) + text(78, 132, '11/36', { size: 20, fill: ROSE }) + text(254, 132, '25/36', { size: 20, fill: SKY }) + text(78, 184, 'at least', { size: 15, fill: ROSE }) + text(78, 203, 'one six', { size: 15, fill: ROSE }) + text(254, 184, 'no sixes', { size: 15, fill: SKY }),
+      'The two parts fill the whole bar.',
+    ),
+    body: 'The SAMPLE SPACE is every possible outcome, and all the chances in it add to 1. The COMPLEMENT of an event is everything else. So the chance that A does not happen is 1 minus the chance that it does.',
+    why: 'Either A happens or it does not, so the two chances must use up the whole 1. This is a shortcut when A is messy. At least one six could mean the first die, the second die, or both. No sixes is just one case, so find that and subtract it from 1.',
     formula: {
       tex: 'P(A^{c}) = 1 - P(A)',
       note: '"At least one six" is the complement of "no sixes": 1 − 25/36 = 11/36.',
@@ -1816,8 +2005,8 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The addition rule',
-    body: 'P(A or B) = P(A) + P(B) − P(A and B). The overlap gets added twice when you add P(A) and P(B), so subtract it once. If A and B are MUTUALLY EXCLUSIVE — they cannot both happen — the overlap is 0 and the rule is just P(A) + P(B).',
-    why: 'In the Venn picture, P(A) counts everything in circle A and P(B) counts everything in circle B, so the overlap lies in both circles and gets counted twice. Subtracting P(A and B) once leaves every outcome counted exactly once. Check: 55 + 50 = 105 students, minus 30 gives 75.',
+    body: 'To find the chance of A or B, add the two chances, then subtract the overlap once. Without that step the middle is counted twice. If A and B can never happen together, they are MUTUALLY EXCLUSIVE and the overlap is 0.',
+    why: 'Say 55 students are in A, 50 are in B, and 30 of them are in both. Adding gives 105, but those 30 were counted once in A and again in B. Take them away once and you get 75, with every student counted exactly one time.',
     formula: {
       tex: 'P(A \\cup B) = P(A) + P(B) - P(A \\cap B)',
       note: 'Read ∪ as "or" and ∩ as "and." Draw the two circles and the subtraction explains itself.',
@@ -1826,13 +2015,20 @@ const STAT_7: LessonSlide[] = [
         { sym: 'A \\cap B', means: 'in both — the overlap, counted twice without the minus', tone: 'warn' },
       ],
     },
-    art: vennFig({ A: 'A', B: 'B', onlyA: 'A only', both: 'A and B', onlyB: 'B only', neither: 'neither', title: 'P(A or B) covers three regions', caption: 'Adding P(A) and P(B) counts the middle twice. Subtract it once.', alt: 'Two overlapping circles labeled A and B with the regions A only, A and B, and B only, and the word neither outside' }),
+    art: vennFig({ A: 'A', B: 'B', onlyA: 'A only', both: 'both', onlyB: 'B only', neither: 'neither', title: 'P(A or B) covers three regions', caption: 'Adding P(A) and P(B) counts the middle twice. Subtract it once.', alt: 'Two overlapping circles labeled A and B with the regions A only, A and B, and B only, and the word neither outside' }),
   },
   {
     kind: 'concept',
     head: 'Conditional probability',
-    body: 'P(A | B) is the chance of A once you know B happened: P(A | B) = P(A and B) / P(B). Knowing B shrinks the world to the B outcomes, so B goes in the denominator. In a two-way table, "given B" means stay inside the B row or column.',
-    why: 'Once you know B happened, outcomes outside B are impossible, so B becomes the whole world and should have probability 1. Dividing P(A and B) by P(B) rescales B up to 1. In the sport and music table, that is 30 of the 55 athletes.',
+    art: art(
+      'A bar of 100 students with 55 who play a sport. Those 55 are stretched into a new full bar, and 30 of them play music',
+      text(24, 46, 'all 100 students', { size: 14, anchor: 'start' }) + rect(24, 56, 352, 42, INK, 'none', 2, 5) + rect(24, 56, 193.6, 42, SKY, `${SKY}33`, 3, 5) + text(120, 83, '55 play a sport', { size: 15, fill: SKY }) +
+        line(24, 100, 24, 148, SKY, 1.8, '5 4') + line(217.6, 100, 376, 148, SKY, 1.8, '5 4') + text(200, 132, 'now this is the whole', { size: 14, fill: SKY, anchor: 'end' }) +
+        rect(24, 150, 352, 48, SKY, 'none', 3, 5) + rect(24, 150, 192, 48, EMR, `${EMR}44`, 3, 5) + text(120, 180, '30 play music', { size: 15, fill: EMR }) + text(296, 180, '25 do not', { size: 15 }) + text(W / 2, 230, 'P(music | sport) = 30/55', { size: 18, fill: EMR }),
+      'Given a sport, only the 55 athletes count.',
+    ),
+    body: 'P(A | B) means the chance of A once you know B happened. Say 55 of 100 students play a sport, and 30 of those 55 also play music. Given that a student plays a sport, the chance of music is 30 out of 55.',
+    why: 'Once you know B happened, everyone outside B is out of the picture. B is the new whole, so B goes on the bottom of the fraction. In a two-way table, it means staying inside one row or one column.',
     formula: {
       tex: 'P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}',
       note: 'The vertical bar reads "given." The event after it is the new whole.',
@@ -1845,8 +2041,9 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The multiplication rule and trees',
-    body: 'P(A and B) = P(A) · P(B | A): the chance of the first thing, times the chance of the second given the first. A tree diagram does exactly this — multiply along a branch for "and," then add the branches that fit the event for "or."',
-    why: 'To get both A and B, A must happen first and then B must happen in the world where A happened. A branch of a tree does exactly this: the first fraction is the share of cases that go down it and the second is the share of those that continue. A share of a share is multiplication, so (3/5)(2/4) = 3/10.',
+    art: treeFig({ first: ['red 3/5', 'blue 2/5'], second: [['red 2/4', 'blue 2/4'], ['red 3/4', 'blue 1/4']], ends: ['red, red', 'red, blue', 'blue, red', 'blue, blue'], hot: [0], title: '3 red, 2 blue: draw two marbles', caption: 'Follow the top branch: 3/5 × 2/4 = 6/20.', alt: 'A tree diagram: first draw red 3/5 or blue 2/5, then second draw fractions out of 4. The red, red branch is highlighted' }),
+    body: 'For one thing and then another, multiply. A tree shows it. Take a bag with 3 red and 2 blue marbles. Red first is 3/5. Then only 2 red are left out of 4, so red again is 2/4. Multiply along the branch: 6/20.',
+    why: 'The first fraction is the share of tries that go down the first branch. The second is the share of those that keep going. A share of a share is a product. If several branches fit your event, add their results, because a single try can only end on one branch.',
     formula: {
       tex: 'P(A \\cap B) = P(A)\\, P(B \\mid A)',
       note: 'Along a branch, multiply. Across branches, add.',
@@ -1859,8 +2056,14 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Independence',
-    body: 'A and B are INDEPENDENT when knowing one changes nothing about the other: P(A | B) = P(A), which is the same as P(A and B) = P(A)·P(B). Drawing with replacement keeps draws independent; drawing without replacement does not. Mutually exclusive events with positive probability are never independent.',
-    why: 'Independent means learning that B happened leaves the chance of A unchanged, P(A | B) = P(A). Putting that into the multiplication rule gives P(A and B) = P(A)P(B). Mutually exclusive events are the opposite, since if B happens then A is impossible, so knowing B changes the chance of A to 0.',
+    art: art(
+      'Two bars. Of all students, 50 percent play music. Of the athletes only, 54.5 percent play music. The second bar is longer',
+      text(24, 62, 'all students: chance of music', { size: 15, anchor: 'start' }) + rect(24, 74, 352, 40, INK, 'none', 1.8, 5) + rect(24, 74, 176, 40, SKY, `${SKY}44`, 3, 5) + text(112, 100, '0.50', { size: 17, fill: SKY }) +
+        text(24, 146, 'athletes only: chance of music', { size: 15, anchor: 'start' }) + rect(24, 158, 352, 40, INK, 'none', 1.8, 5) + rect(24, 158, 192, 40, AMB, `${AMB}44`, 3, 5) + text(120, 184, '0.545', { size: 17, fill: AMB }) + line(200, 76, 200, 128, ROSE, 2.4, '5 4') + line(200, 156, 200, 208, ROSE, 2.4, '5 4') + text(208, 226, 'not the same length', { size: 15, fill: ROSE }),
+      'If the two were independent, the bars would match.',
+    ),
+    body: 'A and B are INDEPENDENT when knowing one does not change the chance of the other. Here 50% of all students play music, but about 55% of athletes do. The chance changed, so sport and music are not independent.',
+    why: 'If knowing B changes nothing, the chance of A given B is just the chance of A. Then the multiplication rule gets simpler: multiply the two plain chances. Mutually exclusive events are the opposite. If B happens, A cannot, so knowing B drops the chance of A to 0.',
     compare: {
       cols: [
         { title: 'Independent', lines: ['P(A | B) = P(A)', 'P(A and B) = P(A)·P(B)', 'knowing B tells you nothing'], tone: 'ok' },
@@ -1888,9 +2091,9 @@ const STAT_7: LessonSlide[] = [
     body: 'Of 100 students, 55 play a sport, 50 play music, and 30 do both. Find P(sport or music).',
     steps: {
       steps: [
-        { tex: 'P(S) = 0.55,\\ P(M) = 0.50,\\ P(S \\cap M) = 0.30', text: 'Turn the counts into probabilities by dividing each by 100: P(S) = 0.55, P(M) = 0.50 and P(S and M) = 0.30.' },
+        { tex: '0.55,\\quad 0.50,\\quad 0.30', text: 'Turn the counts into probabilities by dividing each by 100: P(S) = 0.55, P(M) = 0.50 and P(S and M) = 0.30.' },
         { tex: '0.55 + 0.50 - 0.30', text: 'Add P(S) and P(M), then subtract the overlap. The 30 students who do both are in both counts, so they were counted twice, and the addition rule takes them out once.' },
-        { tex: '= 0.75', text: 'The arithmetic gives 0.75. Check with the Venn diagram: 25 sport only plus 30 both plus 20 music only makes 75 of the 100 students who play at least one.' },
+        { tex: '1.05 - 0.30 = 0.75', text: 'The arithmetic gives 0.75. Check with the Venn diagram: 25 sport only plus 30 both plus 20 music only makes 75 of the 100 students who play at least one.' },
       ],
       answer: '0.75',
     },
@@ -1983,7 +2186,7 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: mutually exclusive means independent',
-    body: 'It is the opposite. Disjoint events cannot both happen, so knowing one happened changes the other\'s probability to 0 — the strongest dependence there is. Rolling a 2 and rolling a 5 on one die are mutually exclusive, and P(2 | 5) = 0, not 1/6.',
+    body: 'It is the opposite. Mutually exclusive events cannot both happen. On one die, if you know you rolled a 5, the chance that it is a 2 drops from 1/6 to 0. Knowing one changed the other, so they are not independent.',
     compare: {
       cols: [
         { title: 'Mutually exclusive', tex: 'P(A \\cap B) = 0', lines: ['one happening kills the other', 'P(A | B) = 0 ≠ P(A)'], tone: 'bad' },
@@ -2027,10 +2230,11 @@ const STAT_7: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Four rules, two pictures',
-    body: 'Complement: P(not A) = 1 − P(A). Addition: P(A or B) = P(A) + P(B) − P(A and B). Conditional: P(A | B) = P(A and B)/P(B). Multiplication: P(A and B) = P(A)·P(B | A). Independence means P(A | B) = P(A). Tables and Venn diagrams handle categories; trees handle stages.',
+    body: 'Pick the rule from the words in the question. Use a table or circles when people fall into groups. Use a tree when things happen one after another.',
     table: {
-      head: ['rule', 'formula', 'used here'],
-      rows: [['complement', 'P(not A) = 1 − P(A)', '1 − 25/36 = 11/36'], ['addition', 'P(A) + P(B) − P(A and B)', '0.55 + 0.50 − 0.30 = 0.75'], ['conditional', 'P(A and B) / P(B)', '0.30 / 0.55 ≈ 0.545'], ['multiplication', 'P(A) · P(B | A)', '3/5 × 2/4 = 3/10'], ['independence', 'P(A | B) = P(A)', '0.545 ≠ 0.50 → not independent']],
+      head: ['when you see', 'do this'],
+      rows: [['at least one', '1 minus the chance of none'], ['or', 'add, then subtract the overlap'], ['given', 'divide by the given group'], ['and then', 'multiply along the branch']],
+      note: 'Independent: knowing one leaves the other unchanged.',
     },
   },
 ];

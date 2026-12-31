@@ -1,6 +1,6 @@
 import type { SlideBank } from './types';
-import { AMB, EMR, ROSE, SKY, VIO, flow, funcGraph, rightTriangle, unitCircle } from '../slideArt';
-import { sectorFig } from './geoArt';
+import { AMB, EMR, ROSE, SKY, VIO, flow, rightTriangle } from '../slideArt';
+import { angleCircle, axisPoints, coterminalFig, halfEquilateral, polyFig, quadrantFig, sectorFig, span, triPts, waveGraph } from './geoArt';
 
 // Trigonometry slide decks, units 1-7: angle measure, radians, right-triangle
 // trig, special triangles, the unit circle, reference angles, and the sine and
@@ -19,34 +19,36 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Angles that keep turning',
-      body: 'In trigonometry an angle can turn past 180°, past 360°, and even backwards. 135° ends in Quadrant II. Today you will draw angles in standard position, name their quadrant, and find coterminal angles.',
-      art: unitCircle(135, { label: '135°', caption: 'Start on the positive x-axis and turn counterclockwise.' }),
+      body: 'In trigonometry an angle is a turn. It can go past 360°, or even backwards. A turn of 135° ends in the second quarter of the plane, Quadrant II. Today you will draw angles and name where they end.',
+      art: angleCircle(135, { label: '135°', quads: true, caption: 'Start on the positive x-axis and turn counterclockwise.' }),
     },
     {
       kind: 'concept',
       head: 'Standard position',
-      body: 'An angle in standard position starts on the positive x-axis (the initial side) and turns to the terminal side. Counterclockwise is positive; clockwise is negative.',
-      why: 'Everyone has to start measuring from the same place and agree on a turning direction, or "135°" could mean different things to different people. The positive x-axis is the natural start, and counterclockwise is positive because it is the way the quadrants are already numbered. A negative angle simply turns the other way, like the hands of a clock. Sizes between whole degrees can be written as decimals or in minutes, where 60 minutes make 1 degree: 42° 30′ is 42.5°.',
-      art: unitCircle(-60, { label: '−60°', caption: 'A negative angle turns clockwise.' }),
+      body: 'Standard position means the angle starts on the positive x-axis, its initial side. It turns and stops at its terminal side. Counterclockwise is positive. Clockwise is negative.',
+      why: 'Everyone has to start from the same place and turn the same way, or "135°" could mean different things to different people. So we all start on the positive x-axis, and counterclockwise counts as positive. A negative angle simply turns the other way, like the hands of a clock. Part of a degree can be a decimal or minutes: 60 minutes make 1 degree, so 42° 30′ is 42.5°.',
+      art: angleCircle(-60, { label: '−60°', caption: 'A negative angle turns clockwise.' }),
     },
     {
       kind: 'concept',
       head: 'Quadrants',
-      body: 'The axes split the plane into four quadrants, numbered counterclockwise from the upper right. The quadrant is wherever the terminal side lands.',
+      body: 'The axes split the plane into four quadrants, numbered counterclockwise from the upper right. An angle belongs to the quadrant where its terminal side lands.',
+      art: quadrantFig({ title: 'Four quarter turns', caption: 'Count counterclockwise from the upper right.', alt: 'The plane split into Quadrants I to IV: 0 to 90, 90 to 180, 180 to 270 and 270 to 360 degrees', lines: ['0° to 90°', '90° to 180°', '180° to 270°', '270° to 360°'] }),
       why: 'The two axes cut the plane at 0°, 90°, 180° and 270°, so each quadrant is exactly one quarter turn wide. The quadrant number is just which block of 90° the angle falls in. For example 245° uses two whole quarter turns (180°) plus 65° more, so it lands in the third block.',
-      table: { head: ['Quadrant', 'Angles between'], rows: [['I', '0° and 90°'], ['II', '90° and 180°'], ['III', '180° and 270°'], ['IV', '270° and 360°']] },
     },
     {
       kind: 'concept',
       head: 'Coterminal angles',
-      body: 'Angles that end on the same terminal side are coterminal. Add or subtract full turns of 360° to find them.',
+      body: 'Coterminal angles end on the same terminal side. To find one, add or subtract a full turn of 360° as many times as you like.',
+      art: coterminalFig(),
       why: 'A full turn is 360°, and after a full turn the terminal side is back exactly where it began. So adding or subtracting 360° any number of times cannot move the terminal side. For example 30°, 390° and −330° all point the same way, and each pair differs by a multiple of 360°.',
       formula: { tex: '\\theta \\pm 360^\\circ k', note: 'k is any whole number of full turns.', parts: [{ sym: '360^\\circ', means: 'one full turn', tone: 'accent' }, { sym: 'k', means: 'how many turns you add or remove', tone: 'ok' }] },
     },
     {
       kind: 'example',
       head: 'Which quadrant is 245°?',
-      body: 'You are given an angle and asked where its terminal side lands. How do you pick one of the four quadrants without drawing anything?',
+      body: 'You are given an angle and asked where its terminal side lands. Compare it with the angles on the axes: 90°, 180° and 270°.',
+      art: angleCircle(245, { label: '245°', caption: 'Past 180°, but not yet at 270°.' }),
       steps: { steps: [
         { tex: '0^\\circ < 245^\\circ < 360^\\circ', text: 'First check that the angle is already between 0° and 360°. It is, so no full turns need to be added or removed before you name the quadrant.' },
         { tex: '180^\\circ < 245^\\circ < 270^\\circ', text: 'Compare with the axis angles 90°, 180° and 270°. 245° is more than 180° but less than 270°, so it sits between the negative x-axis and the negative y-axis.' },
@@ -57,6 +59,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'A positive coterminal angle for −60°',
       body: 'A negative angle turns clockwise. Which positive angle ends on the very same terminal side?',
+      formula: { tex: '-60^\\circ + 360^\\circ = 300^\\circ', note: 'One full turn does not move the terminal side.', parts: [{ sym: '360^\\circ', means: 'one full turn', tone: 'accent' }, { sym: '300^\\circ', means: 'the same side, named with a positive angle', tone: 'ok' }] },
       steps: { steps: [
         { tex: '\\theta + 360^\\circ k', text: 'Coterminal angles differ by whole turns. One full turn is 360°, and turning all the way around lands you on the same terminal side, so adding it changes nothing about where the angle points.' },
         { tex: '-60^\\circ + 360^\\circ', text: 'Add one full turn to −60°. We add, rather than subtract, because we want a larger, positive angle, and one turn is enough to cross zero.' },
@@ -74,7 +77,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '780^\\circ \\text{ is coterminal with } 60^\\circ', text: '780° and 60° differ by exactly two full turns, which is 720°, so they end on the same terminal side.' },
         { tex: '0^\\circ < 60^\\circ < 90^\\circ', text: 'Name the quadrant using the reduced angle. 60° is between 0° and 90°, so the terminal side is in Quadrant I.' },
       ], answer: '60^\\circ,\\ \\text{Quadrant I}' },
-      art: unitCircle(60, { label: '60°', caption: '780° is two full turns, then 60° more.' }),
+      art: angleCircle(60, { label: '60°', quads: true, caption: '780° is two full turns, then 60° more.' }),
     },
     {
       kind: 'example',
@@ -91,15 +94,15 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'example',
       head: 'Negative and big: −500°',
-      body: 'This angle is negative and larger than one full turn. How many turns must you add to get a positive angle in range, and where does it end?',
+      body: 'The angle −500° goes clockwise, more than one full turn. Add full turns until it is between 0° and 360°. Where does it end?',
+      art: angleCircle(220, { label: '220°', quads: true, caption: '−500° and 220° end on this same side.' }),
       steps: { steps: [
         { tex: '-500 + 360 = -140', text: 'Add one full turn. Adding 360° does not move the terminal side, and we add because the angle is negative and we want to climb toward zero.' },
         { tex: '-140 + 360 = 220', text: '−140° is still negative, so add another full turn. Now the angle is positive and below 360°, which is the range we want.' },
         { tex: '-500 + 2(360) = 220', text: 'Check the total: two full turns is 720°, and −500 plus 720 is 220. So −500° and 220° end on the same side.' },
         { tex: '180^\\circ < 220^\\circ < 270^\\circ', text: 'Compare 220° with the axis angles. It is between 180° and 270°, which is the range for Quadrant III.' },
       ], answer: '220^\\circ,\\ \\text{Quadrant III}' },
-      table: { head: ['Step', 'Angle'], rows: [['start', '−500°'], ['+ 360°', '−140°'], ['+ 360°', '220°']], mark: 2, note: '220° is in Quadrant III.' },
-      formula: { tex: '-500 + 2(360) = 220', note: 'Two full turns bring it into range.', parts: [{ sym: '2(360)', means: 'two full counterclockwise turns', tone: 'accent' }, { sym: '220', means: 'the coterminal angle, Quadrant III', tone: 'ok' }] },
+      table: { head: ['Step', 'Angle'], rows: [['start', '−500°'], ['+ 360°', '−140°'], ['+ 360°', '220°']], mark: 2, note: '220° is between 180° and 270°, so Quadrant III.' },
     },
     {
       kind: 'example',
@@ -110,7 +113,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '450^\\circ \\text{ is coterminal with } 90^\\circ', text: 'So 450° and 90° share a terminal side. Picture it: the car goes all the way around once, then keeps going a quarter of the way around the wheel.' },
         { tex: '90^\\circ \\text{ points straight up}', text: 'A quarter turn counterclockwise from the positive x-axis ends on the positive y-axis, which is the 12 o\'clock position at the top of the wheel.' },
       ], answer: '\\text{top of the wheel, at } 90^\\circ' },
-      art: unitCircle(90, { label: '90°', point: 'top', caption: '450° is one full turn, then a quarter turn to the top.' }),
+      art: angleCircle(90, { label: '90°', point: 'top', caption: '450° is one full turn, then a quarter turn to the top.' }),
     },
     {
       kind: 'protip',
@@ -121,8 +124,8 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'Negative angles turn clockwise',
-      body: '−60° does not point into Quadrant II. It turns clockwise from the positive x-axis into Quadrant IV, the same as 300°.',
-      compare: { cols: [{ title: 'Wrong turn', lines: ['Counterclockwise: Quadrant II'], tone: 'bad' }, { title: 'Right turn', lines: ['Clockwise: Quadrant IV'], tone: 'ok' }] },
+      body: 'An angle of −60° does not point up into Quadrant I or II. It turns clockwise from the positive x-axis, down into Quadrant IV. That is the same place as 300°.',
+      art: angleCircle(-60, { label: '−60°', quads: true, caption: 'Clockwise from the positive x-axis, into Quadrant IV.' }),
     },
     {
       kind: 'challenge',
@@ -148,35 +151,38 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Measuring angles with the radius',
-      body: 'One radian is the angle that sweeps an arc as long as the radius. Half a turn is π radians. Today you will switch between degrees and radians and use s = rθ and A = ½r²θ.',
-      art: unitCircle(57.3, { label: '1 rad', caption: 'The arc is one radius long: about 57.3°.' }),
+      body: 'Lay the radius along the edge of the circle. The angle it covers is one radian. Half a turn is π radians, a little more than three. Today you will switch between degrees and radians and use them to find arc length and area.',
+      art: angleCircle(57.3, { label: '1 rad', arc: 'arc = r', radius: 'r', caption: 'The green arc is exactly as long as the radius. 1 radian ≈ 57.3°.', alt: 'A circle with an angle of 1 radian. The arc it cuts off is as long as the radius.' }),
     },
     {
       kind: 'concept',
       head: '180° = π radians',
-      body: 'A full turn is 2π radians, so half a turn is π. Use that as the bridge between the two units.',
+      body: 'A full turn is 2π radians, so half a turn is π radians. It is also 180°. That one fact is the bridge between the two units.',
+      art: sectorFig(180, { arcLabel: '', radius: 'r', angle: '180° = π', title: 'Half a turn', alt: 'Half of a circle shaded, labelled 180 degrees and pi radians', caption: 'The half circle is πr long: π radius-lengths.' }),
       why: 'The circumference of a circle is 2πr, so going all the way around sweeps 2π radius-lengths of arc. A full turn is therefore 2π radians, and it is also 360°. Cutting both in half gives π radians = 180°, which is why this single fact can convert any angle.',
       formula: { tex: '180^\\circ = \\pi \\text{ rad}', note: 'Multiply by π/180 or 180/π.', parts: [{ sym: '\\times \\tfrac{\\pi}{180}', means: 'degrees to radians', tone: 'accent' }, { sym: '\\times \\tfrac{180}{\\pi}', means: 'radians to degrees', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'Arc length: s = rθ',
-      body: 'In radians, an arc is simply radius times angle. That is why mathematicians prefer radians: the formula has no 360 in it.',
+      body: 'When the angle is in radians, arc length is radius times angle. Here s is the arc length, r is the radius, and θ (theta) is the angle.',
       why: 'One radian is defined as the angle whose arc is exactly one radius long. So an angle of θ radians holds θ of those radius-length pieces, and the arc is r times θ. Check with a half turn: θ = π gives s = πr, which is exactly half of the circumference 2πr.',
       formula: { tex: 's = r\\theta', note: 'θ must be in radians.', parts: [{ sym: 'r', means: 'the radius', tone: 'accent' }, { sym: '\\theta', means: 'the angle in radians', tone: 'ok' }] },
-      art: sectorFig(90, { arcLabel: 's = 5π/2', radius: 'r = 5', title: 'A quarter turn: θ = π/2', caption: 's = 5 × π/2 = 5π/2.' }),
+      art: sectorFig(90, { arcLabel: 's = 5π/2', radius: 'r = 5', angle: 'π/2', title: 'A quarter turn: θ = π/2', caption: 's = 5 × π/2 = 5π/2.' }),
     },
     {
       kind: 'concept',
       head: 'Sector area: A = ½r²θ',
-      body: 'A sector is a slice of the circle. In radians its area is half of r² times θ.',
+      body: 'A sector is a slice of the circle, like pizza. With the angle in radians, its area is half of r² times θ.',
+      art: sectorFig(60, { radius: 'r = 6', angle: 'π/3', title: 'A slice of the circle', alt: 'A circle of radius 6 with a sector of angle pi over 3 shaded', caption: '½ × 6² × π/3 = 6π.' }),
       why: 'A sector is a fraction of the whole circle, and that fraction is θ divided by 2π. The whole circle has area πr², so the sector has (θ/2π) × πr². The π cancels and leaves ½r²θ. Check: θ = 2π gives ½r²(2π) = πr², the full circle.',
-      formula: { tex: 'A = \\tfrac{1}{2}r^2\\theta', note: 'Also needs θ in radians.', parts: [{ sym: 'r^2', means: 'the radius squared', tone: 'accent' }, { sym: '\\tfrac{1}{2}\\theta', means: 'the fraction of the circle, in radians', tone: 'ok' }] },
+      formula: { tex: 'A = \\tfrac{1}{2}r^2\\theta', note: 'Also needs θ in radians.', parts: [{ sym: 'r^2', means: 'the radius squared', tone: 'accent' }, { sym: '\\theta', means: 'the angle in radians', tone: 'ok' }] },
     },
     {
       kind: 'example',
       head: 'Degrees to radians: 135°',
       body: 'Convert 135° to radians. The bridge is 180° = π radians, so the plan is to multiply by a fraction that equals 1.',
+      art: angleCircle(135, { label: '135°', caption: 'How many radians is this turn?' }),
       steps: { steps: [
         { tex: '180^\\circ = \\pi\\ \\text{rad}', text: 'Start from the fact that half a turn is 180° and also π radians. This lets you build the conversion fraction π/180, which equals 1, so multiplying by it changes the unit but not the angle.' },
         { tex: '135 \\times \\tfrac{\\pi}{180} = \\tfrac{135\\pi}{180}', text: 'Multiply 135 by π/180. We put 180 on the bottom so the degree units cancel, which leaves the answer in radians.' },
@@ -225,7 +231,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: 'A = 18 \\cdot \\tfrac{\\pi}{3} = 6\\pi \\approx 18.85', text: 'Half of 36 is 18, and 18 divided by 3 is 6, so A = 6π. Multiplying by 3.1416 gives about 18.85.' },
         { tex: '\\tfrac{\\pi/3}{2\\pi} = \\tfrac16,\\quad \\tfrac16 \\cdot 36\\pi = 6\\pi', text: 'Check: the angle π/3 is one sixth of a full turn 2π, so the sector should be one sixth of the whole circle area πr² = 36π. One sixth of 36π is also 6π.' },
       ], answer: 'A = 6\\pi \\approx 18.85' },
-      art: sectorFig(60, { arcLabel: 'area 6π', radius: 'r = 6', title: 'θ = π/3 is 1/6 of the circle', caption: '½ · 36 · π/3 = 6π.' }),
+      art: sectorFig(60, { radius: 'r = 6', inside: 'area ?', angle: 'θ = π/3', title: 'θ = π/3 is 1/6 of the circle', alt: 'A circle of radius 6 with a sector of angle pi over 3 shaded', caption: 'Find the shaded area.' }),
     },
     {
       kind: 'example',
@@ -274,7 +280,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
   'TRIG-3': [
     {
       kind: 'objective',
-      head: 'Three ratios, any triangle',
+      head: 'Three ratios, every right triangle',
       body: 'With one angle and one side of a right triangle, you can find every other side. Today you will use SOH-CAH-TOA, inverse trig, and angles of elevation and depression.',
       art: rightTriangle({ opp: 'opposite', adj: 'adjacent', hyp: 'hypotenuse', angle: 'θ', title: 'Names come from θ', caption: 'Opposite faces θ; adjacent touches it.' }),
     },
@@ -283,12 +289,12 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       head: 'SOH-CAH-TOA',
       body: 'Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent.',
       why: 'Every right triangle with the same acute angle is just a bigger or smaller copy of the same shape, so the ratios of its sides never change. That is why sine, cosine and tangent depend only on the angle. For example a 30° angle always gives opposite over hypotenuse equal to 1/2, whether the triangle is 1 cm or 1 km long.',
-      formula: { tex: '\\sin\\theta = \\tfrac{\\text{opp}}{\\text{hyp}},\\ \\cos\\theta = \\tfrac{\\text{adj}}{\\text{hyp}},\\ \\tan\\theta = \\tfrac{\\text{opp}}{\\text{adj}}', note: 'SOH, CAH, TOA.', parts: [{ sym: '\\text{opp}', means: 'the side across from θ', tone: 'accent' }, { sym: '\\text{hyp}', means: 'the longest side', tone: 'ok' }] },
+      formula: { tex: '\\begin{gathered} \\sin\\theta = \\frac{\\text{opp}}{\\text{hyp}} \\qquad \\cos\\theta = \\frac{\\text{adj}}{\\text{hyp}} \\\\[4pt] \\tan\\theta = \\frac{\\text{opp}}{\\text{adj}} \\end{gathered}', note: 'SOH, CAH, TOA.', parts: [{ sym: '\\text{opp}', means: 'the side across from θ', tone: 'accent' }, { sym: '\\text{adj}', means: 'the leg touching θ', tone: 'ok' }, { sym: '\\text{hyp}', means: 'the longest side', tone: 'warn' }] },
     },
     {
       kind: 'concept',
       head: 'Pick the ratio from what you have',
-      body: 'Circle the side you know and the side you want. The ratio that uses exactly those two is the one to use.',
+      body: 'Mark the side you know and the side you want. Name each one from the angle: opposite, adjacent or hypotenuse. The ratio that uses exactly those two is the one to use.',
       why: 'Each ratio is a fraction made from exactly two sides, so it can only help when those two sides are the ones you know and want. If the hypotenuse is not involved, for instance, only tangent can work, because sine and cosine both need the hypotenuse. Listing the known and wanted sides picks the ratio for you.',
       table: { head: ['Known & wanted', 'Ratio'], rows: [['opp & hyp', 'sin'], ['adj & hyp', 'cos'], ['opp & adj', 'tan']] },
     },
@@ -303,6 +309,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'Find the hypotenuse: 40°, opposite 12',
       body: 'A right triangle has a 40° angle, and the side opposite it is 12. Find the hypotenuse h. Which ratio uses the opposite side and the hypotenuse?',
+      art: rightTriangle({ opp: '12', hyp: 'h', angle: '40°', shape: { opp: 0.839, adj: 1 }, title: 'Know the opposite, want the hypotenuse', caption: '12 is across from the 40° angle.' }),
       steps: { steps: [
         { tex: '\\text{opp} = 12,\\ \\text{hyp} = h', text: 'Label the sides from the 40° angle. The side across from it is the opposite (12), and the longest side, across from the right angle, is the hypotenuse h.' },
         { tex: '\\sin 40^\\circ = \\tfrac{12}{h}', text: 'Opposite and hypotenuse go together in sine (SOH), so write sine equals opposite over hypotenuse. It is the only ratio that uses exactly those two sides.' },
@@ -355,7 +362,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: 'd = \\tfrac{30}{\\tan 12^\\circ}', text: 'Solve for d by multiplying both sides by d and dividing both sides by tan 12°. The unknown was on the bottom, so it ends up as a division.' },
         { tex: 'd \\approx \\tfrac{30}{0.2126} \\approx 141\\ \\text{m}', text: 'tan 12° is about 0.2126 in degree mode. Dividing 30 by this small number gives a big distance, about 141 m, which makes sense for such a shallow angle.' },
       ], answer: 'd \\approx 141\\ \\text{m}' },
-      art: rightTriangle({ opp: '30 m', adj: 'distance ?', angle: '12°', shape: { opp: 1.4, adj: 6 }, title: 'Depression angle = elevation angle', caption: 'Alternate interior angles are equal.' }),
+      art: polyFig([[56, 206], [336, 206], [336, 120]], { angles: ['12°', '90', ''], sides: ['distance d', '30 m', ''], extra: `<line x1="56" y1="120" x2="336" y2="120" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 5"/><text x="336" y="106" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">keeper</text><text x="56" y="230" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">boat</text><text x="190" y="142" font-size="14" font-weight="700" fill="${ROSE}" text-anchor="middle">12°</text>`, title: 'Depression angle = elevation angle (not to scale)', alt: 'A lighthouse 30 meters tall with a dashed horizontal line from the top and a line of sight down to a boat. Both angles are 12 degrees.', caption: 'The dashed line and the sea are parallel, so the angles match.' }),
     },
     {
       kind: 'example',
@@ -379,7 +386,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'trap',
       head: 'Opposite depends on the angle',
       body: '"Opposite" means across from the angle you are using. Switch to the other acute angle and opposite and adjacent swap places.',
-      compare: { cols: [{ title: 'From angle A', lines: ['Opposite = side a'], tone: 'accent' }, { title: 'From angle B', lines: ['Side a is now adjacent'], tone: 'ok' }] },
+      art: polyFig([[70, 210], [300, 210], [300, 70]], { angles: ['A', '90', 'B'], angleColors: [ROSE, '', EMR], sides: ['side b', 'side a', ''], title: 'Which side is opposite?', alt: 'A right triangle with acute angles A and B. Side a is across from angle A and side b is across from angle B.', caption: 'Side a is opposite angle A, but adjacent to angle B.' }),
     },
     {
       kind: 'challenge',
@@ -395,7 +402,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'summary',
       head: 'Right-triangle trig, wrapped up',
-      body: 'Name the sides from the angle, pick the ratio that links known and wanted, and use inverse trig to find an angle. Depression and elevation angles are equal.',
+      body: 'Name the sides from the angle you are using. Pick the ratio that links the side you know with the side you want. If you know two sides and want the angle, use an inverse.',
       table: { head: ['Ratio', 'Sides'], rows: [['sin', 'opp/hyp'], ['cos', 'adj/hyp'], ['tan', 'opp/adj']] },
     },
   ],
@@ -405,35 +412,37 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Exact values without a calculator',
-      body: 'sin 30° is exactly 1/2 and cos 45° is exactly √2/2. Those come from two special triangles. Today you will use the 45-45-90 and 30-60-90 triangles to write exact values.',
+      body: 'The sine of 30° is exactly 1/2, with no rounding. Values like this come from two special triangles, named for their angles. Today you will use both to write exact values.',
       art: rightTriangle({ opp: '1', adj: '√3', hyp: '2', angle: '30°', shape: { opp: 1, adj: 1.732 }, title: 'The 30-60-90 triangle', caption: 'sin 30° = 1/2 straight from the sides.' }),
     },
     {
       kind: 'concept',
-      head: 'The 45-45-90 triangle',
-      body: 'Cut a square along its diagonal. The two legs are equal, and the hypotenuse is leg × √2.',
+      head: 'The 45‑45‑90 triangle',
+      body: 'Cut a square along its diagonal. The two legs are equal, and the hypotenuse is a leg times √2.',
       why: 'Take a square with side 1 and cut along a diagonal. You get two identical right triangles with two equal legs of 1 and two equal 45° angles. The Pythagorean theorem gives the diagonal as √(1² + 1²) = √2, so the sides are always in the ratio 1 : 1 : √2.',
       formula: { tex: '1 : 1 : \\sqrt{2}', note: 'Leg, leg, hypotenuse.', parts: [{ sym: '1 : 1', means: 'two equal legs', tone: 'accent' }, { sym: '\\sqrt{2}', means: 'the hypotenuse', tone: 'ok' }] },
-      art: rightTriangle({ opp: '1', adj: '1', hyp: '√2', angle: '45°', shape: { opp: 1, adj: 1 }, title: 'Half a square', caption: 'sin 45° = cos 45° = 1/√2 = √2/2.' }),
+      art: polyFig([[125, 214], [275, 214], [275, 64]], { angles: ['45°', '90', '45°'], sides: ['1', '1', '√2'], sideColors: [SKY, SKY, VIO], extra: '<path d="M 125 214 L 125 64 L 275 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5"/>', title: 'Half a square', alt: 'A square of side 1 cut along its diagonal into a triangle with two 45 degree angles, legs of 1 and hypotenuse square root of 2', caption: 'sin 45° = cos 45° = 1/√2 = √2/2.' }),
     },
     {
       kind: 'concept',
-      head: 'The 30-60-90 triangle',
-      body: 'Cut an equilateral triangle in half. The short leg is 1, the hypotenuse is 2, and the long leg is √3.',
+      head: 'The 30‑60‑90 triangle',
+      body: 'Cut an equilateral triangle in half. If its sides are 2, the short leg is 1, the hypotenuse is 2, and the long leg is √3.',
+      art: halfEquilateral(),
       why: 'Take an equilateral triangle with side 2 and draw a straight line from the top corner to the middle of the base. It splits into two 30-60-90 triangles with hypotenuse 2 and short leg 1, half the base. The Pythagorean theorem gives the long leg as √(4 − 1) = √3.',
       formula: { tex: '1 : \\sqrt{3} : 2', note: 'Short leg, long leg, hypotenuse.', parts: [{ sym: '1', means: 'across from 30°', tone: 'accent' }, { sym: '\\sqrt{3}', means: 'across from 60°', tone: 'ok' }] },
     },
     {
       kind: 'concept',
       head: 'The exact-value table',
-      body: 'Read SOH-CAH-TOA straight off the two triangles. Notice that the sines climb 1/2, √2/2, √3/2 while the cosines fall.',
-      why: 'Each entry is just a ratio of sides, read from the triangles 1 : 1 : √2 and 1 : √3 : 2. For example in the 45° triangle sin 45° = 1/√2, which is rewritten as √2/2. Sine climbs as the angle grows because the opposite side gets longer, while cosine falls because the adjacent side gets shorter.',
+      body: 'Read these straight off the two special triangles with SOH-CAH-TOA. As the angle grows, sine climbs and cosine falls.',
+      why: 'Each entry is a ratio of two sides. In the 45° triangle, sin 45° = 1/√2. Multiply top and bottom by √2 to get √2/2, which is the same number. Sine climbs as the angle grows because the opposite side gets longer. Cosine falls because the adjacent side gets shorter.',
       table: { head: ['θ', 'sin θ', 'cos θ', 'tan θ'], rows: [['30°', '1/2', '√3/2', '√3/3'], ['45°', '√2/2', '√2/2', '1'], ['60°', '√3/2', '1/2', '√3']] },
     },
     {
       kind: 'example',
       head: 'Exact value of sin 60°',
       body: 'Find sin 60° exactly, with no calculator. Which triangle has a 60° angle and nice side lengths?',
+      art: polyFig(triPts(60, 90, 100), { angles: ['60°', '90', '30°'], angleColors: [ROSE, '', SKY], sides: ['1', '√3', '2'], sideColors: [EMR, SKY, VIO], title: 'Stand at the 60° corner', alt: 'A 30-60-90 triangle with short leg 1, long leg square root of 3 and hypotenuse 2', caption: 'Which side is across from 60°?' }),
       steps: { steps: [
         { tex: '1 : \\sqrt3 : 2', text: 'Use the 30-60-90 triangle, made by cutting an equilateral triangle of side 2 in half. Its sides are 1, √3 and 2, with the short leg across from 30°.' },
         { tex: '\\text{opp} = \\sqrt3,\\ \\text{hyp} = 2', text: 'Stand at the 60° corner. The side across from it is the long leg √3, because the bigger acute angle faces the longer leg, and the hypotenuse is 2.' },
@@ -463,7 +472,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: 'x = \\tfrac{9}{\\sqrt3} = \\tfrac{9\\sqrt3}{3} = 3\\sqrt3', text: 'Divide by √3, then multiply top and bottom by √3 to remove the root from the denominator. Finally 9 divided by 3 is 3.' },
         { tex: '2x = 2 \\cdot 3\\sqrt3 = 6\\sqrt3', text: 'The hypotenuse is twice the short leg in this triangle, so double 3√3 to get 6√3, which is about 10.4.' },
       ], answer: '\\text{short leg } 3\\sqrt3,\\ \\text{hypotenuse } 6\\sqrt3' },
-      art: rightTriangle({ opp: '3√3', adj: '9', hyp: '6√3', angle: '30°', shape: { opp: 1, adj: 1.732 }, title: 'Scale the 1 : √3 : 2 pattern', caption: 'Short leg 3√3, hypotenuse 6√3.' }),
+      art: rightTriangle({ opp: 'x', adj: '9', hyp: '2x', angle: '30°', shape: { opp: 1, adj: 1.732 }, title: 'The 1 : √3 : 2 pattern, scaled up', caption: 'The long leg 9 is √3 times the short leg x.' }),
     },
     {
       kind: 'example',
@@ -510,7 +519,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: '√3 goes with 60°, not 30°',
-      body: 'The long leg √3 sits across from the 60° angle. Swapping them makes sin 30° = √3/2, which is wrong — sin 30° is 1/2.',
+      body: 'The long leg √3 sits across from the bigger angle, 60°. The short leg 1 sits across from 30°. Mixing them up gives sin 30° = √3/2, but sin 30° is 1/2.',
       compare: { cols: [{ title: 'Swapped', tex: '\\sin 30^\\circ = \\tfrac{\\sqrt{3}}{2}', lines: ['Long leg used for 30°'], tone: 'bad' }, { title: 'Correct', tex: '\\sin 30^\\circ = \\tfrac{1}{2}', lines: ['Short leg across from 30°'], tone: 'ok' }] },
     },
     {
@@ -527,8 +536,8 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'summary',
       head: 'Special triangles, wrapped up',
-      body: '45-45-90 sides are 1 : 1 : √2; 30-60-90 sides are 1 : √3 : 2 with the short leg across from 30°. Read exact sin, cos and tan values straight from them.',
-      formula: { tex: '\\sin 30^\\circ = \\tfrac12,\\ \\sin 45^\\circ = \\tfrac{\\sqrt2}{2},\\ \\sin 60^\\circ = \\tfrac{\\sqrt3}{2}', note: 'The three values to know cold.', parts: [{ sym: '\\tfrac12', means: 'sin 30° and cos 60°', tone: 'accent' }, { sym: '\\tfrac{\\sqrt3}{2}', means: 'sin 60° and cos 30°', tone: 'ok' }] },
+      body: 'Half a square has sides 1, 1 and √2. Half an equilateral triangle has sides 1, √3 and 2, with the 1 across from 30°. Every exact value comes from these two.',
+      table: { head: ['Angle', 'sin', 'cos', 'tan'], rows: [['30°', '1/2', '√3/2', '√3/3'], ['45°', '√2/2', '√2/2', '1'], ['60°', '√3/2', '1/2', '√3']] },
     },
   ],
 
@@ -537,34 +546,37 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Every angle, one circle',
-      body: 'On a circle of radius 1, the point at angle θ is exactly (cos θ, sin θ). At 60° that is (1/2, √3/2). Today you will read exact values all the way around the circle.',
-      art: unitCircle(60, { label: '60°', point: '(1/2, √3/2)', legs: true, caption: 'The legs of the triangle are cos θ and sin θ.' }),
+      body: 'On a circle of radius 1, the point at angle θ has cosine as its x and sine as its y. At 60° the point is (1/2, √3/2). Today you will read exact values all the way around the circle.',
+      art: angleCircle(60, { label: '60°', point: '(1/2, √3/2)', legs: ['cos', 'sin'], caption: 'Across is cos 60°. Up is sin 60°. The radius is 1.' }),
     },
     {
       kind: 'concept',
       head: 'x is cosine, y is sine',
       body: 'Drop a line from the point to the x-axis. The triangle has hypotenuse 1, so its horizontal leg is cos θ and its vertical leg is sin θ.',
+      art: angleCircle(40, { label: 'θ', point: '(x, y)', legs: ['x = cos θ', 'y = sin θ'], radius: '1', caption: 'The radius 1 is the hypotenuse.' }),
       why: 'On a unit circle the hypotenuse of the right triangle is the radius, which is 1. Cosine is adjacent over hypotenuse, so cos θ = x/1 = x, and sine is opposite over hypotenuse, so sin θ = y/1 = y. Dividing by 1 changes nothing, which is why the point itself is the pair (cos θ, sin θ).',
       formula: { tex: '(x, y) = (\\cos\\theta,\\ \\sin\\theta)', note: 'On the unit circle only.', parts: [{ sym: 'x', means: 'cos θ: how far across', tone: 'accent' }, { sym: 'y', means: 'sin θ: how far up', tone: 'ok' }] },
     },
     {
       kind: 'concept',
-      head: 'The quadrantal angles',
-      body: 'At the axes the point is easy: 0° is (1, 0), 90° is (0, 1), 180° is (−1, 0), 270° is (0, −1).',
-      why: 'At 0° the point sits one radius to the right of the center, at (1, 0). Each quarter turn counterclockwise moves it to the next axis, still exactly one radius from the center: up to (0, 1), left to (−1, 0), down to (0, −1). Cosine is the x-coordinate and sine the y-coordinate, so you just read them off.',
+      head: 'The points on the axes',
+      body: 'At 0°, 90°, 180° and 270° the point sits on an axis, one unit from the center. You can read cosine and sine without any triangle.',
+      art: axisPoints(),
+      why: 'At 0° the point is one radius to the right of the center, at (1, 0). Each quarter turn counterclockwise moves it to the next axis: up, then left, then down. It is always exactly one radius from the center. Cosine is the first number and sine is the second, so you just read them off.',
       table: { head: ['θ', 'Point', 'cos θ', 'sin θ'], rows: [['0°', '(1, 0)', '1', '0'], ['90°', '(0, 1)', '0', '1'], ['180°', '(−1, 0)', '−1', '0'], ['270°', '(0, −1)', '0', '−1']] },
     },
     {
       kind: 'concept',
       head: 'Symmetry gives the rest',
-      body: 'Every angle in another quadrant mirrors one in Quadrant I. 150° is 30° reflected across the y-axis, so its point is (−√3/2, 1/2).',
+      body: 'Every angle in another quadrant mirrors one in Quadrant I. At 150° the triangle is the 30° triangle, flipped across the y-axis. So its point is (−√3/2, 1/2).',
       why: 'Reflecting a point across an axis gives a mirror-image triangle with the same side lengths. So 150° and 30° have triangles of the same size, with legs √3/2 and 1/2. Only the direction changes, and reflecting across the y-axis flips just the sign of x, which gives (−√3/2, 1/2).',
-      art: unitCircle(150, { label: '150°', point: '(−√3/2, 1/2)', legs: true, caption: 'Same triangle as 30°, flipped to the left.' }),
+      art: angleCircle(150, { label: '150°', point: '(−√3/2, 1/2)', legs: ['√3/2', '1/2'], ref: '30°', caption: 'Same triangle as 30°, flipped to the left.' }),
     },
     {
       kind: 'example',
       head: 'cos 120° and sin 120°',
       body: 'Find cos 120° and sin 120° exactly. The angle is past 90°, so the plan is to find the Quadrant I angle with the same triangle and then fix the signs.',
+      art: angleCircle(120, { label: '120°', point: '(?, ?)', legs: ['', ''], ref: '60°', caption: 'The triangle is a 60° triangle, flipped left.' }),
       steps: { steps: [
         { tex: '90^\\circ < 120^\\circ < 180^\\circ', text: 'Locate the angle. It is between 90° and 180°, so the terminal side is in Quadrant II, where points have negative x and positive y.' },
         { tex: '180 - 120 = 60', text: 'Find the matching Quadrant I angle by measuring to the negative x-axis. The triangle under the point at 120° is the same size as the 60° triangle, just reflected across the y-axis.' },
@@ -593,7 +605,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '\\cos 45^\\circ = \\tfrac{\\sqrt2}{2}', text: 'On the unit circle the point at 45° is (√2/2, √2/2). The horizontal leg, which is the cosine, has length √2/2.' },
         { tex: '\\cos 315^\\circ = +\\tfrac{\\sqrt2}{2}', text: 'Cosine is the x-coordinate. Reflecting 45° down across the x-axis changes only y, so x stays positive in Quadrant IV.' },
       ], answer: '\\tfrac{\\sqrt2}{2}' },
-      art: unitCircle(315, { label: '315°', point: '(√2/2, −√2/2)', caption: 'Quadrant IV: x positive, y negative.' }),
+      art: angleCircle(315, { label: '315°', point: '(?, ?)', legs: ['', ''], ref: '45°', caption: 'Quadrant IV: x positive, y negative.' }),
     },
     {
       kind: 'example',
@@ -629,7 +641,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '\\left(\\tfrac12,\\ \\tfrac{\\sqrt3}{2}\\right)', text: 'Read the Quadrant I point for 60° from the special triangle. The horizontal leg is 1/2 and the vertical leg is √3/2, since the hand has length 1.' },
         { tex: '\\left(-\\tfrac12,\\ -\\tfrac{\\sqrt3}{2}\\right)', text: 'In Quadrant III both coordinates are negative, so the tip is at (−1/2, −√3/2). It is more down than left, which fits a 60° angle below the axis.' },
       ], answer: '\\left(-\\tfrac12,\\ -\\tfrac{\\sqrt3}{2}\\right)' },
-      art: unitCircle(240, { label: '240°', point: '(−1/2, −√3/2)', legs: true, caption: 'The 60° triangle, in Quadrant III.' }),
+      art: angleCircle(240, { label: '240°', point: '(−1/2, −√3/2)', legs: ['', ''], ref: '60°', caption: 'The 60° triangle, in Quadrant III.' }),
     },
     {
       kind: 'protip',
@@ -640,7 +652,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'x is cos, not sin',
-      body: 'The first coordinate is cosine, the second is sine — alphabetical: c before s, x before y. Swapping them gives sin 60° = 1/2, which is wrong.',
+      body: 'The first coordinate is cosine and the second is sine. They are in alphabetical order: c before s, just like x before y. Swapping them gives sin 60° = 1/2, which is wrong.',
       compare: { cols: [{ title: 'Swapped', tex: '(\\sin\\theta, \\cos\\theta)', lines: ['Wrong order'], tone: 'bad' }, { title: 'Correct', tex: '(\\cos\\theta, \\sin\\theta)', lines: ['c before s, x before y'], tone: 'ok' }] },
     },
     {
@@ -667,39 +679,36 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'objective',
       head: 'Every angle has a twin in Quadrant I',
-      body: 'sin 210° has the same size as sin 30°, just negative. The 30° is the reference angle. Today you will find reference angles and the right sign in every quadrant.',
-      art: unitCircle(210, { label: '210°', point: 'reference 30°', caption: 'The triangle at 210° is the 30° triangle, flipped.' }),
+      body: 'The sine of 210° has the same size as the sine of 30°, but it is negative. That 30° is called the reference angle. Today you will find reference angles and the right sign in every quadrant.',
+      art: angleCircle(210, { label: '210°', ref: '30°', quads: true, caption: 'The green reference angle is 30°.' }),
     },
     {
       kind: 'concept',
       head: 'The reference angle',
       body: 'The reference angle is the acute angle between the terminal side and the x-axis. It is always between 0° and 90°.',
-      why: 'Every terminal side makes a small acute angle with the x-axis, and the triangle under the point depends only on that angle. So the triangle is a copy of a Quadrant I triangle, just reflected. For 150°, the gap to the negative x-axis is 180° − 150° = 30°, so it has the same triangle as 30°.',
+      art: angleCircle(150, { label: '150°', ref: '30°', caption: '180° − 150° = 30°, measured to the x-axis.' }),
+      why: 'The triangle under the point depends only on the small angle between the terminal side and the x-axis. So it is a copy of a Quadrant I triangle, just reflected. For 150°, the gap to the negative x-axis is 180° − 150° = 30°. That means 150° uses the same triangle as 30°.',
       table: { head: ['Quadrant', 'Reference angle'], rows: [['I', 'θ'], ['II', '180° − θ'], ['III', 'θ − 180°'], ['IV', '360° − θ']] },
     },
     {
       kind: 'concept',
       head: 'All Students Take Calculus',
-      body: 'In Quadrant I All are positive; in II only Sine; in III only Tangent; in IV only Cosine. The first letters spell A-S-T-C, counterclockwise.',
+      body: 'Which functions are positive depends on the quadrant. The first letters, going counterclockwise, are A, S, T, C. "All Students Take Calculus" helps you remember them.',
+      art: quadrantFig({ title: 'What is positive where', caption: 'Go counterclockwise: All, Sine, Tangent, Cosine.', alt: 'Quadrant I: all positive. Quadrant II: only sine positive. Quadrant III: only tangent positive. Quadrant IV: only cosine positive.', lines: ['All positive', 'Sine positive', 'Tangent positive', 'Cosine positive'], notes: ['x > 0, y > 0', 'x < 0, y > 0', 'x < 0, y < 0', 'x > 0, y < 0'] }),
       why: 'Sine is the y-coordinate and cosine is the x-coordinate. In Quadrant II, x is negative and y is positive, so only sine is positive. In III both are negative, so tangent y/x is positive (a negative divided by a negative). In IV only x is positive, so only cosine is positive.',
-      compare: {
-        cols: [
-          { title: 'Quadrants I, II', lines: ['I: all positive', 'II: sin positive'], tone: 'ok' },
-          { title: 'Quadrants III, IV', lines: ['III: tan positive', 'IV: cos positive'], tone: 'accent' },
-        ],
-      },
     },
     {
       kind: 'concept',
       head: 'Value = sign × reference value',
       body: 'Find the trig value of the reference angle, then attach the sign for the quadrant. Two small steps instead of one hard one.',
       why: 'Reflections keep the size of the legs and only change their direction. So the sine or cosine of an angle always has the same size as for its reference angle, and the quadrant decides only the plus or minus sign. Example: 210° has reference angle 30° and sin 30° = 1/2, and the point is below the axis, so sin 210° = −1/2.',
-      formula: { tex: '\\sin\\theta = \\pm\\sin(\\text{ref})', note: 'The quadrant decides the sign.', parts: [{ sym: '\\pm', means: 'from A-S-T-C', tone: 'accent' }, { sym: '\\text{ref}', means: 'the acute reference angle', tone: 'ok' }] },
+      formula: { tex: '\\sin\\theta = \\pm\\sin(\\text{ref})', note: 'The quadrant decides the sign.', parts: [{ sym: '\\pm', means: 'plus or minus, from the quadrant', tone: 'accent' }, { sym: '\\text{ref}', means: 'the acute reference angle', tone: 'ok' }] },
     },
     {
       kind: 'example',
       head: 'sin 210°',
       body: 'Find sin 210° exactly. The plan: find the quadrant, then the reference angle, then attach the sign.',
+      art: angleCircle(210, { label: '210°', ref: '30°', caption: 'Below the x-axis, 30° past 180°.' }),
       steps: { steps: [
         { tex: '180^\\circ < 210^\\circ < 270^\\circ', text: 'Locate the angle. It is between 180° and 270°, so the terminal side is in Quadrant III, below the x-axis and to the left.' },
         { tex: '210 - 180 = 30', text: 'In Quadrant III, subtract 180° to get the reference angle, the acute angle between the terminal side and the x-axis.' },
@@ -711,6 +720,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'example',
       head: 'cos 135°',
       body: 'Find cos 135° exactly. The plan: find the quadrant, then the reference angle, then attach the sign.',
+      formula: { tex: '\\cos 135^\\circ = -\\cos 45^\\circ', note: 'Size from the reference angle, sign from the quadrant.', parts: [{ sym: '45^\\circ', means: 'the reference angle: 180° − 135°', tone: 'accent' }, { sym: '-', means: 'cosine is negative in Quadrant II', tone: 'bad' }] },
       steps: { steps: [
         { tex: '90^\\circ < 135^\\circ < 180^\\circ', text: 'Locate the angle. It is between 90° and 180°, so the terminal side is in Quadrant II, above the x-axis and to the left of the y-axis.' },
         { tex: '180 - 135 = 45', text: 'In Quadrant II the reference angle is 180° minus the angle, because you measure back to the negative x-axis.' },
@@ -728,8 +738,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '\\tan 60^\\circ = \\tfrac{\\sqrt3/2}{1/2} = \\sqrt3', text: 'The tangent of the reference angle is y divided by x on the 60° triangle. This gives the size of the answer, √3.' },
         { tex: '\\tan 300^\\circ = -\\sqrt3', text: 'Attach the sign. In Quadrant IV x is positive and y is negative, so y/x is negative. Only cosine is positive there.' },
       ], answer: '-\\sqrt3' },
-      art: unitCircle(300, { label: '300°', point: 'ref 60°', caption: 'Quadrant IV: only cosine is positive.' }),
-      formula: { tex: '\\tan 300^\\circ = -\\tan 60^\\circ = -\\sqrt{3}', note: 'Reference value, with the Quadrant IV sign.', parts: [{ sym: '-', means: 'tangent is negative in Quadrant IV', tone: 'bad' }, { sym: '\\tan 60^\\circ', means: 'the reference value, √3', tone: 'ok' }] },
+      art: angleCircle(300, { label: '300°', ref: '60°', caption: 'Quadrant IV: x positive, y negative.' }),
     },
     {
       kind: 'example',
@@ -741,7 +750,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '\\text{the cos leg points left}', text: 'Now look at which way each leg points. The horizontal leg runs left from the center, so x is negative, and the vertical leg runs up, so y is positive.' },
         { tex: '(\\cos 135^\\circ,\\ \\sin 135^\\circ) = \\left(-\\tfrac{\\sqrt2}{2},\\ \\tfrac{\\sqrt2}{2}\\right)', text: 'Combine size and direction. Each leg has size √2/2, with x negative and y positive, so cos 135° = −√2/2.' },
       ], answer: '\\cos 135^\\circ = -\\tfrac{\\sqrt2}{2}' },
-      art: unitCircle(135, { label: '135°', point: '(−√2/2, √2/2)', legs: true, caption: 'The cos leg points left: negative.' }),
+      art: angleCircle(135, { label: '135°', point: '(−√2/2, √2/2)', legs: ['√2/2', '√2/2'], ref: '45°', caption: 'The cos leg points left: negative.' }),
     },
     {
       kind: 'example',
@@ -776,8 +785,8 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'trap',
       head: 'Do not measure to the y-axis',
-      body: 'For 120°, the reference angle is 60° (to the negative x-axis), not 30° (to the y-axis). Using 30° gives the wrong value.',
-      compare: { cols: [{ title: 'To the y-axis', tex: '120 - 90 = 30', lines: ['Wrong reference'], tone: 'bad' }, { title: 'To the x-axis', tex: '180 - 120 = 60', lines: ['Right reference'], tone: 'ok' }] },
+      body: 'For 120°, the reference angle is 60°, measured to the negative x-axis. It is not 30°, the gap to the y-axis. Using 30° gives the wrong value.',
+      art: angleCircle(120, { label: '120°', ref: '60°', caption: 'Right: 180° − 120° = 60°, down to the x-axis.' }),
     },
     {
       kind: 'challenge',
@@ -804,19 +813,21 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'objective',
       head: 'The circle, unrolled',
       body: 'Walk around the unit circle and plot the height at each angle: you get the sine wave. It rises to 1, falls to −1, and repeats every 2π. Today you will read amplitude, period and midline.',
-      art: funcGraph([{ f: qsin, label: 'y = sin x', color: AMB }, { f: qcos, label: 'y = cos x', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-1.5, 1.5] }, xTickText: quarterTicks, title: 'Sine starts at 0; cosine starts at 1', caption: 'Both repeat every 2π.' }),
+      art: waveGraph([{ f: qsin, label: 'y = sin x', color: AMB }, { f: qcos, label: 'y = cos x', color: SKY, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Sine starts at 0; cosine starts at 1', alt: 'One cycle of sine and one cycle of cosine from 0 to 2 pi', caption: 'Both repeat every 2π.' }),
     },
     {
       kind: 'concept',
       head: 'Amplitude, period, midline',
-      body: 'For y = A sin(Bx) + D: the amplitude |A| is the height above the midline, the period is 2π/B, and the midline is y = D.',
+      body: 'The amplitude is the height from the middle line up to a peak. The period is the length of one full cycle. The midline is the level the wave swings around.',
+      art: waveGraph([{ f: (u) => 2 * qsin(u) + 1, label: 'y = 2 sin x + 1', color: AMB }], { range: { x: [0, 5], y: [-2.1, 3.4] }, xTickText: quarterTicks, yTicks: [-1, 1, 3], title: 'Three things to read off a wave', alt: 'The wave y = 2 sin x + 1 with its amplitude 2, its midline y = 1 and its period 2 pi marked', caption: 'Here A = 2, B = 1 and D = 1.', extra: (ax) => span(ax.X(0), ax.Y(-1.7), ax.X(4), ax.Y(-1.7), 'period 2π', ROSE, 'above') + span(ax.X(1), ax.Y(1), ax.X(1), ax.Y(3), 'A = 2', EMR, 'right') + `<line x1="${ax.X(0)}" y1="${ax.Y(1)}" x2="${ax.X(5)}" y2="${ax.Y(1)}" stroke="${VIO}" stroke-width="2.2" stroke-dasharray="6 5"/>` + `<text x="${ax.X(4.85)}" y="${ax.Y(1) + 15}" font-size="13" font-weight="700" fill="${VIO}" text-anchor="end">midline</text>` }),
       why: 'Multiplying sine by A stretches every height by A, so the peak goes from 1 up to A. Adding D slides the whole graph up by D. Replacing x by Bx makes the input run B times faster, so sine finishes its 2π cycle when Bx = 2π, that is, at x = 2π/B.',
-      formula: { tex: 'y = A\\sin(Bx) + D', note: 'Period 2π/B.', parts: [{ sym: '|A|', means: 'amplitude: distance from midline to peak', tone: 'accent' }, { sym: '\\tfrac{2\\pi}{B}', means: 'period: length of one cycle', tone: 'ok' }] },
+      formula: { tex: 'y = A\\sin(Bx) + D', note: 'Period 2π/B.', parts: [{ sym: '|A|', means: 'amplitude: distance from midline to peak', tone: 'accent' }, { sym: '\\tfrac{2\\pi}{B}', means: 'period: length of one cycle', tone: 'ok' }, { sym: 'D', means: 'midline: the level y = D', tone: 'warn' }] },
     },
     {
       kind: 'concept',
       head: 'Five key points',
-      body: 'One cycle of y = sin x passes through 0, peak, 0, trough, 0 at the quarter points 0, π/2, π, 3π/2, 2π. Plot those five and connect smoothly.',
+      body: 'One cycle of sine goes through five easy points, a quarter of the period apart. Plot them and join them with a smooth curve. Cosine works the same way but starts at the top.',
+      art: waveGraph([{ f: qsin, label: 'y = sin x', color: AMB }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Five points draw one cycle', alt: 'One cycle of sine with dots at 0, the peak at pi over 2, 0 at pi, the trough at 3 pi over 2, and 0 at 2 pi', caption: 'Middle, top, middle, bottom, middle.', points: [{ x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 0 }, { x: 3, y: -1 }, { x: 4, y: 0 }] }),
       why: 'Sine is the height of a point going around the unit circle. At the start the height is 0, after a quarter turn it is at the top (1), after a half turn it is back at height 0, after three quarters it is at the bottom (−1), and a full turn returns it to 0. Those five heights fix the shape.',
       table: { head: ['x', '0', 'π/2', 'π', '3π/2', '2π'], rows: [['sin x', '0', '1', '0', '−1', '0'], ['cos x', '1', '0', '−1', '0', '1']] },
     },
@@ -825,12 +836,13 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       head: 'Changing the amplitude',
       body: 'Multiply sine by 3 and every height triples: the wave reaches 3 and −3. The period does not change.',
       why: 'Sine\'s output is the height on the unit circle, so 3 sin x multiplies every height by 3. At x = π/2, sin x = 1, so 3 sin x = 3. The wave is taller, but it crosses zero at the same x-values, so the zeros and the period stay the same.',
-      art: funcGraph([{ f: (u) => 3 * qsin(u), label: 'y = 3 sin x', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-3.5, 3.5] }, xTickText: quarterTicks, title: 'Amplitude 3', caption: 'Taller, same period.' }),
+      art: waveGraph([{ f: (u) => 3 * qsin(u), label: 'y = 3 sin x', color: ROSE }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-3.5, 3.5] }, xTickText: quarterTicks, title: 'Amplitude 3', alt: 'The waves y = sin x and y = 3 sin x on the same axes', caption: 'Three times as tall, same period.' }),
     },
     {
       kind: 'example',
       head: 'y = 4 cos x: amplitude and period',
-      body: 'For y = 4 cos x, find the amplitude and the period. Compare it with the form y = A cos(Bx) + D.',
+      body: 'Find the amplitude and the period of y = 4 cos x. Match it with the general form, where A is the number in front and B is the number multiplying x.',
+      art: waveGraph([{ f: (u) => 4 * qcos(u), label: 'y = 4 cos x', color: SKY }], { range: { x: [0, 5], y: [-4.8, 4.8] }, yTicks: [-4, -2, 2, 4], xTickText: quarterTicks, title: 'How tall? How long?', alt: 'The wave y = 4 cos x from 0 to 5 pi over 2', caption: 'It starts at its peak, because cos 0 = 1.' }),
       steps: { steps: [
         { tex: 'A = 4,\\ B = 1,\\ D = 0', text: 'Match y = 4 cos x with y = A cos(Bx) + D. The number in front is A, the number multiplying x is B (an invisible 1 here), and nothing is added, so D is 0.' },
         { tex: '|A| = 4', text: 'The amplitude is the absolute value of A, because it is a distance from the midline to a peak, and a distance cannot be negative.' },
@@ -859,7 +871,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '\\sin\\left(2 \\cdot \\tfrac{\\pi}{2}\\right) = \\sin\\pi = 0', text: 'Check one point. At x = π/2, plain sine is at its peak of 1, but sin(2x) has already come back down to zero, so it is running twice as fast.' },
         { tex: '\\text{two cycles in } 2\\pi', text: 'Because the period is π, the graph fits two full cycles into the length 2π where sin x fits one. A bigger B squeezes the wave sideways and leaves the height alone.' },
       ], answer: '\\text{period } \\pi\\ (\\text{twice as fast as } \\sin x)' },
-      art: funcGraph([{ f: (u) => qsin(2 * u), label: 'y = sin 2x', color: EMR }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-1.5, 1.5] }, xTickText: quarterTicks, title: 'Period π: twice as fast', caption: 'Two cycles in the space of one.' }),
+      art: waveGraph([{ f: (u) => qsin(2 * u), label: 'y = sin(2x)', color: EMR }, { f: qsin, label: 'y = sin x', color: AMB, dash: '6 4' }], { range: { x: [0, 4], y: [-1.4, 1.4] }, xTickText: quarterTicks, title: 'Twice as fast', alt: 'The wave y = sin 2x completes two cycles while y = sin x completes one', caption: 'Two green cycles fit in one gold cycle.' }),
     },
     {
       kind: 'example',
@@ -883,7 +895,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
         { tex: '-1 + 2 \\le \\sin x + 2 \\le 1 + 2', text: 'Add 2 to every part of the inequality. Adding the same number to all three parts keeps it true, and it lifts every point of the wave by 2.' },
         { tex: '1 \\le y \\le 3', text: 'Simplify. The lowest value is 1 and the highest is 3. The shape and period are unchanged; the whole wave just moved up.' },
       ], answer: '\\text{midline } y = 2,\\ \\text{from } 1 \\text{ to } 3' },
-      art: funcGraph([{ f: (u) => qsin(u) + 2, label: 'y = sin x + 2', color: VIO }], { range: { x: [0, 4], y: [-0.5, 3.5] }, hAsymptote: { at: 2, label: 'midline y = 2' }, xTickText: quarterTicks, title: 'Midline moved up to 2', caption: 'Peak 3, trough 1.' }),
+      art: waveGraph([{ f: (u) => qsin(u) + 2, label: 'y = sin x + 2', color: VIO }], { range: { x: [0, 4], y: [-0.5, 3.5] }, midline: { at: 2, label: 'midline y = 2' }, xTickText: quarterTicks, title: 'Midline moved up to 2', alt: 'The wave y = sin x + 2 swinging between 1 and 3 around the line y = 2', caption: 'Peak 3, trough 1.' }),
     },
     {
       kind: 'example',
@@ -907,7 +919,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
       kind: 'trap',
       head: 'Period is 2π ÷ B, not 2π × B',
       body: 'A bigger B makes the wave FASTER, so the period gets SMALLER. y = sin(3x) has period 2π/3, not 6π.',
-      compare: { cols: [{ title: 'Multiplied', tex: '2\\pi \\times 3 = 6\\pi', lines: ['Wave would be slower'], tone: 'bad' }, { title: 'Divided', tex: '\\tfrac{2\\pi}{3}', lines: ['Faster wave, shorter period'], tone: 'ok' }] },
+      compare: { cols: [{ title: 'Multiplied', tex: '2\\pi \\times 3 = 6\\pi', lines: ['Wave would be slower'], tone: 'bad' }, { title: 'Divided', tex: '\\dfrac{2\\pi}{3}', lines: ['Faster wave, shorter period'], tone: 'ok' }] },
     },
     {
       kind: 'challenge',
@@ -923,7 +935,7 @@ export const TRIG_SLIDES_U01_07: SlideBank = {
     {
       kind: 'summary',
       head: 'Sine and cosine graphs, wrapped up',
-      body: 'Sine starts at 0, cosine at 1; both repeat every 2π. In y = A sin(Bx) + D, |A| is the amplitude, 2π/B the period, and y = D the midline. Plot five key points per cycle.',
+      body: 'Sine starts at 0 and cosine starts at 1, and both repeat every 2π. Three numbers shape the wave: A in front, B multiplying x, and D added at the end. Plot five key points per cycle.',
       table: { head: ['Part', 'Effect'], rows: [['A', 'height (amplitude)'], ['B', 'speed (period 2π/B)'], ['D', 'lifts the midline']] },
     },
   ],

@@ -1,5 +1,5 @@
-import type { LessonSlide, SlideBank } from './types';
-import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, axes, band, circle, dot, flow, line, machine, text } from '../slideArt';
+import type { LessonSlide, SlideArt, SlideBank } from './types';
+import { AMB, EMR, INK, ROSE, SKY, VIO, W, areaModel, arrow, art, axes, band, circle, dot, flow, line, rect, text } from '../slideArt';
 import type { Axes, Range } from '../slideArt';
 
 // AP Calculus AB slide decks, units 1-7: limits from graphs and tables, limit
@@ -48,9 +48,9 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Where is the graph heading?',
-    body: 'A limit asks where the heights of a graph are HEADING as x creeps toward a number, not what happens when it gets there. Today you will read limits off graphs, off tables and off two-piece formulas. One picture does most of the work: a line with a hole in it.',
+    body: 'A limit asks where the heights of a graph are HEADING as x creeps toward a number, not what happens when it gets there. You will read limits off graphs, tables and two-piece formulas.',
     art: (() => {
-      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [2, 4, 6]);
+      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [4, 6]);
       const f = (x: number) => x + 2;
       return art(
         'The line y = x + 2 with a hollow circle at (2, 4) and arrows sliding along the line toward the hole from both sides',
@@ -61,7 +61,7 @@ const CALC_1: LessonSlide[] = [
           creep(ax, f, 0.4, 1.4) +
           creep(ax, f, 3.6, 2.6) +
           hollow(ax, 2, 4) +
-          lab(ax, 2.25, 4.9, 'heading to 4', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 2.25, 3.05, 'heading to 4', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 40, 'y = (x² − 4)/(x − 2)', { size: 12, fill: AMB, anchor: 'end' }),
         'Both arrows slide toward height 4. The hole at x = 2 changes nothing: the limit is 4.',
       );
@@ -79,10 +79,10 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A destination, not an arrival',
-    body: 'Picture a car driving along the graph toward x = 2. The limit is the height the car is aiming for. Whether the road actually has a point there, or a stray dot somewhere else, does not change where the car was aiming. Here g heads to 4 even though g(2) = 1.',
+    body: 'Picture a car driving along the graph toward x = 2. The limit is the height the car is aiming for. A hole or a stray dot does not change the aim. Here g heads to 4 even though g(2) = 1.',
     why: 'The limit is built only from the heights at x-values NEAR 2, such as 1.9, 1.99, 2.01 and 2.1, and none of those is x = 2 itself. The point at x = 2 is a different input, so moving it or deleting it changes g(2) but cannot change any of the nearby heights.',
     art: (() => {
-      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [2, 4, 6]);
+      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [4, 6]);
       const f = (x: number) => x + 2;
       return art(
         'The line y = x + 2 with a hole at (2, 4) and a lone filled dot below it at (2, 1)',
@@ -92,7 +92,7 @@ const CALC_1: LessonSlide[] = [
           guides(ax, 2, 4) +
           hollow(ax, 2, 4) +
           solid(ax, 2, 1, EMR) +
-          lab(ax, 2.25, 4.7, 'limit 4', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 2.25, 3.05, 'limit 4', { fill: ROSE, anchor: 'start' }) +
           lab(ax, 2.25, 1.1, 'g(2) = 1', { fill: EMR, anchor: 'start' }) +
           text(W - 24, 40, 'y = g(x)', { size: 12, fill: AMB, anchor: 'end' }),
         'The neighbors head to 4. The value at 2 is 1. A limit and a value can disagree.',
@@ -110,21 +110,21 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Cover the point with your thumb',
-    body: 'Put your thumb over x = 2 so you cannot see what happens there. Now trace the graph in from the left and in from the right. Whatever height both traces are aiming at is the limit. What happens AT x = 2 is covered up, and that is exactly the point.',
+    body: 'Put your thumb over x = 2 so you cannot see what happens there. Trace the graph in from the left, then in from the right. The height both traces aim at is the limit. What happens AT x = 2 does not count.',
     why: 'Covering the point copies the definition: a limit only looks at x-values close to c but never equal to c. If your answer survives with the point hidden, it cannot depend on that point. That is why a hole, a missing value and a stray dot all give the same limit.',
     art: (() => {
-      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [2, 4, 6]);
+      const ax = grid({ x: [-1, 5], y: [-1, 7] }, [1, 2, 3, 4], [4, 6]);
       const f = (x: number) => x + 2;
       return art(
-        'The line y = x + 2 with an amber band covering x = 2 like a thumb, and arrows tracing toward the band from both sides',
+        'The line y = x + 2 with a violet band covering x = 2 like a thumb, and arrows tracing toward the band from both sides',
         ax.body +
           title('what happens at x = 2 is covered') +
           ax.curve(f, AMB, 2.8) +
-          band(ax.X(1.7), ax.Y(7), ax.X(2.3) - ax.X(1.7), ax.Y(-1) - ax.Y(7), VIO) +
+          band(ax.X(1.55), ax.Y(7), ax.X(2.45) - ax.X(1.55), ax.Y(-1) - ax.Y(7), VIO) +
           creep(ax, f, 0.2, 1.3) +
           creep(ax, f, 3.8, 2.7) +
           lab(ax, 2, 6.6, 'thumb', { fill: VIO }) +
-          lab(ax, 1.1, 4.6, 'from the left', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 0.15, 0.8, 'from the left', { fill: SKY, anchor: 'start' }) +
           lab(ax, 3.1, 4.1, 'from the right', { fill: SKY, anchor: 'start' }) +
           text(W - 24, 40, 'y = x + 2', { size: 12, fill: AMB, anchor: 'end' }),
         'Both traces aim at height 4, so the limit is 4 whatever hides under the thumb.',
@@ -141,7 +141,7 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'One-sided limits',
-    body: 'Sometimes the two traces aim at different heights. A ONE-SIDED limit reads just one of them. x → 3⁻ means x comes in from the left, from numbers smaller than 3. x → 3⁺ means x comes in from the right. Here the left trace heads to 6 and the right trace heads to 5.',
+    body: 'Sometimes the two traces aim at different heights, so a ONE-SIDED limit reads just one of them. x → 3⁻ means x comes in from the left. x → 3⁺ means x comes in from the right. Here the left limit is 6 and the right limit is 5.',
     why: 'A two-sided approach hides which side a height came from, so we name each side. On the left piece 2x, the heights at x = 2.9 and 2.99 are 5.8 and 5.98, creeping up to 6. On the right piece x + 2, the heights at 3.1 and 3.01 are 5.1 and 5.01, creeping down to 5.',
     art: (() => {
       const ax = grid({ x: [0, 6], y: [0, 8] }, [1, 2, 3, 4, 5], [2, 4, 6, 8]);
@@ -161,8 +161,8 @@ const CALC_1: LessonSlide[] = [
           hollow(ax, 3, 5, SKY) +
           lab(ax, 2.85, 6.9, 'from the left → 6', { fill: AMB, anchor: 'end' }) +
           lab(ax, 3.2, 4.2, 'from the right → 5', { fill: SKY, anchor: 'start' }) +
-          text(W - 24, 40, 'left piece: 2x', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, 'right piece: x + 2', { size: 12, fill: SKY, anchor: 'end' }),
+          text(W - 24, 158, 'left piece: 2x', { size: 12, fill: AMB, anchor: 'end' }) +
+          text(W - 24, 176, 'right piece: x + 2', { size: 12, fill: SKY, anchor: 'end' }),
         'The left-hand limit is 6 and the right-hand limit is 5. Each side gets its own answer.',
       );
     })(),
@@ -178,7 +178,7 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Both sides must agree',
-    body: 'The two-sided limit exists only when the left trace and the right trace aim at the SAME height. If they disagree, the limit does not exist: we write DNE. Two different formulas can still agree, like x² and 6 − x meeting at height 4 when x = 2.',
+    body: 'The two-sided limit exists only when both traces aim at the SAME height. If they disagree, we write DNE: does not exist. Two different formulas can still agree. Here x² and 6 − x both head to 4 as x → 2.',
     why: 'A limit is ONE number that the heights settle toward. If the left traces settle at 6 and the right traces settle at 5, the heights keep splitting between two targets and never settle, so no single number deserves the name. Agreement of the two sides is exactly the settling condition.',
     art: (() => {
       const ax = grid({ x: [0, 4], y: [0, 6] }, [1, 2, 3], [2, 4, 6]);
@@ -211,7 +211,7 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Tables: sneak up on the number',
-    body: 'No graph? Build a table. To find the limit as x → 3, try x = 2.9, 2.99, 2.999 from the left and x = 3.1, 3.01, 3.001 from the right. Watch what the outputs settle toward. For (x² − 9)/(x − 3) both columns squeeze toward 6.',
+    body: 'No graph? Build a table. To find the limit as x → 3, creep up on 3 from the left (2.9, 2.99) and from the right (3.1, 3.01). The outputs of (x² − 9)/(x − 3) squeeze toward 6.',
     why: 'A table samples the graph: each row is one point on the curve, and rows 0.1, 0.01 and 0.001 away show the trend. Here the top factors as (x − 3)(x + 3), so the outputs equal x + 3, namely 5.9, 5.99, 5.999 on the left. A table suggests the limit; algebra later proves it.',
     art: (() => {
       const ax = grid({ x: [1, 5], y: [2, 8] }, [2, 3, 4], [4, 6, 8]);
@@ -221,31 +221,32 @@ const CALC_1: LessonSlide[] = [
         ax.body +
           title('the outputs squeeze toward 6') +
           ax.curve(cut(f, 3), AMB, 2.8) +
-          guides(ax, 3, 6) +
+          line(ax.X(3), ax.Y(6), ax.X(3), ax.Y(2), ROSE, 1.6, '4 4', 0.8) +
+          line(ax.X(3), ax.Y(6), ax.X(1), ax.Y(6), ROSE, 1.6, '4 4', 0.8) +
           solid(ax, 2.5, 5.5, SKY) +
           solid(ax, 3.5, 6.5, SKY) +
           creep(ax, f, 2.6, 2.85, SKY) +
           creep(ax, f, 3.4, 3.15, SKY) +
           hollow(ax, 3, 6) +
-          lab(ax, 2.4, 6.1, '(2.5, 5.5)', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 2.4, 6.3, '(2.5, 5.5)', { fill: SKY, anchor: 'end' }) +
           lab(ax, 3.6, 5.9, '(3.5, 6.5)', { fill: SKY, anchor: 'start' }) +
           lab(ax, 3, 7.1, 'hole at (3, 6)', { fill: ROSE }) +
           text(W - 24, 40, 'y = (x² − 9)/(x − 3)', { size: 12, fill: AMB, anchor: 'end' }),
-        'Each dot is a row of the table. The closer x gets to 3, the closer the height gets to 6.',
+        'Each blue dot is one row of a table. The closer x gets to 3, the closer the height gets to 6.',
       );
     })(),
     table: {
       head: ['x', '(x² − 9)/(x − 3)'],
       rows: [['2.9', '5.9'], ['2.99', '5.99'], ['2.999', '5.999'], ['3.001', '6.001'], ['3.01', '6.01'], ['3.1', '6.1']],
-      note: 'Read down the right column from both ends: the numbers close in on 6 from below and from above.',
+      note: 'Read the outputs from both ends of the table: they close in on 6 from below and from above.',
     },
     formula: {
-      tex: 'x = 3 \\pm 0.1,\\ 3 \\pm 0.01,\\ 3 \\pm 0.001 \\quad \\Rightarrow \\quad f(x) \\to 6',
+      tex: 'x = 3 \\pm 0.1,\\ 3 \\pm 0.01 \\ \\Rightarrow\\ f(x) \\to 6',
       note: 'Each input is ten times closer to 3 than the last, and each output lands ten times closer to 6.',
       parts: [
-        { sym: '3 - 0.1,\\ 3 - 0.01', means: 'the left column, creeping up to 3', tone: 'warn' },
-        { sym: '3 + 0.1,\\ 3 + 0.01', means: 'the right column, creeping down to 3', tone: 'accent' },
-        { sym: 'f(x) \\to 6', means: 'what both columns settle toward: the limit', tone: 'ok' },
+        { sym: '3 - 0.1,\\ 3 - 0.01', means: 'from the left, creeping up to 3', tone: 'warn' },
+        { sym: '3 + 0.1,\\ 3 + 0.01', means: 'from the right, creeping down to 3', tone: 'accent' },
+        { sym: 'f(x) \\to 6', means: 'what the outputs settle toward: the limit', tone: 'ok' },
       ],
     },
   },
@@ -287,7 +288,7 @@ const CALC_1: LessonSlide[] = [
     head: 'Two formulas, one seam',
     body: 'f(x) = x + 1 for x < 1 and f(x) = 4 − x for x > 1. What happens to f as x → 1? The formula changes at 1, so check each side with its own rule.',
     art: (() => {
-      const ax = grid({ x: [-1, 3], y: [0, 5] }, [-1, 1, 2, 3], [1, 2, 3, 4, 5]);
+      const ax = grid({ x: [-1, 3], y: [0, 5] }, [-1, 1, 2, 3], [2, 3, 4, 5]);
       const L = (x: number) => x + 1;
       const R = (x: number) => 4 - x;
       return art(
@@ -301,9 +302,9 @@ const CALC_1: LessonSlide[] = [
           creep(ax, R, 2.3, 1.5, SKY) +
           hollow(ax, 1, 2, AMB) +
           hollow(ax, 1, 3, SKY) +
-          lab(ax, 0.85, 1.5, 'left → 2', { fill: AMB, anchor: 'end' }) +
+          lab(ax, 0.92, 0.7, 'left → 2', { fill: AMB, anchor: 'end' }) +
           lab(ax, 1.15, 3.6, 'right → 3', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 1.15, 2.45, 'gap', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 0.88, 2.4, 'gap', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 'x + 1 on the left', { size: 12, fill: AMB, anchor: 'end' }) +
           text(W - 24, 57, '4 − x on the right', { size: 12, fill: SKY, anchor: 'end' }),
         'The two pieces miss each other by 1. No single height fits both traces, so the limit is DNE.',
@@ -443,8 +444,8 @@ const CALC_1: LessonSlide[] = [
       tex: 'x = c \\pm 0.1,\\ c \\pm 0.01,\\ c \\pm 0.001',
       note: 'Six inputs, three on each side, each a decimal place closer than the one before.',
       parts: [
-        { sym: 'c - 0.1,\\ c - 0.01', means: 'the left column, creeping up to c', tone: 'warn' },
-        { sym: 'c + 0.1,\\ c + 0.01', means: 'the right column, creeping down to c', tone: 'accent' },
+        { sym: 'c - 0.1,\\ c - 0.01', means: 'from the left, creeping up to c', tone: 'warn' },
+        { sym: 'c + 0.1,\\ c + 0.01', means: 'from the right, creeping down to c', tone: 'accent' },
       ],
     },
   },
@@ -491,8 +492,8 @@ const CALC_1: LessonSlide[] = [
           creep(ax, R, 1.8, 1.35, SKY) +
           hollow(ax, 1, 2, ROSE) +
           lab(ax, 1.2, 1.3, 'both pieces → 2', { fill: ROSE, anchor: 'start' }) +
-          text(W - 24, 40, 'x + 1 on the left', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, '3x − 1 on the right', { size: 12, fill: SKY, anchor: 'end' }),
+          text(142, 60, 'x + 1 on the left', { size: 12, fill: AMB, anchor: 'start' }) +
+          text(142, 78, '3x − 1 on the right', { size: 12, fill: SKY, anchor: 'start' }),
         'The pieces have different slopes but aim at the same hole. The limit is 2; f(1) does not exist.',
       );
     })(),
@@ -510,9 +511,9 @@ const CALC_1: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Limits: where, not what',
-    body: 'A limit is the height a graph is heading for, read with the point itself covered up. Check the left side and the right side separately. If they agree, that shared height is the limit; if they disagree, the limit does not exist. A table of inputs creeping toward c shows the same thing in numbers.',
+    body: 'A limit is the height a graph is heading for, with the point itself covered up. Check the left side and the right side separately. If they agree, that shared height is the limit. If they disagree, the limit does not exist.',
     formula: {
-      tex: '\\lim_{x \\to c} f(x) = L \\iff \\lim_{x \\to c^-} f(x) = L = \\lim_{x \\to c^+} f(x)',
+      tex: '\\begin{gathered} \\lim_{x \\to c} f(x) = L \\quad \\text{means} \\\\[4pt] \\lim_{x \\to c^-} f(x) = L = \\lim_{x \\to c^+} f(x) \\end{gathered}',
       note: 'One two-sided limit is really two one-sided limits that happen to agree.',
       parts: [
         { sym: 'x \\to c^-', means: 'trace in from the left', tone: 'warn' },
@@ -522,7 +523,7 @@ const CALC_1: LessonSlide[] = [
     },
     table: {
       head: ['Graph near c', 'Left', 'Right', 'Limit'],
-      rows: [['line with a hole at (2, 4)', '4', '4', '4'], ['hole at (2, 4), dot at (2, 1)', '4', '4', '4'], ['x + 1 then 4 − x at x = 1', '2', '3', 'DNE'], ['garage cost at t = 1', '$3', '$6', 'DNE']],
+      rows: [['line with a hole at (2, 4)', '4', '4', '4'], ['hole at (2, 4), dot at (2, 1)', '4', '4', '4'], ['x + 1 then 4 − x at x = 1', '2', '3', 'DNE'], ['a price that jumps from $3 to $6', '$3', '$6', 'DNE']],
     },
   },
 ];
@@ -532,9 +533,9 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Limits you can compute exactly',
-    body: 'Graphs and tables suggest a limit; algebra proves it. Today you will plug in when you can, and when plugging in gives the puzzle 0/0 you will factor, rationalize or squeeze your way to the exact answer. The hole in this graph has a precise height, 6, and algebra finds it.',
+    body: 'Graphs and tables suggest a limit; algebra proves it. First plug in. If that gives 0/0, factor, rationalize or squeeze your way to the exact answer. The hole in this graph is at height 6, and algebra finds it.',
     art: (() => {
-      const ax = grid({ x: [-1, 6], y: [-1, 9] }, [1, 2, 3, 4, 5], [3, 6, 9]);
+      const ax = grid({ x: [-1, 6], y: [-1, 9] }, [1, 2, 3, 4, 5], [6, 9]);
       const f = (x: number) => x + 3;
       return art(
         'The line y = x + 3 with a hole at (3, 6), labeled as the place where plugging in gives 0 over 0',
@@ -543,8 +544,8 @@ const CALC_2: LessonSlide[] = [
           ax.curve(cut(f, 3), AMB, 2.8) +
           guides(ax, 3, 6) +
           hollow(ax, 3, 6, ROSE) +
-          lab(ax, 3.25, 6.9, '0/0 here', { fill: ROSE, anchor: 'start' }) +
-          lab(ax, 3.25, 5.2, 'limit 6', { fill: EMR, anchor: 'start' }) +
+          lab(ax, 2.8, 6.8, '0/0 here', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 3.25, 4.9, 'limit 6', { fill: EMR, anchor: 'start' }) +
           text(W - 24, 40, 'y = (x² − 9)/(x − 3)', { size: 12, fill: AMB, anchor: 'end' }),
         'Substitution fails at the hole, but the line y = x + 3 tells you the height the graph is heading for.',
       );
@@ -562,10 +563,10 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Limit laws: limits respect arithmetic',
-    body: 'If f heads to 1 and g heads to 2, then f + g heads to 3, f − g heads to −1, f · g heads to 2 and f/g heads to 1/2. The limit of a sum is the sum of the limits, and so on. The one rule: a quotient needs a bottom whose limit is not 0.',
+    body: 'Take the limit of each piece, then combine. If f heads to 1 and g heads to 2, then f + g heads to 1 + 2 = 3. Differences, products and quotients work the same way, but the bottom of a quotient must not head to 0.',
     why: 'Heights near c are just numbers that are almost L and almost M. Numbers that are nearly 1 and nearly 2 add to something nearly 3, and the same holds for differences and products. A quotient works too unless the bottom is nearly 0, where tiny errors blow up.',
     art: (() => {
-      const ax = grid({ x: [-1, 4], y: [-1, 5] }, [1, 2, 3], [1, 2, 3, 4]);
+      const ax = grid({ x: [-1, 4], y: [-1, 5] }, [1, 2, 3], [1, 3, 4]);
       return art(
         'Three lines on one grid: f(x) = x, g(x) = 2 and their sum x + 2, with the three heights at x = 1 marked as 1, 2 and 3',
         ax.body +
@@ -577,15 +578,15 @@ const CALC_2: LessonSlide[] = [
           solid(ax, 1, 1, SKY) +
           solid(ax, 1, 2, EMR) +
           solid(ax, 1, 3, AMB) +
-          lab(ax, 1.2, 3.55, '1 + 2 = 3', { fill: AMB, anchor: 'start' }) +
-          text(W - 24, 40, 'f + g = x + 2', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, 'f(x) = x', { size: 12, fill: SKY, anchor: 'end' }) +
-          text(W - 24, 74, 'g(x) = 2', { size: 12, fill: EMR, anchor: 'end' }),
-        'The sum line sits exactly one f-height above the g line everywhere, so its limit is the sum of the two limits.',
+          lab(ax, 0.95, 3.4, '1 + 2 = 3', { fill: AMB, anchor: 'end' }) +
+          lab(ax, 2.1, 4.6, 'f + g = x + 2', { fill: AMB, anchor: 'end' }) +
+          lab(ax, 3.98, 2.6, 'f(x) = x', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 3.98, 1.5, 'g(x) = 2', { fill: EMR, anchor: 'end' }),
+        'At every x the top line is the height of f plus the height of g, so its limit is the sum of the two limits.',
       );
     })(),
     formula: {
-      tex: '\\lim (f \\pm g) = \\lim f \\pm \\lim g \\qquad \\lim (f \\cdot g) = \\lim f \\cdot \\lim g \\qquad \\lim \\frac{f}{g} = \\frac{\\lim f}{\\lim g}',
+      tex: '\\begin{gathered} \\lim (f \\pm g) = \\lim f \\pm \\lim g \\\\[4pt] \\lim (f \\cdot g) = \\lim f \\cdot \\lim g \\\\[4pt] \\lim \\,(f / g) = \\lim f \\,/\\, \\lim g \\end{gathered}',
       note: 'Take the limit of each piece, then combine the pieces. The quotient law needs lim g ≠ 0.',
       parts: [
         { sym: '\\lim f \\pm \\lim g', means: 'sum and difference laws', tone: 'accent' },
@@ -597,7 +598,7 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Direct substitution first',
-    body: 'Polynomials have no holes, jumps or breaks, so their limits are just their values: plug in and you are done. The same goes for rational, root and trig functions anywhere they are defined. For f(x) = 2x² − x the limit at 3 is f(3) = 18 − 3 = 15, and the graph agrees.',
+    body: 'Polynomials have no holes, jumps or breaks, so the limit is just the value: plug in and you are done. For f(x) = 2x² − x, the limit at 3 is f(3) = 18 − 3 = 15, and the graph agrees.',
     why: 'A continuous function has no hole, jump or break, so the heights near c are close to the height at c itself, which makes f(c) exactly where the neighbors head. For 2x² − x, the neighbor x = 3.01 gives about 15.11, very close to f(3) = 15.',
     art: (() => {
       const ax = grid({ x: [-1, 4], y: [-2, 18] }, [1, 2, 3], [5, 10, 15]);
@@ -628,10 +629,10 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: '0/0 means "keep working"',
-    body: 'When substitution gives 0/0, you have hit an INDETERMINATE form. It does not mean the answer is 0 and it does not mean undefined. It means the top and bottom both shrink to 0, usually because they share a factor that hides the real answer. A nonzero top over 0, like 20/0, is different: that is a blow-up.',
+    body: 'If plugging in gives 0/0, the answer is not 0 and not "undefined". The top and bottom share a factor that hides the real answer: a hole. A nonzero top over 0, like 20/0, is different. There the graph blows up.',
     why: 'Zero over zero says the top and bottom shrink to nothing together, and the answer depends on how fast each one shrinks. For (x² − 9)/(x − 3) the top stays about 6 times as big as the bottom near 3, so the ratio settles at 6, not 0 and not undefined.',
     art: (() => {
-      const ax = grid({ x: [-5, 5], y: [-3, 3] }, [-4, -2, 2, 4], [-2, 2]);
+      const ax = grid({ x: [-5, 5], y: [-3, 3] }, [-4, 4], [2]);
       const f = (x: number) => (x - 3) / (x + 2);
       return art(
         'The graph of (x squared minus 5x plus 6) over (x squared minus 4): a hole at (2, minus one quarter) and a vertical asymptote at x equals minus 2',
@@ -640,7 +641,8 @@ const CALC_2: LessonSlide[] = [
           line(ax.X(-2), ax.Y(-3), ax.X(-2), ax.Y(3), ROSE, 2, '6 5') +
           ax.curve(cut(f, 2, 0.12), AMB, 2.8) +
           hollow(ax, 2, -0.25, EMR) +
-          lab(ax, 2.2, 0.6, '0/0: a hole', { fill: EMR, anchor: 'start' }) +
+          lab(ax, -2.3, -1.6, 'x = −2', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 4.6, 0.95, '0/0: a hole at x = 2', { fill: EMR, anchor: 'end' }) +
           lab(ax, -2.3, 1.9, '20/0: blows up', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 57, 'y = (x² − 5x + 6)/(x² − 4)', { size: 12, fill: AMB, anchor: 'end' }),
         'At x = 2 both top and bottom are 0: a hole with a limit. At x = −2 only the bottom is 0: a vertical asymptote.',
@@ -658,7 +660,7 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Factor and cancel',
-    body: 'The fraction (x² − 25)/(x − 5) equals x + 5 for every x except 5, because (x − 5)(x + 5)/(x − 5) cancels. Cancelling does not change where the graph is heading; it only removes the one point that was never there. So the limit at 5 is 5 + 5 = 10.',
+    body: 'The top factors as (x − 5)(x + 5), and the x − 5 cancels. What is left is x + 5, for every x except 5. Losing that one point does not change where the graph is heading. So the limit at 5 is 5 + 5 = 10.',
     why: 'The cancelled fraction and the original are the same number at every x except 5, so their neighbors have identical heights. A limit looks only at neighbors, so it cannot tell the two apart. Test it: at x = 5.01 the original fraction gives 10.01, just like x + 5.',
     art: (() => {
       const ax = grid({ x: [0, 8], y: [0, 14] }, [2, 4, 5, 6], [5, 10]);
@@ -670,8 +672,8 @@ const CALC_2: LessonSlide[] = [
           ax.curve(cut(f, 5, 0.1), AMB, 2.8) +
           guides(ax, 5, 10) +
           hollow(ax, 5, 10, ROSE) +
-          lab(ax, 5.2, 11.3, 'hole at (5, 10)', { fill: ROSE, anchor: 'start' }) +
-          lab(ax, 4.8, 8.3, 'the limit is 10', { fill: EMR, anchor: 'end' }) +
+          lab(ax, 5.25, 8.1, 'hole at (5, 10)', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 4.75, 11.2, 'the limit is 10', { fill: EMR, anchor: 'end' }) +
           text(W - 24, 40, 'y = (x² − 25)/(x − 5)', { size: 12, fill: AMB, anchor: 'end' }),
         'Same line as y = x + 5, one point missing. The limit at 5 is the height of the missing point: 10.',
       );
@@ -794,7 +796,7 @@ const CALC_2: LessonSlide[] = [
     head: 'Another way: the squeeze',
     body: 'Find the limit of x² sin(1/x) as x → 0. The sine wiggles forever near 0, so neither substitution nor factoring works. Trap it between two simpler functions instead.',
     art: (() => {
-      const ax = grid({ x: [-1, 1], y: [-1, 1] }, [-0.5, 0.5], [-1, 1], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-1, 1], y: [-1, 1] }, [0.5], [-1, 1], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The wiggling curve x squared times sine of 1 over x trapped between the parabolas y = x squared and y = minus x squared, which pinch together at the origin',
         ax.body +
@@ -803,8 +805,8 @@ const CALC_2: LessonSlide[] = [
           ax.curve((x) => -x * x, SKY, 2, '5 4') +
           ax.curve((x) => (x === 0 ? 0 : x * x * Math.sin(1 / x)), AMB, 2.2) +
           dot(ax.X(0), ax.Y(0), 5, ROSE) +
-          lab(ax, 0.68, 0.72, 'y = x²', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 0.68, -0.82, 'y = −x²', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 0.66, 0.72, 'y = x²', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 0.66, -0.8, 'y = −x²', { fill: SKY, anchor: 'end' }) +
           text(W - 24, 40, 'x² sin(1/x)', { size: 12, fill: AMB, anchor: 'end' }),
         'The wiggle never escapes the two parabolas, and the parabolas both reach 0 at the origin.',
       );
@@ -836,7 +838,7 @@ const CALC_2: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Picture it first: the falling ball',
-    body: 'A dropped ball falls s(t) = 16t² feet in t seconds. Its average speed from t = 1 to time t is (16t² − 16)/(t − 1). What does that average speed approach as t → 1? Sketch it: the two points slide together, so the average becomes the speed at one instant.',
+    body: 'A dropped ball falls s(t) = 16t² feet in t seconds. Its average speed from 1 second to t seconds is (16t² − 16)/(t − 1). What does that approach as t → 1? Slide the second point toward the first.',
     art: (() => {
       const ax = grid({ x: [0, 2.5], y: [0, 80] }, [1, 2], [20, 40, 60, 80], { xLabel: 't', yLabel: 's' });
       const f = (x: number) => 16 * x * x;
@@ -850,7 +852,7 @@ const CALC_2: LessonSlide[] = [
           solid(ax, 1, 16, EMR) +
           solid(ax, 1.5, 36, SKY) +
           lab(ax, 0.9, 44, 'secant slope 40', { fill: SKY, anchor: 'end' }) +
-          lab(ax, 2.45, 40, 'tangent slope 32', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 2.47, 27, 'tangent slope 32', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 's = 16t²', { size: 12, fill: AMB, anchor: 'end' }),
         'From t = 1 to 1.5 the average speed is 40 ft/s. As the second point slides to t = 1 the slopes head to 32.',
       );
@@ -950,8 +952,8 @@ const CALC_2: LessonSlide[] = [
     head: 'Algebraic limits: substitute, then simplify',
     body: 'Plug in first. A number is the answer. 0/0 means a shared factor is hiding: factor it out, or rationalize with a conjugate, or squeeze between two fences. A nonzero number over 0 is a vertical asymptote, and the limit laws let you take limits piece by piece.',
     formula: {
-      tex: '\\frac{0}{0} \\ \\Rightarrow\\ \\text{factor } \\big| \\text{ conjugate } \\big| \\text{ squeeze }\\ \\Rightarrow\\ \\text{substitute again}',
-      note: 'The whole unit in one line. The algebra only ever removes the shared factor; the limit was always there.',
+      tex: '\\begin{gathered} \\frac{0}{0} \\ \\Rightarrow\\ \\text{factor, conjugate, squeeze} \\\\[4pt] \\Rightarrow\\ \\text{substitute again} \\end{gathered}',
+      note: 'The algebra only ever removes the shared factor; the limit was always there.',
       parts: [
         { sym: '(x - c)', means: 'the factor shared by top and bottom when substitution gives 0/0', tone: 'accent' },
         { sym: '\\sqrt{a} + b', means: 'the conjugate that turns a root difference into a² − b²', tone: 'ok' },
@@ -970,7 +972,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Unbroken graphs keep promises',
-    body: 'A continuous graph is one you can draw without lifting your pencil. Today you will test a function for breaks with three quick checks, name the kind of break you find, and use the unbroken ones to guarantee that an equation has a solution. If it was 50°F at 6 am and 70°F at noon, some moment read exactly 60°F.',
+    body: 'You can draw a continuous graph without lifting your pencil. So it cannot skip a value. If it was 50°F at 6 am and 70°F at noon, some moment read exactly 60°F. You will learn to spot breaks and to use unbroken graphs.',
     art: (() => {
       const ax = grid({ x: [6, 12], y: [40, 80] }, [8, 10, 12], [50, 60, 70, 80], { xLabel: 'hour', yLabel: '°F' });
       const T = (t: number) => 60 + 10 * Math.sin(((t - 9) * Math.PI) / 6) + 3 * Math.sin(((t - 6) * Math.PI) / 3);
@@ -983,7 +985,7 @@ const CALC_3: LessonSlide[] = [
           solid(ax, 6, 50, SKY) +
           solid(ax, 12, 70, SKY) +
           solid(ax, 9, 60, ROSE) +
-          lab(ax, 6.3, 52.5, '6 am: 50°F', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 6.2, 45, '6 am: 50°F', { fill: SKY, anchor: 'start' }) +
           lab(ax, 11.8, 73, 'noon: 70°F', { fill: SKY, anchor: 'end' }) +
           lab(ax, 9.2, 57.5, 'exactly 60°F here', { fill: ROSE, anchor: 'start' }),
         'The curve starts below 60 and ends above it. Being unbroken, it has to cross the 60 line somewhere.',
@@ -1002,7 +1004,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Three conditions, one pencil',
-    body: 'f is continuous at c when f(c) exists, the limit as x → c exists, and the two are equal. Picture the pencil: it arrives at height f(c) from both sides and finds a point waiting there. Here x + 1 and 3x − 3 both reach height 3 at x = 2, and f(2) = 3 is the point that seals the seam.',
+    body: 'f is continuous at c when three things hold: f(c) exists, the limit exists, and they are equal. Here x + 1 and 3x − 3 both reach height 3 at x = 2, and f(2) = 3. The two pieces join with no gap.',
     why: 'Each condition guards against a different way of lifting the pencil. If f(c) is missing, there is no point to land on. If the sides disagree, the pencil has to jump. If the limit and the value differ, the pencil arrives at one height while the dot sits at another.',
     art: (() => {
       const ax = grid({ x: [0, 4], y: [0, 8] }, [1, 2, 3], [2, 4, 6, 8]);
@@ -1019,8 +1021,8 @@ const CALC_3: LessonSlide[] = [
           creep(ax, R, 3.3, 2.6, SKY) +
           solid(ax, 2, 3, EMR) +
           lab(ax, 2.2, 2.2, 'f(2) = 3', { fill: EMR, anchor: 'start' }) +
-          text(W - 24, 40, 'left piece: x + 1', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, 'right piece: 3x − 3', { size: 12, fill: SKY, anchor: 'end' }),
+          text(56, 62, 'left piece: x + 1', { size: 12, fill: AMB, anchor: 'start' }) +
+          text(56, 80, 'right piece: 3x − 3', { size: 12, fill: SKY, anchor: 'start' }),
         'Left limit 3, right limit 3, value 3. The pencil never lifts.',
       );
     })(),
@@ -1085,10 +1087,10 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Which functions are continuous?',
-    body: 'Polynomials, eˣ, sin x and cos x are continuous everywhere: no inputs are off limits. Rational functions, ln x, √x and tan x are continuous wherever they are defined, so their only breaks are at inputs that are not allowed. The polynomial x³ − x never breaks; 1/x breaks at x = 0 because 1/0 is not allowed.',
+    body: 'Polynomials, eˣ, sin x and cos x are continuous everywhere. Fractions, ln x, √x and tan x can break only at inputs that are not allowed. So x³ − x never breaks, but 1/x breaks at x = 0, because you cannot divide by 0.',
     why: 'Continuity can only fail where an operation is not allowed: dividing by zero, a square root of a negative, or ln of zero or less. A polynomial only adds and multiplies, which are always allowed. A rational function also divides, so it breaks only where the bottom is zero.',
     art: (() => {
-      const ax = grid({ x: [-3, 3], y: [-4, 4] }, [-2, -1, 1, 2], [-2, 2], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-3, 3], y: [-4, 4] }, [-1, 1, 2], [2], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The smooth cubic y = x cubed minus x drawn across the whole grid next to y = 1 over x, which breaks into two branches at the dashed vertical asymptote x = 0',
         ax.body +
@@ -1114,7 +1116,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Piecewise seams: solve for k',
-    body: 'A two-piece function can only break at the seam, so check there: left limit, right limit and value must all match. When a piece has an unknown constant k, set the two sides equal and solve. For kx + 1 on the left and x² on the right of x = 3, k = 8/3 makes both pieces reach height 9.',
+    body: 'A two-piece function can only break at the seam, where the formula changes. To find an unknown k, make the two sides equal there. For kx + 1 left of x = 3 and x² from 3 on, k = 8/3 makes both pieces reach height 9.',
     why: 'Inside each piece the formula is already continuous, so the only danger is the seam, where one formula hands off to the other. The left piece must arrive at the exact height where the right piece starts, and setting them equal forces that. Check: with k = 8/3, (8/3)(3) + 1 = 9, which equals 3² = 9.',
     art: (() => {
       const ax = grid({ x: [0, 5], y: [0, 16] }, [1, 2, 3, 4], [4, 8, 12, 16]);
@@ -1128,9 +1130,9 @@ const CALC_3: LessonSlide[] = [
           ax.curve(rightOf(R, 3, 0.02), SKY, 2.8) +
           guides(ax, 3, 9) +
           solid(ax, 3, 9, EMR) +
-          lab(ax, 2.85, 10.6, 'sealed at (3, 9)', { fill: EMR, anchor: 'end' }) +
-          text(W - 24, 40, 'left: (8/3)x + 1', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, 'right: x²', { size: 12, fill: SKY, anchor: 'end' }),
+          lab(ax, 2.85, 9.9, 'sealed at (3, 9)', { fill: EMR, anchor: 'end' }) +
+          text(56, 62, 'left: (8/3)x + 1', { size: 12, fill: AMB, anchor: 'start' }) +
+          text(56, 80, 'right: x²', { size: 12, fill: SKY, anchor: 'start' }),
         'With k = 8/3 the line climbs to exactly 9 at x = 3, which is where the parabola starts.',
       );
     })(),
@@ -1147,7 +1149,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The Intermediate Value Theorem',
-    body: 'If f is continuous on [a, b], it takes EVERY value between f(a) and f(b). The pencil cannot get from one height to the other without passing through everything in between. In particular, if f(a) and f(b) have opposite signs, the graph must cross zero: there is a root in (a, b).',
+    body: 'If f is continuous on [a, b], it takes EVERY value between f(a) and f(b), because the pencil cannot skip a height. So if f(a) is negative and f(b) is positive, the graph must cross zero somewhere between a and b.',
     why: 'A path drawn without lifting the pencil from height f(a) to height f(b) must cross every height in between, just as a hiker climbing from 100 ft to 300 ft must pass 200 ft. If one end is below zero and the other above, zero is in between, so a continuous graph must cross the axis.',
     art: (() => {
       const ax = grid({ x: [0, 2.5], y: [-2, 6] }, [1, 2], [-1, 1, 3, 5], { tickText: (v) => String(v).replace('-', '−') });
@@ -1160,15 +1162,15 @@ const CALC_3: LessonSlide[] = [
           solid(ax, 1, -1, SKY) +
           solid(ax, 2, 5, SKY) +
           dot(ax.X(1.3247), ax.Y(0), 5.5, ROSE) +
-          lab(ax, 0.95, -1.5, 'f(1) = −1', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 1.08, -1.5, 'f(1) = −1', { fill: SKY, anchor: 'start' }) +
           lab(ax, 1.95, 5.3, 'f(2) = 5', { fill: SKY, anchor: 'end' }) +
-          lab(ax, 1.45, 0.7, 'root here', { fill: ROSE, anchor: 'start' }) +
-          text(W - 24, 40, 'y = x³ − x − 1', { size: 12, fill: AMB, anchor: 'end' }),
+          lab(ax, 1.27, 0.6, 'root here', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 2.48, 1.6, 'y = x³ − x − 1', { fill: AMB, anchor: 'end' }),
         'To climb from −1 to 5 without lifting the pencil, the curve has to cross height 0.',
       );
     })(),
     formula: {
-      tex: 'f \\text{ continuous on } [a, b],\\ f(a) < N < f(b) \\ \\Rightarrow\\ f(c) = N \\text{ for some } c \\in (a, b)',
+      tex: '\\begin{gathered} f \\text{ continuous on } [a, b],\\ \\ f(a) < N < f(b) \\\\[4pt] \\Rightarrow\\ f(c) = N \\text{ for some } c \\text{ in } (a, b) \\end{gathered}',
       note: 'The IVT says a solution exists and where to look for it. It does not say what the solution is.',
       parts: [
         { sym: '[a, b]', means: 'a closed interval where the graph is unbroken', tone: 'accent' },
@@ -1306,7 +1308,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Three checks, in order',
-    body: 'Run the checks in the order that fails fastest. Is f(c) defined? If not, stop: not continuous. Does the limit exist? Compute both sides. Are they equal? Only if all three pass is the function continuous at c. Naming which check failed names the kind of break.',
+    body: 'Check in this order. Is f(c) defined? Does the limit exist? Are they equal? Stop at the first no: f is not continuous at c. Which check failed tells you the kind of break.',
     art: flow(
       [
         { label: 'Is f(c) defined?', color: SKY },
@@ -1353,7 +1355,7 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: the IVT needs continuity',
-    body: 'f(x) = 1/x has f(−1) = −1 and f(1) = 1, so it goes from negative to positive on [−1, 1]. Yet it never equals 0. The IVT does not apply, because 1/x is not continuous at x = 0: it jumps over zero by way of the asymptote. Always state continuity before you use the theorem.',
+    body: 'For f(x) = 1/x, f(−1) = −1 and f(1) = 1, so the sign changes. Yet 1/x is never 0. The IVT does not apply, because the graph breaks at x = 0. Always state continuity before you use the theorem.',
     art: (() => {
       const ax = grid({ x: [-1.5, 1.5], y: [-4, 4] }, [-1, 1], [-2, 2], { tickText: (v) => String(v).replace('-', '−') });
       return art(
@@ -1415,10 +1417,10 @@ const CALC_3: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Continuity, in three checks',
-    body: 'f is continuous at c when f(c) exists, the limit exists, and they are equal. A hole fails the value check and can be repaired; a jump or an asymptote fails the limit check and cannot. Piecewise seams are solved by matching heights. And a continuous function on [a, b] hits every value between f(a) and f(b): that is the IVT.',
+    body: 'f is continuous at c when f(c) exists, the limit exists, and they are equal. A hole can be repaired. A jump or an asymptote cannot. A continuous function on [a, b] hits every value between f(a) and f(b): that is the IVT.',
     formula: {
-      tex: '\\lim_{x \\to c} f(x) = f(c) \\qquad\\qquad f(a) < N < f(b) \\ \\Rightarrow\\ \\exists\\, c:\\ f(c) = N',
-      note: 'Left: the definition of continuous at a point. Right: what continuity on an interval buys you.',
+      tex: '\\begin{gathered} \\lim_{x \\to c} f(x) = f(c) \\\\[4pt] f(a) < N < f(b) \\ \\Rightarrow\\ f(c) = N \\end{gathered}',
+      note: 'Top: what continuous at c means. Bottom: the IVT, for some c between a and b.',
       parts: [
         { sym: 'f(c)', means: 'must exist, and must equal the limit', tone: 'accent' },
         { sym: '\\lim_{x \\to c}', means: 'both one-sided limits, agreeing', tone: 'warn' },
@@ -1437,21 +1439,23 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'The far ends and the blow-ups',
-    body: 'Zoom out and most graphs settle down: far to the right and far to the left they flatten onto a horizontal line. Zoom in near a forbidden input and some graphs explode upward or downward. Today you will read both behaviors from a formula: horizontal asymptotes from limits at infinity, vertical asymptotes from infinite limits.',
+    body: 'Far to the left and right, this graph flattens onto a horizontal line: a horizontal asymptote. Near an input that makes the bottom 0, it shoots up or down: a vertical asymptote. You will find both from the formula.',
     art: (() => {
-      const ax = grid({ x: [-6, 6], y: [-6, 10] }, [-4, -2, 2, 4], [-4, 3, 6, 9], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-6, 6], y: [-12, 12] }, [-4, -2, 2, 4], [6, 9], { tickText: (v) => String(v).replace('-', '−') });
       const f = (x: number) => (3 * x * x + 5) / (x * x - 1);
       return art(
         'The graph of (3x squared plus 5) over (x squared minus 1): it flattens onto the dashed line y = 3 far left and far right, and shoots off at dashed vertical asymptotes x = 1 and x = minus 1',
         ax.body +
           title('far out the heights flatten onto y = 3') +
           line(ax.X(-6), ax.Y(3), ax.X(6), ax.Y(3), ROSE, 2, '6 5') +
-          line(ax.X(1), ax.Y(-6), ax.X(1), ax.Y(10), ROSE, 1.6, '5 4', 0.7) +
-          line(ax.X(-1), ax.Y(-6), ax.X(-1), ax.Y(10), ROSE, 1.6, '5 4', 0.7) +
+          line(ax.X(1), ax.Y(-12), ax.X(1), ax.Y(12), ROSE, 1.6, '5 4', 0.7) +
+          line(ax.X(-1), ax.Y(-12), ax.X(-1), ax.Y(12), ROSE, 1.6, '5 4', 0.7) +
           ax.curve((x) => (Math.abs(Math.abs(x) - 1) < 0.1 ? NaN : f(x)), AMB, 2.6) +
-          lab(ax, 5.8, 3.8, 'y = 3', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 5.8, 1.2, 'y = 3', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 1.2, -10.5, 'x = 1', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, -1.2, -10.5, 'x = −1', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 57, 'y = (3x² + 5)/(x² − 1)', { size: 12, fill: AMB, anchor: 'end' }),
-        'Two vertical asymptotes near the middle, one horizontal asymptote at y = 3 out at the ends.',
+        'Vertical asymptotes at x = −1 and x = 1. Horizontal asymptote y = 3 out at the ends.',
       );
     })(),
     formula: {
@@ -1467,7 +1471,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Small pieces melt away',
-    body: 'As x → ∞, 1/x → 0, 1/x² → 0 and 1/√x → 0: a fixed top over a growing bottom shrinks to nothing. Both of these graphs flatten onto the x-axis, y = 0. Every limit at infinity in this unit comes down to spotting which pieces melt away like this.',
+    body: 'A fixed top over a growing bottom shrinks to nothing. As x → ∞, both 1/x and 1/x² head to 0, so both graphs flatten onto the x-axis. To find a limit at infinity, spot the pieces that melt away like this.',
     why: 'Take 1/x. At x = 10 it is 0.1, at x = 1000 it is 0.001, and at x = 1,000,000 it is 0.000001. The top stays fixed while the bottom grows, so each share shrinks. A fixed number cut into ever more shares gets as small as you like.',
     art: (() => {
       const ax = grid({ x: [0, 8], y: [0, 3] }, [2, 4, 6, 8], [1, 2, 3]);
@@ -1498,7 +1502,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Divide by the highest power',
-    body: 'To find the limit of a fraction as x → ∞, divide every term on top and bottom by the highest power of x in the bottom. The big terms become constants and the small terms become c/xⁿ pieces that melt to 0. For (3x² + 5)/(x² − 1) that leaves (3 + 0)/(1 − 0) = 3.',
+    body: 'Divide every term by the highest power of x in the bottom. The big terms become plain numbers. The small ones become pieces like 5/x² that melt to 0. For (3x² + 5)/(x² − 1), that leaves (3 + 0)/(1 − 0) = 3.',
     why: 'Dividing top and bottom by the same nonzero number never changes a fraction: 6/2 divided through by 2 is 3/1. Choosing the highest power of x turns each leading term into a plain number and every smaller term into a c/xⁿ piece that melts to 0, so only the leading coefficients remain.',
     art: (() => {
       const ax = grid({ x: [0, 22], y: [2, 4] }, [5, 10, 15, 20], [3, 4]);
@@ -1533,7 +1537,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The degree rule',
-    body: 'Compare the degree of the top with the degree of the bottom. Top smaller: the bottom wins and the limit is 0. Degrees equal: the limit is the ratio of the leading coefficients. Top bigger: the top wins, the heights run off to ±∞, and there is no horizontal asymptote.',
+    body: 'Compare the highest power on top with the highest power on the bottom. If the bottom wins, the limit is 0. If they tie, the limit is the ratio of the leading coefficients. If the top wins, the heights run off to ±∞.',
     why: 'For huge x only the highest powers matter, because x³ dwarfs x², which dwarfs x. A polynomial behaves like its leading term, so the fraction behaves like a·xᵐ over b·xⁿ. If n > m that shrinks to 0, if m = n it is a/b, and if m > n it grows without bound.',
     art: (() => {
       const ax = grid({ x: [0, 8], y: [-1, 8] }, [2, 4, 6, 8], [3, 6], { tickText: (v) => String(v).replace('-', '−') });
@@ -1563,16 +1567,17 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Infinite limits: vertical asymptotes',
-    body: 'When the bottom of a fraction heads to 0 while the top does not, the heights blow up. We write lim f(x) = ∞ or −∞ as x → c, and the graph has a VERTICAL ASYMPTOTE at x = c. For 1/(x − 2) the forbidden input is x = 2, and the two branches shoot off in opposite directions.',
+    body: 'When the bottom heads to 0 but the top does not, the heights blow up. The graph has a VERTICAL ASYMPTOTE there. For 1/(x − 2) that happens at x = 2, and the two branches shoot off in opposite directions.',
     why: 'Near x = 2 the bottom x − 2 is a tiny number such as 0.01 or 0.0001, and dividing 1 by a tiny number gives a huge one: 1/0.01 = 100 and 1/0.0001 = 10,000. The closer x gets to 2, the larger the output grows, and no finite height can contain it.',
     art: (() => {
-      const ax = grid({ x: [-1, 5], y: [-5, 5] }, [1, 2, 3, 4], [-2, 2], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-1, 5], y: [-5, 5] }, [1, 3, 4], [-2, 2], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The graph of 1 over (x minus 2): the left branch plunges down and the right branch climbs up along the dashed vertical asymptote x = 2',
         ax.body +
           title('a vertical asymptote at x = 2') +
           line(ax.X(2), ax.Y(-5), ax.X(2), ax.Y(5), ROSE, 2, '6 5') +
           ax.curve((x) => (Math.abs(x - 2) < 0.18 ? NaN : 1 / (x - 2)), AMB, 2.8) +
+          lab(ax, 2.1, -4.4, 'x = 2', { fill: ROSE, anchor: 'start' }) +
           lab(ax, 2.35, 4.2, '→ +∞', { fill: EMR, anchor: 'start' }) +
           lab(ax, 1.65, -4.4, '→ −∞', { fill: VIO, anchor: 'end' }) +
           text(W - 24, 40, 'y = 1/(x − 2)', { size: 12, fill: AMB, anchor: 'end' }),
@@ -1592,7 +1597,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Check each side separately',
-    body: 'The sign of the bottom decides whether a branch shoots up or down, so test each side of a vertical asymptote on its own. 1/(x − 2) goes −∞ then +∞. But 1/(x − 2)² has a squared bottom that is positive on both sides, so both branches climb to +∞.',
+    body: 'The sign of the bottom decides whether a branch shoots up or down, so test each side of the asymptote on its own. In 1/(x − 2)² the bottom is squared. It is positive on both sides, so both branches climb to +∞.',
     why: 'The sign of the bottom decides the direction. Just left of 2, x − 2 is tiny and negative, so 1/(x − 2) is hugely negative; just right it is tiny and positive. A square makes the bottom positive on both sides: at x = 1.99, (−0.01)² = 0.0001 and 1/0.0001 = 10,000, and the same on the right.',
     art: (() => {
       const ax = grid({ x: [-1, 5], y: [0, 6] }, [1, 2, 3, 4], [2, 4, 6]);
@@ -1602,7 +1607,7 @@ const CALC_4: LessonSlide[] = [
           title('a squared bottom is never negative') +
           line(ax.X(2), ax.Y(0), ax.X(2), ax.Y(6), ROSE, 2, '6 5') +
           ax.curve((x) => (Math.abs(x - 2) < 0.3 ? NaN : 1 / ((x - 2) * (x - 2))), AMB, 2.8) +
-          lab(ax, 2.4, 5.4, '+∞ on both sides', { fill: EMR, anchor: 'start' }) +
+          lab(ax, 2.6, 4.9, '+∞ on both sides', { fill: EMR, anchor: 'start' }) +
           text(W - 24, 40, 'y = 1/(x − 2)²', { size: 12, fill: AMB, anchor: 'end' }),
         'Left or right of 2, (x − 2)² is a tiny positive number, so both branches go the same way: up.',
       );
@@ -1630,7 +1635,7 @@ const CALC_4: LessonSlide[] = [
     },
     table: {
       head: ['x', '3x² + 5', 'x² − 1', 'quotient'],
-      rows: [['10', '305', '99', '3.0808'], ['100', '30 005', '9 999', '3.0008'], ['1000', '3 000 005', '999 999', '3.000008']],
+      rows: [['10', '305', '99', '3.0808'], ['100', '30,005', '9,999', '3.0008'], ['1000', '3,000,005', '999,999', '3.000008']],
       note: 'Each extra zero in x pulls the quotient a hundred times closer to 3.',
     },
   },
@@ -1715,7 +1720,7 @@ const CALC_4: LessonSlide[] = [
     head: 'Where is the vertical asymptote?',
     body: 'At what x does f(x) = (x + 1)/(x − 5) have a vertical asymptote? Find where the bottom is zero, then check the top.',
     art: (() => {
-      const ax = grid({ x: [-2, 12], y: [-6, 8] }, [5, 10], [-4, 4], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-2, 12], y: [-6, 8] }, [10], [-4, 4], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The graph of (x plus 1) over (x minus 5) with a dashed vertical asymptote at x = 5 and a dashed horizontal asymptote at y = 1',
         ax.body +
@@ -1723,8 +1728,8 @@ const CALC_4: LessonSlide[] = [
           line(ax.X(5), ax.Y(-6), ax.X(5), ax.Y(8), ROSE, 2, '6 5') +
           line(ax.X(-2), ax.Y(1), ax.X(12), ax.Y(1), SKY, 1.6, '6 5', 0.8) +
           ax.curve((x) => (Math.abs(x - 5) < 0.45 ? NaN : (x + 1) / (x - 5)), AMB, 2.8) +
-          lab(ax, 5.4, 7.2, 'x = 5', { fill: ROSE, anchor: 'start' }) +
-          lab(ax, 11.7, 1.8, 'y = 1', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 4.7, 6.6, 'x = 5', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, -1.9, 1.6, 'y = 1', { fill: SKY, anchor: 'start' }) +
           text(W - 24, 40, 'y = (x + 1)/(x − 5)', { size: 12, fill: AMB, anchor: 'end' }),
         'Vertical asymptote where the bottom is zero; horizontal asymptote at the ratio of leading coefficients, 1/1.',
       );
@@ -1753,7 +1758,7 @@ const CALC_4: LessonSlide[] = [
           line(ax.X(0), ax.Y(1000), ax.X(10), ax.Y(1000), ROSE, 2, '6 5') +
           ax.curve(P, AMB, 2.8) +
           solid(ax, 0, 100, SKY) +
-          lab(ax, 0.3, 190, 'start: 100 fish', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 0.75, 55, 'start: 100 fish', { fill: SKY, anchor: 'start' }) +
           lab(ax, 9.8, 1090, 'ceiling: 1000 fish', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 'P = 1000/(1 + 9e^(−t))', { size: 12, fill: AMB, anchor: 'end' }),
         'The curve gets as close to 1000 as you like. This one never crosses its asymptote, though some graphs do cross theirs.',
@@ -1785,7 +1790,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Rewrite √(x²) as |x|',
-    body: 'When a square root is on top and you want the x → −∞ side, remember √(x²) = |x|, which equals −x for negative x. Pulling x inside the root as x² hides a sign: for x < 0 you must write x = −√(x²). That is why a root function can have different horizontal asymptotes on the left and the right.',
+    body: 'For x < 0, √(x²) = |x| = −x, not x. So when you move a negative x inside a root, a minus sign appears: x = −√(x²). That is why a root function can have different horizontal asymptotes on the left and the right.',
     formula: {
       tex: '\\sqrt{x^2} = |x| = \\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}',
       note: 'For x → −∞, dividing by x means dividing the root by −√(x²). The sign flips.',
@@ -1810,9 +1815,9 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: the −∞ side can flip',
-    body: 'For √(4x² + 1)/(x + 3), the limit as x → ∞ is 2, but as x → −∞ it is −2. Far to the left, x is negative while the square root is positive, so the fraction is negative. The graph has two different horizontal asymptotes, y = 2 on the right and y = −2 on the left.',
+    body: 'For √(4x² + 1)/(x + 3), the limit as x → ∞ is 2. But far to the left, the root is still positive while x + 3 is negative. So the limit as x → −∞ is −2, and there are two horizontal asymptotes.',
     art: (() => {
-      const ax = grid({ x: [-20, 20], y: [-4, 4] }, [-10, 10], [-2, 2], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-20, 20], y: [-4, 4] }, [-10, 10], [], { tickText: (v) => String(v).replace('-', '−') });
       const f = (x: number) => Math.sqrt(4 * x * x + 1) / (x + 3);
       return art(
         'The curve root of (4x squared plus 1) over (x plus 3) across both sides: it flattens onto y = 2 far right and onto y = minus 2 far left, with a vertical asymptote at x = minus 3',
@@ -1823,7 +1828,8 @@ const CALC_4: LessonSlide[] = [
           line(ax.X(-3), ax.Y(-4), ax.X(-3), ax.Y(4), ROSE, 1.4, '4 4', 0.6) +
           ax.curve((x) => (Math.abs(x + 3) < 0.9 ? NaN : f(x)), AMB, 2.6) +
           lab(ax, 19.5, 2.6, 'y = 2 on the right', { fill: ROSE, anchor: 'end' }) +
-          lab(ax, -19.5, -2.8, 'y = −2 on the left', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, -3.6, 3.2, 'x = −3', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, -19.5, -1.4, 'y = −2 on the left', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 57, 'y = √(4x² + 1)/(x + 3)', { size: 12, fill: AMB, anchor: 'end' }),
         'Positive root over a negative x: the left tail settles at −2, not 2.',
       );
@@ -1838,7 +1844,7 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'challenge',
     head: 'Extra credit: the cost per gadget',
-    body: 'The average cost per gadget after making t thousand of them is C(t) = (40t + 5)/(t + 2) dollars. What does the cost approach as t → ∞, and when is it within $1 of that? First find the limit, then rewrite the formula to measure the gap.',
+    body: 'The average cost per gadget after making t thousand is C(t) = (40t + 5)/(t + 2) dollars. What does it approach as t → ∞, and when is it within $1 of that? Find the limit, then measure the gap.',
     art: (() => {
       const ax = grid({ x: [0, 20], y: [0, 50] }, [5, 10, 15, 20], [10, 20, 30, 40, 50], { xLabel: 't', yLabel: '$' });
       const C = (t: number) => (40 * t + 5) / (t + 2);
@@ -1867,14 +1873,14 @@ const CALC_4: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Asymptotes, horizontal and vertical',
-    body: 'Far out, divide by the highest power and let the c/xⁿ pieces melt: the degree rule gives 0, the ratio of leading coefficients, or ±∞. Near a zero of the bottom that does not cancel, the heights blow up: a vertical asymptote, with each side checked on its own. And on the far left, remember √(x²) = |x|.',
+    body: 'Far out, divide by the highest power and let the small pieces melt. That gives 0, the ratio of leading coefficients, or ±∞. Where the bottom is 0 and nothing cancels, the heights blow up. Check each side on its own.',
     table: {
       head: ['Degrees', 'Example', 'Limit as x → ∞', 'Horizontal asymptote'],
       rows: [['top < bottom', '(5x + 2)/(x² + 7)', '0', 'y = 0'], ['top = bottom', '(3x² + 5)/(x² − 1)', '3', 'y = 3'], ['top > bottom', '(x³ − 1)/(x + 2)', '∞', 'none']],
     },
     formula: {
-      tex: '\\lim_{x \\to \\infty} \\frac{a x^n + \\dots}{b x^n + \\dots} = \\frac{a}{b} \\qquad\\qquad \\frac{\\text{nonzero}}{\\to 0} \\Rightarrow \\text{vertical asymptote}',
-      note: 'Left: the equal-degree case of the degree rule. Right: the test for a vertical asymptote.',
+      tex: '\\begin{gathered} \\lim_{x \\to \\infty} \\frac{a x^n + \\dots}{b x^n + \\dots} = \\frac{a}{b} \\\\[10pt] \\frac{\\text{nonzero}}{\\to 0} \\Rightarrow \\text{vertical asymptote} \\end{gathered}',
+      note: 'Top: equal degrees. Bottom: the test for a vertical asymptote.',
       parts: [
         { sym: '\\tfrac{a}{b}', means: 'leading coefficients, top over bottom', tone: 'ok' },
         { sym: '\\tfrac{c}{x^n} \\to 0', means: 'why every lower-order term disappears', tone: 'accent' },
@@ -1889,7 +1895,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'From average speed to speed right now',
-    body: 'A speedometer does not measure how far you went in an hour; it reports your speed at this instant. Today you will build that idea from scratch: the slope between two points on a curve is an average rate, and as the second point slides into the first, those slopes settle on one number. That number is the derivative, the slope of the tangent line.',
+    body: 'The slope between two points on a curve is an average rate. Slide the second point toward the first, and those slopes settle on one number. That number is the derivative: the slope of the tangent line, the rate right now.',
     art: (() => {
       const ax = grid({ x: [-1, 3], y: [-1, 6] }, [1, 2], [2, 4, 6], { tickText: (v) => String(v).replace('-', '−') });
       const f = (x: number) => x * x;
@@ -1904,9 +1910,9 @@ const CALC_5: LessonSlide[] = [
           solid(ax, 2, 4, SKY) +
           lab(ax, 1.2, 0.6, '(1, 1)', { fill: EMR, anchor: 'start' }) +
           lab(ax, 1.8, 4.4, '(2, 4)', { fill: SKY, anchor: 'end' }) +
-          lab(ax, 2.7, 5.0, 'secant', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 2.95, 3.9, 'tangent', { fill: ROSE, anchor: 'end' }) +
-          text(W - 24, 40, 'y = x²', { size: 12, fill: AMB, anchor: 'end' }),
+          lab(ax, 1.55, 3.1, 'secant', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 3, 3.1, 'tangent', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, -0.9, 1.5, 'y = x²', { fill: AMB, anchor: 'start' }),
         'The secant through two points has slope 3. The tangent, which touches only at (1, 1), has slope 2.',
       );
     })(),
@@ -1923,7 +1929,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Average rate = secant slope',
-    body: 'The AVERAGE rate of change of f over [a, b] is rise over run between the two endpoints: (f(b) − f(a))/(b − a). On the graph that is the slope of the SECANT line through the two points. For y = x² from x = 1 to x = 3 the secant climbs 8 over a run of 2, so the average rate is 4.',
+    body: 'The AVERAGE rate of change is rise over run between two points. On the graph it is the slope of the SECANT, the line through those points. For y = x² from x = 1 to x = 3, it climbs 8 over a run of 2, so the rate is 4.',
     why: 'Slope is rise over run, and average rate of change is the same idea: how much the output changed divided by how much the input changed. A car that goes 120 miles in 2 hours has averaged 60 mph, however fast it went in between. The secant line is the straight route with that steady rate.',
     art: (() => {
       const ax = grid({ x: [0, 4], y: [0, 10] }, [1, 2, 3], [3, 6, 9]);
@@ -1937,9 +1943,9 @@ const CALC_5: LessonSlide[] = [
           line(ax.X(3), ax.Y(1), ax.X(3), ax.Y(9), ROSE, 2.2) +
           solid(ax, 1, 1, EMR) +
           solid(ax, 3, 9, EMR) +
-          lab(ax, 1.25, 0.7, '(1, 1)', { fill: EMR, anchor: 'start' }) +
+          lab(ax, 0.92, 1.8, '(1, 1)', { fill: EMR, anchor: 'end' }) +
           lab(ax, 2.75, 9.35, '(3, 9)', { fill: EMR, anchor: 'end' }) +
-          lab(ax, 2, 0.5, 'run 2', { fill: ROSE }) +
+          lab(ax, 2.35, 1.5, 'run 2', { fill: ROSE }) +
           lab(ax, 3.1, 5, 'rise 8', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 40, 'y = x²', { size: 12, fill: AMB, anchor: 'end' }),
         'Two points, one straight line between them. Its slope, 8/2 = 4, is the average rate of change on [1, 3].',
@@ -1958,7 +1964,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Slide the second point in',
-    body: 'Keep the first point at (1, 1) and let the second point slide toward it. With h = 2 the secant slope is 4. With h = 1 it is 3. With h = 0.5 it is 2.5. The slopes head to 2, and the secants tilt toward one special line: the tangent. The INSTANTANEOUS rate is that limit.',
+    body: 'Keep one point at (1, 1). Let the second point, h units to the right, slide toward it. The secant slopes go 4, 3, 2.5 and head to 2. The secants tilt toward one line: the tangent. Its slope is the INSTANTANEOUS rate.',
     why: 'Each secant slope is an average taken over a shorter stretch than the one before. As the stretch shrinks, the averages stop changing much, like a speed timed over one second, then a thousandth of a second. The single number they settle on is the speed at that instant.',
     art: (() => {
       const ax = grid({ x: [0, 3.5], y: [0, 10] }, [1, 2, 3], [2, 4, 6, 8]);
@@ -1967,19 +1973,19 @@ const CALC_5: LessonSlide[] = [
         ax.body +
           title('secant slopes 4, 3, 2.5 … → tangent slope 2') +
           ax.curve((x) => x * x, AMB, 2.8) +
-          ax.curve(tangentLine(1, 1, 4), SKY, 1.8, '5 4') +
-          ax.curve(tangentLine(1, 1, 3), SKY, 1.8, '5 4') +
-          ax.curve(tangentLine(1, 1, 2.5), SKY, 1.8, '5 4') +
+          line(ax.X(1), ax.Y(1), ax.X(3), ax.Y(9), SKY, 1.8, '5 4') +
+          line(ax.X(1), ax.Y(1), ax.X(2), ax.Y(4), SKY, 1.8, '5 4') +
+          line(ax.X(1), ax.Y(1), ax.X(1.5), ax.Y(2.25), SKY, 1.8, '5 4') +
           ax.curve(tangentLine(1, 1, 2), ROSE, 2.6) +
           solid(ax, 1, 1, EMR) +
           solid(ax, 3, 9, SKY) +
           solid(ax, 2, 4, SKY) +
           solid(ax, 1.5, 2.25, SKY) +
           lab(ax, 2.75, 9.4, 'h = 2', { fill: SKY, anchor: 'end' }) +
-          lab(ax, 2.15, 3.6, 'h = 1', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 1.7, 1.7, 'h = 0.5', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 3.4, 5.0, 'tangent, slope 2', { fill: ROSE, anchor: 'end' }) +
-          text(W - 24, 40, 'y = x²', { size: 12, fill: AMB, anchor: 'end' }),
+          lab(ax, 1.78, 4.8, 'h = 1', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 1.65, 1.3, 'h = 0.5', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 3.47, 3.2, 'tangent, slope 2', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 3.47, 8, 'y = x²', { fill: AMB, anchor: 'end' }),
         'Each smaller h gives a secant closer to the tangent. The limit of the slopes is the slope of the tangent.',
       );
     })(),
@@ -1992,14 +1998,14 @@ const CALC_5: LessonSlide[] = [
     compare: {
       cols: [
         { title: 'Average rate', tex: '\\frac{f(1 + h) - f(1)}{h}', lines: ['Two points, h apart', 'A secant slope', 'Depends on h'], tone: 'accent' },
-        { title: 'Instantaneous rate', tex: "f'(1) = \\lim_{h \\to 0}", lines: ['The points merge', 'The tangent slope', 'One number: 2'], tone: 'ok' },
+        { title: 'Instantaneous rate', tex: "f'(1) = \\lim_{h \\to 0} \\frac{f(1 + h) - f(1)}{h}", lines: ['The points merge', 'The tangent slope', 'One number: 2'], tone: 'ok' },
       ],
     },
   },
   {
     kind: 'concept',
     head: 'The definition of the derivative',
-    body: 'Write the secant slope with the second point at x + h: rise f(x + h) − f(x) over run h. Then take the limit as h → 0. That limit is f′(x), the derivative. An equivalent form puts the second point at x and the fixed point at a: f′(a) = lim of (f(x) − f(a))/(x − a) as x → a.',
+    body: 'Put the two points h apart. The rise is f(x + h) − f(x) and the run is h, so rise over run is the secant slope. Now let h → 0. The number the slopes settle on is f′(x), the derivative.',
     why: 'The rise is the change f(x + h) − f(x), and the run is the gap h between the two points. You cannot set h = 0 directly, since that gives 0/0, so you let h shrink toward 0 and read the number the slopes head toward. The alternate form is the same slope with h = x − a.',
     art: (() => {
       const ax = grid({ x: [0.5, 2], y: [0.5, 3] }, [1, 1.6], [1, 2.56], { tickText: (v) => String(v) });
@@ -2022,7 +2028,7 @@ const CALC_5: LessonSlide[] = [
       );
     })(),
     formula: {
-      tex: "f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} \\qquad f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}",
+      tex: "\\begin{gathered} f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} \\\\[4pt] f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a} \\end{gathered}",
       note: 'Two spellings of the same limit. The first gives a formula in x; the second is handy at one specific point a.',
       parts: [
         { sym: 'f(x + h)', means: 'the height a little further along', tone: 'accent' },
@@ -2034,7 +2040,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The tangent line',
-    body: 'f′(a) is the slope of the tangent line at x = a, and (a, f(a)) is a point on it. Point-slope form writes the line at once: y = f(a) + f′(a)(x − a). For y = x² at x = 2 the point is (2, 4) and the slope is 4, so the tangent is y = 4x − 4.',
+    body: 'A line needs a point and a slope. The point is (a, f(a)) and the slope is f′(a). So the tangent line is y = f(a) + f′(a)(x − a). For y = x² at x = 2, the point is (2, 4), the slope is 4, and the line is y = 4x − 4.',
     why: 'A line is determined by a point and a slope. The tangent touches the curve at (a, f(a)), and the derivative supplies the slope there. Put both into point-slope form, y − f(a) = f′(a)(x − a), and add f(a) to both sides. For y = x² at 2 this gives y − 4 = 4(x − 2).',
     art: (() => {
       const ax = grid({ x: [-1, 4], y: [-5, 10] }, [1, 2, 3], [-4, 4, 8], { tickText: (v) => String(v).replace('-', '−') });
@@ -2065,7 +2071,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Where the derivative fails',
-    body: 'A tangent line needs the secant slopes to settle on ONE number. At a corner they settle on two different numbers, one from each side. At a cusp or a vertical tangent they run off to infinity. At a break there is no second point to approach. Differentiable implies continuous, but a continuous graph like y = |x| can still have a corner.',
+    body: 'A tangent slope exists only if the secant slopes settle on ONE number. At a corner they settle on two, one from each side. So y = |x| has no derivative at 0, even though its graph has no break there.',
     why: 'The derivative is a limit, and a limit exists only if both sides agree on one number. At the corner of y = |x| the secant slopes from the left are −1 and from the right are +1, so there is no single tangent slope. At a break, one side has no neighboring points to approach.',
     art: (() => {
       const ax = grid({ x: [-3, 3], y: [-1, 3] }, [-2, -1, 1, 2], [1, 2, 3], { tickText: (v) => String(v).replace('-', '−') });
@@ -2075,9 +2081,9 @@ const CALC_5: LessonSlide[] = [
           title('two slopes meet: no single tangent') +
           ax.curve((x) => Math.abs(x), AMB, 2.8) +
           dot(ax.X(0), ax.Y(0), 5.5, ROSE) +
-          lab(ax, -1.6, 2.1, 'slope −1', { fill: SKY, anchor: 'end' }) +
-          lab(ax, 1.6, 2.1, 'slope +1', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 0, -0.75, 'corner: not differentiable', { fill: ROSE }) +
+          lab(ax, -1.75, 2.25, 'slope −1', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 1.75, 2.25, 'slope +1', { fill: SKY, anchor: 'end' }) +
+          lab(ax, 0.1, -0.8, 'corner: not differentiable', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 40, 'y = |x|', { size: 12, fill: AMB, anchor: 'end' }),
         'From the left the secant slopes are all −1; from the right they are all +1. No agreement, no derivative at 0.',
       );
@@ -2086,7 +2092,7 @@ const CALC_5: LessonSlide[] = [
       cols: [
         { title: 'Corner', tex: 'y = |x|', lines: ['Left slope −1, right slope +1', 'Continuous but not differentiable'], tone: 'warn' },
         { title: 'Cusp or vertical tangent', tex: 'y = x^{1/3}', lines: ['Slopes run off to ±∞', 'Continuous but not differentiable'], tone: 'warn' },
-        { title: 'Break', tex: '\\text{hole, jump, asymptote}', lines: ['Not even continuous', 'So certainly not differentiable'], tone: 'bad' },
+        { title: 'Break', tex: '\\text{hole or jump}', lines: ['Not even continuous', 'So certainly not differentiable'], tone: 'bad' },
       ],
       note: 'Differentiable ⇒ continuous. The arrow does not run backwards: |x| is the standard counterexample.',
     },
@@ -2212,8 +2218,9 @@ const CALC_5: LessonSlide[] = [
           ax.curve(tangentLine(1, 48, 32), ROSE, 2.4) +
           solid(ax, 1, 48, EMR) +
           solid(ax, 2, 64, SKY) +
-          lab(ax, 2.3, 52, 'secant slope 16', { fill: SKY, anchor: 'start' }) +
-          lab(ax, 0.95, 66, 'tangent slope 32', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 1.25, 41, 'chord slope 16', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 0.08, 57, 'tangent', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 0.08, 51, 'slope 32', { fill: ROSE, anchor: 'start' }) +
           text(W - 24, 40, 'h = 64t − 16t²', { size: 12, fill: AMB, anchor: 'end' }),
         'The chord from t = 1 to t = 2 rises 16 feet in 1 second. The tangent at t = 1 rises twice as fast.',
       );
@@ -2232,7 +2239,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Simplify before h → 0',
-    body: 'The definition always starts as 0/0, so the whole game is to cancel the h on the bottom before you take the limit. Expand, subtract so the non-h terms vanish, factor h out of what is left, cancel, and only then let h → 0. Do these in order and the limit is always a simple substitution.',
+    body: 'The definition always starts as 0/0, so cancel the h on the bottom before you take the limit. Expand, subtract, factor out h, and cancel. Only then let h → 0. By that point it is a simple substitution.',
     art: flow(
       [
         { label: 'expand f(x + h)', color: SKY },
@@ -2254,7 +2261,7 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'protip',
     head: 'Tangent lines: point, then slope',
-    body: 'Every tangent-line question is two lookups and one formula. Plug a into f for the point. Plug a into f′ for the slope. Write y = f(a) + f′(a)(x − a) and simplify. For y = x² at x = 3 that is y = 9 + 6(x − 3) = 6x − 9, so the tangent crosses the y-axis at −9.',
+    body: 'Every tangent-line question is two lookups and one formula. Plug a into f for the point. Plug a into f′ for the slope. For y = x² at x = 3 that is y = 9 + 6(x − 3) = 6x − 9, so the line crosses the y-axis at −9.',
     steps: {
       steps: [
         { tex: 'f(3) = 9', text: 'Plug a = 3 into f to get the point of tangency: f(3) = 3² = 9, so the point is (3, 9).' },
@@ -2272,7 +2279,7 @@ const CALC_5: LessonSlide[] = [
     compare: {
       cols: [
         { title: 'Looks like', tex: '\\frac{f(x + 0) - f(x)}{0} = \\frac{0}{0}', lines: ['Sets h = 0 before cancelling', 'Wrong: undefined'], tone: 'bad' },
-        { title: 'Actually', tex: '\\frac{2xh + h^2}{h} = 2x + h \\to 2x', lines: ['Cancel the h first', 'Then h → 0 is harmless', 'Right'], tone: 'ok' },
+        { title: 'Actually', tex: '2x + h \\to 2x', lines: ['Cancel the h first', 'Then h → 0 is harmless', 'Right'], tone: 'ok' },
       ],
       note: 'h → 0 means h gets close to 0, never equal to 0. Divide by it while it is still nonzero.',
     },
@@ -2304,7 +2311,7 @@ const CALC_5: LessonSlide[] = [
           guides(ax, 2, 20) +
           solid(ax, 2, 20, EMR) +
           lab(ax, 2.2, 14, '(2, 20)', { fill: EMR, anchor: 'start' }) +
-          lab(ax, 3.9, 46, 'slope 20 m/s', { fill: ROSE, anchor: 'end' }) +
+          lab(ax, 3.95, 30, 'slope 20 m/s', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 's = 5t²', { size: 12, fill: AMB, anchor: 'end' }),
         'At t = 2 the cart is 20 m along and the position curve is climbing at 20 m per second.',
       );
@@ -2323,10 +2330,10 @@ const CALC_5: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'The derivative, in one limit',
-    body: 'Average rate is a secant slope: rise over run between two points. Let the second point slide into the first and the secant slopes settle on the tangent slope, the derivative. Compute it from the definition by simplifying until the h cancels, then write tangent lines with y = f(a) + f′(a)(x − a). Corners, cusps, vertical tangents and breaks are where it fails.',
+    body: 'An average rate is a secant slope. Slide the second point into the first and the slopes settle on the derivative, the tangent slope. To compute it, simplify until the h cancels, then let h → 0. It fails at corners and breaks.',
     formula: {
-      tex: "f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h} \\qquad y = f(a) + f'(a)(x - a)",
-      note: 'The definition on the left, its most common use on the right.',
+      tex: "\\begin{gathered} f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h} \\\\[4pt] y = f(a) + f'(a)(x - a) \\end{gathered}",
+      note: 'Top: the definition. Bottom: its most common use, the tangent line.',
       parts: [
         { sym: '\\tfrac{f(a + h) - f(a)}{h}', means: 'a secant slope: the average rate over a run of h', tone: 'accent' },
         { sym: "f'(a)", means: 'the tangent slope: the instantaneous rate at a', tone: 'ok' },
@@ -2345,22 +2352,23 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Derivatives without the limit',
-    body: 'Last unit every derivative took a page of algebra. This unit replaces that with a handful of rules, one per shape of formula: powers, sums, products, quotients, eˣ and ln x. The derivative of x² is 2x: at every x, the slope of the parabola is read straight off the line y = 2x.',
+    body: 'Instead of a page of limit algebra, you will use a handful of rules, one for each shape of formula. For example, the derivative of x² is 2x. At x = 1 the line y = 2x has height 2, and the parabola has slope 2.',
     art: (() => {
-      const ax = grid({ x: [-3, 3], y: [-6, 9] }, [-2, -1, 1, 2], [-4, 4, 8], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-1.2, 2.6], y: [-2, 5] }, [-1, 1, 2], [2, 4], { tickText: (v) => String(v).replace('-', '−') });
       return art(
-        'The parabola y = x squared and the line y = 2x on one grid; at x = 1.5 the parabola has a tangent of slope 3 and the line has height 3',
+        'The parabola y = x squared and the line y = 2x on one grid; at x = 1 the parabola has a tangent of slope 2 and the line has height 2',
         ax.body +
           title('the slope of x² at any x is 2x') +
           ax.curve((x) => x * x, AMB, 2.8) +
           ax.curve((x) => 2 * x, SKY, 2.4) +
-          ax.curve((x) => (x > 0.6 && x < 2.4 ? 2.25 + 3 * (x - 1.5) : NaN), ROSE, 2.4) +
-          solid(ax, 1.5, 2.25, EMR) +
-          solid(ax, 1.5, 3, SKY) +
-          lab(ax, 1.1, 3.4, 'slope 3', { fill: ROSE, anchor: 'end' }) +
-          lab(ax, 1.75, 2.0, 'height 3', { fill: SKY, anchor: 'start' }) +
-          text(W - 24, 40, 'y = x²', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, "y′ = 2x", { size: 12, fill: SKY, anchor: 'end' }),
+          ax.curve((x) => (x > 0.35 && x < 1.65 ? 1 + 2 * (x - 1) : NaN), ROSE, 2.4) +
+          line(ax.X(1), ax.Y(0), ax.X(1), ax.Y(2), INK, 1.4, '4 4', 0.5) +
+          solid(ax, 1, 1, EMR) +
+          solid(ax, 1, 2, SKY) +
+          lab(ax, 1.15, 0.7, 'slope 2', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 0.88, 2.25, 'height 2', { fill: SKY, anchor: 'end' }) +
+          lab(ax, -1.1, 1.75, 'y = x²', { fill: AMB, anchor: 'start' }) +
+          lab(ax, 1.95, 2.9, 'y′ = 2x', { fill: SKY, anchor: 'start' }),
         'Wherever you stand on the parabola, the line y = 2x tells you how steep it is there.',
       );
     })(),
@@ -2377,10 +2385,10 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The power rule',
-    body: 'd/dx of xⁿ is n·xⁿ⁻¹ for any real exponent n, not just whole numbers. Rewrite roots and reciprocals as powers first: √x = x^(1/2) and 1/x² = x⁻². For x³ the derivative is 3x², so at x = 1 the cubic has slope 3, exactly the height of 3x² there.',
+    body: 'To differentiate a power, bring the exponent down in front and lower it by one: xⁿ becomes n·xⁿ⁻¹. So x³ becomes 3x². At x = 1 the cubic has slope 3, exactly the height of 3x² there. Roots count as powers too: √x = x^(1/2).',
     why: 'Expand (x + h)³ and the rise over x³ is 3x²h + 3xh² + h³. Dividing by h leaves 3x² + 3xh + h², and letting h → 0 kills everything but 3x². The exponent comes down as a count of which of the three factors grows, and one power of x is used up.',
     art: (() => {
-      const ax = grid({ x: [-2, 2], y: [-4, 8] }, [-1, 1], [-2, 4, 8], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-2, 2], y: [-4, 8] }, [1], [4, 8], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The cubic y = x cubed with its tangent at (1, 1) of slope 3, and the parabola y = 3x squared passing through (1, 3)',
         ax.body +
@@ -2391,14 +2399,14 @@ const CALC_6: LessonSlide[] = [
           solid(ax, 1, 1, EMR) +
           solid(ax, 1, 3, SKY) +
           lab(ax, 1.15, 0.3, 'slope 3', { fill: ROSE, anchor: 'start' }) +
-          lab(ax, 1.15, 3.3, 'value 3', { fill: SKY, anchor: 'start' }) +
-          text(W - 24, 40, 'y = x³', { size: 12, fill: AMB, anchor: 'end' }) +
-          text(W - 24, 57, "y′ = 3x²", { size: 12, fill: SKY, anchor: 'end' }),
+          lab(ax, 0.86, 3.7, 'height 3', { fill: SKY, anchor: 'end' }) +
+          lab(ax, -1.35, -3.3, 'y = x³', { fill: AMB, anchor: 'start' }) +
+          lab(ax, -1.35, 7, 'y′ = 3x²', { fill: SKY, anchor: 'start' }),
         'The derivative is itself a function: 3x² reports the slope of x³ at every x at once.',
       );
     })(),
     formula: {
-      tex: '\\frac{d}{dx}\\, x^3 = 3x^2 \\qquad \\frac{d}{dx}\\, x^{1/2} = \\tfrac{1}{2}x^{-1/2} \\qquad \\frac{d}{dx}\\, x^{-2} = -2x^{-3}',
+      tex: '\\begin{gathered} \\frac{d}{dx}\\, x^3 = 3x^2 \\qquad \\frac{d}{dx}\\, x^{1/2} = \\tfrac{1}{2}x^{-1/2} \\\\[4pt] \\frac{d}{dx}\\, x^{-2} = -2x^{-3} \\end{gathered}',
       note: 'Same rule three times. Negative and fractional exponents follow it exactly.',
       parts: [
         { sym: 'x^{1/2} = \\sqrt{x}', means: 'a root is a fractional power', tone: 'accent' },
@@ -2410,10 +2418,10 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Constants, multiples and sums',
-    body: 'A constant has slope 0, so it differentiates to 0. A constant multiple rides along: (3x⁴)′ = 3 · 4x³. A sum differentiates term by term. Together: (3x⁴ − 2x + 7)′ = 12x³ − 2 + 0. In the picture, the flat line y = 7 has slope 0 and the line −2x + 7 has slope −2 everywhere.',
+    body: 'A constant is flat, so its derivative is 0. A number in front rides along: 3x⁴ becomes 3 · 4x³ = 12x³. A sum is done term by term. In the picture, y = 7 has slope 0 and y = −2x + 7 has slope −2 everywhere.',
     why: 'A constant never changes, so its rise is 0 and its slope is 0. A multiple stretches the graph vertically, which stretches every slope by the same factor. A sum\'s rise is the two rises added together, so the slopes add too. That lets you handle each term alone.',
     art: (() => {
-      const ax = grid({ x: [-1, 5], y: [-2, 10] }, [1, 2, 3, 4], [4, 8], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-1, 5], y: [-2, 10] }, [1, 2, 3], [4, 8], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The flat line y = 7 and the falling line y = minus 2x plus 7 on one grid, labeled slope 0 and slope minus 2',
         ax.body +
@@ -2440,7 +2448,7 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The product rule',
-    body: 'The derivative of a product is NOT the product of the derivatives. Picture a rectangle with sides f and g. When both sides grow a little, the new area comes from two strips: one of width Δf and height g, the other of width f and height Δg. So (fg)′ = f′g + fg′: each factor takes a turn being differentiated while the other waits.',
+    body: 'The derivative of a product is NOT the product of the derivatives. Picture a rectangle with sides f and g. When both grow a little, two strips appear: Δf by g, and f by Δg. So (fg)′ = f′g + fg′.',
     why: 'The area grows by two long strips and one tiny corner of size Δf·Δg. The corner is so small that dividing by Δx and letting Δx → 0 sends it to 0, which is why only the two strips survive. Check with x · x: 1·x + x·1 = 2x, the derivative of x².',
     art: areaModel(
       [{ label: 'f', w: 5 }, { label: 'Δf', w: 1 }],
@@ -2461,10 +2469,10 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The quotient rule',
-    body: 'For a fraction f/g the derivative is (f′g − fg′)/g²: top-prime times bottom, minus top times bottom-prime, all over the bottom squared. The order in the subtraction matters. For y = x/(x² + 1) the rule gives y′ = (1 − x²)/(x² + 1)², which is 0 at x = 1 and x = −1, exactly where the graph has its peak and its valley.',
+    body: 'For a fraction f/g the derivative is (f′g − fg′)/g². The order of the subtraction matters. For y = x/(x² + 1) it gives y′ = (1 − x²)/(x² + 1)². That is 0 at x = 1 and x = −1, the peak and the valley.',
     why: 'Write f/g as f times 1/g and use the product rule. The derivative of 1/g is −g′/g², so the total is f′/g − fg′/g². Putting both terms over the common denominator g² gives (f′g − fg′)/g². That explains why the bottom is squared and why the order of subtraction matters.',
     art: (() => {
-      const ax = grid({ x: [-4, 4], y: [-1, 1] }, [-2, 2], [-0.5, 0.5], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-4, 4], y: [-1, 1] }, [-2, 2], [0.5], { tickText: (v) => String(v).replace('-', '−') });
       const f = (x: number) => x / (x * x + 1);
       return art(
         'The S-shaped curve y = x over (x squared plus 1) with horizontal dashed tangents at its peak (1, 0.5) and its valley (minus 1, minus 0.5)',
@@ -2494,10 +2502,10 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'eˣ and ln x',
-    body: 'Two facts carry every exponential and logarithm rule later on. d/dx of eˣ is eˣ: the curve\'s slope at any point equals its height, so at (0, 1) the slope is 1. And d/dx of ln x is 1/x: at (1, 0) the slope is 1/1 = 1. The two tangent lines in the picture are mirror images, like the curves themselves.',
+    body: 'The derivative of eˣ is eˣ: at every point its slope equals its height. At (0, 1) both are 1. The derivative of ln x is 1/x, so at (1, 0) its slope is also 1. The two curves are mirror images.',
     why: 'The number e is the one base whose curve has slope exactly 1 where it crosses the y-axis, at height 1. Every other point is just a rescaled copy, so the slope equals the height everywhere. The log is the mirror image across y = x, which turns a slope m into 1/m: at (1, 0) the slope is 1.',
     art: (() => {
-      const ax = grid({ x: [-2, 4], y: [-2, 4] }, [-1, 1, 2, 3], [-1, 1, 2, 3], { tickText: (v) => String(v).replace('-', '−') });
+      const ax = grid({ x: [-2, 4], y: [-2, 4] }, [-1, 1, 2, 3], [1, 2, 3], { tickText: (v) => String(v).replace('-', '−') });
       return art(
         'The curves y = e to the x and y = natural log of x with their tangent lines at (0, 1) and (1, 0), both of slope 1',
         ax.body +
@@ -2510,8 +2518,8 @@ const CALC_6: LessonSlide[] = [
           solid(ax, 1, 0, EMR) +
           lab(ax, -1.9, 2.3, 'slope 1 at (0, 1)', { fill: ROSE, anchor: 'start' }) +
           lab(ax, 3.9, -1.5, 'slope 1 at (1, 0)', { fill: ROSE, anchor: 'end' }) +
-          lab(ax, 1.0, 3.5, 'y = eˣ', { fill: AMB, anchor: 'start' }) +
-          lab(ax, 3.3, 1.0, 'y = ln x', { fill: SKY, anchor: 'start' }),
+          lab(ax, 1.05, 3.4, 'y = eˣ', { fill: AMB, anchor: 'end' }) +
+          lab(ax, 3.7, 0.5, 'y = ln x', { fill: SKY, anchor: 'end' }),
         'eˣ: slope equals height everywhere. ln x: slope equals 1/x, so it flattens as x grows.',
       );
     })(),
@@ -2633,7 +2641,7 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Picture it first: mug revenue',
-    body: 'A shop sells q(t) = 100 + 10t mugs per day at price p(t) = 20 − t dollars, t days after launch. Revenue is R = p · q. How fast is revenue changing on day 2? Sketch revenue over time: it is a falling price times rising sales, so use the product rule.',
+    body: 'A shop sells q(t) = 100 + 10t mugs per day at price p(t) = 20 − t dollars, t days after launch. Revenue is R = p · q. How fast is it changing on day 2? It is a product, so use the product rule.',
     art: (() => {
       const ax = grid({ x: [0, 10], y: [1800, 2400] }, [2, 4, 6, 8, 10], [2000, 2200, 2400], { xLabel: 't', yLabel: '$' });
       const R = (t: number) => (20 - t) * (100 + 10 * t);
@@ -2642,10 +2650,10 @@ const CALC_6: LessonSlide[] = [
         ax.body +
           title('revenue on day 2 is rising at $60 per day') +
           ax.curve(R, AMB, 2.8) +
-          ax.curve(tangentLine(2, 2160, 60), ROSE, 2.4) +
+          ax.curve((t) => (t < 5.2 ? 2160 + 60 * (t - 2) : NaN), ROSE, 2.4) +
           solid(ax, 2, 2160, EMR) +
           lab(ax, 2.2, 2105, '(2, $2160)', { fill: EMR, anchor: 'start' }) +
-          lab(ax, 4.6, 2340, 'slope $60/day', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 3.7, 2310, 'slope $60/day', { fill: ROSE, anchor: 'end' }) +
           text(W - 24, 40, 'R = (20 − t)(100 + 10t)', { size: 12, fill: AMB, anchor: 'end' }),
         'On day 2 the price is $18 and sales are 120 mugs: revenue $2160, climbing $60 a day.',
       );
@@ -2700,8 +2708,8 @@ const CALC_6: LessonSlide[] = [
     body: 'It is tempting to differentiate each factor and multiply. Test it on x · x: the product is x², whose derivative is 2x. But 1 · 1 = 1, not 2x. The product rule f′g + fg′ gives 1 · x + x · 1 = 2x, which is right.',
     compare: {
       cols: [
-        { title: 'Looks like', tex: '(x \\cdot x)\' = 1 \\cdot 1 = 1', lines: ['Product of derivatives', 'Wrong: x² has slope 2x'], tone: 'bad' },
-        { title: 'Actually', tex: '(x \\cdot x)\' = 1 \\cdot x + x \\cdot 1 = 2x', lines: ['Product rule', 'Matches the power rule', 'Right'], tone: 'ok' },
+        { title: 'Looks like', tex: '1 \\cdot 1 = 1', lines: ['Product of derivatives', 'Wrong: x² has slope 2x'], tone: 'bad' },
+        { title: 'Actually', tex: '1 \\cdot x + x \\cdot 1 = 2x', lines: ['Product rule', 'Matches the power rule', 'Right'], tone: 'ok' },
       ],
       note: 'Two strips, not a corner. Each factor gets its turn while the other waits.',
     },
@@ -2709,7 +2717,7 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: swapping the order in the quotient rule',
-    body: 'Writing fg′ − f′g instead of f′g − fg′ flips the sign of every quotient-rule answer. For x/(x² + 1) the correct top is (x² + 1) − 2x² = 1 − x². Swapped, you get 2x² − (x² + 1) = x² − 1, the negative of the truth, and the peak at x = 1 would look like a valley.',
+    body: 'Writing fg′ − f′g instead of f′g − fg′ flips the sign of the answer. For x/(x² + 1) the correct top is (x² + 1) − 2x² = 1 − x². Swapped, you get x² − 1, and the peak at x = 1 would look like a valley.',
     compare: {
       cols: [
         { title: 'Looks like', tex: '\\frac{f g\' - f\' g}{g^2} = \\frac{x^2 - 1}{(x^2 + 1)^2}', lines: ['Top differentiated second', 'Wrong sign everywhere'], tone: 'bad' },
@@ -2752,14 +2760,14 @@ const CALC_6: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'One rule per shape',
-    body: 'Power rule for xⁿ, with roots and reciprocals rewritten as powers first. Constants vanish, multiples ride along, sums split term by term. Products use f′g + fg′, quotients use (f′g − fg′)/g², and the two special facts are (eˣ)′ = eˣ and (ln x)′ = 1/x. Look at the shape of the formula, pick the rule, and the limit is already done for you.',
+    body: 'Look at the shape and pick the rule. Powers: exponent down, then one less. Constants vanish and sums split. Products and quotients have their own rules. And two facts to memorize: eˣ is its own derivative, and ln x gives 1/x.',
     table: {
       head: ['Shape', 'Rule', 'Example'],
       rows: [['xⁿ', 'n xⁿ⁻¹', '(3x⁴)′ = 12x³'], ['f · g', 'f′g + fg′', '(x²eˣ)′ = 2xeˣ + x²eˣ'], ['f / g', '(f′g − fg′)/g²', '(x/(x² + 1))′ = (1 − x²)/(x² + 1)²'], ['eˣ, ln x', 'eˣ, 1/x', 'slope of ln x at 4 is 1/4']],
     },
     formula: {
-      tex: '(x^n)\' = n x^{n-1} \\quad (fg)\' = f\'g + fg\' \\quad \\left(\\tfrac{f}{g}\\right)\' = \\tfrac{f\'g - fg\'}{g^2} \\quad (e^x)\' = e^x \\quad (\\ln x)\' = \\tfrac{1}{x}',
-      note: 'The whole unit on one line.',
+      tex: '\\begin{gathered} (x^n)\' = n x^{n-1} \\\\[4pt] (fg)\' = f\'g + fg\' \\\\[4pt] \\left(\\frac{f}{g}\\right)\' = \\frac{f\'g - fg\'}{g^2} \\end{gathered}',
+      note: 'Power, product and quotient.',
       parts: [
         { sym: 'n x^{n-1}', means: 'exponent down in front, exponent minus one', tone: 'accent' },
         { sym: 'f\'g + fg\'', means: 'each factor takes a turn', tone: 'ok' },
@@ -2769,13 +2777,37 @@ const CALC_6: LessonSlide[] = [
   },
 ];
 
+/** sin(3x) as two machines in a row, with each machine's slope under it. */
+function chainFig(): SlideArt {
+  const cy = 98, sy = 178;
+  const val = (x: number, s: string) => text(x, cy + 6, s, { size: 17 });
+  const box = (x: number, w: number, head: string, rule: string, slope: string, col: string) =>
+    rect(x, cy - 30, w, 60, col, `${col}22`, 2.6, 12) +
+    text(x + w / 2, cy - 40, head, { size: 13, fill: col }) +
+    text(x + w / 2, cy + 6, rule, { size: 18, fill: col }) +
+    line(x + w / 2, cy + 34, x + w / 2, sy - 20, col, 1.8, '4 4') +
+    text(x + w / 2, sy, slope, { size: 14, fill: col });
+  return art(
+    'Two machines in a row for sine of 3x: x goes into a times 3 machine, 3x comes out and goes into a sine machine, and sine of 3x comes out. The slopes 3 and cosine of 3x multiply to 3 cosine 3x',
+    title('sin(3x) is two machines in a row') +
+      val(22, 'x') + arrow(36, cy, 56, cy, INK, 2.2) +
+      box(62, 78, 'inner', '× 3', 'slope 3', SKY) +
+      arrow(144, cy, 160, cy, INK, 2.2) + val(177, '3x') + arrow(194, cy, 210, cy, INK, 2.2) +
+      box(216, 78, 'outer', 'sin', 'slope cos(3x)', AMB) +
+      arrow(298, cy, 316, cy, INK, 2.2) + val(356, 'sin(3x)') +
+      text(177, sy, '×', { size: 18 }) +
+      text(W / 2, 226, 'slope of the whole chain: 3 · cos(3x)', { size: 15, fill: EMR }),
+    'x is tripled, then the sine is taken. The slopes of the two machines multiply.',
+  );
+}
+
 // ---------------- CALC-7 — The chain rule and trig derivatives ----------------
 const CALC_7: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'A function inside a function',
-    body: 'sin(3x), (2x + 1)³ and e^(x²) are all one machine feeding another: an inner function g runs first, and an outer function f acts on its output. The chain rule differentiates the whole chain by multiplying the slopes of the two machines. Along the way you will learn the derivatives of all six trig functions.',
-    art: machine('x', 'g then f', 'f(g(x))', { title: 'two machines bolted together', caption: 'x goes into g; what comes out goes into f. The chain rule multiplies the two slopes.' }),
+    body: 'In sin(3x), one machine feeds another. The inner machine triples x, then the outer machine takes the sine. The chain rule finds the slope of the whole chain by multiplying the two slopes. You will also learn all six trig derivatives.',
+    art: chainFig(),
     formula: {
       tex: "\\frac{d}{dx}\\, f(g(x)) = f'(g(x)) \\cdot g'(x)",
       note: 'Differentiate the outside, keep the inside exactly as it was, then multiply by the derivative of the inside.',
@@ -2789,7 +2821,7 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Spot the layers',
-    body: 'Before differentiating, name the layers from the outside in. In sin(3x) the outer layer is sine and the inner layer is 3x. In (2x + 1)³ the outer layer is the cube and the inner layer is 2x + 1. Ask: if I plugged in a number, what would I compute last? That last operation is the outer layer.',
+    body: 'Before differentiating, name the layers. Ask: if I plugged in a number, what would I compute last? That is the outer layer. For (2x + 1)³ you double, add 1, then cube. So the cube is outer and 2x + 1 is inner.',
     why: 'A composite is a chain of operations done one after another, so the derivative has to undo that order, from the last operation back to the first. Ask what you would compute last for a specific number: for sin(3x) at x = 2, you find 3x = 6 first and sin 6 last, so sine is the outer layer.',
     art: flow(
       [
@@ -2811,10 +2843,10 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Why the slopes multiply',
-    body: 'Compare sin x with sin(3x). The inner 3x runs through its values three times as fast, so the wave is squeezed to a third of the width and is three times steeper at matching points. At x = 0, sin x has slope 1 and sin(3x) has slope 3. The outer derivative cos(3x) gives the shape of the slope; the inner derivative 3 gives the scale.',
+    body: 'The inside 3x runs three times as fast as x. So the wave sin(3x) is squeezed to a third of the width, and it is three times as steep. At x = 0, sin x has slope 1 and sin(3x) has slope 3. That 3 is the inner derivative.',
     why: 'Rates multiply along a chain, like gears. If x moves 1 unit, u = 3x moves 3 units, and sine changes by cos u for each unit of u, so sine changes by cos u times 3 for each unit of x. A 3-to-1 first gear times the second gear\'s ratio gives the total ratio.',
     art: (() => {
-      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3, 4], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
+      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
       return art(
         'The sine wave and the squeezed wave sine of 3x on one grid, with short tangent segments at the origin of slope 1 and slope 3',
         ax.body +
@@ -2843,7 +2875,7 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The general power, exponential and log rules',
-    body: 'Three patterns cover most chain-rule problems. General power: (uⁿ)′ = n·uⁿ⁻¹·u′. General exponential: (eᵘ)′ = eᵘ·u′. General log: (ln u)′ = u′/u. Each is the plain rule with u in place of x and an extra factor of u′. For ln(x² + 1), u = x² + 1 and u′ = 2x, so the slope at x = 1 is 2/(1 + 1) = 1.',
+    body: 'Use the plain rule with u in place of x, then multiply by u′. That handles powers, exponentials and logs. For ln(x² + 1), u is x² + 1 and u′ is 2x, so the slope is 2x/(x² + 1). At x = 1 that is 1.',
     why: 'Each rule is just the chain rule with a particular outer function. For uⁿ the outer derivative is n·uⁿ⁻¹, for eᵘ it is eᵘ, and for ln u it is 1/u, and the extra factor u′ is the inner derivative. Check ln(x² + 1): outer 1/(x² + 1) times inner 2x gives 2x/(x² + 1).',
     art: (() => {
       const ax = grid({ x: [-3, 3], y: [-1, 3] }, [-2, -1, 1, 2], [1, 2, 3], { tickText: (v) => String(v).replace('-', '−') });
@@ -2862,7 +2894,7 @@ const CALC_7: LessonSlide[] = [
       );
     })(),
     formula: {
-      tex: "(u^n)' = n\\,u^{n-1}\\,u' \\qquad (e^u)' = e^u\\,u' \\qquad (\\ln u)' = \\frac{u'}{u}",
+      tex: "(u^n)' = n\\,u^{n-1}\\,u' \\quad (e^u)' = e^u\\,u' \\quad (\\ln u)' = \\frac{u'}{u}",
       note: 'Same as the plain rules, with the inside kept and an inner derivative multiplied on.',
       parts: [
         { sym: 'n\\,u^{n-1}\\,u\'', means: '(2x + 1)³ → 3(2x + 1)² · 2', tone: 'accent' },
@@ -2874,10 +2906,10 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The six trig derivatives',
-    body: 'In radians: sin → cos, cos → −sin, tan → sec², sec → sec·tan, csc → −csc·cot, cot → −csc². The picture shows the first one: wherever sin x is climbing, cos x is positive; where sin x peaks, cos x is 0; where sin x falls, cos x is negative. The slope of sine IS cosine. Every "co" function picks up a minus sign.',
-    why: 'The tan, sec, csc and cot rules follow from sine and cosine with the quotient rule. For example, tan x = sin x/cos x gives (cos x · cos x − sin x · (−sin x))/cos²x = 1/cos²x = sec²x. The minus signs on the co-functions appear because cosine falls where sine rises.',
+    body: 'The slope of sin x is cos x (in radians). Look at the picture. Where sine climbs, cosine is positive. Where sine peaks, cosine is 0. Where sine falls, cosine is negative. Cosine, cosecant and cotangent each pick up a minus sign.',
+    why: 'The tan, sec, csc and cot rules follow from sine and cosine with the quotient rule. For example, tan x is sin x over cos x. The rule gives cos²x + sin²x on top and cos²x on the bottom. The top is 1, so the slope is 1/cos²x, which is sec²x. The minus signs on the co-functions appear because cosine falls where sine rises.',
     art: (() => {
-      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3, 4], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
+      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
       return art(
         'The sine and cosine waves on one grid, with the peak of sine at pi over 2 marked where cosine crosses zero',
         ax.body +
@@ -2888,7 +2920,7 @@ const CALC_7: LessonSlide[] = [
           solid(ax, 1, 1, EMR) +
           solid(ax, 1, 0, SKY) +
           lab(ax, 1.05, 1.3, 'sin peaks: slope 0', { fill: ROSE, anchor: 'start' }) +
-          lab(ax, 1.15, -0.6, 'cos = 0 here', { fill: SKY, anchor: 'start' }) +
+          lab(ax, 0.82, -0.42, 'cos = 0', { fill: SKY, anchor: 'end' }) +
           text(W - 24, 40, 'y = sin x', { size: 12, fill: AMB, anchor: 'end' }) +
           text(W - 24, 57, 'y = cos x', { size: 12, fill: SKY, anchor: 'end' }),
         'At π/2 the sine wave is flat and the cosine wave is 0. Everywhere, the height of cos is the slope of sin.',
@@ -2900,7 +2932,7 @@ const CALC_7: LessonSlide[] = [
       note: 'Radians only. In degrees every one of these would pick up a factor of π/180.',
     },
     formula: {
-      tex: "(\\sin x)' = \\cos x \\qquad (\\cos x)' = -\\sin x \\qquad (\\tan x)' = \\sec^2 x",
+      tex: "\\begin{gathered} (\\sin x)' = \\cos x \\qquad (\\cos x)' = -\\sin x \\\\[4pt] (\\tan x)' = \\sec^2 x \\end{gathered}",
       note: 'The three to know cold; the other three follow the same pattern with a minus on the co-functions.',
       parts: [
         { sym: '\\sin x \\to \\cos x', means: 'the slope of sine is cosine: no sign change', tone: 'ok' },
@@ -2912,7 +2944,7 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Layers stack',
-    body: 'A function can have three or more layers. sin²(3x) means (sin(3x))²: the outer layer is the square, the middle layer is sine, the inner layer is 3x. Peel from the outside in and multiply all three derivatives: 2 sin(3x) · cos(3x) · 3. Each layer contributes one factor.',
+    body: 'sin²(3x) means (sin(3x))², which has three layers: square, sine, then 3x. Peel from the outside in and multiply the three derivatives. Each layer gives one factor, and every inside is kept as it was.',
     why: 'The chain rule handles one pair of layers at a time, so with three layers you apply it twice: peel the outer layer, then treat the middle layer as the new outer function and peel again. Each peel leaves one factor, which is why the answer for sin²(3x) has three factors: 2 sin(3x), cos(3x) and 3.',
     art: flow(
       [
@@ -2920,7 +2952,7 @@ const CALC_7: LessonSlide[] = [
         { label: 'middle: sin( )  → derivative cos( )', color: AMB },
         { label: 'outer: ( )²  → derivative 2( )', color: EMR },
       ],
-      { title: 'the three layers of sin²(3x)', caption: 'Multiply the three derivatives, keeping every inside as it was: 2 sin(3x) · cos(3x) · 3.' },
+      { title: 'the three layers of sin²(3x)', caption: 'Multiply the three derivatives, keeping every inside as it was: 2sin(3x) · cos(3x) · 3.' },
     ),
     formula: {
       tex: '\\frac{d}{dx}\\, \\sin^2(3x) = \\underbrace{2\\sin(3x)}_{\\text{outer}} \\cdot \\underbrace{\\cos(3x)}_{\\text{middle}} \\cdot \\underbrace{3}_{\\text{inner}}',
@@ -2993,13 +3025,14 @@ const CALC_7: LessonSlide[] = [
     head: 'cos²x',
     body: 'Differentiate y = cos²x. This means (cos x)², a square wrapped around a cosine, so there are two layers.',
     art: (() => {
-      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [1, 2, 3, 4], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
+      const ax = grid({ x: [0, 4], y: [-1.5, 1.5] }, [2], [-1, 1], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
       return art(
         'The hump-shaped curve y = cosine squared x and its derivative minus 2 sine x cosine x, which dips to minus 1 at pi over 4 where the hump falls fastest',
         ax.body +
           title('cos²x falls fastest at π/4, where y′ = −1') +
           ax.curve((u) => qcos(u) * qcos(u), AMB, 2.8) +
           ax.curve((u) => -2 * qsin(u) * qcos(u), SKY, 2.2) +
+          line(ax.X(0.5), ax.Y(0.5), ax.X(0.5), ax.Y(-1), ROSE, 1.6, '4 4', 0.8) +
           solid(ax, 0.5, 0.5, EMR) +
           solid(ax, 0.5, -1, SKY) +
           lab(ax, 0.6, -1.3, 'steepest drop: −1', { fill: SKY, anchor: 'start' }) +
@@ -3110,16 +3143,16 @@ const CALC_7: LessonSlide[] = [
     body: 'The most common chain-rule error is stopping after the outer step: writing (sin 5x)′ = cos 5x. The inside 5x changes five times as fast as x, so the slope is five times bigger: 5cos 5x. At x = 0 that is the difference between slope 1 and slope 5.',
     compare: {
       cols: [
-        { title: 'Looks like', tex: '(\\sin 5x)\' = \\cos 5x', lines: ['Outer step only', 'Slope 1 at x = 0', 'Wrong'], tone: 'bad' },
-        { title: 'Actually', tex: '(\\sin 5x)\' = 5\\cos 5x', lines: ['Outer times inner', 'Slope 5 at x = 0', 'Right'], tone: 'ok' },
+        { title: 'Looks like', tex: 'y\' = \\cos 5x', lines: ['Outer step only', 'Slope 1 at x = 0', 'Wrong'], tone: 'bad' },
+        { title: 'Actually', tex: 'y\' = 5\\cos 5x', lines: ['Outer times inner', 'Slope 5 at x = 0', 'Right'], tone: 'ok' },
       ],
-      note: 'Whenever the inside is anything other than a plain x, there is an inner derivative to multiply on.',
+      note: 'Here y = sin 5x. Whenever the inside is anything other than a plain x, there is an inner derivative to multiply on.',
     },
   },
   {
     kind: 'trap',
     head: 'Trap: the minus belongs to cosine',
-    body: 'Students put the minus sign on the wrong function: (sin x)′ = −cos x or (cos x)′ = sin x. Check with the picture: at x = 0, sine is climbing (slope +1) and cos 0 = +1, so sin → cos with no minus. Cosine at 0 is at its peak and about to fall, so its derivative −sin x is correct.',
+    body: 'Students swap the signs and write (cos x)′ = sin x. Check at x = 0. Sine is climbing there and cos 0 = 1, so sine becomes cosine with no minus. Cosine is at its peak and about to fall, so its derivative is −sin x.',
     compare: {
       cols: [
         { title: 'Looks like', tex: '(\\cos x)\' = \\sin x', lines: ['Just past x = 0, cos falls but sin x > 0', 'Signs disagree: wrong'], tone: 'bad' },
@@ -3133,7 +3166,7 @@ const CALC_7: LessonSlide[] = [
     head: 'Extra credit: the slope of tan x',
     body: 'Find the slope of y = tan x at x = π/4, and the tangent line there. Use the tan derivative, then find the slope and the point with exact values.',
     art: (() => {
-      const ax = grid({ x: [-1, 3], y: [-4, 4] }, [-1, 1, 2, 3], [-2, 2], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
+      const ax = grid({ x: [-1, 3], y: [-4, 4] }, [2], [-2, 2], { tickText: (v, a) => (a === 'x' ? qt(v) : String(v).replace('-', '−')) });
       return art(
         'Two branches of y = tangent x between dashed vertical asymptotes, with the tangent line of slope 2 touching the curve at (pi over 4, 1)',
         ax.body +
@@ -3141,11 +3174,12 @@ const CALC_7: LessonSlide[] = [
           line(ax.X(-1), ax.Y(-4), ax.X(-1), ax.Y(4), ROSE, 1.6, '5 4', 0.6) +
           line(ax.X(1), ax.Y(-4), ax.X(1), ax.Y(4), ROSE, 1.6, '5 4', 0.6) +
           line(ax.X(3), ax.Y(-4), ax.X(3), ax.Y(4), ROSE, 1.6, '5 4', 0.6) +
-          ax.curve((u) => (Math.abs(((u + 1) % 2) - 1) < 0.08 ? NaN : Math.tan((u * Math.PI) / 2)), AMB, 2.6) +
+          ax.curve((u) => Math.tan((u * Math.PI) / 2), AMB, 2.6) +
           ax.curve((u) => (u > -0.4 && u < 1.1 ? 1 + Math.PI * (u - 0.5) : NaN), EMR, 2.4) +
           solid(ax, 0.5, 1, EMR) +
-          lab(ax, 0.6, 0.5, '(π/4, 1)', { fill: EMR, anchor: 'start' }) +
-          lab(ax, 0.95, 3.2, 'slope 2', { fill: EMR, anchor: 'end' }) +
+          lab(ax, 1.08, 0.9, 'touches at (π/4, 1)', { fill: EMR, anchor: 'start' }) +
+          lab(ax, 1.08, 3.2, 'x = π/2', { fill: ROSE, anchor: 'start' }) +
+          lab(ax, 0.66, 2.9, 'slope 2', { fill: EMR, anchor: 'end' }) +
           text(W - 24, 40, 'y = tan x', { size: 12, fill: AMB, anchor: 'end' }),
         'At π/4 the tangent curve passes height 1 and is climbing at slope 2, twice as steep as at the origin.',
       );
@@ -3164,7 +3198,7 @@ const CALC_7: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Peel the layers, multiply the slopes',
-    body: 'Name the layers from the outside in. Differentiate the outside, keep the inside, multiply by the inside\'s derivative, and repeat if a layer has layers of its own. The general power, exponential and log rules are the chain rule pre-packaged. The six trig derivatives, in radians, finish the toolkit: sin → cos, cos → −sin, tan → sec², and the co-functions carry a minus.',
+    body: 'Name the layers. Differentiate the outside, keep the inside, and multiply by the inside\'s derivative. Repeat if there are more layers. In radians, sin gives cos, cos gives −sin, and tan gives sec².',
     formula: {
       tex: "\\big(f(g(x))\\big)' = f'(g(x)) \\cdot g'(x)",
       note: 'One rule, applied as many times as there are layers.',

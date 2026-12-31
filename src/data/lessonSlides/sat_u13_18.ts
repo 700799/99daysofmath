@@ -1,10 +1,11 @@
 import type { SlideArt, SlideBank } from './types';
 import {
   AMB, EMR, INK, ROSE, SKY, VIO, W,
-  arcPath, art, axes, balancePoint, boxPlot, circle, dot, draws, fades, flow, histogram, line,
-  lineGraph, numberLine, path, pie, polygon, prism, rad, rect, rightMark, rightTriangle,
-  shapeBox, sortedRow, text, triHeight, triangle, unitCircle,
+  arcPath, arrow, art, axes, balancePoint, boxPlot, circle, dot, draws, fades, flow, histogram, line,
+  numberLine, path, polygon, rad, rect, rightMark, rightTriangle,
+  sortedRow, text, triangle,
 } from '../slideArt';
+import { graph } from './sat_u01_06';
 
 // SAT Math slide decks, units 13-18: one-variable data, two-variable data and
 // probability, angles and triangles, area and volume, right-triangle trig, and
@@ -48,13 +49,13 @@ function parallelCut(): SlideArt {
   b += draws(line(xAt(240), 240, xAt(40), 40, INK, 2.4), 230);
   const up = xAt(y1);
   b += path(arcPath(up, y1, 22, 0, 72), AMB, 2.4) + path(arcPath(up, y1, 30, 72, 180), EMR, 2.4);
-  b += path(arcPath(xLow, y2, 22, 0, 72), AMB, 2.4);
+  b += path(arcPath(xLow, y2, 22, 0, 72), AMB, 2.4) + path(arcPath(xLow, y2, 30, 72, 180), EMR, 2.4);
   const lab = (x: number, y: number, deg: number, r: number, s: string, c: string) => {
     const [px, py] = at(x, y, deg, r);
     return fades(text(px, py + 5, s, { size: 13, fill: c }), 0.5);
   };
-  b += lab(up, y1, 30, 50, '72°', AMB) + lab(up, y1, 128, 50, '108°', EMR) + lab(xLow, y2, 30, 50, '72°', AMB);
-  return art('Two parallel lines crossed by a transversal; the matching corners are both 72 degrees and the neighboring angle is 108 degrees', b, 'Every angle is 72° or 108°, and the two sizes add to 180°.');
+  b += lab(up, y1, 30, 50, '72°', AMB) + lab(up, y1, 128, 50, '108°', EMR) + lab(xLow, y2, 30, 50, '72°', AMB) + lab(xLow, y2, 128, 50, '108°', EMR);
+  return art('Two parallel lines crossed by a transversal; at both crossings the small angle is 72 degrees and the angle beside it is 108 degrees', b, 'Every angle is 72° or 108°, and the two sizes add to 180°.');
 }
 
 /** A triangle with its base extended: the exterior angle is the two far angles. */
@@ -70,6 +71,7 @@ function exteriorAngle(): SlideArt {
   b += path(arcPath(B[0], B[1], 28, 0, 130), ROSE, 2.6);
   b += text(A[0] + 44, A[1] - 10, '55°', { size: 13, fill: SKY });
   b += text(C[0] + 2, C[1] + 44, '75°', { size: 13, fill: SKY });
+  b += text(B[0] - 36, B[1] - 10, '50°', { size: 13 });
   b += fades(text(B[0] + 42, B[1] - 40, '130°', { size: 14, fill: ROSE }), 0.5);
   return art('A triangle with angles of 55 and 75 degrees; its base is extended past the third corner, making an exterior angle of 130 degrees', b, 'The exterior angle is 55° + 75°, not the 50° beside it.');
 }
@@ -107,7 +109,7 @@ function spreadRows(): SlideArt {
 
 /** A circle drawn on true-scale axes: (x − 2)² + (y + 1)² = 9. */
 function circleOnGrid(): SlideArt {
-  const ax = axes({ x: [-5, 8.92], y: [-5, 3] }, { ticks: { x: [-4, -2, 4, 6, 8], y: [-4, -2, 2] }, grid: true, xLabel: 'x', yLabel: 'y' });
+  const ax = axes({ x: [-5, 8.92], y: [-5, 3] }, { ticks: { x: [-4, -2, 4, 6, 8], y: [-4, 2] }, grid: true, xLabel: 'x', yLabel: 'y' });
   const px = 348 / 13.92;
   let b = text(392, 16, '(x − 2)² + (y + 1)² = 9', { size: 12, fill: VIO, anchor: 'end' }) + ax.body;
   b += draws(circle(ax.X(2), ax.Y(-1), 3 * px, AMB, `${AMB}14`, 2.8), 520);
@@ -118,21 +120,22 @@ function circleOnGrid(): SlideArt {
   return art('A circle of radius 3 centered at the point (2, −1) on a coordinate grid', b, 'Center (2, −1), radius 3: read both straight from the equation.');
 }
 
-/** A sector: a 60° slice of a circle of radius 9. */
-function sector(deg: number, label: string, title: string, caption: string): SlideArt {
+/** A sector of a circle, with its angle, radius and arc or area named. */
+function sector(deg: number, rLabel: string, label: string, title: string, caption: string, inside = ''): SlideArt {
   const cx = 200, cy = 146, r = 96;
   let b = text(W / 2, 22, title, { size: 12, fill: VIO });
   b += circle(cx, cy, r, INK, 'none', 2, '5 5');
   const [x1, y1] = at(cx, cy, 0, r), [x2, y2] = at(cx, cy, deg, r);
   b += fades(path(`M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${deg > 180 ? 1 : 0} 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`, AMB, 2.6, `${AMB}33`), 0.2);
-  b += path(arcPath(cx, cy, r, 0, deg), ROSE, 4);
+  if (label) b += path(arcPath(cx, cy, r, 0, deg), ROSE, 4);
   b += path(arcPath(cx, cy, 24, 0, deg), SKY, 2.2);
-  const [lx, ly] = at(cx, cy, deg / 2, 42);
+  const [lx, ly] = at(cx, cy, deg / 2, deg > 60 ? 38 : 42);
   b += text(lx, ly + 5, `${deg}°`, { size: 13, fill: SKY });
   const [ax2, ay2] = at(cx, cy, deg / 2, r + 20);
   b += text(ax2 + 4, ay2 + 4, label, { size: 13, fill: ROSE, anchor: 'start' });
-  b += text(cx + r / 2, cy + 18, 'r = 9', { size: 12, fill: EMR });
-  return art(`A circle of radius 9 with a ${deg} degree sector shaded and its arc highlighted`, b, caption);
+  b += text(cx + r / 2, cy + 18, `r = ${rLabel}`, { size: 12, fill: EMR });
+  if (inside) b += text(...at(cx, cy, deg / 2, 68), inside, { size: 17, fill: AMB });
+  return art(`A circle of radius ${rLabel} with a ${deg} degree sector shaded`, b, caption);
 }
 
 /** A tangent line meets the radius at a right angle. */
@@ -154,6 +157,140 @@ function tangentLine(): SlideArt {
 }
 
 
+/** Draw something more on top of a finished figure. */
+const over = (a: SlideArt, extra: string): SlideArt => ({ ...a, svg: a.svg.replace('</svg>', `${extra}</svg>`) });
+
+/** An angle label inside a narrow right triangle, set low enough to clear the hypotenuse. */
+const narrowAngle = (label: string, deg: number): string =>
+  path(arcPath(70, 210, 44, 0, deg), ROSE, 2.4) + text(120, 205, label, { size: 14, fill: ROSE, anchor: 'start' });
+
+/** A sample speaks for its population; random assignment makes two fair groups. */
+function studyDesigns(): SlideArt {
+  let b = text(200, 22, 'Two kinds of random', { size: 13, fill: VIO });
+  const picked = [1, 4, 6, 11, 13];
+  b += text(14, 52, 'Random sample', { size: 14, fill: SKY, anchor: 'start' });
+  b += rect(14, 62, 138, 66, INK, 'none', 1.6, 8);
+  for (let i = 0; i < 15; i++) b += dot(31 + (i % 5) * 26, 77 + Math.floor(i / 5) * 18, 6, picked.includes(i) ? SKY : `${INK}`).replace('fill="currentColor"', 'fill="currentColor" opacity="0.35"');
+  b += arrow(160, 95, 192, 95, INK, 2.2);
+  b += rect(200, 76, 80, 38, SKY, `${SKY}1c`, 2, 8);
+  for (let i = 0; i < 5; i++) b += dot(212 + i * 14, 95, 5.5, SKY);
+  b += text(290, 90, 'speaks for', { size: 13, fill: SKY, anchor: 'start' }) + text(290, 107, 'that group', { size: 13, fill: SKY, anchor: 'start' });
+  b += line(14, 144, 386, 144, INK, 1.2, undefined, 0.3);
+  b += text(14, 168, 'Random assignment', { size: 14, fill: EMR, anchor: 'start' });
+  b += rect(14, 178, 138, 58, INK, 'none', 1.6, 8);
+  for (let i = 0; i < 10; i++) b += dot(31 + (i % 5) * 26, 197 + Math.floor(i / 5) * 20, 6, [0, 3, 4, 6, 7].includes(i) ? EMR : AMB);
+  b += arrow(160, 200, 192, 190, INK, 2.2) + arrow(160, 214, 192, 224, INK, 2.2);
+  b += rect(200, 172, 80, 32, EMR, `${EMR}1c`, 2, 8) + rect(200, 210, 80, 32, AMB, `${AMB}1c`, 2, 8);
+  for (let i = 0; i < 5; i++) b += dot(212 + i * 14, 188, 5.5, EMR) + dot(212 + i * 14, 226, 5.5, AMB);
+  b += text(290, 192, 'treated', { size: 13, fill: EMR, anchor: 'start' }) + text(290, 231, 'not treated', { size: 13, fill: AMB, anchor: 'start' });
+  return art('Top: five people picked at random from a group speak for that group. Bottom: a group split at random into two equal teams, one that gets the treatment and one that does not', b, 'Sampling lets you generalize. Assignment lets you say cause.');
+}
+
+/** Eight marbles in a bag: five red, three blue. */
+function marbleBag(): SlideArt {
+  let b = text(W / 2, 22, '5 of the 8 marbles are red', { size: 13, fill: VIO });
+  b += path('M 120 60 Q 60 130 78 200 Q 84 232 130 232 L 270 232 Q 316 232 322 200 Q 340 130 280 60', INK, 2.4) + line(112, 60, 288, 60, INK, 2.4);
+  const at8: [number, number, string][] = [[116, 196, ROSE], [172, 200, SKY], [228, 200, ROSE], [284, 196, ROSE], [130, 144, SKY], [186, 148, ROSE], [242, 146, SKY], [200, 96, ROSE]];
+  for (const [x, y, c] of at8) b += fades(circle(x, y, 22, c, `${c}66`, 2.6), 0.2);
+  return art('A bag holding eight marbles, five red and three blue', b, 'P(red) = 5/8.');
+}
+
+/** Height and base inside the rectangle that the triangle half fills. */
+function halfBox(): SlideArt {
+  const x0 = 65, y0 = 74, u = 22.5, w = 12 * u, h = 5 * u, px = x0 + 4 * u;
+  let b = text(W / 2, 26, 'A triangle is half of its box', { size: 13, fill: VIO });
+  b += rect(x0, y0, w, h, INK, 'none', 1.8, 2).replace('stroke-width', 'stroke-dasharray="6 5" stroke-width');
+  b += fades(polygon([[x0, y0 + h], [x0 + w, y0 + h], [px, y0]], AMB, `${AMB}30`, 2.8), 0.15);
+  b += line(px, y0, px, y0 + h, EMR, 2.4, '5 5') + rightMark(px, y0 + h, 0, 90, 12);
+  b += text(px + 10, y0 + h / 2 + 14, 'height 5', { size: 14, fill: EMR, anchor: 'start' });
+  b += text(x0 + w / 2, y0 + h + 24, 'base 12', { size: 14, fill: AMB }) + text(x0 + w, y0 - 9, 'box: 12 × 5 = 60', { size: 13, anchor: 'end' });
+  return art('A triangle with base 12 and height 5 inside a dashed 12 by 5 rectangle, with the height meeting the base at a right angle', b, 'Half of 12 × 5 is 30.');
+}
+
+/** A 1 × 1 square beside a 2 × 2 square made of four of them. */
+function doubled(): SlideArt {
+  const u = 62;
+  let b = text(W / 2, 26, 'Twice the side, four times the area', { size: 13, fill: VIO });
+  b += rect(58, 134, u, u, SKY, `${SKY}33`, 2.6, 3) + text(58 + u / 2, 134 + u / 2 + 5, '1', { size: 16, fill: SKY });
+  b += text(58 + u / 2, 134 + u + 24, 'side 1', { size: 14 }) + arrow(144, 150, 186, 150, INK, 2.4) + text(165, 138, '× 2', { size: 14 });
+  for (let i = 0; i < 4; i++) {
+    const x = 210 + (i % 2) * u, y = 72 + Math.floor(i / 2) * u;
+    b += fades(rect(x, y, u, u, AMB, `${AMB}33`, 2.6, 3), 0.1 * i) + text(x + u / 2, y + u / 2 + 5, '1', { size: 16, fill: AMB });
+  }
+  b += text(210 + u, 134 + u + 24, 'side 2', { size: 14 });
+  return art('A square of side 1 beside a square of side 2 that is made of four of the small squares', b, 'Scaling lengths by 2 scales area by 2² = 4.');
+}
+
+/** Nine copies of an area of 5. */
+function nineCopies(): SlideArt {
+  const u = 52, x0 = 158, y0 = 52;
+  let b = text(W / 2, 26, 'Scale by 3: nine copies fit', { size: 13, fill: VIO });
+  b += rect(46, y0 + u, u, u, SKY, `${SKY}33`, 2.6, 3) + text(46 + u / 2, y0 + 1.5 * u + 6, '5', { size: 17, fill: SKY }) + text(46 + u / 2, y0 + 2 * u + 22, 'area 5', { size: 13, fill: SKY });
+  b += arrow(110, y0 + 1.5 * u, 146, y0 + 1.5 * u, INK, 2.4) + text(128, y0 + 1.5 * u - 11, '× 3', { size: 14 });
+  for (let i = 0; i < 9; i++) {
+    const x = x0 + (i % 3) * u, y = y0 + Math.floor(i / 3) * u;
+    b += rect(x, y, u, u, AMB, `${AMB}2c`, 2.4, 3) + text(x + u / 2, y + u / 2 + 6, '5', { size: 17, fill: AMB });
+  }
+  b += text(x0 + 1.5 * u, y0 + 3 * u + 24, '3 across', { size: 13 }) + text(x0 + 3 * u + 10, y0 + 1.5 * u + 5, '3 down', { size: 13, anchor: 'start' });
+  return art('A small square of area 5 beside a large square made of nine copies of it, three across and three down', b, 'Nine copies of 5 make 45.');
+}
+
+/** A 4 by 3 by 5 box, stacked from five layers. */
+function layeredBox(): SlideArt {
+  const x = 124, yB = 214, u = 28, w = 4 * u, dx = 42, dy = -25, h = 5 * 26;
+  let b = text(W / 2, 22, 'Five layers of 12 cubes', { size: 13, fill: VIO });
+  const y = yB - h;
+  b += polygon([[x, y], [x + dx, y + dy], [x + w + dx, y + dy], [x + w, y]], SKY, `${SKY}2a`, 2.2);
+  b += polygon([[x + w, y], [x + w + dx, y + dy], [x + w + dx, yB + dy], [x + w, yB]], EMR, `${EMR}22`, 2.2);
+  b += rect(x, y, w, h, AMB, `${AMB}22`, 2.4, 1);
+  b += rect(x, yB - 26, w, 26, ROSE, `${ROSE}44`, 2.4, 1) + polygon([[x + w, yB - 26], [x + w + dx, yB - 26 + dy], [x + w + dx, yB + dy], [x + w, yB]], ROSE, `${ROSE}33`, 2.4);
+  for (let i = 1; i < 5; i++) b += line(x, yB - i * 26, x + w, yB - i * 26, AMB, 1.6) + line(x + w, yB - i * 26, x + w + dx, yB - i * 26 + dy, EMR, 1.6);
+  b += text(x + w / 2, yB + 20, '4', { size: 15, fill: AMB }) + text(x + w + dx / 2 + 10, yB + 6, '3', { size: 15, fill: EMR }) + text(x + w + dx + 12, y + dy + h / 2 + 5, '5 high', { size: 15, fill: EMR, anchor: 'start' });
+  b += text(x - 10, yB - 16, 'one layer', { size: 13, fill: ROSE, anchor: 'end' }) + text(x - 10, yB, '4 × 3 = 12', { size: 13, fill: ROSE, anchor: 'end' });
+  return art('A box 4 long, 3 deep and 5 high cut into five equal layers, with the bottom layer of 12 highlighted', b, 'Five layers of 12 make 60, so V = 12 × 5.');
+}
+
+/** A cylinder, on its own or with the cone that fits inside it. */
+function cylinderArt(r: string, h: string, cone: boolean, title: string, caption: string): SlideArt {
+  // drawn to scale: 3 by 10 is a tall can, 3 by 4 is a wide one
+  const cx = 180, rx = cone ? 84 : 42, ry = rx / 4, yB = 212, yT = yB - (cone ? 112 : 140);
+  let b = text(W / 2, 24, title, { size: 13, fill: VIO });
+  b += path(`M ${cx - rx} ${yT} L ${cx - rx} ${yB} A ${rx} ${ry} 0 0 0 ${cx + rx} ${yB} L ${cx + rx} ${yT}`, SKY, 2.4, cone ? 'none' : `${SKY}1e`);
+  b += path(`M ${cx - rx} ${yB} A ${rx} ${ry} 0 0 1 ${cx + rx} ${yB}`, SKY, 1.8, 'none', '5 5');
+  if (cone) b += fades(path(`M ${cx - rx} ${yB} L ${cx} ${yT} L ${cx + rx} ${yB} A ${rx} ${ry} 0 0 1 ${cx - rx} ${yB} Z`, AMB, 2.8, `${AMB}40`), 0.2);
+  b += `<ellipse cx="${cx}" cy="${yT}" rx="${rx}" ry="${ry}" fill="${cone ? 'none' : `${SKY}2a`}" stroke="${SKY}" stroke-width="2.4"/>`;
+  if (cone) b += line(cx, yB, cx + rx, yB, ROSE, 2.6) + dot(cx, yB, 3.5, ROSE) + text(cx + rx / 2 - 12, yB - 25, r, { size: 14, fill: ROSE });
+  else b += line(cx, yT, cx - rx, yT, ROSE, 2.6) + dot(cx, yT, 3.5, ROSE) + text(cx - rx - 14, yT + 5, r, { size: 14, fill: ROSE, anchor: 'end' });
+  b += arrow(cx + rx + 18, yT + 6, cx + rx + 18, yB, EMR, 2) + arrow(cx + rx + 18, yB - 6, cx + rx + 18, yT, EMR, 2) + text(cx + rx + 28, (yT + yB) / 2 + 5, h, { size: 14, fill: EMR, anchor: 'start' });
+  return art(cone ? `A cone inside the cylinder with the same base and height, ${r} and ${h}` : `A cylinder with ${r} and ${h}`, b, caption);
+}
+
+/** The right triangle inside every circle equation. */
+function circleLegs(): SlideArt {
+  const cx = 186, cy = 144, r = 92, [px, py] = at(cx, cy, 42, r);
+  let b = text(W / 2, 22, 'The radius is a hypotenuse', { size: 13, fill: VIO });
+  b += circle(cx, cy, r, AMB, `${AMB}10`, 2.6);
+  b += line(cx, cy, px, cy, SKY, 2.8) + line(px, cy, px, py, EMR, 2.8) + line(cx, cy, px, py, ROSE, 3) + rightMark(px, cy, 180, 90, 10);
+  b += dot(cx, cy, 5, INK) + dot(px, py, 5, INK);
+  b += text(cx - 6, cy + 20, 'center (h, k)', { size: 13, anchor: 'end' }) + text(px + 10, py - 5, '(x, y)', { size: 13, anchor: 'start' });
+  b += text((cx + px) / 2, cy + 20, 'x − h', { size: 13, fill: SKY }) + text(cx + r + 10, (cy + py) / 2 + 6, 'y − k', { size: 13, fill: EMR, anchor: 'start' }) + line(cx + r + 7, (cy + py) / 2 + 2, px + 5, (cy + py) / 2 + 2, EMR, 1.4);
+  b += text((cx + px) / 2 - 8, (cy + py) / 2 - 7, 'r', { size: 16, fill: ROSE, anchor: 'end' });
+  return art('A circle with a right triangle inside: its legs are x − h and y − k and its hypotenuse is the radius r', b, '(x − h)² + (y − k)² = r² is Pythagoras on this triangle.');
+}
+
+/** A circle of radius 1 with the 60° arc and the half-turn arc marked. */
+function radianArc(): SlideArt {
+  const cx = 196, cy = 142, r = 88, [px, py] = at(cx, cy, 60, r);
+  let b = text(W / 2, 22, 'Angle = length of arc when r = 1', { size: 13, fill: VIO });
+  b += circle(cx, cy, r, INK, 'none', 1.6, '4 5') + line(cx - r, cy, cx + r, cy, INK, 2);
+  b += path(arcPath(cx, cy, r, 60, 180), SKY, 3.4) + path(arcPath(cx, cy, r, 0, 60), ROSE, 5);
+  b += line(cx, cy, px, py, AMB, 2.8) + path(arcPath(cx, cy, 24, 0, 60), ROSE, 2.2) + dot(cx, cy, 4, INK);
+  b += text(cx + 28, cy - 16, '60°', { size: 14, fill: ROSE, anchor: 'start' }) + text(cx + r + 6, cy - 50, 'arc π/3', { size: 14, fill: ROSE, anchor: 'start' });
+  b += text(cx - r * 0.75 - 10, cy - r * 0.75, 'half way: π', { size: 14, fill: SKY, anchor: 'end' });
+  b += text(cx + r / 2, cy + 20, 'radius 1', { size: 13 });
+  return art('A circle of radius 1: the arc for 60 degrees has length pi over 3, and the whole top half of the circle has length pi', b, 'Three 60° arcs make the half turn: 3 × π/3 = π.');
+}
+
 export const SAT_SLIDES_U13_18: SlideBank = {
   // ---------------- SAT-13 — One-variable data ----------------
   'SAT-13': [
@@ -168,7 +305,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'Mean and median',
       body: 'The MEAN adds everything and divides by how many there are. The MEDIAN is the middle value once the data are SORTED. With an even count, average the two middle values.',
       formula: { tex: '\\bar{x} = \\frac{\\text{sum of values}}{n}', note: 'The mean shares the total out equally.', parts: [{ sym: '\\bar{x}', means: 'the mean, often read as "x-bar"', tone: 'accent' }, { sym: 'n', means: 'how many values there are', tone: 'ok' }] },
-      art: sortedRow([3, 7, 8, 10, 22], { middle: 2, label: 'median 8', title: 'Sorted: the middle one wins', caption: 'Five values, so the third is the median.' }),
+      art: sortedRow([3, 7, 8, 10, 22], { middle: 2, label: 'middle', title: 'Sorted, the median is 8', caption: 'Five values, so the third is the median.' }),
       why: 'Picture the mean as sharing: pool every value into one pile and deal it out evenly, so each of the n values gets the same amount. The median ignores size and only counts places, so half the data must sit below it and half above. Sorting is what makes "middle place" mean "middle size".',
     },
     {
@@ -187,13 +324,13 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'concept',
       head: 'Skew: which way the tail runs',
       body: 'When a few values stretch far to the right, the data are skewed right. The long tail pulls the mean above the median. A tail to the left pulls the mean below it.',
-      art: histogram(['0–10', '10–20', '20–30', '30–40', '40–50', '50–60'], [9, 7, 4, 2, 1, 1], { title: 'Skewed right', yLabel: 'count', caption: 'The tail on the right pulls the mean past the median.' }),
+      art: over(histogram(['0–10', '10–20', '20–30', '30–40', '40–50', '50–60'], [9, 7, 4, 2, 1, 1], { title: 'Skewed right', yLabel: 'count', caption: 'The tail on the right pulls the mean past the median.' }), arrow(236, 96, 366, 96, ROSE, 2.4) + text(301, 84, 'long tail to the right', { size: 13, fill: ROSE })),
       why: 'The median is set by counting, so the few far-right values only count as "above the middle", no matter how far out they are. The mean feels their distance, because big numbers add big amounts to the sum. So a right tail raises the mean past the median, and a left tail drops it below.',
     },
     {
       kind: 'concept',
       head: 'Standard deviation measures spread',
-      body: 'Standard deviation is roughly the typical distance from the mean. Tightly bunched data have a small one; spread-out data have a large one. On the SAT you compare them by eye. The RANGE, largest minus smallest, is a simpler measure of spread.',
+      body: 'Standard deviation is roughly the typical distance from the mean. Bunched data have a small one; spread-out data have a large one. On the test you compare them by eye. The RANGE is simpler: largest minus smallest.',
       art: spreadRows(),
       why: 'Set A (48, 50, 52) and Set B (20, 50, 80) both have mean 50. Every A value is within 2 of 50, but the B values are 30 away at the ends. Larger typical distance from the mean means a larger standard deviation, so B wins. You only need to judge which set sits farther from its mean.',
     },
@@ -246,7 +383,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'An even count: 4, 9, 1, 7, 12, 6',
       body: 'Find the median of this list of six numbers. It is not sorted yet.',
-      art: sortedRow([1, 4, 6, 7, 9, 12], { middle: [2, 3], label: 'median (6 + 7) ÷ 2 = 6.5', title: 'Two middles: average them', caption: 'With an even count the median may not be in the list.' }),
+      art: sortedRow([1, 4, 6, 7, 9, 12], { middle: [2, 3], label: 'average: 6.5', title: 'Two middles: average them', caption: 'With an even count the median may not be in the list.' }),
       steps: { steps: [
         { tex: '1,\\ 4,\\ 6,\\ 7,\\ 9,\\ 12', text: 'Sort from smallest to largest first. The median is the middle by position, so the order must be right before you count places.' },
         { tex: '6 \\text{ values} \\Rightarrow \\text{3rd and 4th}', text: 'Six values have no single middle. Three sit on the left and three on the right, so the two in the center are the 3rd and 4th.' },
@@ -256,7 +393,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Picture it first: household incomes',
-      body: 'Household incomes, in thousands of dollars, have the box plot below. Is the mean above or below the median? Sketch before calculating.',
+      body: 'This box plot shows household incomes in thousands of dollars. Is the mean above or below the median? You can tell from the shape, with no calculating.',
       art: boxPlot([20, 35, 45, 70, 150], 0, 160, { title: 'A long whisker to the right', step: 20, caption: 'In thousands of dollars. The median is 45; the mean is higher.' }),
       steps: { steps: [
         { tex: '\\text{median} = 45', text: 'The line inside the box is the median. Half of households earn less than 45 thousand and half earn more.' },
@@ -298,7 +435,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'summary',
       head: 'One-variable data, wrapped up',
       body: 'Mean is sum over count; median is the middle of the sorted list. Outliers and skew drag the mean toward the tail. Standard deviation is spread from the mean. For new means, work with sums.',
-      table: { head: ['Change', 'Mean', 'Median'], rows: [['add a big outlier', 'rises a lot', 'barely moves'], ['right skew', 'above median', '—'], ['left skew', 'below median', '—']] },
+      table: { head: ['Change', 'Mean', 'Median'], rows: [['add a big outlier', 'rises a lot', 'barely moves'], ['right skew', 'above the median', 'below the mean'], ['left skew', 'below the median', 'above the mean']] },
     },
   ],
 
@@ -308,12 +445,19 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'objective',
       head: 'A line through a cloud of points',
       body: 'A scatterplot shows two measurements for each item. The line of best fit, y = 2.5x + 10, summarizes the trend and makes predictions. You will also read two-way tables and judge what a survey can prove.',
-      art: lineGraph([{ m: 2.5, b: 10, label: 'y = 2.5x + 10', color: SKY }], { range: { x: [0, 10], y: [0, 40] }, points: [{ x: 1, y: 14 }, { x: 2, y: 13 }, { x: 3, y: 19 }, { x: 4, y: 18 }, { x: 5, y: 24 }, { x: 6, y: 23 }, { x: 7, y: 29 }, { x: 8, y: 28 }, { x: 9, y: 34 }], title: 'The trend, in one line', caption: 'Points scatter above and below the line of best fit.' }),
+      art: graph({ x: [0, 10], y: [0, 40] }, {
+        title: 'The trend, in one line', caption: 'Points scatter above and below the line of best fit.',
+        alt: 'Nine points scattered closely around the rising line y = 2.5x + 10',
+        xt: [2, 4, 6, 8, 10], yt: [10, 20, 30, 40],
+        curves: [{ f: (x) => 2.5 * x + 10, c: SKY }],
+        pts: [[1, 14], [2, 13], [3, 19], [4, 18], [5, 24], [6, 23], [7, 29], [8, 28], [9, 34]].map(([x, y]) => ({ x, y, c: EMR })),
+        labels: [{ x: 6, y: 33, s: 'y = 2.5x + 10', c: SKY, a: 'end' }],
+      }),
     },
     {
       kind: 'concept',
       head: 'Predict with the line, read its slope',
-      body: 'To predict, plug x into the line of best fit. The slope is the PREDICTED change in y for each 1-unit increase in x — a prediction, not a promise about any single point. A RESIDUAL is how far a point is from the line: actual y minus predicted y.',
+      body: 'To predict, plug x into the line of best fit. The slope is the PREDICTED change in y for each 1-unit increase in x. A RESIDUAL is how far a point is from the line: actual y minus predicted y.',
       formula: { tex: '\\hat{y} = mx + b', note: 'The hat means predicted, not measured.', parts: [{ sym: 'm', means: 'predicted change in y for each 1 in x', tone: 'accent' }, { sym: 'b', means: 'predicted y when x is zero', tone: 'ok' }] },
       why: 'The line is drawn to run through the middle of the cloud, not through every dot, so real points land above and below it. Slope is rise over run, so a slope of 2.5 means that moving 1 step right moves the line 2.5 up. That is a trend for the whole group, not a rule for one point.',
     },
@@ -334,8 +478,8 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'concept',
       head: 'What a study can justify',
-      body: 'A RANDOM SAMPLE lets you generalize to the population it came from — and only that one. Only RANDOM ASSIGNMENT to groups lets you say one thing CAUSES another.',
-      art: flow([{ label: 'Random sample → generalize', color: SKY }, { label: 'to that population only', color: AMB }, { label: 'Random assignment → cause', color: EMR }], { title: 'What each design earns you', horizontal: false, caption: 'Sampling earns generalization; assignment earns cause.' }),
+      body: 'A RANDOM SAMPLE lets you generalize to the group it was picked from, and only that one. RANDOM ASSIGNMENT splits people into groups by chance, and only that lets you say one thing CAUSES another.',
+      art: studyDesigns(),
       why: 'A random sample gives every member of the population an equal chance of being picked, so the sample looks like the group it came from. Random assignment shuffles who gets which treatment, so other differences (age, health, effort) spread evenly across the groups. Then only the treatment can explain a difference in results.',
     },
     {
@@ -345,13 +489,14 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       steps: { steps: [
         { tex: '\\hat{y} = 2.5(8) + 10', text: 'Substitute 8 for x. The line of best fit gives the predicted y for any x, so putting the x-value in is how you make a prediction.' },
         { tex: '2.5(8) = 20', text: 'Multiply first, before adding. Order of operations says multiplication comes before addition, and the slope 2.5 is multiplying x.' },
-        { tex: '20 + 10 = 30', text: 'Add the intercept 10, the predicted y when x is 0. The answer is a prediction, so real data at x = 8 may differ a little, like the dot at 28 on the graph. Its residual is actual minus predicted, 28 − 30 = −2.' },
+        { tex: '20 + 10 = 30', text: 'Add the intercept 10, the predicted y when x is 0. The answer is a prediction, so real data may differ a little. If the actual y at x = 8 is 28, its residual is actual minus predicted: 28 − 30 = −2.' },
       ], answer: '\\hat{y} = 30' },
     },
     {
       kind: 'example',
       head: 'A conditional: P(sport | junior)',
-      body: 'A student is chosen from the juniors in the table. What is the probability the student plays a sport?',
+      body: 'Read P(sport | junior) as "the probability of a sport, given a junior." A student is chosen from the juniors in the table. What is the probability the student plays a sport?',
+      table: { head: ['', 'Sport', 'No sport', 'Total'], rows: [['Juniors', '24', '36', '60'], ['Seniors', '56', '84', '140'], ['Total', '80', '120', '200']], mark: 0, note: 'Given junior: stay in the top row.' },
       steps: { steps: [
         { tex: '\\text{total} = 60', text: 'The words "given junior" mean the student is already known to be a junior. So the whole group is the junior row, 60 students, not all 200.' },
         { tex: '\\text{favorable} = 24', text: 'Favorable means juniors who play a sport. Read the Sport column in the junior row: 24 students.' },
@@ -361,7 +506,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: shrink the table',
-      body: 'Same question as before, with a different method: cross out everything the "given" rules out, so the leftover table is your whole world.',
+      body: 'Find P(sport | junior) with a different method: cross out everything the "given" rules out, so the leftover table is your whole world.',
       table: { head: ['', 'Sport', 'No sport', 'Total'], rows: [['Juniors', '24', '36', '60'], ['(seniors crossed out)', '—', '—', '—']], mark: 0, note: 'The given shrinks the world to one row.' },
       steps: { steps: [
         { tex: '\\text{cross out seniors}', text: 'The given says junior, so seniors are impossible. Crossing out their row removes outcomes that cannot happen from the count.' },
@@ -373,10 +518,10 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a bag of marbles',
       body: 'A bag has 5 red and 3 blue marbles. What is the probability that one marble drawn at random is red?',
-      art: pie([{ label: '5 red', part: 5, color: ROSE }, { label: '3 blue', part: 3, color: SKY }], { title: '5 of 8 slices are red', caption: 'P(red) = 5/8.' }),
+      art: marbleBag(),
       steps: { steps: [
-        { tex: '5 + 3 = 8', text: 'Count all the marbles to get the total. Each marble is equally likely to be drawn, so each one is an equal slice of the whole chance.' },
-        { tex: '\\text{favorable} = 5', text: 'Favorable means red, and there are 5 red marbles. Those are the slices that count as a win.' },
+        { tex: '5 + 3 = 8', text: 'Count all the marbles to get the total. Each marble is equally likely to be drawn, so each one has an equal share of the chance.' },
+        { tex: '\\text{favorable} = 5', text: 'Favorable means red, and there are 5 red marbles. Those are the outcomes the question asks about.' },
         { tex: '\\frac{5}{8} = 0.625', text: 'Favorable over total gives 5/8. It is between 0 and 1, as every probability must be, and more than half because red is the larger group.' },
       ], answer: '\\tfrac58' },
     },
@@ -417,7 +562,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'trap',
       head: 'The "given" sets the denominator',
-      body: 'P(sport | junior) and P(junior | sport) sound alike but use different totals. The first divides by the 60 juniors; the second by the 80 athletes.',
+      body: 'P(sport | junior) means "sport, given junior." It divides by the 60 juniors. P(junior | sport) means "junior, given sport." It divides by the 80 athletes. Same 24 students, different totals.',
       compare: {
         cols: [
           { title: 'Given junior', tex: '\\frac{24}{60} = 0.4', lines: ['Out of all juniors'], tone: 'accent' },
@@ -429,7 +574,8 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'challenge',
       head: 'Extra credit: P(junior | sport)',
-      body: 'Using the same table, a student is chosen from those who play a sport. What is the probability the student is a junior?',
+      body: 'Find P(junior | sport). A student is chosen from those who play a sport. What is the probability the student is a junior?',
+      table: { head: ['', 'Sport', 'No sport', 'Total'], rows: [['Juniors', '24', '36', '60'], ['Seniors', '56', '84', '140'], ['Total', '80', '120', '200']], note: 'Given sport: stay in the Sport column.' },
       steps: { steps: [
         { tex: '\\text{total} = 80', text: 'The words "given sport" make the Sport column the whole group. The total at the bottom of that column is 80 students.' },
         { tex: '\\text{favorable} = 24', text: 'Favorable means juniors who play a sport. That is the junior cell in the Sport column: 24 students.' },
@@ -451,7 +597,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'objective',
       head: 'Every angle is hiding in a rule',
       body: 'A triangle with angles 48° and 67° has a third angle of 65°, because the three always add to 180°. A handful of rules like that answers nearly every angle question. You will learn them and spot which one applies.',
-      art: triangle({ A: '48°', B: '67°', C: '65°', title: 'Three angles, always 180°', caption: '48 + 67 + 65 = 180.' }),
+      art: triangle({ A: '48°', B: '67°', C: '65°', shape: [[110, 208], [290, 208], [232, 72]], title: 'Three angles, always 180°', caption: '48 + 67 + 65 = 180.' }),
     },
     {
       kind: 'concept',
@@ -465,8 +611,8 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'Parallel lines: only two sizes',
       body: 'When a line cuts across two parallel lines, every angle it makes is one of just two sizes. The small ones are equal, the big ones are equal, and one of each adds to 180°.',
       art: parallelCut(),
-      formula: { tex: 'a + b = 180^\\circ', note: 'The acute and obtuse angles are supplementary.', parts: [{ sym: 'a', means: 'the acute size, repeated at every crossing', tone: 'accent' }, { sym: 'b', means: 'the obtuse size, 180° minus a', tone: 'ok' }] },
-      why: 'Parallel lines point in exactly the same direction, so the transversal meets each of them at the same slant. Slide the top crossing straight down onto the bottom one, and the angles land on top of each other, so they are equal. Within one crossing, neighbors share a straight line and add to 180°, giving just two sizes.',
+      formula: { tex: 'a + b = 180^\\circ', note: 'One small angle and one big angle make a straight line.', parts: [{ sym: 'a', means: 'the acute size, repeated at every crossing', tone: 'accent' }, { sym: 'b', means: 'the obtuse size, 180° minus a', tone: 'ok' }] },
+      why: 'Parallel lines point in exactly the same direction, so the crossing line (the transversal) meets each of them at the same slant. Slide the top crossing straight down onto the bottom one, and the angles land on top of each other, so they are equal. Within one crossing, neighbors share a straight line and add to 180°, giving just two sizes.',
     },
     {
       kind: 'concept',
@@ -479,7 +625,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Supplementary: one angle is 115°',
-      body: 'Two angles sit side by side on a straight line, and one of them is 115°. Find the other.',
+      body: 'Two angles sit side by side on a straight line, so they are supplementary: they add to 180°. One of them is 115°. Find the other.',
       steps: { steps: [
         { tex: 'x + 115 = 180', text: 'Angles that make a straight line add to 180°, because a straight line is half of a full 360° turn. Call the unknown angle x.' },
         { tex: 'x = 180 - 115', text: 'Subtract 115 from both sides to get x alone. Doing the same thing to both sides keeps the equation true.' },
@@ -511,7 +657,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: use the straight line',
-      body: 'Same triangle, but pretend you have forgotten the exterior angle theorem. You can rebuild the answer from the two basic rules.',
+      body: 'An exterior angle is 130° and one far interior angle is 55°. Find the other far angle without the exterior angle theorem, using only the two basic rules.',
       steps: { steps: [
         { tex: '180 - 130 = 50', text: 'The exterior angle and the interior angle next to it make a straight line, so they add to 180. The inside neighbor is 50°.' },
         { tex: '55 + x + 50 = 180', text: 'Now use the triangle sum. The three interior angles are 55°, 50° and the unknown x, and they must add to 180°.' },
@@ -533,7 +679,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'Picture it first: an isosceles triangle',
       body: 'An isosceles triangle has a vertex angle of 40°. Find each base angle. Sketch it and label the two equal base angles b.',
-      art: triangle({ A: 'b', B: 'b', C: '40°', shape: [[100, 210], [300, 210], [200, 50]], a: 'equal', b: 'equal', title: 'Equal sides, equal base angles', caption: '2b + 40 = 180, so b = 70°.' }),
+      art: triangle({ A: 'b', B: 'b', C: '40°', shape: [[146, 212], [254, 212], [200, 64]], a: 'equal', b: 'equal', title: 'Equal sides, equal base angles', caption: '2b + 40 = 180, so b = 70°.' }),
       steps: { steps: [
         { text: 'The two equal sides sit opposite the two base angles, so the base angles are equal. Label both of them b.' },
         { tex: 'b + b + 40 = 180', text: 'The angles of a triangle add to 180°. Write that using the two b angles and the 40° vertex angle.' },
@@ -586,7 +732,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'summary',
       head: 'Angles and triangles, wrapped up',
-      body: 'A straight line is 180° and vertical angles are equal. Parallel lines make only two angle sizes that add to 180°. Triangle angles add to 180°, and an exterior angle equals the two far interior angles. Two more: an n-sided polygon splits into n − 2 triangles, and in any triangle the two shorter sides add to more than the longest.',
+      body: 'Vertical angles are equal, and parallel lines make only two angle sizes. An exterior angle equals the two far interior angles. Two extras: an n-sided polygon splits into n − 2 triangles, and the two shorter sides of a triangle add to more than the longest.',
       table: { head: ['Rule', 'Says'], rows: [['straight line', 'adds to 180°'], ['vertical angles', 'equal'], ['triangle', 'adds to 180°'], ['exterior angle', 'sum of the two far angles'], ['n-sided polygon', '(n − 2) × 180°'], ['sides 3, 4, 8', 'no triangle: 3 + 4 < 8']] },
     },
   ],
@@ -597,12 +743,12 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'objective',
       head: 'Double the sides, quadruple the area',
       body: 'A 2 × 2 square holds four 1 × 1 squares, not two. Area and volume grow faster than length when a shape is scaled. You will use the area and volume formulas and scale them correctly.',
-      art: shapeBox('2', '2', { wUnits: 2, hUnits: 2, grid: true, inside: '4', title: 'Twice the side, four times the area', caption: 'Scaling lengths by 2 scales area by 2² = 4.' }),
+      art: doubled(),
     },
     {
       kind: 'concept',
       head: 'Area formulas',
-      body: 'A rectangle is length times width. A triangle is half of base times height, with the height at a right angle to the base. A circle is π r squared.',
+      body: 'A rectangle is length times width. A triangle is half of base times height, with the height at a right angle to the base. A circle is πr².',
       compare: {
         cols: [
           { title: 'Rectangle', tex: 'A = lw', lines: ['length × width'], tone: 'accent' },
@@ -610,16 +756,16 @@ export const SAT_SLIDES_U13_18: SlideBank = {
           { title: 'Circle', tex: 'A = \\pi r^2', lines: ['pi × radius squared'], tone: 'warn' },
         ],
       },
-      art: triHeight('base 12', 'height 5', { inside: 'A = 30', title: 'Height meets the base at a right angle', caption: 'Half of 12 × 5 is 30.' }),
-      why: 'A rectangle is rows of unit squares, l squares per row and w rows. Any triangle fits exactly inside a rectangle of the same base and height, taking up half of it, so its area is half of base times height. A circle uses r squared because area counts squares, which are two lengths multiplied, and π is the fixed ratio that fits the curve.',
+      art: halfBox(),
+      why: 'A rectangle is rows of unit squares: the length says how many are in a row, and the width says how many rows. Any triangle fits exactly inside a rectangle of the same base and height, taking up half of it, so its area is half of base times height. A circle uses r squared because area counts squares, which are two lengths multiplied, and π is the fixed ratio that fits the curve.',
     },
     {
       kind: 'concept',
       head: 'Volume: base area times height',
-      body: 'A prism or cylinder is a stack of identical layers, so its volume is the area of the base times the height. A cone or pyramid is exactly one third of its matching cylinder or prism. A sphere has its own formula, V = (4/3)πr³, so r = 3 gives 36π.',
+      body: 'A prism or cylinder is a stack of identical layers, so its volume is the base area times the height. A cone or pyramid holds exactly one third of that. A sphere is different: V = (4/3)πr³.',
       formula: { tex: 'V = Bh, \\qquad V_{\\text{cone}} = \\tfrac{1}{3}Bh', note: 'Pointed solids hold a third as much.', parts: [{ sym: 'B', means: 'the area of the base layer', tone: 'accent' }, { sym: '\\tfrac{1}{3}', means: 'for a cone or pyramid only', tone: 'ok' }] },
-      art: prism('4', '3', '5', { inside: 'V = 60', layers: 5, title: 'Five layers of 12', caption: 'Base 4 × 3 = 12, stacked 5 high: 60.' }),
-      why: 'Each layer of a prism has the same area B, and stacking h layers of thickness 1 gives B times h units of space. A cone narrows to a point, so its layers shrink as you go up. Exactly three cones of the same base and height fill one matching cylinder, so a cone holds one third.',
+      art: layeredBox(),
+      why: 'Each layer of a prism has the same area B, and stacking h layers of thickness 1 gives B times h units of space. A cone narrows to a point, so its layers shrink as you go up. Exactly three cones of the same base and height fill one matching cylinder, so a cone holds one third. For a sphere of radius 3, r³ is 27, and (4/3) × 27 = 36, so its volume is 36π.',
     },
     {
       kind: 'concept',
@@ -632,9 +778,10 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'A cylinder: r = 3, h = 10',
       body: 'Find the volume of a cylinder with radius 3 and height 10. Think of it as a stack of circles.',
+      art: cylinderArt('r = 3', 'h = 10', false, 'A stack of circles', 'Every layer is a circle of area 9π.'),
       steps: { steps: [
         { tex: 'V = Bh', text: 'A cylinder is a stack of identical layers, so its volume is the base area B times the height h.' },
-        { tex: 'B = \\pi(3)^2 = 9\\pi', text: 'The base is a circle, so use the circle area formula pi r squared. Square the radius first: 3 squared is 9. Leave pi as a symbol so the answer stays exact.' },
+        { tex: 'B = \\pi(3)^2 = 9\\pi', text: 'The base is a circle, so use the circle area formula A = πr². Square the radius first: 3² = 9. Leave π as a symbol so the answer stays exact.' },
         { tex: 'V = 9\\pi \\times 10 = 90\\pi', text: 'Multiply the base area by the height of 10 to stack that many layers. If the choices are numbers, 90 times 3.14 is about 283. This formula is on the reference sheet, so you do not have to memorize it.' },
       ], answer: '90\\pi' },
     },
@@ -663,8 +810,8 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: count the copies',
-      body: 'Same question, answered with a picture. Scale a small square by 3 and see how many copies of it fit inside.',
-      art: shapeBox('3', '3', { wUnits: 3, hUnits: 3, grid: true, inside: '9 copies', title: 'Scale by 3: nine small squares', caption: 'Three across and three down makes nine.' }),
+      body: 'A shape has area 5 and every length is scaled by 3. Find the new area with a picture: draw a small square, scale it by 3, and count how many copies fit.',
+      art: nineCopies(),
       steps: { steps: [
         { text: 'Stretch the shape by 3 in both directions. The new shape is 3 times as wide and 3 times as tall as the original.' },
         { tex: '3 \\times 3 = 9', text: 'Three copies fit across the width and three fit down the height, so 3 times 3, or 9 copies of the original fill the new shape.' },
@@ -686,11 +833,12 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a cone of ice cream',
       body: 'A cone has radius 3 and height 4. Find its volume. Picture the cylinder with the same base and height that it fits inside.',
+      art: cylinderArt('r = 3', 'h = 4', true, 'A cone inside its cylinder', 'The cone fills one third of the cylinder.'),
       table: { head: ['Solid', 'Volume'], rows: [['cylinder, r = 3, h = 4', '36π'], ['cone, same r and h', '⅓ × 36π = 12π']], mark: 1, note: 'A cone always holds a third of its cylinder.' },
       steps: { steps: [
-        { tex: 'B = \\pi(3)^2 = 9\\pi', text: 'Start with the base, a circle of radius 3. Its area is pi times radius squared, which is 9 pi.' },
+        { tex: 'B = \\pi(3)^2 = 9\\pi', text: 'Start with the base, a circle of radius 3. Its area is πr² = 9π.' },
         { tex: 'V_{\\text{cylinder}} = 9\\pi \\times 4 = 36\\pi', text: 'The matching cylinder has volume base times height. This is the easier solid to picture, and the cone sits inside it.' },
-        { tex: 'V_{\\text{cone}} = \\tfrac{1}{3}(36\\pi) = 12\\pi', text: 'A cone holds exactly one third of the matching cylinder, because three cones fill it. Dividing 36 pi by 3 gives 12 pi. Do not use the radius and height without the one third.' },
+        { tex: 'V_{\\text{cone}} = \\tfrac{1}{3}(36\\pi) = 12\\pi', text: 'A cone holds exactly one third of the matching cylinder, because three cones fill it. Dividing 36π by 3 gives 12π. Forgetting the one third gives the cylinder, not the cone.' },
       ], answer: '12\\pi' },
     },
     {
@@ -702,7 +850,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     },
     {
       kind: 'trap',
-      head: 'Doubling sides does not double area',
+      head: 'Doubling lengths does not double volume',
       body: 'Double every length of a cube and its volume becomes 2³ = 8 times as large. Answering "2 times" is the trap the question is built around.',
       compare: {
         cols: [
@@ -752,7 +900,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'Triples you should know',
       body: 'Some right triangles have whole-number sides. Spot one and skip the square roots. Multiples work too: 6-8-10 is just 3-4-5 doubled.',
       table: { head: ['Triple', 'Check'], rows: [['3, 4, 5', '9 + 16 = 25'], ['5, 12, 13', '25 + 144 = 169'], ['8, 15, 17', '64 + 225 = 289'], ['6, 8, 10', '3-4-5 doubled']] },
-      why: 'A triple is a set of whole numbers that happens to satisfy a squared plus b squared equals c squared, so the square root comes out clean. Multiplying every side by the same number scales the whole triangle without changing its shape, so the equation still holds: 36 + 64 = 100. Recognizing a triple replaces a calculation with a lookup.',
+      why: 'A triple is a set of whole numbers that fits a² + b² = c², so the square root comes out clean. Multiplying every side by the same number scales the whole triangle without changing its shape, so the equation still holds: for 6, 8, 10, 36 + 64 = 100. Recognizing a triple replaces a calculation with a lookup.',
     },
     {
       kind: 'concept',
@@ -765,7 +913,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
         ],
       },
       art: rightTriangle({ opp: 'x', adj: 'x', hyp: 'x√2', shape: { opp: 1, adj: 1 }, title: 'Half a square: 45-45-90', caption: 'Equal legs, hypotenuse √2 times as long.' }),
-      why: 'Cut a square along its diagonal: with legs x, Pythagoras gives x squared plus x squared, which is 2x squared, so the diagonal is x times the square root of 2. Cut an equilateral triangle of side 2x down the middle and the short leg is x, the hypotenuse is 2x, and the other leg is x times the square root of 3 by Pythagoras.',
+      why: 'Cut a square of side x along its diagonal. Pythagoras gives x² + x² = 2x², so the diagonal is √(2x²) = x√2. Now cut an equilateral triangle of side 2x down the middle. The short leg is x and the hypotenuse is 2x, so the other leg is √(4x² − x²) = x√3.',
     },
     {
       kind: 'concept',
@@ -789,11 +937,11 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: spot the triple',
-      body: 'Same triangle, no squaring. Look for a famous triple hiding in the numbers 9 and 12.',
+      body: 'A right triangle has legs 9 and 12. Find the hypotenuse with no squaring. Look for a famous triple hiding in the numbers 9 and 12.',
       table: { head: ['', 'Leg', 'Leg', 'Hyp'], rows: [['3-4-5', '3', '4', '5'], ['× 3', '9', '12', '15']], mark: 1, note: 'Scale the whole triple together.' },
       steps: { steps: [
         { tex: '9 \\div 3 = 3,\\quad 12 \\div 3 = 4', text: 'Divide both legs by their common factor 3. This shrinks the triangle to a smaller one with the same shape.' },
-        { tex: '3,\\ 4,\\ 5', text: 'The reduced legs 3 and 4 are the famous 3-4-5 right triangle, whose hypotenuse is 5. You verified it before: 9 plus 16 equals 25.' },
+        { tex: '3,\\ 4,\\ 5', text: 'The reduced legs 3 and 4 are the famous 3-4-5 right triangle, whose hypotenuse is 5. Check: 9 + 16 = 25.' },
         { tex: '5 \\times 3 = 15', text: 'Scale back up. Multiplying every side of a triple by the same number keeps it a right triangle, so the hypotenuse is 5 times 3. This saves time on test day.' },
       ], answer: 'c = 15' },
     },
@@ -812,7 +960,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'A 30-60-90 with hypotenuse 10',
       body: 'A 30-60-90 triangle has a hypotenuse of 10. Find the short leg and the long leg. The sides are in the ratio x, x√3, 2x.',
-      art: rightTriangle({ opp: '5', adj: '5√3', hyp: '10', angle: '30°', shape: { opp: 1, adj: 1.732 }, title: 'Short leg 5, long leg 5√3', caption: 'The short leg sits across from the 30° angle.' }),
+      art: over(rightTriangle({ opp: '5', adj: '5√3', hyp: '10', shape: { opp: 1, adj: 1.732 }, title: 'Short leg 5, long leg 5√3', caption: 'The short leg sits across from the 30° angle.' }), narrowAngle('30°', 30)),
       steps: { steps: [
         { tex: '2x = 10', text: 'In a 30-60-90 triangle the hypotenuse is twice the short leg. Call the short leg x, so the hypotenuse is 2x, and here it is 10.' },
         { tex: 'x = 5', text: 'Divide both sides by 2. The short leg is 5, and it sits across from the smallest angle, 30°.' },
@@ -825,7 +973,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'A sine: opposite 8, hypotenuse 17',
       body: 'A right triangle has an angle θ with opposite side 8 and hypotenuse 17. Find sin θ, and the other trig ratios if you can.',
       formula: { tex: '\\sin\\theta = \\frac{8}{17}', note: 'Opposite over hypotenuse.', parts: [{ sym: '8', means: 'the side opposite the angle', tone: 'accent' }, { sym: '17', means: 'the hypotenuse', tone: 'ok' }] },
-      art: rightTriangle({ opp: '8', adj: '15', hyp: '17', angle: 'θ', shape: { opp: 8, adj: 15 }, title: 'The 8-15-17 triangle', caption: 'sin θ = 8/17, cos θ = 15/17, tan θ = 8/15.' }),
+      art: over(rightTriangle({ opp: '8', adj: '15', hyp: '17', shape: { opp: 8, adj: 15 }, title: 'The 8-15-17 triangle', caption: 'sin θ = 8/17, cos θ = 15/17, tan θ = 8/15.' }), narrowAngle('θ', 28)),
       steps: { steps: [
         { tex: '\\sin\\theta = \\frac{\\text{opp}}{\\text{hyp}}', text: 'SOH says sine is opposite over hypotenuse. This ratio is the same for every right triangle with this angle.' },
         { tex: '\\sin\\theta = \\frac{8}{17}', text: 'Put in the two sides we were given. The 8 is across from the angle and the 17 is the longest side. Sine needs no third side.' },
@@ -868,6 +1016,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'challenge',
       head: 'Extra credit: a ladder against a wall',
       body: 'A 13-foot ladder leans on a wall with its foot 5 feet from the wall. How high up the wall does it reach? Picture the right triangle: the ladder is the hypotenuse.',
+      art: rightTriangle({ opp: 'wall: h', adj: 'ground: 5 ft', hyp: '13 ft', shape: { opp: 12, adj: 5 }, title: 'The ladder is the hypotenuse', caption: 'The wall and the ground meet at a right angle.' }),
       steps: { steps: [
         { text: 'The wall is vertical and the ground is horizontal, so they meet at a right angle. The ladder, the wall and the ground form a right triangle, and the ladder is the hypotenuse because it faces the right angle.' },
         { tex: 'h^2 + 5^2 = 13^2', text: 'Use the Pythagorean theorem with the unknown height h and the 5-foot distance as the legs, and the 13-foot ladder alone on the right.' },
@@ -895,15 +1044,16 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'concept',
       head: 'Standard form of a circle',
       body: 'Every point on the circle is exactly r away from the center (h, k). Pythagoras turns that distance into an equation. The right side is r SQUARED.',
+      art: circleLegs(),
       formula: { tex: '(x - h)^2 + (y - k)^2 = r^2', note: 'Center (h, k), radius r.', parts: [{ sym: '(h,\\,k)', means: 'the center — flip both signs you see', tone: 'accent' }, { sym: 'r^2', means: 'the radius squared, so take its root', tone: 'ok' }] },
-      why: 'For a point (x, y) on the circle, the horizontal gap from the center is x − h and the vertical gap is y − k. Those are the legs of a right triangle whose hypotenuse is the radius, so Pythagoras gives (x − h) squared plus (y − k) squared equals r squared. The sign flips because x − 2 is zero at x = 2, so the center is at +2.',
+      why: 'For a point (x, y) on the circle, the horizontal gap from the center is x − h and the vertical gap is y − k. Those are the legs of a right triangle whose hypotenuse is the radius, so Pythagoras gives (x − h)² + (y − k)² = r². The sign flips because x − 2 is zero at x = 2, so the center is at +2.',
     },
     {
       kind: 'concept',
       head: 'Arcs and sectors are fractions of the circle',
       body: 'A 60° angle is 60/360 = 1/6 of the full turn. So its arc is 1/6 of the circumference and its sector is 1/6 of the area.',
       formula: { tex: '\\text{arc} = \\frac{\\theta}{360} \\cdot 2\\pi r, \\quad \\text{sector} = \\frac{\\theta}{360} \\cdot \\pi r^2', note: 'The same fraction, applied to two different wholes.', parts: [{ sym: '\\theta/360', means: 'what fraction of the circle the angle takes', tone: 'accent' }, { sym: '2\\pi r', means: 'the full circumference, for an arc', tone: 'ok' }] },
-      art: sector(60, 'arc 3π', 'A 60° slice is 1/6 of the circle', 'The arc is 1/6 of the 18π circumference: 3π.'),
+      art: sector(60, '9', 'arc 3π', 'A 60° slice is 1/6 of the circle', 'The arc is 1/6 of the 18π circumference: 3π.'),
       why: 'A full turn is 360°, so an angle of θ degrees cuts off θ out of 360 equal pieces of the circle. Each piece takes the same share of the edge and of the inside. So the arc is that fraction of the circumference and the sector is that fraction of the area.',
     },
     {
@@ -911,7 +1061,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       head: 'Radians: 180° is π',
       body: 'Radians measure an angle by arc length on a circle of radius 1. Half a turn, 180°, is π radians. So 60° is π/3 and 90° is π/2.',
       formula: { tex: '180^\\circ = \\pi \\text{ rad}', note: 'Multiply by π/180 to go from degrees to radians.', parts: [{ sym: '\\pi', means: 'half a turn, in radians', tone: 'accent' }, { sym: '\\pi/180', means: 'the conversion factor from degrees', tone: 'ok' }] },
-      art: unitCircle(60, { label: 'π/3', caption: 'A 60° turn on a unit circle sweeps an arc of length π/3.' }),
+      art: radianArc(),
       why: 'The whole edge of a circle of radius 1 has length 2π, and that is a full turn of 360°. So half the edge is π and a half turn of 180° is π radians. Any angle is the same fraction of π as it is of 180°, which makes the conversion factor π over 180.',
     },
     {
@@ -951,7 +1101,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
     {
       kind: 'example',
       head: 'Another way: use radians',
-      body: 'Same arc, with radians. Convert 60° to radians, then use arc length s = rθ, which only works when θ is in radians.',
+      body: 'Find the arc of 60° in a circle of radius 9, this time with radians. Convert 60° to radians, then use s = rθ, where s is the arc length. It only works when θ is in radians.',
       formula: { tex: 's = r\\theta = 9 \\cdot \\frac{\\pi}{3} = 3\\pi', note: 'Only works with θ in radians.', parts: [{ sym: 'r', means: 'the radius, 9', tone: 'accent' }, { sym: '\\theta', means: 'the angle in radians, π/3', tone: 'ok' }] },
       steps: { steps: [
         { tex: '60 \\times \\frac{\\pi}{180} = \\frac{\\pi}{3}', text: 'Multiply by pi over 180 to change degrees into radians, since 180° equals pi radians. Simplify: 60 over 180 is one third.' },
@@ -963,11 +1113,11 @@ export const SAT_SLIDES_U13_18: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a quarter of a pizza',
       body: 'A 90° sector of a circle has radius 4. Find its area. Sketch it first: 90° is one quarter of a full turn.',
-      art: pie([{ label: '90°: 4π', part: 1, color: AMB }, { label: 'the other 3/4', part: 3, color: SKY }], { title: 'A 90° sector is 1/4', caption: 'One quarter of 16π is 4π.' }),
+      art: sector(90, '4', '', 'A 90° sector is 1/4 of the circle', 'The whole circle is 16π, and one quarter of that is 4π.', '4π'),
       steps: { steps: [
         { tex: '\\frac{90}{360} = \\frac{1}{4}', text: 'A full turn is 360°, so a 90° wedge is one quarter of the circle. The picture shows one slice out of four equal slices.' },
-        { tex: 'A = \\pi(4)^2 = 16\\pi', text: 'Find the area of the whole circle with pi r squared. The sector is part of this whole, so find the whole first.' },
-        { tex: '\\frac{1}{4} \\times 16\\pi = 4\\pi', text: 'Take that same fraction of the whole area, because one quarter of the turn sweeps one quarter of the inside. Sixteen pi divided by 4 is 4 pi.' },
+        { tex: 'A = \\pi(4)^2 = 16\\pi', text: 'Find the area of the whole circle with A = πr². The sector is part of this whole, so find the whole first.' },
+        { tex: '\\frac{1}{4} \\times 16\\pi = 4\\pi', text: 'Take that same fraction of the whole area, because one quarter of the turn sweeps one quarter of the inside. 16π ÷ 4 = 4π.' },
       ], answer: '4\\pi' },
     },
     {
@@ -998,7 +1148,7 @@ export const SAT_SLIDES_U13_18: SlideBank = {
           { title: 'Right', tex: 'r = \\sqrt{49} = 7', lines: ['Take the square root'], tone: 'ok' },
         ],
       },
-      why: 'The equation comes from Pythagoras: the two squared gaps add to the squared distance to the center. So the number on the right is a squared distance, an area-like number, not the distance. A point 7 units right of the center is (7)² = 49 away in squared terms.',
+      why: 'The equation comes from Pythagoras: the two squared gaps add to the squared distance to the center. So the number on the right is a squared distance, an area-like number, not the distance. A circle of radius 7 has 7² = 49 on the right.',
     },
     {
       kind: 'challenge',

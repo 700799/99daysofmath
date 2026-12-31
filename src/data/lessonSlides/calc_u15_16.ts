@@ -78,7 +78,7 @@ function mark(ax: Axes, x: number, y: number, label?: string, o: { dx?: number; 
 }
 
 /** An open circle: the function has a hole here. */
-const hole = (ax: Axes, x: number, y: number, color = ROSE) => circle(ax.X(x), ax.Y(y), 5, color, '#fff', 2.4);
+const hole = (ax: Axes, x: number, y: number, color = ROSE) => circle(ax.X(x), ax.Y(y), 5, color, 'rgb(var(--art-ground, var(--surface)))', 2.4);
 
 /** Keep a curve to one stretch of x. */
 const only = (f: Fn, a: number, b: number): Fn => (x) => (x >= a - 1e-9 && x <= b + 1e-9 ? f(x) : NaN);
@@ -284,7 +284,7 @@ const U15: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Slopes of inverses, and limits that say 0/0',
-    body: 'A function and its inverse are mirror images, so their slopes are linked. You will use that link to get new derivatives: arcsin, arctan, aˣ and logₐ x. Then you will meet L’Hospital’s rule, which uses derivatives to settle limits of the form 0/0 and ∞/∞.',
+    body: 'A function and its inverse are mirror images, so their slopes are linked: here 4 and 1/4. That link gives new derivatives, such as arcsin and arctan. Then L’Hospital’s rule uses derivatives to settle limits that say 0/0 or ∞/∞.',
     art: mirrorFig(),
     formula: {
       tex: 'g^{\\prime}(x) = \\frac{1}{f^{\\prime}\\big(g(x)\\big)}, \\qquad g = f^{-1}',
@@ -298,7 +298,7 @@ const U15: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The derivative of an inverse is a reciprocal',
-    body: 'Let f be differentiable with inverse g. If f(a) = b, then g(b) = a, and g′(b) = 1/f′(a), provided f′(a) ≠ 0. Find the partner input a first, then take the reciprocal of the slope there.',
+    body: 'Let g be the inverse of f. If f sends a to b, then g sends b back to a. Rise and run trade places, so the slope flips over: g′(b) = 1/f′(a). It works whenever f′(a) is not 0.',
     why: 'By the definition of an inverse, f(g(x)) = x for every x in the domain of g. Differentiate both sides with the chain rule: f′(g(x)) · g′(x) = 1. Divide by f′(g(x)), which is allowed when it is not zero, and the rule appears.',
     art: triangleSwap(),
     formula: {
@@ -315,7 +315,7 @@ const U15: LessonSlide[] = [
     kind: 'concept',
     head: 'Derivatives of arcsin, arccos and arctan',
     body: 'With angles in radians, the inverse trig functions have derivatives with no trig in them at all. Arcsin and arccos need −1 < x < 1. Arctan works for every real x. If there is an inside function, the chain rule multiplies by its derivative.',
-    why: 'Write y = arcsin x as sin y = x and differentiate both sides: cos y · dy/dx = 1, so dy/dx = 1/cos y. In the triangle with hypotenuse 1 and opposite side x, the adjacent side is √(1 − x²), and that is cos y. The same steps with tan y = x give 1/(1 + x²).',
+    why: 'Write y = arcsin x as sin y = x and differentiate both sides: cos y · dy/dx = 1, so dy/dx = 1/(cos y). In the triangle with hypotenuse 1 and opposite side x, the adjacent side is √(1 − x²), and that is cos y. The same steps with tan y = x give 1/(1 + x²).',
     art: arcsinTriangle(),
     formula: {
       tex: '\\begin{aligned} \\frac{d}{dx}\\arcsin x &= \\frac{1}{\\sqrt{1 - x^{2}}} \\\\ \\frac{d}{dx}\\arccos x &= -\\frac{1}{\\sqrt{1 - x^{2}}} \\\\ \\frac{d}{dx}\\arctan x &= \\frac{1}{1 + x^{2}} \\end{aligned}',
@@ -346,7 +346,7 @@ const U15: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'L’Hospital’s rule: compare the slopes',
-    body: 'Suppose f/g has the form 0/0 or ∞/∞ as x → a. Then the limit of f/g equals the limit of f′/g′, if that second limit exists or is ±∞. The functions must be differentiable near a, with g′(x) ≠ 0 near a, though not necessarily at a itself.',
+    body: 'Suppose the top f and the bottom g both head to 0. Near that point each curve is almost its tangent line, so f/g heads to the ratio of the slopes, f′/g′. The rule also works when both head to ±∞.',
     why: 'Take the simplest case, where f(a) = g(a) = 0 and both have continuous derivatives with g′(a) ≠ 0. Near a, each curve is almost its tangent line, so f(x) ≈ f′(a)(x − a) and g(x) ≈ g′(a)(x − a). The factor x − a cancels in the ratio, and only the slopes are left.',
     art: ratioOfSlopes(),
     formula: {
@@ -362,7 +362,7 @@ const U15: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Check the form before you use the rule',
-    body: 'Find the limit of the top and the limit of the bottom on their own. Only 0/0 and ∞/∞ let you in. After one use, check again: if the new ratio is still 0/0 or ∞/∞, use the rule again, and if it is not, evaluate and stop.',
+    body: 'Find the limit of the top and the limit of the bottom on their own. Use the rule only for 0/0 or ∞/∞. Then check again. If the new form is still 0/0 or ∞/∞, use the rule again. If not, evaluate.',
     why: 'The forms 0/0 and ∞/∞ are called indeterminate because the limit could be anything: x/x, 5x/x and x²/x are all 0/0 at zero, with limits 1, 5 and 0. In other forms the two limits already settle the answer, or show there is none. Replacing f/g by f′/g′ then has no reason to give the same value.',
     art: lhopFlow(),
     table: {
@@ -778,7 +778,7 @@ const U16: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'New antiderivatives, new jobs for them',
-    body: 'You will integrate forms that give arctan, arcsin and aˣ, sometimes after a little algebra. Then you will slice regions sideways, spin them about lines that are not axes, find average values, and measure total distance. The region below is much easier to slice sideways.',
+    body: 'You will integrate forms that give arctan, arcsin and aˣ. Then you will slice regions sideways, spin them about any line, find average values and measure total distance. This region is much easier to slice sideways.',
     art: sidewaysFig(),
     formula: {
       tex: 'A = \\int_{c}^{d} \\big(\\text{right}(y) - \\text{left}(y)\\big)\\,dy',
@@ -796,7 +796,7 @@ const U16: LessonSlide[] = [
     why: 'Read the derivative rules backward: arctan x has derivative 1/(1 + x²), so 1/(1 + x²) integrates to arctan x. For x² + a², factor out a² and let u = x/a, so dx = a du. That leaves a/a² = 1/a in front. For arcsin the root gives one factor a, which cancels, so nothing is left over.',
     art: arctanArea(),
     formula: {
-      tex: '\\int \\frac{dx}{x^{2} + a^{2}} = \\frac{1}{a}\\arctan\\frac{x}{a} + C, \\qquad \\int \\frac{dx}{\\sqrt{a^{2} - x^{2}}} = \\arcsin\\frac{x}{a} + C',
+      tex: '\\begin{gathered} \\int \\frac{dx}{x^{2} + a^{2}} = \\frac{1}{a}\\arctan\\frac{x}{a} + C \\\\[4pt] \\int \\frac{dx}{\\sqrt{a^{2} - x^{2}}} = \\arcsin\\frac{x}{a} + C \\end{gathered}',
       note: 'With a = 1 these are the derivative rules of Unit 15, read backward.',
       parts: [
         { sym: 'a', means: 'a positive constant: for x² + 9, a = 3', tone: 'accent' },
@@ -808,7 +808,7 @@ const U16: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Algebra first: square it or divide it',
-    body: 'Some integrands hide a form you know. If the bottom is a quadratic with no real zeros, complete the square to get u² + a². If the top has degree at least as large as the bottom, do long division first. Neither step changes the function. It only changes how it looks.',
+    body: 'Some fractions hide a form you know. If the bottom is a quadratic with no real zeros, complete the square to get u² + a². If the top has degree at least as large as the bottom, do long division first.',
     why: 'There is no rule for integrating a quotient directly, so the goal is always to rewrite it as pieces you can already do. Completing the square turns three terms into a shifted square plus a constant, which a simple shift u = x + h handles. Division turns a top-heavy fraction into a polynomial plus a small remainder.',
     art: completeSquare(),
     compare: {
@@ -823,7 +823,7 @@ const U16: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Integrating aˣ: divide by ln a',
-    body: 'For a > 0 and a ≠ 1, the integral of aˣ is aˣ divided by ln a, plus C. For example, the area under 2ˣ from 0 to 3 is (8 − 1)/ln 2 = 7/ln 2 ≈ 10.1. With a = e, ln a = 1 and you get eˣ + C again.',
+    body: 'The integral of aˣ is aˣ divided by ln a, plus C. (The base a is positive and not 1.) So the area under 2ˣ from 0 to 3 is the change in height, 8 − 1 = 7, divided by ln 2. That is about 10.1.',
     why: 'Differentiating aˣ multiplies it by the constant ln a. To undo a multiplication, divide by the same constant. Check: the derivative of aˣ/ln a is aˣ · ln a / ln a = aˣ. The power rule cannot help, because here the variable is in the exponent and the base stays fixed.',
     art: twoPowArea(),
     formula: {
@@ -843,7 +843,7 @@ const U16: LessonSlide[] = [
     why: 'A horizontal strip at height y has length right(y) − left(y) and thickness dy, so its area is the product. Adding the strips from the lowest y to the highest gives the region. The integrand and the limits must all be in y, because y is the variable that moves from one strip to the next.',
     art: twoEdges(),
     formula: {
-      tex: '\\int_{-2}^{2} \\big[(4 - y^{2}) - (y^{2} - 4)\\big]\\,dy = \\int_{-2}^{2} (8 - 2y^{2})\\,dy = \\frac{64}{3}',
+      tex: '\\begin{gathered} \\int_{-2}^{2} \\big[(4 - y^{2}) - (y^{2} - 4)\\big]\\,dy \\\\[4pt] = \\int_{-2}^{2} (8 - 2y^{2})\\,dy = \\frac{64}{3} \\end{gathered}',
       note: 'The region in the picture, in one integral.',
       parts: [
         { sym: '4 - y^{2}', means: 'the right edge, written as x', tone: 'accent' },
@@ -856,7 +856,7 @@ const U16: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Spin about any line: radius means distance',
-    body: 'When the axis is y = k or x = k, the washer formula stays the same, but each radius is the distance from the curve to THAT line. About y = −1, a point at height y above the line has radius y + 1. Find the outer and the inner radius, square each, and subtract.',
+    body: 'The washer formula stays the same, but each radius is now the distance to THAT line. About y = −1, a point at height y is y + 1 away. So the curve gives R = √x + 1, and the x-axis gives r = 1.',
     why: 'Each slice perpendicular to the axis of rotation is a circle centered on that axis, or a ring between two circles. A circle’s radius is the distance from its center to its edge. When the center moves from y = 0 to y = k, the distances change, but the areas πR² and πr² are still found the same way.',
     art: radiiFig(),
     formula: {
@@ -879,7 +879,7 @@ const U16: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Average value: area divided by width',
-    body: 'For a function continuous on [a, b], the average value is the integral divided by b − a. For sin x on [0, π] the integral is 2, so the average is 2/π ≈ 0.637. The Mean Value Theorem for integrals promises at least one c in [a, b] where f(c) equals the average.',
+    body: 'The average value on [a, b] is the integral divided by the width b − a. For sin x on [0, π] the integral is 2 and the width is π, so the average is 2/π ≈ 0.637. A rectangle that tall has the same area.',
     why: 'Take n evenly spaced values of f and average them: add, then divide by n. Since Δx = (b − a)/n, dividing by n is the same as multiplying by Δx/(b − a). So the average is a Riemann sum divided by b − a, and as n grows the sum becomes the integral.',
     art: avgSine(),
     formula: {
@@ -1047,14 +1047,14 @@ const U16: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: forgetting the line has moved',
-    body: 'Rotate the region under y = √x about y = −1. The most common error is to use the inner radius 0, because the region sits on the x-axis. But the x-axis is 1 unit from the line, so r = 1. The other error is to square R − r instead of squaring each radius.',
+    body: 'Rotate the region under y = √x about y = −1. The common error is to use inner radius 0, because the region sits on the x-axis. But the x-axis is 1 unit from the line, so r = 1. Square each radius before you subtract.',
     compare: {
       cols: [
-        { title: 'r = 0', tex: '\\pi\\int_{0}^{4} (\\sqrt{x} + 1)^{2}\\,dx', lines: ['Fills in the hole', 'Too big'], tone: 'bad' },
-        { title: '(R − r)²', tex: '\\pi\\int_{0}^{4} (\\sqrt{x})^{2}\\,dx', lines: ['Volume about the x-axis', 'Too small'], tone: 'bad' },
-        { title: 'R² − r²', tex: '\\pi\\int_{0}^{4} \\big[(\\sqrt{x} + 1)^{2} - 1^{2}\\big]\\,dx', lines: ['Hole removed', 'Right: 56π/3'], tone: 'ok' },
+        { title: 'r = 0', tex: 'R^{2}', lines: ['Fills in the hole', 'Too big'], tone: 'bad' },
+        { title: '(R − r)²', tex: '(R - 1)^{2}', lines: ['Volume about the x-axis', 'Too small'], tone: 'bad' },
+        { title: 'R² − r²', tex: 'R^{2} - 1^{2}', lines: ['Hole removed', 'Right: 56π/3'], tone: 'ok' },
       ],
-      note: 'Sketch the line, then draw both radii starting ON the line.',
+      note: 'Here R = √x + 1. Integrate each from 0 to 4 and multiply by π. Sketch the line, then draw both radii starting ON the line.',
     },
   },
   {

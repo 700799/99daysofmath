@@ -26,9 +26,9 @@
     }
   ],
   "explanation": [
-    "Multiplicity is how many times a factor appears.",
-    "$(x - 3)$ appears twice — even multiplicity — so the graph bounces at $x = 3$.",
-    "$(x + 1)$ appears once — odd — so the graph crosses at $x = -1$."
+    "To cross the axis, $p(x)$ must change sign at the zero. So ask which factor changes sign there.",
+    "The factor $(x - 3)$ appears twice, and a square is never negative. The sign stays the same on both sides of $3$, so the graph bounces at $x = 3$.",
+    "The factor $(x + 1)$ appears only once, so it changes from negative to positive at $x = -1$, and the graph crosses there. The bounce is at $x = 3$."
   ],
   "alternativeExplanations": [
     {

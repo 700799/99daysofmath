@@ -8,6 +8,7 @@ import type {
   StepsBlock,
   TableBlock,
 } from '../data/lessonSlides/types';
+import { Scripts, findExpressions, mathProse, svgScripts, withScripts } from './MathProse';
 
 /**
  * The visual blocks a lesson slide can carry.
@@ -37,18 +38,18 @@ function Tex({ tex, display = false, className = '' }: { tex: string; display?: 
 
 const FORMULA_SIZE = 'clamp(1.1rem, 5.6vw, 1.55rem)';
 /** The smallest a formula may shrink to fit a narrow screen before it scrolls instead. */
-const MIN_FIT = 0.78;
+const MIN_FIT = 0.66;
 
 /** Shrink a display formula just enough to fit its frame, never below MIN_FIT. */
-function useFitWidth(dep: string) {
+function useFitWidth(dep: string, base = FORMULA_SIZE) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const fit = () => {
-      el.style.fontSize = FORMULA_SIZE;
+      el.style.fontSize = base;
       const over = el.scrollWidth / Math.max(1, el.clientWidth);
-      if (over > 1.01) el.style.fontSize = `calc(${FORMULA_SIZE} * ${Math.max(MIN_FIT, 1 / over).toFixed(3)})`;
+      if (over > 1.01) el.style.fontSize = `calc(${base} * ${Math.max(MIN_FIT, 0.985 / over).toFixed(3)})`;
     };
     fit();
     // KaTeX's fonts can land after the first measure and widen the formula
@@ -65,8 +66,18 @@ function useFitWidth(dep: string) {
       fonts?.removeEventListener?.('loadingdone', refit);
       ro?.disconnect();
     };
-  }, [dep]);
+  }, [dep, base]);
   return ref;
+}
+
+/** A line of mathematics that shrinks a little before it has to scroll. */
+function FitTex({ tex, size, className = '' }: { tex: string; size: string; className?: string }) {
+  const ref = useFitWidth(tex, size);
+  return (
+    <div ref={ref} className={`overflow-x-auto text-ink ${className}`} style={{ fontSize: size }}>
+      <Tex tex={tex} />
+    </div>
+  );
 }
 
 /** The rule, typeset big in a frame, with each symbol given a job. */
@@ -90,7 +101,7 @@ export function FormulaView({ block }: { block: FormulaBlock }) {
         </div>
         {block.note && (
           <p className="mt-2 border-t border-accent/20 pt-2 text-center text-[13px] font-display font-bold leading-snug text-ink-muted">
-            {block.note}
+            <Scripts text={block.note} />
           </p>
         )}
       </div>
@@ -103,7 +114,7 @@ export function FormulaView({ block }: { block: FormulaBlock }) {
                 <span data-plain-math className={`shrink-0 rounded-lg px-2 py-1 font-display text-[15px] font-extrabold leading-none ${t.chip}`}>
                   <Tex tex={p.sym} />
                 </span>
-                <span className="text-[13px] font-semibold leading-snug text-ink">{p.means}</span>
+                <span className="text-[13px] font-semibold leading-snug text-ink"><Scripts text={p.means} /></span>
               </div>
             );
           })}
@@ -122,15 +133,13 @@ export function CompareView({ block }: { block: CompareBlock }) {
           const t = TONE[c.tone ?? 'plain'];
           return (
             <div key={i} className={`rounded-2xl border-2 p-2.5 ${t.box}`}>
-              <div className={`font-display text-[12px] font-extrabold tracking-wide ${t.label}`}>{c.title}</div>
+              <div className={`font-display text-[12px] font-extrabold tracking-wide ${t.label}`}><Scripts text={c.title} /></div>
               {c.tex && (
-                <div className="mt-1.5 overflow-x-auto text-ink" style={{ fontSize: 'clamp(0.85rem, 4vw, 1.05rem)' }}>
-                  <Tex tex={c.tex} />
-                </div>
+                <FitTex tex={c.tex} size="clamp(0.85rem, 4vw, 1.05rem)" className="mt-1.5" />
               )}
               <ul className="mt-1.5 space-y-1">
                 {c.lines.map((l, j) => (
-                  <li key={j} className="text-[13px] font-semibold leading-snug text-ink">{l}</li>
+                  <li key={j} className="text-[13px] font-semibold leading-snug text-ink"><Scripts text={l} /></li>
                 ))}
               </ul>
             </div>
@@ -138,7 +147,7 @@ export function CompareView({ block }: { block: CompareBlock }) {
         })}
       </div>
       {block.note && (
-        <p className="mt-2 text-center text-[13px] font-display font-bold text-ink-muted">{block.note}</p>
+        <p className="mt-2 text-center text-[13px] font-display font-bold text-ink-muted"><Scripts text={block.note} /></p>
       )}
     </div>
   );
@@ -155,11 +164,9 @@ export function StepsView({ block }: { block: StepsBlock }) {
           </span>
           <div className="min-w-0 flex-1">
             {s.tex && (
-              <div className="overflow-x-auto text-ink" style={{ fontSize: 'clamp(0.9rem, 4.4vw, 1.1rem)' }}>
-                <Tex tex={s.tex} />
-              </div>
+              <FitTex tex={s.tex} size="clamp(0.9rem, 4.4vw, 1.1rem)" />
             )}
-            <div className={`text-[14px] font-medium leading-snug text-ink ${s.tex ? 'mt-1' : ''}`}>{s.text}</div>
+            <div className={`text-[14px] font-medium leading-snug text-ink ${s.tex ? 'mt-1' : ''}`}><Scripts text={s.text} /></div>
           </div>
         </div>
       ))}
@@ -185,7 +192,7 @@ export function TableView({ block }: { block: TableBlock }) {
             <tr className="bg-surface-2">
               {block.head.map((h, i) => (
                 <th key={i} className="border-b-2 border-line px-2 py-1.5 font-display text-[12px] font-extrabold tracking-wide text-ink-muted">
-                  {h}
+                  <Scripts text={h} />
                 </th>
               ))}
             </tr>
@@ -200,7 +207,7 @@ export function TableView({ block }: { block: TableBlock }) {
                       i === block.mark ? 'font-display font-extrabold' : 'font-semibold'
                     }`}
                   >
-                    {c}
+                    <Scripts text={c} />
                   </td>
                 ))}
               </tr>
@@ -208,7 +215,7 @@ export function TableView({ block }: { block: TableBlock }) {
           </tbody>
         </table>
       </div>
-      {block.note && <p className="mt-2 text-center text-[13px] font-display font-bold text-ink-muted">{block.note}</p>}
+      {block.note && <p className="mt-2 text-center text-[13px] font-display font-bold text-ink-muted"><Scripts text={block.note} /></p>}
     </div>
   );
 }
@@ -220,12 +227,12 @@ export function ArtView({ art }: { art: SlideArt }) {
       <div
         role="img"
         aria-label={art.alt}
-        className="mx-auto w-full max-w-[26rem] text-ink [&_svg]:h-auto [&_svg]:w-full"
-        dangerouslySetInnerHTML={{ __html: art.svg }}
+        className="slide-art mx-auto w-full max-w-[26rem] text-ink [&_svg]:h-auto [&_svg]:w-full"
+        dangerouslySetInnerHTML={{ __html: svgScripts(art.svg) }}
       />
       {art.caption && (
         <figcaption className="mt-1.5 text-center text-[13px] font-display font-bold leading-snug text-ink-muted">
-          {art.caption}
+          <Scripts text={art.caption} />
         </figcaption>
       )}
     </figure>
@@ -236,6 +243,10 @@ export function ArtView({ art }: { art: SlideArt }) {
 
 /** A run of 2+ capitals is the decks' own emphasis convention (NOT, BOTH, ALL). */
 const SHOUT = /\b[A-Z][A-Z-]{1,}\b/g;
+const SHORT_WORDS = new Set('AN AS AT BE BY DO GO IF IN IS IT MY NO OF ON OR SO TO UP WE'.split(' '));
+const NAMES = new Set('III NBA MVP SAT USA DNA SAS ASA AAS SSA AAA ABC ABD ACD ACB BAC ADE DEF ABCD ABCDE IQR IVT EV PEMDAS'.split(' '));
+/** Triangle ABC, side AB, GCF, IQR and quadrant III are names, not emphasis. */
+const isShout = (w: string) => (w.length === 2 ? SHORT_WORDS.has(w) : /[AEIOUY]/.test(w) && !NAMES.has(w));
 /** `**like this**` for emphasis that is not a single shouted word. */
 const STARS = /\*\*([^*]+)\*\*/g;
 
@@ -251,124 +262,19 @@ function isMathLine(line: string): boolean {
   return words.length <= 2 && line.length <= 64;
 }
 
-/**
- * An expression inside a sentence — "x + 5 = 9", "3(−4) + 2", "½ × ½" — set
- * apart as an equation chip. It has to contain an operator: "3 and 4" is not
- * mathematics. ASCII hyphen is deliberately not an operator, or step-by-step
- * would be one; the decks write subtraction with a real minus sign.
- */
-const TOKEN = '[A-Za-z0-9()\\u00b0\\u03b8\\u03c0\\u221a\\u00bc-\\u00be\\u00b2\\u00b3\\u00b9\\u2070-\\u209f.,/]+';
-const OPER = '\\s*(?:[+\\u2212\\u00d7\\u00f7=<>\\u2264\\u2265\\u2260\\u00b1\\u00b7\\u2248]|\\s/\\s)\\s*';
-/** A function name joins the pieces around it: "2 sin A cos A", "A sin(Bx) + D". */
-const FN_WORD = '(?:sin|cos|tan|sec|csc|cot|log|ln)';
-// Not after a full stop or comma: "opposite 10. cos C = ..." is two sentences.
-const JOIN = `(?:${OPER}(?:${FN_WORD}\\s+)?|(?<![.,])\\s+${FN_WORD}\\s+|(?<![.,])\\s+(?=${FN_WORD}\\()|(?<=${FN_WORD})\\s+(?=[\\w\\u2212(\\u221a\\u03b8\\u03c0]))`;
-// A unary minus belongs to its number: "−3x = 15" and "x = −5", not "−" + "3x = 15".
-const INLINE_MATH = new RegExp(`(?<![\\w\\u2212])(?:${FN_WORD}\\s+)?\\u2212?${TOKEN}(?:${JOIN}\\u2212?${TOKEN})+(?![\\w])`, 'g');
-
-/** Names that may appear as a bare word inside an expression. */
-const FUNCTIONS = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'arcsin', 'arccos', 'arctan', 'log', 'ln', 'exp', 'sqrt', 'abs', 'max', 'min', 'mod']);
-/** Short English words that would otherwise pass as variables: "of −15", "at −2". */
-const STOPWORDS = new Set(['of', 'at', 'to', 'in', 'on', 'is', 'as', 'by', 'or', 'an', 'so', 'if', 'up', 'no', 'be', 'do', 'it', 'we', 'he', 'me', 'my', 'us', 'am', 'go']);
-/** "sin(", "tan⁻¹(", "arccos(": a function applied to brackets, not a word. */
-const APPLIED = /^(?:arc)?(?:sin|cos|tan|sec|csc|cot|log|ln)(?:⁻¹)?\(/;
-
-/**
- * The pattern is loose on purpose, so the judgement lives here: every word in
- * it is a number, a short variable like x or 2x, or a function name. "muffin =
- * total", "but −2" and "and sin x" have operators but still start in prose.
- */
-function isExpression(raw: string): boolean {
-  const words = raw
-    .split(new RegExp(OPER))
-    .flatMap((t) => t.split(/\s+/))
-    .map((t) => t.replace(APPLIED, '(').replace(/[().,°]/g, ''));
-  let anchored = false;
-  for (const t of words) {
-    if (!t) continue;
-    if (/\d/.test(t)) {
-      anchored = true;
-      continue;
-    }
-    if (/^[A-Za-z]+$/.test(t)) {
-      const w = t.toLowerCase();
-      if (STOPWORDS.has(w)) return false;
-      if (t.length <= 2) anchored = true;
-      else if (!FUNCTIONS.has(w)) return false;
-      continue;
-    }
-  }
-  return anchored;
-}
-
-/** Punctuation the loose pattern swallows at an edge — "= 3." or "(both". */
-function trimEdges(raw: string): [string, string, string] {
-  let head = '';
-  let tail = '';
-  let body = raw;
-  const m = body.match(/[.,]+$/);
-  if (m) {
-    tail = m[0];
-    body = body.slice(0, -tail.length);
-  }
-  const opens = (body.match(/\(/g) ?? []).length;
-  const closes = (body.match(/\)/g) ?? []).length;
-  if (body.startsWith('(') && opens > closes) {
-    head = '(';
-    body = body.slice(1);
-  } else if (body.endsWith(')') && closes > opens) {
-    tail = ')' + tail;
-    body = body.slice(0, -1);
-  } else if (body.endsWith('(')) {
-    tail = '(' + tail;
-    body = body.slice(0, -1);
-  }
-  return [head, body, tail];
-}
-
-/** Wrap each inline expression in a piece of prose as an equation chip. */
-function withInlineMath(piece: string, key: string): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  let last = 0;
-  let m: RegExpExecArray | null;
-  INLINE_MATH.lastIndex = 0;
-  while ((m = INLINE_MATH.exec(piece))) {
-    const [head, body, tail] = trimEdges(m[0]);
-    if (!isExpression(body)) {
-      // A prose word may have led the match ("and sin x = 1/2"): rescan from the next word.
-      const gap = m[0].search(/\s/);
-      if (gap > 0) INLINE_MATH.lastIndex = m.index + gap + 1;
-      continue;
-    }
-    if (m.index > last) out.push(piece.slice(last, m.index));
-    if (head) out.push(head);
-    out.push(
-      <span key={`${key}-m${m.index}`} className={body.length > 26 ? 'eq eq-wrap' : 'eq'}>
-        {body}
-      </span>,
-    );
-    if (tail) out.push(tail);
-    last = m.index + m[0].length;
-  }
-  if (last < piece.length) out.push(piece.slice(last));
-  return out;
-}
-
 /** Style the emphasis the decks already use, rather than leaving it shouting. */
 function emphasise(line: string, key: string) {
-  const out: React.ReactNode[] = [];
-  let rest = line;
-  let n = 0;
   // **stars** first, so a shouted word inside them still gets picked up after
-  rest = rest.replace(STARS, (_m, inner) => `\u0001${inner}\u0001`);
-  for (const piece of rest.split('\u0001')) {
+  return line.split(STARS).map((piece, n) => {
     const starred = n % 2 === 1;
-    let last = 0;
-    let m: RegExpExecArray | null;
-    SHOUT.lastIndex = 0;
     const kids: React.ReactNode[] = [];
-    while ((m = SHOUT.exec(piece))) {
-      if (m.index > last) kids.push(...withInlineMath(piece.slice(last, m.index), `${key}-${n}-${last}`));
+    // A capitalised word inside an expression ("MN = 6") is a name, not a shout.
+    const maths = findExpressions(piece);
+    const inMaths = (i: number) => maths.some((e) => i >= e.start && i < e.end);
+    let last = 0;
+    for (const m of piece.matchAll(SHOUT)) {
+      if (inMaths(m.index) || !isShout(m[0])) continue;
+      if (m.index > last) kids.push(...mathProse(piece.slice(last, m.index), `${key}-${n}-${last}`));
       kids.push(
         <b key={`${key}-${n}-${m.index}`} className="font-display font-extrabold text-accent">
           {m[0]}
@@ -376,19 +282,15 @@ function emphasise(line: string, key: string) {
       );
       last = m.index + m[0].length;
     }
-    if (last < piece.length) kids.push(...withInlineMath(piece.slice(last), `${key}-${n}-${last}`));
-    out.push(
-      starred ? (
-        <b key={`${key}-s${n}`} className="font-bold text-ink">
-          {kids}
-        </b>
-      ) : (
-        <span key={`${key}-p${n}`}>{kids}</span>
-      ),
+    if (last < piece.length) kids.push(...mathProse(piece.slice(last), `${key}-${n}-${last}`));
+    return starred ? (
+      <b key={`${key}-s${n}`} className="font-bold text-ink">
+        {kids}
+      </b>
+    ) : (
+      <span key={`${key}-p${n}`}>{kids}</span>
     );
-    n += 1;
-  }
-  return out;
+  });
 }
 
 /**
@@ -407,7 +309,7 @@ export function RichText({ text, className = '' }: { text: string; className?: s
             key={i}
             className="rounded-xl border-2 border-accent/35 bg-accent-soft px-3 py-2 text-center font-display text-[16px] font-extrabold tracking-tight text-ink nums-tabular"
           >
-            {line.replace(/\.$/, '')}
+            {withScripts(line.replace(/\.$/, ''))}
           </div>
         ) : (
           <p key={i} className="text-[15px] leading-relaxed text-ink-muted">

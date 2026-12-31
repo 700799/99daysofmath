@@ -426,13 +426,13 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'Four curves from one idea',
-    body: 'A circle, an ellipse, a parabola and a hyperbola are called CONIC SECTIONS. Each one is the set of all points that obey a rule about distance. Today you will write the equation of each, read its key points from the equation, and tell the four apart.',
+    body: 'Circles, ellipses, parabolas and hyperbolas are called CONIC SECTIONS. Each one is the set of all points that obey a rule about distance. You will read the key points of each from its equation and tell the four apart.',
     art: fourFig,
   },
   {
     kind: 'concept',
     head: 'The circle: one center, one radius',
-    body: 'A CIRCLE is every point at the same distance r from a center (h, k). Its equation is (x − h)² + (y − k)² = r². The numbers subtracted from x and y give the center. The right side is the radius squared, not the radius.',
+    body: 'A CIRCLE is every point at the same distance r from a center (h, k). Its equation is (x − h)² + (y − k)² = r². Watch the right side: it is the radius squared, not the radius.',
     why: 'Pick any point (x, y) on the circle and draw the right triangle from the center. Its legs are x − h across and y − k up, and its hypotenuse is the radius. The Pythagorean theorem says the squares of the legs add to the square of the hypotenuse, which is exactly the equation.',
     formula: {
       tex: '(x - h)^{2} + (y - k)^{2} = r^{2}',
@@ -449,7 +449,7 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The parabola: a focus and a line',
-    body: 'A PARABOLA is every point that is the same distance from a point, the FOCUS, as from a line, the DIRECTRIX. Put the vertex at the origin, the focus at (0, p) and the directrix at y = −p. Then the equation is x² = 4py. The vertex is halfway between the focus and the directrix.',
+    body: 'A PARABOLA is every point that is as far from a point, the FOCUS, as from a line, the DIRECTRIX. With the vertex at the origin and the focus at (0, p), the equation is x² = 4py.',
     why: 'A point (x, y) is y + p above the directrix. Its distance to the focus (0, p) is the square root of x² + (y − p)². Set the two equal and square both sides: x² + (y − p)² = (y + p)². Expanding gives x² − 2py = 2py, so x² = 4py. The y² and p² terms cancel.',
     formula: {
       tex: 'x^{2} = 4py',
@@ -466,7 +466,7 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The ellipse: two foci, one total',
-    body: 'An ELLIPSE is every point whose distances to two foci add to the same total, 2a. Centered at the origin with its long axis on the x-axis, its equation is x²/a² + y²/b² = 1. The VERTICES are (±a, 0), the co-vertices are (0, ±b), and the foci are (±c, 0) where c² = a² − b².',
+    body: 'An ELLIPSE is every point whose distances to two foci add to the same total, 2a. The number a reaches from the center to the end of the long axis, a VERTEX. The number b reaches the end of the short axis, and c reaches a focus.',
     why: 'Stand at the top of the ellipse, the point (0, b). By symmetry it is equally far from both foci, and the two distances total 2a, so each is a. That distance is the hypotenuse of a right triangle with legs b and c. So b² + c² = a², which rearranges to c² = a² − b².',
     formula: {
       tex: '\\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{b^{2}} = 1, \\qquad c^{2} = a^{2} - b^{2}',
@@ -483,7 +483,7 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The hyperbola: two branches',
-    body: 'A HYPERBOLA is every point whose distances to two foci DIFFER by the same amount, 2a. Opening left and right, its equation is x²/a² − y²/b² = 1. The vertices are (±a, 0), the ASYMPTOTES are y = ±(b/a)x, and the foci are (±c, 0) where c² = a² + b².',
+    body: 'A HYPERBOLA is every point whose distances to two foci DIFFER by the same amount, 2a. It has two branches. Each one starts at a vertex, a units from the center, and bends toward two straight lines, the ASYMPTOTES.',
     why: 'Solve the equation for y: y² = (b²/a²)(x² − a²). When x is very large, subtracting a² hardly changes x², so y² is close to (b²/a²)x² and y is close to ±(b/a)x. The curve gets nearer and nearer to those two lines without touching them. No point has x between −a and a, because y² would be negative.',
     formula: {
       tex: '\\frac{x^{2}}{a^{2}} - \\frac{y^{2}}{b^{2}} = 1, \\qquad c^{2} = a^{2} + b^{2}',
@@ -504,7 +504,7 @@ const A2_13: LessonSlide[] = [
     steps: {
       steps: [
         { tex: '(x - 3)^{2} \\;\\Rightarrow\\; h = 3', text: 'The standard form has x − h, and here it is x − 3, so h is 3.' },
-        { tex: '(y + 2)^{2} = (y - (-2))^{2} \\;\\Rightarrow\\; k = -2', text: 'The form needs a subtraction, so rewrite y + 2 as y minus negative 2.' },
+        { tex: '(y - (-2))^{2} \\;\\Rightarrow\\; {k = -2}', text: 'The form needs a subtraction, so rewrite y + 2 as y − (−2). That makes k negative 2.' },
         { tex: 'r^{2} = 16 \\;\\Rightarrow\\; r = 4', text: 'The right side is the radius squared, so take the positive square root of 16.' },
       ],
       answer: '\\text{center } (3,\\,-2), \\quad r = 4',
@@ -515,11 +515,11 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'example',
     head: 'Complete the square to find a circle',
-    body: 'The equation x² + y² − 6x + 4y − 12 = 0 is a circle in disguise. Group the x terms and the y terms, then complete the square on each group, the same move as in Unit 2. Add the same numbers to both sides.',
+    body: 'The equation x² + y² − 6x + 4y − 12 = 0 is a circle in disguise. Group the x terms and the y terms, then complete the square on each group. Add the same numbers to both sides.',
     steps: {
       steps: [
         { tex: '(x^{2} - 6x) + (y^{2} + 4y) = 12', text: 'Group the x terms together and the y terms together, and move the constant to the right.' },
-        { tex: '(x^{2} - 6x + 9) + (y^{2} + 4y + 4) = 12 + 9 + 4', text: 'Half of −6 squared is 9 and half of 4 squared is 4, so add both to each side.' },
+        { tex: '12 + 9 + 4 = 25', text: 'Half of −6 is −3, and its square is 9. Half of 4 is 2, and its square is 4. Add both to each side: 12 + 9 + 4 = 25.' },
         { tex: '(x - 3)^{2} + (y + 2)^{2} = 25', text: 'Each group is now a perfect square, so write it as a squared bracket.' },
         { tex: 'h = 3, \\quad k = -2, \\quad r = \\sqrt{25} = 5', text: 'Read the center from the brackets and take the square root of the right side.' },
       ],
@@ -627,7 +627,7 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Minus for the ellipse, plus for the hyperbola',
-    body: 'The focus rules look alike and are easy to swap. In an ellipse the foci are INSIDE the vertices, so c is smaller than a and c² = a² − b². In a hyperbola the foci are OUTSIDE the vertices, so c is larger than a and c² = a² + b².',
+    body: 'The focus rules are easy to swap. In an ellipse the foci are INSIDE the vertices, so c is less than a: subtract. In a hyperbola the foci are OUTSIDE the vertices, so c is greater than a: add.',
     compare: {
       cols: [
         { title: 'Ellipse', tex: 'c^{2} = a^{2} - b^{2}', lines: ['Plus sign in the equation', 'Foci inside the vertices', 'a is the largest of a, b, c'], tone: 'accent' },
@@ -656,7 +656,7 @@ const A2_13: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'What to remember',
-    body: 'Circle: (x − h)² + (y − k)² = r², and completing the square finds the center and radius. Parabola: x² = 4py, with focus (0, p) and directrix y = −p. Ellipse: x²/a² + y²/b² = 1 with c² = a² − b². Hyperbola: x²/a² − y²/b² = 1 with asymptotes y = ±(b/a)x and c² = a² + b².',
+    body: 'A circle is (x − h)² + (y − k)² = r². Complete the square to find its center and radius.\nA parabola x² = 4py has its focus at (0, p).\nPlus between the squares means an ellipse or circle. Minus means a hyperbola.',
     compare: {
       cols: [
         { title: 'Closed curves', lines: ['Circle: one center, radius r', 'Ellipse: sum of distances is 2a', 'c² = a² − b²'], tone: 'accent' },
@@ -673,13 +673,13 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'objective',
     head: 'How many ways?',
-    body: 'Three shirts and two kinds of bottoms make six outfits. Listing works for small cases, but not for a class of 30 or a 4-character code. Today you will count without listing, expand (a + b)ⁿ with the same counts, and use them to find probabilities.',
+    body: 'Three shirts and two kinds of bottoms make six outfits. Listing works for small cases, but not for a class of 30. You will count without listing, and use the counts to expand (a + b)ⁿ and find probabilities.',
     art: outfitTreeFig,
   },
   {
     kind: 'concept',
     head: 'The counting principle: multiply the choices',
-    body: 'If one decision can be made in m ways and a second in n ways, the two together can be made in m × n ways. This is the COUNTING PRINCIPLE. It extends to any number of decisions. A lunch with 4 mains, 3 sides and 2 drinks can be built in 4 × 3 × 2 = 24 ways.',
+    body: 'The COUNTING PRINCIPLE: if one decision has m choices and the next has n choices, together they have m × n. It works for any number of decisions. With 4 mains, 3 sides and 2 drinks there are 24 lunches.',
     why: 'Each of the m first choices starts its own group of n second choices, as the branches of a tree show. That makes m equal groups of n, and counting equal groups is what multiplication does. A third decision splits every one of those endings again, so the product grows by one more factor.',
     art: lunchFig,
     alt: { title: 'See it as a grid', text: 'For two decisions, draw a table. Give each first choice its own row and each second choice its own column. Every cell of the table is one combined result, and no result is missed or repeated. A table with m rows and n columns has m times n cells. A third decision stacks copies of the table, one for each of its options.' },
@@ -687,7 +687,7 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Factorials and permutations: order matters',
-    body: 'The product n × (n − 1) × … × 2 × 1 is written n! and read "n FACTORIAL". It counts the ways to put n different things in order, and 0! is defined as 1. A PERMUTATION is an ordered arrangement of r things chosen from n. The count is nPr = n! ÷ (n − r)!.',
+    body: 'A PERMUTATION is an ordered arrangement. For three medals and 5 runners there are 5 × 4 × 3 ways. Multiplying all the way down to 1 is called a FACTORIAL: 5! = 5 × 4 × 3 × 2 × 1. Also, 0! is defined as 1.',
     why: 'There are n choices for the first place. One item is now used, so n − 1 remain for the second place, then n − 2, and so on for r places. That product is the start of n! with the tail (n − r)! cut off. Dividing n! by (n − r)! cancels exactly that tail.',
     formula: {
       tex: '{}_{n}P_{r} = \\frac{n!}{(n - r)!}',
@@ -704,7 +704,7 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Combinations: order does not matter',
-    body: 'A COMBINATION is a group of r things chosen from n where the order is ignored. The count is nCr = n! ÷ (r! (n − r)!). It is also written C(n, r) and read "n choose r". From 4 letters there are 12 ordered pairs but only 12 ÷ 2 = 6 pairs when order is ignored.',
+    body: 'A COMBINATION is a group where order is ignored, so AB and BA are the same pair. From 4 letters there are 12 ordered pairs, but only 12 ÷ 2 = 6 groups. We write this as C(4, 2) and read it "4 choose 2".',
     why: 'Count ordered arrangements first: there are nPr of them. Every group of r things can be arranged in r! different orders, so each group appears r! times in that count. Dividing by r! leaves each group counted once. That is why the combination formula is the permutation formula with an extra r! on the bottom.',
     formula: {
       tex: '{}_{n}C_{r} = \\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}',
@@ -721,7 +721,7 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Pascal\'s triangle and the binomial theorem',
-    body: 'PASCAL\'S TRIANGLE starts with 1 and has 1 at each end of every row. Each inside entry is the sum of the two above it. Entry r of row n is C(n, r), counting from 0. The BINOMIAL THEOREM says these entries are the coefficients when you expand (a + b)ⁿ.',
+    body: 'Every row of this triangle starts and ends with 1. Each number inside is the sum of the two above it. Row n lists the coefficients when you expand (a + b)ⁿ. That fact is the BINOMIAL THEOREM.',
     why: 'Write (a + b)ⁿ as n brackets multiplied together. Each term of the product takes a or b from every bracket. A term with r copies of b arises once for each way of choosing which r brackets give the b, and that is C(n, r) ways. So like terms collect with coefficient C(n, r).',
     formula: {
       tex: '(a + b)^{n} = \\sum_{r=0}^{n} \\binom{n}{r} a^{\\,n-r} b^{\\,r}',
@@ -861,7 +861,7 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Does the order matter?',
-    body: 'Before picking a formula, ask whether swapping two chosen items makes a different result. If it does, count permutations. If it does not, count combinations. Using the wrong one makes the answer r! times too large or too small.',
+    body: 'Ask whether swapping two chosen items makes a different result. If it does, count permutations. If it does not, count combinations.',
     compare: {
       cols: [
         { title: 'Order matters', tex: '{}_{5}P_{3} = 60', lines: ['Gold, silver, bronze from 5 runners', 'A code or a seating order', 'Use permutations'], tone: 'accent' },
@@ -888,7 +888,7 @@ const A2_14: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'What to remember',
-    body: 'Multiply the choices for decisions made one after another. Ordered arrangements are permutations: nPr = n! ÷ (n − r)!. Groups where order does not matter are combinations: nCr = n! ÷ (r!(n − r)!). The numbers nCr fill Pascal\'s triangle and are the coefficients of (a + b)ⁿ. A probability is good outcomes divided by all outcomes when each is equally likely.',
+    body: 'Multiply the choices for decisions made one after another. If order matters, count permutations. If it does not, count combinations. Combinations fill Pascal\'s triangle and are the coefficients of (a + b)ⁿ. A probability is good outcomes divided by all outcomes, when each is equally likely.',
     compare: {
       cols: [
         { title: 'Counting', lines: ['Counting principle: m × n', 'Permutations: order matters', 'Combinations: order ignored'], tone: 'accent' },

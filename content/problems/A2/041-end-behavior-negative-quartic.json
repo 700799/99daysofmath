@@ -57,8 +57,8 @@
     {
       "title": "Test two large inputs",
       "steps": [
-        "Put $x = 10$ into the leading term: $-2(10)^4 = -20\\,000$, far below the axis.",
-        "Put $x = -10$ into it: the even power gives $-2(10\\,000) = -20\\,000$ again.",
+        "Put $x = 10$ into the leading term: $-2(10)^4 = -20{,}000$, far below the axis.",
+        "Put $x = -10$ into it: the even power gives $-2(10{,}000) = -20{,}000$ again.",
         "Both far ends are below the axis, so both ends fall and the answer is B."
       ]
     }

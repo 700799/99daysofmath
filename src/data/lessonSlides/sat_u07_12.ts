@@ -1,12 +1,34 @@
-import type { SlideBank } from './types';
+import type { SlideArt, SlideBank } from './types';
 import {
-  AMB, EMR, ROSE, SKY, VIO,
-  areaModel, bars, doubleLine, flow, funcGraph, parabola, pie, shapeBox, tape,
+  AMB, EMR, INK, ROSE, SKY, VIO, W,
+  areaModel, arrow, art, dot, doubleLine, draws, flow, line, path, pie, rect, shapeBox, tape, text,
 } from '../slideArt';
+import { graph, panels, row, valueBars } from './sat_u01_06';
 
 // SAT Math slide decks, units 7-12: quadratic equations, quadratic graphs,
 // nonlinear systems and polynomials, exponential models, ratios and units, and
 // percentages.
+
+// ── figures only this file needs ───────────────────────────────────────────
+
+/** One parabola beside its three equations, each colored like the feature it shows. */
+function parabolaForms(): SlideArt {
+  const X = (v: number) => 24 + (v + 0.4) * 25, Y = (v: number) => 58 + (6.4 - v) * 14.5;
+  let d = '';
+  for (let x = -0.2; x <= 6.21; x += 0.1) d += `${d ? 'L' : 'M'}${X(x).toFixed(1)},${Y(x * x - 6 * x + 5).toFixed(1)}`;
+  let b = text(W / 2, 20, 'One parabola, three equations', { size: 13, fill: VIO });
+  b += arrow(12, Y(0), 194, Y(0), INK, 1.8) + arrow(X(0), 226, X(0), 40, INK, 1.8) + draws(path(d, INK, 2.8), 500);
+  b += dot(X(0), Y(5), 6, SKY) + text(X(0) + 12, Y(5) - 2, '5', { size: 14, fill: SKY, anchor: 'start' });
+  b += dot(X(1), Y(0), 6, ROSE) + text(X(1) + 11, Y(0) - 9, '1', { size: 14, fill: ROSE });
+  b += dot(X(5), Y(0), 6, ROSE) + text(X(5) - 11, Y(0) - 9, '5', { size: 14, fill: ROSE });
+  b += dot(X(3), Y(-4), 6, EMR) + text(X(3), Y(-4) + 21, '(3, −4)', { size: 12.5, fill: EMR });
+  const form = (y: number, eq: string, note: string, c: string) =>
+    rect(208, y, 184, 54, c, `${c}18`, 2, 8) + text(300, y + 23, eq, { size: 15, fill: c }) + text(300, y + 43, note, { size: 12 });
+  b += form(44, 'x² − 6x + 5', 'crosses the y-axis at 5', SKY);
+  b += form(108, '(x − 3)² − 4', 'vertex (3, −4)', EMR);
+  b += form(172, '(x − 1)(x − 5)', 'zeros 1 and 5', ROSE);
+  return art('The parabola y = x squared minus 6x plus 5 with its y-intercept 5, vertex (3, −4) and zeros 1 and 5 marked, beside its three equations', b, 'Same curve each time. The form decides what you can read off.');
+}
 
 export const SAT_SLIDES_U07_12: SlideBank = {
   // ---------------- SAT-7 — Quadratic equations and the discriminant ----------------
@@ -14,8 +36,15 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'objective',
       head: 'Where a parabola meets zero',
-      body: 'Solving x² − 5x + 6 = 0 means finding where the curve touches the x-axis: x = 2 or x = 3. A quadratic can have two answers, one, or none. You will solve them three ways and count them without solving.',
-      art: parabola({ a: 1, b: -5, c: 6 }, { range: { x: [-1, 6], y: [-2, 8] }, roots: [2, 3], vertex: false, label: 'y = x² − 5x + 6', title: 'The solutions are the crossings', caption: 'Each place the curve meets the axis is one solution.' }),
+      body: 'Solving x² − 5x + 6 = 0 means finding where the curve meets the x-axis: x = 2 or x = 3. A quadratic can have two answers, one, or none. You will solve them three ways and count them without solving.',
+      art: graph({ x: [-1, 6], y: [-2, 8] }, {
+        title: 'The solutions are the crossings', caption: 'Each place the curve meets the axis is one solution.',
+        alt: 'The parabola y = x² − 5x + 6 crossing the x-axis at 2 and at 3',
+        xt: [1, 4, 5, 6], yt: [2, 4, 6],
+        curves: [{ f: (x) => x * x - 5 * x + 6, c: AMB }],
+        pts: [{ x: 2, y: 0, s: 'x = 2', c: ROSE, dx: -4, dy: 22, a: 'end' }, { x: 3, y: 0, s: 'x = 3', c: ROSE, dx: 4, dy: 22, a: 'start' }],
+        labels: [{ x: 2.5, y: 6.6, s: 'y = x² − 5x + 6', c: AMB }],
+      }),
     },
     {
       kind: 'concept',
@@ -27,7 +56,7 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'concept',
       head: 'Factoring: multiply to c, add to b',
-      body: 'For x² − 5x + 6, look for two numbers that MULTIPLY to 6 and ADD to −5. That is −2 and −3. The area model shows why: the corner pieces are x² and 6, and the two middle strips add to −5x.',
+      body: 'For x² − 5x + 6, look for two numbers that MULTIPLY to 6 and ADD to −5. That is −2 and −3. In the area model, the corners are x² and 6, and the two strips add to −5x.',
       art: areaModel([{ label: 'x', w: 2 }, { label: '−3', w: 1.1 }], [{ label: 'x', h: 1.4 }, { label: '−2', h: 0.9 }], [['x²', '−3x'], ['−2x', '+6']], { title: '(x − 2)(x − 3)', total: '−3x − 2x = −5x', caption: 'The two strips make the middle term; the corner makes the constant.' }),
       why: 'Multiply (x + m)(x + n) and you get x² + (m + n)x + mn. The middle coefficient is the sum m + n and the constant is the product mn. So finding the factors means finding two numbers with that product and that sum. Check with (x − 2)(x − 3): the sum is −5 and the product is 6. If the x² coefficient is not 1, try factors like (2x − 1)(x + 3) for 2x² + 5x − 3 and check the middle term: 6x − x = 5x.',
     },
@@ -42,7 +71,11 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'concept',
       head: 'The discriminant counts solutions',
       body: 'If b² − 4ac is positive there are two real solutions, if it is zero there is one, and if it is negative there are none. On a graph, that is crossing twice, touching once, or floating clear.',
-      art: funcGraph([{ f: (x) => x * x - 3, label: 'two', color: EMR }, { f: (x) => x * x, label: 'one', color: SKY }, { f: (x) => x * x + 2, label: 'none', color: ROSE }], { range: { x: [-3, 3], y: [-4, 7] }, title: 'Cross, touch, or miss', caption: 'Positive, zero, and negative discriminants.' }),
+      art: panels({ x: [-3, 3], y: [-3, 5] }, [
+        { name: 'two', sub: 'b² − 4ac > 0', c: EMR, curves: [{ f: (x) => x * x - 2, c: AMB }], dots: [[-Math.SQRT2, 0], [Math.SQRT2, 0]] },
+        { name: 'one', sub: 'b² − 4ac = 0', c: SKY, curves: [{ f: (x) => x * x, c: AMB }], dots: [[0, 0]] },
+        { name: 'none', sub: 'b² − 4ac < 0', c: ROSE, curves: [{ f: (x) => x * x + 1, c: AMB }] },
+      ], { title: 'Cross, touch, or miss the x-axis', caption: 'Each dot is a real solution.', alt: 'Three small parabolas: one crosses the x-axis twice, one touches it once, and one floats above it' }),
       why: 'The discriminant sits under the square root in the formula. A positive number has two square roots, so ± gives two different answers. Zero has only one root, so the plus and minus answers are the same. A negative number has no real square root, because squaring never gives a negative.',
     },
     {
@@ -55,7 +88,13 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'example',
       head: 'A negative solution: x² + 2x − 15 = 0',
       body: 'Solve x² + 2x − 15 = 0. The constant is negative, so what does that say about the two solutions?',
-      art: parabola({ a: 1, b: 2, c: -15 }, { range: { x: [-7, 5], y: [-18, 8] }, roots: [-5, 3], vertex: false, title: 'Roots on both sides of zero', caption: 'A negative constant means one root is negative and one is positive.' }),
+      art: graph({ x: [-7, 5], y: [-18, 8] }, {
+        title: 'One on each side of zero', caption: 'A negative constant means one root is negative and one is positive.',
+        alt: 'The parabola y = x² + 2x − 15 crossing the x-axis at −5 and at 3',
+        xt: [-2, 2], yt: [-10, 5],
+        curves: [{ f: (x) => x * x + 2 * x - 15, c: AMB }],
+        pts: [{ x: -5, y: 0, s: 'x = −5', c: ROSE, dx: 12, dy: -10, a: 'start' }, { x: 3, y: 0, s: 'x = 3', c: ROSE, dx: -12, dy: -10, a: 'end' }],
+      }),
       steps: { steps: [{ tex: '5 \\cdot (-3) = -15,\\ \\ 5 + (-3) = 2', text: 'Find two numbers that multiply to c = −15 and add to b = 2. A negative product means one number is positive and one is negative, and the positive one must be larger because the sum is positive. That gives 5 and −3.' }, { tex: '(x + 5)(x - 3) = 0', text: 'Write the factors. Check by expanding: x² − 3x + 5x − 15 = x² + 2x − 15, so the factoring is correct.' }, { tex: 'x + 5 = 0 \\text{ or } x - 3 = 0', text: 'Apply the zero-product rule: a product is zero only when one factor is zero, so set each factor equal to zero separately.' }, { tex: 'x = -5 \\text{ or } x = 3', text: 'Solve each one. Notice the factor (x + 5) gives x = −5, the opposite sign. Quick check: the solutions should add to −b/a = −2, and −5 + 3 = −2.' }], answer: 'x = -5,\\ 3' },
     },
     {
@@ -103,8 +142,8 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       body: 'x² = 16 has two solutions, 4 and −4, because both square to 16. Writing only 4 loses half the answer — and "sum of the solutions" questions depend on it.',
       compare: {
         cols: [
-          { title: 'Half the answer', tex: 'x^2 = 16 \\Rightarrow x = 4', lines: ['Forgot the negative root'], tone: 'bad' },
-          { title: 'Both answers', tex: 'x^2 = 16 \\Rightarrow x = \\pm 4', lines: ['(−4)² is also 16'], tone: 'ok' },
+          { title: 'Half of x² = 16', tex: 'x = 4', lines: ['Forgot the negative root'], tone: 'bad' },
+          { title: 'All of x² = 16', tex: 'x = \\pm 4', lines: ['(−4)² is also 16'], tone: 'ok' },
         ],
       },
     },
@@ -127,13 +166,20 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'objective',
       head: 'Three numbers every parabola hides',
-      body: 'The parabola y = x² − 6x + 5 has a vertex at (3, −4), zeros at x = 1 and x = 5, and a y-intercept of 5. Each form of the equation shows one of these for free. You will learn which form shows which.',
-      art: parabola({ a: 1, b: -6, c: 5 }, { range: { x: [-1, 7], y: [-6, 8] }, roots: [1, 5], title: 'Vertex, zeros, and intercept', caption: 'Three features, three forms of the same equation.' }),
+      body: 'The parabola y = x² − 6x + 5 has a vertex at (3, −4), zeros at x = 1 and x = 5, and a y-intercept of 5. Each form of the equation shows one of these for free.',
+      art: graph({ x: [-1, 7], y: [-6, 8] }, {
+        title: 'Vertex, zeros, and y-intercept', caption: 'Three features, three forms of the same equation.',
+        alt: 'The parabola y = x² − 6x + 5 with its y-intercept 5, its zeros 1 and 5 and its vertex (3, −4) marked',
+        xt: [2, 4, 7], yt: [-4, -2, 2],
+        curves: [{ f: (x) => x * x - 6 * x + 5, c: AMB }],
+        pts: [{ x: 0, y: 5, s: 'y-intercept 5', c: SKY, dx: 12, dy: -3, a: 'start' }, { x: 1, y: 0, s: 'x = 1', c: ROSE, dx: 12, dy: -9, a: 'start' }, { x: 5, y: 0, s: 'x = 5', c: ROSE, dx: -12, dy: -9, a: 'end' }, { x: 3, y: -4, s: 'vertex (3, −4)', c: EMR, dy: 22 }],
+      }),
     },
     {
       kind: 'concept',
       head: 'Each form shows one feature',
       body: 'The same parabola can be written three ways. Standard form shows the y-intercept. Vertex form shows the turning point. Factored form shows where it crosses the x-axis.',
+      art: parabolaForms(),
       compare: {
         cols: [
           { title: 'Standard', tex: 'ax^2 + bx + c', lines: ['y-intercept is c'], tone: 'accent' },
@@ -146,8 +192,11 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'concept',
       head: 'The sign of a sets the direction',
-      body: 'When a is positive the parabola opens UP like a cup, and the vertex is the lowest point. When a is negative it opens DOWN, and the vertex is the highest point — a maximum.',
-      art: funcGraph([{ f: (x) => x * x - 2, label: 'a > 0: up', color: SKY }, { f: (x) => -x * x + 2, label: 'a < 0: down', color: ROSE }], { range: { x: [-3, 3], y: [-5, 5] }, title: 'Cup or cap', caption: 'A positive a holds water; a negative a spills it.' }),
+      body: 'When a is positive the parabola opens UP like a cup, and the vertex is the lowest point. When a is negative it opens DOWN like a cap, and the vertex is the highest point.',
+      art: panels({ x: [-3, 3], y: [-4.5, 4.5] }, [
+        { name: 'a is positive', sub: 'vertex is the lowest point', c: SKY, curves: [{ f: (x) => x * x - 2, c: SKY }], dots: [[0, -2]] },
+        { name: 'a is negative', sub: 'vertex is the highest point', c: ROSE, curves: [{ f: (x) => -x * x + 2, c: ROSE }], dots: [[0, 2]] },
+      ], { title: 'Cup or cap', caption: 'A positive a holds water; a negative a spills it.', alt: 'Two small graphs: a parabola opening upward with its lowest point marked, and one opening downward with its highest point marked' }),
       why: 'For large x the term ax² beats the bx and c terms. If a is positive, ax² is positive on both sides, so the curve climbs both ways and the vertex is a low point. If a is negative, both sides fall, so the vertex is a high point. Try y = −x² + 2: at x = 0 it is 2, and at x = 3 it is −7.',
     },
     {
@@ -155,7 +204,17 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       head: 'The vertex sits halfway between the zeros',
       body: 'A parabola is symmetric, so its axis runs through the middle. For y = x² − 2x − 8, the zeros are −2 and 4, and halfway is 1. That is also −b/2a.',
       formula: { tex: 'x_{\\text{vertex}} = -\\frac{b}{2a} = \\frac{r + s}{2}', note: 'Average the zeros, or use −b/2a.', parts: [{ sym: '-b/2a', means: 'works straight from standard form', tone: 'accent' }, { sym: '(r + s)/2', means: 'the midpoint of the two zeros', tone: 'ok' }] },
-      art: parabola({ a: 1, b: -2, c: -8 }, { range: { x: [-4, 6], y: [-11, 8] }, roots: [-2, 4], title: 'Symmetric about x = 1', caption: 'Halfway between −2 and 4 is 1.' }),
+      art: graph({ x: [-4, 6], y: [-11, 8] }, {
+        title: 'Three across to each zero', caption: 'Halfway between −2 and 4 is 1.',
+        alt: 'The parabola y = x² − 2x − 8 with zeros −2 and 4, vertex (1, −9), and a dashed line of symmetry at x = 1',
+        xt: [-4, 6], yt: [-5, 5],
+        curves: [{ f: (x) => x * x - 2 * x - 8, c: AMB }],
+        over: (ax) => line(ax.X(1), ax.Y(7.5), ax.X(1), ax.Y(-9), VIO, 2, '6 5')
+          + text(ax.X(-0.5), ax.Y(0) - 9, '3', { size: 14, fill: SKY }) + text(ax.X(2.5), ax.Y(0) - 9, '3', { size: 14, fill: SKY })
+          + line(ax.X(-2), ax.Y(0), ax.X(1), ax.Y(0), SKY, 3.4) + line(ax.X(1), ax.Y(0), ax.X(4), ax.Y(0), SKY, 3.4),
+        pts: [{ x: -2, y: 0, s: '−2', c: ROSE, dx: -8, dy: 19, a: 'end' }, { x: 4, y: 0, s: '4', c: ROSE, dx: 8, dy: 19, a: 'start' }, { x: 1, y: -9, s: 'vertex (1, −9)', c: EMR, dx: 10, dy: 17, a: 'start' }],
+        labels: [{ x: 1, y: 6.2, s: 'x = 1', c: VIO, dx: 8, a: 'start' }],
+      }),
       why: 'A parabola is a mirror image across its axis, so any two points at the same height are the same distance from the axis. The two zeros are both at height 0, so the axis is exactly between them. In the formula, the zeros are −b/2a plus and minus the same amount, so their average is −b/2a.',
     },
     {
@@ -169,7 +228,15 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'example',
       head: 'Read the zeros: y = (x + 2)(x − 6)',
       body: 'Find the zeros and the vertex of y = (x + 2)(x − 6) without expanding it.',
-      art: parabola({ a: 1, b: -4, c: -12 }, { range: { x: [-4, 8], y: [-18, 8] }, roots: [-2, 6], title: 'Zeros at −2 and 6', caption: 'Halfway between them, at x = 2, is the vertex.' }),
+      art: graph({ x: [-4, 8], y: [-19, 8] }, {
+        title: 'Zeros at −2 and 6', caption: 'Halfway between them, at x = 2, is the vertex.',
+        alt: 'The parabola y = (x + 2)(x − 6) with zeros −2 and 6 and vertex (2, −16)',
+        xt: [-4, 4, 8], yt: [-5, 5],
+        curves: [{ f: (x) => (x + 2) * (x - 6), c: AMB }],
+        over: (ax) => line(ax.X(2), ax.Y(7), ax.X(2), ax.Y(-16), VIO, 2, '6 5'),
+        pts: [{ x: -2, y: 0, s: 'x = −2', c: ROSE, dx: 10, dy: -9, a: 'start' }, { x: 6, y: 0, s: 'x = 6', c: ROSE, dx: -10, dy: -9, a: 'end' }, { x: 2, y: -16, s: 'vertex (2, −16)', c: EMR, dy: 21 }],
+        labels: [{ x: 2, y: 5.6, s: 'x = 2', c: VIO, dx: 8, a: 'start' }],
+      }),
       steps: { steps: [{ tex: 'x + 2 = 0 \\text{ or } x - 6 = 0', text: 'The zeros are where y = 0. By the zero-product rule, y is zero exactly when one factor is zero, so set each factor to zero.' }, { tex: 'x = -2 \\text{ or } x = 6', text: 'Solve each. Notice the signs flip: (x + 2) gives −2, and (x − 6) gives +6.' }, { tex: 'x = \\frac{-2 + 6}{2} = 2', text: 'A parabola is symmetric, so its vertex lies on the line halfway between the zeros. Average them: (−2 + 6) ÷ 2 = 2.' }, { tex: 'y = (2 + 2)(2 - 6) = 4(-4) = -16', text: 'Plug x = 2 into the original to get the vertex height. The result is negative, which fits a cup-shaped parabola that dips below the axis between its zeros.' }], answer: '\\text{zeros } -2,\\ 6;\\ \\text{vertex } (2,\\,-16)' },
     },
     {
@@ -189,7 +256,14 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'example',
       head: 'Picture it first: a thrown ball',
       body: 'A ball height is h(t) = −16t² + 64t feet after t seconds. Sketch the shape, then find the highest point.',
-      art: parabola({ a: -16, b: 64, c: 0 }, { range: { x: [0, 5], y: [0, 80] }, xLabel: 't', yLabel: 'h', title: 'Up for 2 seconds, down for 2', caption: 'The vertex of a downward parabola is its maximum.' }),
+      art: graph({ x: [0, 5], y: [0, 80] }, {
+        title: 'Up for 2 seconds, down for 2', caption: 'The vertex of a downward parabola is its maximum.',
+        alt: 'The height of the ball against time: up from 0 to 64 feet at 2 seconds and back to 0 at 4 seconds',
+        xt: [1, 2, 3, 4, 5], yt: [20, 40, 60], xLabel: 'seconds', yLabel: 'height (ft)',
+        curves: [{ f: (x) => -16 * x * x + 64 * x, c: AMB }],
+        over: (ax) => line(ax.X(2), ax.Y(0), ax.X(2), ax.Y(64), EMR, 2, '6 5'),
+        pts: [{ x: 2, y: 64, s: 'top: 64 ft at 2 s', c: EMR }],
+      }),
       steps: { steps: [{ tex: 'a = -16 < 0', text: 'Read the sign of a. It is negative, so the parabola opens downward like a cap, and the vertex is the highest point. That is why the ball goes up and then comes back down.' }, { tex: 't = -\\frac{b}{2a} = -\\frac{64}{2(-16)} = 2', text: 'Use t = −b/2a to find when the top happens. Another way: h(t) = −16t(t − 4) has zeros at 0 and 4, and the halfway time is 2.' }, { tex: 'h(2) = -16(4) + 64(2)', text: 'Put t = 2 into the formula to get the height. The question asks for the height, not the time, so you need this second step.' }, { tex: 'h(2) = -64 + 128 = 64', text: 'Compute: −16 times 4 is −64, and 64 times 2 is 128. The ball peaks at 64 feet after 2 seconds, and it lands at t = 4.' }], answer: '64\\text{ feet}' },
     },
     {
@@ -210,8 +284,8 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       body: 'In vertex form, (x − 3) means the vertex is at x = +3, and (x + 3) means x = −3. Reading the sign as written puts the vertex on the wrong side.',
       compare: {
         cols: [
-          { title: 'Read as written', tex: '(x + 3)^2 \\to h = 3', lines: ['Wrong side of the axis'], tone: 'bad' },
-          { title: 'Flip it', tex: '(x + 3)^2 \\to h = -3', lines: ['x + 3 is zero at −3'], tone: 'ok' },
+          { title: '(x + 3)² as written', tex: 'h = 3', lines: ['Wrong side of the axis'], tone: 'bad' },
+          { title: '(x + 3)² flipped', tex: 'h = -3', lines: ['x + 3 is zero at −3'], tone: 'ok' },
         ],
       },
     },
@@ -235,21 +309,38 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'objective',
       head: 'When a line meets a curve',
       body: 'The parabola y = x² and the line y = x + 6 cross at two points, (3, 9) and (−2, 4). Finding them is a quadratic in disguise. You will also read factors from zeros and solve equations with x in a denominator.',
-      art: funcGraph([{ f: (x) => x * x, label: 'y = x²', color: AMB }, { f: (x) => x + 6, label: 'y = x + 6', color: SKY }], { range: { x: [-4, 4], y: [-1, 12] }, points: [{ x: 3, y: 9, label: '(3, 9)', color: VIO }, { x: -2, y: 4, label: '(−2, 4)', color: VIO }], title: 'Two crossings', caption: 'Each crossing is a solution of the system.' }),
+      art: graph({ x: [-4, 4], y: [-1, 12] }, {
+        title: 'Two crossings', caption: 'Each crossing is a solution of the system.',
+        alt: 'The parabola y = x² and the line y = x + 6 crossing at (−2, 4) and (3, 9)',
+        xt: [-4, -2, 2, 4], yt: [3, 9, 12],
+        curves: [{ f: (x) => x * x, c: AMB }, { f: (x) => x + 6, c: SKY }],
+        pts: [{ x: 3, y: 9, s: '(3, 9)', c: VIO, dx: 9, dy: 16, a: 'start' }, { x: -2, y: 4, s: '(−2, 4)', c: VIO, dx: 12, dy: 17, a: 'start' }],
+        labels: [{ x: 1.35, y: 1, s: 'y = x²', c: AMB, a: 'start' }, { x: 1.8, y: 8.6, s: 'y = x + 6', c: SKY, a: 'end' }],
+      }),
     },
     {
       kind: 'concept',
       head: 'A line can meet a parabola 0, 1, or 2 times',
-      body: 'Set the two expressions equal and you get a quadratic. Its discriminant tells you how many times they meet — just like a quadratic equation.',
-      art: funcGraph([{ f: (x) => x * x, color: AMB }, { f: (x) => x + 2, label: 'twice', color: EMR }, { f: (x) => 2 * x - 1, label: 'once', color: SKY }, { f: (x) => x - 2, label: 'never', color: ROSE }], { range: { x: [-3, 4], y: [-4, 9] }, title: 'Cross, touch, or miss', caption: 'The line that just touches is tangent to the curve.' }),
+      body: 'Set the two expressions equal and you get a quadratic. Its discriminant, b² − 4ac, tells you how many times they meet: positive is two, zero is one, negative is none.',
+      art: panels({ x: [-3, 3], y: [-2.5, 6] }, [
+        { name: 'twice', sub: 'y = x + 2', c: EMR, curves: [{ f: (x) => x * x, c: AMB }, { f: (x) => x + 2, c: EMR }], dots: [[-1, 1], [2, 4]] },
+        { name: 'once', sub: 'y = 2x − 1', c: SKY, curves: [{ f: (x) => x * x, c: AMB }, { f: (x) => 2 * x - 1, c: SKY }], dots: [[1, 1]] },
+        { name: 'never', sub: 'y = x − 2', c: ROSE, curves: [{ f: (x) => x * x, c: AMB }, { f: (x) => x - 2, c: ROSE }] },
+      ], { title: 'The curve y = x² and three lines', caption: 'A line that just touches is called tangent to the curve.', alt: 'Three small graphs of y = x²: the line y = x + 2 crosses it twice, y = 2x − 1 touches it once, and y = x − 2 misses it' }),
       why: 'A crossing point has the same x and y on both graphs, so setting the two expressions equal finds it. That leaves a quadratic in x, which has at most two solutions. Check: x² = x + 2 gives x² − x − 2 = 0, discriminant 9, so two crossings. Using x² = x − 2 gives discriminant −7, so none.',
     },
     {
       kind: 'concept',
       head: 'The Factor Theorem',
-      body: 'If plugging a into a polynomial gives zero, then (x − a) is one of its factors. And a zero of the factor is a zero of the graph. Factors and zeros are the same information.',
+      body: 'If plugging a into a polynomial gives zero, then (x − a) is one of its factors. It works both ways: every zero gives a factor, and every factor gives a zero.',
       formula: { tex: 'p(a) = 0 \\iff (x - a) \\text{ is a factor}', note: 'Zeros and factors come in matching pairs.', parts: [{ sym: 'p(a) = 0', means: 'the graph meets the x-axis at a', tone: 'accent' }, { sym: 'x - a', means: 'the matching factor, with the sign flipped', tone: 'ok' }] },
-      art: funcGraph([{ f: (x) => (x + 1) * (x - 2) * (x - 5) / 2, color: VIO }], { range: { x: [-2, 6], y: [-10, 10] }, zeros: [{ at: -1, label: 'x + 1' }, { at: 2, label: 'x − 2' }, { at: 5, label: 'x − 5' }], title: 'Each zero names a factor', caption: 'Zeros at −1, 2, and 5 mean factors (x + 1), (x − 2), (x − 5).' }),
+      art: graph({ x: [-2, 6], y: [-8, 8] }, {
+        title: 'Each zero names a factor', caption: 'Zeros at −1, 2, and 5 mean factors (x + 1), (x − 2), (x − 5).',
+        alt: 'A cubic curve crossing the x-axis at −1, 2 and 5, with the factors x + 1, x − 2 and x − 5 beside the crossings',
+        xt: [1, 3, 4], yt: [-5, 5],
+        curves: [{ f: (x) => (x + 1) * (x - 2) * (x - 5) / 2, c: SKY }],
+        pts: [{ x: -1, y: 0, s: 'x + 1', c: ROSE, dx: 9, dy: 20, a: 'start' }, { x: 2, y: 0, s: 'x − 2', c: ROSE, dx: 10, dy: -9, a: 'start' }, { x: 5, y: 0, s: 'x − 5', c: ROSE, dx: 10, dy: 20, a: 'start' }],
+      }),
       why: 'Dividing by (x − a) gives p(x) = (x − a)q(x) + r, where r is the remainder. Put in x = a and the first part is 0, so p(a) = r. If p(a) = 0, the remainder is 0, so (x − a) divides evenly. Check with x² − 5x + 6: p(2) = 4 − 10 + 6 = 0, and (x − 2) is a factor.',
     },
     {
@@ -307,8 +398,16 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'trap',
       head: 'An answer that breaks a denominator',
-      body: 'Solving x/(x − 3) = 3/(x − 3) + 2 gives x = 3. But x = 3 makes the denominators zero, so it is not allowed. The equation has no solution, and the graphs never meet. Check after squaring too: √x = x − 2 leads to x = 1 and x = 4, but only 4 works.',
-      art: funcGraph([{ f: (x) => x / (x - 3), label: 'left side', color: SKY }, { f: (x) => 3 / (x - 3) + 2, label: 'right side', color: ROSE }], { range: { x: [-2, 8], y: [-6, 8] }, vAsymptotes: [{ at: 3, label: 'x = 3 banned' }], title: 'Always one apart', caption: 'The two sides are parallel curves, split by the banned value.' }),
+      body: 'Solving x/(x − 3) = 3/(x − 3) + 2 gives x = 3. But x = 3 makes both denominators zero, so it is not allowed. The equation has no solution, and the graphs never meet.',
+      why: 'To clear the fractions you multiply both sides by x − 3. That gives x = 3 + 2(x − 3), so x = 3. But at x = 3 you multiplied by 0, which can make a false equation look true. Squaring can add false answers too: √x = x − 2 leads to x = 1 and x = 4, but x = 1 gives 1 = −1, so only 4 works. Always check in the original.',
+      art: graph({ x: [-2, 8], y: [-6, 8] }, {
+        title: 'The two sides never meet', caption: 'The right side is always exactly 1 more than the left side.',
+        alt: 'Two curves of the same shape, one always 1 above the other, on both sides of a dashed vertical line at x = 3',
+        xt: [-2, 4, 6, 8], yt: [-5, 5],
+        curves: [{ f: (x) => (x === 3 ? NaN : x / (x - 3)), c: SKY }, { f: (x) => (x === 3 ? NaN : 3 / (x - 3) + 2), c: AMB }],
+        under: (ax) => line(ax.X(3), ax.Y(-6), ax.X(3), ax.Y(8), ROSE, 2.2, '6 5'),
+        labels: [{ x: 3, y: 7, s: 'x = 3 banned', c: ROSE, dx: -8, a: 'end' }, { x: 5.3, y: 4, s: 'right side', c: AMB, a: 'start' }, { x: 5.6, y: 0.6, s: 'left side', c: SKY, a: 'start' }],
+      }),
     },
     {
       kind: 'challenge',
@@ -330,7 +429,17 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'objective',
       head: 'Adding versus multiplying',
       body: 'A line grows by adding the same amount each step. An exponential grows by MULTIPLYING by the same factor, so it starts slow and then races ahead. The SAT asks you to build these models and read their numbers.',
-      art: funcGraph([{ f: (x) => 3 * x + 2, label: 'linear: +3 each step', color: SKY }, { f: (x) => 2 * Math.pow(2, x), label: 'exponential: ×2 each step', color: ROSE }], { range: { x: [0, 4], y: [0, 34] }, title: 'Slow start, fast finish', caption: 'By x = 4 the exponential is more than double the line.' }),
+      art: graph({ x: [0, 4], y: [0, 34] }, {
+        title: 'Slow start, fast finish', caption: 'By x = 4 the exponential is more than double the line.',
+        alt: 'From the same start at 2, a line through 5, 8, 11 and 14 and a curve through 4, 8, 16 and 32',
+        xt: [1, 2, 3, 4], yt: [10, 20, 30],
+        curves: [{ f: (x) => 3 * x + 2, c: SKY }, { f: (x) => 2 * Math.pow(2, x), c: ROSE }],
+        pts: [
+          ...[[0, 2], [1, 5], [2, 8]].map(([x, y]) => ({ x, y, c: SKY })), { x: 3, y: 11, s: '11', c: SKY, dy: 20 }, { x: 4, y: 14, s: '14', c: SKY, dx: -2, dy: 20 },
+          { x: 1, y: 4, c: ROSE }, { x: 3, y: 16, s: '16', c: ROSE, dx: -12, dy: -5 }, { x: 4, y: 32, s: '32', c: ROSE, dx: -12, dy: -1, a: 'end' as const },
+        ],
+        labels: [{ x: 0.35, y: 24, s: 'exponential: ×2 each step', c: ROSE, a: 'start' }, { x: 0.35, y: 20.5, s: 'linear: +3 each step', c: SKY, a: 'start' }],
+      }),
     },
     {
       kind: 'concept',
@@ -342,7 +451,7 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'concept',
       head: 'Percent change becomes a factor',
-      body: 'Growing by 5% keeps all of it plus 5% more: the factor is 1.05. Shrinking by 5% keeps only 95%: the factor is 0.95. The factor is always what REMAINS.',
+      body: 'Growing by 5% keeps all of it and adds 5% more: the factor is 1.05. Shrinking by 5% keeps only 95%: the factor is 0.95. The factor says how much you have AFTER the change.',
       compare: {
         cols: [
           { title: 'Growth by r', tex: 'b = 1 + r', lines: ['5% up → 1.05', 'b is bigger than 1'], tone: 'ok' },
@@ -355,7 +464,13 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'concept',
       head: 'Decay gets close to zero but never reaches it',
       body: 'Halving 100 again and again gives 50, 25, 12.5, and so on. It keeps shrinking but never hits zero, because half of something is still something.',
-      art: funcGraph([{ f: (x) => 100 * Math.pow(0.5, x), color: EMR }], { range: { x: [0, 6], y: [0, 110] }, hAsymptote: { at: 0 }, points: [{ x: 1, y: 50, label: '50', color: SKY }, { x: 2, y: 25, label: '25', color: SKY }], title: 'Halving every step', caption: 'The curve flattens toward the axis without touching it.' }),
+      art: graph({ x: [0, 6], y: [0, 110] }, {
+        title: 'Halving every step', caption: 'The curve flattens toward the axis without touching it.',
+        alt: 'A curve falling from 100 to 50 to 25 to 12.5, getting closer to the x-axis but never reaching it',
+        xt: [1, 2, 3, 4, 5, 6], yt: [25, 50, 75, 100],
+        curves: [{ f: (x) => 100 * Math.pow(0.5, x), c: EMR }],
+        pts: [[0, 100, '100'], [1, 50, '50'], [2, 25, '25'], [3, 12.5, '12.5']].map(([x, y, s]) => ({ x: Number(x), y: Number(y), s: String(s), c: SKY, dx: 11, dy: x === 0 ? 5 : -6, a: 'start' as const })),
+      }),
       why: 'Each step multiplies by a positive factor less than 1, and a positive number times a positive number is still positive. So the value shrinks every time but cannot reach 0. Halving 100 gives 50, 25, 12.5, 6.25, and 3.125. These values keep falling, but each one is half of something positive.',
     },
     {
@@ -389,7 +504,7 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'example',
       head: 'Read the percent: f(t) = 50(0.9)ᵗ',
       body: 'In f(t) = 50(0.9)ᵗ, what percent does the value change by each step?',
-      art: bars([{ name: 'f(t)', vals: [50, 45, 40.5, 36.45], color: VIO }], { labels: ['t = 0', 't = 1', 't = 2', 't = 3'], title: 'Keep 90% each step', caption: 'Every bar is 90% of the one before it.' }),
+      art: valueBars([{ name: 't = 0', v: 50, s: '50', c: VIO }, { name: 't = 1', v: 45, s: '45', c: VIO }, { name: 't = 2', v: 40.5, s: '40.5', c: VIO }, { name: 't = 3', v: 36.45, s: '36.45', c: VIO }], { title: 'Keep 90% each step', caption: 'Every bar is 90% of the one before it.', alt: 'Four bars falling from 50 to 45 to 40.5 to 36.45' }),
       steps: { steps: [{ tex: 'b = 0.9', text: 'Find the factor, the number being raised to the power t. In a · bᵗ, b is what you multiply by each step.' }, { tex: '0.9 < 1', text: 'Compare b with 1. A factor below 1 shrinks the value, so this is decay, not growth.' }, { tex: '1 - 0.9 = 0.1', text: 'Subtract the factor from 1 to get the rate. The function keeps 90% each step, so it loses 10%.' }, { tex: '50 \\to 45', text: 'Check with numbers. At t = 0 the value is 50, and at t = 1 it is 45, a drop of 5, which is 10% of 50.' }], answer: '\\text{decreases by } 10\\%' },
     },
     {
@@ -456,7 +571,7 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'concept',
       head: 'A ratio splits a whole into parts',
       body: 'Red to blue in a 2 : 3 ratio means every group of 5 marbles has 2 red and 3 blue. With 40 marbles, one part is 40 ÷ 5 = 8. So there are 16 red and 24 blue.',
-      art: tape([{ label: 'red', boxes: 2, each: '8', color: ROSE }, { label: 'blue', boxes: 3, each: '8', color: SKY }], { title: '2 : 3 with 40 in all', total: '5 parts, each part is 8', caption: 'Find one part, then count parts.' }),
+      art: row([{ n: 2, each: '8', label: 'red: 16', c: ROSE }, { n: 3, each: '8', label: 'blue: 24', c: SKY }], { title: '2 : 3 makes 5 equal parts', whole: '40 marbles', caption: 'Find one part, then count parts.', alt: 'A bar of 40 marbles cut into five equal parts of 8: two parts red, which is 16, and three parts blue, which is 24' }),
       why: 'A 2 : 3 ratio means the whole is cut into 2 + 3 = 5 equal pieces, with red getting 2 of them and blue 3. Since the pieces are equal, one piece is the total divided by 5. For 40 marbles that is 8, so red is 2 × 8 = 16 and blue is 3 × 8 = 24, which adds back to 40.',
     },
     {
@@ -535,8 +650,8 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'objective',
       head: 'Percents are multipliers',
-      body: 'A price goes from $50 to $62 — a 24% increase. On the SAT almost every percent question gets easier if you turn the percent into a number to multiply by. You will learn percent of, percent change, and working backward.',
-      art: bars([{ name: 'price', vals: [50, 62], color: SKY }], { labels: ['before', 'after'], title: '$50 up to $62', caption: 'The extra $12 is 24% of the original $50.' }),
+      body: 'A price goes from $50 to $62, a 24% increase. Almost every percent question gets easier if you turn the percent into a number to multiply by. You will learn percent of, percent change, and working backward.',
+      art: valueBars([{ name: 'before', v: 50, s: '$50' }, { name: 'after', v: 62, s: '$62', c: EMR }], { title: '$50 × 1.24 = $62', caption: 'The extra $12 above the dashed line is 24% of the original $50.', alt: 'Two bars, 50 dollars before and 62 dollars after, with a dashed line at 50 showing the extra 12 dollars', level: 50 }),
     },
     {
       kind: 'concept',
@@ -567,8 +682,8 @@ export const SAT_SLIDES_U07_12: SlideBank = {
     {
       kind: 'concept',
       head: 'Changes in a row multiply',
-      body: 'Up 10% and then down 10% is not a wash. It is 1.1 × 0.9 = 0.99, so you end 1% lower than you started. Chain the multipliers; never add the percents.',
-      art: flow([{ label: 'Start: $100', color: SKY }, { label: '× 1.1 → $110', color: EMR }, { label: '× 0.9 → $99', color: ROSE }], { title: 'Up 10%, then down 10%', caption: 'The second 10% is taken from a bigger number.' }),
+      body: 'Up 10% and then down 10% does not bring you back. It is 1.1 × 0.9 = 0.99, so you end 1% lower than you started. Chain the multipliers; never add the percents.',
+      art: valueBars([{ name: 'start', v: 100, s: '$100' }, { name: '× 1.1', v: 110, s: '$110', c: EMR }, { name: '× 0.9', v: 99, s: '$99', c: ROSE }], { title: 'Up 10%, then down 10%', caption: 'Up $10, then down $11. The second 10% is taken from a bigger number.', alt: 'Three bars: 100 dollars, then 110 dollars, then 99 dollars, with a dashed line at 100', level: 100 }),
       why: 'Each percent is taken from the amount at that moment, not from the original. From $100, up 10% gives $110, and then down 10% takes off 10% of $110, which is $11, not $10. That leaves $99. Each step multiplies, 1.1 × 0.9 = 0.99, so adding the percents would give the wrong answer.',
     },
     {
@@ -608,7 +723,7 @@ export const SAT_SLIDES_U07_12: SlideBank = {
       kind: 'example',
       head: 'Picture it first: 18 out of 72',
       body: '18 is what percent of 72? Draw 72 as a circle and see how much of it 18 fills.',
-      art: pie([{ label: '18', part: 1, color: AMB }, { label: '54', part: 3, color: SKY }], { title: '18 is one quarter of 72', caption: 'One of four equal parts is 25%.' }),
+      art: pie([{ label: '18 is', part: 1, color: AMB }, { label: '54 is', part: 3, color: SKY }], { title: '18 is one quarter of 72', caption: 'One of four equal parts is 25%.' }),
       steps: { steps: [{ tex: '\\tfrac{\\text{part}}{\\text{whole}} = \\tfrac{18}{72}', text: 'Put the part over the whole. A percent compares a piece to the full amount, and here the piece is 18 and the whole is 72.' }, { tex: '72 \\div 18 = 4', text: 'See how many 18s fit in 72. Four equal pieces make the whole, which is what the circle shows.' }, { tex: '\\tfrac{18}{72} = \\tfrac{1}{4} = 0.25', text: 'One piece out of four is one quarter. Dividing top and bottom by 18 simplifies the fraction to 1/4, which is 0.25 as a decimal.' }, { tex: '0.25 = 25\\%', text: 'Multiply by 100 to write it as a percent. Test-day move: a quarter is 25%, which is a fact worth memorizing.' }], answer: '25\\%' },
     },
     {

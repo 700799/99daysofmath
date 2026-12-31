@@ -48,9 +48,9 @@
     }
   ],
   "explanation": [
-    "Multiplying by a factor greater than $1$ scales a number **up**; by a factor less than $1$ scales it **down**.",
-    "$\\frac{7}{8}$, $\\frac{3}{4}$ are less than $1$ (products shrink); $\\times 1$ keeps it equal.",
-    "$\\frac{9}{8} > 1$, so $\\frac{5}{6} \\times \\frac{9}{8}$ is the only product bigger than $\\frac{5}{6}$."
+    "Every choice multiplies $\\frac{5}{6}$ by something. Multiplying by $1$ keeps it the same, by more than $1$ makes it bigger, and by less than $1$ makes it smaller.",
+    "In choices A and D, $\\frac{7}{8}$ and $\\frac{3}{4}$ are less than $1$, so those products are smaller. Choice B multiplies by $1$, so it is equal.",
+    "In choice C, $\\frac{9}{8}$ is more than $1$ because $9$ eighths is more than the $8$ eighths in a whole. So $\\frac{5}{6} \\times \\frac{9}{8}$ is the only product greater than $\\frac{5}{6}$, choice C."
   ],
   "alternativeExplanations": [
     {

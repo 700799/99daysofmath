@@ -27,14 +27,49 @@ export const rad = (d: number) => (d * Math.PI) / 180;
 
 // ── primitives ─────────────────────────────────────────────────────────────
 
+/** "x = -2" printed with a true minus sign. */
+const minus = (s: string) => s.replace(/(^|[\s(=,])-(?=[\d.a-z])/g, '$1−');
+
+/** The smallest label a drawing may use, in canvas units. */
+export const MIN_LABEL = 11.5;
+
 export function text(
   x: number,
   y: number,
   s: string,
   o: { size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; op?: number } = {},
 ): string {
-  const { size = 13, fill = INK, anchor = 'middle', op } = o;
-  return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="${anchor}"${op !== undefined ? ` opacity="${op}"` : ''}>${esc(s)}</text>`;
+  const { fill = INK, anchor = 'middle' } = o;
+  // On a phone the canvas is about 340px wide: anything smaller or fainter is lost.
+  const size = Math.max(MIN_LABEL, o.size ?? 13);
+  const op = o.op !== undefined && o.op > 0.5 ? Math.max(0.8, o.op) : o.op;
+  return `<text x="${f(x)}" y="${f(y)}" font-size="${f(size)}" font-weight="700" fill="${fill}" text-anchor="${anchor}"${op !== undefined ? ` opacity="${op}"` : ''}>${esc(minus(s))}</text>`;
+}
+
+/** A label centred in a box `maxW` wide, broken over lines rather than shrunk. */
+export function boxLabel(x: number, cy: number, s: string, maxW: number, o: { size?: number; fill?: string; lines?: number } = {}): string {
+  const { size = 14, fill = INK, lines = 2 } = o;
+  const wrap = (chars: number): string[] => {
+    const out: string[] = [];
+    for (const w of s.split(' ')) {
+      const last = out[out.length - 1];
+      if (last !== undefined && (last + ' ' + w).length <= chars) out[out.length - 1] = last + ' ' + w;
+      else out.push(w);
+    }
+    return out;
+  };
+  for (let z = size; ; z -= 0.5) {
+    const chars = Math.floor(maxW / (z * 0.58));
+    let rows = wrap(chars);
+    if (rows.length === 2) {
+      // Balance two lines, so one word is not left alone underneath.
+      for (let c = Math.ceil(s.length / 2); c < chars; c++) if (wrap(c).length === 2 && wrap(c).every((r) => r.length <= c)) { rows = wrap(c); break; }
+    }
+    if ((rows.length <= lines && rows.every((r) => r.length <= chars)) || z <= MIN_LABEL) {
+      const lead = z * 1.2;
+      return rows.map((r, i) => text(x, cy + z * 0.36 + (i - (rows.length - 1) / 2) * lead, r, { size: z, fill })).join('');
+    }
+  }
 }
 
 export function line(x1: number, y1: number, x2: number, y2: number, stroke = INK, w = 2, dash?: string, op?: number): string {
@@ -187,7 +222,7 @@ export function brace(x1: number, x2: number, y: number, label: string, color = 
     line(x1, y, x2, y, color, 1.8) +
     line(x1, y - 5, x1, y + 5, color, 1.8) +
     line(x2, y - 5, x2, y + 5, color, 1.8) +
-    text((x1 + x2) / 2, y + 16, label, { size, fill: color })
+    text((x1 + x2) / 2, y + 18, label, { size, fill: color })
   );
 }
 
@@ -197,11 +232,12 @@ export function band(x: number, y: number, w: number, h: number, color = AMB): s
 }
 
 /** A small pill of text — for a value sitting on a chart. */
-export function pill(x: number, y: number, label: string, color = AMB, size = 12): string {
+export function pill(x: number, y: number, label: string, color = AMB, px = 12): string {
+  const size = Math.max(MIN_LABEL, px);
   const w = label.length * size * 0.62 + 14;
   return (
     `<rect x="${f(x - w / 2)}" y="${f(y - size * 0.86)}" width="${f(w)}" height="${f(size * 1.5)}" rx="${f(size * 0.75)}" fill="${color}" />` +
-    `<text x="${f(x)}" y="${f(y + size * 0.34)}" font-size="${size}" font-weight="800" fill="#fff" text-anchor="middle">${esc(label)}</text>`
+    `<text x="${f(x)}" y="${f(y + size * 0.34)}" font-size="${size}" font-weight="800" fill="#0b1020" text-anchor="middle">${esc(label)}</text>`
   );
 }
 
@@ -229,7 +265,9 @@ export function axes(
   o: { xLabel?: string; yLabel?: string; ticks?: { x?: number[]; y?: number[] }; grid?: boolean; pad?: number; tickText?: (v: number, axis: 'x' | 'y') => string } = {},
 ): Axes {
   const top = o.pad ?? 26;
-  const L = 34, R = 18, B = 34;
+  // Long tick labels ("2,400") need a wider margin when the y-axis is at the left edge.
+  const longest = r.x[0] >= 0 ? Math.max(0, ...(o.ticks?.y ?? []).map((v) => (o.tickText?.(v, 'y') ?? sgn(v)).length)) : 0;
+  const L = Math.max(34, longest * 7 + 14), R = 18, B = 34;
   const X = (v: number) => L + ((v - r.x[0]) / (r.x[1] - r.x[0])) * (W - L - R);
   const Y = (v: number) => H - B - ((v - r.y[0]) / (r.y[1] - r.y[0])) * (H - B - top);
   let b = '';
@@ -287,17 +325,17 @@ export function machine(
 ): SlideArt {
   const cy = 140;
   let b = o.title ? text(W / 2, 34, o.title, { size: 13, fill: VIO }) : '';
-  b += rect(24, cy - 26, 74, 52, SKY, `${SKY}1e`, 2.4, 12);
-  b += text(61, cy + 6, inLabel, { size: 17, fill: SKY });
-  b += arrow(104, cy, 144, cy, INK, 2.4);
-  b += rect(150, cy - 34, 104, 68, AMB, `${AMB}1e`, 2.8, 14);
-  b += text(202, cy + 7, ruleLabel, { size: 17, fill: AMB });
-  b += arrow(260, cy, 300, cy, INK, 2.4);
-  b += rect(306, cy - 26, 74, 52, EMR, `${EMR}1e`, 2.4, 12);
-  b += text(343, cy + 6, outLabel, { size: 17, fill: EMR });
-  b += text(61, cy - 38, 'input', { size: 11, op: 0.7 });
+  b += rect(8, cy - 28, 100, 56, SKY, `${SKY}1e`, 2.4, 12);
+  b += boxLabel(58, cy, inLabel, 90, { size: 18, fill: SKY });
+  b += arrow(112, cy, 134, cy, INK, 2.4);
+  b += rect(138, cy - 36, 128, 72, AMB, `${AMB}1e`, 2.8, 14);
+  b += boxLabel(202, cy, ruleLabel, 116, { size: 18, fill: AMB });
+  b += arrow(270, cy, 292, cy, INK, 2.4);
+  b += rect(296, cy - 28, 98, 56, EMR, `${EMR}1e`, 2.4, 12);
+  b += boxLabel(345, cy, outLabel, 88, { size: 18, fill: EMR });
+  b += text(58, cy - 38, 'input', { size: 11, op: 0.7 });
   b += text(202, cy - 46, 'rule', { size: 11, op: 0.7 });
-  b += text(343, cy - 38, 'output', { size: 11, op: 0.7 });
+  b += text(345, cy - 38, 'output', { size: 11, op: 0.7 });
   return art(o.alt ?? `A function machine: ${inLabel} goes in, the rule ${ruleLabel} is applied, ${outLabel} comes out`, b, o.caption);
 }
 
@@ -408,8 +446,8 @@ export function bars(
     });
   });
   // the legend is laid out from the names themselves, so a long one still fits
-  const size = Math.max(9, Math.min(11, (W - 76) / series.reduce((a, s) => a + s.name.length + 4, 0) / 0.58));
-  const widths = series.map((s) => s.name.length * size * 0.58 + 20);
+  const size = MIN_LABEL;
+  const widths = series.map((s) => s.name.length * size * 0.6 + 30);
   let lx = Math.max(40, W - 24 - widths.reduce((a, w) => a + w, 0));
   series.forEach((s, si) => {
     const col = s.color ?? (si === 0 ? SKY : AMB);
@@ -599,8 +637,6 @@ export function tape(
   });
   const foot = 58 + rows.length * (bh + 14) + 4;
   if (o.total) b += brace(x0, x0 + maxBoxes * bw - 3, foot, o.total, INK, 12);
-  // a faint ground line, so the diagram sits on the card rather than floating
-  else b += line(x0 - 4, foot, x0 + maxBoxes * bw + 1, foot, INK, 1.5, undefined, 0.3);
   return art(o.alt ?? `A tape diagram with ${rows.map((r) => `${r.boxes} boxes for ${r.label}`).join(' and ')}`, b, o.caption);
 }
 
@@ -745,24 +781,21 @@ export function flow(
   const PAL = [SKY, AMB, EMR, VIO];
   let b = o.title ? text(W / 2, 28, o.title, { size: 13, fill: VIO }) : '';
   if (o.horizontal) {
-    const bw = (W - 40 - (steps.length - 1) * 22) / steps.length;
+    const bw = (W - 20 - (steps.length - 1) * 20) / steps.length;
     steps.forEach((s, i) => {
-      const x = 20 + i * (bw + 22);
+      const x = 10 + i * (bw + 20);
       const col = s.color ?? PAL[i % PAL.length];
-      b += slides(rect(x, 104, bw, 56, col, `${col}22`, 2.4, 10), -12, 0, 0.12 * i);
-      // a label wider than its box would spill onto the next one
-      const size = Math.max(9, Math.min(13, ((bw - 10) / s.label.length) / 0.6));
-      b += text(x + bw / 2, 137, s.label, { size, fill: col });
-      if (i < steps.length - 1) b += arrow(x + bw + 3, 132, x + bw + 19, 132, INK, 2.2);
+      b += slides(rect(x, 94, bw, 76, col, `${col}22`, 2.4, 10), -12, 0, 0.12 * i);
+      b += boxLabel(x + bw / 2, 132, s.label, bw - 10, { fill: col, lines: 4 });
+      if (i < steps.length - 1) b += arrow(x + bw + 2, 132, x + bw + 18, 132, INK, 2.2);
     });
   } else {
     const bh = Math.min(46, (196 - steps.length * 10) / steps.length);
     steps.forEach((s, i) => {
       const y = 52 + i * (bh + 14);
       const col = s.color ?? PAL[i % PAL.length];
-      b += slides(rect(56, y, W - 112, bh, col, `${col}22`, 2.4, 10), 0, -10, 0.12 * i);
-      const size = Math.max(9, Math.min(13, ((W - 128) / s.label.length) / 0.6));
-      b += text(W / 2, y + bh / 2 + 5, s.label, { size, fill: col });
+      b += slides(rect(36, y, W - 72, bh, col, `${col}22`, 2.4, 10), 0, -10, 0.12 * i);
+      b += boxLabel(W / 2, y + bh / 2, s.label, W - 88, { size: 15, fill: col, lines: bh >= 32 ? 2 : 1 });
       if (i < steps.length - 1) b += arrow(W / 2, y + bh + 1, W / 2, y + bh + 11, INK, 2);
     });
   }
@@ -791,7 +824,7 @@ export function triHeight(
   }
   b += fades(polygon([[x0, yB], [x1, yB], [px, yT]], AMB, `${AMB}22`, 2.8), 0.15);
   b += line(px, yT, px, yB, EMR, 2.2, '5 5');
-  b += rightMark(px, yB, 1, -1, 12);
+  b += rightMark(px, yB, 0, 90, 12);
   b += text(W / 2, yB + 26, baseLabel, { size: 13, fill: AMB });
   b += text(px + 10, (yT + yB) / 2, heightLabel, { size: 13, fill: EMR, anchor: 'start' });
   if (o.inside) b += beats(text(x0 + 44, yB - 26, o.inside, { size: 15, fill: VIO, anchor: 'start' }));
@@ -828,7 +861,8 @@ export function prism(
   }
   b += text(x + bw / 2, y + bh + 22, lLabel, { size: 13, fill: AMB });
   b += text(x + bw + dx + 10, y + dy + bh / 2, hLabel, { size: 13, fill: EMR, anchor: 'start' });
-  b += text(x + dx + bw / 2, y + dy - 12, wLabel, { size: 13, fill: SKY });
+  // beside the slanted edge, because that edge is the depth
+  b += text(x + bw + dx / 2 + 8, y + bh + dy / 2 + 12, wLabel, { size: 13, fill: SKY, anchor: 'start' });
   if (o.inside) b += beats(text(W / 2, 240, o.inside, { size: 15, fill: VIO }));
   return art(o.alt ?? `A box ${lLabel} long, ${wLabel} deep and ${hLabel} tall`, b, o.caption);
 }

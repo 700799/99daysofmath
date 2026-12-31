@@ -26,9 +26,9 @@
     }
   ],
   "explanation": [
-    "The two legs of the trip and the straight line home form a triangle, with the $120^\\circ$ angle between the legs.",
+    "The two legs of the trip and the straight line home form a triangle, with the $120^\\circ$ angle between the legs. Two sides and the angle between them call for the Law of Cosines, $c^2 = a^2 + b^2 - 2ab\\cos C$.",
     "The squares of the two legs add to $5^2 + 16^2 = 25 + 256 = 281$.",
-    "The correction term is $2 \\times 5 \\times 16 \\times (-\\frac{1}{2}) = -80$, and subtracting $-80$ adds $80$.",
+    "The angle is wider than $90^\\circ$, so its cosine is negative: $\\cos 120^\\circ = -\\frac{1}{2}$. The correction term is $2 \\times 5 \\times 16 \\times (-\\frac{1}{2}) = -80$, and subtracting $-80$ adds $80$.",
     "So $c^2 = 281 + 80 = 361$, and the boat is $c = 19$ km from where it started."
   ],
   "alternativeExplanations": [

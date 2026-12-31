@@ -19,7 +19,7 @@ const scoreboardFig = (() => {
   b += text(130, 96, 'scored', { size: 11, op: 0.75 }) + text(130, 128, '400', { size: 26, fill: SKY });
   b += text(270, 96, 'allowed', { size: 11, op: 0.75 }) + text(270, 128, '300', { size: 26, fill: ROSE });
   b += rect(60, 166, 179.2, 30, EMR, EMR, 2, 4) + rect(239.2, 166, 100.8, 30, INK, 'none', 2, 4);
-  b += text(150, 186, 'win 64%', { size: 12, fill: '#fff' }) + text(290, 186, 'lose 36%', { size: 12 });
+  b += text(150, 186, 'win 64%', { size: 12, fill: '#0b1020' }) + text(290, 186, 'lose 36%', { size: 12 });
   b += text(200, 228, 'predicted share of games', { size: 11, op: 0.75 });
   return art('A scoreboard showing the Comets scored 400 and allowed 300, above a bar split into 64 percent predicted wins and 36 percent predicted losses', b, 'Two season totals are enough to predict a share of games won.');
 })();
@@ -96,12 +96,12 @@ const exponentFig = (() => {
 const squaresBarFig = (() => {
   let b = title('Share of the squared total');
   b += rect(40, 104, 204.8, 44, SKY, soft(SKY), 2.4, 4) + rect(244.8, 104, 115.2, 44, ROSE, soft(ROSE), 2.4, 4);
-  b += text(142, 92, '160 000', { size: 13, fill: SKY }) + text(302, 92, '90 000', { size: 13, fill: ROSE });
+  b += text(142, 92, '160,000', { size: 13, fill: SKY }) + text(302, 92, '90,000', { size: 13, fill: ROSE });
   b += text(142, 131, '400²', { size: 13, fill: SKY }) + text(302, 131, '300²', { size: 13, fill: ROSE });
   b += line(40, 166, 360, 166, INK, 1.8) + line(40, 160, 40, 172, INK, 1.8) + line(360, 160, 360, 172, INK, 1.8);
-  b += text(200, 186, '250 000 in total', { size: 12 });
-  b += text(200, 224, '160 000 ÷ 250 000 = 0.64', { size: 14, fill: EMR });
-  return art('A bar of length 250 000 split into a part of 160 000 for 400 squared and a part of 90 000 for 300 squared, with 160 000 divided by 250 000 equals 0.64', b, 'The win% is the blue part of the whole bar.');
+  b += text(200, 186, '250,000 in total', { size: 12 });
+  b += text(200, 224, '160,000 ÷ 250,000 = 0.64', { size: 14, fill: EMR });
+  return art('A bar of length 250,000 split into a part of 160,000 for 400 squared and a part of 90,000 for 300 squared, with 160,000 divided by 250,000 equals 0.64', b, 'The win% is the blue part of the whole bar.');
 })();
 
 /** Two equal squares on a level beam. */
@@ -220,17 +220,17 @@ const eloCurveFig = (() => {
     d += `${j ? ' L' : 'M'} ${n1(X(g))} ${n1(Y(E(g)))}`;
   }
   b += path(d, SKY, 2.8);
-  const pts: [number, string, number, number][] = [[-400, '0.09', 16, -10], [-200, '0.24', -18, -10], [0, '0.50', -20, -8], [200, '0.76', -18, -10], [400, '0.91', -18, -10]];
+  const pts: [number, string, number, number][] = [[-400, '0.09', 24, -16], [-200, '0.24', -18, -10], [0, '0.50', -20, -8], [200, '0.76', -18, -10], [400, '0.91', -18, -10]];
   for (const [g, lab, dx, dy] of pts) b += dot(X(g), Y(E(g)), 5, AMB) + text(X(g) + dx, Y(E(g)) + dy, lab, { size: 10, fill: AMB });
   b += text(210, 250, 'rating gap (team − opponent)', { size: 11, op: 0.75 }) + text(28, 40, 'E', { size: 12, op: 0.75 });
-  return art('An S-shaped curve of expected score against rating gap from minus 400 to plus 400, with points marked at 0.09, 0.24, 0.50, 0.76 and 0.91', b, 'The curve is flat at the ends: no gap makes a result certain.');
+  return art('An S-shaped curve of expected score against rating gap from minus 400 to plus 400, with points marked at 0.09, 0.24, 0.50, 0.76 and 0.91', b, 'The curve never reaches 0 or 1: no gap makes a result certain.');
 })();
 
 /** One game shared 0.76 to 0.24. */
 const shareFig = (() => {
   let b = title('One game, shared out');
   b += rect(40, 100, 243.2, 46, SKY, SKY, 2, 4) + rect(283.2, 100, 76.8, 46, ROSE, ROSE, 2, 4);
-  b += text(161, 128, 'Comets 0.76', { size: 13, fill: '#fff' }) + text(322, 128, '0.24', { size: 13, fill: '#fff' });
+  b += text(161, 128, 'Comets 0.76', { size: 13, fill: '#0b1020' }) + text(322, 128, '0.24', { size: 13, fill: '#0b1020' });
   b += text(322, 90, 'Falcons', { size: 12, fill: ROSE });
   b += line(40, 166, 360, 166, INK, 1.8) + line(40, 160, 40, 172, INK, 1.8) + line(360, 160, 360, 172, INK, 1.8);
   b += text(200, 188, '0.76 + 0.24 = 1', { size: 13 });
@@ -317,7 +317,7 @@ const homeFig = (() => {
   let b = title('Home bonus stacks on top');
   b += line(70, base, 330, base, INK, 1.8, undefined, 0.6);
   b += rect(100, base - 100, 70, 100, SKY, SKY, 2, 3) + rect(100, base - 150, 70, 50, AMB, AMB, 2, 3) + rect(230, base - 150, 70, 150, ROSE, ROSE, 2, 3);
-  b += text(135, 166, '1500', { size: 14, fill: '#fff' }) + text(135, 90, '+100', { size: 14, fill: '#fff' }) + text(265, 140, '1600', { size: 14, fill: '#fff' });
+  b += text(135, 166, '1500', { size: 14, fill: '#0b1020' }) + text(135, 90, '+100', { size: 14, fill: '#0b1020' }) + text(265, 140, '1600', { size: 14, fill: '#0b1020' });
   b += text(135, 230, 'Comets (home)', { size: 12, fill: SKY }) + text(265, 230, 'Falcons', { size: 12, fill: ROSE });
   b += line(90, base - 150, 312, base - 150, INK, 1.4, '5 4');
   b += text(352, 64, 'level: 1600', { size: 11, op: 0.8 });
@@ -350,7 +350,7 @@ const ODDS_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'The formula: scored squared over the sum of squares',
-    body: 'Call the points a team scored S and the points it allowed A. The PYTHAGOREAN EXPECTATION says win% ≈ S² ÷ (S² + A²). The answer is a number from 0 to 1. For S = 400 and A = 300 it is 0.64.',
+    body: 'S is the points a team scored and A is the points it allowed. Square both. The predicted win% is the scored square as a share of the two squares together. For a ratio of 4 to 3, that is 16 out of 16 + 9, or 0.64.',
     why: 'A team wins a game when it outscores its opponent, so a team whose season total is well ahead should win most of its games. The fraction compares the scored part with the whole, so it can never leave the range 0 to 1. Analysts kept the squares because that version matched real season records well.',
     formula: {
       tex: '\\text{win\\%} \\approx \\frac{S^{2}}{S^{2} + A^{2}}',
@@ -367,7 +367,7 @@ const ODDS_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Why is it called "Pythagorean"?',
-    body: 'The Pythagorean theorem says a² + b² = c² for the sides of a right triangle. The bottom of our formula, S² + A², is also a sum of two squares. That resemblance gave the formula its name. There is no triangle in a season, so it is a look-alike and not the theorem itself.',
+    body: 'The Pythagorean theorem adds two squares: a² + b² = c². The bottom of our formula, S² + A², also adds two squares. That is the only link. There is no triangle in a season, so the formula just borrows the name.',
     why: 'The theorem is a proven fact about lengths in a right triangle. The win formula is a pattern found by comparing many seasons of scores with records, so it is only approximately true. They share a shape on the page, a sum of two squares, and nothing more. Knowing this stops you from hunting for a hidden triangle.',
     art: theoremFig,
     compare: {
@@ -382,7 +382,7 @@ const ODDS_7: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Expected wins, and lucky or unlucky',
-    body: 'Multiply the win% by the games played to get EXPECTED WINS. Then subtract: actual wins minus expected wins. A positive gap means the team has won more than its scoring suggests, often called lucky. A negative gap means unlucky.',
+    body: 'Expected wins = win% × games played. For the Comets that is 0.64 × 50 = 32, but they won 35. The gap is 35 − 32 = +3, so they won more than their scoring suggests. That is called lucky. A negative gap is unlucky.',
     why: 'A win% is a rate per game, so multiplying by the number of games turns it into a count, the same way a speed times a time gives a distance. Close games can fall either way, so a real record wanders around the expected count. The gap measures how far it has wandered so far.',
     formula: {
       tex: '\\text{expected wins} = \\text{win\\%} \\times G',
@@ -418,9 +418,9 @@ const ODDS_7: LessonSlide[] = [
     body: 'The Comets scored 400 points and allowed 300. What share of games does the formula predict they win? Square first, then add, then divide.',
     steps: {
       steps: [
-        { tex: '400^{2} = 160000 \\qquad 300^{2} = 90000', text: 'Square both season totals first, because the formula compares the squares and not the raw points.' },
-        { tex: '160000 + 90000 = 250000', text: 'Add the two squares to get the bottom of the fraction, which is the whole amount being shared.' },
-        { tex: '\\frac{160000}{250000} = 0.64', text: 'Divide the scored square by that total, because the win% is the scored part of the whole.' },
+        { tex: '\\begin{aligned} 400^{2} &= 160{,}000 \\\\ 300^{2} &= 90{,}000 \\end{aligned}', text: 'Square both season totals first, because the formula compares the squares and not the raw points.' },
+        { tex: '160{,}000 + 90{,}000 = 250{,}000', text: 'Add the two squares to get the bottom of the fraction, which is the whole amount being shared.' },
+        { tex: '\\frac{160{,}000}{250{,}000} = 0.64', text: 'Divide the scored square by that total, because the win% is the scored part of the whole.' },
       ],
       answer: '\\text{win\\%} \\approx 0.64',
     },
@@ -433,9 +433,9 @@ const ODDS_7: LessonSlide[] = [
     body: 'The Owls scored 250 points and allowed 250. What does the formula predict? You may guess the answer before you calculate. The working shows why the guess is right.',
     steps: {
       steps: [
-        { tex: '250^{2} = 62500', text: 'Square the total once, since the scored and allowed totals are the same number here.' },
-        { tex: '62500 + 62500 = 125000', text: 'Add the two equal squares, so the bottom of the fraction is exactly double the top.' },
-        { tex: '\\frac{62500}{125000} = \\frac{1}{2}', text: 'Divide the top by the bottom, and a number over its own double is always one half.' },
+        { tex: '250^{2} = 62{,}500', text: 'Square the total once, since the scored and allowed totals are the same number here.' },
+        { tex: '62{,}500 + 62{,}500 = 125{,}000', text: 'Add the two equal squares, so the bottom of the fraction is exactly double the top.' },
+        { tex: '\\frac{62{,}500}{125{,}000} = \\frac{1}{2}', text: 'Divide the top by the bottom, and a number over its own double is always one half.' },
       ],
       answer: '\\text{win\\%} = 0.5',
     },
@@ -536,12 +536,12 @@ const ODDS_7: LessonSlide[] = [
   {
     kind: 'trap',
     head: 'Trap: forgetting to square',
-    body: 'A common slip is to divide the raw totals. That gives the share of points, which is a different number. Another slip is to divide S² by A² alone. The bottom must be the SUM of both squares.',
+    body: 'A common slip is to divide the raw totals. That gives the share of points, which is a different number. Another slip is to divide S² by A² alone. The bottom must be the sum of both squares.',
     compare: {
       cols: [
-        { title: 'Not squared', tex: '\\frac{400}{400 + 300} \\approx 0.57', lines: ['This is the share of points', 'Not the win%'], tone: 'bad' },
-        { title: 'Wrong bottom', tex: '\\frac{400^{2}}{300^{2}} \\approx 1.78', lines: ['Bigger than 1', 'Cannot be a win%'], tone: 'bad' },
-        { title: 'Correct', tex: '\\frac{400^{2}}{400^{2} + 300^{2}} = 0.64', lines: ['Squares on top and bottom', 'Between 0 and 1'], tone: 'ok' },
+        { title: 'Not squared', tex: '\\begin{array}{l} \\frac{400}{400 + 300} \\\\ \\approx 0.57 \\end{array}', lines: ['This is the share of points', 'Not the win%'], tone: 'bad' },
+        { title: 'Wrong bottom', tex: '\\begin{array}{l} \\frac{400^{2}}{300^{2}} \\\\ \\approx 1.78 \\end{array}', lines: ['Bigger than 1', 'Cannot be a win%'], tone: 'bad' },
+        { title: 'Correct', tex: '\\begin{array}{l} \\frac{400^{2}}{400^{2} + 300^{2}} \\\\ = 0.64 \\end{array}', lines: ['Squares on top and bottom', 'Between 0 and 1'], tone: 'ok' },
       ],
       note: 'Quick check: a win% above 1 or below 0 is always a mistake.',
     },
@@ -563,7 +563,7 @@ const ODDS_7: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Pythagorean expectation in four moves',
-    body: 'Square the points scored and the points allowed. Divide the scored square by the sum of both squares to get a win% between 0 and 1. Multiply by games played for expected wins, then compare with actual wins. The name comes only from the sum of squares, and other sports swap the 2 for their own exponent k.',
+    body: 'Square the points scored and the points allowed. Divide the scored square by the sum of both. Multiply by the games played to get expected wins, then compare with the actual wins. Other sports swap the 2 for their own exponent k.',
     art: pythFlowFig,
   },
 ];
@@ -580,7 +580,7 @@ const ODDS_8: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'A rating measures strength',
-    body: 'A RATING is a single number that stands for how strong a team is. Higher means stronger. A new or average team often starts near 1500. For a prediction, only the GAP between the two ratings matters.',
+    body: 'A rating is a single number that stands for how strong a team is. Higher means stronger. A new or average team often starts near 1500. For a prediction, only the gap between the two ratings matters.',
     why: 'Wins and losses alone do not say who the opponents were, so two teams with the same record can be very different in strength. A rating rises more for beating strong teams than weak ones, so over many games it gathers the quality of every opponent into one number that can be compared directly.',
     art: ladderFig,
     alt: { title: 'Like heights on a wall', text: 'Think of marking heights on a wall. The marks themselves could start from the floor or from a table top. What tells you who is taller is the distance between two marks. Ratings work the same way: adding 100 to every team changes nothing, because every gap stays the same.' },
@@ -588,7 +588,7 @@ const ODDS_8: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'From rating gap to expected score',
-    body: 'The Elo formula turns a gap into an EXPECTED SCORE, E, between 0 and 1. Equal ratings give 0.5. A lead of 200 gives about 0.76 and a lead of 400 gives about 0.91. Use the table for these gaps. A calculator is expected for any other gap.',
+    body: 'The Elo formula turns a rating gap into an expected score, E, from 0 to 1. Equal ratings give 0.5. A lead of 200 gives about 0.76, and a lead of 400 gives about 0.91. A bigger lead means a higher expected score.',
     why: 'The formula is built so that every 400 points of lead multiplies a team\'s edge by 10. A lead of 400 means a 10 to 1 edge, which is 10 parts out of 11, about 0.91. A lead of zero means a 1 to 1 edge, which is one half. Gaps in between slide smoothly along the curve.',
     formula: {
       tex: 'E = \\frac{1}{1 + 10^{(R_{\\text{opp}} - R_{\\text{team}}) / 400}}',
@@ -604,7 +604,7 @@ const ODDS_8: LessonSlide[] = [
       head: ['gap (team − opponent)', 'E'],
       rows: [['−400', '0.09'], ['−200', '0.24'], ['0', '0.50'], ['+200', '0.76'], ['+400', '0.91']],
       mark: 2,
-      note: 'Values rounded to two decimals.',
+      note: 'Values rounded to two decimals. Use a calculator for any other gap.',
     },
     art: eloCurveFig,
     alt: { title: 'Read it as an average', text: 'Count a win as 1 point, a draw as half a point and a loss as 0. The expected score is the average number of points a team would collect per game if this same match were played many times. An expected score of 0.76 means about 76 points from 100 such games.' },
@@ -628,7 +628,7 @@ const ODDS_8: LessonSlide[] = [
   {
     kind: 'concept',
     head: 'Updating a rating after a game',
-    body: 'After the game, each rating moves by K times the surprise. The surprise is actual minus expected, where actual is 1 for a win, 0.5 for a draw and 0 for a loss. K sets the step size, often 20 or 32. An upset is a big surprise, so it moves ratings more.',
+    body: 'After a game, a rating moves by K × surprise. The surprise is the actual result (win 1, draw 0.5, loss 0) minus the expected score. K sets the step size, often 20 or 32. An upset is a big surprise, so ratings move more.',
     why: 'If a team does exactly as well as predicted on average, its rating is about right and should stay put. Doing better than predicted is evidence the rating is too low, so it rises, and the bigger the surprise the stronger the evidence. Multiplying by K keeps any single game from changing a rating too much.',
     formula: {
       tex: 'R_{\\text{new}} = R_{\\text{old}} + K \\times (\\text{actual} - E)',
@@ -663,7 +663,7 @@ const ODDS_8: LessonSlide[] = [
     body: 'The Comets, now rated 1900, play the Falcons, rated 1500. Find the Comets\' expected score with the formula. A calculator is expected for the last division.',
     steps: {
       steps: [
-        { tex: 'R_{\\text{opp}} - R_{\\text{team}} = 1500 - 1900 = -400', text: 'Subtract with the opponent first, which gives a negative gap because the Comets are the stronger side.' },
+        { tex: '\\begin{aligned} R_{\\text{opp}} - R_{\\text{team}} &= 1500 - 1900 \\\\ &= -400 \\end{aligned}', text: 'Subtract with the opponent first, which gives a negative gap because the Comets are the stronger side.' },
         { tex: '10^{-400 / 400} = 10^{-1} = 0.1', text: 'Divide by 400 to get the exponent, then note that 10 to the power negative 1 is one tenth.' },
         { tex: 'E = \\frac{1}{1 + 0.1} = \\frac{1}{1.1} \\approx 0.91', text: 'Add 1 and divide, using a calculator, to turn the edge into an expected score.' },
       ],
@@ -769,8 +769,8 @@ const ODDS_8: LessonSlide[] = [
     body: 'In the exponent the opponent\'s rating comes first. If you put your own team first, you get the other team\'s expected score. Check the answer: the higher-rated team must have E above 0.5.',
     compare: {
       cols: [
-        { title: 'Wrong way round', tex: '\\frac{1}{1 + 10^{(1700 - 1500)/400}} \\approx 0.24', lines: ['Says the 1700 team is the underdog', 'That is the opponent\'s E'], tone: 'bad' },
-        { title: 'Correct', tex: '\\frac{1}{1 + 10^{(1500 - 1700)/400}} \\approx 0.76', lines: ['Opponent minus team', 'Stronger team is above 0.5'], tone: 'ok' },
+        { title: 'Wrong way round', tex: '\\begin{array}{l} \\frac{1}{1 + 10^{(1700 - 1500)/400}} \\\\ \\approx 0.24 \\end{array}', lines: ['Says the 1700 team is the underdog', 'That is the opponent\'s E'], tone: 'bad' },
+        { title: 'Correct', tex: '\\begin{array}{l} \\frac{1}{1 + 10^{(1500 - 1700)/400}} \\\\ \\approx 0.76 \\end{array}', lines: ['Opponent minus team', 'Stronger team is above 0.5'], tone: 'ok' },
       ],
       note: 'If you do swap them by accident, 1 minus your answer is the right one.',
     },
@@ -793,7 +793,7 @@ const ODDS_8: LessonSlide[] = [
   {
     kind: 'summary',
     head: 'Ratings in three steps',
-    body: 'A rating is one number for strength, and the gap between two ratings gives each team an expected score. Equal ratings give 0.5, a 400-point lead gives about 0.91, and the two expected scores add to 1. After the game, new = old + K × (actual − expected), so upsets move ratings the most. Home advantage is extra points added to the home team before finding the gap.',
+    body: 'The gap between two ratings gives each team an expected score. The two expected scores add to 1. After the game, add K × (actual − expected) to the old rating, so upsets move ratings the most. A home team gets bonus points before you find the gap.',
     art: threeStepsFig,
   },
 ];
